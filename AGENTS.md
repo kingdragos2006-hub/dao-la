@@ -29,6 +29,8 @@ node thu.cjs kn net  # chỉ chạy vài phép
 
 `dao-la/dist/` là bản ghép ra, không sửa tay, không đưa lên kho. Sửa mã ở `dao-la/src/`. `dao-la/README.md` nói từng tệp làm gì và đủ các phép thử.
 
+Sửa gì dính tới tiếng thì chạy thêm `node thu.cjs am/goi am/may`. Tiếng của kỹ năng mới tự chọn theo hệ và loại chiêu, chỉ tiếng kêu của thú là phải viết: xem mục 4 của `THEM-THU.md`.
+
 ## Ai giữ tệp nào
 
 | Antigravity | Claude |
@@ -47,8 +49,25 @@ Thêm một con thú vẫn phải chạm vài tệp của Claude, mỗi tệp m�
 - Antigravity làm trên nhánh `antigravity/<tên-con-thú>`, Claude trên nhánh `claude/<việc>`. Mỗi con thú một nhánh, một PR.
 - Trước khi bắt đầu và trước khi mở PR: `git fetch origin` rồi `git merge origin/main`, chạy lại `npm run thu`.
 - Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt.
-- PR ghi: thêm gì, đã thử gì, chỗ nào chưa chắc. Không gộp PR của bên kia. Chủ kho hoặc Claude gộp.
+- PR ghi: thêm gì, đã thử gì, chỗ nào chưa chắc. Chỉ gộp khi chủ kho đã gật với đúng PR đó.
 - Đụng nhau ở phần dữ liệu thì thường là giữ cả hai bên. Không hiểu dòng của bên kia thì hỏi chủ kho, đừng xoá.
+
+## Ai đang làm gì
+
+Bảng sống là danh sách PR đang mở: https://github.com/kingdragos2006-hub/dao-la/pulls. Không ghi bảng riêng trong tệp, vì tệp chỉ thấy được sau khi gộp nên lúc nào cũng cũ.
+
+- Bắt đầu việc nào thì đẩy nhánh và mở PR ngay từ commit đầu, tên mở đầu bằng `[đang làm]`, ví dụ `[đang làm] Thú mới: Nồi Đất`. Mô tả ghi hai dòng: làm gì, sẽ chạm những tệp nào.
+- Trước khi bắt đầu thì đọc các PR đang mở. Tệp mình định sửa đã có người giữ thì làm phần khác trước, hoặc viết vào PR đó.
+- Xong và `npm run thu` đạt hết thì bỏ chữ `[đang làm]`: đó là lúc bên kia được soát.
+- Bỏ dở thì đóng PR, đừng để treo.
+
+Khi Antigravity mở PR xong, Claude làm lần lượt:
+
+1. Soát theo các luật ở trên, chạy bộ thử và phép cân sức, viết chỗ cần sửa vào PR. Sửa phần thú là việc của Antigravity.
+2. Nặn mô hình 3D cho con mới, đo tiếng kêu, gắn tiếng riêng cho chiêu nào có vật kêu rõ.
+3. Hỏi chủ kho rồi mới gộp và đưa lên bản đang chạy.
+
+Tình hình ngày 25/12/2026: `main` trùng với bản đang chạy, 30 con, đủ nhạc, tiếng, 3D. Đang chờ chủ kho chọn thú mới và tác dụng của ba chỗ đứng, chưa ai làm trước.
 
 ## Thêm thú mới
 
