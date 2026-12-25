@@ -74,11 +74,12 @@ Tình hình lúc 21:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và 
 
 ## Đưa lên link chơi
 
-Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, "update game" nghĩa là gộp vào `main`. Bước cuối, ghép `main` rồi đưa lên link, là của Claude.
+Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là gộp vào `main`. Phần còn lại tự chạy: ban ngày cứ mỗi giờ Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
 
-- Gộp vào `main` rồi thì trong mô tả PR ghi thêm một dòng: đã gộp, chờ lên link.
-- Khi nào đưa lên link thì theo lời chủ kho. Bước này chưa tự chạy, nên đừng nói với chủ kho là game đã đổi khi mới gộp vào `main`.
-- Claude trước khi đưa lên phải thử bản ghép với bản lưu thật, và giữ nguyên bản lưu đó.
+- Gộp xong thì nói với chủ kho là "đã vào `main`, chừng một giờ nữa có trên link", đừng nói là game đã đổi ngay.
+- Trước khi đưa lên, Claude ghép `main`, chạy cả bộ thử, đọc phần vừa đổi (tên và thú tự nghĩ, tiếng CC0 có nguồn, không có địa chỉ ngoài hay mã gửi dữ liệu đi), mở thử với bản lưu thật và giữ nguyên bản lưu đó.
+- Trượt một điều là link giữ nguyên bản cũ, Claude báo chủ kho hỏng ở đâu. Bên nào gộp phần hỏng thì sửa phần đó.
+- Chỉ đổi tệp hướng dẫn thì không đưa lên, vì game không đổi.
 
 ## Sửa âm thanh thì cần biết
 
