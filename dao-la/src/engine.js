@@ -106,7 +106,7 @@ class Battle {
     const giua = t => t.length === 1 ? 0 : t.findIndex(u => u.boss), choCua = (t, i) => { const g = giua(t); return g < 0 ? i : i === g ? 1 : i === 1 ? g : i; };
     teams.forEach((t, side) => t.forEach((u, i) => {
       const bo = side ? Object.assign({}, co0, { them: ht.dich || co0.them }) : rg[u.id] || co0, th = themOf(ks[side], bo.them), s = statsOf(u.id, u.lv, u.evo, u.gears || [], th), nt = netK(u.id, u.evo), hp = Math.round(s.hp * (u.hpm || 1));
-      const x = { side, i: choCua(t, i), cho: choCua(t, i), id: u.id, lv: u.lv, evo: u.evo ? +u.evo : 0, nt, luot: u.luot || 1, el: SPECIES[u.id].el, boss: u.boss ? u.hpm : 0, max: hp, hp, atk: Math.round(s.atk * (u.manh || 1)), mag: Math.round(s.mag * (u.manh || 1)), mag0: Math.round(s.mag * (u.manh || 1)), nk: NET_HK[nt] || {}, giam: th.giam, them: th, bo, vung: bo.vung || null, def: s.def, res: s.res, spd: s.spd, crit: s.crit, set: s.set,
+      const x = { side, i: choCua(t, i), cho: choCua(t, i), id: u.id, lv: u.lv, evo: u.evo ? +u.evo : 0, nt, luot: u.luot || 1, el: SPECIES[u.id].el, el2: SPECIES[u.id].el2 || null, boss: u.boss ? u.hpm : 0, max: hp, hp, atk: Math.round(s.atk * (u.manh || 1)), mag: Math.round(s.mag * (u.manh || 1)), mag0: Math.round(s.mag * (u.manh || 1)), nk: NET_HK[nt] || {}, giam: th.giam, them: th, bo, vung: bo.vung || null, def: s.def, res: s.res, spd: s.spd, crit: s.crit, set: s.set,
         kn: knOf(u.id, u.evo), cd: [0, 0, 0, 0], no: 0, shield: 0, fx: {}, late: 0, som: 0, immune: 0, jit: rnd(), ten: tenThu(u.id, u.evo) };
       this.units.push(x);
     }));
@@ -180,7 +180,7 @@ class Battle {
     if (l.khoa) { const f = this.live(1); for (const u of f) delete u.fx.gong; if (f.length > 1) { L(); this.addFx(f[this.round % f.length], 'gong', 9); } }
     if (l.nang) { L(); for (const u of this.units) if (u.hp > 0) this.addNo(u, l.nang); }
     if (l.uot) { L(); for (const u of this.units) if (u.hp > 0) this.addFx(u, 'uot', 2); }
-    if (l.chay) { L(); for (const u of this.units) if (u.hp > 0 && u.el !== 'lua' && u.el !== 'nuoc') this.addFx(u, 'bong', 1); }
+    if (l.chay) { L(); for (const u of this.units) if (u.hp > 0 && u.el !== 'lua' && u.el !== 'nuoc' && u.el2 !== 'lua' && u.el2 !== 'nuoc') this.addFx(u, 'bong', 1); }
     if (l.set) { L(); for (const s of [0, 1]) { const t = this.live(s).sort((p, q) => q.hp - p.hp)[0]; if (t) this.raw(t, ptMau(t, l.set), 'dien', l.set + '% máu tối đa'); } }
   }
   // duyên và hội cho hồi máu: đầu mỗi vòng, đúng con được cộng
@@ -252,7 +252,11 @@ class Battle {
   nhan(u, v, d) {
     const F = [], A = d.k === 'c' ? u.atk : u.mag, D0 = d.k === 'c' ? v.def : v.res, D = Math.round(D0 * (v.fx.nut ? 0.7 : 1) * (1 - (d.xuyen || 0) / 100)), l = this.luat;
     const g = r2(A / (A + D)); F.push([`${d.k === 'c' ? 'Giáp' : 'Kháng'} ${D}${v.fx.nut ? ' đã nứt' : ''}`, g]);
-    const el = d.n ? null : u.el, m = elMul(el, v.el); if (m !== 1) F.push([m > 1 ? `${EL[el].ten} khắc ${EL[v.el].ten}` : `${EL[v.el].ten} kháng ${EL[el].ten}`, m]);
+    const el = d.n ? null : u.el, m = elMul(el, v.el, v.el2);
+    if (m !== 1) {
+      const td = v.el2 ? `${EL[v.el].ten}/${EL[v.el2].ten}` : EL[v.el].ten;
+      F.push([m === 0 ? `${td} vô hiệu ${EL[el].ten}` : m > 1 ? `${EL[el].ten} khắc ${td}` : `${td} kháng ${EL[el].ten}`, m]);
+    }
     if (el === 'dien' && v.fx.uot) F.push(['địch Ướt', 1.3]);
     if (u.fx.hang) F.push(['Hăng', 1.3]); if (u.fx.cay) F.push(['Cay mắt', 0.75]);
     if (d.neu && v.fx[d.neu[0]]) F.push([`địch ${FX[d.neu[0]].ten}`, 1 + d.neu[1] / 100]); if (d.ket && v.hp < v.max * 0.5) F.push(['địch dưới nửa máu', 1 + d.ket / 100]);
@@ -288,16 +292,24 @@ class Battle {
   clean(v) { const k = Object.keys(v.fx).filter(x => FX[x].xau); if (!k.length) return; for (const x of k) delete v.fx[x]; this.push('clean', { v }); this.ghi('fx', v, `${this.goi(v)} được gỡ ${k.map(x => FX[x].ten).join(', ')}.`); }
   tan(v) { const k = Object.keys(v.fx).filter(x => !FX[x].xau); if (!k.length) return; for (const x of k) { delete v.fx[x]; this.push('fx', { v, id: x, off: 1 }); } this.ghi('fx', v, `${this.goi(v)} mất ${k.map(x => FX[x].ten).join(', ')}.`); }
   hit(u, v, k) {
-    const d = KN[k], G0 = x => this.goi(x);
+    const d = KN[k], G0 = x => this.goi(x), el = d.n ? null : u.el, mul = elMul(el, v.el, v.el2);
+    if (mul === 0) {
+      const F = this.nhan(u, v, d), goc = this.goc(u, d), pc = this.critOf(u, d), hp0 = v.hp;
+      F.push(['dao động', 1]);
+      this.push('hit', { u, v, d: 0, sh: 0, real: 0, crit: false, mul: 0, el, k: d.k, hp: v.hp, shield: v.shield, big: false });
+      this.ghi('hit', u, `${G0(v)} nhận ${this.ketQua(0, { sh: 0, real: 0 }, v, hp0)}, vô hiệu.`, { v, d: 0, sh: 0, real: 0, hp0, hp1: v.hp, goc, F, crit: false, pc,
+        ct: `${d.k === 'c' ? 'Công' : 'Phép'} ${d.k === 'c' ? u.atk : u.mag} × ${d.suc}% = ${goc}` + F.map(([t, x]) => ` × ${so(x)} (${t})`).join('') + ' = 0' });
+      return 0;
+    }
     if (v.fx.ne) { delete v.fx.ne; this.push('miss', { u, v }); this.ghi('ne', v, `${G0(v)} Né được, không mất máu.`); return 0; }
     if (d.pha && v.shield > 0) { this.ghi('khien', v, `${G0(v)} bị phá ${v.shield} khiên.`); v.shield = 0; this.push('pha', { v }); }
     if (d.tan) this.tan(v);
     const F = this.nhan(u, v, d), pc = this.critOf(u, d), crit = this.may(pc); if (crit) F.push(['chí mạng', CRIT]);
     if (v.nk.nua && this.may(v.nk.nua)) F.push([NET[v.nt].ten, 0.5]);
     F.push(['dao động', r2(0.95 + this.rnd() * 0.1)]);
-    const goc = this.goc(u, d), dg = Math.max(1, Math.round(F.reduce((a, f) => a * f[1], goc))), hp0 = v.hp, mul = elMul(d.n ? null : u.el, v.el), o = this.lose(v, dg);
+    const goc = this.goc(u, d), dg = Math.max(1, Math.round(F.reduce((a, f) => a * f[1], goc))), hp0 = v.hp, o = this.lose(v, dg);
     if (u.nt === 'coi') { if (u.mt === v) u.stk = Math.min(3, u.stk + 1); else { u.mt = v; u.stk = 1; } }
-    this.push('hit', { u, v, d: dg, sh: o.sh, real: o.real, crit, mul, el: d.n ? null : u.el, k: d.k, hp: v.hp, shield: v.shield, big: !!d.ult || crit });
+    this.push('hit', { u, v, d: dg, sh: o.sh, real: o.real, crit, mul, el, k: d.k, hp: v.hp, shield: v.shield, big: !!d.ult || crit });
     this.ghi('hit', u, `${G0(v)} nhận ${this.ketQua(dg, o, v, hp0)}${crit ? ', chí mạng' : ''}.`, { v, d: dg, sh: o.sh, real: o.real, hp0, hp1: v.hp, goc, F, crit, pc,
       ct: `${d.k === 'c' ? 'Công' : 'Phép'} ${d.k === 'c' ? u.atk : u.mag} × ${d.suc}% = ${goc}` + F.map(([t, x]) => ` × ${so(x)} (${t})`).join('') + ` = ${dg}` });
     if (!v.side) this.nap('trung'); else if (mul > 1) this.nap('khac'); this.sau(v, o.day);
@@ -389,10 +401,12 @@ class Battle {
       for (const v of opts) {
         let s = 0;
         const val = x => {
+          if (elMul(d.n ? null : u.el, x.el, x.el2) === 0) return 0;
           const dg = this.calc(u, x, k) * (d.lan || 1) * (u.nt === 'de2' && d.to === 'e' ? 1.2 : 1) * (1 + Math.min(80, this.critOf(u, d)) / 200), hp = x.hp + (d.pha ? 0 : x.shield); let r = Math.min(dg, hp) / u.max * 10; if (dg >= hp) r += 2.2 + (this.q.indexOf(x) > 0 ? 1.1 : 0) + x.no / 100; else r += (1 - hp / x.max) * 0.8;
           for (const [f, p, n] of d.gay || []) r += { bong: 0.45 * n, uot: 0.3, te: 2.2, ngu: 2, cham: 0.6, nut: 1.1, cay: 0.5 * n, nghen: 0.8 }[f] * p / 100 * (x.fx[f] ? 0.2 : 1) * (['te', 'ngu'].includes(f) && x.immune ? 0 : 1);
           if (d.day && this.q.indexOf(x) > 0) r += 0.6; if (d.pha && x.shield > x.max * 0.1) r += 0.8; if (d.hut) r += Math.min(u.max - u.hp, Math.min(dg, hp) * d.hut / 100) / u.max * 8; if (d.cuop) r += Math.min(x.no, d.cuop) / 22; if (x.fx.ne) r *= d.lan ? 0.7 : 0.3; if (x.fx.gai && u.hp < u.max * 0.25) r *= 0.6; return r;
         };
+        const voHet = d.suc && (single ? elMul(d.n ? null : u.el, v.el, v.el2) === 0 : ts.every(x => elMul(d.n ? null : u.el, x.el, x.el2) === 0));
         if (d.suc) s = single ? val(v) : d.to === 'E' ? ts.reduce((a, x) => a + val(x), 0) : ts.reduce((a, x) => a + val(x), 0) / ts.length * (d.to === '2' ? Math.min(2, ts.length) : +d.to[1]);
         const grp = d.to === 'A' ? ts : d.to === 'a' ? [v] : [u];
         const hoiK = this.luat && this.luat.hoi != null ? this.luat.hoi : 1, hv = (x, pc) => Math.min(x.max - x.hp, gocMau(x) * pc / 100) / x.max * 9 * hoiK * (x.hp / x.max < 0.35 ? 1.5 : 1);
@@ -405,7 +419,8 @@ class Battle {
         if (d.no) for (const x of d.to === 'a' ? [v] : this.live(u.side)) s += Math.min(d.no, 100 - x.no) / 45; if (d.noM) s += Math.min(d.noM, i === 3 ? 100 : 75 - Math.min(75, u.no)) / 32;
         if (i === 3) s = s * 1.02 - (con === 1 && d.to !== 'e' && d.suc ? 0.4 : 0); // chiêu cuối: có thì dùng, trừ khi phí
         if (this.luat && this.luat.lun && i > 0) s -= 0.4;
-        s *= 1 + (this.rnd() - 0.5) * (0.12 + noise * 1.6);
+        if (voHet) s -= 6; // tránh lãng phí lượt vào đòn x0 vô hiệu
+        if (s > 0) s *= 1 + (this.rnd() - 0.5) * (0.12 + noise * 1.6);
         if (!best || s > best.s) best = { s, i, v };
       }
     });

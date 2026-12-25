@@ -23,12 +23,12 @@ function bdChu(id, x, y, s, max, fn, o = {}) { const w = Math.min(max, bhW(s, 14
    at null: ải chưa mở thì chỉ xem hành trang, không có nút vào trận */
 function bdDai(k, at, ve, P1, P2, foes, them, fill) {
   panel(k.x, k.sy, k.sw, k.sh, { fill }); const x = k.x + 7 + nutHanh(k.x + 7, k.sy + 4, 46, at, ve) + 4, w = k.x + k.sw - 13 - x, r = P1 / P2, y1 = k.sy + 17.5, y2 = k.sy + 41;
-  const d = {}; for (const f of foes) for (const e of RING) { const m = elMul(e, SPECIES[f.id].el); if (m > 1) d[e] = (d[e] || 0) + (f.boss ? 1.5 : 1); } const l = Object.keys(d).sort((a, b) => d[b] - d[a]).slice(0, 3);
+  const d = {}, heL = heCo(); for (const f of foes) for (const e of heL) { const sp = SPECIES[f.id], m = elMul(e, sp.el, sp.el2); if (m > 1) d[e] = (d[e] || 0) + (f.boss ? 1.5 : 1) * (m >= 2 ? 1.5 : 1); } const l = Object.keys(d).sort((a, b) => d[b] - d[a]).slice(0, 3);
   const w1 = tw_(P1, 14.5), w2 = tw_(P2, 14.5), bx = x + 26 + w1 + 6, bw = w - 32 - w1 - w2 - 6, bh_ = 14, p = clamp(P1 / (P1 + P2), .1, .9), X = bx + bw * p; ico(G, 'i_luc', x, y1 - 11, 22); tx(P1, x + 26, y1, 14.5, '#276497'); tx(P2, x + w, y1, 14.5, '#a83a28', { al: 'right' });
   G.save(); G.beginPath(); G.roundRect(bx, y1 - bh_ / 2, bw, bh_, bh_ / 2); G.clip(); G.fillStyle = '#3f8fd0'; G.fillRect(bx, y1 - bh_, X - bx, bh_ * 2); G.fillStyle = '#d8573f'; G.fillRect(X, y1 - bh_, bw, bh_ * 2); G.fillStyle = 'rgba(255,255,255,.28)'; G.fillRect(bx, y1 - bh_ / 2 + 2.5, bw, 3); G.restore(); rr(bx, y1 - bh_ / 2, bw, bh_, bh_ / 2, null, INK, 2.5); G.fillStyle = INK; G.fillRect(bx + bw / 2 - 1, y1 + bh_ / 2, 2, 4); G.fillRect(bx + bw / 2 - 1, y1 - bh_ / 2 - 4, 2, 4); rr(X - 4, y1 - bh_ / 2 - 3, 8, bh_ + 6, 4, '#fff6dd', INK, 2.2);
-  const t = them ? bhW(them[0], 13.5) : 0; bh('{len} ' + l.map(e => '{' + e + '}').join(''), x - 1, y2, 16, INK, { max: w - t - 12 }); if (them) bh(them[0], x + w, y2, 13.5, INK, { al: 'right', cau: them[1] });
+  const t = them ? bhW(them[0], 13.5) : 0; bh('{len} ' + l.map(e => '{' + heBT(e) + '}').join(''), x - 1, y2, 16, INK, { max: w - t - 12 }); if (them) bh(them[0], x + w, y2, 13.5, INK, { al: 'right', cau: them[1] });
   const cau = 'Lực đội ' + P1 + ', địch ' + P2 + (r > 1.05 ? ', dễ thở. ' : r > .85 ? ', ngang cơ. ' : ', khó đấy. '); goi(x - 4, k.sy, w + 8, 30, cau.slice(0, -2), 'Thanh nghiêng về bên nào thì bên đó mạnh hơn', 'i_luc');
-  zone('luc', x - 2, k.sy, w + 6, k.sh, () => toast(cau + l.map(e => 'Hệ ' + EL[e].ten + ' khắc ' + [...new Set(foes.filter(f => elMul(e, SPECIES[f.id].el) > 1).map(f => tenThu(f.id, f.evo)))].join(', ')).join('. ')));
+  zone('luc', x - 2, k.sy, w + 6, k.sh, () => toast(cau + l.map(e => 'Hệ ' + EL[e].ten + ' khắc ' + [...new Set(foes.filter(f => elMul(e, SPECIES[f.id].el, SPECIES[f.id].el2) > 1).map(f => tenThu(f.id, f.evo)))].join(', ')).join('. ')));
 }
 
 // ---- Phần thưởng: không chép số, mà cho hàm kết toán thật chạy thử trên một bản nháp rồi đọc ra phần chắc có và phần hên xui ----

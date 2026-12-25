@@ -7,7 +7,7 @@ const FXT = Object.fromEntries(Object.keys(FX).map(k => [FX[k].ten, k])), FXR = 
 const fxMat = l => l.split(', ').map(t => FXT[t] ? `{f_${FXT[t]}}×` : t).join(' ');
 const nkTim = (o, ten) => Object.keys(o).find(k => o[k].ten === ten);
 // lý do đi kèm một con số: ', chí mạng', ', 9% máu tối đa', ', hút 20% của 100'
-const nkVi = s => s.split(', ').filter(Boolean).map(t => t === 'chí mạng' ? '{chi}' : t === 'đã đầy' ? '' : t.replace(/^([\d,]+)% máu tối đa/, '$1%{mau}').replace(/^hút (\d+)% của \d+$/, '{hut}$1%').replace(/^nhờ duyên và hội$/, '{duyen}{hoi3}').replace(/^nhờ Hồi$/, '{f_hoi}').replace(/^bộ (.+)$/, '{do}$1').replace(/^lúc vào trận$/, '{danh}')).filter(Boolean).map(t => '  ' + t).join('');
+const nkVi = s => s.split(', ').filter(Boolean).map(t => t === 'chí mạng' ? '{chi}' : t === 'vô hiệu' ? '{vohieu}Vô hiệu' : t === 'đã đầy' ? '' : t.replace(/^([\d,]+)% máu tối đa/, '$1%{mau}').replace(/^hút (\d+)% của \d+$/, '{hut}$1%').replace(/^nhờ duyên và hội$/, '{duyen}{hoi3}').replace(/^nhờ Hồi$/, '{f_hoi}').replace(/^bộ (.+)$/, '{do}$1').replace(/^lúc vào trận$/, '{danh}')).filter(Boolean).map(t => '  ' + t).join('');
 const luatH = l => l.ic || l.el || (l.nang ? 'no' : l.hoi != null ? 'hoi' : 'nang');
 const F_ = '(\\{m[01]_\\w+\\})', Q_ = '(\\d+)', NKQ = [
   [`^${F_} nhận ${Q_} sát thương(?:, khiên đỡ ${Q_})?, mất ${Q_} máu \\(${Q_} còn ${Q_}\\)(.*)$`, (m, f, d, sh, re, a, z, r) => `${f} ${sh ? `{sat}${d}  {khien}−${sh}  ` : ''}${+re ? `{mau}−${re}  ${a} {sang} ${z}` : ''}${nkVi(r)}`],
@@ -43,8 +43,9 @@ function nkHinh(b, e) {
 }
 // cách tính sát thương: mỗi hệ số một hình
 const HSO = { 'địch Ướt': '{f_uot}', 'Hăng': '{f_hang}', 'Cay mắt': '{f_cay}', 'địch dưới nửa máu': '{ket}', 'bộ Lửa Rơm': '{do}Lửa Rơm', 'Lửa Rơm vòng đầu': '{do}{vd}1-2', 'bộ Sương Muối': '{do}Sương Muối', 'duyên và hội đỡ bớt': '{duyen}{nhe}', 'nắng gắt': '{nang}', 'chí mạng': '{chi}', 'dao động': ' may rủi' }; HSO[VUNG[0].ten] = '{v0}';
-const HET = Object.fromEntries(RING.map(k => [EL[k].ten, k]));
-function hsoH(t, b) { let m; if (HSO[t]) return HSO[t]; if (m = /^(Giáp|Kháng) (\d+)( đã nứt)?$/.exec(t)) return `${m[1] === 'Giáp' ? '{giap}' : '{khang}'}${m[2]}${m[3] ? '{f_nut}' : ''}`; if (m = /^(\S+) (khắc|kháng) (\S+)$/.exec(t)) if (HET[m[1]] && HET[m[3]]) return `{${HET[m[1]]}}${m[2] === 'khắc' ? '{len}' : '{xuong}'}{${HET[m[3]]}}`; if ((m = /^địch (.+)$/.exec(t)) && FXT[m[1]]) return `{f_${FXT[m[1]]}}`; if (b.luat && b.luat.ten === t) return `{${luatH(b.luat)}}`; return '{net}' + t; }
+const HET = Object.fromEntries(HE_IDS.map(k => [EL[k].ten, k]));
+const hetH = s => s.split('/').map(p => HET[p] ? `{${heBT(HET[p])}}` : p).join('');
+function hsoH(t, b) { let m; if (HSO[t]) return HSO[t]; if (m = /^(Giáp|Kháng) (\d+)( đã nứt)?$/.exec(t)) return `${m[1] === 'Giáp' ? '{giap}' : '{khang}'}${m[2]}${m[3] ? '{f_nut}' : ''}`; if (m = /^(\S+) (khắc|kháng|vô hiệu) (\S+)$/.exec(t)) if (m[1].split('/').every(p => HET[p]) && m[3].split('/').every(p => HET[p])) return `${hetH(m[1])}${m[2] === 'khắc' ? '{len}' : m[2] === 'kháng' ? '{xuong}' : '{vohieu}'}${hetH(m[3])}`; if ((m = /^địch (.+)$/.exec(t)) && FXT[m[1]]) return `{f_${FXT[m[1]]}}`; if (b.luat && b.luat.ten === t) return `{${luatH(b.luat)}}`; return '{net}' + t; }
 const nkTinh = (b, e) => e.cth || (e.cth = e.ct.replace(/^Công /, '{cong}').replace(/^Phép /, '{phep}').replace(/ × ([\d,]+) \(([^()]+)\)/g, (m, x, t) => `  ×${x}${hsoH(t, b)}`).replace(/ = (\d+)$/, '  = $1'));
 const nkCau = e => (e.s + (e.ct ? ' Cách tính: ' + e.ct + '.' : '')).replace(/\[[01]([^\]]*)\]/g, '$1');
 
@@ -72,8 +73,8 @@ function veNhatKy(K, b) {
 const LOIH = {
   // hành động gần nhất; het: thêm kết quả của nó
   tin(b, het = 1) {
-    const L = b.log; let i = L.length - 1; while (i > 0 && L[i].t !== 'kn' && L[i].t !== 'luot') i--; const e = L[i]; if (!e || e.t !== 'kn' && e.t !== 'luot') return ''; let s = nkHinh(b, e); if (!het) return s; const kq = new Map(); for (let j = i + 1; j < L.length && L[j].c; j++) { const q = L[j]; if (q.t === 'hit') kq.set(q.v, (kq.get(q.v) || 0) + q.real); }
-    const mot = kq.size === 1 && kq.has(e.v); for (const [v, n] of kq) s += (mot ? ' ' : '  ' + matH(v)) + (n ? `{mau}−${n}` : '{khien}') + (v.hp <= 0 ? '{guc}' : ''); return s;
+    const L = b.log; let i = L.length - 1; while (i > 0 && L[i].t !== 'kn' && L[i].t !== 'luot') i--; const e = L[i]; if (!e || e.t !== 'kn' && e.t !== 'luot') return ''; let s = nkHinh(b, e); if (!het) return s; const kq = new Map(); for (let j = i + 1; j < L.length && L[j].c; j++) { const q = L[j]; if (q.t === 'hit') { const c = kq.get(q.v) || { r: 0, d: 0 }; c.r += q.real; c.d += q.d; kq.set(q.v, c); } }
+    const mot = kq.size === 1 && kq.has(e.v); for (const [v, c] of kq) s += (mot ? ' ' : '  ' + matH(v)) + (c.r ? `{mau}−${c.r}` : c.d ? '{khien}' : '{vohieu}') + (v.hp <= 0 ? '{guc}' : ''); return s;
   },
   // câu nhắc ở thanh tin. o: { mine đang chờ người chơi, i ô đang chọn (không chọn thì -1), tin dòng hình của hành động gần nhất, moi người mới chưa dùng kỹ năng lần nào (vẫn đọc bằng lời), auto }
   nhac(b, o) {
@@ -82,7 +83,7 @@ const LOIH = {
   // câu nhắc lúc mở túi quà. i: ô quà đang chọn, không chọn thì -1
   nhacTui(b, i, mine) { const k = i >= 0 ? b.qua[i] : null, d = k && QUA[k]; return !mine ? 'Chờ tới lượt đội mình' : d ? `{cham}{sang}${{ a: '{ban}', e: '{dich}', g: '{guc}' }[d.to] || '{' + k + '}'}` : b.daAn === b.luotSo ? '{tui}{tich}  {sang} {kn_}' : nhanMoi('tui') ? 'Dùng một món không mất lượt' : '{tui}{luot}×0'; },
   // ước lượng: khoảng bao nhiêu, mỗi nhát, và khắc hệ hay hạ được. o: { n, m, kill, ne, nhat }
-  uoc: o => `~${o.n}${o.nhat ? '{ngau}' : ''}${o.ne ? '{f_ne}' : o.kill ? '{guc}' : o.m > 1 ? '{len}' : o.m < 1 ? '{xuong}' : ''}`,
+  uoc: o => o.m === 0 ? '{vohieu}×0' : `~${o.n}${o.nhat ? '{ngau}' : ''}${o.ne ? '{f_ne}' : o.kill ? '{guc}' : o.m >= 2 ? '{len}×2' : o.m > 1 ? '{len}' : o.m <= 0.5 ? '{xuong}×0,5' : o.m < 1 ? '{xuong}' : ''}`,
   // dòng nhỏ dưới tên trận: vòng mấy, luật gì
   vong(T, n = T.b.round || 1) { return '{vd}' + n + (T.luat ? `  {${luatH(T.luat)}}${T.luat.ten}` : '') + (n >= HOT_ROUND ? '  {nang}+' + 20 * (n - HOT_ROUND + 1) + '%' : ''); },
   // tên hiệu ứng: ba lần đầu gặp thì còn kèm chữ

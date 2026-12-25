@@ -9,7 +9,7 @@ const CAM=[['hiếm',tu('hiếm|cực hiếm|siêu hiếm|quý hiếm|độ hi�
 // câu báo rằng đã bỏ độ hiếm thì được, chỉ nhắc để người soát biết
 const BAO=/(bỏ|hết|xoá|không còn|không có)( cơ chế)? độ hiếm/iu;
 const soat=(s,noi)=>{s=String(s).normalize('NFC');if(BAO.test(s)){ghi(luuY,'câu báo đã bỏ độ hiếm: '+s.trim(),noi.ten);s=s.replace(BAO,'')}for(const [ten,r] of CAM){if(!r.test(s))continue;
-  if(ten==='Thường'&&(/đồ|món|bậc|rèn|ghép|Tốt|Xịn|Gia Truyền|đang đeo/i.test(s)||s.trim()==='Thường'&&noi.do)){ghi(duocPhep,s.trim(),noi.ten);continue}
+  if(ten==='Thường'&&(/đồ|món|bậc|rèn|ghép|Tốt|Xịn|Gia Truyền|đang đeo/i.test(s)||s.trim()==='Thường'&&noi.do||/Hệ Thường|hệ Thường|Vía|Võ khắc|Bảng khắc hệ|trợ giúp|gp4|bhe|he\b/i.test(s+' '+noi.ten))){ghi(duocPhep,s.trim(),noi.ten);continue}
   if(ten==='hiếm'&&noi.qua&&noi.qua.some(q=>s.includes(q))||ten==='hiếm'&&/, hiếm nhất/.test(s)&&!/con|thú/i.test(s)){ghi(luuY,'quà quê vẫn dùng chữ hiếm: '+s.trim(),noi.ten);continue}
   T('chữ "'+ten+'"',0,s.trim()+'  <ở '+noi.ten+'>');return}n++};
 // ---- 1. quét mã: bỏ chú thích rồi mọi chữ có dấu còn lại đều là chuỗi cho người chơi ----
@@ -17,7 +17,7 @@ const boChuThich=s=>{let o='',i=0,q='';while(i<s.length){const c=s[i],d=s[i+1];i
   if(c==='/'&&/[(,=:[!&|?{};+\n]\s*$|return\s*$/.test(o.slice(-20))){let j=i+1,t=0;while(j<s.length&&s[j]!=='\n'&&(s[j]!=='/'||t)){if(s[j]==='\\')j++;else if(s[j]==='[')t=1;else if(s[j]===']')t=0;j++}o+=s.slice(i,j+1);i=j+1;continue}
   if(c==="'"||c==='"'||c==='`')q=c;o+=c;i++}return o};
 function chu(){let d=0;for(const f of fs.readdirSync(SRC).sort())if(/\.(js|html)$/.test(f)){const s=boChuThich(fs.readFileSync(path.join(SRC,f),'utf8'));s.split('\n').forEach((l,i)=>{d++;for(const m of l.matchAll(/(?<![\w$])(rar|RAR|DA_RAR|hiem|HIEM|doHiem)(?![\w$])/g))T('mã còn độ hiếm',0,f+':'+(i+1)+' '+l.slice(Math.max(0,m.index-40),m.index+40));
-   const l0=l.normalize('NFC').replace(new RegExp(BAO.source,'giu'),'');for(const [ten,r] of CAM){if(ten==='tiếng Anh'||!r.test(l0))continue;const k=l0,j=k.search(r),t=k.slice(Math.max(0,j-60),j+50);if(ten==='Thường'&&/QUAL/.test(k)){ghi(duocPhep,'QUAL trong mã',f+':'+(i+1));continue}if(ten==='hiếm'&&/, hiếm nhất/.test(t)){ghi(luuY,'quà quê vẫn dùng chữ hiếm: '+t.trim().slice(0,110),f+':'+(i+1));continue}T('chữ "'+ten+'" trong mã',0,f+':'+(i+1)+' …'+t+'…')}})}
+   const l0=l.normalize('NFC').replace(new RegExp(BAO.source,'giu'),'');for(const [ten,r] of CAM){if(ten==='tiếng Anh'||!r.test(l0))continue;const k=l0,j=k.search(r),t=k.slice(Math.max(0,j-60),j+50);if(ten==='Thường'&&/QUAL|thuong\s*:\s*\{|Võ khắc Thường|vô hiệu với Thường/.test(k)){ghi(duocPhep,'QUAL hoặc hệ Thường trong mã',f+':'+(i+1));continue}if(ten==='hiếm'&&/, hiếm nhất/.test(t)){ghi(luuY,'quà quê vẫn dùng chữ hiếm: '+t.trim().slice(0,110),f+':'+(i+1));continue}T('chữ "'+ten+'" trong mã',0,f+':'+(i+1)+' …'+t+'…')}})}
  T('có mã để quét',d>800,d);console.log('chuỗi trong mã:',d,'dòng')}
 // ---- 2. luật: con nào cũng như con nào ----
 function luat(){const e=env({w:800,h:360,dpr:.5,nhe:1,seed:5}),X=e.X,A=k=>X.lay(k),{SP_IDS,SPECIES}=X,THUONG=SP_IDS.filter(i=>!SPECIES[i].mot),[tronAi,tronBa,tronXac,tronBuoc,tronChay,raO,doiNhGia,evoCost,canhOf,expNeed,statsOf,diemSt,DIEM_ST,GIA_LON,LV_CAP,EVO_LV,settleTron,doiNhanh]=['tronAi','tronBa','tronXac','tronBuoc','tronChay','raO','doiNhGia','evoCost','canhOf','expNeed','statsOf','diemSt','DIEM_ST','GIA_LON','LV_CAP','EVO_LV','settleTron','doiNhanh'].map(A);const r=X.rngFrom(11);

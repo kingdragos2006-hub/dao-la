@@ -33,30 +33,106 @@ function mat(id, evo, x, y, z, o = {}) { rr(x, y, z, z, z * .26, o.toi ? '#b9c4b
 // ---- hộp thoại ----
 function sheet(w, h, title, body) { return { w, h, title, body, draw(dt) { const k = this.k; G.fillStyle = `rgba(8,18,24,${.66 * clamp(k, 0, 1)})`; G.fillRect(0, 0, W, H); zones = []; scrollers = []; const w0 = Math.min(this.w, W - 16), h0 = Math.min(typeof this.h === 'function' ? this.h(w0) : this.h, H - 12), x = (W - w0) / 2, y = (H - h0) / 2 + (1 - k) * 40; zone('mbg', 0, 0, W, H, this.lock ? null : closeModal, { snd: 0 }); panel(x, y, w0, h0, { r: 18 }); zone('mbd', x, y, w0, h0, null); if (this.title) tx(this.title, x + 18, y + 26, 21, RED, { f: 'd', max: w0 - 76 }); if (!this.lock) ibtn('mx', x + w0 - 42, y + 9, 32, 'x', closeModal, '#7b6a5c'); this.body(x, y, w0, h0, dt); } }; }
 function ask(t, s, yes, fn, o = {}) { const m = sheet(420, w => 116 + lines(s, w - 40, 15).length * 20.7, t, (x, y, w, h) => { para(s, x + 20, y + 48, w - 40, 15); btn('no', x + 16, y + h - 58, (w - 42) / 2, 46, o.no || 'Thôi', () => { closeModal(); if (o.onNo) o.onNo(); }, { c: '#7b6a5c' }); btn('yes', x + 26 + (w - 42) / 2, y + h - 58, (w - 42) / 2, 46, yes, () => { closeModal(); fn(); }, { c: o.c || RED }); }); m.lock = o.lock; openModal(m); }
-function wheel(cx, cy, r, hi) { // vòng khắc
-  RING.forEach((e, i) => { const a = -1.571 + i * Math.PI / 3, b = a + Math.PI / 3, k = .23, am = b - k * 1.5; G.strokeStyle = hi === e ? RED : '#8a7460'; G.fillStyle = G.strokeStyle; G.lineWidth = hi === e ? 6 : 4.5; G.lineCap = 'round'; G.beginPath(); G.arc(cx, cy, r, a + k * 1.45, am); G.stroke(); const x = cx + Math.cos(am + .05) * r, y = cy + Math.sin(am + .05) * r; G.save(); G.translate(x, y); G.rotate(am + 1.571 + .08); G.beginPath(); G.moveTo(7, 0); G.lineTo(-6, -8); G.lineTo(-6, 8); G.fill(); G.restore(); });
-  RING.forEach((e, i) => { const a = -1.571 + i * Math.PI / 3, x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r, s = r * .5; rr(x - s / 2, y - s / 2, s, s, s * .3, EL[e].l, INK, 2.5); ico(G, e, x - s * .4, y - s * .4, s * .8); goi(x - s * .7, y - s * .7, s * 1.4, s * 1.4, 'Hệ ' + EL[e].ten, EL[e].vi, e); });
+// ===== Bảng khắc hệ 18 hệ (không nhồi lưới 18x18 lên điện thoại): chạm một hệ xem khắc, bị khắc, kháng, vô hiệu =====
+function veBangHe(x, y, w, h, st) {
+  const co = new Set(heCo()), sel = BANG_HE[st.sel] ? st.sel : 'lua', E = EL[sel], zN = chuMin(12.2);
+  const cot = w < 520 ? 2 : 3, lw = clamp(Math.round(w * (w < 620 ? .42 : .44)), 200, 342), rx = x + lw + 10, rw = w - lw - 10;
+  // cột trái: 18 ô hệ gọn (hệ chưa có thú hiện mờ), cuộn mượt nếu màn thấp
+  const gp = 5, cw = (lw - 10 - gp * (cot - 1)) / cot, rh = clamp(Math.floor((h - 8 - gp * (Math.ceil(HE_IDS.length / cot) - 1)) / Math.ceil(HE_IDS.length / cot)), 38, 46), iz = Math.min(24, rh - 12);
+  const fullL = Math.ceil(HE_IDS.length / cot) * (rh + gp) + 4;
+  scrollBox(st.scL, x, y, lw, h, fullL, () => {
+    HE_IDS.forEach((e, i) => {
+      const X = x + 3 + (i % cot) * (cw + gp), Y = y + 3 + (i / cot | 0) * (rh + gp), on = sel === e, ok = co.has(e), ee = EL[e];
+      G.save(); if (!ok && !on) G.globalAlpha *= .52;
+      rr(X, Y, cw, rh, 10, on ? ee.l : ok ? '#f7ecd1' : '#ddd5c2', on ? GOLD : ok ? INK : '#8e8270', on ? 3.5 : 2);
+      ico(G, e, X + 5, Y + (rh - iz) / 2, iz);
+      tx(ee.ten, X + 9 + iz, Y + rh / 2, zN, on ? ee.d : INK, { max: cw - iz - 13 });
+      G.restore();
+      zone('bh_' + e, X - 1, Y - 1, cw + 2, rh + 2, () => { st.sel = e; st.scR.y = 0; say('Hệ ' + ee.ten + '. ' + ee.vi); }, { snd: 'lat', ten: 'Hệ ' + ee.ten, cau: ee.vi + (ok ? '' : ' (chưa có thú)'), ic: e });
+    });
+  });
+  // cột phải: chi tiết hệ đang chọn
+  rr(rx, y, rw, h, 12, '#fff6dd', INK, 2.5);
+  const coSel = co.has(sel), hz = 40;
+  rr(rx + 8, y + 5, 30, 30, 15, E.d, INK, 2.2); ico(G, sel, rx + 11.5, y + 8.5, 23);
+  const nThu = coSel ? SP_IDS.filter(id => SPECIES[id].el === sel || SPECIES[id].el2 === sel).length : 0;
+  const tagT = coSel ? nThu + ' thú' : 'Chưa có thú', tagW = tw_(tagT, zN) + 14;
+  rr(rx + rw - tagW - 8, y + 9, tagW, 22, 11, coSel ? '#dcebc4' : '#e0d6c2', coSel ? '#57a84c' : '#9c8f78', 1.6);
+  tx(tagT, rx + rw - tagW / 2 - 8, y + 20, zN, coSel ? '#23563f' : '#6b5d52', { al: 'center' });
+  tx('Hệ ' + E.ten, rx + 45, y + 20, 17.5, E.d, { f: 'd', max: rw - 60 - tagW });
+  G.fillStyle = 'rgba(42,24,32,.14)'; G.fillRect(rx + 10, y + hz, rw - 20, 1.5);
+  const danhKhac = BANG_HE[sel].khac;
+  const biKhac = HE_IDS.filter(a => el1(a, sel) > 1);
+  const doKhang = HE_IDS.filter(a => { const m = el1(a, sel); return m < 1 && m > 0; });
+  const danhKhang = BANG_HE[sel].khang;
+  const mienVo = HE_IDS.filter(a => el1(a, sel) === 0);
+  const danhVo = BANG_HE[sel].vo;
+  const muc = (tieu, mau, ds, rong, q, idP) => {
+    tx(tieu, rx + 11, q + 8, zN, mau, { max: rw - 22 }); q += 17.5;
+    if (!ds.length) { tx(rong, rx + 15, q + 8, zN, '#7b6a5c', { f: 'b' }); return q + 19; }
+    let X = rx + 11; const ch = 23.5, ic = 15;
+    for (const e of ds) {
+      const ee = EL[e], ok = co.has(e), pw = Math.ceil(ic + 13 + tw_(ee.ten, zN));
+      if (X > rx + 11 && X + pw > rx + rw - 13) { X = rx + 11; q += ch + 3.5; }
+      G.save(); if (!ok) G.globalAlpha *= .56;
+      rr(X, q, pw, ch, 8.5, ee.l, ok ? INK : '#8e8270', ok ? 1.8 : 1.4);
+      ico(G, e, X + 4, q + (ch - ic) / 2, ic);
+      tx(ee.ten, X + ic + 6.5, q + ch / 2, zN, ee.d);
+      G.restore();
+      zone(idP + e, X - 1, q - 1, pw + 2, ch + 2, () => { st.sel = e; st.scR.y = 0; }, { snd: 'lat', ten: 'Hệ ' + ee.ten, cau: ee.vi + (ok ? '' : ' (chưa có thú)'), ic: e });
+      X += pw + 4.5;
+    }
+    return q + ch + 5.5;
+  };
+  scrollBox(st.scR, rx + 2, y + hz + 3, rw - 6, h - hz - 7, st.full || 240, () => {
+    let q = y + hz + 5;
+    q = muc('Đánh khắc (×1,25):', '#2d6b4f', danhKhac, 'Không khắc hệ nào', q, 'bh1_');
+    q = muc('Bị khắc (×1,25):', '#b0331f', biKhac, 'Không bị hệ nào khắc', q, 'bh2_');
+    q = muc('Kháng khi đỡ (×0,8):', '#245a70', doKhang, 'Không kháng hệ nào', q, 'bh3_');
+    q = muc('Đánh bị kháng (×0,8):', '#6d5748', danhKhang, 'Không bị hệ nào kháng', q, 'bh4_');
+    if (mienVo.length || danhVo.length) {
+      if (mienVo.length) q = muc('Miễn nhiễm khi đỡ (×0):', '#6e2c4a', mienVo, '', q, 'bh5_');
+      if (danhVo.length) q = muc('Đánh vô hiệu (×0):', '#6e2c4a', danhVo, '', q, 'bh6_');
+    } else {
+      tx('Vô hiệu (×0):', rx + 11, q + 8, zN, '#6e2c4a'); tx('Không có', rx + 11 + tw_('Vô hiệu (×0): ', zN), q + 8, zN, '#7b6a5c', { f: 'b' }); q += 19;
+    }
+    const lu = 'Song hệ khi đỡ: khắc cả 2 hệ ×2, kháng cả 2 hệ ×0,5, 1 khắc 1 kháng ×1, chỉ cần 1 hệ vô hiệu là ×0. Đòn không hệ (ô 1) luôn ×1.';
+    const lh = lines(lu, rw - 32, zN, 'b').length * (zN * 1.32) + 10;
+    rr(rx + 10, q + 2, rw - 20, lh, 9, '#ecdcb8', '#c9b07c', 1.5);
+    para(lu, rx + 16, q + 7, rw - 32, zN, '#4b3a3c', { lh: zN * 1.32 });
+    q += lh + 8;
+    st.full = q - (y + hz + 3);
+  });
+  if (st.scR.max > 0) { const vh = h - hz - 7, k = vh * vh / (vh + st.scR.max); rr(rx + rw - 7, y + hz + 3 + (vh - k) * st.scR.y / st.scR.max, 3.5, k, 2, 'rgba(90,60,40,.45)'); }
 }
-/* Cách chơi: bốn tab, mỗi dòng một hình một câu. Tab cuối là bảng nghĩa của mọi hình trong game, lấy thẳng từ BTG nên thêm hình là tự có */
+function bangHeSheet(chon) {
+  const st = { sel: BANG_HE[chon] ? chon : 'lua', scL: { y: 0 }, scR: { y: 0 }, full: 240 };
+  openModal(sheet(780, 520, 'Bảng khắc hệ (18 hệ)', (x, y, w, h) => {
+    veBangHe(x + 12, y + 48, w - 24, h - 58, st);
+  }));
+}
+/* Cách chơi: năm tab, có riêng tab Bảng khắc hệ 18 hệ. Tab cuối là bảng nghĩa của mọi hình trong game */
 const GIUP = () => [
   { id: 'gp0', k: 'danh', ten: 'Trận', d: [
     ['vd', 'Đánh theo từng vòng: mỗi vòng, con nào còn đứng cũng đi 1 lượt, Tốc càng cao càng đi trước.'], ['kn_', 'Chạm icon kỹ năng ở góc dưới phải để chọn ra đòn; nhấn giữ lên icon để xem mô tả chi tiết và loại kỹ năng. Bị động tự chạy, không cần bấm.'], ['khoa', `Kỹ năng ô 1 dùng tự do mỗi lượt; ô 2 mở ở cấp ${KN_MO[1]}, ô 3 mở ở cấp ${KN_MO[2]} và có số lượt chờ hồi sau khi dùng.`], ['no', `Đủ 100 nộ sẽ tung được chiêu cuối, dùng xong nộ về 0. Mỗi lần dùng kỹ năng khác được +${NO_DUNG} nộ, bị đánh trúng được +${NO_BI} nộ.`],
-    ['len', 'Mũi tên xanh trên ô kỹ năng là khắc hệ (đau ×1,5). Mũi tên xám là bị kháng (giảm còn 70%). Riêng đòn mở đầu (ô 1) không tính hệ.'], ['tui', 'Mỗi lượt được dùng 1 món quà quê mà không mất lượt đánh. Bảo vật làng tự nạp theo điều kiện riêng, đầy thì tự kích hoạt cho cả đội.'], ['dep', 'Trên sân 3D, kéo tay để xoay góc nhìn, chụm hai ngón để phóng to/thu nhỏ. Máy nóng có thể chuyển hình nhẹ hoặc tắt 3D trong Cài đặt.'], ['nk', 'Nhật ký trận ghi rõ từng đòn đánh, hiệu ứng và phép tính chi tiết để bạn dễ theo dõi.'],
+    ['len', 'Khắc hệ 18 hệ: khắc ×1,25 (song hệ khắc cả 2 là ×2), kháng ×0,8 (cả 2 là ×0,5), 1 khắc 1 kháng là ×1, vô hiệu là ×0 (0 sát thương và không gây hiệu ứng xấu). Đòn mở đầu (ô 1) không tính hệ nên luôn ×1.'], ['tui', 'Mỗi lượt được dùng 1 món quà quê mà không mất lượt đánh. Bảo vật làng tự nạp theo điều kiện riêng, đầy thì tự kích hoạt cho cả đội.'], ['dep', 'Trên sân 3D, kéo tay để xoay góc nhìn, chụm hai ngón để phóng to/thu nhỏ. Máy nóng có thể chuyển hình nhẹ hoặc tắt 3D trong Cài đặt.'], ['nk', 'Nhật ký trận ghi rõ từng đòn đánh, hiệu ứng và phép tính chi tiết để bạn dễ theo dõi.'],
     ['sat', 'Đòn dùng Công bị Giáp cản bớt, đòn dùng Phép bị Kháng cản bớt; sau đó mới nhân thêm khắc hệ, chí mạng (×1,5) và các hiệu ứng. Với trùm, sát thương theo % máu tính trên máu gốc.'], ['ngay', `Từ vòng ${HOT_ROUND} trở đi, mỗi vòng sát thương của mọi đòn tăng thêm 20% để trận nhanh kết thúc.`]] },
+  { id: 'gp4', k: 'len', ten: 'Khắc hệ' },
   { id: 'gp1', k: 'thu', ten: 'Nuôi thú', d: [
     ['can', `Mọi thú, mọi nhánh tiến hoá đều có đúng ${DIEM_ST} điểm chỉ số gốc (máu tính 5 đổi 1), nên con nào cũng mạnh ngang nhau, chỉ khác lối đánh.`], ['exp', 'Thắng hay thua trận đều có kinh nghiệm lên cấp; các con đang ở nhà vẫn nhận một nửa kinh nghiệm.'], ['lon', `Đạt cấp ${EVO_LV} và có ${GIA_LON} hổ phách sẽ tiến hoá (chỉ số tăng ${Math.round((EVO_MUL - 1) * 100)}%). Bạn được chọn 1 trong 2 nhánh với bị động và chiêu cuối khác nhau, sau này vẫn đổi nhánh được.`], ['duyen', 'Duyên đôi: chỉ cần sở hữu đủ 2 con trong cặp (ngồi nhà cũng tính), cả 2 con đó lập tức được cộng sức mạnh. Cả 2 cùng nâng cấp/thân mật/tiến hoá sẽ tăng bậc duyên.'], ['hoi3', 'Hội thú: sở hữu càng nhiều con trong cùng hội (ngồi nhà cũng tính) thì mọi thành viên trong hội càng mạnh thêm.'], ['vung', 'Đồng hương: sở hữu đủ số thú cùng quê thì riêng những con quê vùng đó nhận thêm hiệu ứng đặc biệt khi vào trận.'],
     ['than', 'Thân mật tăng lên khi đi trận, chơi Trốn Tìm hoặc cho ăn quà quê (chạm hoặc kéo thả quà vào mặt thú; trúng món mê tăng gấp đôi).'], ['xep', 'Đội hình có 3 chỗ đứng (trái, giữa, phải): có thể kéo thả trực tiếp thú, đồ và quà quê để xếp đội hình nhanh. Hiện tại chỗ đứng chưa ảnh hưởng tới kết quả trận.'], ['do', 'Mỗi thú đeo 3 món (Vòng, Áo, Guốc), đủ 2 hoặc 3 món cùng bộ có thêm sức mạnh. Rèn mỗi 3 cấp (+3, +6, +9, +12) sẽ thêm hoặc tăng dòng phụ; từ +7 cần đá mài. Ghép 3 món cùng bậc để lên bậc cao hơn.']] },
   { id: 'gp2', k: 'dat_', ten: 'Khắp đảo', d: [
     ['tron', `Chế độ bắt thú gồm 3 bước: úp mặt đếm (hé lá nhìn trộm lúc con canh nhắm mắt), nghe tiếng kêu đi tìm, rồi bấm dấu guốc chạy đua về gốc đa (${AREAS.map((A, i) => A.ten + ' ' + tronBuoc(i)).join(', ')} bước). Úp trúng con đã có sẽ đổi thành hổ phách.`], ['loa', 'Khi chơi Trốn Tìm nên bật tiếng: âm thanh kêu lệch trái hay phải giúp bạn đoán đúng vị trí con thú đang nấp.'], ['cau', `Có ${DO_IDS.length} thú câu đố (xem trong mục Thú). Thắng 1 trận đáp ứng đúng điều kiện câu đố thì nó sẽ chịu ra đấu; thắng nó là về đội.`], ['dem', 'Hạ trùm của vùng nào thì mở Đảo Đêm vùng đó: mỗi ải có 1 luật riêng, giới hạn cấp/đồ của đội và có 3 ấn son để chinh phục.'], ['da', `Qua ải ${DA_MO} sẽ mở Cây Đa leo cành vô hạn. Mỗi cành có một kiểu thời tiết làm thay đổi sức mạnh các hệ, thua không mất gì.`], ['chua', 'Thú, đồ hay bảo vật chưa sở hữu đều có thể bấm xem trước đầy đủ chỉ số và chỗ kiếm ngay trong mục của nó.']] },
   { id: 'gp3', k: 'chu', ten: 'Nghĩa của hình' }];
-const NGHIA = { ten: ['Chỉ số', 'Trong trận', 'Đánh ai', 'Đồ và quà', 'Trên đảo'], l: [['cap', 'exp', 'lon', 'mau', 'cong', 'phep', 'giap', 'khang', 'toc', 'chi', 'can', 'luc', 'than'], ['no', 'khien', 'hoi', 'hut', 'sat', 'nhe', 'ket', 'xuyen', 'pha', 'sach', 'xau', 'guc', 'cuoi', 'dau', 'set', 'net', 'vd', 'luot', 'len', 'xuong', 'vohe', ...Object.keys(FX).map(f => 'f_' + f)], ['dich', 'dich2', 'dich3', 'ngau', 'minh', 'ban', 'ban3', 'yeu'], ['xu', 'ho', 'la', 'mai', 'tui', 'd_vong', 'd_ao', 'd_guoc', 'bua', 'doi', 'ghep', 'ban_', 'tot', 'dongm', 'dongt'], ['tron', 'da', 'duyen', 'hoi3', 'vung', 'v0', 'v1', 'v2', 'dem', 'trum', 'cau', 'son', 'xx', 'mat', 're', 'keu']] };
-function help() {
-  const T = GIUP(), sc = T.map(() => ({ y: 0 })); let cur = 0;
+const NGHIA = { ten: ['Chỉ số', 'Trong trận', 'Đánh ai', 'Đồ và quà', 'Trên đảo'], l: [['cap', 'exp', 'lon', 'mau', 'cong', 'phep', 'giap', 'khang', 'toc', 'chi', 'can', 'luc', 'than'], ['no', 'khien', 'hoi', 'hut', 'sat', 'nhe', 'ket', 'xuyen', 'pha', 'sach', 'xau', 'guc', 'cuoi', 'dau', 'set', 'net', 'vd', 'luot', 'len', 'xuong', 'vohieu', 'vohe', ...Object.keys(FX).map(f => 'f_' + f)], ['dich', 'dich2', 'dich3', 'ngau', 'minh', 'ban', 'ban3', 'yeu'], ['xu', 'ho', 'la', 'mai', 'tui', 'd_vong', 'd_ao', 'd_guoc', 'bua', 'doi', 'ghep', 'ban_', 'tot', 'dongm', 'dongt'], ['tron', 'da', 'duyen', 'hoi3', 'vung', 'v0', 'v1', 'v2', 'dem', 'trum', 'cau', 'son', 'xx', 'mat', 're', 'keu']] };
+function help(tab = 0, chonHe = 'lua') {
+  const T = GIUP(), sc = T.map(() => ({ y: 0 })), bhSt = { sel: chonHe, scL: { y: 0 }, scR: { y: 0 }, full: 240 }; let cur = tab;
   openModal(sheet(780, 560, '', (x, y, w, h) => {
     hangTab(x + 14, y + 10, T.map((t, i) => ({ id: t.id, k: t.k, ten: t.ten, on: i === cur, fn: () => { cur = i; } })), { h: 38, max: w - 76 });
-    const Y = y + 60, hh = h - 70, m = sc[cur], vong = cur === 0, cw = w - (vong ? 226 : 36);
-    if (cur < 3) {
-      if (vong) { const r = Math.min(76, hh / 2 - 26); wheel(x + w - 104, Y + hh / 2, r); }
+    const Y = y + 58, hh = h - 68, m = sc[cur];
+    if (cur === 1) { veBangHe(x + 12, Y, w - 24, hh, bhSt); return; }
+    if (cur !== 4) {
+      const cw = w - 36;
       scrollBox(m, x + 6, Y, cw + 18, hh, m.full || 900, () => { let q = Y + 2; for (const [k, t] of T[cur].d) { const n = Math.max(36, para(t, x + 62, q + 3, cw - 56, 14.5) + 6); rr(x + 16, q, 36, 36, 10, '#ecdcb8', INK, 2); veHinh(G, k, x + 20, q + 4, 28, INK); q += n + 8; } m.full = q - Y + 8; });
     } else scrollBox(m, x + 6, Y, w - 14, hh, m.full || 900, () => {
       const n = Math.max(2, Math.floor((w - 40) / 176)), o = (w - 40) / n; let q = Y;

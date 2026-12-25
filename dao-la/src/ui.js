@@ -133,7 +133,7 @@ let dungMs = 0, dungLuc = -1e9, chopS = null;
 function dungHinh(ms) { if (!ms || now - dungLuc < 260) return; dungLuc = now; dungMs = ms / Math.sqrt(Math.max(1, TS)); nudge(ms + 200); }
 function chop(a, c) { if (!a || calm() || chopS && now - chopS.t0 < 420) return; chopS = { a, c, t0: now, t: 0 }; nudge(320); }
 // mức lực của một đòn: 0 thường, 1 khắc hệ hay mất nhiều máu, 2 chí mạng hoặc hạ gục, 3 chiêu cuối. e: sự kiện 'hit' của luật trận, k: khoá kỹ năng
-function lucDon(e, k) { const p = (e.real || 0) / e.v.max; if (!e.real && e.sh) return Math.min(1, e.big ? 1 : 0); return KN[k] && KN[k].ult ? p < .08 ? 2 : 3 : e.crit || e.hp <= 0 ? 2 : e.mul > 1 || p >= .3 ? 1 : 0; }
+function lucDon(e, k) { if (e.mul === 0) return 0; const p = (e.real || 0) / e.v.max; if (!e.real && e.sh) return Math.min(1, e.big ? 1 : 0); return KN[k] && KN[k].ult ? p < .08 ? 2 : 3 : e.crit || e.hp <= 0 ? 2 : e.mul > 1 || p >= .3 ? 1 : 0; }
 // lớp sáng phủ cả màn, tắt trong 1/5 giây
 function veChop(dt, x = 0, y = 0, w = W, h = H) { const c = chopS; if (!c) return; c.t += dt; const k = c.t / 210; if (k >= 1) { chopS = null; return; } G.save(); G.globalAlpha = c.a * (1 - k) * (1 - k); G.fillStyle = c.c || '#fff8e4'; G.fillRect(x, y, w, h); G.restore(); }
 function stepAnims(dt) { let real = dt; if (dungMs > 0) { const n = Math.min(dungMs, dt); dungMs -= n; dt -= n; } const list = anims; anims = []; for (const a of list) { a.t += a.real ? real : dt * TS; const k = Math.min(1, a.t / a.d); if (a.f) a.f(a.e(k)); if (k < 1) anims.push(a); else a.res(); } }
@@ -144,7 +144,12 @@ function burst(x, y, n, o = {}) { if (calm()) n = Math.ceil(n / 3); for (let i =
 const ring = (x, y, c, r = 60, lw = 8) => { parts.push({ x, y, vx: 0, vy: 0, g: 0, t: 0, life: 380, s: r, c, k: 'ring', lw }); nudge(500); };
 const coH = s => String(s).includes('{'); // chữ có hình trong ngoặc nhọn, xem bt.js
 function float(x, y, s, c, size = 26, o = {}) { const rg = (t, z, f) => coH(t) ? bhW(t, z, f) : tw_(t, z, f), hw = Math.max(rg(s, size, 'd'), o.sub ? rg(o.sub, 16, 'x') : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
-const EC = { nuoc: ['#5fb4dc', '#d9f1f6', '#2f7fb8'], lua: ['#ee5a2c', '#fbd15c', '#f2992b'], co: ['#6db04c', '#c4e09a', '#3f7d36'], dat: ['#b87a48', '#e6c497', '#7d4a28'], dien: ['#f7c52e', '#fff7cf', '#e3a512'], gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], x: ['#f8ecd2', '#d9cdb8', '#fff'] };
+const EC = {
+  thuong: ['#c8bda9', '#f5efe2', '#9a9082'], lua: ['#ee5a2c', '#fbd15c', '#f2992b'], nuoc: ['#5fb4dc', '#d9f1f6', '#2f7fb8'], dien: ['#f7c52e', '#fff7cf', '#e3a512'], co: ['#6db04c', '#c4e09a', '#3f7d36'], bang: ['#78d8f0', '#eefcff', '#3d9dc0'],
+  vo: ['#e25a48', '#ffd2c2', '#a32f24'], doc: ['#a65cc4', '#d9f574', '#6b2c88'], dat: ['#b87a48', '#e6c497', '#7d4a28'], gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], tri: ['#e66ca2', '#ffe6f2', '#a83369'], bo: ['#9ec03e', '#e8f5b8', '#627d1c'],
+  da: ['#b8a472', '#efe5c6', '#7d6b42'], via: ['#7c6ec4', '#d8d0ff', '#473a8a'], rong: ['#5a76db', '#ffe07a', '#2f4496'], dem: ['#5d5472', '#c8b8eb', '#2a243a'], sat: ['#93a9ba', '#eef5fa', '#556a7a'], tien: ['#f29bc2', '#fff2b8', '#b84f80'],
+  x: ['#f8ecd2', '#d9cdb8', '#fff'],
+};
 function drawParts(dt) {
   if (dungMs > 0) dt *= .12;  const s = dt / 1000 * Math.max(1, TS);
   parts = parts.filter(p => (p.t += dt * Math.max(1, TS)) < p.life);

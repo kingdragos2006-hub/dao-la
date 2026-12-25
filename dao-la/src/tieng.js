@@ -226,7 +226,7 @@ const TG = {
       if (ky && KY_SOM.has(e.c)) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.06), tre: d.ult ? .12 : .04, uu: 1 }); }
       return;
     }
-    const cong = d.k === 'c'; this.f('tu_' + u.el, u, { den, v: d.ult ? 1.22 : d.n ? .74 : cong ? .82 : 1.0 });
+    const cong = d.k === 'c', el = TiengThu.TEP[u.el] ? u.el : 'dat'; this.f('tu_' + el, u, { den, v: d.ult ? 1.22 : d.n ? .74 : cong ? .82 : 1.0 });
     if (cong) this.f(d.ult ? 'vut_to' : 'vut', u, { pan: this.ben(u) * .35, den: den - .015 });
     if (ky && KY_SOM.has(e.c)) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.05), tre: Math.max(.02, den * .32), uu: !!d.ult }); }
   },
@@ -244,7 +244,9 @@ const TG = {
   },
   // đòn trúng: thường, nặng (chí mạng), chiêu cuối. Vừa giữ lực hệ + độ vang, vừa chừa khoảng thoáng cho tiếng riêng của chiêu bật rõ; đòn nhiều nhát cho tiếng riêng nảy nhịp theo
   trung(e) {
-    const L = this.L, n = L ? L.n++ : 0, v = e.v, d = L && L.d || {}, el = e.el || 'x', chan = !e.real && e.sh, cuoi = d.ult && !n && el !== 'x', coKy = !!(L && L.ky), k = (e.mul < 1 ? .72 : 1) * (n ? .76 : 1) * (chan ? .52 : 1), o = { den: 0, v: k * (coKy && !cuoi ? .88 : 1), nhanh: (e.mul < 1 ? .87 : 1) * (1 + .045 * Math.min(4, n)) };
+    const L = this.L, n = L ? L.n++ : 0, v = e.v, d = L && L.d || {};
+    if (e.mul === 0) { this.f('khong', v, { den: 0, v: .85 }); if (n === 0) this.dau(L, v); return; }
+    const el0 = e.el || 'x', el = el0 === 'x' || TiengThu.TEP[el0] ? el0 : 'x', chan = !e.real && e.sh, cuoi = d.ult && !n && el !== 'x', coKy = !!(L && L.ky), k = (e.mul < 1 ? .72 : 1) * (n ? .76 : 1) * (chan ? .52 : 1), o = { den: 0, v: k * (coKy && !cuoi ? .88 : 1), nhanh: (e.mul < 1 ? .87 : 1) * (1 + .045 * Math.min(4, n)) };
     if (chan) this.f('do', v, { uu: 1, v: n ? .85 : 1.05 });
     if (cuoi) {
       Am.nho(.18, 1.35, .014, .36);

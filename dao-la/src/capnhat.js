@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-0-he-thong-18-he',
+    ngay: '26/12/2026',
+    ten: 'v2.0 — Hệ thống 18 hệ & Song hệ',
+    ic: 'i_len',
+    muc: [
+      'Mở rộng từ vòng 6 hệ sang bảng khắc chế đầy đủ 18 hệ (51 cặp khắc, 61 cặp kháng, 8 cặp vô hiệu) kèm màu sắc và 12 biểu tượng mới tự vẽ riêng cho Đảo Lá.',
+      'Hỗ trợ thú song hệ (hệ chính và hệ phụ): khi đánh tính theo hệ chính, khi đỡ tính cả hai hệ — khắc ×1,25 (khắc cả 2 là ×2), kháng ×0,8 (cả 2 là ×0,5), 1 khắc 1 kháng là ×1, chỉ cần 1 hệ vô hiệu là ×0.',
+      'Đòn vô hiệu (×0) gây đúng 0 sát thương và không gây hiệu ứng xấu; đòn mở đầu không tính hệ (ô 1) vẫn trúng bình thường; máy tự đánh đã biết tránh đòn ×0.',
+      'Thêm màn Bảng khắc hệ 18 hệ gọn cho điện thoại (mở từ mục Thú, Cách chơi hoặc chạm vào biểu tượng hệ trên thẻ thú), hiển thị rõ khắc, bị khắc, kháng, vô hiệu; 12 hệ chưa có thú được ẩn khỏi bộ lọc/bắt thú và hiện mờ trong bảng.',
+      'Thẻ chi tiết và hồ sơ thú nay ghi rõ thú bị khắc, kháng và vô hiệu những hệ nào.',
+    ],
+  },
+  {
     ma: '2026-12-26-the-bai-thu-tien-hoa',
     ngay: '26/12/2026',
     ten: 'Thẻ bài thú tiến hoá tràn viền và hiệu ứng động',

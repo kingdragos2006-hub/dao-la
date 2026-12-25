@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');
 const S=path.join(__dirname,'../src/');
 const ctx={console,Math};vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(S+'data.js','utf8')+fs.readFileSync(S+'data2.js','utf8')+fs.readFileSync(S+'data3.js','utf8')+fs.readFileSync(S+'skills.js','utf8')+fs.readFileSync(S+'engine.js','utf8')+`;this.X={DUYEN,QUA,BAU,VUNG,SPECIES,SP_IDS,KN,NET,netK,knOf,dongKN,moTa,DEM,HOI,LUAT,SETS,STAGES,Battle,rngFrom,RING,EL,statsOf,powerOf,elMul,expNeed,FX,r2}`,ctx);
+vm.runInContext(fs.readFileSync(S+'data.js','utf8')+fs.readFileSync(S+'data2.js','utf8')+fs.readFileSync(S+'data3.js','utf8')+fs.readFileSync(S+'skills.js','utf8')+fs.readFileSync(S+'engine.js','utf8')+`;this.X={DUYEN,QUA,BAU,VUNG,SPECIES,SP_IDS,KN,NET,netK,knOf,dongKN,moTa,DEM,HOI,LUAT,SETS,STAGES,Battle,rngFrom,BANG_HE,HE_IDS,HE_CO,heCo,heThu,heChong,EL,statsOf,powerOf,el1,elMul,expNeed,FX,r2}`,ctx);
 module.exports=ctx.X;
 const {SP_IDS,SPECIES,Battle,rngFrom,STAGES}=ctx.X;
 function fight(A,B,seed,nA=0,nB=0){const b=new Battle([A,B],rngFrom(seed));let n=0;while(b.next()){b.auto(b.cur.side?nB:nA);b.take();if(++n>600)return{w:0,r:b.round}}return{w:b.over,r:b.round,b}}

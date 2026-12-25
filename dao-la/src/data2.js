@@ -40,6 +40,7 @@ Object.assign(SPECIES, {
 });
 SP_IDS.push('gieng', 'phich', 'rom', 'voi', 'tivi', 'phoi');
 const DO_IDS = SP_IDS.filter(i => SPECIES[i].mot);
+const HE_CO = heCo();
 // Câu đố tự đặt. xet: xem nhật ký một trận thắng (tk) để biết đã giải chưa
 const CAU_DO = {
   gieng: { manh: 1.42, hpm: 2.65, do: 'Miệng tròn mà chẳng nói năng, ngày soi mây trắng, đêm rằm ngậm trăng.', goi: 'Nó thích lúc nào cũng đầy tới miệng. Thắng một trận khi có ít nhất 2 con trong đội đang đầy 100 nộ.', xet: t => t.day >= 2 },
@@ -70,7 +71,7 @@ const MEO_DEM = [
   'Nộ lên rất chậm nên hãy chọn thú có kỹ năng 2 và 3 mạnh. Địch có hai con Gió, đem hệ Điện khắc chế sẽ rất lợi.',
   'Hồi máu bị vô hiệu hoàn toàn. Hãy ưu tiên đội đánh nhanh hoặc chống chịu bằng khiên và Né.',
   'Đòn đánh cả 3 địch hoặc đánh ngẫu nhiên không bị Chắn đòn cản lại, hãy đem thú có các kỹ năng đó.',
-  'Cả sân đều bị Ướt nên đòn Điện đau thêm 30%, mà địch có hai con Điện. Đem hệ Đất vừa kháng Điện vừa đánh rất đau.',
+  'Cả sân đều bị Ướt nên đòn Điện đau thêm 30%, mà địch có hai con Điện. Đem hệ Đất vừa vô hiệu Điện vừa đánh rất đau.',
   'Dùng chiêu lớn sẽ tự bị Chậm. Hãy đánh bằng kỹ năng mở đầu và giữ chiêu mạnh cho lúc dứt điểm; địch nhiều Đất nên hệ Cỏ rất hợp.',
   'Ưu tiên thú đánh Phép và có chỉ số Kháng cao để vừa đánh đau vừa trụ lâu.',
   'Kỹ năng mở đầu rất yếu, hãy căn lượt hồi của kỹ năng 2 và 3, đồng thời mang thú khắc hệ địch.',

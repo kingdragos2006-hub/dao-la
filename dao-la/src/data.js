@@ -1,17 +1,81 @@
-// ===== Đảo Lá: dữ liệu (hệ, thẻ, thú, trang bị, ải) =====
-// Vòng khắc: mỗi hệ đánh đau hệ đứng ngay sau nó.
-const RING = ['nuoc', 'lua', 'co', 'dat', 'dien', 'gio'];
-const EL = {
-  nuoc: { ten: 'Nước', c: '#2f7fb8', d: '#174a73', l: '#a9d8ea', vi: 'Nước dập Lửa' },
-  lua:  { ten: 'Lửa',  c: '#dd4a2a', d: '#8c2415', l: '#f9c089', vi: 'Lửa đốt Cỏ' },
-  co:   { ten: 'Cỏ',   c: '#4a9a45', d: '#24592c', l: '#c4e09a', vi: 'Cỏ giữ Đất' },
-  dat:  { ten: 'Đất',  c: '#a86a3a', d: '#623a1f', l: '#e6c497', vi: 'Đất hút Điện' },
-  dien: { ten: 'Điện', c: '#e3a512', d: '#8a5a06', l: '#fbe58d', vi: 'Điện giật Gió' },
-  gio:  { ten: 'Gió',  c: '#4fa79b', d: '#236058', l: '#c9ece0', vi: 'Gió hong Nước' },
+// ===== Đảo Lá: dữ liệu (18 hệ, thẻ, thú, trang bị, ải) =====
+// Bảng 18 hệ đọc theo hệ ĐÁNH: khac ×1.25 (khắc cả 2 hệ ×2), khang ×0.8 (bị cả 2 hệ kháng ×0.5), 1 khắc 1 kháng ×1, chỉ cần 1 hệ vô hiệu là ×0.
+const BANG_HE = {
+  thuong: { ten: 'Thường', khac: [], khang: ['da', 'sat'], vo: ['via'] },
+  lua:    { ten: 'Lửa',    khac: ['co', 'bang', 'bo', 'sat'], khang: ['lua', 'nuoc', 'da', 'rong'], vo: [] },
+  nuoc:   { ten: 'Nước',   khac: ['lua', 'dat', 'da'], khang: ['nuoc', 'co', 'rong'], vo: [] },
+  dien:   { ten: 'Điện',   khac: ['nuoc', 'gio'], khang: ['dien', 'co', 'rong'], vo: ['dat'] },
+  co:     { ten: 'Cỏ',     khac: ['nuoc', 'dat', 'da'], khang: ['lua', 'co', 'doc', 'gio', 'bo', 'rong', 'sat'], vo: [] },
+  bang:   { ten: 'Băng',   khac: ['co', 'dat', 'gio', 'rong'], khang: ['lua', 'nuoc', 'bang', 'sat'], vo: [] },
+  vo:     { ten: 'Võ',     khac: ['thuong', 'bang', 'da', 'dem', 'sat'], khang: ['doc', 'gio', 'tri', 'bo', 'tien'], vo: ['via'] },
+  doc:    { ten: 'Độc',    khac: ['co', 'tien'], khang: ['doc', 'dat', 'da', 'via'], vo: ['sat'] },
+  dat:    { ten: 'Đất',    khac: ['lua', 'dien', 'doc', 'da', 'sat'], khang: ['co', 'bo'], vo: ['gio'] },
+  gio:    { ten: 'Gió',    khac: ['co', 'vo', 'bo'], khang: ['dien', 'da', 'sat'], vo: [] },
+  tri:    { ten: 'Trí',    khac: ['vo', 'doc'], khang: ['tri', 'sat'], vo: ['dem'] },
+  bo:     { ten: 'Bọ',     khac: ['co', 'tri', 'dem'], khang: ['lua', 'vo', 'doc', 'gio', 'via', 'sat', 'tien'], vo: [] },
+  da:     { ten: 'Đá',     khac: ['lua', 'bang', 'gio', 'bo'], khang: ['vo', 'dat', 'sat'], vo: [] },
+  via:    { ten: 'Vía',    khac: ['tri', 'via'], khang: ['dem'], vo: ['thuong'] },
+  rong:   { ten: 'Rồng',   khac: ['rong'], khang: ['sat'], vo: ['tien'] },
+  dem:    { ten: 'Đêm',    khac: ['tri', 'via'], khang: ['vo', 'dem', 'tien'], vo: [] },
+  sat:    { ten: 'Sắt',    khac: ['bang', 'da', 'tien'], khang: ['lua', 'nuoc', 'dien', 'sat'], vo: [] },
+  tien:   { ten: 'Tiên',   khac: ['vo', 'rong', 'dem'], khang: ['lua', 'doc', 'sat'], vo: [] },
 };
-const STRONG = 1.5, WEAK = 0.7;
-const beats = e => RING[(RING.indexOf(e) + 1) % 6];
-const elMul = (a, d) => !a ? 1 : beats(a) === d ? STRONG : beats(d) === a ? WEAK : 1;
+const HE_IDS = Object.keys(BANG_HE);
+const EL = {
+  thuong: { ten: 'Thường', c: '#9a9082', d: '#5b5247', l: '#e7dfd0', vi: 'Đánh đều mọi hệ, không đánh trúng Vía' },
+  lua:    { ten: 'Lửa',    c: '#dd4a2a', d: '#8c2415', l: '#f9c089', vi: 'Lửa khắc Cỏ, Băng, Bọ, Sắt' },
+  nuoc:   { ten: 'Nước',   c: '#2f7fb8', d: '#174a73', l: '#a9d8ea', vi: 'Nước khắc Lửa, Đất, Đá' },
+  dien:   { ten: 'Điện',   c: '#e3a512', d: '#8a5a06', l: '#fbe58d', vi: 'Điện khắc Nước, Gió; vô hiệu với Đất' },
+  co:     { ten: 'Cỏ',     c: '#4a9a45', d: '#24592c', l: '#c4e09a', vi: 'Cỏ khắc Nước, Đất, Đá' },
+  bang:   { ten: 'Băng',   c: '#54b7d6', d: '#236c88', l: '#cdeff8', vi: 'Băng khắc Cỏ, Đất, Gió, Rồng' },
+  vo:     { ten: 'Võ',     c: '#bf4337', d: '#73211b', l: '#f2b8ad', vi: 'Võ khắc Thường, Băng, Đá, Đêm, Sắt' },
+  doc:    { ten: 'Độc',    c: '#8e49a8', d: '#52226b', l: '#dfb9ef', vi: 'Độc khắc Cỏ, Tiên; vô hiệu với Sắt' },
+  dat:    { ten: 'Đất',    c: '#a86a3a', d: '#623a1f', l: '#e6c497', vi: 'Đất khắc Lửa, Điện, Độc, Đá, Sắt' },
+  gio:    { ten: 'Gió',    c: '#4fa79b', d: '#236058', l: '#c9ece0', vi: 'Gió khắc Cỏ, Võ, Bọ' },
+  tri:    { ten: 'Trí',    c: '#d6518a', d: '#852450', l: '#f7bfd6', vi: 'Trí khắc Võ, Độc; vô hiệu với Đêm' },
+  bo:     { ten: 'Bọ',     c: '#8da82e', d: '#4f6215', l: '#dce9a3', vi: 'Bọ khắc Cỏ, Trí, Đêm' },
+  da:     { ten: 'Đá',     c: '#9e8b5c', d: '#5d4f2f', l: '#e4d8b5', vi: 'Đá khắc Lửa, Băng, Gió, Bọ' },
+  via:    { ten: 'Vía',    c: '#6558a6', d: '#362c68', l: '#cbc4ef', vi: 'Vía khắc Trí, Vía; vô hiệu với Thường' },
+  rong:   { ten: 'Rồng',   c: '#4b63c4', d: '#26347a', l: '#bec9f5', vi: 'Rồng khắc Rồng; vô hiệu với Tiên' },
+  dem:    { ten: 'Đêm',    c: '#494258', d: '#241f30', l: '#c8c1d4', vi: 'Đêm khắc Trí, Vía' },
+  sat:    { ten: 'Sắt',    c: '#6f8596', d: '#3c4c59', l: '#cfdbe3', vi: 'Sắt khắc Băng, Đá, Tiên' },
+  tien:   { ten: 'Tiên',   c: '#de78a6', d: '#8f3861', l: '#fad0e3', vi: 'Tiên khắc Võ, Rồng, Đêm' },
+};
+const el1 = (a, d) => {
+  if (!a || !d || !BANG_HE[a]) return 1;
+  const b = BANG_HE[a];
+  return b.vo.includes(d) ? 0 : b.khac.includes(d) ? 1.25 : b.khang.includes(d) ? 0.8 : 1;
+};
+const elMul = (a, d1, d2) => {
+  if (!a || !d1) return 1;
+  const m1 = el1(a, d1), m2 = d2 && d2 !== d1 ? el1(a, d2) : 1;
+  if (m1 === 0 || m2 === 0) return 0;
+  const k = (m1 > 1 ? 1 : 0) + (m2 > 1 ? 1 : 0), g = (m1 < 1 ? 1 : 0) + (m2 < 1 ? 1 : 0);
+  if (k === 2) return 2;
+  if (g === 2) return 0.5;
+  if (k === 1 && g === 1) return 1;
+  return k ? 1.25 : g ? 0.8 : 1;
+};
+const HE_UU = ['nuoc', 'lua', 'co', 'dat', 'dien', 'gio'];
+const heCo = () => {
+  const s = new Set();
+  for (const id in SPECIES) { const sp = SPECIES[id]; if (sp.el) s.add(sp.el); if (sp.el2) s.add(sp.el2); }
+  return [...HE_UU.filter(e => s.has(e)), ...HE_IDS.filter(e => s.has(e) && !HE_UU.includes(e))];
+};
+const heThu = (d1, d2, ds = HE_IDS) => {
+  const o = { khac2: [], khac: [], khang: [], khang2: [], vo: [] };
+  for (const a of ds) {
+    const m = elMul(a, d1, d2);
+    if (m === 0) o.vo.push(a);
+    else if (m >= 2) o.khac2.push(a);
+    else if (m > 1) o.khac.push(a);
+    else if (m <= 0.5) o.khang2.push(a);
+    else if (m < 1) o.khang.push(a);
+  }
+  return o;
+};
+const heChong = (d1, d2) => heCo().filter(a => elMul(a, d1, d2) > 1).sort((a, b) => elMul(b, d1, d2) - elMul(a, d1, d2));
+const heBT = e => 'he_' + e;
 
 // Hiệu ứng
 const FX = {

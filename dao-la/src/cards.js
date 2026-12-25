@@ -110,6 +110,14 @@ function veTranVien(g, el, evo, mot, w, h, bac) {
       g.fillStyle = '#9cf0dc'; g.fill(); g.lineWidth = 1.8; g.strokeStyle = INK; g.stroke();
       g.restore();
     }
+  } else {
+    // cánh hoa văn dự phòng theo màu hệ cho 12 hệ mới
+    for (const s of [-1, 1]) {
+      g.save(); g.translate(s < 0 ? 0 : w, h * .44); g.scale(s * k, k);
+      g.beginPath(); g.moveTo(w * .03, -w * .11); g.quadraticCurveTo(-w * .13, -w * .02, -w * .09, w * .11); g.lineTo(w * .03, w * .06); g.closePath();
+      g.fillStyle = E.l; g.fill(); g.lineWidth = 1.8; g.strokeStyle = INK; g.stroke();
+      g.restore();
+    }
   }
   g.restore();
 }
@@ -325,6 +333,10 @@ function veHieuUngThe(x, y, w, h, u, bac, pha, t, sau) {
         const px = x - w * .12 + u0 * w * 1.24, py = y + h * (.14 + (i * .17) % .68) + Math.sin(t * 3 + i) * w * .04;
         G.strokeStyle = `rgba(235,255,248,${a * .7})`; G.lineWidth = Math.max(1.4, w * .022); G.lineCap = 'round';
         G.beginPath(); G.moveTo(px - w * .1, py); G.quadraticCurveTo(px, py - w * .04, px + w * .1, py); G.stroke();
+      } else {
+        // hạt sáng theo màu hệ cho 12 hệ mới
+        const px = x + w * (.12 + ((i * .29 + pha) % .76)) + Math.sin(t * 2.2 + i) * w * .06, py = y + h * (.8 - u0 * .88);
+        G.save(); G.fillStyle = E.l; G.globalAlpha *= a * .85; G.beginPath(); G.arc(px, py, w * .026, 0, 7); G.fill(); G.restore();
       }
     }
     G.restore();
@@ -360,7 +372,7 @@ function thuCard(x, y, w, h, u, o = {}) {
   else if (o.trongDoi) { rr(x - 2.5, y0 - 2.5, w + 5, h + 5, w * .1, null, GOLD, 3.5); }
   G.drawImage(c, x - M, y0 - M, w + M * 2, h + M * 2);
   if (dong && !calm()) veHieuUngThe(x, y0, w, h, u, bac, pha, t, 1);
-  const E = EL[SPECIES[u.id].el], is = w * .23; if (o.el !== 0) ico(G, SPECIES[u.id].el, x + w - is * .92, y0 - is * .16, is);
+  const sp = SPECIES[u.id], is = w * .23; if (o.el !== 0) { ico(G, sp.el, x + w - is * .92, y0 - is * .16, is); if (sp.el2) ico(G, sp.el2, x + w - is * .84, y0 + is * .74, is * .78); }
   G.restore();
 
   // nhãn cấp vẽ không xoay để chữ luôn sắc nét và đo khung chuẩn
@@ -461,8 +473,30 @@ const TU_MAU = (() => { const m = {}; for (const k in FX) FX[k].ten.split(' ').f
 function toMau(ws, co) { const c = ws.map(w => /^[(+−]?\d+([.,]\d+)?%?[),.]*$/.test(w) ? '#8a5200' : null), s = ws.map(w => w.replace(/[(),.:!?“”]/g, '')); for (let i = 0; i < ws.length; i++) for (const [a, j, mau, k] of TU_MAU[s[i]] || []) if (!j && a.every((t, n) => s[i + n] === t) && !(co && (!i || /[.!?”]$/.test(ws[i - 1])) && !co.includes(k))) { a.forEach((_, n) => { c[i + n] = mau; }); break; } return c; }
 const fxCo = k => KN[k] ? [...KN[k].gay || [], ...KN[k].cho || [], ...KN[k].tu || [], KN[k].neu || []].map(l => l[0]) : Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten));
 // một câu của nhanKN() thành dòng biểu tượng: [dòng, màu nền], hoặc null khi nói ra cũng như không
+// khung nhỏ trên thẻ/trang thú ghi rõ bị khắc, kháng, vô hiệu hệ nào (chỉ hiện các hệ đang có thú; chạm mở đủ 18 hệ)
+function veKhacThu(idZ, x, y, w, el, el2, o = {}) {
+  const ds = heCo(), k = heThu(el, el2, ds), z = chuMin(12.2), zB = 13.2;
+  const gop = (l2, l1, m2) => [...l2.map(e => `{${heBT(e)}}${m2}`), ...l1.map(e => `{${heBT(e)}}`)].join('');
+  const bk = gop(k.khac2, k.khac, '×2'), kh = gop(k.khang2, k.khang, '×0,5'), vh = k.vo.map(e => `{${heBT(e)}}`).join('');
+  const tenL = l => l.length ? l.map(e => EL[e].ten).join(', ') : 'không có';
+  const cau = 'Bị khắc: ' + tenL([...k.khac2, ...k.khac]) + '. Kháng: ' + tenL([...k.khang2, ...k.khang]) + '. Vô hiệu: ' + tenL(k.vo) + '. Chạm để xem đủ 18 hệ.';
+  const hang = [['Bị khắc', '#a82f1c', bk], ['Kháng', '#245a70', kh], ['Vô hiệu', '#6e2c4a', vh]];
+  const lh = 22, h = hang.length * lh + 10;
+  if (o.ve === 0) return h;
+  rr(x, y, w, h, 10, o.fill || '#fff6dd', o.bor || '#c9b07c', 2);
+  const wL = Math.max(...hang.map(([t]) => tw_(t + ':', z))) + 8;
+  hang.forEach(([t, mc, s], i) => {
+    const cy = y + 5 + lh * (i + .5);
+    tx(t + ':', x + 9, cy, z, mc);
+    if (s) bh(s, x + 9 + wL, cy, zB, INK, { goi: 0, max: w - wL - 32 });
+    else tx('Không', x + 9 + wL, cy, z, '#7b6a5c', { f: 'b' });
+  });
+  mui(x + w - 23, y + h / 2 - 12);
+  zone(idZ, x, y, w, h, () => bangHeSheet(el), { ten: 'Khắc hệ khi đỡ (' + EL[el].ten + (el2 ? '/' + EL[el2].ten : '') + ')', cau, ic: el });
+  return h;
+}
 function nhanBH(t) {
-  let m; if (m = /^Hệ (.+)$/.exec(t)) { const e = RING.find(e => EL[e].ten === m[1]); return ['{' + e + '}', EL[e].l]; } if (t === 'Không tính hệ') return ['{vohe}', '#e4d3ab']; if (t === 'Lượt nào cũng dùng được') return null;
+  let m; if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}', EL[e].l] : [t, '#e4d3ab']; } if (t === 'Không tính hệ') return ['{vohe}', '#e4d3ab']; if (t === 'Lượt nào cũng dùng được') return null;
   if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['{luot}' + m[1], '#e4d3ab']; if (m = /^Cần (\d+) nộ$/.exec(t)) return ['{no}' + m[1], '#f3cf9a']; if (m = /\+(\d+) nộ$/.exec(t)) return ['{no}+' + m[1], '#f3cf9a']; if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['{khoa}{cap}' + m[1], '#d9cdb8']; if (/^Bị động/.test(t)) return ['{net}', '#e4d3ab']; return [t, '#e4d3ab'];
 }
 /* Hàng nhãn nhỏ, chật thì tự xuống dòng. ds: các câu của nhanKN(), hoặc [chữ, màu nền, biểu tượng]. Giữ tay lên nhãn thì đọc được cả câu. ve = 0: chỉ đo. Trả về chiều cao đã dùng */

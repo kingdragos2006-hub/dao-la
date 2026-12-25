@@ -100,6 +100,7 @@ class Fight {
       else { const list = this.multi ? this.cur.v.filter(t => t.hp > 0 || t === v) : [v]; await tw(110, k => { U1.dx = (u.side ? 1 : -1) * 10 * k; }); tw(200, k => { U1.dx = (u.side ? 1 : -1) * 10 * (1 - k); }); this.shots = list.map(t => { const [a, b] = this.pos(t); return { x0: ux, y0: uy, x1: a, y1: b, k: 0, el: e.el }; }); await tw(230, k => { if (this.shots) for (const s of this.shots) s.k = k; }, 'in'); this.shots = null; } }
     if (this.dead) return;
     if (e.t === 'miss') { this.noi(c, x, y); tw(140, k => { V.dx = (v.side ? 1 : -1) * 22 * k; }).then(() => tw(200, k => { V.dx = (v.side ? 1 : -1) * 22 * (1 - k); })); TG.kien(e); await wait(300); return; }
+    if (e.mul === 0) { ring(x, y, '#c8d2d6', 44, 6); TG.kien(e); this.noi(c, x, y - 10); await wait(this.multi ? 100 : 250); return; }
     burst(x, y, e.big ? 26 : 13, { c: col, v: e.big ? 260 : 170, s: e.big ? 8 : 6, k: e.el === 'co' || !e.el ? 'card' : 'dot' }); ring(x, y, col[1], e.big ? 80 : 46, e.big ? 11 : 7);
     const L = LUC[lucDon(e, this.cur.c)]; if (!calm()) shk = Math.max(shk, L.rung); chop(L.chop, EL[e.el] ? EL[e.el].l : null); TG.kien(e);
     V.flash = .9; tw(170, k => { V.flash = .9 * (1 - k); }, 'lin'); if (!calm()) tw(280, k => { V.shk = (1 - k) * (.35 + .35 * lucDon(e, this.cur.c)); }, 'lin');
@@ -314,22 +315,33 @@ const BTRO = {
   ve(l, x, y, w) { let q = y; for (const o of l) { G.save(); if (o.mo) G.globalAlpha = .5; rr(x, q, w, 40, 10, '#fff6dd', '#cdb27c', 1.8); ico(G, o.ic, x + 6, q + 7, 26); const r = bhW(o.s, 15); bh(o.s, x + w - 10, q + 20, 15, '#2d6b4f', { al: 'right', goi: 0 }); const m = w - r - 60 - (o.kia ? 30 : 0); tx(o.ten, x + 38, q + 13, 13.5, RED, { max: m }); chamBac(x + 38, q + 29, o.b, o.n, 9); if (o.kia) mat(o.kia[0], o.kia[1], x + w - r - 42, q + 7, 26, { lw: 2, v: o.kia[2] ? '#2f8f57' : INK }); G.restore(); goi(x, q, w, 40, o.ten, o.cau, o.ic); q += 45; } return q - y; },
 };
 // ô kỹ năng trong trận: thẻ kỹ năng (theKN) thêm dấu Nghẹn và mũi tên khắc hệ ở góc. o như theKN, thêm mui: 1 khắc, -1 bị kháng; nghen
-function theTran(x, y, w, h, k, el, i, o) { theKN(x, y, w, h, k, el, i, o); if (o.nghen) { rr(x + w - 32, y + 4, 28, 28, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - 30, y + 6, 24); goi(x + w - 36, y, 36, 36, 'Nghẹn', FX.nghen.mo, 'nghen'); } else if (o.mui) { muiKhac(x + w - 10, y + 4, o.mui); goi(x + w - 28, y - 10, 34, 30, o.mui > 0 ? 'Có con bị khắc' : 'Đang bị kháng', o.mui > 0 ? 'Đánh đau gấp rưỡi' : 'Đánh nhẹ hơn', o.mui > 0 ? 'i_len' : 'i_xuong'); } }
-// mũi tên ở góc ô kỹ năng: lên xanh là khắc hệ, xuống xám là bị kháng
-function muiKhac(x, y, m) { G.save(); G.translate(x, y); if (m < 0) G.scale(1, -1); G.beginPath(); G.moveTo(0, -10); G.lineTo(9, 0); G.lineTo(4, 0); G.lineTo(4, 9); G.lineTo(-4, 9); G.lineTo(-4, 0); G.lineTo(-9, 0); G.closePath(); G.lineJoin = 'round'; G.lineWidth = 5; G.strokeStyle = INK; G.stroke(); G.fillStyle = m > 0 ? '#7fd05a' : '#b9c2c6'; G.fill(); G.restore(); }
+function theTran(x, y, w, h, k, el, i, o) { theKN(x, y, w, h, k, el, i, o); if (o.nghen) { rr(x + w - 32, y + 4, 28, 28, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - 30, y + 6, 24); goi(x + w - 36, y, 36, 36, 'Nghẹn', FX.nghen.mo, 'nghen'); } else if (o.mui) { muiKhac(x + w - 10, y + 4, o.mui); goi(x + w - 28, y - 10, 34, 30, o.mui > 0 ? 'Có con bị khắc' : o.mui === -2 ? 'Địch vô hiệu hệ này' : 'Đang bị kháng', o.mui > 0 ? 'Đánh đau ×1,25 (song hệ ×2)' : o.mui === -2 ? 'Gây 0 sát thương và không gây hiệu ứng xấu' : 'Đánh nhẹ hơn (×0,8)', o.mui > 0 ? 'i_len' : o.mui === -2 ? 'i_vohieu' : 'i_xuong'); } }
+// mũi tên ở góc ô kỹ năng: lên xanh là khắc hệ, xuống xám là bị kháng, đỏ gạch chéo là vô hiệu (×0)
+function muiKhac(x, y, m) {
+  G.save(); G.translate(x, y);
+  if (m === -2) {
+    G.beginPath(); G.arc(0, 0, 10.5, 0, 7); G.fillStyle = '#5a2632'; G.fill(); G.lineWidth = 3.5; G.strokeStyle = INK; G.stroke();
+    G.beginPath(); G.arc(0, 0, 7.2, 0, 7); G.lineWidth = 2.4; G.strokeStyle = '#ff8a7a'; G.stroke();
+    G.beginPath(); G.moveTo(-5, 5); G.lineTo(5, -5); G.lineCap = 'round'; G.lineWidth = 2.8; G.strokeStyle = '#fff5f2'; G.stroke();
+    G.restore(); return;
+  }
+  if (m < 0) G.scale(1, -1); G.beginPath(); G.moveTo(0, -10); G.lineTo(9, 0); G.lineTo(4, 0); G.lineTo(4, 9); G.lineTo(-4, 9); G.lineTo(-4, 0); G.lineTo(-9, 0); G.closePath(); G.lineJoin = 'round'; G.lineWidth = 5; G.strokeStyle = INK; G.stroke(); G.fillStyle = m > 0 ? '#7fd05a' : '#b9c2c6'; G.fill(); G.restore();
+}
 function luatSheet(f) { const l = f.luat, t = f.tr.tran < LV_CAP ? `{cap}≤${f.tr.tran}  {bua}≤+${DEM[f.at.dem].dlv}` : ''; openModal(sheet(440, t ? 178 : 150, l.ten, (x, y, w) => { ico(G, luatH(l), x + 20, y + 56, 54); const h = para(l.mo + '.', x + 90, y + 58, w - 110, 15); if (t) bh(t.replace(/≤/g, ' tới '), x + 88, y + 58 + h + 20, 15.5, '#7a4a08', { cau: 'Đội tối đa cấp ' + f.tr.tran + ', đồ tính tới +' + DEM[f.at.dem].dlv }); })); }
 // tờ thông tin một con trong trận. the: 0 bốn kỹ năng, 1 được giúp riêng
 function openUnit(f, u, the = 0) {
   const sp = SPECIES[u.id], nt = netOf(u.id, u.evo), b = f.b, sc = { y: 0 }, s2 = { y: 0 }, cua = !u.side, s3 = { y: 0 }; openModal(sheet(Math.min(840, W - 24), Math.min(H - 16, 396), '', (x, y, w, h) => {
     nutHoSo(x + w - 52, y + 10, () => hoSo(u.id, u.evo)); const w1 = Math.min(270, w * .37), X2 = x + w1 + 20, W2 = w - w1 - 36; let q = y + 12;
     // mặt, tên, cấp, hệ
-    mat(u.id, u.evo, x + 14, q, 50, { lw: 3, v: u.side ? '#d8573f' : '#3f8fd0' }); tx(u.ten, x + 74, q + 13, 19, RED, { f: 'd', max: w1 - 66 }); let A = x + 74; A += nhanCap(A, q + 27, u.lv, 13, { boss: u.boss }) + 7; hinh(sp.el, A, q + 27, 21); A += 28; if (u.boss) { hinh('trum', A, q + 26, 22); A += 28; } if (u.luot > 1) bh('{vd}{luot}2', A, q + 38, 14, INK, { cau: 'Mỗi vòng đi hai lượt' }); q += 60;
+    mat(u.id, u.evo, x + 14, q, 50, { lw: 3, v: u.side ? '#d8573f' : '#3f8fd0' }); tx(u.ten, x + 74, q + 13, 19, RED, { f: 'd', max: w1 - 66 }); let A = x + 74; A += nhanCap(A, q + 27, u.lv, 13, { boss: u.boss }) + 7; ico(G, sp.el, A, q + 27, 21); zone('uhe', A - 3, q + 23, (sp.el2 ? 48 : 27), 29, () => bangHeSheet(sp.el), { ten: 'Hệ ' + EL[sp.el].ten + (sp.el2 ? ' / ' + EL[sp.el2].ten : ''), cau: EL[sp.el].vi + '. Chạm xem Bảng khắc hệ', ic: sp.el }); A += 25; if (sp.el2) { ico(G, sp.el2, A, q + 27, 21); A += 25; } if (u.boss) { hinh('trum', A, q + 26, 22); A += 28; } if (u.luot > 1) bh('{vd}{luot}2', A, q + 38, 14, INK, { cau: 'Mỗi vòng đi hai lượt' }); q += 60;
     const nut = u.fx.nut ? ' −30%' : '', st = [['mau', Math.ceil(u.hp) + '/' + u.max], ['no', Math.round(u.no) + '/' + b.canNo(u)], ['cong', u.atk], ['phep', u.mag], ['giap', u.def + nut], ['khang', u.res + nut], ['toc', Math.round(b.speed(u))], ['chi', so(b.critOf(u, {})) + '%'], ...u.shield ? [['khien', u.shield]] : []], cw = (w1 - 4) / 2;
     st.forEach(([k, t], i) => { const X = x + 14 + (i % 2) * cw, Y = q + (i / 2 | 0) * 26; hinh(k, X, Y, 22); tx(t, X + 28, Y + 11.5, 14.5, INK, { max: cw - 32 }); }); q += Math.ceil(st.length / 2) * 26 + 4;
-    // hiệu ứng đang dính: hình, tên, còn mấy lượt; giữ tay hay chạm thì đọc nó làm gì
-    const fx = Object.keys(u.fx), them = u.side && u.bo && Object.values(u.bo.them).some(Boolean); if (fx.length || them) scrollBox(sc, x + 12, q, w1, y + h - q - 10, sc.full || 60, () => {
-      const q0 = q; let X = x + 14, Y = q + 2; if (them) { Y += bhDoan('{duyen}  ' + bhSuc({ them: u.bo.them }), X, Y, w1 - 6, 14, '#7a4a08', { cau: 'Soi bộ sưu tập đội mình nên được cộng, số trên đã tính' }) + 5; }
-      for (const k of fx) { const t = `{f_${k}}${FX[k].ten}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: FX[k].mo }); X += n + 6; } sc.full = Y + 36 - q0;
+    // khắc hệ khi đỡ + hiệu ứng đang dính (cuộn chung để luôn thấy đủ trên màn thấp)
+    const fx = Object.keys(u.fx), them = u.side && u.bo && Object.values(u.bo.them).some(Boolean); scrollBox(sc, x + 12, q, w1, y + h - q - 10, sc.full || 90, () => {
+      const q0 = q; let X = x + 14, Y = q + 2;
+      Y += veKhacThu('ukh', X, Y, w1 - 6, u.el, u.el2, { fill: '#f7ead0' }) + 6;
+      if (them) { Y += bhDoan('{duyen}  ' + bhSuc({ them: u.bo.them }), X, Y, w1 - 6, 14, '#7a4a08', { cau: 'Soi bộ sưu tập đội mình nên được cộng, số trên đã tính' }) + 5; }
+      for (const k of fx) { const t = `{f_${k}}${FX[k].ten}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: FX[k].mo }); X += n + 6; } sc.full = (fx.length ? Y + 36 : Y + 4) - q0;
     });
     // bị động: tên đứng cùng hàng với nút hồ sơ; đoạn văn được phần còn lại sau khi chừa đủ chỗ cho bốn ô kỹ năng
     let r = y + 47; bh('{net}' + nt.ten, X2 - 2, y + 26, 15.5, RED, { max: W2 - 150, cau: 'Bị động: tự chạy, không phải bấm' }); r += hopNet('ubd', s3, X2, r, W2 - 6, y + h - 12 - r - 6 - (cua ? 41 : 6) - theCao(u.kn, (W2 - 8) / 2) * 2, u.id, u.evo) + 6;
@@ -348,7 +360,7 @@ const nutHoSo = (xr, y, fn) => nutHinh('hso', xr - 34, y, 34, 'hoso', fn);
 function hoSo(id, evo = 0) {
   const sp = SPECIES[id], E = EL[sp.el], o = S.own[id], sc = { y: 0 }, s1 = { y: 0 }; openModal(sheet(Math.min(740, W - 24), () => Math.min(H - 16, Math.max(350, 62 + (sc.full || 340))), 'Hồ sơ: ' + tenThu(id, evo), (x, y, w, h) => {
     const L = clamp(w * .27, 170, 206), X = x + L + 34, W2 = w - L - 52, y0 = y + 48, vh = h - 60, a = Math.min(L - 40, h * .33); thuCard(x + 18 + (L - a) / 2, y0 + 5, a, a, { id, evo }, { bare: 1 });
-    { let q = y0 + a + 14; const qh = y + h - 12 - q; scrollBox(s1, x + 16, q, L + 4, qh, s1.full || qh, () => { const q0 = q, z = 13; const w1 = chip(x + 18, q, E.ten, E.d, { ic: sp.el, size: 12.5 }); chip(x + 24 + w1, q, DIEM_ST + ' điểm', '#5b6a6d', { size: 12.5 }); q += 31; q += para('“' + (evo === 2 ? sp.ta2 : sp.ta) + '”', x + 18, q, L, z, '#4b3a3c') + 5; q += para('Quê ' + AREAS[QUE[id]].ten + '. ' + (o ? 'Đã về đội, cấp ' + o.lv + '.' : where(id) + '.'), x + 18, q, L, z, o ? '#2d6b4f' : '#7a4a08'); s1.full = q - q0 + 2; }); BTRO.thanh(s1); }
+    { let q = y0 + a + 14; const qh = y + h - 12 - q; scrollBox(s1, x + 16, q, L + 4, qh, s1.full || qh, () => { const q0 = q, z = 13; const w1 = chip(x + 18, q, E.ten, E.d, { ic: sp.el, size: 12.5 }); zone('hshe', x + 16, q - 2, w1 + 4, 28, () => bangHeSheet(sp.el), { ten: 'Hệ ' + E.ten, cau: E.vi + '. Chạm xem Bảng khắc hệ', ic: sp.el }); if (sp.el2) chip(x + 24 + w1, q, EL[sp.el2].ten, EL[sp.el2].d, { ic: sp.el2, size: 12.5 }); else chip(x + 24 + w1, q, DIEM_ST + ' điểm', '#5b6a6d', { size: 12.5 }); q += 31; q += veKhacThu('hskh', x + 18, q, L - 2, sp.el, sp.el2, { fill: '#f7ead0' }) + 6; q += para('“' + (evo === 2 ? sp.ta2 : sp.ta) + '”', x + 18, q, L, z, '#4b3a3c') + 5; q += para('Quê ' + AREAS[QUE[id]].ten + '. ' + (o ? 'Đã về đội, cấp ' + o.lv + '.' : where(id) + '.'), x + 18, q, L, z, o ? '#2d6b4f' : '#7a4a08'); s1.full = q - q0 + 2; }); BTRO.thanh(s1); }
     scrollBox(sc, X, y0, W2, vh, sc.full || vh, () => {
       // mỗi nhánh một khối ngang hết khung, nhánh nó đang theo nằm trên: dòng chữ đủ dài thì đoạn văn mới dễ đọc
       let q = y0; const N = sp.mot ? [0] : evo === 2 ? [2, 1] : [1, 2], kw = Math.min(236, W2 * .47), kh = 68; for (const n of N) {
