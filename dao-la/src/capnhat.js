@@ -14,6 +14,17 @@ const CAP_NHAT = [
     ],
   },
   {
+    ma: '2026-12-25-am-thanh-sac-net',
+    ngay: '25/12/2026',
+    ten: 'Âm thanh sắc nét, vang sân đình',
+    ic: 'i_loa',
+    muc: [
+      'Lọc sạch tiếng đục trầm, nâng độ giòn sắc kiểu game thẻ bài: đòn chém bén, chí mạng và khắc hệ kêu keng nổi bật, đỡ đòn và vỡ khiên tách bạch hẳn.',
+      'Mỗi hệ có sắc thái riêng dễ nhận ra ngay giữa trận: lửa rầm rừ kèm tia nổ, nước ríu rít giọt bắn, điện xẹt giòn, đất rung trầm chắc, gió rít bén, cỏ leng keng trong trẻo.',
+      'Tăng độ vang sân đình rộng cho chiêu cuối, hồi máu, nhận thưởng và tiếng thú kêu sống động hơn; nút bấm vang gọn nhẹ, nhạc nền giữ nguyên.',
+    ],
+  },
+  {
     ma: '2026-12-25-am-thanh',
     ngay: '25/12/2026',
     ten: 'Âm thanh vang và rõ hơn',
@@ -29,9 +40,9 @@ const CAP_NHAT = [
 // hiển thị tờ "Có gì mới" (dùng sheet sẵn có của game; sau này thống nhất lại giao diện cùng Claude)
 function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
   if (!ban) return;
-  const ds = xemCu ? CAP_NHAT : [ban];
+  const ds = xemCu ? CAP_NHAT : [].concat(ban);
   const sc = { y: 0 };
-  const coCu = CAP_NHAT.length > 1;
+  const coCu = xemCu || CAP_NHAT.length > ds.length;
   const wMax = 520;
   const tinhCao = w => {
     const rw = w - 58;
@@ -83,13 +94,14 @@ function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
 function kiemCapNhat(man, moiTao) {
   const moi = CAP_NHAT[0];
   if (!moi || !S || !S.tut || S.tut.cn === moi.ma) return;
-  // tờ dạy giữ tay (S.tut.v9, itChu trong kq.js) sắp hiện ở lần vào này thì nó nói thay, không bật hai tờ liền nhau
-  if (moiTao || !S.tut.v9) { S.tut.cn = moi.ma; commit(); return; }
+  if (moiTao) { S.tut.cn = moi.ma; commit(); return; }
+  if (!S.tut.v9) return; // lần vào này tờ dạy giữ tay (itChu trong kq.js) sắp hiện, để lần vào bản đồ sau mới báo, không bật hai tờ liền nhau
   setTimeout(() => {
     if (scr === man && !trans && !modals.length && S && S.tut.cn !== moi.ma) {
+      const i = CAP_NHAT.findIndex(b => b.ma === S.tut.cn), lo = i > 0 ? CAP_NHAT.slice(0, i) : moi; // bỏ lỡ mấy bản thì gộp hết vào một tờ
       S.tut.cn = moi.ma;
       commit();
-      moCapNhat(moi);
+      moCapNhat(lo);
     }
   }, 750);
 }

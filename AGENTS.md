@@ -63,7 +63,7 @@ Mấy điều nữa cho khỏi đụng nhau:
 - Trước khi bắt đầu thì đọc các PR đang mở. Tệp mình định sửa đang có người sửa dở thì làm phần khác trước, hoặc viết vào PR đó để chờ nó gộp xong.
 - Xong và thử đạt hết thì bỏ chữ `[đang làm]` rồi tự gộp. Bỏ dở thì đóng PR, đừng để treo.
 
-Tình hình lúc 22:10 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
+Tình hình lúc 22:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
 
 | Bên | Đang bận ở | Quen tay |
 |---|---|---|

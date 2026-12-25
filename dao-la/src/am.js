@@ -57,20 +57,20 @@ function taoDSP() {
   function vong(d, hat, lam) { const y = moi(d + 1.2), n = d * SR | 0, m = y.length - n, f = lam(xuc(hat)); for (let i = 0; i < y.length; i++) y[i] = f(i / SR, i); const o = y.slice(0, n); for (let i = 0; i < m; i++) { const k = i / m; o[i] = y[i] * sqrt(k) + y[n + i] * sqrt(1 - k); } return chuan(o); }
   // vang của một sân làng nhỏ (giữ nguyên cho nhạc): hai tai khác nhau, tiếng cao tắt trước
   function vang(d = 1.7) { return [1, 2].map(s => { const y = on(moi(d), { f: 5700, f1: 900, q: .6, T: d * .15, d, vao: .012, loai: 'lp', hat: s * 733 }); for (const [t, a] of [[.017 + s * .004, .5], [.031 + s * .006, .35], [.052 - s * .003, .28]]) y[t * SR | 0] += a; return bot(y, 170, 1); }); }
-  // vang riêng cho hiệu ứng tiếng: chừa 13 ms đầu để cú va chạm bật sắc, rồi mở phản xạ sớm hai tai lệch nhau và đuôi hai tầng rộng thoáng, cắt trầm dưới 230 Hz khỏi đục
-  function vangTieng(d = 2.35) {
+  // vang sân đình riêng cho hiệu ứng tiếng: chừa 16 ms đầu cho cú chạm bật sắc giòn, sau đó mở 7 cặp phản xạ tường hai tai lệch nhau và đuôi hai tầng sáng lấp lánh + ngân sâu rộng, cắt trầm dưới 290 Hz khỏi đục
+  function vangTieng(d = 2.65) {
     const som = [
-      [[.013, .52], [.021, -.42], [.033, .35], [.047, -.28], [.064, .22], [.083, -.16]],
-      [[.016, -.51], [.026, .41], [.039, -.34], [.054, .27], [.072, -.21], [.091, .15]],
+      [[.016, .62], [.026, -.52], [.039, .45], [.054, -.38], [.071, .31], [.089, -.24], [.106, .18]],
+      [[.019, -.60], [.031, .50], [.045, -.44], [.061, .37], [.079, -.30], [.097, .23], [.115, -.17]],
     ];
     return [0, 1].map(s => {
       const y = moi(d), e = moi(d);
       for (const [t, a] of som[s]) e[t * SR | 0] += a;
-      bot(e, 6200);
+      bot(e, 8200);
       for (let i = 0; i < y.length; i++) y[i] = e[i];
-      on(y, { f: 8600, f1: 2600, q: .65, a: .78, T: .36, d: min(d, 1.8), tu: .015, vao: .02, loai: 'lp', hat: (s + 1) * 919 });
-      on(y, { f: 2600, f1: 680, q: .6, a: .64, T: .68, d, tu: .03, vao: .045, loai: 'lp', hat: (s + 1) * 1367 });
-      return chuan(em(bot(y, 230, 1), .001, .28), .9);
+      on(y, { f: 10500, f1: 3400, q: .65, a: .85, T: .48, d: min(d, 2.1), tu: .018, vao: .02, loai: 'lp', hat: (s + 1) * 919 });
+      on(y, { f: 3400, f1: 1050, q: .6, a: .72, T: .86, d, tu: .034, vao: .048, loai: 'lp', hat: (s + 1) * 1367 });
+      return chuan(em(bot(y, 290, 1), .001, .32), .9);
     });
   }
   return { SR, TAU, moi, xuc, bang, doc, SIN, Loc, dinh, bot, em, chuan, toVua, day, tranh, nguyet, tram, bau, sao, ken, trung, cong, nen, chum, on, quet, trongDa, goKho, xeng, xuyt, vong, vang, vangTieng, kep };
@@ -104,41 +104,35 @@ const Am = {
     if (this.ac) return true; if (this.hong > 2) return false; const K = window.AudioContext || window.webkitAudioContext; if (!K) { this.hong = 9; this.ghiLoi('mở', 'không có AudioContext'); return false; }
     let c = null; try { try { c = new K({ latencyHint: 'interactive' }); } catch (e) { c = new K(); } this.dung(c); return true; } catch (e) { this.hong++; this.ghiLoi('mở', e); this.ac = null; try { if (c && c.close) c.close().catch(() => {}); } catch (_) {} return false; }
   },
-  // dựng đường tiếng: nhạc giữ nguyên một nhánh độc lập, hiệu ứng tiếng đi nhánh riêng (lọc rõ loa điện thoại, tạo hoà âm trầm giả, nén giữ lực chạm, vang rộng hai tai) rồi nhập vào chốt chặn mềm cuối. Phần nào máy không chịu thì bỏ riêng phần đó, nhạc và tiếng vẫn ra loa
+  // dựng đường tiếng: nhạc giữ nguyên một nhánh độc lập, hiệu ứng tiếng đi nhánh riêng (lọc sạch đục 380 Hz, nâng sắc nét 3.3 kHz + thoáng leng keng 7.2 kHz, nén vừa giữ lực chạm, vang sân đình đi thẳng vào chốt chặn mềm để ngân rộng mà không vỡ). Phần nào máy không chịu thì bỏ riêng phần đó, nhạc và tiếng vẫn ra loa
   dung(c) {
     this.ac = c; this._nhoDen = 0; this._nhoMuc = 1;
-    const g = v => { const n = c.createGain(); n.gain.value = v; return n; }, ra = this.ra = g(.82), tiengRa = this.tiengRa = g(.76);
+    const g = v => { const n = c.createGain(); n.gain.value = v; return n; }, ra = this.ra = g(.82), tiengRa = this.tiengRa = g(.82);
+    let cong = c.destination;
     try {
       const nen = c.createDynamicsCompressor(); nen.threshold.value = -11; nen.knee.value = 9; nen.ratio.value = 7; nen.attack.value = .004; nen.release.value = .2; // nhạc giữ đúng bộ nén cũ
-      const nenT = c.createDynamicsCompressor(); nenT.threshold.value = -9.5; nenT.knee.value = 10; nenT.ratio.value = 4; nenT.attack.value = .015; nenT.release.value = .14; // tiếng nén chậm 15 ms để cú chạm bật lực trước khi ghìm gọn, giữ thoáng không rè
-      const cat = c.createWaveShaper(), cu = new Float32Array(2049); for (let i = 0; i < 2049; i++) { const x = (i / 1024 - 1) * 2, a = Math.abs(x); cu[i] = Math.sign(x) * (a < .7 ? a : .7 + .24 * Math.tanh((a - .7) / .24)); } cat.curve = cu; const nua = g(.5); nen.connect(nua); nenT.connect(nua); nua.connect(cat); cat.connect(c.destination); ra.connect(nen); tiengRa.connect(nenT);
+      const nenT = c.createDynamicsCompressor(); nenT.threshold.value = -8.5; nenT.knee.value = 10; nenT.ratio.value = 3.8; nenT.attack.value = .016; nenT.release.value = .13; // tiếng nén chậm 16 ms để cú chạm bật sắc giòn mà vẫn gọn sạch
+      const cat = c.createWaveShaper(), cu = new Float32Array(2049); for (let i = 0; i < 2049; i++) { const x = (i / 1024 - 1) * 2, a = Math.abs(x); cu[i] = Math.sign(x) * (a < .7 ? a : .7 + .24 * Math.tanh((a - .7) / .24)); } cat.curve = cu; const nua = g(.5); nen.connect(nua); nenT.connect(nua); nua.connect(cat); cat.connect(c.destination); ra.connect(nen); tiengRa.connect(nenT); cong = nua;
     } catch (e) { this.ghiLoi('nén', e); ra.connect(c.destination); tiengRa.connect(c.destination); }
     this.ep = g(1); this.nhac = g(0); this.nhac.connect(this.ep); this.ep.connect(ra); this.nhacV = g(0); this.epV = g(1); this.nhacV.connect(this.epV);
     this.tieng = g(0); this.tiengV = g(0);
-    // nâng độ rõ và thoáng cho hiệu ứng tiếng (tách dải nhạc 500-2000 Hz, nghe rõ trên loa điện thoại)
+    // làm sạch phần trầm đục (380 Hz) và đẩy độ sắc giòn (3.3 kHz) + độ leng keng thoáng (7.2 kHz) cho loa điện thoại
     let okLoc = 0;
     if (c.createBiquadFilter) try {
-      const e1 = c.createBiquadFilter(); e1.type = 'peaking'; e1.frequency.value = 230; e1.Q.value = .85; e1.gain.value = 2.4;
-      const e2 = c.createBiquadFilter(); e2.type = 'peaking'; e2.frequency.value = 3100; e2.Q.value = .85; e2.gain.value = 2.6;
-      const e3 = c.createBiquadFilter(); e3.type = 'highshelf'; e3.frequency.value = 7600; e3.gain.value = 2;
-      this.tieng.connect(e1); e1.connect(e2); e2.connect(e3); e3.connect(tiengRa); okLoc = 1;
+      const e0 = c.createBiquadFilter(); e0.type = 'highpass'; e0.frequency.value = 65; e0.Q.value = .7;
+      const e1 = c.createBiquadFilter(); e1.type = 'peaking'; e1.frequency.value = 380; e1.Q.value = .95; e1.gain.value = -3;
+      const e2 = c.createBiquadFilter(); e2.type = 'peaking'; e2.frequency.value = 3300; e2.Q.value = .85; e2.gain.value = 2.4;
+      const e3 = c.createBiquadFilter(); e3.type = 'highshelf'; e3.frequency.value = 7200; e3.gain.value = 2.2;
+      this.tieng.connect(e0); e0.connect(e1); e1.connect(e2); e2.connect(e3); e3.connect(tiengRa); okLoc = 1;
     } catch (e) { this.ghiLoi('lọc tiếng', e); }
     if (!okLoc) this.tieng.connect(tiengRa);
-    // nhánh phụ tạo hoà âm bậc 2-3 từ phần trầm (<230 Hz) dồn lên dải 200-500 Hz để loa điện thoại vẫn cảm được độ đầm của cú đánh
-    if (c.createBiquadFilter && c.createWaveShaper) try {
-      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 230; lp.Q.value = .7;
-      const ws = c.createWaveShaper(), cu = new Float32Array(1025); for (let i = 0; i < 1025; i++) { const x = i / 512 - 1; cu[i] = Math.tanh(x * 2.2 + .18 * x * x); } ws.curve = cu;
-      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 310; bp.Q.value = .85;
-      const bg = g(.22);
-      this.tieng.connect(lp); lp.connect(ws); ws.connect(bp); bp.connect(bg); bg.connect(tiengRa);
-    } catch (_) {}
     // tiếng vang bắt buộc phải đúng tốc độ mẫu của máy: máy tính hay chạy 44100, điện thoại phần lớn 48000, sai là trình duyệt báo lỗi ngay
     const taoVang = l => { const v = c.createConvolver(), R = c.sampleRate, k = DSP.SR / R, n = Math.floor((l[0].length - 1) / k), im = c.createBuffer(2, n, R); l.forEach((a, i) => { const y = im.getChannelData(i); for (let q = 0; q < n; q++) { const u = q * k, j = u | 0; y[q] = a[j] + (a[j + 1] - a[j]) * (u - j); } }); v.buffer = im; return v; };
     try { const v = taoVang(DSP.vang()), vr = g(.5); this.epV.connect(v); v.connect(vr); vr.connect(ra); } catch (e) { this.ghiLoi('vang', e); }
-    try { const vT = taoVang(DSP.vangTieng()), vrT = g(.74); this.tiengV.connect(vT); vT.connect(vrT); vrT.connect(tiengRa); } catch (e) { this.ghiLoi('vang', e); }
+    try { const vT = taoVang(DSP.vangTieng()), vrT = g(.68); this.tiengV.connect(vT); vT.connect(vrT); vrT.connect(cong); } catch (e) { this.ghiLoi('vang', e); }
     this.chinh(1);
   },
-  chinh(ngay) { if (!this.ac) return; const t = this.gio(), k = v => Math.pow(v / 10, 1.6), d = (n, v) => { n.gain.cancelScheduledValues(t); if (ngay) n.gain.setValueAtTime(v, t); else n.gain.setTargetAtTime(v, t, .05); }; const a = k(this.mucNhac()) * 2, b = k(this.mucTieng()) * 1.78; d(this.nhac, a); d(this.nhacV, a); d(this.tieng, b); d(this.tiengV, b); },
+  chinh(ngay) { if (!this.ac) return; const t = this.gio(), k = v => Math.pow(v / 10, 1.6), d = (n, v) => { n.gain.cancelScheduledValues(t); if (ngay) n.gain.setValueAtTime(v, t); else n.gain.setTargetAtTime(v, t, .05); }; const a = k(this.mucNhac()) * 2, b = k(this.mucTieng()) * 1.62; d(this.nhac, a); d(this.nhacV, a); d(this.tieng, b); d(this.tiengV, b); },
   // ép nhạc nhỏ xuống một lúc cho tiếng quan trọng nghe rõ; không cho cú ép nhẹ đè lên cú ép sâu đang chạy
   nho(k = .4, giay = 1, vao = .02, ra = .28) { if (!this.ac || !this.mucTieng()) return; const t = this.gio(); if (t < (this._nhoDen || 0) && k > (this._nhoMuc || 1)) return; this._nhoMuc = k; this._nhoDen = t + giay; for (const n of [this.ep, this.epV]) { n.gain.cancelScheduledValues(t); n.gain.setTargetAtTime(k, t, vao); n.gain.setTargetAtTime(1, t + giay, ra); } },
   // gọi ở mỗi lần chạm: trình duyệt chỉ cho mở tiếng sau khi người chơi chạm

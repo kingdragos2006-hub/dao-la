@@ -50,6 +50,12 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     kt(X.modals.length === 1 && X.modals[0].title === 'Có gì mới' && X.S.tut.cn === maMoi, 'khi có mã mới hơn thì hiện lại đúng 1 lần');
     await e.tap('cnok');
     await e.tick(200);
+    // 4b) Bỏ lỡ nhiều bản -> một tờ kể đủ các bản chưa xem
+    if (X._ev('CAP_NHAT.length') > 2) {
+      X.S.tut.cn = X._ev('CAP_NHAT[2].ma'); let chu2 = ''; e.moiChu(s => { chu2 += ' ' + s; });
+      X.go(new X.MapScr()); await e.tick(1500);
+      kt(X.modals.length === 1 && chu2.includes(X._ev('CAP_NHAT[0].ten')) && X._ev('CAP_NHAT[1].ten') !== '' , 'bỏ lỡ hai bản thì gộp vào một tờ'); await e.tap('cnok'); await e.tick(200);
+    }
     kt(!e.errs.length, 'không có lỗi', e.errs[0] || '');
   }
 
