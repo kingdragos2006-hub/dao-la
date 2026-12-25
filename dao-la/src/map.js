@@ -9,8 +9,21 @@ function bdKhung() { const f = oFab(), w = clamp(W * .44, 340, 390), x = W - w -
 function bdRai(N, x0, L, le, top) { const z = Math.min(clamp(H * .215, 62, 104), (L - x0 - le * 2) / (N.length - 1) * .86), y0 = top + z * .57 + 5, y1 = H - 48 - 23 - z / 2; le = Math.max(le, z * .57 + 9); return [z, N.map(([a, b]) => [x0 + le + a * (L - x0 - le * 2), y0 + b * (y1 - y0)])]; }
 // một ô ải: f [thú, nhánh], boss, open, done, on, cur, so (con số luôn hiện dưới ô). Tên chỉ hiện ở ô đang chọn, ô khác giữ tay là đọc được. Chưa mở thì vẫn là hình thật, hơi mờ, có ổ khoá nhỏ
 function oAi(id, x, y, z, ten, f, o, fn) {
-  const q = z * (o.boss ? 1.14 : 1) * (o.cur && !calm() ? 1 + .04 * Math.sin(now * .005) : 1); if (o.on) rr(x - q / 2 - 5, y - q / 2 - 5, q + 10, q + 10, 20, GOLD, INK, 2.5); rr(x - q / 2 + 2, y - q / 2 + 5, q, q, 16, 'rgba(12,20,24,.45)'); rr(x - q / 2, y - q / 2, q, q, 16, o.boss ? '#5a1d2a' : PAPER, INK, 3.5);
-  G.save(); G.beginPath(); G.roundRect(x - q / 2 + 3, y - q / 2 + 3, q - 6, q - 6, 13); G.clip(); G.fillStyle = EL[SPECIES[f[0]].el].l; G.fillRect(x - q, y - q, q * 2, q * 2); drawArt(G, f[0], f[1], x - q * .46, y - q * .44, q * .92); if (!o.open) { G.fillStyle = 'rgba(70,92,100,.3)'; G.fillRect(x - q, y - q, q * 2, q * 2); } G.restore(); rr(x - q / 2, y - q / 2, q, q, 16, null, o.boss ? GOLD : INK, 3.5);
+  const q = z * (o.boss ? 1.14 : 1) * (o.cur && !calm() ? 1 + .04 * Math.sin(now * .005) : 1), pf = petFxOf(f[0], f[1]), [c0, c1, c2, c3] = pf.c;
+  if (o.on) rr(x - q / 2 - 5, y - q / 2 - 5, q + 10, q + 10, 20, GOLD, INK, 2.5); rr(x - q / 2 + 2, y - q / 2 + 5, q, q, 16, 'rgba(12,20,24,.45)'); rr(x - q / 2, y - q / 2, q, q, 16, o.boss ? '#5a1d2a' : PAPER, INK, 3.5);
+  G.save(); G.beginPath(); G.roundRect(x - q / 2 + 3, y - q / 2 + 3, q - 6, q - 6, 13); G.clip();
+  const rg = G.createRadialGradient(x, y, q * .08, x, y, q * .68); rg.addColorStop(0, '#fffef4'); rg.addColorStop(.52, o.open ? c3 : EL[SPECIES[f[0]].el].l); rg.addColorStop(1, o.open ? c1 : EL[SPECIES[f[0]].el].l);
+  G.fillStyle = rg; G.fillRect(x - q, y - q, q * 2, q * 2);
+  drawArt(G, f[0], f[1], x - q * .46, y - q * .44, q * .92, { anim: o.open ? 1 : 0, noFx: !o.open, bac: o.boss || f[1] ? 1 : 0, seed: x * .01 });
+  if (!o.open) { G.fillStyle = 'rgba(70,92,100,.34)'; G.fillRect(x - q, y - q, q * 2, q * 2); } G.restore();
+  rr(x - q / 2, y - q / 2, q, q, 16, null, o.boss ? GOLD : o.open && f[1] ? c0 : INK, 3.5);
+  if (o.open && (o.boss || f[1]) && !calm()) {
+    const tt = now * .001;
+    for (let i = 0; i < (o.boss ? 4 : 2); i++) {
+      const nh = Math.max(0, Math.sin(tt * (2.4 + i * .5) + pf.ph + i * 1.7)); if (nh < .2) continue;
+      const ag = i * 1.65 + pf.ph + tt * .25; sao4(x + Math.cos(ag) * q * .56, y + Math.sin(ag) * q * .56, 3.5 + nh * 3.5, i % 2 ? c3 : c1, nh * .9, tt + i);
+    }
+  }
   if (!o.open) { const a = x + q * .4, b = y - q * .38; G.beginPath(); G.arc(a, b, 13, 0, 7); G.fillStyle = '#33454c'; G.fill(); G.lineWidth = 2.5; G.strokeStyle = INK; G.stroke(); ico(G, 'khoa', a - 9, b - 9.5, 18); }
   if (o.done) { G.save(); G.translate(x + q * .4, y - q * .4); G.rotate(.2); rr(-12, -12, 24, 24, 6, RED, INK, 2.5); G.strokeStyle = '#fff'; G.lineWidth = 4; G.beginPath(); G.moveTo(-6, 0); G.lineTo(-1, 5); G.lineTo(7, -5); G.stroke(); G.restore(); }
   if (o.vat) { const a = x - q / 2 + 2, b = y - q / 2 + 2; rr(a - 17, b - 15, 32, 32, 10, '#fff6dd', INK, 2.5); ico(G, o.vat, a - 14, b - 12, 26); }
@@ -115,7 +128,12 @@ function thuongSheet(at) {
 // tờ của một bảo vật làng, đọc được cả khi chưa có
 function bdBau(k) {
   const d = BAU[k], s = d.cach + '. Đủ ' + d.du + ' ' + d.dv + ' thì nổi lên.', co = bauMo(S, k), cao = w => lines(s, w - 128, 14).length * 19.4 + lines(d.ta, w - 128, 13.5).length * 18.6;
-  openModal(sheet(480, w => (co ? 100 : 130) + Math.max(48, cao(w) + 8), d.ten, (x, y, w, h) => { G.save(); if (!co) G.globalAlpha = .7; ico(G, k, x + 18, y + 50, 78); G.restore(); let q = y + 48; bh(bhHT(d), x + 110, q + 14, 18, INK, { max: w - 128, cau: moHT(d) }); q += 34; q += para(s, x + 110, q, w - 128, 14, INK) + 6; para(d.ta, x + 110, q, w - 128, 13.5, '#5d4a48'); if (co) hinh('tich', x + 26 + tw_(d.ten, 21, 'd'), y + 13, 25, 'Có rồi, chọn ở Hành trang'); else bh('{khoa}' + bauDk(k), x + 16, y + h - 26, 14.5, '#8e2320', { max: w - 40, cau: bauDk(k) + ' thì có' }); }));
+  openModal(sheet(480, w => (co ? 104 : 134) + Math.max(58, cao(w) + 8), d.ten, (x, y, w, h) => {
+    veKhungVat(x + 16, y + 48, 84, 84, bacBau(k), mauBau(k), { c2: BAU_STYLE[k].c2, noi: 1, tat: !co, nen: co ? null : '#d9cfb9', r: 14, seed: B_IDS.indexOf(k) + 2 }, (dy, sc) => {
+      G.save(); if (!co) G.globalAlpha = .65; G.translate(x + 58, y + 90 + dy); G.scale(sc, sc); ico(G, k, -36, -36, 72); G.restore();
+    });
+    let q = y + 48; bh(bhHT(d), x + 112, q + 14, 18, INK, { max: w - 130, cau: moHT(d) }); q += 34; q += para(s, x + 112, q, w - 130, 14, INK) + 6; para(d.ta, x + 112, q, w - 130, 13.5, '#5d4a48'); if (co) hinh('tich', x + 26 + tw_(d.ten, 21, 'd'), y + 13, 25, 'Có rồi, chọn ở Hành trang'); else bh('{khoa}' + bauDk(k), x + 16, y + h - 26, 14.5, '#8e2320', { max: w - 40, cau: bauDk(k) + ' thì có' });
+  }));
 }
 // màn cao còn chỗ: ghi luôn bị động của cả ba con; chật thì chỉ ghi tên, chạm vào là đọc đủ. t: dòng đầu, bỏ trống cũng được
 function bangNet(us, x, y, w, het, t) {
@@ -179,8 +197,30 @@ class MapScr {
     btn('meo', X, by, 58, 46, 'Mẹo', () => openModal(sheet(440, w3 => 70 + lines(d.meo, w3 - 40, 15).length * 20.7, d.luat.ten, (a, b, w3) => { hinh('meo', a + 26 + tw_(d.luat.ten, 21, 'd'), b + 13, 26); para(d.meo, a + 20, b + 48, w3 - 40, 15); })), { k: 'meo', c: '#7b6a9c', size: 13 }); bdNut(X + 66, by, w2 - 66, at, c0 === 7 ? 'Đánh lại' : 'Vào đêm', c0 === 7 ? 'lai' : 'danh', '#5b3f8c'); bdDai(K, mo ? at : null, ve, P1, P2, foes, ['{cap}' + d.tran + '  {bua}+' + d.dlv, 'Tối đa cấp ' + d.tran + ', đồ +' + d.dlv], nen);
   }
 }
-// con ấn son nhỏ: đã có thì đỏ, chưa có thì nét nhạt
-function an(x, y, s, co) { G.save(); G.translate(x, y); G.rotate(-.08); if (co) { rr(-s / 2, -s / 2, s, s, s * .16, RED, INK, 2); rr(-s * .32, -s * .32, s * .64, s * .64, s * .08, null, PAPER, s * .09); G.fillStyle = PAPER; G.strokeStyle = PAPER; G.beginPath(); G.moveTo(-s * .17, s * .15); G.quadraticCurveTo(-s * .2, -s * .17, s * .17, -s * .17); G.quadraticCurveTo(s * .2, s * .15, -s * .17, s * .15); G.fill(); G.lineWidth = s * .06; G.beginPath(); G.moveTo(-s * .24, s * .23); G.lineTo(-s * .1, s * .08); G.stroke(); } else { rr(-s / 2, -s / 2, s, s, s * .16, '#d9d5ea', '#6d6486', 2); } G.restore(); }
+// con ấn son nhỏ: đã có thì đỏ ánh kim nhẹ, chưa có thì nét nhạt
+function an(x, y, s, co) {
+  G.save(); G.translate(x, y); G.rotate(-.08);
+  if (co) {
+    rr(-s / 2, -s / 2, s, s, s * .16, RED, INK, 2);
+    rr(-s * .32, -s * .32, s * .64, s * .64, s * .08, null, PAPER, s * .09);
+    G.fillStyle = PAPER; G.strokeStyle = PAPER;
+    G.beginPath(); G.moveTo(-s * .17, s * .15); G.quadraticCurveTo(-s * .2, -s * .17, s * .17, -s * .17); G.quadraticCurveTo(s * .2, s * .15, -s * .17, s * .15); G.fill();
+    G.lineWidth = s * .06; G.beginPath(); G.moveTo(-s * .24, s * .23); G.lineTo(-s * .1, s * .08); G.stroke();
+    if (!calm() && s >= 18) {
+      const t = now * .001, p = ((t + x * .03) % 3.2) / 3.2;
+      if (p < .38) {
+        const q = p / .38, sx = -s * .7 + s * 1.4 * q;
+        G.save(); G.beginPath(); G.roundRect(-s / 2 + 1, -s / 2 + 1, s - 2, s - 2, s * .14); G.clip();
+        G.globalAlpha *= .35; G.fillStyle = '#ffe9a3';
+        G.beginPath(); G.moveTo(sx, -s); G.lineTo(sx + s * .28, -s); G.lineTo(sx - s * .05, s); G.lineTo(sx - s * .33, s); G.closePath(); G.fill();
+        G.restore();
+      }
+      const nh = Math.max(0, Math.sin(t * 2.6 + x * .05));
+      if (nh > .45) sao4(s * .48, -s * .48, s * .22 * nh, GOLD, nh * .9, t);
+    }
+  } else { rr(-s / 2, -s / 2, s, s, s * .16, '#d9d5ea', '#6d6486', 2); }
+  G.restore();
+}
 const anRow = (x, y, s, v) => { for (let k = 0; k < 3; k++) an(x + s / 2 + k * (s + 1), y, s, v >> k & 1); };
 // quà của từng mốc ấn, cũng đọc từ hàm kết toán: [dòng hình, câu đầy đủ]
 const bdMoc = m => { const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } T.moc = m; T.dem = STAGES.map((_, i) => i < MOC_AN[m] / 3 ? 7 : 0); const o = settle(T, { dem: 0 }, true, demFoes(0), () => .9999, { guc: 0, vong: 1, koBong: 0, cuoi: 1, te: 0, day: 0 }), q = o.gear.length ? o.gear[o.gear.length - 1].q : 1; return [q, o.ho, 'Một món đồ ' + QUAL[q].ten + (q < 4 ? ' trở lên' : '') + ', ' + o.ho + ' hổ phách']; };
@@ -190,7 +230,7 @@ function demSheet() {
     let q = y + 48; { const l = [['{cap}{bua} ≤', 'Cấp và đồ chỉ tính tới một mức'], ['{duyen}{hoi3} 50%', 'Duyên và hội còn một nửa'], ['{vung} 100%', 'Đồng hương giữ nguyên'], ['{tui} ×1', 'Túi quà mở 1 ô']], cw = (w - 36 - 24) / 4; l.forEach(([s, cau], i) => { const X = x + 18 + i * (cw + 8); s = s.replace(' ≤', '{khoa}'); rr(X, q, cw, 38, 11, '#e7e3f3', '#5b3f8c', 2); bh(s, X + cw / 2, q + 19, 15.5, '#3c3350', { al: 'center', max: cw - 12, goi: 0 }); goi(X, q, cw, 38, cau); }); q += 52; }
     // thanh ấn: ba mốc, mỗi mốc một món quà
     const n = soAn(S), bx = x + 26, bw = w - 52, cw = (w - 52) / 3, by = q + 13; bh('{son}' + n + '/' + tong, x + w / 2, q + 1, 17, INK, { al: 'center', cau: 'Đang có ' + n + '/' + tong + ' ấn' }); bar(bx, by + 8, bw, 14, n / tong, RED);
-    T.forEach(([m, bac, ho, cau], i) => { const co = S.moc > i, X = x + 18 + i * (cw + 8), Y = by + 38, hh = y + h - 14 - Y, mx = bx + bw * m / tong; G.fillStyle = INK; G.fillRect(mx - 1.5 - (i === 2 ? 7 : 0), by + 5, 3, 20); rr(X, Y, cw, hh, 12, co ? '#fff6dd' : '#ecdcb8', co ? GOLD : INK, co ? 4 : 2); an(X + 25, Y + 26, 28, co); tx(m, X + 46, Y + 26, 20, RED, { f: 'd' }); if (co) hinh('tich', X + cw - 34, Y + 13, 25, 'Đã nhận'); { const Y2 = Y + hh - 23, wa = bh('{i_ao}1', X + 14, Y2, 16, INK, { goi: 0 }) + 6, ws = saoBac(bac, X + 14 + wa, Y2, 15); if (bac < 4) tx('+', X + 16 + wa + ws, Y2, 15, INK); bh('{ho}' + ho, X + cw - 14, Y2, 16, INK, { al: 'right', goi: 0 }); goi(X + 6, Y2 - 20, cw - 12, 40, cau); } });
+    T.forEach(([m, bac, ho, cau], i) => { const co = S.moc > i, X = x + 18 + i * (cw + 8), Y = by + 38, hh = y + h - 14 - Y, mx = bx + bw * m / tong; G.fillStyle = INK; G.fillRect(mx - 1.5 - (i === 2 ? 7 : 0), by + 5, 3, 20); veKhungVat(X, Y, cw, hh, bac, QUAL[bac].c, { c2: GOLD, gon: 1, chu: 1, tat: !co, nen: co ? null : '#ecdcb8', r: 12, seed: i + 50 }, () => { an(X + 25, Y + 26, 28, co); tx(m, X + 46, Y + 26, 20, RED, { f: 'd' }); if (co) hinh('tich', X + cw - 34, Y + 13, 25, 'Đã nhận'); { const Y2 = Y + hh - 23, wa = bh('{i_ao}1', X + 14, Y2, 16, INK, { goi: 0 }) + 6, ws = saoBac(bac, X + 14 + wa, Y2, 15); if (bac < 4) tx('+', X + 16 + wa + ws, Y2, 15, INK); bh('{ho}' + ho, X + cw - 14, Y2, 16, INK, { al: 'right', goi: 0 }); goi(X + 6, Y2 - 20, cw - 12, 40, cau); } }); });
   }));
 }
 

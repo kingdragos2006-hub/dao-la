@@ -68,9 +68,164 @@ function oDoc(id, x, y, w, h, k, el, ten, on, fn, o = {}) {
 }
 // chấm bậc: b bậc đã có trong n bậc
 const chamMuc = (x, y, b, n, z = 9) => { for (let i = 0; i < n; i++) { G.save(); G.translate(x + z / 2 + i * (z + 3), y); G.rotate(.785); rr(-z * .38, -z * .38, z * .76, z * .76, 2, i < b ? GOLD : 'rgba(255,255,255,.3)', INK, 1.6); G.restore(); } return n * (z + 3); };
+// ===== Xem trước thả kỹ năng trên sân khấu thú (dùng chung cho Detail và màn Xem thú mở rộng) =====
+function chieuMoi(id, f, idx = null, lastK = -1) {
+  const sp = SPECIES[id], kn = knOf(id, f);
+  let i = idx;
+  if (i == null) { const ds = [0, 1, 2, 3].filter(j => j !== lastK); i = ds[(Math.random() * ds.length) | 0]; }
+  const k = kn[i], d = KN[k]; if (!d) return null;
+  const el = d.n ? 'x' : sp.el, elAm = TiengThu.TEP[sp.el] ? sp.el : 'dat';
+  const loai = typeof loaiKN === 'function' ? loaiKN(k) : [];
+  try {
+    TG.can(elAm);
+    if (KY[k]) { TiengThu.san(['ky_' + KY[k][0]]); TG.phat('ky_' + KY[k][0], { v: KY[k][1] * .92, tre: d.ult ? .26 : .12, uu: 1 }); }
+    if (d.ult) { TG.phat('chieucuoi', { v: .62, uu: 1 }); TG.keu(id, { v: .78, tre: .12 }); TG.phat('cuoi_' + elAm, { v: .8, tre: .34, uu: 1 }); }
+    else if (d.suc) TG.phat('trung_' + (d.n ? 'x' : elAm), { v: .74, tre: .18, uu: 1 });
+    else if (d.hoi) TG.phat('hoi', { v: .82, tre: .14, uu: 1 });
+    else if (d.khien) TG.phat('khien', { v: .82, tre: .14, uu: 1 });
+    else if (d.gay) TG.phat('xau', { v: .78, tre: .14, uu: 1 });
+    else TG.phat('tot', { v: .78, tre: .14, uu: 1 });
+  } catch (e) {}
+  const dur = d.ult ? 1480 : 1120;
+  nudge(dur + 250);
+  return { id, k, i, f, el, d, ult: !!d.ult, loai, t: 0, dur, no: 0, seed: Math.random() * 10 };
+}
+function chieuDong(c, as) {
+  if (!c || calm()) return null;
+  const p = clamp(c.t / c.dur, 0, 1), d = c.d, kieu = d.ult ? 'ult' : d.suc ? (d.k === 'c' ? 'c' : 'p') : d.hoi || d.khien ? 'h' : 'x';
+  let dx = 0, dy = 0, sc = 1, rot = 0, yaw = 0, cao = 0;
+  if (p < .26) {
+    const u = p / .26;
+    if (kieu === 'c') { dx = -as * .09 * u; dy = as * .04 * u; sc = 1 - .05 * u; rot = -.12 * u; yaw = -18 * u; }
+    else if (kieu === 'ult') { dx = Math.sin(p * 110) * as * .018; dy = as * .04 * u; sc = 1 + .06 * u; cao = -6 * u; }
+    else { dy = -as * .05 * u; sc = 1 + .05 * u; yaw = 12 * u; }
+  } else if (p < .66) {
+    const u = Math.sin((p - .26) / .4 * Math.PI);
+    if (kieu === 'c') { dx = as * .16 * u; dy = -as * .08 * u; sc = 1 + .12 * u; rot = .17 * u; yaw = 30 * u; }
+    else if (kieu === 'ult') { dy = -as * .15 * u; sc = 1 + .18 * u; rot = Math.sin((p - .26) * 18) * .08 * u; yaw = 36 * u; cao = 10 * u; }
+    else if (kieu === 'p') { dy = -as * .1 * u; sc = 1 + .1 * u; rot = -.08 * u; yaw = -22 * u; }
+    else { dy = -as * .09 * u; sc = 1 + .09 * u; yaw = 18 * u; }
+  } else {
+    const u = 1 - (p - .66) / .34;
+    dy = -as * .02 * u; sc = 1 + .02 * u;
+  }
+  return { dx, dy, sc, rot, yaw, cao };
+}
+function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
+  if (!c) return null;
+  c.t += dt; if (c.t >= c.dur) return null;
+  const p = clamp(c.t / c.dur, 0, 1), d = c.d, col = EC[c.el] || GOLD, pf = petFxOf(c.id, c.f);
+  const fade = p < .14 ? p / .14 : p > .82 ? (1 - p) / .18 : 1;
+  G.save();
+  G.beginPath(); G.rect(X0, Y0, W0, H0); G.clip();
+  // nền chớp uy lực cho chiêu cuối / đòn đánh
+  const aPeak = Math.sin(Math.min(1, Math.max(0, (p - .16) / .74)) * Math.PI);
+  if (c.ult && aPeak > .02) {
+    G.fillStyle = 'rgba(12,18,32,' + (.26 * aPeak) + ')'; G.fillRect(X0, Y0, W0, H0);
+    // tia tốc độ vàng-hệ toả quanh thú
+    G.save(); G.translate(cx0, cy);
+    for (let i = 0; i < 12; i++) {
+      const a = i * Math.PI / 6 + (calm() ? 0 : p * .9);
+      G.strokeStyle = i % 2 ? GOLD : col; G.globalAlpha = .58 * aPeak; G.lineWidth = 3;
+      G.beginPath(); G.moveTo(Math.cos(a) * as * .34, Math.sin(a) * as * .34); G.lineTo(Math.cos(a) * as * (.7 + .34 * aPeak), Math.sin(a) * as * (.7 + .34 * aPeak)); G.stroke();
+    }
+    G.restore();
+  }
+  // hiệu ứng theo loại kỹ năng (vẽ quanh thú để không che mặt thú và nằm dưới biển tên kỹ năng)
+  if (p >= .2 && p <= .88) {
+    const q = (p - .2) / .68, al = Math.sin(q * Math.PI);
+    G.save(); G.translate(cx0, cy);
+    // sóng xung kích và tia hạt toả từ viền thân ra ngoài (giữ mặt thú rõ nét)
+    if (!calm()) {
+      const r0 = as * (.28 + q * (c.ult ? .46 : .34));
+      G.strokeStyle = c.ult ? GOLD : col; G.lineWidth = (c.ult ? 6 : 4) * (1 - q * .6); G.globalAlpha = .72 * (1 - q);
+      G.beginPath(); G.arc(0, 0, r0, 0, 7); G.stroke();
+      const ns = c.ult ? 14 : 9;
+      for (let i = 0; i < ns; i++) {
+        const a = i * Math.PI * 2 / ns + c.seed + q * .5, dist = as * (.28 + q * (c.ult ? .52 : .38)) * (.86 + (i % 3) * .12);
+        G.fillStyle = i % 3 === 0 ? '#fffef4' : i % 2 ? col : pf.c[2];
+        G.globalAlpha = .85 * (1 - q * .85);
+        G.beginPath(); G.arc(Math.cos(a) * dist, Math.sin(a) * dist, (c.ult ? 5.5 : 4) * (1 - q * .45), 0, 7); G.fill();
+      }
+    }
+    if (d.suc && d.k === 'c') {
+      // vệt chém sắc nét + tia nổ
+      for (let s = 0; s < (c.ult ? 3 : 2); s++) {
+        G.save(); G.rotate(-.55 + s * .5 + (calm() ? 0 : q * .35));
+        G.strokeStyle = s === 0 ? '#fff' : col; G.lineWidth = (c.ult ? 7 : 5) * (1 - q * .45); G.lineCap = 'round'; G.globalAlpha = .9 * al;
+        G.beginPath(); G.arc(0, 0, as * (.38 + s * .1 + q * .16), -1.1 + q * .6, .45 + q * .5); G.stroke();
+        G.restore();
+      }
+      if (!calm()) sao4(as * .3 * (1 - q * .15), -as * .18, (c.ult ? 17 : 12) * al, '#fff6dd', .95 * al, q * 4);
+    } else if (d.suc && d.k === 'p') {
+      // vòng phép quay + cầu năng lượng toả ra
+      G.strokeStyle = col; G.lineWidth = 3; G.globalAlpha = .72 * al; G.setLineDash([10, 6]);
+      G.beginPath(); G.arc(0, 0, as * (.34 + q * .3), 0, 7); G.stroke(); G.setLineDash([]);
+      const n = c.ult ? 7 : 5;
+      for (let i = 0; i < n; i++) {
+        const a = i * Math.PI * 2 / n + (calm() ? 0 : q * 3.2), rr0 = as * (.28 + q * .4);
+        G.fillStyle = i % 2 ? '#fffef4' : col; G.globalAlpha = .88 * al;
+        G.beginPath(); G.arc(Math.cos(a) * rr0, Math.sin(a) * rr0, (c.ult ? 7 : 5) * (1 - q * .3), 0, 7); G.fill();
+      }
+    } else if (d.hoi) {
+      // vòng hồi máu xanh ngọc + dấu cộng bay lên
+      G.strokeStyle = '#57c978'; G.lineWidth = 3.5; G.globalAlpha = .75 * al;
+      G.beginPath(); G.ellipse(0, as * (.32 - q * .25), as * (.44 + q * .12), as * .14, 0, 0, 7); G.stroke();
+      for (let i = 0; i < 6; i++) {
+        const px = Math.sin(i * 1.9 + c.seed) * as * .44, py = as * .28 - q * as * .6 - (i % 3) * 14;
+        G.fillStyle = i % 2 ? '#8ef0a8' : '#ffe9a3'; G.globalAlpha = .9 * al;
+        G.fillRect(px - 2, py - 6, 4, 12); G.fillRect(px - 6, py - 2, 12, 4);
+      }
+    } else if (d.khien) {
+      // vòm khiên tinh thể bọc quanh thú
+      G.fillStyle = 'rgba(130,224,244,' + (.22 * al) + ')'; G.strokeStyle = '#e8fbff'; G.lineWidth = 3.5; G.globalAlpha = .9 * al;
+      G.beginPath(); G.arc(0, 0, as * (.46 + q * .08), 0, 7); G.fill(); G.stroke();
+      G.strokeStyle = GOLD; G.lineWidth = 2; G.beginPath(); G.arc(0, 0, as * (.4 + q * .05), -2.2, -.8); G.stroke();
+    } else if (d.gay) {
+      // vòng xoáy khống chế / bất lợi
+      for (let k = 0; k < 2; k++) {
+        G.strokeStyle = k ? col : '#9e4bc9'; G.lineWidth = 3.2; G.globalAlpha = .82 * al;
+        G.beginPath(); G.arc(0, 0, as * (.32 + k * .14 + q * .24), q * 4 + k * 2, q * 4 + k * 2 + 4.4); G.stroke();
+      }
+    } else {
+      // sóng tăng sức / hỗ trợ bay lên
+      for (let k = 0; k < 3; k++) {
+        const yy = as * .3 - ((q * 1.3 + k * .3) % 1) * as * .65;
+        G.strokeStyle = k % 2 ? GOLD : col; G.lineWidth = 3.2; G.globalAlpha = .82 * al;
+        G.beginPath(); G.moveTo(-as * .32, yy + 10); G.lineTo(-as * .18, yy - 6); G.moveTo(as * .32, yy + 10); G.lineTo(as * .18, yy - 6); G.stroke();
+      }
+    }
+    if (c.ult && !calm()) {
+      for (let i = 0; i < 6; i++) {
+        const a = i * Math.PI / 3 + q * 2.4, rr0 = as * (.38 + q * .22);
+        sao4(Math.cos(a) * rr0, Math.sin(a) * rr0, 9 * al, i % 2 ? GOLD : '#fff', .92 * al, q * 3 + i);
+      }
+    }
+    G.restore();
+  }
+  // biển tên kỹ năng nổi mượt phía trên sân khấu (luôn nằm trên cùng không bị che và chữ luôn >= 12px)
+  {
+    const zTen = chuMin(13.5), zTag = chuMin(12), tag = c.ult ? ['Chiêu cuối', '#c98412', '#fff'] : c.loai[0] || ['Kỹ năng', '#2b6a78', '#fff'];
+    const iz = 26, twT = tw_(d.ten, zTen, 'd'), twG = tw_(tag[0], zTag) + 12, maxBw = W0 - 14;
+    const showTag = iz + 16 + twT + 8 + twG + 10 <= maxBw;
+    const bw = Math.min(maxBw, iz + 12 + twT + (showTag ? 8 + twG + 10 : 12)), bh0 = 34, bx = cx0 - bw / 2, by = Y0 + 4 + (1 - fade) * -6;
+    G.globalAlpha = fade;
+    rr(bx, by, bw, bh0, 12, 'rgba(20,42,50,.94)', c.ult ? GOLD : col, c.ult ? 3 : 2.4);
+    oKN(bx + 4, by + 4, iz, c.k, c.el);
+    tx(d.ten, bx + iz + 10, by + bh0 / 2, zTen, '#fffdf4', { f: 'd', max: bw - iz - 18 - (showTag ? twG + 6 : 0) });
+    if (showTag) {
+      rr(bx + bw - twG - 5, by + 7, twG, 20, 10, tag[1], INK, 1.5);
+      tx(tag[0], bx + bw - twG / 2 - 5, by + 17, zTag, tag[2], { al: 'center' });
+    }
+  }
+  G.restore();
+  return c;
+}
+
 class Detail {
   // xem: { f: dạng đang xem (0 lúc nhỏ, 1 và 2 là hai nhánh), lv: cấp tính thử } để mở thẳng một dạng
-  constructor(id, ve, xem = {}) { this.name = 'detail'; this.id = id; this.t = 0; this.ve = ve || null; this.f = xem.f == null ? null : xem.f; this.lv = xem.lv || 0; this.im = TG.con === id && now - TG.conT < 15000; TG.con = id; TG.conT = now; }
+  constructor(id, ve, xem = {}) { this.name = 'detail'; this.id = id; this.t = 0; this.ve = ve || null; this.f = xem.f == null ? null : xem.f; this.lv = xem.lv || 0; this.chieu = null; this.lastK = -1; this.im = TG.con === id && now - TG.conT < 15000; TG.con = id; TG.conT = now; }
+  thuChieu(idx = null) { const D = this.dang(); this.chieu = chieuMoi(this.id, D.f, idx, this.lastK); if (this.chieu) this.lastK = this.chieu.i; }
   // vua: thú câu đố ở đúng cấp nó tự lớn, chỉ số so với cấp ngay trước để thấy bước nhảy
   // mọi thứ của dạng đang xem. co: đã có, goc: dạng thật (chưa có thì lúc nhỏ), thu: đang xem thử một dạng khác
   dang() {
@@ -79,35 +234,62 @@ class Detail {
   }
   draw(dt) {
     this.t += dt; if (!this.im && this.t > 200) { this.im = 1; TG.keu(this.id, { v: .85 }); } const id = this.id, sp = SPECIES[id], E = EL[sp.el], D = this.dang(), { o, co, f, thu, lv, B } = D;
-    // bố cục 3 cột đối xứng: thú đứng giữa sân khấu, bên trái là dạng & kỹ năng (thông tin), bên phải là chỉ số, đồ, duyên & nút hành động (tính năng)
-    const Cw = clamp(W * .255, 206, 244), Sw = (W - Cw - 32) / 2, Lx = 8, Lw = Sw, Cx = Lx + Lw + 8, Rx = Cx + Cw + 8, Rw = Sw, cx0 = Cx + Cw / 2;
+    if (this.chieu && this.chieu.f !== f) this.chieu = null;
+    // bố cục 3 cột cân đối với khung xem thú ở giữa được mở rộng thoáng mắt
+    const Cw = clamp(W * .335, Math.min(248, W * .35), 420), Sw = (W - Cw - 32) / 2, Lx = 8, Lw = Sw, Cx = Lx + Lw + 8, Rx = Cx + Cw + 8, Rw = Sw, cx0 = Cx + Cw / 2;
+    const fh = H < 330 ? 58 : 68, fy = H - fh - 6, day = fy - (co ? 50 : 76), cy = 48 + (day - 48) * .5, as = Math.min(Cw * .9, day - 54);
     G.fillStyle = DEEP; G.fillRect(0, 0, W, H);
-    // sân khấu thú ở giữa (thú đã tiến hoá có thêm vòng hào quang, hạt hệ và sao lấp lánh dịu phía sau/xung quanh)
-    const bacD = bacThe(id, f, lv);
-    G.save(); G.beginPath(); G.rect(Cx, 0, Cw, H); G.clip(); G.fillStyle = E.l; G.fillRect(Cx, 0, Cw, H); G.fillStyle = E.c; G.globalAlpha = .4; const cy = 48 + (H - (co ? 168 : 192)) * .48; for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7 + this.t * (calm() ? 0 : bacD ? .00024 : .00005), b = a + Math.PI / 14; G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 900, cy + Math.sin(a) * 900); G.lineTo(cx0 + Math.cos(b) * 900, cy + Math.sin(b) * 900); G.fill(); } G.globalAlpha = 1; const as = Math.min(Cw * .86, H - (co ? 182 : 206)); if (bacD && !calm()) { const tt = now * .001, ph = phaThu(id); G.save(); G.translate(cx0, cy); G.rotate(-tt * .35 + ph); G.strokeStyle = bacD >= 2 ? `hsla(${(tt * 48 + ph * 60) % 360},90%,82%,.45)` : 'rgba(255,244,196,.42)'; G.lineWidth = 2.4; G.setLineDash([12, 8]); G.beginPath(); G.arc(0, 0, as * .5, 0, 7); G.stroke(); G.setLineDash([]); G.restore(); } G.fillStyle = E.c; G.beginPath(); G.ellipse(cx0, cy + as * .5, Cw * .6, as * .17, 0, 0, 7); G.fill(); if (!co) { G.fillStyle = 'rgba(255,250,240,.42)'; G.fillRect(Cx, 0, Cw, H); } this.con(id, f, dt, Cx, Cw, cy, as, H - (co ? 136 : 160)); if (bacD && !calm()) { const tt = now * .001, ph = phaThu(id); for (let i = 0; i < (bacD >= 2 ? 7 : 4); i++) { const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + ph + i * 1.4)); if (nh > .2) { const g0 = i * 1.15 + ph + tt * .12; sao4(cx0 + Math.cos(g0) * Cw * .38, cy + Math.sin(g0) * as * .42, 6 + nh * 5, '#fffbe0', nh * .85, tt + i); } } } G.restore(); G.fillStyle = INK; G.fillRect(Cx - 2, 0, 4, H); G.fillRect(Cx + Cw - 2, 0, 4, H);
+    // sân khấu thú ở giữa (pha đúng bảng màu đa sắc riêng của hình thái, hai nhánh tiến hoá ngang nhau)
+    const bacD = bacThe(id, f, lv), pfD = petFxOf(id, f), [dc0, dc1, dc2, dc3] = pfD.c;
+    G.save(); G.beginPath(); G.rect(Cx, 0, Cw, H); G.clip();
+    const rgD = G.createRadialGradient(cx0, cy, 16, cx0, cy + 12, Math.max(Cw, H) * .72);
+    rgD.addColorStop(0, '#fffef4'); rgD.addColorStop(.42, bacD ? dc3 : E.l); rgD.addColorStop(.82, bacD ? dc1 : dc3); rgD.addColorStop(1, bacD ? dc0 : E.l);
+    G.fillStyle = rgD; G.fillRect(Cx, 0, Cw, H);
+    G.fillStyle = bacD ? dc2 : E.c; G.globalAlpha = .34; for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7 + this.t * (calm() ? 0 : bacD ? .00024 : .00008), b = a + Math.PI / 14; G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 900, cy + Math.sin(a) * 900); G.lineTo(cx0 + Math.cos(b) * 900, cy + Math.sin(b) * 900); G.fill(); } G.globalAlpha = 1;
+    if (bacD && !calm()) { const tt = now * .001, ph = pfD.ph; G.save(); G.translate(cx0, cy); G.rotate(-tt * .38 + ph); G.strokeStyle = dc3; G.globalAlpha = .58; G.lineWidth = 2.6; G.setLineDash([12, 8]); G.beginPath(); G.arc(0, 0, as * .5, 0, 7); G.stroke(); G.setLineDash([]); G.restore(); }
+    G.fillStyle = bacD ? dc0 : E.c; G.globalAlpha = .72; G.beginPath(); G.ellipse(cx0, cy + as * .49, Cw * .58, as * .16, 0, 0, 7); G.fill(); G.globalAlpha = 1; if (!co) { G.fillStyle = 'rgba(255,250,240,.42)'; G.fillRect(Cx, 0, Cw, H); }
+    this.con(id, f, dt, Cx, Cw, cy, as, day, bacD);
+    if (bacD && !calm()) { const tt = now * .001, ph = pfD.ph; for (let i = 0; i < (bacD >= 2 ? 7 : 5); i++) { const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + ph + i * 1.4)); if (nh > .2) { const g0 = i * 1.15 + ph + tt * .14; sao4(cx0 + Math.cos(g0) * Cw * .38, cy + Math.sin(g0) * as * .42, 6 + nh * 5, i % 2 ? dc3 : dc1, nh * .88, tt + i); } } }
+    if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, Cx + 2, Cw - 4, 46, day - 46);
+    G.restore(); G.fillStyle = INK; G.fillRect(Cx - 2, 0, 4, H); G.fillRect(Cx + Cw - 2, 0, 4, H);
     ibtn('bk', 10, 11, 32, 'la-chay', () => go(this.ve ? this.ve() : new ThuScr()));
-    // hàng trên của khung thú ở giữa: bên trái là Cho ăn / chưa có, bên phải là Quê và Hệ (chạm Hệ mở Bảng khắc hệ 18 hệ)
+    // hàng trên của khung thú ở giữa: bên trái là Cho ăn / chưa có, bên phải là Quê và Hệ (chạm Hệ mới hiện bảng khắc/bị khắc/kháng/vô hiệu)
     { const a = QUE[id], V = VUNG[a], v0 = co ? B.vung : null, ex = Cx + Cw - 41, ex2 = sp.el2 ? ex - 38 : ex, qx = ex2 - 38, cq = v0 ? 'Được đồng hương: ' + lc(V.ngan(v0.v)) : 'Có đủ ' + V.moc[0] + ' con cùng quê thì được: ' + lc(V.ngan(V.h[0])) + '. Giờ có ' + coVung(S, a);
-      rr(ex, 8, 34, 34, 17, E.d, INK, 2.5); ico(G, sp.el, ex + 5, 13, 24); zone('he', ex - 3, 3, 40, 44, () => bangHeSheet(sp.el), { ten: 'Hệ ' + E.ten, cau: E.vi + '. Chạm xem Bảng khắc hệ 18 hệ', ic: sp.el });
-      if (sp.el2) { const E2 = EL[sp.el2]; rr(ex2, 8, 34, 34, 17, E2.d, INK, 2.5); ico(G, sp.el2, ex2 + 5, 13, 24); zone('he2', ex2 - 3, 3, 40, 44, () => bangHeSheet(sp.el2), { ten: 'Hệ ' + E2.ten, cau: E2.vi + '. Chạm xem Bảng khắc hệ 18 hệ', ic: sp.el2 }); }
+      rr(ex, 8, 34, 34, 17, E.d, INK, 2.5); ico(G, sp.el, ex + 5, 13, 24); zone('he', ex - 3, 3, 40, 44, () => bangHeSheet(sp.el, sp.el2), { ten: 'Hệ ' + E.ten + (sp.el2 ? ' / ' + EL[sp.el2].ten : ''), cau: E.vi + '. Chạm xem khắc, bị khắc, kháng, vô hiệu (12 hệ)', ic: sp.el });
+      if (sp.el2) { const E2 = EL[sp.el2]; rr(ex2, 8, 34, 34, 17, E2.d, INK, 2.5); ico(G, sp.el2, ex2 + 5, 13, 24); zone('he2', ex2 - 3, 3, 40, 44, () => bangHeSheet(sp.el2, sp.el), { ten: 'Hệ ' + E2.ten, cau: E2.vi + '. Chạm xem khắc, bị khắc, kháng, vô hiệu (12 hệ)', ic: sp.el2 }); }
       rr(qx, 8, 34, 34, 17, '#f6e7c4', INK, 2.5); ico(G, V.ic, qx + 4, 12, 26); zone('que', qx - 3, 3, 40, 44, () => toast('Quê ' + AREAS[a].ten + (v0 ? ', nên được đồng hương: ' + lc(V.ngan(v0.v)) : '. ' + cq)), { ten: 'Quê ' + AREAS[a].ten, cau: cq, ic: V.ic }); if (!co) hinh('chua', Cx + 8, 11, 28); }
-    if (co && !thu) { const n = soTim(o), zt = chuMin(12), ht = bhW('{than}' + n + '/5', zt), maxW = Cw - 92, wNut = 22 + tw_('Cho ăn', zt) + 12, m = nhanMoi('an') && wNut + ht + 14 <= maxW, w = m ? Math.min(maxW, wNut + ht + 16) : Math.min(maxW, 34 + ht + 12), d = isP('than') ? 1.5 : 0, tx0 = Cx + 6, bw = w - ht - 14; rr(tx0, 7, w, 36, 11, 'rgba(255,250,240,.92)', INK, 2.4); rr(tx0 + 3, 10 + d, bw, 30, 8, '#c98412', INK, 2); ico(G, 'i_an', tx0 + (m ? 6 : 3 + (bw - 22) / 2), 14 + d, 22); if (m) tx('Cho ăn', tx0 + 29, 25 + d, zt, '#fff', { max: bw - 31 }); bh('{than}' + n + '/5', tx0 + w - 6, 25, zt, '#a83a62', { al: 'right', goi: 0 }); zone('than', tx0 - 3, 2, w + 6, 45, () => thanSheet(id), { ten: 'Thân mật ' + n + '/5, cho ăn', cau: THAN_TEN[n], ic: 'i_than' }); }
-    tx(tenThu(id, f), cx0, H - (co ? 122 : 146), 23, PAPER, { al: 'center', f: 'd', out: INK, ow: 6, max: Cw - 16 }); if (!co) this.nacCap(lv, f, Cx, Cw, sp.mot); else { const wc = nhanCap(Cx + 10, H - 109, lv, 15); if (!thu) { const het = o.lv >= LV_CAP, need = expNeed(o.lv), X = Cx + 10 + wc + 7, w = Cx + Cw - 10 - X; bar(X, H - 106.5, w, 18, het ? 1 : o.exp / need, het ? '#e0a21e' : '#4f8fd0'); if (het) ico(G, 'i_tich', X + w / 2 - 10, H - 107.5, 20); else tx(o.exp + '/' + need, X + w / 2, H - 97.5, 12.5, '#fff', { al: 'center', out: INK, ow: 3 }); goi(X, H - 115, w, 34, het ? 'Cấp cao nhất rồi' : 'Kinh nghiệm ' + o.exp + '/' + need, het ? '' : 'Đầy thì lên cấp ' + (o.lv + 1), 'i_exp'); } }
+    if (co && !thu) { const n = soTim(o), zt = chuMin(12), ht = bhW('{than}' + n + '/5', zt), maxW = Cw - (sp.el2 ? 128 : 92), wNut = 22 + tw_('Cho ăn', zt) + 12, m = nhanMoi('an') && wNut + ht + 14 <= maxW, w = m ? Math.min(maxW, wNut + ht + 16) : Math.min(maxW, 34 + ht + 12), d = isP('than') ? 1.5 : 0, tx0 = Cx + 6, bw = w - ht - 14; rr(tx0, 7, w, 36, 11, 'rgba(255,250,240,.92)', INK, 2.4); rr(tx0 + 3, 10 + d, bw, 30, 8, '#c98412', INK, 2); ico(G, 'i_an', tx0 + (m ? 6 : 3 + (bw - 22) / 2), 14 + d, 22); if (m) tx('Cho ăn', tx0 + 29, 25 + d, zt, '#fff', { max: bw - 31 }); bh('{than}' + n + '/5', tx0 + w - 6, 25, zt, '#a83a62', { al: 'right', goi: 0 }); zone('than', tx0 - 3, 2, w + 6, 45, () => thanSheet(id), { ten: 'Thân mật ' + n + '/5, cho ăn', cau: THAN_TEN[n], ic: 'i_than' }); }
+    // nút mở rộng khung xem thú & thả chiêu (góc dưới phải sân khấu)
+    nutHinh('phongto', Cx + Cw - 38, day - 34, 30, 'man', () => go(new XemThu(id, () => this, { f, lv })), { c: '#2b6a78', ten: 'Xem thú mở rộng', cau: 'Mở khung xem lớn, ngắm các nhánh tiến hoá và thử thả từng kỹ năng' });
+    tx(tenThu(id, f), cx0, fy - (co ? 36 : 60), 22, PAPER, { al: 'center', f: 'd', out: INK, ow: 6, max: Cw - 16 }); if (!co) this.nacCap(lv, f, Cx, Cw, sp.mot, fy - 45); else { const wc = nhanCap(Cx + 10, fy - 24, lv, 15); if (!thu) { const het = o.lv >= LV_CAP, need = expNeed(o.lv), X = Cx + 10 + wc + 7, w = Cx + Cw - 10 - X; bar(X, fy - 21.5, w, 18, het ? 1 : o.exp / need, het ? '#e0a21e' : '#4f8fd0'); if (het) ico(G, 'i_tich', X + w / 2 - 10, fy - 22.5, 20); else tx(o.exp + '/' + need, X + w / 2, fy - 12.5, 12.5, '#fff', { al: 'center', out: INK, ow: 3 }); goi(X, fy - 30, w, 34, het ? 'Cấp cao nhất rồi' : 'Kinh nghiệm ' + o.exp + '/' + need, het ? '' : 'Đầy thì lên cấp ' + (o.lv + 1), 'i_exp'); } }
     // lời kể của nó: cỡ chữ to nhất mà vẫn đủ trong khung giữa
-    { const t = f === 2 ? sp.ta2 : sp.ta, w = Cw - 24; let z, ls; for (z of [15.5, 15, 14.5, 14, 13.5, 13, 12.8]) { ls = lines(t, w, chuMin(z)); if (ls.length * chuMin(z) * 1.24 <= 70) break; } z = chuMin(z); const lh = Math.min(z * 1.36, 70 / ls.length); rr(Cx + 6, H - 83, Cw - 12, 77, 10, 'rgba(255,255,255,.58)'); ls.slice(0, 5).forEach((l, i) => tx(l, Cx + 12, H - 44.5 + (i - (Math.min(5, ls.length) - 1) / 2) * lh, z, INK, { f: 'b' })); }
+    { const t = f === 2 ? sp.ta2 : sp.ta, w = Cw - 22; let z, ls; for (z of [15, 14.5, 14, 13.5, 13, 12.6]) { ls = lines(t, w, chuMin(z)); if (ls.length * chuMin(z) * 1.24 <= fh - 6) break; } z = chuMin(z); const lh = Math.min(z * 1.32, (fh - 6) / ls.length); rr(Cx + 6, fy, Cw - 12, fh, 10, 'rgba(255,255,255,.58)'); ls.slice(0, 4).forEach((l, i) => tx(l, Cx + 12, fy + fh / 2 + (i - (Math.min(4, ls.length) - 1) / 2) * lh, z, INK, { f: 'b' })); }
     this.trai(D, Lx, Lw); this.phai(D, Rx, Rw);
   }
-  // con thú: mô hình sống khi đã tới, trong lúc chờ là ảnh chụp của nó, 3D tắt thì là hình vẽ nhấp nhô như cũ. day: chỗ thấp nhất chạm được để xoay
-  con(id, f, dt, Cx, Cw, cy, as, day) {
-    const cx0 = Cx + Cw / 2, co3 = Thu3D.o(); if (co3) { G.fillStyle = 'rgba(32,20,24,.2)'; G.beginPath(); G.ellipse(cx0, cy + as * .455, as * .34, as * .06, 0, 0, 7); G.fill(); } this.song3 = Thu3D.song(this, id, f, dt, Cw, H, Cw / 2, cy, as, Cx);
-    if (!this.song3) return drawArt(G, id, f, cx0 - as / 2, cy - as * .5 + (calm() || co3 ? 0 : Math.sin(this.t * .002) * 3), as, { px: Math.min(as * RS(), co3 ? 340 : 1e4) }); Thu3D.vungXoay(this, Cx, 46, Cw, day - 46);
-    // nhắc một lần: xoay thử rồi thì thôi
-    this.nhac = Thu3D.biet ? Math.max(0, (this.nhac || 0) - dt / 300) : 1; if (this.nhac > 0) { const z = chuMin(12), t = 'Kéo để xoay', w = tw_(t, z) + 34, X = cx0 - w / 2, Y = Math.min(cy + as * .53 + 4, day - z - 9); G.save(); G.globalAlpha *= this.nhac; rr(X, Y, w, z + 7, z / 2 + 4, 'rgba(42,24,32,.62)'); veDoi(X + 14, Y + z / 2 + 3.5, 6, '#ffe9a3'); tx(t, X + 25, Y + z / 2 + 3.5, z, '#fff6dd'); G.restore(); }
+  // con thú: mô hình sống khi đã tới, 3D tắt thì là hình vẽ động; chạm vào thú là thả chiêu ngẫu nhiên để xem trước
+  con(id, f, dt, Cx, Cw, cy, as, day, bacD = 0) {
+    const cx0 = Cx + Cw / 2, co3 = Thu3D.o(), pf = petFxOf(id, f), dong = chieuDong(this.chieu, as);
+    if (co3) { G.fillStyle = 'rgba(32,20,24,.2)'; G.beginPath(); G.ellipse(cx0 + (dong ? dong.dx * .5 : 0), cy + as * .455, as * .34, as * .06, 0, 0, 7); G.fill(); }
+    this.song3 = Thu3D.song(this, id, f, dt, Cw, H, Cw / 2, cy, as, Cx, dong);
+    if (!this.song3) {
+      G.save();
+      if (dong) { G.translate(cx0 + dong.dx, cy + dong.dy); G.rotate(dong.rot); G.scale(dong.sc, dong.sc); drawArt(G, id, f, -as / 2, -as * .5, as, { px: Math.min(as * RS(), co3 ? 340 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null }); }
+      else drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 340 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
+      G.restore();
+      zone('xemthu', Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
+    } else {
+      if (!calm()) vePetFX(G, pf, now * .001, cx0 - as / 2 + (dong ? dong.dx : 0), cy - as * .5 + (dong ? dong.dy : 0), as, 1, 1 + bacD * .35);
+      Thu3D.vungXoay(this, Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu());
+    }
+    if (!this.chieu) {
+      const z = chuMin(12), t = this.song3 ? 'Chạm thả chiêu · Xoay' : 'Chạm thú thả chiêu', maxW = Cw - 56, w = Math.min(maxW, tw_(t, z) + 18), X = Cx + 8, Y = day - z - 12;
+      if (w >= 64) { rr(X, Y, w, z + 7, z / 2 + 4, 'rgba(34,24,32,.62)'); tx(t, X + w / 2, Y + z / 2 + 3.5, z, '#fff6dd', { al: 'center', max: w - 10 }); }
+    }
   }
   huy() { this.song3 = 0; Thu3D.tha(this); }
   // con chưa có: chọn cấp để tính thử
-  nacCap(lv, f, Cx, Cw, mot) {
-    const m = capThu(), N = [...new Set([...LV_THU, m, mot ? EVO_LV - 1 : m])].sort((a, b) => a - b), duoi = N.filter(n => n < lv).pop(), tren = N.find(n => n > lv), y = H - 131, dat = n => () => { this.lv = n; }; rr(Cx + 8, y, Cw - 16, 40, 13, 'rgba(255,250,240,.92)', INK, 2.5);
+  nacCap(lv, f, Cx, Cw, mot, y = H - 131) {
+    const m = capThu(), N = [...new Set([...LV_THU, m, mot ? EVO_LV - 1 : m])].sort((a, b) => a - b), duoi = N.filter(n => n < lv).pop(), tren = N.find(n => n > lv), dat = n => () => { this.lv = n; }; rr(Cx + 8, y, Cw - 16, 40, 13, 'rgba(255,250,240,.92)', INK, 2.5);
     btn('lvb', Cx + 10, y + 1, 40, 38, '−', dat(duoi), { size: 20, c: '#4d7a8c', dis: !duoi, why: 'Cấp thấp nhất rồi' }); btn('lvt', Cx + Cw - 50, y + 1, 40, 38, '+', dat(tren), { size: 20, c: '#4d7a8c', dis: !tren, why: 'Cấp cao nhất rồi' });
     const lon = lv >= EVO_LV, s = '{cap}' + lv + ((mot || f) && lon ? ' {lon}' : ''); bh(s, Cx + Cw / 2, y + 20, 19, INK, { al: 'center', max: Cw - 112, cau: 'Tính thử ở cấp ' + lv + (mot ? lon ? ', nó tự lớn từ cấp ' + EVO_LV : ', tới cấp ' + EVO_LV + ' thì tự lớn' : f ? ', tiến hoá được từ cấp ' + EVO_LV : '') + (lv === m && S.team.length ? '. Bằng con cao nhất trong đội' : '') });
   }
@@ -115,7 +297,7 @@ class Detail {
   trai(D, Mx, Mw) {
     const id = this.id, sp = SPECIES[id], { co, goc, f, thu, lv, u } = D; let y = 8; const hd = 42, fx = Mx + 40, fw = Mw - 40, o3 = (X, w, on) => rr(X, y, w, hd, 12, on ? PAPER : '#24525f', on ? GOLD : 'rgba(248,236,210,.42)', on ? 3.5 : 2);
     // mỗi dáng một ô kiểu hangTab: dáng đang chọn hiện mặt và tên rõ ràng, hai dáng kia hiện mặt gọn; dáng hiện tại có dấu tích
-    if (!sp.mot) { const g = 5, wOff = 48, wOn = fw - wOff * 2 - g * 2, mz = 31; let X = fx; [0, 1, 2].forEach(n => { const on = n === f, cw = on ? wOn : wOff, that = co && n === goc; o3(X, cw, on); if (on) { const w = cw - mz - 14, z = chuMin(13), t = tenDoc(tenThu(id, n), w, z); mat(id, n, X + 6, y + (hd - mz) / 2, mz, { lw: 2 }); t.forEach((l, i) => tx(l, X + mz + 10 + w / 2, y + hd / 2 + (i - (t.length - 1) / 2) * z * 1.12, z, RED, { al: 'center', max: w + 2 })); if (that) ico(G, 'i_tich', X + 6 + mz - 11, y + hd / 2 + mz / 2 - 13, 17); } else { const mx = X + (cw - mz) / 2; mat(id, n, mx, y + (hd - mz) / 2, mz, { lw: 2 }); if (that) ico(G, 'i_tich', mx + mz - 11, y + hd / 2 + mz / 2 - 13, 17); } zone('f' + n, X - 2, y - 4, cw + 4, hd + 8, () => { this.f = that ? null : n; }, { ten: tenThu(id, n), cau: ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][n] + (that ? ', là dáng hiện tại' : ''), snd: 'lat' }); X += cw + g; }); y += hd + 6; }
+    if (!sp.mot) { const g = 5, wOff = clamp(fw * .21, 38, 48), wOn = fw - wOff * 2 - g * 2, mz = Math.min(31, wOff - 8); let X = fx; [0, 1, 2].forEach(n => { const on = n === f, cw = on ? wOn : wOff, that = co && n === goc; o3(X, cw, on); if (on) { const w = cw - mz - 12, z = chuMin(12.8), t = tenDoc(tenThu(id, n), w, z); mat(id, n, X + 5, y + (hd - mz) / 2, mz, { lw: 2 }); t.forEach((l, i) => tx(l, X + mz + 8 + w / 2, y + hd / 2 + (i - (t.length - 1) / 2) * z * 1.12, z, RED, { al: 'center', max: w + 2 })); if (that) ico(G, 'i_tich', X + 5 + mz - 11, y + hd / 2 + mz / 2 - 13, 17); } else { const mx = X + (cw - mz) / 2; mat(id, n, mx, y + (hd - mz) / 2, mz, { lw: 2 }); if (that) ico(G, 'i_tich', mx + mz - 11, y + hd / 2 + mz / 2 - 13, 17); } zone('f' + n, X - 2, y - 4, cw + 4, hd + 8, () => { this.f = that ? null : n; this.chieu = null; }, { ten: tenThu(id, n), cau: ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][n] + (that ? ', là dáng hiện tại' : ''), snd: 'lat' }); X += cw + g; }); y += hd + 6; }
     else { // thú câu đố một dạng: hai bước, tới cấp là tự lớn
       const lon = lv >= EVO_LV, w1 = (fw - 18) / 2, X1 = fx + fw - w1, noi = 'Thú câu đố chỉ có một dạng. Tới cấp ' + EVO_LV + ' là tự lớn: chỉ số +' + Math.round((EVO_MUL - 1) * 100) + '%, riêng Tốc +10%. Đã giải câu đố nên không tốn hổ phách.';
       [[fx, !lon, '{cap}1–' + (EVO_LV - 1), 22, EVO_LV - 1], [X1, lon, '{lon}{cap}' + EVO_LV, 29, EVO_LV]].forEach(([X, on, t, mz, l], n) => { const zs = chuMin(13.5), wt = 30 + 6 + bhW(t, zs), A = X + Math.max(4, (w1 - wt) / 2); o3(X, w1, on); mat(id, 0, A + (30 - mz) / 2, y + (hd - mz) / 2, mz, { lw: 2 }); if (on && co) ico(G, 'i_tich', A + 15 + mz / 2 - 10, y + hd / 2 + mz / 2 - 12, 16); bh(t, A + 35, y + hd / 2, zs, on ? RED : '#fff', { goi: 0, max: w1 - 39 }); zone('lon' + n, X - 2, y - 4, w1 + 4, hd + 8, () => { if (co || on) toast(noi); else this.lv = l; }, { ten: n ? 'Tự lớn từ cấp ' + EVO_LV : 'Còn nhỏ, dưới cấp ' + EVO_LV, cau: noi }); });
@@ -128,7 +310,7 @@ class Detail {
       y += 5; khungDoc('docb', this.xb, Mx, y, Mw, hb, Object.assign(net, { size, key: id + f, nen: '#fff6dd', khac: moi })); zone('kb', Mx, y, Mw, 36, null); y += hb + 12; }
     else { y += 5; const con = day - y - oh - 9; const tinh = () => coVan([[net, w1, con - dn - 8], ...K.map(o => [o, w1, con - dauDoc(o, w1) - 8])]); size = tinh(); if (size < 14.5) { K.forEach(o => { o.y = null; }); size = tinh(); } } // khung thấp: phải thu chữ quá mới nhường chỗ dãy ý bằng hình cho đoạn văn
     const so_ = rong ? 4 : 5, g = 5, w = (Mw - g * (so_ - 1)) / so_; let X = Mx, tro = 0;
-    for (let n = 0; n < so_; n++) { const i = rong ? n : n - 1, khoa = i >= 0 && KN_MO[i] > lv ? KN_MO[i] : 0; if (xem === i) tro = X + w / 2; oDoc(i < 0 ? 'kb' : 'k' + i, X, y, w, oh, i < 0 ? null : kn[i], el, i < 0 ? net.ten : KN[kn[i]].ten, xem === i, () => { const o = i < 0 ? net : K[i]; this.xem = i; say(o.ten + '. ' + o.van); }, { khoa, khac: i < 0 ? moi : i === 3 && thu && kn[3] !== ultOf(id, goc) ? khac : '' }); X += w + g; } y += oh + 9;
+    for (let n = 0; n < so_; n++) { const i = rong ? n : n - 1, khoa = i >= 0 && KN_MO[i] > lv ? KN_MO[i] : 0; if (xem === i) tro = X + w / 2; oDoc(i < 0 ? 'kb' : 'k' + i, X, y, w, oh, i < 0 ? null : kn[i], el, i < 0 ? net.ten : KN[kn[i]].ten, xem === i, () => { const o = i < 0 ? net : K[i]; this.xem = i; if (i >= 0) this.thuChieu(i); say(o.ten + '. ' + o.van); }, { khoa, khac: i < 0 ? moi : i === 3 && thu && kn[3] !== ultOf(id, goc) ? khac : '' }); X += w + g; } y += oh + 9;
     khungDoc('doc', this.xs, Mx, y, Mw, day - y, Object.assign(xem < 0 ? net : K[xem], { size, key: id + f + xem, tro }));
   }
   // phải: chỉ số, đồ (chưa có thì chỗ rủ), được cộng gì, nút
@@ -140,8 +322,8 @@ class Detail {
       if (hai) { const t1 = moi ? tenBT(k) : '', t2 = d ? (len ? '+' : '−') + Math.abs(d) : '', w1 = t1 ? tw_(t1, nc, 'b') + (t2 ? 4 : 0) : 0, B0 = X + (cs - w1 - (t2 ? tw_(t2, nc) : 0)) / 2; if (t1) tx(t1, B0, Y + ch - 10, nc, '#5d4a48', { f: 'b' }); if (t2) tx(t2, B0 + w1, Y + ch - 10, nc, len ? '#2d6b4f' : '#a82f1c'); }
       goi(X, Y - 2, cs, ch + 4, tenBT(k) + ' ' + s[n], BTG[k][2] + (d ? '. ' + (len ? 'Hơn ' : 'Kém ') + hon + ' ' + Math.abs(d) : ''), hinhBT(k)); }); y += ch * 2 + 6;
     canNho(Rx + Rw / 2, y + 11); zone('diem', Rx - 2, 2, Rw + 4, y + 20, () => diemSheet(id, [f], co), { ten: 'Tổng điểm chỉ số ' + DIEM_ST, cau: 'Con nào cũng bằng nhau, chỉ khác cách chia. Chạm để xem', ic: 'i_can' }); y += 25;
-    // ba món đồ đang đeo: hình món, chỉ số chính, cấp rèn ở góc
-    if (co) { const sw = (Rw - 10) / 3, gh = cao ? 68 : H < 400 ? 53 : 58, gz = gh - 25; Object.keys(SLOT).forEach((sl, i) => { const X = Rx + i * (sw + 5), it = gs[i], ten = SLOT[sl].ten.toLowerCase(); rr(X, y, sw, gh, 11, it ? PAPER : 'rgba(255,255,255,.08)', it ? QUAL[it.q].c : 'rgba(248,236,210,.42)', 3); if (it) { ico(G, sl, X + sw / 2 - gz / 2, y + 3, gz, SETS[it.bo].c); const m = gearLines(it)[0]; bh(bhHK[m[0]](Math.round(m[1])), X + sw / 2, y + gh - 11.5, 12.8, INK, { al: 'center', max: sw - 6, goi: 0 }); if (it.lv) tx('+' + it.lv, X + 7, y + 12, 13, RED, { out: '#fff', ow: 3 }); } else { G.save(); G.globalAlpha *= .5; ico(G, sl, X + sw / 2 - gz / 2, y + gh / 2 - gz / 2, gz, '#8fa4a6'); G.restore(); rr(X + sw - 21, y + gh - 21, 17, 17, 8.5, '#57a84c', INK, 1.8); tx('+', X + sw - 12.5, y + gh - 12.7, 14, '#fff', { al: 'center' }); }
+    // ba món đồ đang đeo: hình món (có viền bậc, shiny và tràn viền), chỉ số chính, cấp rèn ở góc
+    if (co) { const sw = (Rw - 10) / 3, gh = cao ? 68 : H < 400 ? 53 : 58, gz = gh - 25; Object.keys(SLOT).forEach((sl, i) => { const X = Rx + i * (sw + 5), it = gs[i], ten = SLOT[sl].ten.toLowerCase(); if (it) { veKhungVat(X, y, sw, gh, it.q, QUAL[it.q].c, { c2: SETS[it.bo].c, gon: 1, chu: 1, ren: it.lv || 0, r: 11, seed: it.id * .7 }, (dy, sc) => { G.save(); G.translate(X + sw / 2, y + 3 + gz / 2 + dy); G.scale(sc, sc); ico(G, sl, -gz / 2, -gz / 2, gz, SETS[it.bo].c); G.restore(); }); const m = gearLines(it)[0]; bh(bhHK[m[0]](Math.round(m[1])), X + sw / 2, y + gh - 11.5, 12.8, INK, { al: 'center', max: sw - 6, goi: 0 }); if (it.lv) tx('+' + it.lv, X + 7, y + 12, 13, RED, { out: '#fff', ow: 3 }); } else { rr(X, y, sw, gh, 11, 'rgba(255,255,255,.08)', 'rgba(248,236,210,.42)', 3); G.save(); G.globalAlpha *= .5; ico(G, sl, X + sw / 2 - gz / 2, y + gh / 2 - gz / 2, gz, '#8fa4a6'); G.restore(); rr(X + sw - 21, y + gh - 21, 17, 17, 8.5, '#57a84c', INK, 1.8); tx('+', X + sw - 12.5, y + gh - 12.7, 14, '#fff', { al: 'center' }); }
       zone('g' + sl, X, y, sw, gh, () => go(new DoScr({ id, o: sl })), { ten: it ? SLOT[sl].ten + ' ' + SETS[it.bo].ten + (it.lv ? ' +' + it.lv : '') : 'Đeo ' + ten, cau: it ? gearLines(it).map(([k, v], j) => j ? lc(HK[k](so(v))) : HK[k](so(v))).join(', ') : 'Chưa đeo món nào ở ô này', ic: sl }); }); y += gh + 7; }
     // chưa có: chỗ rủ nó. Thú câu đố thì đọc luôn câu đố
     const tim = co ? -1 : vungTim(id); if (!co) { const cau = where(id), ra = raNay(id), i0 = sp.mot ? 0 : RA_AI[id][0], keu = '{keu}“' + TIENG[id] + '”'; if (sp.mot) { const z = chuMin(13.5), l = lines(CAU_DO[id].do, wR - 54, z, 'x'), h = Math.max(44, l.length * z * 1.3 + 14); rr(Rm, y, wR, h, 11, '#fff0c4', GOLD, 2.5); hinh('cau', Rm + 8, y + h / 2 - 15, 30); l.forEach((t, i) => tx(t, Rm + 46, y + h / 2 + (i - (l.length - 1) / 2) * z * 1.3, z, '#5b3f8c')); goi(Rm, y, wR, h, 'Câu đố', cau, 'cau'); y += h + 7; }
@@ -154,8 +336,8 @@ class Detail {
     for (const b in c3) if (c3[b] > 1) them('i_ao', 'Bộ ' + SETS[b].ten, bhBo[b].slice(0, c3[b] - 1).join('  '), 1, null, 'Bộ ' + SETS[b].ten + ' ' + c3[b] + ' món: ' + SETS[b].h2 + (c3[b] > 2 ? '; ' + lc(SETS[b].h3) : ''));
     const c = evoCost(id); if (!co) { if (sp.mot) { them('i_lon', '', `{cap}${EVO_LV}  {ho}0`, 1, null, 'Tới cấp ' + EVO_LV + ' là tự lớn, không tốn hổ phách vì đã giải câu đố'); them('i_co', '', '{cap}' + doLv(S) + (doLv(S) < EVO_LV ? '' : ' {lon}'), 1, null, 'Giờ mà về đội thì nó ở cấp ' + doLv(S) + (doLv(S) < EVO_LV ? '' : ', lớn sẵn rồi')); } else them('i_lon', '', `{cap}${EVO_LV} {ho}${c}  {re}{ho}${c}`, 1, () => go(new Nhanh(id, this)), 'Tiến hoá: cấp ' + EVO_LV + ' và ' + c + ' hổ phách, con nào cũng vậy, rồi chọn một trong hai nhánh. Đổi nhánh về sau tốn ' + c + ' hổ phách nữa'); }
     const vh = by - y - 5, tong = bhSuc(B); if (!this.sr) this.sr = { y: 0 }; scrollBox(this.sr, Rx, y, Rw, vh, this.rh || 60, () => {
-      // bị khắc, kháng, vô hiệu của con thú này (chạm mở Bảng khắc hệ 18 hệ)
-      let q = y + 1; q += veKhacThu('bhe', Rm, q, wR, sp.el, sp.el2) + 6;
+      // phần khắc/bị khắc/kháng/vô hiệu đã ẩn vào ô hệ (chạm biểu tượng hệ trên sân khấu thú để xem chi tiết)
+      let q = y + 1;
       // tổng những gì riêng con này được
       { const z = 14, w = wR - 40, l = tong ? bhDong((co ? '' : '{vaodoi}  ') + tong, w, z) : ['{duyen}0'], h = l.length * 21 + 11; rr(Rm, q, wR, h, 11, tong ? '#dcebc4' : '#ecdcb8', tong ? '#57a84c' : INK, 2.5); G.save(); if (!tong) G.globalAlpha *= .6; l.forEach((t, i) => bh(t, Rm + 10, q + 5.5 + 21 * (i + .5), z, tong ? '#23563f' : '#5d4a48', { goi: 0, max: w })); G.restore(); mui(Rm + wR - 24, q + h / 2 - 12); zone('suc', Rx, q - 1, Rw, Math.max(h + 3, 40), () => { if (typeof sucSheet === 'function') sucSheet(id); else go(new DuyenScr(0, null, veD)); }, { ten: co ? thu ? 'Ở dạng này được cộng' : 'Riêng con này được' : 'Về đội là được cộng ngay', cau: tong ? moCua(B) : co ? 'Chưa được cộng gì' : 'Chưa có gì ngay, bên dưới là thứ còn thiếu', ic: 'duyen' }); q += h + 6; }
       for (const r of R) {
@@ -179,6 +361,113 @@ class Detail {
   }
 }
 
+// ===== Màn Xem thú mở rộng: ngắm toàn khung, chuyển qua lại lúc nhỏ và các nhánh tiến hoá, chạm thú thả chiêu ngẫu nhiên hoặc thử từng kỹ năng =====
+class XemThu {
+  constructor(id, ve, xem = {}) {
+    this.name = 'xemthu'; this.id = id; this.ve = ve || null; this.t = 0;
+    const sp = SPECIES[id], o = S.own[id];
+    this.f = sp.mot ? 0 : xem.f != null ? xem.f : (o ? o.evo : 0);
+    this.lv = xem.lv || (o ? o.lv : capThu());
+    this.chieu = null; this.lastK = -1; this.song3 = 0;
+  }
+  thuChieu(idx = null) { this.chieu = chieuMoi(this.id, this.f, idx, this.lastK); if (this.chieu) this.lastK = this.chieu.i; }
+  huy() { this.song3 = 0; Thu3D.tha(this); }
+  draw(dt) {
+    this.t += dt;
+    const id = this.id, sp = SPECIES[id], E = EL[sp.el], o = S.own[id], co = !!o, f = sp.mot ? 0 : this.f, lv = co ? o.lv : this.lv;
+    if (this.chieu && this.chieu.f !== f) this.chieu = null;
+    const bacD = bacThe(id, f, lv), pf = petFxOf(id, f), [c0, c1, c2, c3] = pf.c, tt = now * .001;
+    const dockH = H < 330 ? 60 : 70, dockY = H - dockH - 8, stTop = 50, stH = dockY - stTop - 4;
+    const cx0 = W / 2, cy = stTop + stH * .51, as = Math.min(W * .56, stH * .94, 420);
+
+    // sân khấu rộng tràn màn hình mang sắc riêng của hình thái
+    const rg = G.createRadialGradient(cx0, cy, 24, cx0, cy + 16, Math.max(W, H) * .74);
+    rg.addColorStop(0, '#fffef4'); rg.addColorStop(.38, bacD ? c3 : E.l); rg.addColorStop(.78, bacD ? c1 : c3); rg.addColorStop(1, bacD ? c0 : E.d);
+    G.fillStyle = rg; G.fillRect(0, 0, W, H);
+    G.fillStyle = bacD ? c2 : E.c; G.globalAlpha = .32;
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8 + this.t * (calm() ? 0 : bacD ? .00024 : .00009), b = a + Math.PI / 16;
+      G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); G.lineTo(cx0 + Math.cos(b) * 1400, cy + Math.sin(b) * 1400); G.fill();
+    }
+    G.globalAlpha = 1;
+    if (bacD && !calm()) {
+      G.save(); G.translate(cx0, cy); G.rotate(-tt * .35 + pf.ph); G.strokeStyle = c3; G.globalAlpha = .56; G.lineWidth = 3; G.setLineDash([14, 9]);
+      G.beginPath(); G.arc(0, 0, as * .52, 0, 7); G.stroke(); G.setLineDash([]); G.restore();
+    }
+    G.fillStyle = bacD ? c0 : E.c; G.globalAlpha = .68; G.beginPath(); G.ellipse(cx0, cy + as * .47, as * .74, as * .14, 0, 0, 7); G.fill(); G.globalAlpha = 1;
+
+    // con thú lớn (3D xoay được hoặc 2D động riêng + chuyển động thả chiêu)
+    const dong = chieuDong(this.chieu, as), co3 = Thu3D.o();
+    if (co3) { G.fillStyle = 'rgba(32,20,24,.22)'; G.beginPath(); G.ellipse(cx0 + (dong ? dong.dx * .5 : 0), cy + as * .455, as * .34, as * .058, 0, 0, 7); G.fill(); }
+    this.song3 = Thu3D.song(this, id, f, dt, W, H, cx0, cy, as, 0, dong);
+    if (!this.song3) {
+      G.save();
+      if (dong) { G.translate(cx0 + dong.dx, cy + dong.dy); G.rotate(dong.rot); G.scale(dong.sc, dong.sc); drawArt(G, id, f, -as / 2, -as * .5, as, { px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null }); }
+      else drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null });
+      G.restore();
+      zone('xemthu', 12, stTop, W - 24, Math.max(44, stH), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
+    } else {
+      if (!calm()) vePetFX(G, pf, tt, cx0 - as / 2 + (dong ? dong.dx : 0), cy - as * .5 + (dong ? dong.dy : 0), as, 1, 1 + bacD * .4);
+      Thu3D.vungXoay(this, 12, stTop, W - 24, Math.max(44, stH), () => this.thuChieu());
+    }
+    if (bacD && !calm()) {
+      for (let i = 0; i < (bacD >= 2 ? 9 : 6); i++) {
+        const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + pf.ph + i * 1.3));
+        if (nh > .2) { const g0 = i * 1.05 + pf.ph + tt * .14; sao4(cx0 + Math.cos(g0) * as * .64, cy + Math.sin(g0) * as * .42, 7 + nh * 6, i % 2 ? c3 : c1, nh * .9, tt + i); }
+      }
+    }
+    if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 10, W - 20, stTop, stH);
+
+    // thanh trên: lùi, chuyển sang chi tiết, đổi dạng lúc nhỏ / 2 nhánh tiến hoá, Quê & Hệ (chạm Hệ mở Bảng khắc hệ)
+    ibtn('bk', 10, 9, 32, 'la-chay', () => go(this.ve ? this.ve() : new Detail(id, null, { f, lv })));
+    nutHinh('thunho', 50, 9, 32, 'thu', () => { const v = this.ve && this.ve(); if (v && v.name === 'detail' && v.id === id) { v.f = sp.mot ? null : (co && f === o.evo ? null : f); go(v); } else go(new Detail(id, this.ve, { f, lv })); }, { c: '#2b6a78', ten: 'Xem bảng chi tiết', cau: 'Quay lại trang chi tiết đủ chỉ số, đồ và kỹ năng' });
+    const a = QUE[id], V = VUNG[a], ex = W - 44, ex2 = sp.el2 ? ex - 40 : ex, qx = ex2 - 40;
+    rr(ex, 8, 34, 34, 17, E.d, INK, 2.5); ico(G, sp.el, ex + 5, 13, 24);
+    zone('he', ex - 3, 3, 40, 44, () => bangHeSheet(sp.el, sp.el2), { ten: 'Hệ ' + E.ten + (sp.el2 ? ' / ' + EL[sp.el2].ten : ''), cau: E.vi + '. Chạm xem khắc, bị khắc, kháng, vô hiệu (12 hệ)', ic: sp.el });
+    if (sp.el2) { const E2 = EL[sp.el2]; rr(ex2, 8, 34, 34, 17, E2.d, INK, 2.5); ico(G, sp.el2, ex2 + 5, 13, 24); zone('he2', ex2 - 3, 3, 40, 44, () => bangHeSheet(sp.el2, sp.el), { ten: 'Hệ ' + E2.ten, cau: E2.vi + '. Chạm xem khắc, bị khắc, kháng, vô hiệu (12 hệ)', ic: sp.el2 }); }
+    rr(qx, 8, 34, 34, 17, '#f6e7c4', INK, 2.5); ico(G, V.ic, qx + 4, 12, 26);
+    zone('que', qx - 3, 3, 40, 44, () => toast('Quê ' + AREAS[a].ten), { ten: 'Quê ' + AREAS[a].ten, cau: 'Thú sinh ra tại ' + AREAS[a].ten, ic: V.ic });
+
+    // bộ chọn dạng tiến hoá ở giữa thanh trên (xem trước đủ 3 hình thái cho mọi thú thường, 2 bước cho thú câu đố)
+    const fwMax = qx - 100, fw = Math.min(430, fwMax), fx0 = clamp(cx0 - fw / 2, 92, qx - 8 - fw), hd = 38;
+    if (!sp.mot && fw >= 180) {
+      const gp = 6, cw = (fw - gp * 2) / 3, mz = 28, zt = chuMin(12.2);
+      [0, 1, 2].forEach(n => {
+        const X = fx0 + n * (cw + gp), on = n === f, that = co && n === o.evo;
+        rr(X, 6, cw, hd, 12, on ? PAPER : 'rgba(20,48,58,.82)', on ? GOLD : 'rgba(248,236,210,.5)', on ? 3.2 : 2);
+        mat(id, n, X + 5, 6 + (hd - mz) / 2, mz, { lw: 1.8 });
+        if (that) ico(G, 'i_tich', X + mz - 7, 6 + hd - 16, 15);
+        tx(tenThu(id, n), X + mz + 9, 6 + hd / 2, zt, on ? RED : '#fff', { max: cw - mz - 14 });
+        zone('xf' + n, X - 2, 2, cw + 4, hd + 8, () => { this.f = n; this.chieu = null; TG.keu(id, { v: .6 }); }, { snd: 'lat', ten: tenThu(id, n), cau: ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][n] + (that ? ' (dáng hiện tại)' : ' — xem trước tiến hoá') });
+      });
+    } else if (sp.mot && fw >= 160) {
+      const lon = lv >= EVO_LV, cw = (fw - 8) / 2, zt = chuMin(12.5);
+      [['Cấp 1–' + (EVO_LV - 1), !lon, EVO_LV - 1], ['Đã lớn (cấp ' + EVO_LV + '+)', lon, EVO_LV]].forEach(([t, on, l], n) => {
+        const X = fx0 + n * (cw + 8);
+        rr(X, 6, cw, hd, 12, on ? PAPER : 'rgba(20,48,58,.82)', on ? GOLD : 'rgba(248,236,210,.5)', on ? 3.2 : 2);
+        tx(t, X + cw / 2, 6 + hd / 2, zt, on ? RED : '#fff', { al: 'center', max: cw - 12 });
+        zone('xl' + n, X - 2, 2, cw + 4, hd + 8, () => { if (!co) this.lv = l; }, { snd: 'lat', ten: t });
+      });
+    }
+
+    // thanh điều khiển dưới cùng: tên + vai trò bên trái, 4 ô kỹ năng + nút Thả chiêu ngẫu nhiên bên phải
+    panel(10, dockY, W - 20, dockH, { r: 14, fill: 'rgba(18,44,54,.92)', bd: GOLD });
+    const kn = knOf(id, f), sz = Math.min(50, dockH - 12), kg = 6, randW = clamp(W * .16, 104, 138);
+    const randX = W - 18 - randW, sk0X = randX - 10 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;
+    kn.forEach((k, i) => {
+      const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i;
+      if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.5);
+      oKN(X, skY, sz, k, sp.el);
+      zone('xsk' + i, X - 2, skY - 4, sz + 4, sz + 8, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
+    });
+    btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14.5, c: '#c98412' });
+    const infoW = Math.max(80, sk0X - 28), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
+    const vai = f ? sp.vai[f - 1] : (this.song3 ? 'Chạm thú thả chiêu · Kéo xoay 3D' : 'Chạm vào thú để xem thả chiêu');
+    tx(tenThu(id, f), 22, dockY + dockH * .34, 20, '#fffdf4', { f: 'd', max: infoW });
+    tx(dangTen + ' · ' + vai, 22, dockY + dockH * .72, chuMin(12.2), '#ffe9a3', { f: 'b', max: infoW });
+  }
+}
+
 // ===== Hai nhánh tiến hoá =====
 class Nhanh {
   // tr: trang của con này để quay lại đúng chỗ đang xem. Con chưa có thì chỉ so hai nhánh, không có nút chọn
@@ -192,7 +481,7 @@ class Nhanh {
     const zv = [16, 15, 14, 13, 12.5].map(chuMin).find(z => sp.vai.every(t => tenDoc(t, wv, z).every(l => tw_(l, z) <= wv))) || chuMin(12.5);
     if (this.xem == null) this.xem = 3; const ut = [1, 2].map(n => ({ atk: st[n - 1].atk, mag: st[n - 1].mag, nt: netK(id, n) })), DOC = [1, 2].map((n, k) => { const o = this.xem < 0 ? docNet(id, n) : docKN(ultOf(id, n), sp.el, 3, ut[k]); o.nhan = o.nhan.filter(t => !/^Hệ /.test(t)); if (rong && this.xem > 0) o.y = bhKN(ultOf(id, n)).map(t => [t]); return o; }), xg = DOC.some(o => tw_(o.ten, rong ? 15.5 : 12.5, 'd') + 8 + nhanW(o.nhan) > wd - LE_VAN * 2), size = coVan(DOC.map(o => Object.assign(o, { xg })).map(o => [o, wd - LE_VAN * 2, hd - dauDoc(o, wd - LE_VAN * 2) - 8])); // hệ thì thẻ đã có rồi; một bên phải xuống hàng nhãn thì cả hai cùng xuống cho thẳng
     [1, 2].forEach((n, k) => {
-      const x = 10 + k * (cw + 10), on = o.evo === n, X2 = x + x2, xt = x + 12 + (cl - a) / 2; panel(x, y0, cw, h, { fill: on ? '#fff6dd' : PAPER }); if (on) rr(x, y0, cw, h, 14, null, GOLD, 5); thuCard(xt, y0 + 11, a, a * 1.24, { id, evo: n, lv }, { dong: 1 }); zone('nx' + n, xt, y0 + 12, a, a * 1.24, () => toast(n === 2 ? sp.ta2 : sp.ta), { ten: tenThu(id, n), cau: n === 2 ? sp.ta2 : sp.ta });
+      const x = 10 + k * (cw + 10), on = o.evo === n, X2 = x + x2, xt = x + 12 + (cl - a) / 2; panel(x, y0, cw, h, { fill: on ? '#fff6dd' : PAPER }); if (on) rr(x, y0, cw, h, 14, null, GOLD, 5); thuCard(xt, y0 + 11, a, a * 1.24, { id, evo: n, lv }, { dong: 1 }); zone('nx' + n, xt, y0 + 12, a, a * 1.24, () => go(new XemThu(id, () => this, { f: n, lv })), { ten: 'Xem trước ' + tenThu(id, n), cau: 'Chạm mở khung xem lớn, ngắm tiến hoá và xem thả chiêu' });
       S2.forEach(([ic, key], i) => { const v = st[k][key], v2 = st[1 - k][key], d = Math.round((v / v2 - 1) * 100), co = Math.abs(v / v2 - 1) > .02, X = x + 12 + (cl - wc) / 2, Y = ys + dg * (i + .5), m = co ? d > 0 ? '#2d6b4f' : '#b0331f' : '#5d4a48', z = f * 1.34; ico(G, hinhBT(ic), X, Y - z / 2, z); tx(v, X + z + 6, Y, f, co ? m : INK); if (co) tx((d > 0 ? '+' : '−') + Math.abs(d) + '%', X + wc, Y, chuMin(f * .84), m, { al: 'right' }); goi(X - 4, Y - dg / 2, wc + 8, dg, tenBT(ic) + ' ' + v, co ? (d > 0 ? 'Hơn' : 'Kém') + ' nhánh kia ' + Math.abs(d) + '%' : 'Ngang nhánh kia', hinhBT(ic)); });
       const V2 = tenDoc(sp.vai[k], wv, zv); V2.forEach((l, i) => tx(l, X2 + 2, yt + tz / 2 + (i - (V2.length - 1) / 2) * zv * 1.24, zv, '#2d6b4f', { max: wv }));
       const xo = j => X2 + wd - tz * (2 - j) - 8 * (1 - j); [[-1, 'nb', null], [3, 'nu', ultOf(id, n)]].forEach(([i, z, q], j) => oDoc(z + n, xo(j), yt, tz, tz, q, sp.el, i < 0 ? 'Bị động' : 'Chiêu cuối', this.xem === i, () => { this.xem = i; }));

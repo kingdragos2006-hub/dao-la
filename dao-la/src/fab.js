@@ -49,13 +49,20 @@ function veFab(dt) {
     G.save(); G.beginPath(); G.roundRect(X, y, w, z, z / 2); G.fillStyle = PAPER; G.fill(); G.clip();
     MUC.forEach((m, i) => { const [id, t, ic] = m, px = X + 12 + i * cw, on = id === fab.cur, dn = isP('nv' + id) ? 1.5 : 0; if (px > x) return; if (on) rr(px + 1, y + 5, cw - 2, z - 10, 15, RED, INK, 2.5); const chu = nhanMoi('nv_' + id), zz = chu ? 29 : 38; ico(G, hinhBT(ic), px + cw / 2 - zz / 2, y + (chu ? 7 : (z - zz) / 2) + dn, zz); if (chu) tx(t, px + cw / 2, y + z - 14 + dn, 12.5, on ? '#fff' : INK, { al: 'center', max: cw - 5 }); if (!on && coCham(id)) cham(px + cw - 15, y + 13, 5.5); if (fab.mo && fab.k === 1) zone('nv' + id, px, y - 6, cw, z + 14, () => doiMuc(m), { ten: t, ic: hinhBT(ic) }); });
     G.restore(); rr(X, y, w, z, z / 2, null, INK, 3);
+    if (w > z + 20) veTuyetNut(X + 8, y, w - z - 12, z, z / 2, .72);
   }
-  // nút: đóng là nón lá, mở là dấu đóng
+  // nút: đóng là nón lá (điểm xuyết nơ đỏ Tết, hoa mai và chút tuyết), mở là dấu đóng
   const d = isP('fab') ? 2 : 0, r = z / 2 - 1; G.beginPath(); G.arc(cx, cy + 4, r, 0, 7); G.fillStyle = INK; G.fill();
   if (k > .5) { G.beginPath(); G.arc(cx, cy + d, r - 1, 0, 7); G.fillStyle = '#7b6a5c'; G.fill(); G.lineWidth = 3; G.strokeStyle = INK; G.stroke(); }
   G.save(); G.translate(cx, cy + d);
   if (k > .5) { G.rotate((k - 1) * 1.57); G.lineCap = 'round'; G.beginPath(); G.moveTo(-9, -9); G.lineTo(9, 9); G.moveTo(9, -9); G.lineTo(-9, 9); G.strokeStyle = INK; G.lineWidth = 10; G.stroke(); G.strokeStyle = '#fff'; G.lineWidth = 5; G.stroke(); }
-  else { G.rotate(k * 1.57); const q = z * 1.06; ico(G, 'non', -q / 2, -q / 2, q); ico(G, 'lanon', -16, -21, 32); }
+  else {
+    G.rotate(k * 1.57); const q = z * 1.06; ico(G, 'non', -q / 2, -q / 2, q); ico(G, 'lanon', -16, -21, 32);
+    // dải nơ đỏ Tết + bông mai vàng + chút tuyết nhẹ trên vành nón
+    G.beginPath(); G.arc(0, 0, r - 3, -2.5, -1.1); G.strokeStyle = 'rgba(255,253,248,.88)'; G.lineWidth = 3.5; G.lineCap = 'round'; G.stroke();
+    veHoaTet(13, 12, 5.2, 1);
+    veHoaTet(-15, -11, 4.4, 0);
+  }
   G.restore();
   if (k < .1) { if (nhanMoi('fab')) { rr(cx - 23, y + z - 17 + d, 46, 18, 9, PAPER, INK, 2.5); tx('Menu', cx, y + z - 8 + d, 12.5, INK, { al: 'center' }); } if (MUC.some(m => m[0] !== fab.cur && coCham(m[0]))) cham(cx + z / 2 - 8, y + 8 + d, 7); }
   const c = Math.max(z + 12, 56 / U); zone('fab', W - c, H - c, c, c, () => { if (!fabVua()) moFab(!fab.mo); }, { snd: 0, ten: 'Menu', ic: 'non' });

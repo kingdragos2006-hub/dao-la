@@ -316,10 +316,363 @@ function artOf(id, evo, px, mode) {
   if (artCache.size > 100) artCache.delete(artCache.keys().next().value);
   artCache.set(k, c); return c;
 }
+// ===== Hồ sơ ảnh động, bảng màu mix riêng và hiệu ứng động cho đủ 78 hình thái thú (không trùng lặp) =====
+// c: [chính, phụ, nhấn, sáng]; m: [kiểu chuyển động, tốc độ, biên độ, trục Y]; fx: [kiểu hiệu ứng 2D, số hạt, nhịp, biến thể]; tv: [tràn viền, biến thể]
+const PET_FX = {
+  // Lửa
+  cualo_0:   { c: ['#d94626', '#f7a531', '#c77a44', '#fff0a8'], m: ['scuttle', 2.4, 1.0, .86],  fx: ['ember', 5, 1.0, 0],    tv: ['flame', 0] },
+  cualo_1:   { c: ['#b82418', '#ff6e1a', '#ffd24c', '#ffedb8'], m: ['pump', 2.1, 1.15, .88],    fx: ['kiln', 7, 1.15, 0],    tv: ['kiln', 0] },
+  cualo_2:   { c: ['#de9536', '#6eb846', '#d64428', '#fff4c8'], m: ['hop', 2.7, 1.05, .88],     fx: ['steam', 6, 1.0, 1],    tv: ['bread', 0] },
+  culi_0:    { c: ['#7a4c42', '#f28729', '#f7c548', '#ffe4b5'], m: ['slow', 1.3, .95, .86],     fx: ['ember', 4, .75, 1],    tv: ['coal', 0] },
+  culi_1:    { c: ['#c92e1e', '#ff8c24', '#ffe14d', '#5c2638'], m: ['surge', 2.6, 1.15, .84],   fx: ['kiln', 8, 1.25, 1],    tv: ['flame', 1] },
+  culi_2:    { c: ['#6c7094', '#b8bed9', '#f08632', '#eef0ff'], m: ['drift', 1.45, 1.1, .55],   fx: ['smoke', 7, .9, 0],     tv: ['smoke', 0] },
+  nieu_0:    { c: ['#b85c38', '#f5e8c2', '#e0a44c', '#fffdf0'], m: ['simmer', 3.4, .9, .88],    fx: ['steam', 5, .95, 0],    tv: ['pot', 0] },
+  nieu_1:    { c: ['#c8382c', '#f7f0d4', '#f0b238', '#ffe9a8'], m: ['pump', 2.35, 1.1, .9],     fx: ['rice', 7, 1.05, 0],    tv: ['rice', 0] },
+  nieu_2:    { c: ['#8a3622', '#e89c2e', '#ff6420', '#ffe394'], m: ['simmer', 4.1, 1.15, .88],  fx: ['sizzle', 7, 1.25, 0],  tv: ['crisp', 0] },
+  den_0:     { c: ['#e3482b', '#ffd554', '#b86e34', '#fff5c4'], m: ['pendulum', 1.9, 1.0, .14], fx: ['lantern', 5, .95, 0],  tv: ['lantern', 0] },
+  den_1:     { c: ['#cf2d24', '#f7b831', '#ff7c36', '#fff2b3'], m: ['drum', 1.85, 1.1, .5],     fx: ['lantern', 7, 1.15, 1], tv: ['pagoda', 0] },
+  den_2:     { c: ['#f5b232', '#e35678', '#3da898', '#fff4b8'], m: ['pendulum', 2.2, 1.12, .12],fx: ['garland', 8, 1.05, 0], tv: ['garland', 0] },
+  phich_0:   { c: ['#d9384a', '#ff8aa3', '#49a65e', '#fff6dc'], m: ['simmer', 3.8, 1.12, .88],  fx: ['steam', 7, 1.2, 2],    tv: ['floral', 0] },
+  // Nước
+  thoiloi_0: { c: ['#3c84a8', '#8ad1c6', '#e6af38', '#e8faf6'], m: ['leap', 2.6, 1.0, .86],     fx: ['splash', 5, 1.0, 0],   tv: ['wave', 0] },
+  thoiloi_1: { c: ['#266894', '#cf4e2e', '#7dd8d2', '#f7e6c8'], m: ['billow', 2.25, 1.15, .86], fx: ['wave', 7, 1.15, 0],    tv: ['sail', 0] },
+  thoiloi_2: { c: ['#3f8c82', '#d9442e', '#efe0b0', '#c8f7ee'], m: ['swing', 2.4, 1.12, .84],   fx: ['net', 7, 1.05, 0],     tv: ['net', 0] },
+  ngheo_0:   { c: ['#506885', '#68c2e0', '#d9b8a8', '#e6f8ff'], m: ['wiggle', 2.1, .95, .88],   fx: ['lotus', 5, .9, 0],     tv: ['lotus', 0] },
+  ngheo_1:   { c: ['#365178', '#5ecce8', '#68ab52', '#e8d7b0'], m: ['stomp', 1.75, 1.12, .9],   fx: ['lotus', 7, 1.1, 1],    tv: ['horn', 0] },
+  ngheo_2:   { c: ['#495e75', '#b87c42', '#82bd4a', '#f2dec0'], m: ['stomp', 2.05, 1.16, .9],   fx: ['splash', 7, 1.15, 1],  tv: ['plough', 0] },
+  thung_0:   { c: ['#48a2cc', '#d9a050', '#2b739c', '#eaf8ff'], m: ['roll', 1.95, 1.0, .8],     fx: ['net', 5, .95, 1],      tv: ['weave', 0] },
+  thung_1:   { c: ['#1e6ea8', '#e04832', '#f5c23b', '#c4f2ff'], m: ['billow', 2.0, 1.14, .82],  fx: ['wave', 7, 1.2, 1],     tv: ['prow', 0] },
+  thung_2:   { c: ['#2c94b8', '#f2b830', '#58b34c', '#ff6e54'], m: ['roll', 2.15, 1.1, .82],    fx: ['fruit', 7, 1.05, 0],   tv: ['market', 0] },
+  muc_0:     { c: ['#384569', '#6ab0d6', '#d64838', '#e4eff7'], m: ['squish', 2.2, 1.0, .86],   fx: ['ink', 5, .95, 0],      tv: ['scroll', 0] },
+  muc_1:     { c: ['#2a3552', '#d93829', '#f7c844', '#f7edd2'], m: ['swing', 1.9, 1.12, .84],   fx: ['ink', 7, 1.15, 1],     tv: ['scroll', 1] },
+  muc_2:     { c: ['#e89238', '#44b8d6', '#ffe066', '#fff8e0'], m: ['drift', 1.95, 1.05, .6],   fx: ['sun', 7, 1.1, 0],      tv: ['sun', 0] },
+  gieng_0:   { c: ['#2d6a94', '#72cce8', '#ffe994', '#74a852'], m: ['pump', 1.5, 1.0, .88],     fx: ['lotus', 8, .95, 2],    tv: ['well', 0] },
+  // Cỏ
+  mang_0:    { c: ['#7db046', '#c99b56', '#f5e7be', '#e0f7b0'], m: ['sprout', 2.4, 1.05, .9],   fx: ['leaf', 5, 1.0, 0],     tv: ['bamboo', 0] },
+  mang_1:    { c: ['#568c34', '#b4c958', '#eef2c4', '#a87d42'], m: ['chime', 1.6, 1.1, .92],    fx: ['leaf', 7, 1.05, 1],    tv: ['bamboo', 1] },
+  mang_2:    { c: ['#d93b2b', '#6cb346', '#f7c536', '#fff2c4'], m: ['chime', 2.0, 1.15, .92],   fx: ['festive', 8, 1.15, 0], tv: ['neu', 0] },
+  chung_0:   { c: ['#4b8c38', '#ebd094', '#d4442e', '#d6f2a6'], m: ['squish', 2.45, 1.0, .88],  fx: ['leaf', 5, .9, 2],      tv: ['dong', 0] },
+  chung_1:   { c: ['#36752c', '#f0b83a', '#d93829', '#faf0cc'], m: ['drum', 1.95, 1.1, .9],     fx: ['festive', 7, 1.05, 1], tv: ['dong', 1] },
+  chung_2:   { c: ['#469942', '#ffd23f', '#f06478', '#f5f0cf'], m: ['roll', 2.65, 1.15, .8],    fx: ['festive', 8, 1.2, 2],  tv: ['apricot', 0] },
+  chuoi_0:   { c: ['#8f3860', '#6db348', '#f0c858', '#f5bdd6'], m: ['pendulum', 2.05, 1.0, .16],fx: ['leaf', 5, .95, 3],     tv: ['banana', 0] },
+  chuoi_1:   { c: ['#e8b82e', '#4d9c3c', '#9e3866', '#fff2a6'], m: ['hop', 2.3, 1.1, .86],      fx: ['fruit', 7, 1.15, 1],   tv: ['banana', 1] },
+  chuoi_2:   { c: ['#72d6eb', '#fff6d1', '#d6943c', '#74c254'], m: ['buzz', 3.2, 1.05, .86],    fx: ['frost', 8, 1.1, 0],    tv: ['frost', 0] },
+  trau_0:    { c: ['#489444', '#e85a68', '#f7f2e4', '#b8eb96'], m: ['wiggle', 2.35, .95, .84],  fx: ['leaf', 5, 1.05, 4],    tv: ['betel', 0] },
+  trau_1:    { c: ['#328546', '#e03a52', '#f7c544', '#d4f7b8'], m: ['soar', 2.0, 1.12, .68],    fx: ['phoenix', 8, 1.15, 0], tv: ['phoenix', 0] },
+  trau_2:    { c: ['#4a7340', '#9c2d42', '#d4c3a3', '#d4e8ba'], m: ['slow', 1.55, 1.05, .86],   fx: ['phoenix', 7, .9, 1],   tv: ['betel', 1] },
+  rom_0:     { c: ['#dfa838', '#8c5a32', '#649e42', '#fff0b2'], m: ['chime', 1.75, 1.08, .9],   fx: ['straw', 8, 1.0, 0],    tv: ['straw', 0] },
+  // Điện
+  vere_0:    { c: ['#687c4a', '#f2b82e', '#d6e8b0', '#fff4a3'], m: ['buzz', 5.2, .95, .82],     fx: ['sonic', 5, 1.1, 0],    tv: ['wing', 0] },
+  vere_1:    { c: ['#4b5c3c', '#ffd42e', '#eb5a42', '#f2f7c8'], m: ['soar', 3.1, 1.15, .58],    fx: ['bolt', 7, 1.25, 0],    tv: ['bolt', 0] },
+  vere_2:    { c: ['#ff5ca8', '#ffd838', '#42d4e8', '#fff5d6'], m: ['hop', 3.1, 1.12, .86],     fx: ['sonic', 8, 1.25, 1],   tv: ['music', 0] },
+  de_0:      { c: ['#d98a38', '#f7cf38', '#f2e8d4', '#fff6b8'], m: ['leap', 2.5, 1.0, .88],     fx: ['bolt', 5, 1.0, 1],     tv: ['coil', 0] },
+  de_1:      { c: ['#f5c526', '#46384d', '#e0862e', '#fff8c4'], m: ['surge', 3.0, 1.18, .86],   fx: ['bolt', 8, 1.35, 2],    tv: ['bolt', 1] },
+  de_2:      { c: ['#e3503c', '#f5cb38', '#ece2ce', '#94d9ff'], m: ['scuttle', 2.9, 1.12, .86], fx: ['bolt', 7, 1.15, 3],    tv: ['ribbon', 0] },
+  loa_0:     { c: ['#d4cfc2', '#f0a828', '#5c788a', '#fff4c2'], m: ['drum', 2.6, 1.0, .86],     fx: ['sonic', 5, 1.05, 2],   tv: ['speaker', 0] },
+  loa_1:     { c: ['#e6a61e', '#4b687a', '#d94832', '#fff0a6'], m: ['drum', 2.9, 1.15, .88],    fx: ['sonic', 8, 1.3, 3],    tv: ['speaker', 1] },
+  loa_2:     { c: ['#3c3878', '#ffd652', '#7098e8', '#fff3c4'], m: ['drift', 1.75, 1.08, .72],  fx: ['night', 7, 1.05, 0],   tv: ['moon', 0] },
+  coc_0:     { c: ['#a34e38', '#f0c038', '#569c5e', '#ffe8a8'], m: ['hop', 2.4, 1.05, .9],      fx: ['rain', 5, .95, 0],     tv: ['cloud', 0] },
+  coc_1:     { c: ['#c9382b', '#ffd038', '#3c68a8', '#fff4bd'], m: ['drum', 2.2, 1.16, .88],    fx: ['rain', 7, 1.2, 1],     tv: ['royal', 0] },
+  coc_2:     { c: ['#3d8c4c', '#5eb8e8', '#ffd248', '#d6f5ff'], m: ['wiggle', 2.55, 1.1, .88],  fx: ['rain', 8, 1.25, 2],    tv: ['rainleaf', 0] },
+  tivi_0:    { c: ['#8c5a34', '#4ec9e8', '#f7c838', '#e8589c'], m: ['buzz', 4.4, 1.05, .88],    fx: ['night', 8, 1.3, 1],    tv: ['crt', 0] },
+  // Đất
+  nghe_0:    { c: ['#cf824c', '#f0b42e', '#8c4428', '#ffe8b8'], m: ['wiggle', 2.0, 1.0, .88],   fx: ['stone', 5, .95, 0],    tv: ['temple', 0] },
+  nghe_1:    { c: ['#b8442a', '#e8a238', '#689646', '#ffebb0'], m: ['stomp', 1.85, 1.14, .88],  fx: ['stone', 7, 1.15, 1],   tv: ['temple', 1] },
+  nghe_2:    { c: ['#2d68b8', '#78c8f2', '#f7cf48', '#f2f9ff'], m: ['slow', 1.65, 1.08, .88],   fx: ['porcelain', 8, 1.05, 0], tv: ['porcelain', 0] },
+  rua_0:     { c: ['#7d906e', '#b8b29c', '#7ea052', '#e8e4cc'], m: ['slow', 1.2, .9, .9],       fx: ['stone', 4, .8, 2],     tv: ['stele', 0] },
+  rua_1:     { c: ['#b8261e', '#f2c038', '#6e8c58', '#fff3b8'], m: ['pump', 1.6, 1.1, .9],      fx: ['coin', 7, 1.05, 0],    tv: ['stele', 1] },
+  rua_2:     { c: ['#468c78', '#c88846', '#72d4b8', '#fff0c4'], m: ['drift', 1.35, 1.05, .86],  fx: ['porcelain', 7, 1.0, 1], tv: ['tower', 0] },
+  heo_0:     { c: ['#d96846', '#f2b838', '#529c5c', '#ffe6c8'], m: ['squish', 2.6, 1.0, .88],   fx: ['coin', 5, 1.05, 1],    tv: ['coin', 0] },
+  heo_1:     { c: ['#f5be28', '#d93829', '#ffe878', '#fff8d4'], m: ['hop', 2.45, 1.14, .88],    fx: ['coin', 8, 1.25, 2],    tv: ['coin', 1] },
+  heo_2:     { c: ['#e37c42', '#e8d898', '#ffd038', '#68b8e0'], m: ['buzz', 3.5, 1.12, .86],    fx: ['coin', 8, 1.35, 3],    tv: ['tape', 0] },
+  coi_0:     { c: ['#8f887e', '#f5eedc', '#b88450', '#ffffff'], m: ['roll', 1.7, .95, .88],     fx: ['stone', 5, .9, 3],     tv: ['mill', 0] },
+  coi_1:     { c: ['#6c655c', '#d49a4c', '#a85a32', '#f2e4c4'], m: ['stomp', 1.65, 1.16, .9],   fx: ['stone', 7, 1.15, 4],   tv: ['mill', 1] },
+  coi_2:     { c: ['#b87c42', '#f2c84c', '#e8d8b0', '#fff7d6'], m: ['drum', 2.75, 1.14, .9],    fx: ['rice', 7, 1.2, 1],     tv: ['pestle', 0] },
+  voi_0:     { c: ['#b57e58', '#f2ece0', '#60944a', '#e8d6bc'], m: ['roll', 1.45, 1.0, .9],     fx: ['smoke', 6, .85, 1],    tv: ['limepot', 0] },
+  // Gió
+  dieu_0:    { c: ['#4fa89b', '#d4402c', '#f5e6c8', '#a8f0e2'], m: ['soar', 2.0, 1.05, .5],     fx: ['kite', 5, 1.0, 0],     tv: ['kite', 0] },
+  dieu_1:    { c: ['#226e6b', '#cf3624', '#f7c538', '#8af5e0'], m: ['soar', 2.65, 1.2, .48],    fx: ['kite', 8, 1.28, 1],    tv: ['storm', 0] },
+  dieu_2:    { c: ['#f5f0e2', '#4c82d4', '#e04238', '#b8d8ff'], m: ['leap', 2.8, 1.12, .52],    fx: ['kite', 7, 1.18, 2],    tv: ['paper', 0] },
+  co_0:      { c: ['#f7f2e2', '#eb9834', '#d9486a', '#c9e8d8'], m: ['chime', 1.8, .95, .9],     fx: ['feather', 5, .95, 0],  tv: ['hat', 0] },
+  co_1:      { c: ['#fbf6e8', '#e3446c', '#4ca684', '#f7c848'], m: ['swing', 2.15, 1.14, .88],  fx: ['feather', 8, 1.15, 1], tv: ['quaithao', 0] },
+  co_2:      { c: ['#f5efe0', '#e8ae32', '#64a850', '#ffeeb0'], m: ['hop', 2.5, 1.1, .88],      fx: ['rice', 7, 1.1, 2],     tv: ['pole', 0] },
+  mocau_0:   { c: ['#c99c58', '#68a654', '#86d6c4', '#f7e6bd'], m: ['billow', 2.1, 1.0, .82],   fx: ['breeze', 5, 1.0, 0],   tv: ['fan', 0] },
+  mocau_1:   { c: ['#42a896', '#d9a44e', '#94f2dc', '#fff3c4'], m: ['swing', 2.55, 1.15, .86],  fx: ['breeze', 8, 1.22, 1],  tv: ['fan', 1] },
+  mocau_2:   { c: ['#8f7248', '#5ca8be', '#f7c244', '#d8f2f5'], m: ['stomp', 1.9, 1.08, .9],    fx: ['rain', 7, 1.1, 3],     tv: ['raincoat', 0] },
+  lac_0:     { c: ['#c89438', '#4d8a78', '#f5d25c', '#fff0b8'], m: ['hop', 2.65, 1.0, .86],     fx: ['sun', 5, 1.0, 1],      tv: ['bronze', 0] },
+  lac_1:     { c: ['#d49b26', '#2e7d6c', '#ffe162', '#fff7cc'], m: ['soar', 2.35, 1.16, .52],   fx: ['sun', 8, 1.25, 2],     tv: ['bronze', 1] },
+  lac_2:     { c: ['#d48636', '#e84c2e', '#f7e8c4', '#ffe294'], m: ['simmer', 4.3, 1.15, .86],  fx: ['sizzle', 8, 1.3, 1],   tv: ['peanut', 0] },
+  phoi_0:    { c: ['#4a98d4', '#f7f4eb', '#e85a4a', '#9ce8dc'], m: ['pendulum', 2.55, 1.15, .14], fx: ['breeze', 8, 1.18, 2], tv: ['clothes', 0] },
+};
+const _pfCache = {};
+function petFxOf(id, evo) {
+  const e = SPECIES[id] && SPECIES[id].mot ? 0 : (+evo || 0), k = id + '_' + e;
+  if (PET_FX[k]) {
+    if (!PET_FX[k].ph) { let h = 0; for (let i = 0; i < k.length; i++) h = (h * 37 + k.charCodeAt(i)) % 997; PET_FX[k].ph = (h % 628) / 100; }
+    return PET_FX[k];
+  }
+  if (_pfCache[k]) return _pfCache[k];
+  const sp = SPECIES[id] || { el: 'thuong' }, E = EL[sp.el] || EL.thuong;
+  let h = 0; for (let i = 0; i < k.length; i++) h = (h * 41 + k.charCodeAt(i)) % 997;
+  const ms = ['hop', 'drift', 'pump', 'wiggle', 'soar', 'billow', 'squish', 'drum'];
+  const fs = ['ember', 'wave', 'leaf', 'bolt', 'stone', 'breeze', 'sun', 'lantern'];
+  return _pfCache[k] = { c: [E.c, E.l, E.d, '#fff5cc'], m: [ms[h % ms.length], 1.8 + (h % 14) * .12, 1.0, .86], fx: [fs[(h >> 2) % fs.length], 5 + e, 1.0, h % 3], tv: ['flame', 0], ph: (h % 628) / 100 };
+}
+// phép biến đổi động học riêng cho từng hình thái thú (tính quanh tâm neo tự nhiên)
+function petMotion(pf, t) {
+  const [kind, spd, amp, py] = pf.m, p = t * spd + pf.ph, a = amp;
+  let dx = 0, dy = 0, rot = 0, sx = 1, sy = 1, sk = 0;
+  if (kind === 'scuttle') {
+    dx = Math.sin(p) * .042 * a; dy = -Math.abs(Math.sin(p * 2)) * .026 * a;
+    rot = Math.cos(p) * .065 * a; sx = 1 + Math.sin(p * 2) * .035 * a; sy = 1 - Math.sin(p * 2) * .03 * a;
+  } else if (kind === 'pump') {
+    const b = Math.sin(p); sy = 1 + b * .058 * a; sx = 1 - b * .042 * a; dy = -Math.max(0, b) * .022 * a; rot = Math.sin(p * .5) * .025 * a;
+  } else if (kind === 'hop') {
+    const s = Math.sin(p), u = Math.max(0, s), land = Math.max(0, -s);
+    dy = -Math.pow(u, .85) * .068 * a; sy = 1 + u * .055 * a - land * .052 * a; sx = 1 - u * .04 * a + land * .055 * a; rot = Math.sin(p * .5) * .045 * a;
+  } else if (kind === 'slow') {
+    dx = Math.sin(p) * .026 * a; rot = Math.sin(p * .9) * .058 * a; sy = 1 + Math.sin(p * 1.4) * .034 * a; sx = 1 - Math.sin(p * 1.4) * .024 * a;
+  } else if (kind === 'surge') {
+    const f = Math.sin(p) + .35 * Math.sin(p * 3.1);
+    sy = 1 + f * .055 * a; sx = 1 - f * .032 * a; dy = -Math.abs(Math.sin(p)) * .034 * a; sk = Math.sin(p * 1.7) * .045 * a;
+  } else if (kind === 'drift') {
+    dx = Math.sin(p) * .048 * a; dy = Math.sin(p * 2) * .036 * a - .015; rot = Math.cos(p) * .06 * a; sx = 1 + Math.sin(p * 1.5) * .028 * a; sy = 1 - Math.sin(p * 1.5) * .024 * a;
+  } else if (kind === 'leap') {
+    const cy = (p % 6.283 + 6.283) % 6.283 / 6.283;
+    const j = cy < .35 ? Math.sin(cy / .35 * Math.PI) : 0, cr = cy > .78 ? Math.sin((cy - .78) / .22 * Math.PI) : 0;
+    dy = -j * .078 * a + cr * .014 * a; dx = (j - cr * .4) * .028 * a; sy = 1 + j * .06 * a - cr * .065 * a; sx = 1 - j * .04 * a + cr * .065 * a; rot = j * -.06 * a;
+  } else if (kind === 'billow') {
+    const w = Math.sin(p) + .3 * Math.sin(p * 2.3);
+    sk = w * .068 * a; rot = w * .052 * a; dy = -Math.abs(Math.cos(p)) * .026 * a; sx = 1 + Math.sin(p * 1.4) * .035 * a;
+  } else if (kind === 'swing') {
+    const w = Math.sin(p); rot = w * .085 * a; dx = w * .032 * a; dy = -Math.abs(Math.cos(p)) * .028 * a; sy = 1 + Math.cos(p * 2) * .032 * a;
+  } else if (kind === 'wiggle') {
+    rot = Math.sin(p * 1.5) * .065 * a; sk = Math.cos(p * 1.5) * .04 * a; sy = 1 + Math.sin(p * 3) * .036 * a; sx = 1 - Math.sin(p * 3) * .03 * a; dy = -Math.abs(Math.sin(p * 1.5)) * .022 * a;
+  } else if (kind === 'stomp') {
+    const st = Math.pow(Math.abs(Math.sin(p)), .65);
+    dy = -(1 - st) * .046 * a; sy = 1 - st * .055 * a + .02; sx = 1 + st * .05 * a - .015; rot = Math.cos(p) * .048 * a;
+  } else if (kind === 'sprout') {
+    const e = Math.sin(p); sy = 1 + e * .072 * a; sx = 1 - e * .052 * a; dy = -Math.max(0, e) * .026 * a; sk = Math.sin(p * .7) * .035 * a;
+  } else if (kind === 'chime') {
+    sk = Math.sin(p) * .078 * a; rot = Math.sin(p - .4) * .038 * a; sy = 1 + Math.cos(p * 2) * .025 * a;
+  } else if (kind === 'squish') {
+    const q = Math.sin(p); sx = 1 + q * .068 * a; sy = 1 - q * .062 * a; dy = Math.max(0, q) * .014 * a - Math.max(0, -q) * .03 * a; rot = Math.sin(p * .5) * .035 * a;
+  } else if (kind === 'roll') {
+    rot = Math.sin(p) * .115 * a; dx = Math.sin(p) * .042 * a; dy = -Math.abs(Math.sin(p * 2)) * .024 * a; sx = 1 + Math.cos(p * 2) * .028 * a;
+  } else if (kind === 'buzz') {
+    const on = Math.sin(p * .35) > -.15 ? 1 : .2;
+    dx = Math.sin(p * 3.8) * .022 * a * on; dy = Math.cos(p * 4.4) * .02 * a * on - .01 * on;
+    rot = Math.sin(p * 3.2) * .048 * a * on; sx = 1 + Math.sin(p * 4.1) * .032 * a * on; sy = 1 - Math.sin(p * 4.1) * .028 * a * on;
+  } else if (kind === 'pendulum') {
+    rot = Math.sin(p) * .105 * a; sk = Math.cos(p) * .03 * a; dy = Math.sin(p * 2) * .015 * a;
+  } else if (kind === 'soar') {
+    dx = Math.sin(p) * .045 * a; dy = Math.sin(p * 1.8) * .052 * a - .02; rot = Math.cos(p) * .085 * a; sx = 1 + Math.sin(p * 2.6) * .046 * a; sy = 1 - Math.sin(p * 2.6) * .028 * a;
+  } else if (kind === 'simmer') {
+    const j = Math.sin(p * 2.4) * .5 + Math.sin(p * 3.9) * .5;
+    dy = -Math.abs(j) * .032 * a; dx = Math.cos(p * 3.1) * .016 * a; sy = 1 + Math.abs(j) * .045 * a; sx = 1 - Math.abs(j) * .032 * a; rot = Math.sin(p * 1.9) * .038 * a;
+  } else if (kind === 'drum') {
+    const cy = (p % 6.283 + 6.283) % 6.283 / 6.283;
+    const hit = cy < .16 ? Math.sin(cy / .16 * Math.PI) : cy > .24 && cy < .44 ? Math.sin((cy - .24) / .2 * Math.PI) * 1.35 : 0;
+    sx = 1 + hit * .072 * a; sy = 1 - hit * .052 * a; dy = -hit * .032 * a; rot = Math.sin(p * .5) * .035 * a;
+  }
+  return { dx, dy, rot, sx, sy, sk, py };
+}
+// hiệu ứng động 2D vẽ trực tiếp quanh/trên từng hình thái thú (sau = 0 lớp nền sau thú, sau = 1 lớp hạt/hiệu ứng phía trước)
+function vePetFX(g, pf, t, x, y, s, sau, kEnh = 1) {
+  const [c0, c1, c2, c3] = pf.c, [kind, n0, rate, vr] = pf.fx, ph = pf.ph;
+  const cx = x + s * .5, cy = y + s * .54, tt = t * rate + ph;
+  if (!sau) {
+    // hào quang đa sắc dịu phía sau con thú (mix 2 màu đặc trưng của đúng hình thái đó)
+    const pul = .86 + .14 * Math.sin(tt * 2.1);
+    const r0 = s * (.36 + .06 * kEnh) * pul;
+    const rg = g.createRadialGradient(cx, cy, s * .04, cx, cy, r0);
+    rg.addColorStop(0, c3); rg.addColorStop(.45, c1); rg.addColorStop(1, 'rgba(255,255,255,0)');
+    g.save(); g.globalAlpha *= (.16 + .09 * kEnh); g.fillStyle = rg;
+    g.beginPath(); g.arc(cx, cy, r0, 0, 7); g.fill();
+    if (kEnh > 1.05) {
+      g.translate(cx, cy); g.rotate(tt * .45); g.globalAlpha *= .7;
+      g.strokeStyle = c0; g.lineWidth = Math.max(1.2, s * .014); g.setLineDash([s * .09, s * .07]);
+      g.beginPath(); g.arc(0, 0, s * .42, 0, 7); g.stroke(); g.setLineDash([]);
+    }
+    g.restore();
+    return;
+  }
+  const n = Math.max(3, Math.round(n0 * (.72 + .28 * kEnh)));
+  g.save(); g.lineCap = 'round'; g.lineJoin = 'round';
+  for (let i = 0; i < n; i++) {
+    const u = ((tt * (.38 + (i % 3) * .09) + i * .618) % 1 + 1) % 1;
+    const a = Math.sin(Math.PI * u), col = i % 3 === 0 ? c1 : i % 3 === 1 ? c2 : c3;
+    if (kind === 'ember' || kind === 'kiln') {
+      const px = x + s * (.14 + ((i * .31 + ph) % .72)) + Math.sin(tt * 3.2 + i * 2) * s * .07;
+      const py = y + s * (.74 - u * .86);
+      const r = s * (kind === 'kiln' ? .038 : .026) * (1 - u * .5);
+      g.globalAlpha = a * .92;
+      if (kind === 'kiln' && i % 2 === 0) {
+        g.fillStyle = i % 4 ? c0 : c1;
+        g.beginPath(); g.moveTo(px, py - r * 1.8); g.quadraticCurveTo(px + r * 1.3, py, px, py + r); g.quadraticCurveTo(px - r * 1.3, py, px, py - r * 1.8); g.fill();
+      } else {
+        g.fillStyle = i % 2 ? c1 : c3; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+      }
+    } else if (kind === 'steam' || kind === 'smoke') {
+      const px = x + s * (.2 + ((i * .29 + ph) % .6)) + Math.sin(tt * 2.2 + i * 1.8) * s * .09;
+      const py = y + s * ((kind === 'smoke' ? .8 : .42) - u * .66);
+      const r = s * (.035 + u * (kind === 'smoke' ? .068 : .045));
+      g.globalAlpha = a * (kind === 'smoke' ? .46 : .55);
+      g.fillStyle = i % 2 ? c3 : c1; g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+      if (vr === 1 && i % 2 === 0) { g.globalAlpha = a * .85; g.fillStyle = c0; g.beginPath(); g.ellipse(px + s * .05, py + s * .04, s * .018, s * .01, tt + i, 0, 7); g.fill(); }
+    } else if (kind === 'rice' || kind === 'sizzle') {
+      const ang = i * 2.399 + ph + (vr ? .5 : 0), d = s * (.14 + u * .44);
+      const px = cx + Math.cos(ang) * d, py = cy - s * .1 + Math.sin(ang) * d * .65 - u * s * .22;
+      g.globalAlpha = a * .92; g.fillStyle = i % 2 ? c3 : c1;
+      g.save(); g.translate(px, py); g.rotate(tt * 3 + i);
+      g.beginPath(); g.ellipse(0, 0, s * .032, s * .015, 0, 0, 7); g.fill();
+      if (kind === 'sizzle' && i % 2) { g.strokeStyle = c2; g.lineWidth = Math.max(1.2, s * .014); g.beginPath(); g.moveTo(-s * .03, 0); g.lineTo(s * .03, 0); g.stroke(); }
+      g.restore();
+    } else if (kind === 'lantern' || kind === 'garland') {
+      const ang = tt * (.7 + (i % 2) * .35) + i * (6.283 / n);
+      const px = cx + Math.cos(ang) * s * (.36 + (i % 2) * .1), py = cy + Math.sin(ang) * s * .28 - s * .06;
+      const r = s * (.028 + .016 * Math.sin(tt * 4 + i));
+      g.globalAlpha = .45 + .5 * Math.sin(tt * 3.5 + i);
+      g.fillStyle = i % 3 === 0 ? c0 : i % 3 === 1 ? c1 : c2;
+      g.beginPath(); g.arc(px, py, r * 1.7, 0, 7); g.fill();
+      g.fillStyle = c3; g.beginPath(); g.arc(px, py, r * .8, 0, 7); g.fill();
+    } else if (kind === 'splash' || kind === 'wave' || kind === 'lotus' || kind === 'net') {
+      if (i === 0 && (kind === 'lotus' || kind === 'splash')) {
+        const rp = (tt * .65) % 1;
+        g.globalAlpha = (1 - rp) * .6; g.strokeStyle = c1; g.lineWidth = Math.max(1.3, s * .016);
+        g.beginPath(); g.ellipse(cx, y + s * .88, s * (.18 + rp * .34), s * (.04 + rp * .07), 0, 0, 7); g.stroke();
+      }
+      const px = x + s * (.12 + ((i * .33 + ph) % .76)) + Math.sin(tt * 2.8 + i) * s * .06;
+      const py = y + s * (.84 - u * .86), r = s * (.022 + (i % 3) * .01);
+      g.globalAlpha = a * .88;
+      if (kind === 'wave') {
+        g.strokeStyle = i % 2 ? c3 : c1; g.lineWidth = Math.max(1.5, s * .02);
+        g.beginPath(); g.arc(px, py, r * 1.5, .2, 2.5); g.stroke();
+      } else {
+        g.fillStyle = i % 2 ? c3 : c1; g.strokeStyle = c0; g.lineWidth = 1;
+        g.beginPath(); g.arc(px, py, r, 0, 7); g.fill(); g.stroke();
+      }
+    } else if (kind === 'leaf' || kind === 'festive' || kind === 'fruit' || kind === 'phoenix') {
+      const px = x + s * (.06 + ((i * .31 + ph) % .88)) + Math.sin(tt * 2.2 + i * 1.6) * s * .1;
+      const py = y + s * (kind === 'phoenix' ? .76 - u * .86 : .08 + u * .82);
+      g.save(); g.translate(px, py); g.rotate(tt * 2.6 + i * 1.2); g.globalAlpha = a * .92;
+      g.fillStyle = col;
+      if (kind === 'festive' && i % 2 === 0) {
+        g.beginPath(); g.moveTo(0, -s * .04); g.lineTo(s * .026, 0); g.lineTo(0, s * .04); g.lineTo(-s * .026, 0); g.closePath(); g.fill();
+      } else {
+        g.beginPath(); g.ellipse(0, 0, s * (kind === 'phoenix' ? .054 : .042), s * .018, 0, 0, 7); g.fill();
+      }
+      g.restore();
+    } else if (kind === 'frost') {
+      const px = x + s * (.1 + ((i * .29 + ph) % .8)) + Math.cos(tt * 2 + i) * s * .06;
+      const py = y + s * (.12 + u * .78), r = s * .036;
+      g.save(); g.translate(px, py); g.rotate(tt * 1.5 + i); g.globalAlpha = a * .9;
+      g.strokeStyle = i % 2 ? c0 : c1; g.lineWidth = Math.max(1.3, s * .015);
+      for (let j = 0; j < 3; j++) { const ag = j * Math.PI / 3; g.beginPath(); g.moveTo(-Math.cos(ag) * r, -Math.sin(ag) * r); g.lineTo(Math.cos(ag) * r, Math.sin(ag) * r); g.stroke(); }
+      g.restore();
+    } else if (kind === 'ink') {
+      const ang = i * 1.7 + tt * .8, r = s * (.24 + (i % 3) * .1);
+      const px = cx + Math.cos(ang) * r, py = cy + Math.sin(ang) * r * .78;
+      g.globalAlpha = a * .85; g.fillStyle = i % 2 ? c0 : c2;
+      g.beginPath(); g.arc(px, py, s * (.022 + (1 - u) * .018), 0, 7); g.fill();
+      if (i % 2 === 0) { g.strokeStyle = c1; g.lineWidth = Math.max(1.4, s * .018); g.beginPath(); g.arc(cx, cy, r, ang - .35, ang + .25); g.stroke(); }
+    } else if (kind === 'sonic') {
+      const rp = ((tt * .9 + i / n) % 1 + 1) % 1, side = i % 2 ? 1 : -1;
+      g.globalAlpha = (1 - rp) * .88; g.strokeStyle = i % 2 ? c1 : c2; g.lineWidth = Math.max(1.6, s * .02);
+      g.beginPath(); g.arc(cx + side * s * .14, cy - s * .06, s * (.14 + rp * .32), side > 0 ? -.65 : Math.PI - .65, side > 0 ? .65 : Math.PI + .65); g.stroke();
+      if (vr === 1 && i < 3) { const ny = y + s * (.6 - u * .65), nx = cx + side * s * (.32 + Math.sin(tt * 3 + i) * .06); g.fillStyle = col; g.globalAlpha = a * .95; g.beginPath(); g.arc(nx, ny, s * .026, 0, 7); g.fill(); g.fillRect(nx + s * .018, ny - s * .08, Math.max(1.5, s * .016), s * .08); }
+    } else if (kind === 'bolt') {
+      const blink = Math.sin(tt * 8.5 + i * 2.4);
+      if (blink > .15) {
+        const ang = i * (6.283 / n) + Math.floor(tt * 4) * .7;
+        const x1 = cx + Math.cos(ang) * s * .22, y1 = cy + Math.sin(ang) * s * .22;
+        const x2 = cx + Math.cos(ang + .3) * s * .46, y2 = cy + Math.sin(ang + .3) * s * .46;
+        g.globalAlpha = (blink - .15) * 1.15; g.strokeStyle = i % 2 ? c1 : c3; g.lineWidth = Math.max(1.6, s * .022);
+        g.beginPath(); g.moveTo(x1, y1); g.lineTo((x1 + x2) / 2 + s * .05, (y1 + y2) / 2 - s * .04); g.lineTo(x2, y2); g.stroke();
+      }
+    } else if (kind === 'night') {
+      const px = x + s * (.08 + ((i * .37 + ph) % .84)), py = y + s * (.1 + ((i * .29 + ph) % .72));
+      const twk = Math.max(0, Math.sin(tt * 4 + i * 1.9));
+      g.globalAlpha = twk * .95; g.fillStyle = col;
+      const r = s * .038 * (.4 + .6 * twk);
+      g.beginPath(); g.moveTo(px, py - r); g.lineTo(px + r * .3, py - r * .3); g.lineTo(px + r, py); g.lineTo(px + r * .3, py + r * .3); g.lineTo(px, py + r); g.lineTo(px - r * .3, py + r * .3); g.lineTo(px - r, py); g.lineTo(px - r * .3, py - r * .3); g.closePath(); g.fill();
+      if (vr === 1 && i === 0) { const sy0 = y + ((tt * .55) % 1) * s * .8; g.globalAlpha = .32; g.fillStyle = c1; g.fillRect(x + s * .14, sy0, s * .72, Math.max(1.5, s * .025)); }
+    } else if (kind === 'rain') {
+      const px = x + s * (.08 + ((i * .27 + ph) % .84)) - u * s * .12, py = y + s * (.04 + u * .86);
+      g.globalAlpha = a * .85; g.strokeStyle = i % 2 ? c1 : c3; g.lineWidth = Math.max(1.4, s * .018);
+      g.beginPath(); g.moveTo(px, py); g.lineTo(px - s * .04, py + s * .1); g.stroke();
+    } else if (kind === 'coin' || kind === 'porcelain' || kind === 'stone') {
+      const px = x + s * (.12 + ((i * .31 + ph) % .76)) + Math.cos(tt * 2.1 + i) * s * .05;
+      const py = y + s * (.82 - u * .86), r = s * .032;
+      g.save(); g.translate(px, py); g.rotate(tt * 2.4 + i); g.globalAlpha = a * .92;
+      if (kind === 'coin') { g.fillStyle = i % 2 ? c1 : c3; g.strokeStyle = c0; g.lineWidth = 1.2; g.beginPath(); g.ellipse(0, 0, r * Math.max(.3, Math.abs(Math.cos(tt * 3 + i))), r, 0, 0, 7); g.fill(); g.stroke(); }
+      else if (kind === 'porcelain') { g.fillStyle = i % 2 ? c1 : c2; g.beginPath(); g.moveTo(0, -r * 1.3); g.lineTo(r, 0); g.lineTo(0, r * 1.3); g.lineTo(-r, 0); g.closePath(); g.fill(); }
+      else { g.fillStyle = i % 2 ? c0 : c2; g.fillRect(-r * .7, -r * .7, r * 1.4, r * 1.4); }
+      g.restore();
+    } else if (kind === 'sun') {
+      const ang = tt * .85 + i * (6.283 / n), d = s * (.32 + .1 * Math.sin(tt * 3 + i));
+      const px = cx + Math.cos(ang) * d, py = cy + Math.sin(ang) * d;
+      g.globalAlpha = .5 + .45 * Math.sin(tt * 3.5 + i); g.fillStyle = i % 2 ? c2 : c3;
+      g.beginPath(); g.arc(px, py, s * .026, 0, 7); g.fill();
+    } else {
+      // kite, feather, breeze, straw: dải gió / lông vũ / rơm bay lượn mượt
+      const px = x - s * .06 + u * s * 1.12, py = y + s * (.14 + ((i * .23 + ph) % .68)) + Math.sin(tt * 3.2 + i * 1.4) * s * .07;
+      g.globalAlpha = a * .85; g.strokeStyle = col; g.lineWidth = Math.max(1.5, s * .02);
+      if (kind === 'feather' || kind === 'straw') {
+        g.save(); g.translate(px, py); g.rotate(Math.sin(tt * 2.5 + i) * .8); g.fillStyle = col;
+        g.beginPath(); g.ellipse(0, 0, s * .048, s * .016, 0, 0, 7); g.fill(); g.restore();
+      } else {
+        g.beginPath(); g.moveTo(px - s * .08, py); g.quadraticCurveTo(px, py - s * .05, px + s * .08, py + s * .01); g.stroke();
+      }
+    }
+  }
+  g.restore();
+}
 // vẽ thú sao cho ô 200x200 nằm vừa hình vuông cạnh s, góc trên trái x,y. Ở mục Thú thì là ảnh của mô hình 3D (mo3d.js), chưa tới kịp thì chừa trống một thoáng
-// o: mode (tô một màu), flip, px (cỡ ảnh muốn lấy, bỏ trống thì vừa đúng chỗ vẽ), net (chỗ to: chụp lại cho nét)
+// o: mode (tô một màu), flip, px (cỡ ảnh muốn lấy, bỏ trống thì vừa đúng chỗ vẽ), net (chỗ to: chụp lại cho nét), anim (0 tắt chuyển động), noFx (1 tắt hạt quanh thú), rim (màu viền sáng chạy cùng chuyển động), bac (mức tiến hoá 0..2), seed (lệch pha)
 function drawArt(g, id, evo, x, y, s, o = {}) {
   const h = typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.mode, o.net) : null; if (h === 0) return; const c = h ? h.c : artOf(id, evo, s * RS(), o.mode), k = LE_K, off = LE / 200 * s;
-  if (o.flip) { g.save(); g.translate(x + s, y); g.scale(-1, 1); g.drawImage(c, -off, -off, s * k, s * k); g.restore(); }
-  else g.drawImage(c, x - off, y - off, s * k, s * k);
+  const cal = typeof calm === 'function' && calm(), tNow = typeof now === 'number' ? now * .001 : 0;
+  const dong = !o.mode && o.anim !== 0 && !cal && s >= 28;
+  const pf = dong || o.rim ? petFxOf(id, evo) : null;
+  const kEnh = o.bac ? 1 + o.bac * .38 : (evo > 0 ? 1.25 : .95);
+  if (dong && !o.noFx && s >= 34) vePetFX(g, pf, tNow + (o.seed || 0), x, y, s, 0, kEnh);
+  g.save();
+  if (dong) {
+    const M = petMotion(pf, tNow + (o.seed || 0)), px0 = x + s * .5, py0 = y + s * M.py;
+    g.translate(px0 + M.dx * s, py0 + M.dy * s);
+    if (M.rot) g.rotate(M.rot);
+    if (M.sk) g.transform(1, 0, M.sk, 1, 0, 0);
+    g.scale((o.flip ? -1 : 1) * M.sx, M.sy);
+    if (o.rim) {
+      const hr = typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.rim, o.net) : null;
+      const cr = hr ? hr.c : hr === 0 ? null : artOf(id, evo, s * RS(), o.rim);
+      if (cr) {
+        const d0 = Math.max(1.5, s * .022);
+        g.save(); g.globalAlpha *= o.bac >= 2 ? .48 : .36;
+        for (let i = 0; i < 6; i++) { const a = i * Math.PI / 3; g.drawImage(cr, -s * .5 - off + Math.cos(a) * d0, -s * M.py - off + Math.sin(a) * d0, s * k, s * k); }
+        g.restore();
+      }
+    }
+    g.drawImage(c, -s * .5 - off, -s * M.py - off, s * k, s * k);
+  } else {
+    if (o.rim) {
+      const hr = typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.rim, o.net) : null;
+      const cr = hr ? hr.c : hr === 0 ? null : artOf(id, evo, s * RS(), o.rim);
+      if (cr) {
+        const d0 = Math.max(1.5, s * .022);
+        g.save(); g.globalAlpha *= o.bac >= 2 ? .48 : .36;
+        for (let i = 0; i < 6; i++) {
+          const a = i * Math.PI / 3, rx = x + Math.cos(a) * d0, ry = y + Math.sin(a) * d0;
+          if (o.flip) { g.save(); g.translate(rx + s, ry); g.scale(-1, 1); g.drawImage(cr, -off, -off, s * k, s * k); g.restore(); }
+          else g.drawImage(cr, rx - off, ry - off, s * k, s * k);
+        }
+        g.restore();
+      }
+    }
+    if (o.flip) { g.translate(x + s, y); g.scale(-1, 1); g.drawImage(c, -off, -off, s * k, s * k); }
+    else g.drawImage(c, x - off, y - off, s * k, s * k);
+  }
+  g.restore();
+  if (dong && !o.noFx && s >= 34) vePetFX(g, pf, tNow + (o.seed || 0), x, y, s, 1, kEnh);
 }

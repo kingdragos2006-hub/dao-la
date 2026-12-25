@@ -74,20 +74,29 @@ const SCENE = {
     hills(g, w, h, h * .63, h * .05, 4, 14, '#7e3247'); mesa(w * .02, h * .76, w * .3, h * .26, '#6a2840', '#532036'); mesa(w * 1.0, h * .78, w * .26, h * .24, '#6a2840', '#532036');
     hills(g, w, h, h * .8, h * .07, 3, 40, '#54213a'); grass(g, w, h, h * .84, 6, '#c9772f', '#8d4130');
   },
-  dao(g, w, h) { // màn mở đầu: cây lá bài giữa đảo, mặt trời son
-    const s = w > h * 1.15 ? Math.min(w * .6, h * .84) : Math.min(w, h * .62), cx = w * (w > h * 1.15 ? .69 : .5), by = h * (w > h * 1.15 ? .8 : .72);
-    g.fillStyle = '#f3ddb0'; g.fillRect(0, 0, w, h);
-    g.fillStyle = '#e9cf9a'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(w * ((i * .37) % 1), h * (.06 + i * .075), w * .22, h * .008, 0, 0, 7); g.fill(); }
-    g.fillStyle = '#e8a93f'; g.beginPath(); g.arc(cx, by - s * .52, s * .456, 0, 7); g.fill(); g.fillStyle = '#d5402b'; g.beginPath(); g.arc(cx, by - s * .52, s * .43, 0, 7); g.fill(); // viền vàng hoè như bản in lệch màu
+  dao(g, w, h) { // màn mở đầu lễ hội Đông – Xuân: cây lá bài giữa đảo phủ tuyết nhẹ, hoa đào hoa mai & đèn lồng đỏ đón năm mới
+    const s = Math.min(w * .56, h * .86), cx = w * .5, by = h * .82;
+    g.fillStyle = grad(g, 0, h * .78, ['#1a465c', '#3c7a8a', '#d7b58a', '#f6dab0']); g.fillRect(0, 0, w, h);
+    // mây đông ánh vàng và sao sớm lấp lánh trên trời
+    g.fillStyle = 'rgba(255,246,225,.22)'; for (let i = 0; i < 7; i++) { g.beginPath(); g.ellipse(w * ((i * .37 + .08) % 1), h * (.07 + i * .065), w * .22, h * .011, 0, 0, 7); g.fill(); }
+    for (let i = 0; i < 18; i++) { const sx = w * (((i * 73 + 17) % 100) / 100), sy = h * (((i * 41 + 9) % 44) / 100); g.fillStyle = i % 3 ? 'rgba(255,248,220,.55)' : 'rgba(186,238,255,.5)'; g.beginPath(); g.arc(sx, sy, 1.4 + (i % 3) * .6, 0, 7); g.fill(); }
+    // mặt trời son năm mới nằm chính giữa phía sau đảo
+    g.fillStyle = '#f0b640'; g.beginPath(); g.arc(cx, by - s * .5, s * .46, 0, 7); g.fill();
+    g.fillStyle = '#d5402b'; g.beginPath(); g.arc(cx, by - s * .5, s * .432, 0, 7); g.fill();
     song(g, w, h, by - s * .03, s);
-    // đảo
-    g.fillStyle = INK; g.beginPath(); g.ellipse(cx, by, s * .56, s * .115, 0, 0, 7); g.fill(); g.fillStyle = '#e3b566'; g.beginPath(); g.ellipse(cx, by - 4, s * .55, s * .105, 0, 0, 7); g.fill(); g.fillStyle = '#4f9a55'; g.beginPath(); g.ellipse(cx, by - s * .03, s * .48, s * .085, 0, 0, 7); g.fill();
+    // đảo trung tâm phủ cỏ xanh & mảng tuyết đông
+    g.fillStyle = INK; g.beginPath(); g.ellipse(cx, by, s * .74, s * .125, 0, 0, 7); g.fill();
+    g.fillStyle = '#e3b566'; g.beginPath(); g.ellipse(cx, by - 4, s * .725, s * .114, 0, 0, 7); g.fill();
+    g.fillStyle = '#4f9a55'; g.beginPath(); g.ellipse(cx, by - s * .03, s * .64, s * .092, 0, 0, 7); g.fill();
+    g.fillStyle = 'rgba(246,252,255,.86)'; g.beginPath(); g.ellipse(cx - s * .24, by - s * .035, s * .22, s * .034, -.06, 0, 7); g.ellipse(cx + s * .26, by - s * .03, s * .2, s * .032, .05, 0, 7); g.ellipse(cx, by - s * .018, s * .18, s * .026, 0, 0, 7); g.fill();
     const q = s / 200; g.save(); g.translate(cx - 100 * q, by - 196 * q); g.scale(q, q); const a = pen(g);
     a.p('M84 190Q94 140 82 104Q70 84 48 74L54 66Q78 70 90 86Q92 62 84 40L94 38Q104 60 104 84Q118 66 142 62L146 70Q122 80 114 104Q106 142 122 190Z', '#7a4a2c', { lw: 4.5, sh: [['M104 30Q100 140 112 194H140V40Z', '#573220']] });
-    const r = rngFrom(17), cs = ['#5fae5a', '#8cc665', '#f0b42e', '#4fa79b', '#f8ecd2', '#3f8a4a'];
-    for (let i = 0; i < 118; i++) { const t = r() * 6.283, d = Math.sqrt(r()), k = i % 3, [ox, oy, rx, ry] = [[100, 42, 52, 34], [50, 62, 36, 24], [150, 60, 36, 24]][k]; cardLeaf(g, ox + Math.cos(t) * rx * d, oy + Math.sin(t) * ry * d, 19 + r() * 7, (r() - .5) * 2.4, cs[Math.floor(r() * cs.length)]); }
+    const r = rngFrom(17), cs = ['#5fae5a', '#f79ab2', '#ffd94a', '#4fa79b', '#f8f6f0', '#d9483b', '#8cc665'];
+    for (let i = 0; i < 122; i++) { const t = r() * 6.283, d = Math.sqrt(r()), k = i % 3, [ox, oy, rx, ry] = [[100, 42, 54, 35], [48, 62, 38, 25], [152, 60, 38, 25]][k]; cardLeaf(g, ox + Math.cos(t) * rx * d, oy + Math.sin(t) * ry * d, 19 + r() * 7, (r() - .5) * 2.4, cs[Math.floor(r() * cs.length)]); }
+    // tuyết phủ nhẹ đỉnh tán cây + đèn lồng treo hai nhánh
+    g.fillStyle = 'rgba(255,253,248,.82)'; g.beginPath(); g.ellipse(100, 14, 34, 8, 0, 0, 7); g.ellipse(46, 40, 22, 6.5, -.12, 0, 7); g.ellipse(154, 39, 22, 6.5, .12, 0, 7); g.fill();
     g.restore();
-    for (const [x, y, z, t, c] of [[.1, .3, .07, .5, '#f8ecd2'], [.9, .24, .08, -.6, '#8cc665'], [.06, .55, .06, 1.1, '#4fa79b'], [.94, .52, .065, .9, '#f0b42e'], [.2, .16, .055, -.3, '#5fae5a'], [.8, .13, .06, .4, '#f8ecd2']]) cardLeaf(g, w * x, h * y, s * z * 1.4, t, c);
+    for (const [x, y, z, t, c] of [[.08, .28, .065, .5, '#f79ab2'], [.92, .24, .072, -.6, '#ffd94a'], [.06, .56, .058, 1.1, '#f8f6f0'], [.94, .54, .06, .9, '#d9483b'], [.18, .15, .052, -.3, '#8cc665'], [.82, .14, .055, .4, '#f79ab2']]) cardLeaf(g, w * x, h * y, s * z * 1.35, t, c);
   },
   // Cây Đa: gốc cây, ngang tầng mây, rồi gần cung trăng
   da0(g, w, h) {

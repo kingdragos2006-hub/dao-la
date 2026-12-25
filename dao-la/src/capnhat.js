@@ -2,6 +2,20 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-2-dong-am-dao-la',
+    ngay: '26/12/2026',
+    ten: 'v2.2 — Đông Ấm Đảo Lá: Hội Xuân, 12 Hệ & Thú Sống Động',
+    ic: 'i_lon',
+    muc: [
+      'Khoác áo lễ hội Đông Ấm · Đón Xuân lên toàn bộ giao diện game: nền đảo tuyết rơi, đèn lồng đung đưa, dây đèn lễ hội, phủ tuyết và hoa đào/hoa mai trên các nút và bảng hộp thoại; nút Bắt đầu được đưa ra chính giữa màn hình mở đầu.',
+      'Tinh gọn và cân bằng lại bảng thuộc tính xuống còn 12 hệ (Lửa, Nước, Cỏ, Đất, Điện, Gió, Băng, Sắt, Độc, Võ, Vía, Đêm) với 39 khắc, 35 kháng, 4 vô hiệu; phần khắc/bị khắc/kháng/vô hiệu được cất gọn, chỉ hiện chi tiết khi chạm vào ô biểu tượng hệ.',
+      'Mỗi con thú và từng nhánh tiến hoá (đủ 78 hình thái) đều có bảng màu đa sắc, chuyển động 2D sống động, hiệu ứng động và hoạ tiết tràn viền riêng không trùng lặp; hai nhánh tiến hoá trái/phải nay ngang nhau về độ rực rỡ và lấp lánh.',
+      'Mở rộng khung xem thú trong mục Thú và bổ sung màn Xem thú mở rộng (xem trước cả thú lúc nhỏ lẫn hai nhánh tiến hoá): chạm vào thú để xem nó thả kỹ năng ngẫu nhiên kèm hiệu ứng và âm thanh riêng, hoặc bấm thẳng từng ô kỹ năng để xem trước.',
+      'Trong Hành trang, thêm nút Đổi thú (và nút đổi nhanh ở từng vị trí) mở kho thú ngay trước trận để chạm hoặc kéo thả đổi đội hình; nâng cấp viền động, ánh kim và tràn viền theo từng bậc cho trang bị, quà quê, bảo vật làng, ấn son và duyên hội.',
+      'Sửa triệt để lỗi không cuộn đọc hết tờ cập nhật và lỗi không xem được các bản cũ: nay vuốt tay hoặc lăn chuột mượt khắp nội dung, bấm "Các bản trước" để xem toàn bộ lịch sử ngay trong hộp thoại (hoặc mở lại từ Cài đặt và màn mở đầu).',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-0-he-thong-18-he',
     ngay: '26/12/2026',
     ten: 'v2.0 — Hệ thống 18 hệ & Song hệ',
@@ -113,57 +127,73 @@ const CAP_NHAT = [
   },
 ];
 
-// hiển thị tờ "Có gì mới" (dùng sheet sẵn có của game; sau này thống nhất lại giao diện cùng Claude)
+// hiển thị tờ "Có gì mới" / "Nhật ký cập nhật": luôn cuộn mượt được hết mọi dòng và chuyển xem bản cũ ngay trong hộp thoại
 function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
   if (!ban) return;
-  const ds = xemCu ? CAP_NHAT : [].concat(ban);
-  const sc = { y: 0 };
-  const coCu = xemCu || CAP_NHAT.length > ds.length;
-  const wMax = 520;
-  const tinhCao = w => {
-    const rw = w - 58;
-    let h = 48;
+  const goc = [].concat(ban);
+  let xem = !!xemCu;
+  const sc = { y: 0, full: 0 };
+  const dsCua = () => (xem ? CAP_NHAT : goc);
+  const wMax = 560;
+  const caoNoiDung = (w, ds) => {
+    const rw = w - 64;
+    let th = 4;
     for (const b of ds) {
-      h += 30;
-      for (const s of b.muc) h += lines(s, rw, 14).length * 20 + 6;
-      h += 10;
+      th += 36;
+      for (const s of b.muc) th += lines(s, rw, 14).length * 20 + 7;
+      th += 10;
     }
-    return clamp(h + 68, 196, 360);
+    return th + 12;
   };
-  openModal(sheet(wMax, tinhCao, xemCu ? 'Nhật ký cập nhật' : 'Có gì mới', (x, y, w, h) => {
-    const top = y + 48, vh = h - 114, rw = w - 58;
+  const tinhCao = w => clamp(caoNoiDung(w, dsCua()) + 118, 224, Math.min(480, H - 16));
+  const m = sheet(wMax, tinhCao, xem ? 'Nhật ký cập nhật' : 'Có gì mới', (x, y, w, h) => {
+    const ds = dsCua(), top = y + 48, vh = h - 114, rw = w - 64;
+    const raw = caoNoiDung(w, ds);
     const ve = () => {
-      let q = top + 2;
+      let q = top + 4;
       for (const b of ds) {
-        rr(x + 18, q, w - 36, 26, 9, '#fff6dd', GOLD, 2);
-        if (b.ic && ICON[b.ic]) ico(G, b.ic, x + 24, q + 3, 20);
-        const tx0 = b.ic && ICON[b.ic] ? x + 49 : x + 28;
-        tx(b.ten, tx0, q + 13, 14.5, RED, { f: 'd', max: w - 130 });
-        tx(b.ngay, x + w - 28, q + 13, 12.2, '#6b5750', { al: 'right', f: 'b' });
-        q += 34;
+        rr(x + 16, q, w - 40, 28, 9, '#fff6dd', GOLD, 2);
+        if (b.ic && ICON[b.ic]) ico(G, b.ic, x + 22, q + 4, 20);
+        const tx0 = b.ic && ICON[b.ic] ? x + 47 : x + 26;
+        tx(b.ten, tx0, q + 14, 14.5, RED, { f: 'd', max: w - 138 });
+        tx(b.ngay, x + w - 32, q + 14, 12.2, '#6b5750', { al: 'right', f: 'b' });
+        q += 36;
         for (const s of b.muc) {
-          G.beginPath(); G.arc(x + 28, q + 8, 3.2, 0, 7); G.fillStyle = RED; G.fill();
-          const n = para(s, x + 40, q, rw, 14, INK, { lh: 20 });
-          q += n + 6;
+          G.beginPath(); G.arc(x + 26, q + 8, 3.2, 0, 7); G.fillStyle = RED; G.fill();
+          const n = para(s, x + 38, q, rw, 14, INK, { lh: 20 });
+          q += n + 7;
         }
-        q += 8;
+        q += 10;
       }
       return q - top;
     };
-    const need = tinhCao(w) - 114;
-    if (need > vh + 2) {
-      scrollBox(sc, x + 6, top, w - 12, vh, sc.full || need + 16, () => { sc.full = ve(); });
-    } else {
-      ve();
+    // luôn dùng scrollBox với chiều cao thực (không bị cắt ngắn), hỗ trợ vuốt tay và lăn chuột
+    scrollBox(sc, x + 6, top, w - 20, vh, Math.max(vh, sc.full || raw), () => { sc.full = ve() + 10; });
+    if (sc.max > 2) {
+      const k = Math.max(24, vh * vh / (vh + sc.max));
+      rr(x + w - 12, top + 2, 5, vh - 4, 2.5, 'rgba(138,106,68,.24)');
+      rr(x + w - 12, top + 2 + (vh - 4 - k) * sc.y / sc.max, 5, k, 2.5, '#a06a2e');
+      if (sc.y < sc.max - 4) {
+        const gd = G.createLinearGradient(0, top + vh - 26, 0, top + vh);
+        gd.addColorStop(0, 'rgba(248,236,210,0)'); gd.addColorStop(.82, PAPER);
+        G.fillStyle = gd; G.fillRect(x + 8, top + vh - 26, w - 26, 27);
+        const cx = x + w / 2, cy = top + vh - 7;
+        G.beginPath(); G.moveTo(cx - 9, cy - 5); G.lineTo(cx, cy + 2); G.lineTo(cx + 9, cy - 5);
+        G.strokeStyle = RED; G.lineWidth = 3; G.lineCap = G.lineJoin = 'round'; G.stroke();
+      }
     }
+    const coCu = CAP_NHAT.length > 1;
     if (coCu) {
       const bw = (w - 50) / 2;
-      btn('cncu', x + 18, y + h - 56, bw, 44, xemCu ? 'Chỉ bản mới nhất' : 'Các bản trước', () => { closeModal(); moCapNhat(ban, xemCu ? 0 : 1); }, { size: 14.5, c: '#2b6a78', k: xemCu ? 've' : 'nk', chu: 1 });
+      btn('cncu', x + 18, y + h - 56, bw, 44, xem ? 'Chỉ bản mới nhất' : 'Các bản trước', () => {
+        xem = !xem; sc.y = 0; sc.full = 0; m.title = xem ? 'Nhật ký cập nhật' : 'Có gì mới'; nudge(400);
+      }, { size: 14.5, c: '#2b6a78', k: xem ? 've' : 'nk', chu: 1 });
       btn('cnok', x + 32 + bw, y + h - 56, bw, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd', k: 'tich', chu: 1 });
     } else {
       btn('cnok', x + w / 2 - 115, y + h - 56, 230, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd', k: 'tich', chu: 1 });
     }
-  }));
+  });
+  openModal(m);
 }
 
 // kiểm tra và tự mở thông báo đúng 1 lần khi vào màn bản đồ chính (bỏ qua người mới tạo đội và tránh chồng lên tờ coGiMoi cũ)

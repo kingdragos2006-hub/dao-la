@@ -55,7 +55,7 @@ class ThuScr {
   doi(x0, lw) {
     const B = sucBo(S), R = sucDoi(S), pw = powerOfT(teamUnits(S), R), nd = B.ds.filter(d => d.l === 'duyen').length, nh = B.ds.length - nd, nv = [0, 1, 2].filter(a => mucVung(S, a)).length, xp = x0 + lw;
     nutHinh('xc', xp - 34, 1.5, 34, 'xep', () => choSheet(), { c: '#2b7a6b' }); bh('{luc}' + pw, xp - 46, 20, 18.5, '#fff', { al: 'right' });
-    nutHinh('bhe', xp + 10, 1.5, 34, 'len', () => bangHeSheet(), { ten: 'Bảng khắc hệ', cau: 'Xem khắc, bị khắc, kháng, vô hiệu của 18 hệ', c: '#2b6a78' });
+    nutHinh('bhe', xp + 10, 1.5, 34, 'len', () => bangHeSheet(), { ten: 'Bảng khắc hệ', cau: 'Xem khắc, bị khắc, kháng, vô hiệu của 12 hệ', c: '#2b6a78' });
     let y = 58; const tw0 = (lw - 14) / 3, th = Math.min(tw0 * 1.24, H * .39, H - y - 170), K = this.keo;
     S.team.forEach((id, i) => {
       const u = S.own[id], x = x0 + 2 + i * (tw0 + 5), cx = x + tw0 / 2; this.oDoi[i] = [x, y, tw0, th + 23];
@@ -199,8 +199,7 @@ function choSheet(xong) {
       const px = dangK ? clamp(keo.x, fx + q * .35, fx + fw - q * .35) : X(vt[i]);
       const py = dangK ? clamp(keo.y + q * .35, ye + q * .6, yn + 6) : yn + 2 + di * 9 - (chon === i ? 5 : 0);
       const ax = px - q / 2, ay = py - q * .945;
-      if (chon === i || dangK) for (let k = 0; k < 10; k++) { const t = k * Math.PI / 5; drawArt(G, id, u.evo, ax + Math.cos(t) * 4, ay + Math.sin(t) * 4, q, { mode: GOLD, px: z * RS(), net: 1 }); }
-      drawArt(G, id, u.evo, ax, ay, q, { px: z * RS(), net: 1 });
+      drawArt(G, id, u.evo, ax, ay, q, { px: z * RS(), net: 1, rim: chon === i || dangK ? GOLD : null, bac: bacThe(id, u.evo, u.lv), seed: i * 1.1 });
     });
     // bảng tên: hệ, tên, cấp trên một dòng
     S.team.map((id, i) => i).sort((a, b) => Math.abs(vt[b] - b) - Math.abs(vt[a] - a)).forEach(i => {

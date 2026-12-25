@@ -50,12 +50,40 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     kt(X.modals.length === 1 && X.modals[0].title === 'Có gì mới' && X.S.tut.cn === maMoi, 'khi có mã mới hơn thì hiện lại đúng 1 lần');
     await e.tap('cnok');
     await e.tick(200);
-    // 4b) Bỏ lỡ nhiều bản -> một tờ kể đủ các bản chưa xem
+    // 4b) Bỏ lỡ nhiều bản -> một tờ kể đủ các bản chưa xem, cuộn được hết và bấm "Các bản trước" xem được đủ bản cũ
     if (X._ev('CAP_NHAT.length') > 2) {
       X.S.tut.cn = X._ev('CAP_NHAT[2].ma'); let chu2 = ''; e.moiChu(s => { chu2 += ' ' + s; });
       X.go(new X.MapScr()); await e.tick(1500);
-      kt(X.modals.length === 1 && chu2.includes(X._ev('CAP_NHAT[0].ten')) && X._ev('CAP_NHAT[1].ten') !== '' , 'bỏ lỡ hai bản thì gộp vào một tờ'); await e.tap('cnok'); await e.tick(200);
+      kt(X.modals.length === 1 && chu2.includes(X._ev('CAP_NHAT[0].ten')) && X._ev('CAP_NHAT[1].ten') !== '', 'bỏ lỡ hai bản thì gộp vào một tờ');
+      const sc0 = X.scrollers[0];
+      kt(!!sc0 && sc0.max > 20, 'tờ cập nhật dài bật vùng cuộn (scrollBox) với max > 20', sc0 ? 'max=' + Math.round(sc0.max) : 'không có scroller');
+      if (sc0 && sc0.max > 20) {
+        const y0 = sc0.y;
+        await e.drag(sc0.x0 + sc0.vw / 2, sc0.y0 + sc0.vh * .75, sc0.x0 + sc0.vw / 2, sc0.y0 + sc0.vh * .2);
+        await e.tick(160);
+        kt(X.scrollers[0] && X.scrollers[0].y > y0 + 10, 'vuốt tay cuộn đọc tiếp được nội dung cập nhật', 'y=' + (X.scrollers[0] ? Math.round(X.scrollers[0].y) : -1));
+      }
+      // bấm Các bản trước -> chuyển ngay trong hộp thoại sang Nhật ký cập nhật và hiện cả bản cũ nhất khi cuộn xuống đáy
+      kt(!!e.zone('cncu'), 'có nút Các bản trước');
+      await e.tap('cncu');
+      await e.tick(200);
+      kt(X.modals.length === 1 && X.modals[0].title === 'Nhật ký cập nhật', 'bấm Các bản trước đổi sang Nhật ký cập nhật ngay trong hộp thoại');
+      const scCu = X.scrollers[0];
+      kt(!!scCu && scCu.max > 150, 'Nhật ký cập nhật đủ dài để cuộn tới các bản cũ', scCu ? 'max=' + Math.round(scCu.max) : 'không có');
+      if (scCu && scCu.max > 0) {
+        let chuCu = ''; e.moiChu(s => { chuCu += ' ' + s; });
+        scCu.y = scCu.max; X._ev('nudge(300)'); await e.tick(120);
+        const banCuNhat = X._ev('CAP_NHAT[CAP_NHAT.length - 1].ten');
+        kt(chuCu.includes(banCuNhat), 'cuộn xuống đáy thấy được cả bản cập nhật cũ nhất', banCuNhat);
+      }
+      await e.tap('cnok'); await e.tick(200);
     }
+    // 4c) Mở Nhật ký cập nhật lại được từ Cài đặt và từ màn Mở đầu
+    X.settings(); await e.tick(260);
+    kt(!!e.zone('cnlog'), 'Cài đặt có nút mở lại Nhật ký cập nhật');
+    await e.tap('cnlog'); await e.tick(260);
+    kt(X.modals.length === 1 && X.modals[0].title === 'Nhật ký cập nhật', 'bấm Cập nhật trong Cài đặt mở được Nhật ký cập nhật');
+    await e.tap('cnok'); await e.tick(200);
     kt(!e.errs.length, 'không có lỗi', e.errs[0] || '');
   }
 

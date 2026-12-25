@@ -6,7 +6,7 @@
 const Thu3D = window.Thu3D = {
   // [số byte, mã] của ba gói ảnh, do test/chup3d.cjs ghi
   GOI: {'anh/0': [645599, 'f4712a59'], 'anh/1': [588511, 'ed8d530d'], 'anh/2': [581815, 'b551378c']},
-  MAN: { thu: 1, detail: 1, nhanh: 1, evo: 1 }, // màn nào dùng hình 3D
+  MAN: { thu: 1, detail: 1, nhanh: 1, evo: 1, xemthu: 1 }, // màn nào dùng hình 3D
   NHIN: 25, NGUOC: 13, NUA: 11, CO: 416, CHO: 900, // hướng mặt, độ ngước của máy, nửa góc mở (độ), cỡ ảnh gói sẵn (px), chờ bao lâu thì thôi chừa trống mà vẽ hình cũ (ms)
   kho: [], nho: new Map(), gan: {}, dem: 0, hong: 0, // kho[bước lớn]: { t, a: {id: base64 rồi Blob} } hoặc { t } khi đang tải
   R: null, S: null, K: {}, // R: máy vẽ, S: con đang sống, K: khung máy của từng con
@@ -80,17 +80,17 @@ const Thu3D = window.Thu3D = {
     const T = Tran3D, dung = () => { if (this.S !== s || !this.may()) return; const R = this.R; s.o = 0; const o = this.conMoi(id, evo); this.dung(o.c); R.s.add(o.g); const xong = () => { if (this.S !== s || this.R !== R) { this.boCon(o); return; } R.san = 1; o.c.nghiK = 1; o.c.chop = 1600; s.o = o; s.t = 0; nudge(400); }; if (R.san) xong(); else R.r.compileAsync(R.s, R.cam).then(xong, xong); }, hong = e => { console.warn('thú 3D', k, e); if (this.S === s) s.hong = 1; };
     if (T.da.has('ma') && T.da.has('thu/' + k)) try { dung(); } catch (e) { hong(e); } else Promise.all([T.tep('ma'), T.tep('thu/' + k)]).then(dung).catch(hong); return s;
   },
-  /* vẽ mô hình sống vào khung rộng L cao H đặt ở mép trái x0 của trang chu; ô vuông của con thú có tâm (cx, cy) trong khung, cạnh as. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
-  song(chu, id, evo, dt, L, H, cx, cy, as, x0 = 0) {
+  /* vẽ mô hình sống vào khung rộng L cao H đặt ở mép trái x0 của trang chu; ô vuông của con thú có tâm (cx, cy) trong khung, cạnh as. dong: độ nhún/lao khi thả chiêu xem trước. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
+  song(chu, id, evo, dt, L, H, cx, cy, as, x0 = 0, dong = null) {
     if (!this.o() || this.hong > 1) return 0; const s = this.goi(chu, id, evo), o = s.o; if (!o) return 0; const dung = modals.length > 0, q = Math.min(RS(), 2.2, Math.sqrt(1.1e6 / (L * H)));
     if (!s.keo && s.vx) { s.yaw += s.vx * dt; s.vx *= Math.pow(.93, dt / 16); if (Math.abs(s.vx) < .01) s.vx = 0; nudge(60); } if (s.yaw > 180) s.yaw -= 360; else if (s.yaw < -180) s.yaw += 360;
-    try { if (!calm() && !dung) { s.t = Math.min(1, s.t + dt / 500); o.c.nghiK = s.t; o.c.buoc(dt); } const z = as * LE_K, lx = LE / 200 * as; this.ve(o, Math.round(L * q), Math.round(H * q), (cx - as / 2 - lx) * q, (cy - as / 2 - lx) * q, z * q, s.yaw, s.cao); G.drawImage(this.R.cv, x0, 0, L, H); return 1; }
+    try { if (!calm() && !dung) { s.t = Math.min(1, s.t + dt / 500); o.c.nghiK = s.t; o.c.buoc(dt); } const sc = dong && !calm() ? dong.sc || 1 : 1, as1 = as * sc, cx1 = cx + (dong && !calm() ? dong.dx || 0 : 0), cy1 = cy + (dong && !calm() ? dong.dy || 0 : 0), dyaw = dong && !calm() ? (dong.yaw || 0) : 0, dcao = dong && !calm() ? (dong.cao || 0) : 0, z = as1 * LE_K, lx = LE / 200 * as1; this.ve(o, Math.round(L * q), Math.round(H * q), (cx1 - as1 / 2 - lx) * q, (cy1 - as1 / 2 - lx) * q, z * q, s.yaw + dyaw, s.cao + dcao); G.drawImage(this.R.cv, x0, 0, L, H); return 1; }
     catch (e) { console.warn('thú 3D', e); this.hong++; this.tha(chu); return 0; }
   },
-  // chỗ chạm để xoay; chạm một cái thì quay về góc đầu
-  vungXoay(chu, x, y, w, h) {
+  // chỗ chạm để xoay; chạm một cái thì gọi onTap (thả chiêu xem trước) hoặc quay về góc đầu
+  vungXoay(chu, x, y, w, h, onTap) {
     const s = this.S; if (!s || s.chu !== chu || !s.o) return; let px = 0, py = 0, pt = 0;
-    zone('xoay', x, y, w, h, () => { TG.keu(s.id, { v: .85 }); const a = s.yaw, b = s.cao; s.vx = 0; if (Math.abs(a) + Math.abs(b) > .5) tw(calm() ? 1 : 360, k => { s.yaw = a * (1 - k); s.cao = b * (1 - k); }, 'io'); }, { snd: 0, drag: (viec, X, Y) => {
+    zone('xoay', x, y, w, h, () => { if (onTap) { onTap(); const a = s.yaw, b = s.cao; s.vx = 0; if (Math.abs(a) + Math.abs(b) > 25) tw(calm() ? 1 : 300, k => { s.yaw = a * (1 - k); s.cao = b * (1 - k); }, 'io'); return; } TG.keu(s.id, { v: .85 }); const a = s.yaw, b = s.cao; s.vx = 0; if (Math.abs(a) + Math.abs(b) > .5) tw(calm() ? 1 : 360, k => { s.yaw = a * (1 - k); s.cao = b * (1 - k); }, 'io'); }, { snd: 0, ten: onTap ? 'Thả chiêu ngẫu nhiên · Kéo xoay 3D' : '', drag: (viec, X, Y) => {
       const S = this.S; if (!S || S.chu !== chu) return; if (viec === 'start') { S.keo = 1; S.vx = 0; } else if (viec === 'move') { const dx = X - px, dy = Y - py; S.yaw += dx * .75; S.cao = clamp(S.cao + dy * .35, -9, 47); S.vx = S.vx * .5 + dx * .75 / Math.max(8, now - pt || 8) * .5; this.biet = 1; } else { S.keo = 0; if (viec === 'cancel' || now - pt > 90 || calm()) S.vx = 0; else S.vx = clamp(S.vx, -.6, .6); } px = X; py = Y; pt = now; nudge(200); } });
   },
   // rời trang: trả mô hình và khung vẽ, giữ lại máy vẽ đã dịch sẵn

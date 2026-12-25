@@ -61,10 +61,20 @@ const theNen = (X, Y, w, h, co, on) => rr(X, Y, w, h, 12, co ? '#fff6dd' : '#d9c
 /* Thẻ trong danh sách: tranh và chấm bậc bên trái; tên, đang được gì, rồi bậc kế ở bên phải.
    o: b bậc đang có, n tổng bậc, on đang chọn, giup (có con trong đội được hưởng), tv, tc (tranh rộng, cao), ve(x, y), ten, kq, ke (hai dòng hình), mats (con trong đội), hm = 1 thì mặt con trong đội nằm cạnh dòng đang được gì, cau */
 function theBac(X, Y, w, h, o) {
-  theNen(X, Y, w, h, o.b, o.on); const A = X + o.tv + 19, w1 = X + w - 9 - A, cao = o.b ? o.tc + 13 : o.tc, y0 = Y + (h - cao) / 2, k = o.b ? (h - 74) / 5 : 0, f = clamp(h / 100, 1, 1.22), mats = o.mats || [], n = mats.length, rk = o.b ? [bhW(o.kq, 15 * f) + 14, bhW(o.ke, 13.5 * f)] : [tw_(o.ten, 14 * f)], hm = o.b && (o.hm && w1 - rk[0] > 20 + n * 14 || rk[0] < rk[1] && w1 - rk[1] < 20 + n * 14) ? 0 : rk.length - 1, buoc = n > 1 ? clamp((w1 - rk[hm] - 34) / (n - 1), 12, 27) : 0, wm = n ? 25 + (n - 1) * buoc + 7 : 0; o.ve(X + 9, y0); if (o.b) chamBac(X + 9 + (o.tv - o.n * 12 + 3) / 2, y0 + o.tc + 9, o.b, o.n);
-  const y1 = Y + (o.b ? 16 + k * 1.8 : h / 2 - 11), hai = tenVua(o.ten, A, y1, w1 - (o.b ? 0 : wm), 14 * f, o.b ? RED : '#54433f'), y2 = (o.b ? Y + 38 + k * 2.8 : y1 + 23) + hai * 4, hc = k < 0 || hai ? 20 : 23 * f;
-  if (o.b) { const m = o.giup ? 2 : 1, ww = Math.min(w1, bhW(o.kq, 15 * f) + 14), y3 = Y + h - 14 - k + hai * 2; rr(A - 3, y2 - hc / 2, ww, hc, 8, DAI[m][0], DAI[m][1], 1.8); bh(o.kq, A + 4, y2, 15 * f, DAI[m][2], { goi: 0, max: ww - 13 }); if (o.ke) bh(o.ke, A, y3, 13.5 * f, CHU_MO, { goi: 0, max: w1 - (hm ? wm : 0) }); else ico(G, 'i_tich', A, y3 - 9, 18); }
-  else bh(o.kq, A, y2 + (f - 1) * 14, 14 * f, '#54433f', { goi: 0, max: w1 }); mats.forEach((id, j) => matDoi(id, X + w - 2 - wm + j * buoc, !o.b ? y1 - 13 : hm ? Y + h - 32 - k : y2 - 12.5, 25, { lw: 1.8, koCo: 1 }));
+  const veNoi = () => {
+    const A = X + o.tv + 19, w1 = X + w - 9 - A, cao = o.b ? o.tc + 13 : o.tc, y0 = Y + (h - cao) / 2, k = o.b ? (h - 74) / 5 : 0, f = clamp(h / 100, 1, 1.22), mats = o.mats || [], n = mats.length, rk = o.b ? [bhW(o.kq, 15 * f) + 14, bhW(o.ke, 13.5 * f)] : [tw_(o.ten, 14 * f)], hm = o.b && (o.hm && w1 - rk[0] > 20 + n * 14 || rk[0] < rk[1] && w1 - rk[1] < 20 + n * 14) ? 0 : rk.length - 1, buoc = n > 1 ? clamp((w1 - rk[hm] - 34) / (n - 1), 12, 27) : 0, wm = n ? 25 + (n - 1) * buoc + 7 : 0; o.ve(X + 9, y0); if (o.b) chamBac(X + 9 + (o.tv - o.n * 12 + 3) / 2, y0 + o.tc + 9, o.b, o.n);
+    const y1 = Y + (o.b ? 16 + k * 1.8 : h / 2 - 11), hai = tenVua(o.ten, A, y1, w1 - (o.b ? 0 : wm), 14 * f, o.b ? RED : '#54433f'), y2 = (o.b ? Y + 38 + k * 2.8 : y1 + 23) + hai * 4, hc = k < 0 || hai ? 20 : 23 * f;
+    if (o.b) { const m = o.giup ? 2 : 1, ww = Math.min(w1, bhW(o.kq, 15 * f) + 14), y3 = Y + h - 14 - k + hai * 2; rr(A - 3, y2 - hc / 2, ww, hc, 8, DAI[m][0], DAI[m][1], 1.8); bh(o.kq, A + 4, y2, 15 * f, DAI[m][2], { goi: 0, max: ww - 13 }); if (o.ke) bh(o.ke, A, y3, 13.5 * f, CHU_MO, { goi: 0, max: w1 - (hm ? wm : 0) }); else ico(G, 'i_tich', A, y3 - 9, 18); }
+    else bh(o.kq, A, y2 + (f - 1) * 14, 14 * f, '#54433f', { goi: 0, max: w1 }); mats.forEach((id, j) => matDoi(id, X + w - 2 - wm + j * buoc, !o.b ? y1 - 13 : hm ? Y + h - 32 - k : y2 - 12.5, 25, { lw: 1.8, koCo: 1 }));
+  };
+  if (o.b > 0) {
+    const bacD = o.b >= o.n ? 4 : o.n <= 2 ? 2 : clamp(o.b + 1, 2, 4);
+    const cChinh = o.giup ? (bacD >= 4 ? '#c8362c' : '#3d8b57') : (bacD >= 4 ? '#c98412' : '#9c7838');
+    veKhungVat(X, Y, w, h, bacD, cChinh, { c2: o.giup ? '#57a84c' : GOLD, on: o.on, gon: 1, chu: 1, r: 12, seed: (o.ten || '').length * .7 + o.b }, veNoi);
+  } else {
+    theNen(X, Y, w, h, o.b, o.on);
+    veNoi();
+  }
   goi(X, Y, w, h, o.ten, o.cau, o.ic);
 }
 /* Thang bậc: mỗi bậc một ô, trên là điều kiện, dưới là được bao nhiêu; ô đầu là hình của thứ được cộng.
