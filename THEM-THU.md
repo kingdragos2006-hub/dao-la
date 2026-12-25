@@ -33,13 +33,13 @@ Hình thú vẽ trong ô 200 x 200, biểu tượng trong ô 100 x 100. Bút `a`
 
 ## 4. Tiếng
 
-Không có tệp âm thanh nào. Mọi tiếng là một công thức chất liệu, tổng hợp lúc chơi. Mã ở `src/tieng.js`, bảng chất liệu `C` cũng ở đó. `'go*1.4:.7+nuoc@.1'` nghĩa là gõ gỗ cao độ 1,4 to 0,7, rồi 0,1 giây sau thêm tiếng nước.
+Tiếng chiêu thức không phải thêm gì: game tự chọn tiếng thu thật theo hệ, đòn công hay phép, thường hay chiêu cuối, và trạng thái gây ra. Chỉ cần tiếng kêu của con thú, là một công thức chất liệu, tổng hợp lúc chơi. Mã ở `src/tieng.js`, bảng chất liệu `C` cũng ở đó. `'go*1.4:.7+nuoc@.1'` nghĩa là gõ gỗ cao độ 1,4 to 0,7, rồi 0,1 giây sau thêm tiếng nước.
 
 - `src/bat.js`, dòng mới ngay trên `const CHO_TRON`: `TIENG.noi = 'lộc cộc';` (chữ tiếng nó phát ra lúc trốn tìm)
 - `src/tieng.js`, dòng mới ngay trên dòng chú thích `// lúc tung từng kỹ năng`: `KEU.noi = '...';` (tiếng kêu, hợp với chữ ở trên)
-- `src/tieng.js`, dòng mới ngay trên `return { T, KEU, KN: KN_, ...`: `Object.assign(KN_, { khoakynang: '...' });` đủ năm kỹ năng
+- Kỹ năng nào có vật kêu rất rõ (chuông, trống, xu, giấy, nước sôi...) thì ghi vào mô tả PR, Claude gắn thêm tiếng riêng ở bảng `KY`
 
-Bảng cũ là những dòng rất dài, đừng sửa vào trong. Hai bảng này phải nằm trong hàm `taoTieng` vì nó chạy cả ở luồng phụ. Claude sẽ đo và chỉnh lại sau, chủ kho nghe thử.
+Bảng cũ là những dòng rất dài, đừng sửa vào trong. Dòng này phải nằm trong hàm `taoTieng` vì nó chạy cả ở luồng phụ. Claude sẽ đo và chỉnh lại sau, chủ kho nghe thử.
 
 ## 5. Mô hình 3D: để Claude làm
 
@@ -55,7 +55,7 @@ Không cần làm gì. Con chưa có mô hình thì trong trận 3D tự hiện 
 ## Bảng kiểm trước khi mở PR
 
 - [ ] 340 điểm ở cả ba dạng, 5 kỹ năng, 2 bị động, 7 đoạn kể
-- [ ] 3 hình, 5 biểu tượng, 1 tiếng kêu, 5 tiếng kỹ năng
+- [ ] 3 hình, 5 biểu tượng, 1 tiếng kêu
 - [ ] có ải, có hội, có món mê
 - [ ] chỉ thêm dòng mới ở tệp chung, không sửa dòng cũ
 - [ ] `npm run thu` đạt hết, cân sức trong 46 tới 54%

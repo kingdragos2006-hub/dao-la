@@ -1,5 +1,5 @@
 // ===== Bộ máy âm thanh =====
-// Mọi tiếng đều tự tổng hợp bằng mã, không tải file nào. Ba lớp:
+// Nhạc tự tổng hợp bằng mã, không tải file nào. Tiếng nút và chiêu thức là tiếng thu thật, tải từng gói lúc cần (tiengthu.js). Ba lớp:
 //   DSP: hàm trả về mảng mẫu Float32Array (dây gảy, sáo, trống, tiếng ồn lọc...). Chạy được cả ngoài trình duyệt nên đo thử được
 //   Am: khung âm thanh của trình duyệt. Hai đường riêng cho nhạc và tiếng, vang chung, rồi qua một bộ nén cuối cho khỏi vỡ
 //   Nhac (nhac.js) xếp nốt theo bản nhạc, TG (tieng.js) là kho tiếng động
@@ -117,14 +117,15 @@ const Am = {
   // ---- sổ tình trạng ---- vài giây sau lần chạm đầu, đo xem nhạc có thật sự ra loa không rồi ghi một dòng vào S.nk.am; không đổi thì không ghi lại
   hen() { if (this.soan) return; this.soan = 1; for (const t of [4000, 12000, 40000]) setTimeout(() => this.soi().catch(e => this.ghiLoi('soi', e)), t); },
   async soi() {
-    if (!S || !S.nk || document.hidden) return; const c = this.ac, D = Nhac.dang, ten = Nhac.muon, b = ten ? Nhac.dich(ten) : null; let a = 0, z = 0, d = 0;
+    if (!S || !S.nk || document.hidden) return; if (this.ac && this.ac.state !== 'running') { await new Promise(f => setTimeout(f, 1500)); if (document.hidden) return; } const c = this.ac, D = Nhac.dang, ten = Nhac.muon, b = ten ? Nhac.dich(ten) : null; let a = 0, z = 0, d = 0;
     if (c && c.state === 'running') { const t0 = c.currentTime, y = new Float32Array(2048), n = [this.nhac, this.ra].map(q => { const k = c.createAnalyser(); k.fftSize = 2048; q.connect(k); return [q, k]; }), dinh = k => { k.getFloatTimeDomainData(y); let m = 0; for (const v of y) m = Math.max(m, Math.abs(v)); return m; }; for (let i = 0; i < 10; i++) { await new Promise(f => setTimeout(f, 90)); a = Math.max(a, dinh(n[0][1])); z = Math.max(z, dinh(n[1][1])); } for (const [q, k] of n) try { q.disconnect(k); } catch (e) {} d = c.currentTime - t0; }
     const ma = [c ? c.state : 'không mở', c ? c.sampleRate : 0, this.w ? 'phụ' : 'chính', D ? D.ten : 'chưa có bài', a > .002 ? 'có nhạc' : 'nhạc im', d > .3 || !c ? '' : 'đồng hồ đứng', this.loi || ''].join('|'); if (ma === this.maCu) return; this.maCu = ma;
-    S.nk.am = [ma, 'nhạc ' + a.toFixed(3) + ' ra ' + z.toFixed(3), 'mức ' + this.mucNhac() + '/' + this.mucTieng(), b ? 'mẫu ' + b.mau.filter(k => this.co(k)).length + '/' + b.mau.length : '', 'chờ ' + this.hang.length, 'dựng lại ' + this.lai].join('; ').slice(0, 260); writeLocal(); if (cloud.st === 'ok' && !cloud.pend) cloudSoon();
+    S.nk.am = [ma, 'nhạc ' + a.toFixed(3) + ' ra ' + z.toFixed(3), 'lúc ' + new Date().toTimeString().slice(0, 5), 'mức ' + this.mucNhac() + '/' + this.mucTieng(), b ? 'mẫu ' + b.mau.filter(k => this.co(k)).length + '/' + b.mau.length : '', 'chờ ' + this.hang.length, 'dựng lại ' + this.lai, 'gói tiếng ' + Object.keys(TiengThu.TEP).filter(g => TiengThu.cho[g] && !TiengThu.loiG[g]).join(' ')].join('; ').slice(0, 320); writeLocal(); if (cloud.st === 'ok' && !cloud.pend) cloudSoon();
   },
-  an(an) { this.dh = null; if (!this.ac || this.ac.state === 'closed') return; try { if (an) this.ac.suspend().catch(() => {}); else if (!this.tat()) this.ac.resume().catch(() => {}); } catch (e) {} },
+  // ẩn trang thì ngừng, hiện lại thì chạy tiếp. Máy có khi lờ lệnh chạy lúc vừa hiện, nên nhắc thêm vài lần rồi đo lại
+  an(an) { this.dh = null; if (!an && this.ac && !this.tat()) for (const t of [500, 1500, 3500]) setTimeout(() => { const c = this.ac; if (!c || document.hidden || this.tat()) return; if (c.state === 'suspended' || c.state === 'interrupted') try { c.resume().catch(() => {}); } catch (e) {} if (t > 3000) this.soi().catch(() => {}); }, t); if (!this.ac || this.ac.state === 'closed') return; try { if (an) this.ac.suspend().catch(() => {}); else if (!this.tat()) this.ac.resume().catch(() => {}); } catch (e) {} },
 
-  // ---- kho mẫu ---- khoá của mẫu: 'nc tên sốnốt' là nhạc cụ, 'tg tên' là tiếng động
+  // ---- kho mẫu ---- khoá của mẫu: 'nc tên sốnốt' là nhạc cụ, 'tg tên' là tiếng tổng hợp, 'tt tên' là tiếng thu
   nguon(k) { const [l, ten, m] = k.split(' '); if (l === 'tg') return TIENG_LAM.lam(ten); const c = NHAC_CU[ten]; return c.lam ? c.lam(440 * Math.pow(2, (m - 69) / 12)) : (c.go || c.vong)(); },
   goi(y) { const l = Array.isArray(y) ? y : [y], b = this.ac.createBuffer(l.length, l[0].length, DSP.SR); l.forEach((k, i) => b.getChannelData(i).set(k)); return b; },
   // lấy ngay, chưa có thì làm tại chỗ
@@ -133,7 +134,7 @@ const Am = {
   // có mẫu k thì chạy f ngay, chưa có thì nhờ làm gấp rồi chạy f lúc xong
   khi(k, f) { const b = this.kho.get(k); if (b) return f(b); const l = this.doi.get(k); if (l) l.push(f); else this.doi.set(k, [f]); if (this.cho.has(k)) { const i = this.hang.indexOf(k); if (i > 0) { this.hang.splice(i, 1); this.hang.unshift(k); } this.day_(); } else this.xep([k], 1); },
   // cất một mẫu mới làm. Kho quá NANG byte thì bỏ bớt mẫu cũ nhất mà bài đang phát không cần, sau này cần thì làm lại
-  cat(k, y) { if (this.kho.has(k)) return; const b = this.goi(y); this.kho.set(k, b); this.nang += b.length * b.numberOfChannels * 4; if (this.nang > this.NANG) { const giu = Nhac.giu(); for (const [q, c] of this.kho) { if (this.nang <= this.NANG * .8) break; if (q === k || giu.has(q) || !/^(nc|tg kn_|tg keu_)/.test(q)) continue; this.kho.delete(q); this.nang -= c.length * c.numberOfChannels * 4; } } const l = this.doi.get(k); if (l) { this.doi.delete(k); for (const f of l) try { f(b); } catch (e) {} } },
+  cat(k, y) { if (this.kho.has(k)) return; const b = y.getChannelData ? y : this.goi(y); this.kho.set(k, b); this.nang += b.length * b.numberOfChannels * 4; if (this.nang > this.NANG) { const giu = Nhac.giu(); for (const [q, c] of this.kho) { if (this.nang <= this.NANG * .8) break; if (q === k || giu.has(q) || !/^(nc|tg keu_|tt (tu|trung|cuoi|ky)_)/.test(q)) continue; this.kho.delete(q); this.nang -= c.length * c.numberOfChannels * 4; } } const l = this.doi.get(k); if (l) { this.doi.delete(k); for (const f of l) try { f(b); } catch (e) {} } },
   // nhờ luồng phụ làm trước; máy không cho mở luồng phụ thì làm dần trên luồng chính, mỗi lượt một mẫu
   xep(l, truoc) { const m = l.filter(k => !this.kho.has(k) && !this.cho.has(k)); if (!m.length) return this.day_(); for (const k of m) this.cho.add(k); if (truoc) this.hang.unshift(...m); else this.hang.push(...m); this.day_(); },
   // luồng phụ ôm một mẫu quá năm giây là coi như chết, chuyển về luồng chính
@@ -150,9 +151,9 @@ const Am = {
   // mẫu gần nhất của một nhạc cụ ở cao độ m (số nốt MIDI): [khoá, nhanh chậm]
   mau(ten, m) { if (!NHAC_CU[ten].lam) return ['nc ' + ten, 1]; const g = Math.round(m / 3) * 3; return ['nc ' + ten + ' ' + g, Math.pow(2, (m - g) / 12)]; },
 
-  // ---- phát một tiếng ---- o: v to nhỏ, pan -1..1, nhanh, t lúc phát, vang 0..1, uu ưu tiên (không bị bỏ khi quá đông)
+  // ---- phát một tiếng ---- o: v to nhỏ, pan -1..1, nhanh, t lúc phát, tu bắt đầu từ giây nào trong mẫu, vao mờ vào bao lâu, het tắt sau bao lâu kể từ bây giờ, vang 0..1, uu ưu tiên (không bị bỏ khi quá đông)
   keu(b, o = {}) {
-    const c = this.ac, t = o.t || this.gio(); if (this.hoat > 20 && !o.uu) return null; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = o.nhanh || 1; g.gain.value = o.v == null ? 1 : o.v; s.connect(g); let r = g; if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(o.pan, -1, 1); g.connect(p); r = p; } r.connect(this.tieng); if (o.vang !== 0) { const w = c.createGain(); w.gain.value = o.vang == null ? .22 : o.vang; r.connect(w); w.connect(this.tiengV); }
-    this.hoat++; s.onended = () => { this.hoat = Math.max(0, this.hoat - 1); try { r.disconnect(); } catch (e) {} }; s.start(t); return s;
+    const c = this.ac, t = o.t || this.gio(); if (this.hoat > 20 && !o.uu) return null; const s = c.createBufferSource(), g = c.createGain(); s.buffer = b; s.playbackRate.value = o.nhanh || 1; const v = o.v == null ? 1 : o.v; g.gain.value = v; if (o.vao) { g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(v, t + o.vao); } if (o.het) g.gain.setTargetAtTime(0, Math.max(t, this.gio() + o.het - .16), .05); s.connect(g); let r = g; if (o.pan && c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(o.pan, -1, 1); g.connect(p); r = p; } r.connect(this.tieng); if (o.vang !== 0) { const w = c.createGain(); w.gain.value = o.vang == null ? .22 : o.vang; r.connect(w); w.connect(this.tiengV); }
+    this.hoat++; s.onended = () => { this.hoat = Math.max(0, this.hoat - 1); try { r.disconnect(); } catch (e) {} }; if (o.tu > 0) s.start(t, o.tu); else s.start(t); return s;
   },
 };

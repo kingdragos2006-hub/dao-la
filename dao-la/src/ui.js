@@ -87,12 +87,13 @@ function onMove(e) {
   if (P.dragging) P.z.drag('move', x, y); else if (P.moved && P.sc) { P.sc.y = clamp(P.sc.y - dy, 0, P.sc.max); }
   nudge(300);
 }
-const NUT_LUI = { bk: 'lui', bq: 'lui', no: 'lui', mx: 'dong' }; // nút lùi và nút đóng kêu trầm hơn nút thường
+// nút nào kêu tiếng gì; không có tên ở đây thì là tiếng chạm. Lùi, đóng thì trầm; làm thật (vào trận, dùng, xác nhận) thì là tiếng đồng ý hai nốt lên
+const NUT_KEU = { bk: 'lui', bq: 'lui', no: 'lui', ven: 'lui', mp: 'lui', mx: 'dong', nkx: 'dong', nkx0: 'dong', fabx: 'dong', go: 'dongy', fight: 'dongy', yes: 'dongy', ok: 'dongy', choi: 'dongy', dung: 'dongy', tm: 'dongy', di: 'dongy', ev: 'dongy', dgap: 'dongy', xt: 'dongy', nx: 'dongy', ag: 'dongy', cau: 'dongy', qmang: 'dongy', moc: 'mo' };
 function onUp(e) {
   if (!P || e.pointerId !== P.id) return; const p = P, [x, y] = ptr(e); P = null; pressed = null; nudge(300); audioWake();
   if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
   if (e.type === 'pointercancel' || p.moved && !(p.z && !p.sc && inZ(p.z, x, y))) return;
-  if (p.z && inZ(p.z, x, y) && p.z.fn) { if (p.z.snd !== 0) sfx(p.z.snd || NUT_LUI[p.z.id] || 'tap'); try { p.z.fn(x, y); } catch (err) { vuong(err); } }
+  if (p.z && inZ(p.z, x, y) && p.z.fn) { if (p.z.snd !== 0) sfx(p.z.snd || NUT_KEU[p.z.id] || 'tap'); try { p.z.fn(x, y); } catch (err) { vuong(err); } }
 }
 
 function btn(id, x, y, w, h, label, fn, o = {}) {

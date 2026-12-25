@@ -1,0 +1,65 @@
+# Nguồn tiếng thu
+
+Mọi tiếng trong `tieng/` cắt ghép từ 157 tệp thu của 51 bộ trên OpenGameArt, đều bản quyền CC0 1.0 (cho dùng tự do, không bắt ghi công). Ghi công ở đây vì phép lịch sự và để tra lại được.
+
+Tệp gốc lấy từ kho gương [zuujis-cc0](https://github.com/zuujis-cc0) trên GitHub, kho này chỉ chép các bộ CC0 của OpenGameArt và có mã SHA-256 từng tệp. Cột Soát cho biết đã đọc lại bản quyền ở trang gốc chưa (25/12/2026):
+
+- **có**: trang gốc ghi rõ CC0
+- **trống**: đọc được trang gốc nhưng bản lấy về để trống ô bản quyền, tin theo kho gương
+- **không**: trang gốc không cho máy đọc, tin theo kho gương
+
+Định phát hành rộng ra ngoài thì mở tay các trang ghi *trống* và *không* (30 trang) để nhìn lại một lần.
+
+| Bộ | Người làm | Soát | Tệp dùng (tiếng nào trong game) |
+| --- | --- | --- | --- |
+| [10 Book Page Flips](https://opengameart.org/content/10-book-page-flips) | StarNinjas | không | `book_flip.1.ogg` (dong, mo); `book_flip.9.ogg` (ky_giay) |
+| [10 Impact/Shield Blocks](https://opengameart.org/content/10-impactshield-blocks) | StarNinjas | không | `impact.3.ogg` (nut, nutgiap, trung_co1, trung_co2, trung_co3); `impact.4.ogg` (ky_tre); `impact.5.ogg` (ky_tre); `impact.9.ogg` (dem, do, ky_tre) |
+| [100 CC0 metal and wood SFX](https://opengameart.org/content/100-cc0-metal-and-wood-sfx) | rubberduck | có | `metal_slam_01.ogg` (khien, khien_to, ky_lo); `misc_03.ogg` (guc); `wood_close_02.ogg` (up); `wood_hammer_01.ogg` (dem, dongy, khong, ky_gia); `wood_hammer_02.ogg` (luot); `wood_hit_05.ogg` (chon) |
+| [100 CC0 SFX](https://opengameart.org/content/100-cc0-sfx) | rubberduck | có | `gong_01.ogg` (bau, chieucuoi, ky_chieng, xonghoa); `gong_02.ogg` (bau, chieucuoi, ky_chieng, lo, vong, xonghoa); `splash_01.ogg` (trung_nuoc1, trung_nuoc2, trung_nuoc3) |
+| [100 CC0 SFX #2](https://opengameart.org/content/100-cc0-sfx-2) | rubberduck | không | `sfx100v2_air_01.ogg` (ky_lo, ky_soi, ren); `sfx100v2_glass_01.ogg` (dongy, ghep, hoi_to, ky_bang, net, sach, thay, thuong, tim, up, xonghoa); `sfx100v2_thunder_01.ogg` (cuoi_dien, ky_sam, trung_dien_to1, trung_dien_to2) |
+| [20 Rustles of dry leaves](https://opengameart.org/content/20-rustles-dry-leaves) | qubodup | trống | `rustle02.flac` (trung_co1, vach); `rustle04.flac` (ky_rom); `rustle05.flac` (vap); `rustle08.flac` (tu_co); `rustle10.flac` (cuoi_co, la, thay, trung_co1, trung_co2, trung_co3, trung_co_to1, trung_co_to2, vach, vut2); `rustle13.flac` (cuoi_co, ky_rom, thoila, trung_co_to1, tu_co); `rustle16.flac` (khongco, trung_co3); `rustle17.flac` (trung_co2) |
+| [25 CC0 bang / firework SFX](https://opengameart.org/content/25-cc0-bang-firework-sfx) | rubberduck | trống | `cannon_02.ogg` (cuoi_lua, trung_lua_to1, trung_lua_to2); `fw_03.ogg` (cuoi_lua, trung_lua2, trung_lua_to2); `fw_04.ogg` (cuoi_lua, trung_lua1, trung_lua3, trung_lua_to1, xonghoa) |
+| [25 sounds from Avalanche minigame](https://opengameart.org/content/25-sounds-from-avalanche-minigame) | fvcalderan | có | `jingle.ogg` (tu_ho, xonghoa) |
+| [30 CC0 SFX loops](https://opengameart.org/content/30-cc0-sfx-loops) | rubberduck | có | `rain.ogg` (dot); `water_boiling.ogg` (ky_soi) |
+| [35 wooden cracks/hits/destructions](https://opengameart.org/content/35-wooden-crackshitsdestructions) | qubodup | không | `crack02.mp3` (cuoi_co, trung_co_to1, trung_co_to2); `crack05.mp3` (cuoi_co, nutgiap); `impactwood07.mp3` (khac); `impactwood15.mp3` (cuoi_co, trung_co_to1, trung_co_to2); `impactwood17.mp3` (cuoi_co); `impactwood23.mp3` (trung_x_to1, trung_x_to2) |
+| [37 hits/punches](https://opengameart.org/content/37-hitspunches) | qubodup | không | `hit06.mp3` (dam1, trung_x1); `hit20.mp3` (dam2, trung_x2); `hit22.mp3` (vap); `hit24.mp3` (trung_x_to2); `hit25.mp3` (trung_gio1, trung_gio2, trung_gio3); `hit29.mp3` (trung_co1, trung_co2, trung_co3); `hit33.mp3` (dam3, trung_x3, vokhien); `hit36.mp3` (trung_x_to1) |
+| [40 CC0 water / splash / slime SFX](https://opengameart.org/content/40-cc0-water-splash-slime-sfx) | rubberduck | có | `bubble_01.ogg` (cuoi_nuoc, trung_nuoc1, trung_nuoc2, trung_nuoc3, trung_nuoc_to1, trung_nuoc_to2); `bubble_02.ogg` (hoi, hoi_to, uot); `loop_bubbles_02.ogg` (tu_nuoc); `loop_bubbles_1.ogg` (ky_soi); `slime_10.ogg` (cham); `slime_15.ogg` (cham); `splash_02.ogg` (trung_nuoc3); `splash_05.ogg` (trung_nuoc1); `splash_07.ogg` (cuoi_nuoc, trung_nuoc_to1, trung_nuoc_to2); `splash_10.ogg` (uot); `splash_11.ogg` (trung_nuoc2); `splash_12.ogg` (uot); `splash_14.ogg` (sach) |
+| [50 RPG sound effects](https://opengameart.org/content/50-rpg-sound-effects) | Kenney | không | `beltHandle1.ogg` (deo); `bookFlip2.ogg` (trang); `bookPlace1.ogg` (dong); `bookPlace3.ogg` (stamp); `cloth1.ogg` (ky_vai); `cloth3.ogg` (guc, ky_vai); `cloth4.ogg` (ky_vai); `handleSmallLeather.ogg` (deo); `metalLatch.ogg` (deo); `metalPot2.ogg` (ky_lo) |
+| [51 UI sound effects (buttons, switches and clicks)](https://opengameart.org/content/51-ui-sound-effects-buttons-switches-and-clicks) | Kenney | có | `click3.wav` (tap) |
+| [54 Casino sound effects (cards, dice, chips)](https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips) | Kenney | không | `card-place-1.ogg` (lat); `card-shove-3.ogg` (chi, cuoi_co, trung_co1, trung_co2, trung_co3, trung_co_to1, trung_co_to2); `card-slide-1.ogg` (lat); `card-slide-7.ogg` (mo); `dice-shake-1.ogg` (doi); `dice-throw-1.ogg` (doi) |
+| [7 Eating Crunches](https://opengameart.org/content/7-eating-crunches) | StarNinjas | trống | `crunch.1.ogg` (an, qua, tim); `crunch.2.ogg` (ky_nhai); `crunch.6.ogg` (an, tim); `crunch.7.ogg` (ky_nhai) |
+| [75 CC0 breaking / falling / hit sfx](https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx) | rubberduck | có | `bfh1_falling_01.ogg` (cuoi_dat, trung_dat_to1, trung_dat_to2); `bfh1_glass_breaking_04.ogg` (nut, vokhien); `bfh1_glass_breaking_05.ogg` (chi); `bfh1_glass_falling_02.ogg` (vokhien); `bfh1_hit_01.ogg` (khac); `bfh1_rock_breaking_01.ogg` (nut, trung_dat1); `bfh1_rock_breaking_03.ogg` (nutgiap, trung_dat3); `bfh1_rock_falling_01.ogg` (cuoi_dat, trung_dat_to1, trung_dat_to2); `bfh1_rock_falling_03.ogg` (trung_dat2) |
+| [80 CC0 RPG SFX](https://opengameart.org/content/80-cc0-rpg-sfx) | rubberduck | có | `stones_01.ogg` (cuoi_dat, trung_dat_to1, trung_dat_to2); `stones_02.ogg` (trung_dat1, trung_dat2, trung_dat3); `stones_03.ogg` (ky_da, tu_dat) |
+| [Action sounds](https://opengameart.org/content/action-sounds) | pauliuw | trống | `Drop In Water.wav` (cuoi_nuoc, trung_nuoc1, trung_nuoc2, trung_nuoc3, trung_nuoc_to1, trung_nuoc_to2); `Sleep Snorf.wav` (ngu) |
+| [Air whoosh](https://opengameart.org/content/air-whoosh) | pyranostudios | không | `whoosh2_0.wav` (trung_gio_to1, trung_gio_to2) |
+| [Air Woosh Move](https://opengameart.org/content/air-woosh-move) | Almitory | không | `air_move.wav` (bung, cuoi_gio, ky_vai, nhanh, thoat, trung_gio_to1, trung_gio_to2, vut1, vut2, vut_to) |
+| [Breaking Rock](https://opengameart.org/content/breaking-rock) | themightyglider | có | `rock_break_0.ogg` (cuoi_dat, trung_dat1, trung_dat2, trung_dat3, trung_dat_to1, trung_dat_to2) |
+| [Catching fire](https://opengameart.org/content/catching-fire) | themightyglider | trống | `flame_0.ogg` (dayno, dot, tu_lua) |
+| [Cave In](https://opengameart.org/content/cave-in) | StarNinjas | có | `cave_in_-_starninjas_0.ogg` (cuoi_dat, trung_dat_to1, trung_dat_to2, tu_dat) |
+| [Coin sounds](https://opengameart.org/content/coin-sounds-1) | Enci23 | có | `Coin10.mp3` (ky_xu, thuong); `Coin11.mp3` (ky_xu); `Coin5.mp3` (ky_xu, xu); `Coin7.mp3` (ky_xu, thuong, xu) |
+| [Different steps on wood, stone, leaves, gravel and mud](https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud) | TinyWorlds | không | `leaves01.ogg` (buoc0, buoc1) |
+| [Electricity Game Sound Pack](https://opengameart.org/content/electricity-game-sound-pack) | faxcorp | có | `snaploop.wav` (cuoi_dien, te, trung_dien1, trung_dien2, trung_dien3, trung_dien_to1, trung_dien_to2, tu_dien) |
+| [Energy Drain](https://opengameart.org/content/energy-drain) | qubodup | có | `qubodup-PowerDrain.flac` (cham, guc, khongco, phahoai, thoat, xau) |
+| [Fireball](https://opengameart.org/content/fireball-1) | diligentcircle | có | `105016__julien-matthey__jm-fx-fireball-01.wav` (cuoi_lua, ghep, trung_lua1, trung_lua2, trung_lua3, trung_lua_to1, trung_lua_to2, tu_lua) |
+| [Flare ignition](https://opengameart.org/content/flare-ignition) | qubodup | có | `ignition.flac` (cuoi_lua, trung_lua_to2) |
+| [Frequency Static Sound Effects](https://opengameart.org/content/frequency-static-sound-effects) | bretbernhoft | không | `static1.wav` (ky_nhieu) |
+| [Glass Break](https://opengameart.org/content/glass-break) | TinyWorlds | không | `glass_breaking.wav` (vokhien) |
+| [Hammer on Anvil](https://opengameart.org/content/hammer-on-anvil) | themightyglider | có | `forger_0.ogg` (ghep, ren) |
+| [Hit sounds](https://opengameart.org/content/hit-sounds) | pauliuw | không | `Metal Hit 1.wav` (do); `Metal Hit 2.wav` (chi) |
+| [Ice breaking/shattering](https://opengameart.org/content/ice-breakingshattering) | IgnasD | có | `LedasLuzta.ogg` (ky_bang); `LedasLuzta5.ogg` (ky_bang) |
+| [Large Wings Flap](https://opengameart.org/content/large-wings-flap) | AntumDeluge | có | `wings_flap_large.flac` (cuoi_gio, ky_canh, ky_loc, thoila, trung_gio_to1, trung_gio_to2, tu_gio, vut_to) |
+| [Misc SFX Pack](https://opengameart.org/content/misc-sfx-pack) | Timopy | không | `ElectricSpark.ogg` (trung_dien1, trung_dien2, trung_dien3); `LightningStrike.ogg` (cuoi_dien, trung_dien1, trung_dien2, trung_dien3, trung_dien_to1, trung_dien_to2); `MetalDing.ogg` (chi, do, khien, khien_to) |
+| [Moving Boulder](https://opengameart.org/content/moving-boulder) | themightyglider | có | `boulder_drop_0.ogg` (cuoi_dat, guc, ky_gia, trung_dat1, trung_dat2, trung_dat3, trung_dat_to1, trung_dat_to2); `move_boulder_0.ogg` (tu_dat) |
+| [Ocean splash](https://opengameart.org/content/ocean-splash) | Thimras | không | `cannon_miss_0.ogg` (cuoi_nuoc, trung_nuoc_to1, trung_nuoc_to2) |
+| [Ogazuhl sound effects](https://opengameart.org/content/ogazuhl-sound-effects) | yd | không | `torchBurning.ogg` (cuoi_lua, dayno, dot, trung_lua1, trung_lua2, trung_lua3, trung_lua_to1, trung_lua_to2, tu_lua) |
+| [Pop sounds](https://opengameart.org/content/pop-sounds) | cogitollc | không | `pop1.ogg` (dong, mo, thay); `pop3.ogg` (bung, gap); `pop7.ogg` (lui, tap) |
+| [Sound Effects Pack](https://opengameart.org/content/sound-effects-pack) | OwlishMedia | trống | `UI_015.wav` (ky_chuong); `UI_020.wav` (chon, day, dayno, dongy, duyen, ghep, hoi, hoi_to, len, luot, qua, thay, thuong, tim, tot, tot_to, up, xonghoa); `UI_022.wav` (day, duyen, hoi, hoi_to, len, xau, xonghoa); `UI_031.wav` (bau, dayno); `UI_032.wav` (khien, khien_to); `cough3.wav` (cay); `crumples1.wav` (tu_co); `djembe1.wav` (bau, chieucuoi, day, dayno, ky_trong, lo, tot, tot_to, vong, xonghoa); `djembe2.wav` (chieucuoi, day, len, tot, tot_to); `djembe3.wav` (nhanh); `flip.wav` (up); `fruit1.wav` (stamp); `fruit3.wav` (khong); `gulp1.wav` (nghen); `step2.wav` (buoc0, buoc1); `stumble.wav` (vap); `tap-water-2.wav` (ky_song) |
+| [Stone Door](https://opengameart.org/content/stone-door) | bonebrah | trống | `stone_door.ogg` (ky_da) |
+| [Swish - bamboo stick weapon swhoshes](https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes) | qubodup | không | `swosh-29.flac` (cuoi_gio, ne, trung_gio1, trung_gio_to1, trung_gio_to2); `swosh-36.flac` (trung_gio3, vut1); `swosh-42.flac` (trung_gio2, vut2) |
+| [Thwack Sounds](https://opengameart.org/content/thwack-sounds) | AntumDeluge | có | `thwack-07.wav` (dam2, trung_x2, trung_x_to1); `thwack-09.wav` (dam1, dam3, trung_x1, trung_x3, trung_x_to2) |
+| [tree chop fall thud](https://opengameart.org/content/tree-chop-fall-thud) | kheetor | không | `chop-tree-fall.ogg` (cuoi_co) |
+| [Various Paper Sound Effects](https://opengameart.org/content/various-paper-sound-effects) | Luckius | trống | `Paper Crushed - 1.wav` (ky_giay, qua) |
+| [Water Waves](https://opengameart.org/content/water-waves) | qubodup | có | `wave_02_cc0-11505__transitking__wavesound.flac` (cuoi_nuoc, ky_song); `wave_03_cc0-11505__transitking__wavesound.flac` (tu_nuoc); `wave_04_cc0-11505__transitking__wavesound.flac` (cuoi_nuoc, trung_nuoc_to1, trung_nuoc_to2) |
+| [Waterflow Sound](https://opengameart.org/content/waterflow-sound) | TyberiusGames | không | `waterflow.mp3` (cuoi_nuoc) |
+| [Wind](https://opengameart.org/content/wind) | IgnasD | không | `Wind3.ogg` (cuoi_gio) |
+| [windy ambient noise](https://opengameart.org/content/windy-ambient-noise) | Some Weirdo | không | `windy_ambiance_0.ogg` (cuoi_gio) |
