@@ -38,7 +38,7 @@ function thuCard(x, y, w, h, u, o = {}) {
   if (o.glow) { glowBox(x, y, w, h, o.glow, o.ga == null ? 1 : o.ga); rr(x - 3, y - 3, w + 6, h + 6, w * .1, null, o.glow, 4); }
   G.drawImage(c, x - M, y - M, w + M * 2, h + M * 2);
   const E = EL[SPECIES[u.id].el], is = w * .23; if (o.el !== 0) ico(G, SPECIES[u.id].el, x + w - is * .92, y - is * .16, is);
-  if (u.lv) { const s = coNhan(w), t = 'Cấp ' + u.lv, lw = tw_(t, s) + 12; rr(x - 4, y - 5, lw, s + 9, 7, u.boss ? RED : INK, u.boss ? GOLD : null, 2); tx(t, x + 2, y - 5 + (s + 9) / 2, s, '#fff'); }
+  if (u.lv) nhanCap(x - 4, y - 5, u.lv, coNhan(w) + 1, { c: u.boss ? RED : INK, v: u.boss ? GOLD : null, goi: 0 });
   if (o.max) {
     const bh = w * .125, bx = x + w * .05, by = y + h - bh - w * .1, bw = w * .9, p = o.hp / o.max; bar(bx, by, bw, bh, p, p > .5 ? '#57a84c' : p > .22 ? '#eda42a' : '#dc4530', '#4b3a3c', (o.ghost || o.hp) / o.max);
     if (o.sh > 0.5) { const sw = Math.min(1, o.sh / o.max) * (bw - 4); rr(bx + 2, by + 2, Math.max(4, sw), bh - 4, 4, 'rgba(160,220,240,.92)', '#2c6a86', 1.5); }
@@ -59,63 +59,49 @@ function oKN(x, y, z, k, el, o = {}) {
 }
 // cỡ chữ không bao giờ hiện dưới 12 thật trên máy: màn thấp bị thu nhỏ (U < 1) thì bù lại
 const chuMin = n => Math.max(n, 12.05 / Math.min(1, U));
-/* Xếp chữ cho thẻ kỹ năng: thử từ cách thoáng nhất, thiếu chỗ thì thu tranh lại, xếp hai ý một dòng, rồi mới dùng chữ gọn hơn. Không bỏ con số nào.
-   Trả về { kieu: 'ben' (tranh bên trái, tên bên phải) | 'tren' (tên chạy ngang trên cùng) | 'thap' (thẻ thấp, tranh nhỏ cạnh tên), z, fs, lh, ds: [[{ ic, t, x }]] } */
+/* Xếp thẻ kỹ năng: tên chạy ngang trên cùng, tranh bên trái, các ý bằng biểu tượng bên phải (bhKN). Thử chữ to với tranh to trước, chật thì thu dần, rồi mới dồn hai ý một dòng. Không bỏ con số nào.
+   Trả về { z cỡ tranh, fs, lh, th cao phần tên, ds các dòng, ok: không phải ép } */
 const theNho = new Map();
 function xepThe(k, w, h) {
-  const fs = chuMin(12.4), key = [k, Math.round(w), Math.round(h), Math.round(fs * 10), Math.round(tw_('Khiên', 20, 'b') * 9)].join(); let v = theNho.get(key); if (v) return v;
-  const ci = fs * 1.27, ben = w >= 230, L = ganKN(k).map(([ic, t]) => [ic, t.replace(/(×\d) /, '$1, ')]), doi = L.some(l => /^Hồi .*cả đội/.test(l[1]));
-  const rong = t => tw_(t.replace(/_/g, ' '), fs, 'b'), giu = t => t.replace(/(\d+) (lượt|bạn|địch|nhát|nộ)/g, '$1_$2').replace('cả 3_', 'cả_3_').replace('cả đội', 'cả_đội');
-  const gon = t => t.replace('hiệu ứng xấu', 'xấu').replace('Dưới nửa máu', 'Kết liễu').replace(/Bỏ qua (\d+%) thủ/, 'Xuyên $1').replace(/^(Khiên \d+%) mình/, '$1').replace(/^(Khiên \d+%) cả đội/, doi ? '$1' : '$&').replace('cả 3 địch', 'cả 3');
-  const chung = KN[k].to === 'A' && !KN[k].suc && !KN[k].noM && / cả đội$/.test(L[0][1]) ? L.map(([ic, t], i) => [ic, i ? gon(t.replace(/ cả đội$/, '').replace(/^Đội /, '')) : 'Cả đội: ' + lc(t.replace(/ cả đội$/, ''))]) : null; // mọi ý đều cho cả đội thì nói một lần ở đầu
-  const chu = (W1, ngan, gop) => { // W1: bề ngang cả biểu tượng
-    const ds = [], W2 = W1 - ci; for (let [ic, t] of ngan > 1 && chung || L) {
-      if (ngan) t = gon(t); else if (rong(t) > W2) { const c = t.replace('cả 3 địch', 'cả 3'); if (rong(c) <= W2) t = c; }
-      const r = rong(t), n = r + ci; if (gop) { const d = ds.find(d => d.w + 7 + n <= W1); if (d) { d.o.push({ ic, t, x: d.w + 7 }); d.w += 7 + n; continue; } }
-      if (r <= W2) { ds.push({ w: n, o: [{ ic, t, x: 0 }] }); continue; }
-      let cur = '', dau = 1; const xong = () => { const c = cur.replace(/_/g, ' '); ds.push({ w: ci + rong(c), o: [{ ic: dau ? ic : null, t: c, x: 0 }] }); dau = 0; }; for (const c of giu(t).split(' ')) { const z = cur ? cur + ' ' + c : c; if (cur && rong(z) > W2) { xong(); cur = c; } else cur = z; } xong();
-    } return ds; };
-  const th = ben ? 20 : 22, z0 = ben ? Math.min(h - 14, w * .3, 74) : Math.min(h - th - 9, clamp(w * .26, 40, 60)), cho = h - th - (ben ? 9 : 5);
-  tim: for (const kn of [1.27, 1.16, 1.1]) for (const [q, ngan, gop] of [[1, 0, 0], [.86, 0, 0], [.72, 0, 0], [.86, 0, 1], [.72, 1, 0], [.72, 1, 1], [.58, 1, 1]]) { const z = z0 * q, ds = chu(w - z - (ben ? 19 : 17), ngan, gop); if (ds.length * fs * kn <= cho + .5 && ds.every(d => d.w <= w - z - (ben ? 18 : 16))) { v = { kieu: ben ? 'ben' : 'tren', z, ds }; break tim; } }
-  if (!v) for (const [ngan, gop] of [[0, 0], [0, 1], [1, 1], [2, 1]]) { const ds = chu(w - 16, ngan, gop); v = { kieu: 'thap', z: 21, ds }; if (ds.length * fs * 1.16 <= h - 30) break; }
-  v.fs = fs; v.ci = ci; v.th = v.kieu === 'thap' ? 26 : th; v.lh = Math.min(fs * 1.36, (v.kieu === 'thap' ? h - 30 : cho) / v.ds.length); if (theNho.size > 400) theNho.clear(); theNho.set(key, v); return v;
+  const key = [k, Math.round(w), Math.round(h), Math.round(chuMin(12) * 10), Math.round(tw_('Khiên', 20, 'x') * 9)].join(); let v = theNho.get(key); if (v) return v;
+  const L = bhKN(k), th = h < 62 ? 21 : 24, cho = h - th - 7, z0 = Math.min(cho, w * .36, 78), nho = chuMin(12);
+  tim: for (const fs of [15, 14, 13, nho]) { if (fs < nho) continue; for (const q of [1, .84, .68]) { const z = Math.max(Math.min(z0, 30), z0 * q), W1 = w - z - 22; for (const ds of [L, bhDong(L.join('  '), W1, fs)]) if (ds.length * fs * 1.36 <= cho + 1 && ds.every(d => bhW(d, fs) <= W1)) { v = { z, fs, ds, ok: 1 }; break tim; } } }
+  if (!v) { const z = Math.min(z0, 32); v = { z, fs: nho, ds: bhDong(L.join('  '), w - z - 20, nho), ok: 0 }; }
+  v.th = th; v.lh = Math.min(v.fs * 1.55, cho / v.ds.length); if (theNho.size > 400) theNho.clear(); theNho.set(key, v); return v;
 }
-// thẻ rộng w phải cao chừng nào thì chữ của mọi kỹ năng trong ks không dính vào nhau
-const theCao = (ks, w, a = 56, b = 84) => { let h = a; while (h < b && ks.some(k => { const v = xepThe(k, w, h); return v.lh < v.fs * 1.1; })) h += 2; return h; };
-/* Thẻ kỹ năng nằm ngang. o: sel, cho (chữ báo chưa dùng được), so (số lượt chờ), no / noMax (thanh nộ của chiêu cuối), khoa */
+// thẻ rộng w phải cao chừng nào thì các dòng của mọi kỹ năng trong ks không dính vào nhau
+const theCao = (ks, w, a = 56, b = 84) => { let h = a; while (h < b && ks.some(k => !xepThe(k, w, h).ok)) h += 2; return h; };
+/* Thẻ kỹ năng nằm ngang. o: sel, cho (chưa dùng được), so (số lượt chờ), no / noMax (thanh nộ của chiêu cuối), khoa (cấp mở) */
 function theKN(x, y, w, h, k, el, i, o = {}) {
-  const d = KN[k], E = d.n ? { c: '#7b6a5c', d: '#4d4038' } : EL[el], on = !o.cho, B = xepThe(k, w, h), { z, fs, ci, lh, th, ds } = B, ben = B.kieu === 'ben', thap = B.kieu === 'thap', nho = chuMin(12);
+  const d = KN[k], E = d.n ? { c: '#7b6a5c', d: '#4d4038' } : EL[el], on = !o.cho, { z, fs, lh, th, ds } = xepThe(k, w, h), nho = chuMin(12);
   if (o.sel) { glowBox(x, y, w, h, GOLD); rr(x - 3, y - 3, w + 6, h + 6, 15, null, GOLD, 4); }
   rr(x + 2, y + 4, w, h, 12, 'rgba(12,20,24,.4)'); rr(x, y, w, h, 12, on ? PAPER : '#b9b2a2', d.ult && on ? GOLD : INK, d.ult && on ? 4 : 3);
   if (d.ult && o.noMax) { const p = clamp(o.no / o.noMax, 0, 1); G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, h - 4, 10); G.clip(); G.fillStyle = on ? '#ffe9a3' : 'rgba(240,180,46,.55)'; G.fillRect(x, y + h * (1 - p), w, h * p); G.restore(); }
-  const cao = ds.length * lh, tx0 = x + (ben ? 7 : 6), ty0 = ben ? y + (h - z) / 2 : thap ? y + 5 : y + th + (h - th - 5 - z) / 2, X = thap ? x + 8 : tx0 + z + 6, y1 = ben ? y + (h - cao - th) / 2 + th : y + th + (h - th - (thap ? 4 : 5) - cao) / 2, mo = !on || o.so;
-  oKN(tx0, ty0, z, k, el, { toi: !on });
-  // chữ báo chưa dùng được: trong ô tranh nếu vừa, không vừa thì xếp dọc cả cột tranh, thẻ thấp thì nằm cuối một dòng còn trống
-  const tt = !mo ? null : o.so ? [o.so, 'lượt', 'nữa', o.so + ' lượt nữa'] : o.khoa ? ['', 'Cấp', o.khoa, 'Cấp ' + o.khoa] : d.ult && o.noMax ? [Math.floor(o.no), '/' + o.noMax, 'nộ', Math.floor(o.no) + '/' + o.noMax + ' nộ'] : null, cotH = h - th - 9;
-  const cho = !tt ? '' : !thap && z >= nho * 2.7 && tw_(o.so ? 'lượt nữa' : o.khoa ? tt[3] : tt[0] + tt[1], nho) <= z + 5 ? 'o' : !thap && cotH >= nho * 3.5 && z + 6 >= tw_(tt[1], nho) ? 'cot' : 'hang';
-  let bw = 0, hb = -1, bao = ''; if (cho === 'hang') { const con = x + w - 6 - X, tim = t => { bao = t; bw = tw_(t, nho) + 5; hb = ds.findIndex(r => r.w + bw <= con); }; tim(tt[3]); if (hb < 0 && !o.so && !o.khoa) { tim(tt[0] + tt[1]); if (hb >= 0 && ds[hb].w + bw + nho * 1.2 <= con) ico(G, 'no', x + w - 6 - bw + 5 - nho * 1.2, y1 + lh * (hb + .5) - nho * .55, nho * 1.1); } tx(bao, x + w - 6, hb < 0 ? y + (thap ? 15.5 : 13) : y1 + lh * (hb + .5), nho, '#8e2320', { al: 'right' }); }
-  const bt = hb < 0 ? bw : 0;
-  if (ben) tx(d.ten, X, y1 - th / 2 - .5, 14.5, on ? E.d : '#4a4540', { max: x + w - 6 - X }); else tx(d.ten, thap ? x + z + 12 : x + 9, y + (thap ? 15.5 : 13), 14.5, on ? E.d : '#4a4540', { max: thap ? w - z - (bt ? 14 + bt : 20) : w - (bt ? 14 + bt : 42) });
-  ds.forEach((r, j) => r.o.forEach(c => { const Y = y1 + lh * (j + .5); if (c.ic) ico(G, c.ic, X + c.x - 1, Y - fs * .6, fs * 1.18); tx(c.t, X + c.x + ci, Y, fs, INK, { f: 'b' }); }));
-  if (!tt) return; const cx = tx0 + z / 2, cy = ty0 + z / 2, nhan = (t, Y, c = '#ffe9a3', cs = nho) => tx(t, cx, Y, cs, c, { al: 'center', out: INK, ow: 3 });
-  if (cho === 'cot') { const Y = y + th + 1, l = cotH / 3; rr(tx0 - 1, Y, z + 2, cotH + 2, 8, 'rgba(20,18,24,.72)'); if (tt[0] === '') ico(G, 'khoa', cx - nho * .7, Y + 2, nho * 1.4); else nhan(tt[0], Y + l * .56, '#fff', nho * 1.4); nhan(tt[1], Y + l * 1.5); nhan(tt[2], Y + l * 2.4); return; }
-  rr(tx0, ty0, z, z, z * .2, 'rgba(20,18,24,.6)');
-  if (cho === 'hang') { if (o.khoa && !o.so) ico(G, 'khoa', tx0 + z * .12, ty0 + z * .12, z * .76); }
-  else if (o.so) { tx(o.so, cx, cy - z * .12, z * .5, '#fff', { f: 'd', al: 'center', out: INK }); nhan('lượt nữa', cy + z * .34); }
-  else if (o.khoa) { ico(G, 'khoa', cx - z * .28, cy - z * .42, z * .56); nhan('Cấp ' + o.khoa, cy + z * .34); }
-  else { tx(tt[0] + tt[1], cx, cy - z * .13, Math.max(nho, Math.min(15, z * .27)), '#fff', { al: 'center', out: INK, ow: 3.5 }); nhan('nộ', cy + z * .26); }
+  const tx0 = x + 8, ty0 = y + th + (h - th - 6 - z) / 2, X = tx0 + z + 7, y1 = y + th + (h - th - 5 - ds.length * lh) / 2;
+  tx(d.ten, x + 10, y + th / 2 + 2, 14.5, on ? E.d : '#4a4540', { max: w - (o.mui ? 38 : 18) }); oKN(tx0, ty0, z, k, el, { toi: !on });
+  ds.forEach((t, j) => bh(t, X, y1 + lh * (j + .5), fs, INK, { max: x + w - 6 - X })); if (on) return;
+  // chưa dùng được: còn mấy lượt, mở ở cấp mấy, hay còn thiếu nộ
+  const cx = tx0 + z / 2, cy = ty0 + z / 2, s = Math.max(nho, z * .42); rr(tx0, ty0, z, z, z * .2, 'rgba(20,18,24,.62)');
+  if (o.so) { ico(G, 'i_luot', cx - z * .42, cy - z * .27, z * .54); tx(o.so, cx + z * .24, cy, s, '#fff', { f: 'd', al: 'center', out: INK }); goi(tx0 - 4, ty0 - 4, z + 8, z + 8, 'Còn ' + o.so + ' lượt nữa', 'Đang hồi, tới lượt nó thì bớt đi một', 'i_luot'); }
+  else if (o.khoa) { ico(G, 'khoa', cx - z * .24, cy - z * .46, z * .48); bh('{cap}' + o.khoa, cx, cy + z * .25, Math.max(nho, z * .27), '#ffe9a3', { al: 'center', out: INK, ow: 3, cau: 'Mở ở cấp ' + o.khoa }); }
+  else if (d.ult && o.noMax) { tx(Math.floor(o.no), cx, cy - z * .16, s * .92, '#fff', { f: 'd', al: 'center', out: INK }); bh('{no}' + o.noMax, cx, cy + z * .26, Math.max(nho, z * .22), '#ffe9a3', { al: 'center', out: INK, ow: 3, cau: 'Nộ ' + Math.floor(o.no) + '/' + o.noMax + ', đầy thì dùng được' }); }
 }
 // ---- mô tả kỹ năng và bị động: một hàng nhãn nhỏ, dưới là một đoạn văn. Lời kể ở van_<hệ>.js, máy điền số ở van.js ----
 const TU_MAU = (() => { const m = {}; for (const k in FX) FX[k].ten.split(' ').forEach((t, i, a) => { (m[t] = m[t] || []).push([a, i, FX[k].xau ? '#b0331f' : '#2d6b4f', k]); }); return m; })();
 // màu của từng chữ: con số và tên hiệu ứng. Đầu câu chữ nào cũng viết hoa, nên "Hồi", "Chậm" ở đó chỉ là tên hiệu ứng khi chính kỹ năng này có nó (co: các hiệu ứng nó có, không đưa thì cứ tô)
 function toMau(ws, co) { const c = ws.map(w => /^[(+−]?\d+([.,]\d+)?%?[),.]*$/.test(w) ? '#8a5200' : null), s = ws.map(w => w.replace(/[(),.:!?“”]/g, '')); for (let i = 0; i < ws.length; i++) for (const [a, j, mau, k] of TU_MAU[s[i]] || []) if (!j && a.every((t, n) => s[i + n] === t) && !(co && (!i || /[.!?”]$/.test(ws[i - 1])) && !co.includes(k))) { a.forEach((_, n) => { c[i + n] = mau; }); break; } return c; }
 const fxCo = k => KN[k] ? [...KN[k].gay || [], ...KN[k].cho || [], ...KN[k].tu || [], KN[k].neu || []].map(l => l[0]) : Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten));
-/* Hàng nhãn nhỏ, chật thì tự xuống dòng. ds: các câu của nhanKN(), hoặc [chữ, màu nền, biểu tượng]. ve = 0: chỉ đo. Trả về chiều cao đã dùng */
+// một câu của nhanKN() thành dòng biểu tượng: [dòng, màu nền], hoặc null khi nói ra cũng như không
+function nhanBH(t) {
+  let m; if (m = /^Hệ (.+)$/.exec(t)) { const e = RING.find(e => EL[e].ten === m[1]); return ['{' + e + '}', EL[e].l]; } if (t === 'Không tính hệ') return ['{vohe}', '#e4d3ab']; if (t === 'Lượt nào cũng dùng được') return null;
+  if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['{luot}' + m[1], '#e4d3ab']; if (m = /^Cần (\d+) nộ$/.exec(t)) return ['{no}' + m[1], '#f3cf9a']; if (m = /\+(\d+) nộ$/.exec(t)) return ['{no}+' + m[1], '#f3cf9a']; if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['{khoa}{cap}' + m[1], '#d9cdb8']; if (/^Bị động/.test(t)) return ['{net}', '#e4d3ab']; return [t, '#e4d3ab'];
+}
+/* Hàng nhãn nhỏ, chật thì tự xuống dòng. ds: các câu của nhanKN(), hoặc [chữ, màu nền, biểu tượng]. Giữ tay lên nhãn thì đọc được cả câu. ve = 0: chỉ đo. Trả về chiều cao đã dùng */
 function hangNhan(x, y, w, ds, ve = 1) {
-  const z = chuMin(12), h = z + 8; let X = 0, q = 0; for (const d of ds) {
-    const t = Array.isArray(d) ? d[0] : d, he = /^Hệ (.+)$/.test(t) && RING.find(e => EL[e].ten === t.slice(3)), [, nen, ic] = Array.isArray(d) ? d : he ? [0, EL[he].d, he] : / nộ$/.test(t) ? [0, '#f3cf9a', 'no'] : /^Mở ở/.test(t) ? [0, '#d9cdb8', 'khoa'] : t === 'Không tính hệ' ? [0, '#d9cdb8'] : [0, '#e4d3ab'];
-    const n = tw_(t, z) + 14 + (ic ? z + 3 : 0); if (X && X + n > w) { X = 0; q += h + 4; } if (ve) { rr(x + X, y + q, n, h, h / 2, nen); if (ic) ico(G, ic, x + X + 5, y + q + h / 2 - z * .6, z * 1.2); tx(t, x + X + 7 + (ic ? z + 3 : 0), y + q + h / 2, z, he ? '#fff' : '#3a262b'); } X += n + 5;
-  } return ds.length ? q + h : 0;
+  const z = chuMin(12.5), h = z + 10; let X = 0, q = 0, co = 0; for (const d of ds) {
+    const cau = Array.isArray(d) ? d[0] : d, r = Array.isArray(d) ? [(d[2] ? '{' + d[2] + '}' : '') + d[0], d[1]] : nhanBH(d); if (!r) continue; co = 1;
+    const n = bhW(r[0], z) + 14; if (X && X + n > w) { X = 0; q += h + 4; } if (ve) { rr(x + X, y + q, n, h, h / 2, r[1], INK, 1.6); bh(r[0], x + X + 7, y + q + h / 2, z, '#3a262b', { cau }); } X += n + 5;
+  } return co ? q + h : 0;
 }
 // ngắt dòng một đoạn văn, số đi liền với đơn vị và tên hiệu ứng hai chữ không bị bẻ đôi. Nhớ lại, vì trong trận vẽ lại mỗi khung hình. Trả về các dòng [[chữ, màu]]
 const DOAN = new Map(), DON_VI = /^(lượt|nộ|điểm|nhát|máu|địch|con|vòng|đòn|xu)[),.]*$/;
@@ -146,7 +132,7 @@ const hopKN = (id, sc, x, y, w, h, k, el, i, u, size = 13.5, nen) => hopChu(id, 
 // tờ đọc một kỹ năng: dòng dài chừng 65 chữ cái cho dễ đọc, cao theo chữ, quá màn thì cuộn
 function moKN(k, el, i, u) {
   const sc = { y: 0 }, z = 14.5, wd = w => w - 122, cao = w => bangKN(0, 0, wd(w), k, el, i, u, z, 0); say(LOI.doc(k, u, i, el));
-  openModal(sheet(Math.min(W - 40, 122 + chuMin(z) * 34), w => Math.max(158, 54 + cao(w) + 18), KN[k].ten, (x, y, w, h) => { oKN(x + 18, y + 56, 70, k, el); tx(O_TEN[i] || '', x + 53, y + 140, chuMin(12.5), '#5d4a48', { al: 'center', max: 86 }); hopChu('', sc, x + 104, y + 54, wd(w), h - 66, cao(w), () => bangKN(x + 104, y + 54, wd(w), k, el, i, u, z)); }));
+  openModal(sheet(Math.min(W - 40, 122 + chuMin(z) * 34), w => Math.max(158, 54 + cao(w) + 18), KN[k].ten, (x, y, w, h) => { oKN(x + 18, y + 56, 70, k, el);  hopChu('', sc, x + 104, y + 54, wd(w), h - 66, cao(w), () => bangKN(x + 104, y + 54, wd(w), k, el, i, u, z)); }));
 }
 // tờ đọc bị động của một con, cho những chỗ chật chỉ hiện được một phần
 function moNet(id, evo) {
@@ -165,7 +151,7 @@ function chuaBase(id, evo, w, h) {
   g.save(); g.beginPath(); g.roundRect(m, m, w - m * 2, wh, r * .6); g.clip(); g.fillStyle = nen; g.fillRect(0, 0, w, h); g.globalAlpha = .62; g.fillStyle = E.l; g.fillRect(0, 0, w, h); g.globalAlpha = .4; g.fillStyle = E.c; g.beginPath(); g.ellipse(w / 2, m + wh * 1.02, w * .62, wh * .22, 0, 0, 7); g.fill(); g.restore();
   rr(m, m, w - m * 2, wh, r * .6, null, vien, 1.8, g); const s = Math.min(w * 1.02, wh * 1.2); g.save(); g.globalAlpha = .74; drawArt(g, id, evo, (w - s) / 2, m + wh - s * .945, s, { px }); g.restore();
   T.ls.forEach((n, i) => tx(n, w / 2, h - foot * .5 - (T.ls.length > 1 ? 1 : 0) + (i - (T.ls.length - 1) / 2) * T.lh, T.z, chu, { g, al: 'center', max: w - 6 }));
-  const is = w * .23, z = coNhan(w); ico(g, sp.el, w - is * .92, -is * .16, is); const t = 'chưa có', lw = Math.min(tw_(t, z) + 12, w - is * .86 + 4); nhanChua(-4 + lw / 2, -5 + (z + 9) / 2, t, z, g, lw);
+  const is = w * .23; ico(g, sp.el, w - is * .92, -is * .16, is); ico(g, 'i_chua', -is * .16, -is * .2, is * 1.04);
   baseCache.set(k, c); if (baseCache.size > 90) baseCache.delete(baseCache.keys().next().value); return c;
 }
 function thuChua(x, y, w, h, id, evo = 0) { const M = 16; G.drawImage(chuaBase(id, evo, w, h), x - M, y - M, w + M * 2, h + M * 2); }

@@ -77,7 +77,7 @@ function onLost(e) { const p = P; if (p && p.id === e.pointerId) setTimeout(() =
 function onDown(e) {
   if (P) { if (e.isPrimary === false) { const z = zoneAt(...ptr(e)); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const [x, y] = ptr(e); const z = zoneAt(x, y);
   P = { id: e.pointerId, x, y, x0: x, y0: y, z, moved: false, sc: scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0), t: now };
-  pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(400);
+  { const p = P; if (!(z && z.cham)) setTimeout(() => giuTay(p), 340); } pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
   if (z && z.cham) try { z.cham(x, y); } catch (err) { vuong(err); }
   if (e.cancelable && e.preventDefault) e.preventDefault();
 }
@@ -91,15 +91,19 @@ function onMove(e) {
 const NUT_KEU = { bk: 'lui', bq: 'lui', no: 'lui', ven: 'lui', mp: 'lui', mx: 'dong', nkx: 'dong', nkx0: 'dong', fabx: 'dong', go: 'dongy', fight: 'dongy', yes: 'dongy', ok: 'dongy', choi: 'dongy', dung: 'dongy', tm: 'dongy', di: 'dongy', ev: 'dongy', dgap: 'dongy', xt: 'dongy', nx: 'dongy', ag: 'dongy', cau: 'dongy', qmang: 'dongy', moc: 'mo' };
 function onUp(e) {
   if (!P || e.pointerId !== P.id) return; const p = P, [x, y] = ptr(e); P = null; pressed = null; nudge(300); audioWake();
-  if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
+  if (p.da) return; if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
   if (e.type === 'pointercancel' || p.moved && !(p.z && !p.sc && inZ(p.z, x, y))) return;
+  if (!p.moved && !(p.z && p.z.fn)) { const g = goiTai(x, y); if (g) return hienBong(g); }
   if (p.z && inZ(p.z, x, y) && p.z.fn) { if (p.z.snd !== 0) sfx(p.z.snd || NUT_KEU[p.z.id] || 'tap'); try { p.z.fn(x, y); } catch (err) { vuong(err); } }
 }
 
+/* o.k: khoá biểu tượng (bảng BTG trong bt.js) thay cho chữ: mới gặp thì hình kèm chữ, quen rồi chỉ còn hình, giữ tay thì đọc được chữ. o.so: dòng biểu tượng đứng cạnh hình, như giá phải trả. o.chu = 1: luôn kèm chữ */
 function btn(id, x, y, w, h, label, fn, o = {}) {
   const dis = o.dis, dn = isP(id) && !dis ? 3 : 0, c = dis ? '#8f8a80' : o.c || RED, lip = dis ? '#69655d' : o.lip || shade(c, -.32), lh = 5;
   rr(x, y + lh, w, h - lh, 13, lip, INK, 3); rr(x, y + dn, w, h - lh, 13, c, INK, 3);
   G.fillStyle = 'rgba(255,255,255,.2)'; G.beginPath(); G.roundRect(x + 7, y + dn + 4, w - 14, 4, 2); G.fill();
+  if (o.k) { const cy = y + dn + (h - lh) / 2, sz = o.size || 16, col = o.col || '#fff', so = o.so || '', ss = Math.min(sz, 15), ws = so ? bhW(so, ss) + 9 : 0, z = o.is || clamp(h * .6, 20, 38), chu = (o.chu || nhanMoi(o.nk || o.k)) && label, lw = chu ? tw_(label, sz, o.f || 'x') + 7 : 0, vua = z + ws + lw <= w - 14, duoi = chu && !vua && !so && h >= 44, W1 = z + ws + (vua ? lw : 0); let X = x + w / 2 - W1 / 2; if (duoi) { const zz = z * .74; ico(G, hinhBT(o.k), x + w / 2 - zz / 2, cy - zz * .5 - 6, zz); tx(label, x + w / 2, cy + zz * .5 + .5, 12, col, { f: 'x', al: 'center', max: w - 8 }); } else { ico(G, hinhBT(o.k), X, cy - z / 2, z); X += z; if (chu && vua) { tx(label, X + 7, cy, sz, col, { f: o.f || 'x' }); X += lw; } if (so) bh(so, X + 9, cy, ss, col, { goi: 0, max: x + w - X - 14 }); }
+    return zone(id, x - 2, y - 2, w + 4, h + 4, dis ? (o.why ? () => toast(o.why) : null) : fn, { snd: dis ? 'khong' : o.snd, ten: label, cau: o.cau || (dis ? o.why : null), ic: hinhBT(o.k) }); }
   const cy = y + dn + (h - lh) / 2, sz = o.size || 16, ic = o.ic ? (o.is || sz * 1.5) : 0, col = o.col || '#fff';
   const lw = Math.min(tw_(label, sz, o.f || 'x'), w - 16 - ic - (ic ? 4 : 0)), x0 = x + w / 2 - (lw + (ic ? ic + 4 : 0)) / 2;
   if (ic) ico(G, o.ic, x0, cy - ic / 2, ic); const sub = o.sub ? 7 : 0;
