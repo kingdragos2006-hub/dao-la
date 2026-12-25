@@ -22,17 +22,49 @@ let theHep = [0, 0]; const theMin = () => { const s = chuMin(12); if (theHep[0] 
 
 const QUE_NGAN = ['Sương', 'Nồm', 'Sấm']; // tên ngắn dưới nút lọc, chỉ hiện mấy lần đầu
 class ThuScr {
-  constructor() { this.name = 'thu'; this.sc = { y: ThuScr.y || 0 }; }
+  constructor() { this.name = 'thu'; this.sc = { y: ThuScr.y || 0 }; this.keo = null; this.oDoi = []; this.oLuoi = []; }
+  dichDoi(x, y) { for (let i = 0; i < this.oDoi.length; i++) { const [bx, by, bw, bh] = this.oDoi[i]; if (x >= bx - 10 && x <= bx + bw + 10 && y >= by - 10 && y <= by + bh + 10) return i; } return -1; }
+  dichLuoi(x, y) { for (const [id, bx, by, bw, bh] of this.oLuoi) if (!S.team.includes(id) && x >= bx - 4 && x <= bx + bw + 4 && y >= by - 4 && y <= by + bh + 4) return id; return null; }
+  keoThu(v, id, tu, x, y, w, h) {
+    if (v === 'start') { this.keo = { id, tu, x, y, w: Math.min(w, 88), h: Math.min(h, 108) }; sfx('chon', { v: .5 }); return; }
+    if (v === 'move') { if (this.keo) { this.keo.x = x; this.keo.y = y; } return; }
+    const k = this.keo; this.keo = null; if (v !== 'end' || !k) return;
+    const j = this.dichDoi(x, y);
+    if (j >= 0) {
+      const cur = S.team.indexOf(k.id);
+      if (cur === j) return;
+      if (cur >= 0) { doiCho(S, cur, j); commit(); sfx('lat'); toast(tenThu(k.id, S.own[k.id].evo) + ' đổi sang ' + lc(CHO_TEN[j])); }
+      else { S.team[j] = k.id; commit(); sfx('dongy'); toast(tenThu(k.id, S.own[k.id].evo) + ' vào đội, đứng ' + lc(CHO_TEN[j])); }
+      return;
+    }
+    if (k.tu >= 0) { const b = this.dichLuoi(x, y); if (b) { S.team[k.tu] = b; commit(); sfx('dongy'); toast(tenThu(b, S.own[b].evo) + ' vào đội, đứng ' + lc(CHO_TEN[k.tu])); } }
+  }
+  veKeo() {
+    const k = this.keo; if (!k || !S.own[k.id]) return; const u = S.own[k.id];
+    G.save(); G.translate(k.x, k.y); G.rotate(-.04); G.globalAlpha = .95;
+    thuCard(-k.w / 2, -k.h / 2, k.w, k.h, { id: k.id, lv: u.lv, evo: u.evo }, { glow: GOLD });
+    G.restore();
+  }
   draw() {
     drawScene(G, 'suong', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.72)'; G.fillRect(0, 0, W, H); khung('thu', 'Thú'); const x0 = RAIL + 8, lw = Math.min(H > 420 ? 290 : clamp(W * .298, 250, 290), Math.max(250, W - 540)); // màn hẹp thì nhường chỗ cho hàng lọc
+    this.oDoi = []; this.oLuoi = [];
     this.doi(x0, lw); const gx = x0 + lw + 9, gw = W - gx - 8; const y1 = this.loc(gx, 46, gw); this.luoi(gx, y1, gw, H - y1); ThuScr.y = this.sc.y;
+    if (this.keo) this.veKeo();
   }
   // đội hình và những gì đội đang được. Lực đội với nút xếp chỗ nằm trên thanh đầu màn, nhường chỗ cho ba tấm thẻ
   doi(x0, lw) {
     const B = sucBo(S), R = sucDoi(S), pw = powerOfT(teamUnits(S), R), nd = B.ds.filter(d => d.l === 'duyen').length, nh = B.ds.length - nd, nv = [0, 1, 2].filter(a => mucVung(S, a)).length, xp = x0 + lw;
     nutHinh('xc', xp - 34, 1.5, 34, 'xep', () => choSheet(), { c: '#2b7a6b' }); bh('{luc}' + pw, xp - 46, 20, 18.5, '#fff', { al: 'right' });
-    let y = 54; const tw0 = (lw - 10) / 3, th = Math.min(tw0 * 1.24, H * .4, H - y - 170);
-    S.team.forEach((id, i) => { const u = S.own[id], x = x0 + i * (tw0 + 5), cx = x + tw0 / 2; thuCard(x, y, tw0, th, { id, lv: u.lv, evo: u.evo }, {}); if (canEvo(S, id)) evoTag(x, y, tw0, th); rr(cx - 22, y + th - 1, 44, 21, 10.5, '#17363f', INK, 2.2); zone('t' + i, x, y - 2, tw0, th + 23, () => this.mo(id), { ten: tenThu(id, u.evo), cau: 'Hệ ' + EL[SPECIES[id].el].ten + ', quê ' + AREAS[QUE[id]].ten + ', cấp ' + u.lv }); hinh('cho' + i, cx - 10.5, y + th - 1, 21); }); y += th + 25;
+    let y = 54; const tw0 = (lw - 10) / 3, th = Math.min(tw0 * 1.24, H * .4, H - y - 170), K = this.keo;
+    S.team.forEach((id, i) => {
+      const u = S.own[id], x = x0 + i * (tw0 + 5), cx = x + tw0 / 2; this.oDoi[i] = [x, y, tw0, th + 23];
+      const dim = K && K.tu === i, hit = K && !dim && this.dichDoi(K.x, K.y) === i;
+      G.save(); if (dim) G.globalAlpha *= .42;
+      thuCard(x, y - (hit ? 4 : 0), tw0, th, { id, lv: u.lv, evo: u.evo }, hit ? { glow: GOLD } : {}); if (canEvo(S, id)) evoTag(x, y - (hit ? 4 : 0), tw0, th);
+      G.restore();
+      if (K && !dim) { G.save(); if (!hit) G.setLineDash([6, 4]); rr(x - 2, y - (hit ? 6 : 2), tw0 + 4, th + 4, 10, hit ? 'rgba(240,180,46,.16)' : null, hit ? GOLD : 'rgba(255,233,163,.75)', hit ? 4 : 2.2); G.restore(); if (hit) { rr(cx - 17, y + th / 2 - 17, 34, 34, 17, '#2b7a6b', INK, 2.5); veDoi(cx, y + th / 2, 10, '#ffe9a3'); } }
+      rr(cx - 22, y + th - 1, 44, 21, 10.5, '#17363f', INK, 2.2); zone('t' + i, x, y - 2, tw0, th + 23, () => this.mo(id), { ten: tenThu(id, u.evo), cau: 'Hệ ' + EL[SPECIES[id].el].ten + ', quê ' + AREAS[QUE[id]].ten + ', cấp ' + u.lv + '. Kéo thả để đổi đội nhanh', drag: (v, mx, my) => this.keoThu(v, id, i, mx, my, tw0, th) }); hinh('cho' + i, cx - 10.5, y + th - 1, 21);
+    }); y += th + 25;
     // từng con đang được gì: chật thì chỉ có dòng cộng thêm, rộng dần thì thêm tên bị động, rồi thêm cả lời bị động
     const h0 = H - y - 10, het = y + h0 - 5, trong = !S.team.some(id => bhSuc(R[id])); panel(x0, y, lw, h0, { r: 12 }); zone('hoi', x0, y, lw, h0, () => { ThuScr.y = this.sc.y; go(new DuyenScr()); }, { ten: 'Duyên, hội và sức vùng', cau: trong ? 'Chưa con nào được cộng. Có đủ hai con của một duyên là hai con đó được cộng ngay, con kia ngồi nhà vẫn tính' : '' });
     const c3 = (lw - 38) / 3; [['duyen', nd + '/' + D_IDS.length], ['hoi3', nh + '/' + Object.keys(HOI).length], ['vung', nv + '/3']].forEach(([k, n], i) => bh('{' + k + '}' + n, x0 + 10 + c3 * (i + .5), y + 18, 16, '#8e2320', { al: 'center', max: c3 - 6 })); mui(xp - 29, y + 6); G.fillStyle = 'rgba(42,24,32,.16)'; G.fillRect(x0 + 12, y + 33, lw - 24, 2);
@@ -79,9 +111,20 @@ class ThuScr {
       const a = this.sc.y - 12, b = this.sc.y + vh + 12;
       for (const [t, y, n] of o.dau) if (y + 28 > a && y < b) { const Y = y1 + y + 12; if (!t) bh('{tich}' + n, gx + 1, Y, 17, '#ffe9a3', { cau: 'Đã có ' + n + ' con' }); else bh('{chua}' + n + '   ' + (o.tron ? '{tron}' : '{cau}'), gx + 1, Y, 17, '#ffe9a3', { cau: 'Chưa có ' + n + ' con. ' + o.nhac }); }
       for (const c of o.the) {
-        const id = c.id, x = gx + c.x, Y = y1 + c.y, u = S.own[id], mot = SPECIES[id].mot; zone((mot ? 'cd' : 'c') + id, x, Y, cw, c.h, () => this.mo(id), { ten: tenThu(id, u ? u.evo : 0), cau: u ? 'Hệ ' + EL[SPECIES[id].el].ten + ', quê ' + AREAS[QUE[id]].ten + ', cấp ' + u.lv : 'Chưa có. ' + where(id) }); const xong = !u && doXong(id); if (xong) zone('gap' + id, x, Y + ch - 14, cw, o.sh + 18, () => doSheet(id), { ten: 'Ra gặp nó', ic: 'i_danh' });
+        const id = c.id, x = gx + c.x, Y = y1 + c.y, u = S.own[id], mot = SPECIES[id].mot, sy = Y - this.sc.y;
+        const opt = { ten: tenThu(id, u ? u.evo : 0), cau: u ? 'Hệ ' + EL[SPECIES[id].el].ten + ', quê ' + AREAS[QUE[id]].ten + ', cấp ' + u.lv + '. Kéo sang trái để cho vào đội nhanh' : 'Chưa có. ' + where(id) };
+        if (u) { opt.keo = 1; opt.drag = (v, mx, my) => this.keoThu(v, id, -1, mx, my, cw, ch); }
+        zone((mot ? 'cd' : 'c') + id, x, Y, cw, c.h, () => this.mo(id), opt); const xong = !u && doXong(id); if (xong) zone('gap' + id, x, Y + ch - 14, cw, o.sh + 18, () => doSheet(id), { ten: 'Ra gặp nó', ic: 'i_danh' });
         if (c.y + c.h < a || c.y > b) { if (o.am <= o.the.indexOf(c) && !this.vua) { this.vua = 1; if (anhSo(id, u ? u.evo : 0, cw * 1.02 * RS()) !== 'c') { thuBase(id, u ? u.evo : 0, cw, ch, { nb: 1 }); o.am = o.the.indexOf(c) + 1; } } continue; } // chưa hiện: mỗi khung hình vẽ sẵn một thẻ để lúc cuộn không khựng
-        if (u) { thuCard(x, Y, cw, ch, { id, lv: u.lv, evo: u.evo }, {}); if (S.team.includes(id)) rr(x - 2, Y - 2, cw + 4, ch + 4, 9, null, GOLD, 3.5); if (canEvo(S, id)) evoTag(x, Y, cw, ch); continue; }
+        if (u) {
+          if (sy + ch > y1 && sy < y1 + vh) this.oLuoi.push([id, x, Math.max(sy, y1), cw, Math.min(sy + ch, y1 + vh) - Math.max(sy, y1)]);
+          const K = this.keo, dim = K && K.tu < 0 && K.id === id, hit = K && K.tu >= 0 && !S.team.includes(id) && K.x >= x - 4 && K.x <= x + cw + 4 && K.y >= sy - 4 && K.y <= sy + ch + 4;
+          G.save(); if (dim) G.globalAlpha *= .42;
+          thuCard(x, Y, cw, ch, { id, lv: u.lv, evo: u.evo }, hit ? { glow: GOLD } : {}); if (S.team.includes(id)) rr(x - 2, Y - 2, cw + 4, ch + 4, 9, null, GOLD, 3.5); if (canEvo(S, id)) evoTag(x, Y, cw, ch);
+          G.restore();
+          if (hit) { rr(x + cw / 2 - 16, Y + ch / 2 - 16, 32, 32, 16, '#2b7a6b', INK, 2.4); veDoi(x + cw / 2, Y + ch / 2, 9, '#ffe9a3'); }
+          continue;
+        }
         if (!xong) { const nay = !mot && raNay(id).length; rr(x + 5, Y + ch - 10, cw - 10, o.sh + 10, 9, '#17363f', nay ? '#ffe9a3' : 'rgba(243,226,184,.4)', 1.8); thuChua(x, Y, cw, ch, id); G.save(); if (!nay && !mot) G.globalAlpha *= .72; bh(c.ng, x + cw / 2, Y + ch + o.sh / 2, nay || mot ? 16 : 14, '#ffe9a3', { al: 'center', max: cw - 16, goi: 0 }); G.restore(); continue; }
         thuChua(x, Y, cw, ch, id); rr(x - 1, Y - 1, cw + 2, ch + 2, 9, null, GOLD, 3); const d = isP('gap' + id) ? 2 : 0; rr(x + 2, Y + ch + 3, cw - 4, o.sh, 10, '#8a5a06', INK, 2.5); rr(x + 2, Y + ch + d, cw - 4, o.sh, 10, GOLD, INK, 2.5); ico(G, 'i_danh', x + cw / 2 - 12, Y + ch + d + o.sh / 2 - 12, 24);
       }
@@ -129,31 +172,54 @@ function veNong(x, y, rx, ry, mo, on) {
 /* Tờ xếp chỗ đứng, màn nào cũng gọi được. xong: gọi lại một lần khi tờ đóng, đóng bằng cách nào cũng vậy; bỏ trống cũng được.
    Chạm một con rồi chạm con khác là đổi chỗ và lưu ngay; chạm lại chính nó thì thôi */
 function choSheet(xong) {
-  const NOI = 'Chỗ đứng chưa ảnh hưởng gì tới trận đấu. Sau này mới có tác dụng.'; let chon = -1, vt = S.team.map((_, i) => i), luot = 0, truoc = -1, nhip = 0; const doc = () => S.team.map((id, i) => CHO_TEN[i] + ' ' + tenThu(id, S.own[id].evo)).join(', ');
+  const NOI = 'Chỗ đứng chưa ảnh hưởng gì tới trận đấu. Sau này mới có tác dụng.'; let chon = -1, vt = S.team.map((_, i) => i), luot = 0, truoc = -1, nhip = 0, keo = null; const doc = () => S.team.map((id, i) => CHO_TEN[i] + ' ' + tenThu(id, S.own[id].evo)).join(', ');
+  const doiHai = (a, b) => {
+    const n = ++luot; chon = -1; doiCho(S, a, b); [vt[a], vt[b]] = [vt[b], vt[a]]; truoc = a; commit(); sfx('lat'); say(doc());
+    const tu = vt.slice(), dat = e => { if (n === luot) { vt = tu.map((v, k) => v + (k - v) * e); nhip = Math.sin(Math.PI * e); } }; if (calm()) dat(1); else tw(360, dat, 'io', true);
+  };
   const cham = i => {
     if (chon === i) { chon = -1; sfx('tap'); return; } if (chon < 0) { chon = i; sfx('chon'); say('Chạm con muốn đổi chỗ với ' + tenThu(S.team[i], S.own[S.team[i]].evo)); return; }
-    const a = chon, n = ++luot; chon = -1; doiCho(S, a, i); [vt[a], vt[i]] = [vt[i], vt[a]]; truoc = a; commit(); sfx('lat'); say(doc()); const tu = vt.slice(), dat = e => { if (n === luot) { vt = tu.map((v, k) => v + (k - v) * e); nhip = Math.sin(Math.PI * e); } }; if (calm()) dat(1); else tw(360, dat, 'io', true);
+    doiHai(chon, i);
   };
   // sân chiếm hết tờ: ba cái nong là ba chỗ, tự nói hết nên không cần tên tờ hay lời dặn
   const m = sheet(720, () => Math.min(470, H - 12), '', (x, y, w, h) => {
-    const fs = chuMin(12.5), fx = x + 11, fy = y + 11, fw = w - 22, fh = h - 22, loi = 'Chạm hai con để đổi', moi = nhanMoi('xepcho') && tw_(loi, fs) <= fw * .28 - 58;
+    const fs = chuMin(12.5), fx = x + 11, fy = y + 11, fw = w - 22, fh = h - 22, loi = 'Chạm hai con hoặc kéo thả để đổi', moi = nhanMoi('xepcho') && tw_(loi, fs) <= fw * .28 - 58;
     G.save(); G.beginPath(); G.roundRect(fx, fy, fw, fh, 12); G.clip(); drawScene(G, 'san', fx, fy, fw, fh);
     // bên kia sân: ba chỗ của địch, chỉ để hiểu hướng nhìn
     const cx = fx + fw / 2, hb = 34, yb = fy + fh - 9 - hb, yn = yb - 17, dx = fw * .315, ye = fy + Math.max(27, fh * .11); for (const k of [-1, 0, 1]) { veNong(cx + k * fw * .16, ye, fw * .056, 10, 1); G.save(); G.globalAlpha *= .85; hinh('dich', cx + k * fw * .16 - 12, ye - 16, 24, 'Phía địch'); G.restore(); }
-    const z = Math.min(fw * .3, (yn - ye - 9) / .945), rx = Math.min(fw * .135, z * .56), X = v => cx + (v - 1) * dx; S.team.forEach((id, i) => veNong(X(i), yn - 3, rx, 18, 0, chon === i));
-    // con đi vòng phía trước vẽ sau cùng
-    S.team.map((id, i) => i).sort((a, b) => (a === truoc) - (b === truoc)).forEach(i => {
-      const id = S.team[i], u = S.own[id], di = Math.abs(vt[i] - i) > .001 ? nhip * (i === truoc ? 1 : -1) : 0, q = z * (1 + di * .07), px = X(vt[i]), py = yn + 2 + di * 9 - (chon === i ? 5 : 0), ax = px - q / 2, ay = py - q * .945;
-      if (chon === i) for (let k = 0; k < 10; k++) { const t = k * Math.PI / 5; drawArt(G, id, u.evo, ax + Math.cos(t) * 4, ay + Math.sin(t) * 4, q, { mode: GOLD, px: z * RS(), net: 1 }); }
+    const z = Math.min(fw * .3, (yn - ye - 9) / .945), rx = Math.min(fw * .135, z * .56), X = v => cx + (v - 1) * dx;
+    const dichKeo = (mx, my) => my < ye || my > fy + fh ? -1 : [0, 1, 2].find(j => Math.abs(mx - X(j)) <= dx * .52);
+    const dk = keo ? dichKeo(keo.x, keo.y) : -1;
+    S.team.forEach((id, i) => veNong(X(i), yn - 3, rx, 18, 0, chon === i || (keo && dk === i && dk !== keo.i)));
+    // con đi vòng phía trước (hoặc đang bị kéo) vẽ sau cùng
+    S.team.map((id, i) => i).sort((a, b) => (keo ? (a === keo.i) - (b === keo.i) : (a === truoc) - (b === truoc))).forEach(i => {
+      const id = S.team[i], u = S.own[id], dangK = keo && keo.i === i;
+      const di = !dangK && Math.abs(vt[i] - i) > .001 ? nhip * (i === truoc ? 1 : -1) : 0, q = z * (dangK ? 1.07 : 1 + di * .07);
+      const px = dangK ? clamp(keo.x, fx + q * .35, fx + fw - q * .35) : X(vt[i]);
+      const py = dangK ? clamp(keo.y + q * .35, ye + q * .6, yn + 6) : yn + 2 + di * 9 - (chon === i ? 5 : 0);
+      const ax = px - q / 2, ay = py - q * .945;
+      if (chon === i || dangK) for (let k = 0; k < 10; k++) { const t = k * Math.PI / 5; drawArt(G, id, u.evo, ax + Math.cos(t) * 4, ay + Math.sin(t) * 4, q, { mode: GOLD, px: z * RS(), net: 1 }); }
       drawArt(G, id, u.evo, ax, ay, q, { px: z * RS(), net: 1 });
     });
     // bảng tên: hệ, tên, cấp trên một dòng
     S.team.map((id, i) => i).sort((a, b) => Math.abs(vt[b] - b) - Math.abs(vt[a] - a)).forEach(i => {
-      const id = S.team[i], u = S.own[id], ten = tenThu(id, u.evo), on = chon === i, di = Math.abs(vt[i] - i) > .001, c = '{cap}' + u.lv, wc = bhW(c, 14), zi = 22, wt = Math.min(tw_(ten, 15.5), dx - wc - zi - 40), bw = wt + wc + zi + 34, px = X(vt[i]), A = px - bw / 2, cy = yb + hb / 2;
-      G.save(); if (di) G.globalAlpha *= 1 - nhip * .85; rr(A, yb + 3, bw, hb, 11, 'rgba(42,24,32,.35)'); rr(A, yb, bw, hb, 11, on ? '#fff1c9' : PAPER, on ? GOLD : INK, on ? 3.5 : 2.5); hinh(SPECIES[id].el, A + 9, cy - zi / 2, zi); tx(ten, A + 9 + zi + 6, cy, 15.5, INK, { max: wt }); bh(c, A + bw - 10, cy, 14, '#5d4a48', { al: 'right' }); G.restore();
+      const id = S.team[i], u = S.own[id], ten = tenThu(id, u.evo), on = chon === i || (keo && keo.i === i), di = Math.abs(vt[i] - i) > .001, c = '{cap}' + u.lv, wc = bhW(c, 14), zi = 22, wt = Math.min(tw_(ten, 15.5), dx - wc - zi - 40), bw = wt + wc + zi + 34, px = X(vt[i]), A = px - bw / 2, cy = yb + hb / 2;
+      G.save(); if (di || keo && keo.i === i) G.globalAlpha *= di ? 1 - nhip * .85 : .55; rr(A, yb + 3, bw, hb, 11, 'rgba(42,24,32,.35)'); rr(A, yb, bw, hb, 11, on ? '#fff1c9' : PAPER, on ? GOLD : INK, on ? 3.5 : 2.5); hinh(SPECIES[id].el, A + 9, cy - zi / 2, zi); tx(ten, A + 9 + zi + 6, cy, 15.5, INK, { max: wt }); bh(c, A + bw - 10, cy, 14, '#5d4a48', { al: 'right' }); G.restore();
     });
-    // đã chọn một con thì hai chỗ còn lại hiện mũi tên đổi
-    S.team.forEach((id, i) => { const doi = chon >= 0 && chon !== i, pw = 46, ph = 24, d = doi && isP('cho' + i) ? 2 : 0, px = X(i) - pw / 2, py = yb - ph + 5 + d; rr(px, py, pw, ph, ph / 2, doi ? '#2b7a6b' : chon === i ? GOLD : '#17363f', INK, 2.4); if (doi) veDoi(X(i), py + ph / 2, 10, '#ffe9a3'); else ico(G, 'i_cho' + i, X(i) - 11.5, py + .5, 23); zone('cho' + i, X(i) - dx / 2 + 1, ye + 21, dx - 2, fy + fh - ye - 21, () => cham(i), { snd: 0, ten: CHO_TEN[i], cau: tenThu(id, S.own[id].evo) + (doi ? '. Chạm là đổi chỗ' : '') }); });
+    // đã chọn một con (hoặc đang kéo qua) thì chỗ đổi hiện mũi tên đổi
+    S.team.forEach((id, i) => {
+      const doi = chon >= 0 && chon !== i || (keo && dk === i && dk !== keo.i), pw = 46, ph = 24, d = doi && isP('cho' + i) ? 2 : 0, px = X(i) - pw / 2, py = yb - ph + 5 + d;
+      rr(px, py, pw, ph, ph / 2, doi ? '#2b7a6b' : chon === i ? GOLD : '#17363f', INK, 2.4); if (doi) veDoi(X(i), py + ph / 2, 10, '#ffe9a3'); else ico(G, 'i_cho' + i, X(i) - 11.5, py + .5, 23);
+      zone('cho' + i, X(i) - dx / 2 + 1, ye + 21, dx - 2, fy + fh - ye - 21, () => cham(i), {
+        snd: 0, ten: CHO_TEN[i], cau: tenThu(id, S.own[id].evo) + (doi ? '. Chạm là đổi chỗ' : '. Kéo thả sang chỗ khác để đổi nhanh'),
+        drag: (v, mx, my) => {
+          if (v === 'start') { chon = -1; keo = { i, x: mx, y: my }; sfx('chon', { v: .5 }); return; }
+          if (v === 'move') { if (keo) { keo.x = mx; keo.y = my; } return; }
+          const k = keo; keo = null; if (v !== 'end' || !k) return;
+          const j = dichKeo(mx, my); if (j != null && j >= 0 && j !== k.i) doiHai(k.i, j);
+        }
+      });
+    });
     G.restore(); rr(fx, fy, fw, fh, 12, null, INK, 3); nutHinh('chom', fx + 7, fy + 5, 32, 'meo', () => toast(NOI), { ten: 'Chỗ đứng', cau: NOI }); if (moi) tx(loi, fx + 50, fy + 22, fs, '#fffaf0', { out: INK, ow: 4 }); ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
   });
   openModal(m); say(doc()); if (xong) { const canh = () => { if (modals.includes(m)) setTimeout(canh, 60); else try { xong(); } catch (e) { vuong(e); } }; setTimeout(canh, 60); }

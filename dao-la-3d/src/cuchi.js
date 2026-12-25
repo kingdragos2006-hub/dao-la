@@ -6,8 +6,8 @@ const CU = {
   ds: new Map(), ngoai: new Map(), chu: null, kc: 0, m: null, v: 0, t: 0, tChum: -1e9, sz: '', on: false, // ds: nhiều nhất hai ngón đang lái. ngoai: ngón chạm mà không lái (trên nút, ngón thứ ba, chuột phải)
   NGUONG: 10, DO: 190, TROI: .2, // NGUONG: px tay run vẫn là chạm. DO: kéo hết bề ngang màn thì xoay bao nhiêu độ. TROI: độ mỗi ms lúc thả, nhiều nhất trôi thêm cỡ 30 độ
   px(e) { return pxNgang(...ptr(e)); }, // px của khung ngang, đã tính tự xoay màn
-  sanSang() { return typeof SAN !== 'undefined' && SAN.mo_ && !modals.length && !!scr.xoayDuoc; },
-  duoc(e) { if (!this.sanSang()) return false; const z = zoneAt(...ptr(e)); return !!z && z.id === 'san'; },
+  sanSang() { return typeof SAN !== 'undefined' && SAN.mo_ && !modals.length && !!scr.xoayDuoc && !(scr.soi >= 0) && !(P && P.giu); },
+  duoc(e) { if (!this.sanSang()) return false; if (P && P.id === e.pointerId && P.z && P.z.id !== 'san') return false; const z = zoneAt(...ptr(e)); return !!z && z.id === 'san'; },
   laCham() { return !(this.chu && this.chu.da); },
   giu(v) { if (typeof SAN !== 'undefined' && SAN.mo_) SAN.cam.giu = v ? 1 : 0; if (v) khungBan(); },
   dung() { if (typeof SAN !== 'undefined' && SAN.mo_) SAN.cam.troi = 0; },

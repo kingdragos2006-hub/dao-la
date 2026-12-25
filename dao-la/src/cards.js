@@ -57,6 +57,49 @@ function oKN(x, y, z, k, el, o = {}) {
   const d = KN[k], E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el]; rr(x, y, z, z, z * .2, o.toi ? '#5b6a6d' : E.l, d.ult ? GOLD : INK, d.ult ? 3.5 : 2.5);
   G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, z * .16); G.clip(); G.fillStyle = E.c; G.globalAlpha = .3; for (let i = -1; i < 5; i++) { G.beginPath(); G.moveTo(x + i * z * .34, y); G.lineTo(x + i * z * .34 + z * .17, y); G.lineTo(x + i * z * .34 - z * .4 + z * .17, y + z); G.lineTo(x + i * z * .34 - z * .4, y + z); G.fill(); } G.globalAlpha = o.toi ? .45 : 1; ico(G, k, x + z * .06, y + z * .06, z * .88); G.restore();
 }
+// loại kỹ năng chính: mảng [nhãn, màu nền, màu chữ], tối đa 3 nhãn ngắn rõ
+function loaiKN(k) {
+  const d = KN[k]; if (!d) return [];
+  const L = [], gay = d.gay || [], cho = d.cho || [], tu = d.tu || [];
+  if (d.suc) L.push(['Sát thương', '#c43d2b', '#fff']);
+  if (gay.some(g => g[0] === 'te' || g[0] === 'ngu' || g[0] === 'nghen') || d.day) L.push(['Khống chế', '#6a3d9a', '#fff']);
+  if (gay.some(g => g[0] !== 'te' && g[0] !== 'ngu' && g[0] !== 'nghen') || d.cuop || d.tan || d.pha) L.push(['Gây bất lợi', '#a84a1e', '#fff']);
+  if (d.hoi || d.hoiY || d.hut || d.hoiM && !d.suc || cho.some(c => c[0] === 'hoi')) L.push(['Hồi máu', '#2d7a47', '#fff']);
+  if (tu.some(c => c[0] === 'gong')) L.push(['Chắn đòn', '#2b5e88', '#fff']);
+  else if (tu.some(c => c[0] === 'ne' || c[0] === 'gai')) L.push(['Phòng thủ', '#2b6a88', '#fff']);
+  if (d.khien && (!d.suc || d.khien >= 15)) L.push(['Tạo khiên', '#2f7b96', '#fff']);
+  const hoTro = cho.some(c => c[0] === 'hang' || c[0] === 'nhanh') || d.sach || d.nhanh || d.no;
+  const tangSuc = !hoTro && (tu.some(c => c[0] === 'hang' || c[0] === 'nhanh') || d.noM && !d.suc);
+  if (hoTro) L.push(['Hỗ trợ', '#b8730c', '#fff']);
+  else if (tangSuc) L.push(['Tăng sức', '#b8730c', '#fff']);
+  return L.slice(0, 3);
+}
+// ô kỹ năng gọn trong trận: chỉ giữ icon vuông to rõ ở góc dưới phải. o: sel, soi, cho, so, khoa, no, noMax, mui, nghen
+function theIcon(x, y, z, k, el, i, o = {}) {
+  const d = KN[k], on = !o.cho, nho = chuMin(12), r = z * .2;
+  if (o.sel || o.soi) { glowBox(x, y, z, z, o.soi ? '#fff3c4' : GOLD, o.soi ? .95 : 1); rr(x - 3.5, y - 3.5, z + 7, z + 7, r + 3, null, o.soi ? '#fff3c4' : GOLD, 4); }
+  rr(x + 2, y + 4, z, z, r, 'rgba(8,16,22,.48)');
+  oKN(x, y, z, k, el, { toi: !on });
+  if (d.ult && o.noMax) {
+    const p = clamp((o.no || 0) / o.noMax, 0, 1);
+    if (!on) {
+      G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, z * .16); G.clip();
+      G.fillStyle = 'rgba(18,16,24,.58)'; G.fillRect(x, y, z, z * (1 - p));
+      G.fillStyle = 'rgba(240,180,46,.32)'; G.fillRect(x, y + z * (1 - p), z, z * p);
+      G.restore();
+    }
+    rr(x, y, z, z, r, null, on ? GOLD : '#b89444', on ? 4 : 2.8);
+  }
+  const cx = x + z / 2, cy = y + z / 2;
+  if (!on) {
+    if (!(d.ult && o.noMax)) rr(x, y, z, z, r, 'rgba(18,16,24,.6)');
+    if (o.so) { tx(o.so, cx, cy + 1, Math.max(nho + 4, z * .44), '#fff', { f: 'd', al: 'center', out: INK, ow: 5 }); }
+    else if (o.khoa) { ico(G, 'khoa', cx - z * .24, cy - z * .42, z * .48); bh('{cap}' + o.khoa, cx, cy + z * .26, Math.max(nho, z * .22), '#ffe9a3', { al: 'center', out: INK, ow: 3.5, goi: 0 }); }
+    else if (d.ult && o.noMax) { tx(Math.floor(o.no || 0) + '/' + o.noMax, cx, cy + 2, Math.max(nho, z * .22), '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 4, max: z - 8 }); }
+  }
+  if (o.nghen) { const s = clamp(z * .38, 22, 28); rr(x + z - s - 2, y + 2, s, s, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + z - s, y + 4, s - 4); }
+  else if (o.mui) { G.save(); G.translate(x + z - 9, y + 8); G.scale(.86, .86); muiKhac(0, 0, o.mui); G.restore(); }
+}
 // cỡ chữ không bao giờ hiện dưới 12 thật trên máy: màn thấp bị thu nhỏ (U < 1) thì bù lại
 const chuMin = n => Math.max(n, 12.05 / Math.min(1, U));
 /* Xếp thẻ kỹ năng: tên chạy ngang trên cùng, tranh bên trái, các ý bằng biểu tượng bên phải (bhKN). Thử chữ to với tranh to trước, chật thì thu dần, rồi mới dồn hai ý một dòng. Không bỏ con số nào.

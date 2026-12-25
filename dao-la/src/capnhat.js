@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-keo-tha-va-ky-nang-gon',
+    ngay: '26/12/2026',
+    ten: 'Kéo thả nhanh và ô kỹ năng gọn góc phải',
+    ic: 'i_tay',
+    muc: [
+      'Kéo thả trực tiếp khắp game: kéo thú từ danh sách thả vào 3 ô đội hình (hoặc kéo đổi chỗ giữa 3 con), kéo đồ thả lên mặt thú để đeo nhanh, kéo quà quê/bảo vật vào túi hành trang và kéo món ăn thẳng lên mặt thú để cho ăn.',
+      'Trong trận đấu, 4 kỹ năng thu gọn thành bộ icon vuông to rõ ngay góc dưới bên phải, chừa rộng sân đấu và không làm xoay camera 3D.',
+      'Chạm icon để chọn đánh nhanh; nhấn giữ lên icon kỹ năng sẽ hiện bảng mô tả chi tiết ngay phía trên kèm nhãn loại kỹ năng chính (Sát thương, Khống chế, Gây bất lợi, Hồi máu, Tạo khiên, Hỗ trợ...).',
+    ],
+  },
+  {
     ma: '2026-12-25-mo-ta-ro-rang',
     ngay: '25/12/2026',
     ten: 'Mô tả kỹ năng và tính năng rõ ràng hơn',

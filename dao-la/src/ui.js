@@ -72,18 +72,23 @@ function scrollBox(sc, x, y, w, vh, full, draw) {
 }
 function ptr(e) { const b = CV.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; return ROT ? [y / U - OX, (PW - x) / U - OY] : [x / U - OX, y / U - OY]; }
 // bỏ ngón đang giữ: máy nuốt mất lúc nhấc tay thì game không được kẹt theo
-function buong() { const p = P; P = null; pressed = null; if (p && p.dragging && p.z) try { p.z.drag('cancel', p.x, p.y); } catch (e) { vuong(e); } }
+function buong() { const p = P; P = null; pressed = null; if (p && p.giu && p.z && p.z.tha) try { p.z.tha(); } catch (e) { vuong(e); } if (p && p.dragging && p.z) try { p.z.drag('cancel', p.x, p.y); } catch (e) { vuong(e); } }
 function onLost(e) { const p = P; if (p && p.id === e.pointerId) setTimeout(() => { if (P === p) buong(); }, 80); }
 function onDown(e) {
   if (P) { if (e.isPrimary === false) { const z = zoneAt(...ptr(e)); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const [x, y] = ptr(e); const z = zoneAt(x, y);
   P = { id: e.pointerId, x, y, x0: x, y0: y, z, moved: false, sc: scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0), t: now };
-  { const p = P; if (!(z && z.cham)) setTimeout(() => giuTay(p), 340); } pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
+  { const p = P, ms = z && z.giuMs ? z.giuMs : 340; if (!(z && z.cham)) setTimeout(() => giuTay(p), ms); } pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
   if (z && z.cham) try { z.cham(x, y); } catch (err) { vuong(err); }
   if (e.cancelable && e.preventDefault) e.preventDefault();
 }
 function onMove(e) {
   if (!P || e.pointerId !== P.id) return; const [x, y] = ptr(e), dy = y - P.y; P.x = x; P.y = y;
-  if (!P.moved && Math.hypot(x - P.x0, y - P.y0) > 9) { P.moved = true; if (P.z && P.z.drag) { P.dragging = true; P.z.drag('start', x, y); } }
+  if (P.giu) { if (P.z && P.z.giuKeo) try { P.z.giuKeo(x, y); } catch (err) { vuong(err); } nudge(300); return; }
+  const tol = P.z && P.z.giu ? 14 : 9;
+  if (!P.moved && Math.hypot(x - P.x0, y - P.y0) > tol) {
+    P.moved = true; const z = P.z, ngang = Math.abs(x - P.x0) > Math.abs(y - P.y0) * 1.15, lau = now - P.t >= 200;
+    if (z && z.drag && (!P.sc || !z.keo || ngang || lau)) { if (P.da) { P.da = 0; BONG = null; } P.dragging = true; pressed = null; z.drag('start', x, y); }
+  }
   if (P.dragging) P.z.drag('move', x, y); else if (P.moved && P.sc) { P.sc.y = clamp(P.sc.y - dy, 0, P.sc.max); }
   nudge(300);
 }
@@ -91,6 +96,7 @@ function onMove(e) {
 const NUT_KEU = { bk: 'lui', bq: 'lui', no: 'lui', ven: 'lui', mp: 'lui', mx: 'dong', nkx: 'dong', nkx0: 'dong', fabx: 'dong', go: 'dongy', fight: 'dongy', yes: 'dongy', ok: 'dongy', choi: 'dongy', dung: 'dongy', tm: 'dongy', di: 'dongy', ev: 'dongy', dgap: 'dongy', xt: 'dongy', nx: 'dongy', ag: 'dongy', cau: 'dongy', qmang: 'dongy', moc: 'mo' };
 function onUp(e) {
   if (!P || e.pointerId !== P.id) return; const p = P, [x, y] = ptr(e); P = null; pressed = null; nudge(300); audioWake();
+  if (p.giu && p.z && p.z.tha) try { p.z.tha(); } catch (err) { vuong(err); }
   if (p.da) return; if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
   if (e.type === 'pointercancel' || p.moved && !(p.z && !p.sc && inZ(p.z, x, y))) return;
   if (!p.moved && !(p.z && p.z.fn)) { const g = goiTai(x, y); if (g) return hienBong(g); }

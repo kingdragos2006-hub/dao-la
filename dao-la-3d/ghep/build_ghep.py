@@ -16,10 +16,10 @@ os.makedirs(DEM,exist_ok=True);goc=os.path.getmtime(Q+'/goi.cjs');can=[k for k i
 for i in range(0,len(can),12): subprocess.run(['node',Q+'/goi.cjs',DEM]+can[i:i+12],check=True)
 luoi=lambda k:open(f'{DEM}/{k}.js',encoding='utf8').read()
 
-ES=next((p for p in (R+'/node_modules/.bin/esbuild',R+'/../node_modules/.bin/esbuild') if os.path.exists(p)),None)
+ES=next((p for b in (R+'/node_modules/.bin/esbuild',R+'/../node_modules/.bin/esbuild') for p in ((b+'.cmd',b) if os.name=='nt' else (b,)) if os.path.exists(p)),None)
 def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì để nguyên
     if not ES: return s
-    return subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,check=True).stdout
+    return subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,encoding='utf8',check=True).stdout
 
 # ---- mã chung ----
 MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/cuchi.js','src/hud.js','ghep/src/tran_ghep.js']

@@ -77,7 +77,7 @@ const LOIH = {
   },
   // câu nhắc ở thanh tin. o: { mine đang chờ người chơi, i ô đang chọn (không chọn thì -1), tin dòng hình của hành động gần nhất, moi người mới chưa dùng kỹ năng lần nào (vẫn đọc bằng lời), auto }
   nhac(b, o) {
-    if (o.mine && !(o.i >= 0)) return o.moi ? 'Chạm một kỹ năng để đọc, rồi chạm con địch muốn đánh' : o.tin; if (o.mine) { const k = b.cur.kn[o.i], vi = b.vi(b.cur, o.i); return vi ? `{k_${k}} ${vi}` : LOI.mot(k) ? `{cham}{sang}${KN[k].suc ? '{dich}' : '{ban}'}` : `{cham}{sang}{k_${k}}`; } return o.tin || (o.auto ? '{tu}' : '');
+    if (o.mine && !(o.i >= 0)) return o.moi ? 'Chạm kỹ năng để chọn đánh, giữ tay lên kỹ năng để xem mô tả' : o.tin; if (o.mine) { const k = b.cur.kn[o.i], vi = b.vi(b.cur, o.i); return vi ? `{k_${k}} ${vi}` : LOI.mot(k) ? `{cham}{sang}${KN[k].suc ? '{dich}' : '{ban}'}` : `{cham}{sang}{k_${k}}`; } return o.tin || (o.auto ? '{tu}' : '');
   },
   // câu nhắc lúc mở túi quà. i: ô quà đang chọn, không chọn thì -1
   nhacTui(b, i, mine) { const k = i >= 0 ? b.qua[i] : null, d = k && QUA[k]; return !mine ? 'Chờ tới lượt đội mình' : d ? `{cham}{sang}${{ a: '{ban}', e: '{dich}', g: '{guc}' }[d.to] || '{' + k + '}'}` : b.daAn === b.luotSo ? '{tui}{tich}  {sang} {kn_}' : nhanMoi('tui') ? 'Dùng một món không mất lượt' : '{tui}{luot}×0'; },
@@ -88,8 +88,8 @@ const LOIH = {
   // tên hiệu ứng: ba lần đầu gặp thì còn kèm chữ
   fx: id => `{f_${id}}` + (nhanMoi('f_' + id) ? FX[id].ten : ''),
 };
-// thanh tin: dòng hình t nằm trong viên tối sát mép trái, chạm thì mở nhật ký, giữ tay thì đọc nguyên câu. f: màn trận; vang: đang báo vì sao chưa dùng được
-function veTin(t, f, y, vang) { if (!t) return; const z = 14, w = Math.min(W - 16, bhW(t, z) + 22); rr(8, y - 1, w, 23, 11.5, vang ? '#7e2b33' : 'rgba(10,28,34,.82)', vang ? GOLD : null, 2); bh(t, 19, y + 10.5, z, '#eef6f5', { max: w - 22, goi: 0 }); const cu = t === f.tinH && f.tin; zone('tin', 4, y - 7, w + 8, 34, () => { f.nk.mo = true; f.nk.day = 1; }, cu ? { ten: 'Vừa rồi', cau: cu.replace(/\[[01]([^\]]*)\]/g, '$1'), ic: 'nhatky' } : {}); }
+// thanh tin: dòng hình t nằm trong viên tối, chạm thì mở nhật ký, giữ tay thì đọc nguyên câu. f: màn trận; vang: đang báo vì sao chưa dùng được
+function veTin(t, f, y, vang, x = 8, maxW = W - 16) { if (!t || maxW < 60) return; const z = 14, w = Math.min(maxW, bhW(t, z) + 22); rr(x, y - 1, w, 23, 11.5, vang ? '#7e2b33' : 'rgba(10,28,34,.82)', vang ? GOLD : null, 2); bh(t, x + 11, y + 10.5, z, '#eef6f5', { max: w - 22, goi: 0 }); const cu = t === f.tinH && f.tin; zone('tin', x - 4, y - 7, w + 8, 34, () => { f.nk.mo = true; f.nk.day = 1; f.soi = -1; }, cu ? { ten: 'Vừa rồi', cau: cu.replace(/\[[01]([^\]]*)\]/g, '$1'), ic: 'nhatky' } : {}); }
 /* Hàng nút góc phải trên cùng của trận. ds từ phải sang trái: { id, k, ten, on, fn, so, c }. x: mép phải, y, h: khung nút; cho: bề ngang được dùng (đủ chỗ mới kèm tên). Trả về mép trái của cả hàng */
 function nutTran(ds, x, y, h, cho) {
   const z = h * .74, w0 = Math.max(39, h * 1.25), khe = 6, wt = d => z + 20 + tw_(d.ten, 12.5) + (d.so ? tw_(d.so, 12) + 4 : 0), moi = ds.map(d => nhanMoi('tr_' + d.id)).some(Boolean) && ds.reduce((a, d) => a + wt(d) + khe, 0) <= cho; const lon = Math.max(0, (44 / Math.min(1, U) - h) / 2);

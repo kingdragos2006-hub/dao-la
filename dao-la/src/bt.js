@@ -36,8 +36,8 @@ let BONG = null;
 function goi(x, y, w, h, ten, cau, ic) { if (!ten) return; const z = { x, y, w, h, ten, cau, ic }; if (scrollNow) { z.y -= scrollNow.y; z.clip = scrollNow; } (zones.goi || (zones.goi = [])).push(z); }
 const goiTai = (x, y) => { const l = zones.goi || []; for (let i = l.length - 1; i >= 0; i--) if (inZ(l[i], x, y)) return l[i]; return null; };
 function hienBong(z, giu) { BONG = { ten: z.ten, cau: z.cau, ic: z.ic, x: z.x + z.w / 2, y: z.y, h: z.h, t: 0, giu }; say(z.ten + (z.cau ? '. ' + z.cau : '')); nudge(2600); }
-// tay giữ yên một lúc: chỗ đó có tên thì hiện, và lần nhấc tay này không tính là bấm
-function giuTay(p) { if (P !== p || p.moved || p.dragging || p.z && p.z.cham) return; const z = goiTai(p.x, p.y) || (p.z && p.z.ten ? p.z : null); if (!z) return; p.da = 1; pressed = null; hienBong(z, 1); }
+// tay giữ yên một lúc: chỗ đó có xử lý giữ riêng (như xem mô tả kỹ năng) hoặc có tên thì hiện, và lần nhấc tay này không tính là bấm
+function giuTay(p) { if (P !== p || p.moved || p.dragging || p.z && p.z.cham) return; if (p.z && p.z.giu) { p.da = 1; p.giu = 1; pressed = null; try { p.z.giu(p.x, p.y); } catch (e) { vuong(e); } nudge(400); return; } const z = goiTai(p.x, p.y) || (p.z && p.z.ten ? p.z : null); if (!z) return; p.da = 1; pressed = null; hienBong(z, 1); }
 function veBong(dt) {
   const b = BONG; if (!b) return; b.t += dt; if (b.giu && !P) { b.giu = 0; b.t = Math.max(b.t, 160); b.het = b.t + 700; } const het = b.giu ? 1e9 : b.het || (b.het = 1900); if (b.t > het) { BONG = null; return; } if (b.giu) nudge(300);
   const z1 = chuMin(14.5), z2 = chuMin(12.5), tw1 = tw_(b.ten, z1, 'x'), rong = Math.min(290, W - 40), ls = b.cau ? lines(b.cau, rong, z2, 'b') : [], ic = b.ic ? 30 : 0, w = Math.min(Math.max(tw1 + ic, ...ls.map(l => tw_(l, z2, 'b')), 34), rong + 6) + 24, h = 15 + z1 * 1.2 + ls.length * z2 * 1.32 + (ls.length ? 2 : 0), x = clamp(b.x - w / 2, 6, W - w - 6), k = Math.min(1, b.t / 110) * Math.min(1, (het - b.t) / 160); let y = b.y - h - 12; const duoi = y < 4; if (duoi) y = Math.min(b.y + b.h + 12, H - h - 4);

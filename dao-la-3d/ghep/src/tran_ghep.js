@@ -10,7 +10,7 @@ const phuVien = c => { const w = (ROT ? PH : PW) / U + 2, h = (ROT ? PW : PH) / 
 // ---- khung vẽ 3D ---- nằm ngay sau lớp chữ
 function taoSan() { const c = document.createElement('canvas'); c.id = 'san'; Object.assign(c.style, { position: 'fixed', left: '0', top: '0', display: 'block', zIndex: '0', pointerEvents: 'none' }); c.setAttribute && c.setAttribute('aria-hidden', 'true'); CV.parentNode.insertBefore(c, CV); CV.style.position = 'relative'; CV.style.zIndex = '1'; c.addEventListener('webglcontextlost', e => { e.preventDefault(); if (H3.cv === c) mat3D('Máy vừa ngắt 3D, trận này đánh tiếp bằng 2D'); }); return H3.cv = c; }
 function datCo3D() { if (!SAN.mo_) return; const w = ROT ? PH : PW, h = ROT ? PW : PH, s = H3.cv.style; s.width = w + 'px'; s.height = h + 'px'; s.transformOrigin = '0 0'; s.transform = ROT ? `translateX(${PW}px) rotate(90deg)` : 'none'; SAN.dprMay = window.devicePixelRatio || 1; SAN.co(w, h); H3.sz = SZ; datChe3(); H3.ban = 1; }
-function datChe3() { const kh = clamp(H * .2, 64, 100), y = H - kh - 27, h = ROT ? PW : PH; SAN.che(Math.round((OY + 36) * U), Math.round(h - (OY + y) * U)); }
+function datChe3() { const kh = clamp(Math.min(H * .215, (W - 140) / 4.6), 58, 86), y = H - kh - 18, h = ROT ? PW : PH; SAN.che(Math.round((OY + 36) * U), Math.round(h - (OY + y) * U)); }
 // chuẩn bị cho trận f: nặn lưới, dựng sân, dịch bộ đổ màu, rồi biến f thành trận 3D
 async function chuan([vung, dem], f, bao) {
   while (scr instanceof Fight3) await new Promise(r => setTimeout(r, 30)); // trận trước còn đang hiện thì chờ nó đi hẳn
@@ -53,7 +53,7 @@ class Fight3 extends Fight {
     const lon = !!BAU[e.k], s = SAN; if (lon) s.toi(.42, 180); await super.htAnim(e); shk = 0; if (this.dead || !(this instanceof Fight3)) return; const l = e.v ? [e.v] : lon ? this.b.live(BAU[e.k].to === 'E' ? 1 : 0) : []; for (const u of l) { const c = s.con(u); if (c) s.hieu.no(c.noi('tam'), 'la', { n: e.v ? 9 : 6, luc: .8, len: 1.4 }); } if (lon) { s.cam.rung(.1); s.toi(0, 520); }
   }
   finish() {
-    const go0 = go; let kq = null; go = x => { kq = x; }; try { super.finish(); } finally { go = go0; } if (!kq) return; this.het3 = 1; this.nk.mo = false; this.tuiMo = false; this.sel = this.qs = -1; SAN.suong(null); tw(260, k => { this.e3 = 1 - k; });
+    const go0 = go; let kq = null; go = x => { kq = x; }; try { super.finish(); } finally { go = go0; } if (!kq) return; this.het3 = 1; this.nk.mo = false; this.tuiMo = false; this.sel = this.soi = this.qs = -1; SAN.suong(null); tw(260, k => { this.e3 = 1 - k; });
     const di = this.di3 = () => { if (kq) { const k = kq; kq = null; go(k); } }; Promise.race([SAN.ket(this.b.over === 1).catch(e => console.error(e)), wait(2400)]).then(di); return wait(3200).then(di);
   }
   // dòng tin ngắn: lúc đang diễn chỉ nói con nào làm gì, diễn xong mới thêm kết quả
@@ -63,7 +63,7 @@ class Fight3 extends Fight {
     const b = this.b, u = this.actU; this.xn++; this.x = { u, vong: b.round || 1, qv: b.over ? [] : b.q.filter(v => v.hp > 0), sau: b.over ? [] : b.sorted([...b.live(0), ...b.live(1)]) }; if (u) Object.assign(this.x, { no: u.no, can: b.canNo(u), cd: u.cd.slice(), vi: u.kn.map((k, i) => b.vi(u, i)), nghen: u.fx.nghen, khac: u.kn.map(k => this.khac(u, k)) });
   }
   // ---- chỗ đứng trên màn hình ----
-  geo() { const g = {}; g.kh = clamp(H * .2, 64, 100); g.ky = H - g.kh - 8; g.ty = g.ky - 27; g.top = 40; g.cx = W / 2; g.cy = g.top + (g.ty - g.top) / 2; g.uw = clamp(W * .125, 98, 126); g.uh = g.uw * 1.08; g.pos = (s, i) => this.choThe(s, i, g); return g; }
+  geo() { const g = {}, K = this.khungKy(); g.kh = K.z; g.ky = K.y; g.ty = g.ky - 10; g.top = 40; g.cx = W / 2; g.cy = g.top + (g.ty - g.top) / 2; g.uw = clamp(W * .125, 98, 126); g.uh = g.uw * 1.08; g.pos = (s, i) => this.choThe(s, i, g); return g; }
   pos(u) { const g = this.geo(), c = SAN.con(u); if (!c) return [g.cx, g.cy, g]; const p = SAN.chieu(c.noi('tam')); return [p.x / U - OX, p.y / U - OY, g]; }
   // tấm báo đầu trận: xếp theo chỗ đứng của từng con, dạt ra cho khỏi đè nhau
   choThe(s, i, g) {
@@ -73,10 +73,10 @@ class Fight3 extends Fight {
   oDau(u) { const c = SAN.con(u), p = c && SAN.bien.tim(c), z = 16; if (!p) { const [x, y] = this.pos(u); return [x - z / 2, y - 40, z, z]; } const f = SAN.bien.f, x = p.X + (p.K.W / 2 - 5.5) * f, y = p.Y + (p.K.yC - 3.5 - p.K.dinh) * f; return [x / U - OX - z / 2, y / U - OY - z / 2, z, z]; }
   // ---- chạm ----
   chamSan(x, y) { if (this.het3) return this.di3 && this.di3(); if (this.dead) return; const u = SAN.cham(...pxNgang(x, y)); if (u) this.tapUnit(u); H3.ban = 1; }
-  // vòng sáng dưới chân, ước lượng, và đẩy sân tránh bảng đọc: soi theo trạng thái chọn nên không cần biết ai vừa đổi nó
+  // vòng sáng dưới chân và ước lượng sát thương (không còn đẩy lệch máy quay khi chọn kỹ năng)
   theo3() {
     const b = this.b, mine = this.mine, ky = [mine ? b.luotSo + '.' + this.xn : -1, this.sel, this.qs].join(); if (ky === H3.kyX) return; H3.kyX = ky; const k = mine && this.sel >= 0 ? b.cur.kn[this.sel] : null, ok = k && !b.vi(b.cur, this.sel), q = mine && this.qs >= 0 ? b.qua[this.qs] : null, tg = ok ? b.targets(b.cur, k) : q ? b.anAi(this.qs) : null;
-    SAN.chon(tg, tg && tg[0] && tg[0].side ? 'dich' : 'ban'); SAN.uoc(ok && KN[k].suc ? tg.map(v => this.uoc3(v, k)) : null); SAN.lechNgang(k ? (khoMinh(k) ? 1 : -1) * Math.min(W / 2 - 14, 470) * U * .47 : 0);
+    SAN.chon(tg, tg && tg[0] && tg[0].side ? 'dich' : 'ban'); SAN.uoc(ok && KN[k].suc ? tg.map(v => this.uoc3(v, k)) : null); SAN.lechNgang(0);
   }
   uoc3(v, k) { const o = LOI.uoc(this.b, v, k); return { u: v, t: o.s, s: '', c: o.ne ? '#c3ced2' : o.kill ? '#ffc93c' : o.m > 1 ? '#ff9a6b' : o.m < 1 ? '#aab8bd' : '#f6e8c8' }; }
   // ---- nhịp ---- game.js gọi mỗi khung hình thay cho vòng của nó
@@ -92,7 +92,7 @@ class Fight3 extends Fight {
   }
   phaiVe(dt) {
     const N = H3, h = this.hien, n = this.ban, ch = P && P.z && P.z.id !== 'san'; let ve = trans || BONG || chopS || N.ban || N.nong > 0 || parts.length || floats.length || shk > .2; if (toastS && (toastS.t < 180 || toastS.t > 2180)) ve = 1; if (N.nong > 0) N.nong -= dt; if (trans) N.nong = Math.max(N.nong, 60); N.ban = 0; if (DOC || modals.length) { if ((N.mt += dt) > (DOC ? 30 : 140)) { N.mt = 0; ve = 1; } }
-    const ky = [this.sel, this.qs, this.tuiMo, this.mine ? 1 : 0, this.auto, S.opt.spd, this.bn, this.t - (this.bnT || -9e9) < 300, this.xn, this.tin, this.nk.mo, this.nk.ct, this.dauM, this.e3, this.dead, SAN.cam && SAN.cam.daChinh, SAN.nac, SAN.haMuc, modals.length, toastS ? toastS.s : '', h ? [h.e, h.a, h.x, h.y, h.z] : '', n ? n.k : '', this.the ? this.the.t : '', this.mc ? this.mc.y : '', this.nk.mo ? this.nk.sc.y + '.' + this.b.log.length : '', SZ, ch ? pressed + P.moved : ''].join('|'); if (ky !== N.ky) { N.ky = ky; N.nong = Math.max(N.nong, 40); ve = 1; } return !!ve;
+    const ky = [this.sel, this.soi, this.qs, this.tuiMo, this.mine ? 1 : 0, this.auto, S.opt.spd, this.bn, this.t - (this.bnT || -9e9) < 300, this.xn, this.tin, this.nk.mo, this.nk.ct, this.dauM, this.e3, this.dead, SAN.cam && SAN.cam.daChinh, SAN.nac, SAN.haMuc, modals.length, toastS ? toastS.s : '', h ? [h.e, h.a, h.x, h.y, h.z] : '', n ? n.k : '', this.the ? this.the.t : '', this.mc ? this.mc.y : '', this.nk.mo ? this.nk.sc.y + '.' + this.b.log.length : '', SZ, ch ? pressed + P.moved : ''].join('|'); if (ky !== N.ky) { N.ky = ky; N.nong = Math.max(N.nong, 40); ve = 1; } return !!ve;
   }
 
   // ---- vẽ lớp chữ ---- trong suốt, sân 3D nằm dưới
@@ -101,12 +101,15 @@ class Fight3 extends Fight {
     const g = this.geo(), b = this.b, mine = this.mine, sel = this.sel >= 0 && mine ? b.cur.kn[this.sel] : null, duoc = sel && !b.vi(b.cur, this.sel), e = 1 - this.e3;
     // nền sân: chạm vào thú, kéo để xoay. Kéo ngón đi xa thì không tính là chạm
     zone('san', -OX, -OY, W + 2 * OX + 99, H + 2 * OY + 99, (x, y) => CU.laCham() && this.chamSan(x, y), { snd: 0, drag: (k, x, y) => { if (k === 'end' && CU.laCham()) this.chamSan(x, y); } });
-    if (chopS) veChop(dt, -OX - 1, -OY - 1, (ROT ? PH : PW) / U + 2, (ROT ? PW : PH) / U + 2); if (this.the) this.veThe(g); if (e < .98) { G.save(); G.translate(e * 90, 0); if (!sel) this.drawGiua(Object.assign({}, g, { cx: W - 34 }), mine); G.restore(); this.drawTop(g, -60 * e); G.save(); G.translate(0, e * (g.kh + 50)); if (this.tuiMo && !b.over) { const h = clamp(H * .23, 84, 112); this.drawTui(Object.assign({}, g, { kh: h, ky: H - h - 8, ty: H - h - 33 }), mine); } else this.drawSkills(g, mine, sel); G.restore(); }
-    const xoay = SAN.cam.daChinh && !this.het3 && !sel; if (xoay) nutGoc(W - 104, g.top + 8, 32); this.vatChu(g, xoay, sel); // đang chọn mục tiêu thì cất cột bên phải, nhường chỗ cho tên và máu của địch
-    if (this.hien) this.veHien(); if (sel) this.drawMo(g, sel, duoc); if (this.ban) this.veBan(g); if (this.nk.mo) this.drawLog(); { const m = modals[modals.length - 1]; if (m) phuVien(`rgba(8,18,24,${.66 * clamp(m.k == null ? 1 : m.k, 0, 1)})`); }
+    if (chopS) veChop(dt, -OX - 1, -OY - 1, (ROT ? PH : PW) / U + 2, (ROT ? PW : PH) / U + 2); if (this.the) this.veThe(g); if (e < .98) { G.save(); G.translate(e * 90, 0); this.drawGiua(Object.assign({}, g, { cx: W - 34 }), mine); G.restore(); this.drawTop(g, -60 * e); G.save(); G.translate(0, e * (g.kh + 50)); if (this.tuiMo && !b.over) { const h = clamp(H * .23, 84, 112); this.drawTui(Object.assign({}, g, { kh: h, ky: H - h - 8, ty: H - h - 33 }), mine); } else this.drawSkills(g, mine, sel); G.restore(); }
+    const xoay = SAN.cam.daChinh && !this.het3; if (xoay) nutGoc(W - 104, g.top + 8, 32); this.vatChu(g, xoay);
+    if (this.hien) this.veHien();
+    if (duoc && !this.can1(this.sel) && this.soi < 0 && !this.tuiMo && !this.nk.mo) this.veNutDung(g, this.sel, sel);
+    if (this.soi >= 0 && this.x && this.x.u && !this.tuiMo && !this.nk.mo) this.veMoGiu(g, this.x.u, this.soi);
+    if (this.ban) this.veBan(g); if (this.nk.mo) this.drawLog(); { const m = modals[modals.length - 1]; if (m) phuVien(`rgba(8,18,24,${.66 * clamp(m.k == null ? 1 : m.k, 0, 1)})`); }
   }
   // báo cho lớp biển tên biết nút nào đang chiếm chỗ trên sân (px)
-  vatChu(g, xoay, sel) { const l = [], o = (x, y, w, h) => { const [a, b] = pxNgang(x, y); l.push([a, b, a + w * U, b + h * U]); }; if (this.b.bau && !sel) o(W - 62, g.top, 62 + OX, 62); if (this.ht.qua.some(Boolean) && !sel) o(W - 62, g.top + 84, 62 + OX, 62); if (xoay) o(W - 110, g.top, 46, 46); SAN.vatChu = l; }
+  vatChu(g, xoay) { const l = [], o = (x, y, w, h) => { const [a, b] = pxNgang(x, y); l.push([a, b, a + w * U, b + h * U]); }; if (this.b.bau) o(W - 62, g.top, 62 + OX, 62); if (this.ht.qua.some(Boolean)) o(W - 62, g.top + 84, 62 + OX, 62); if (xoay) o(W - 110, g.top, 46, 46); SAN.vatChu = l; }
   // quà, bảo vật, sức vùng hiện to giữa sân
   veHien() { const n = this.hien, z = n.z * n.e; G.save(); G.globalAlpha = clamp(n.a, 0, 1); glowBox(n.x - z / 2, n.y - z / 2, z, z, '#ffe58a', .9); rr(n.x - z / 2, n.y - z / 2, z, z, z * .26, '#fff6dd', INK, 3.5); ico(G, n.k, n.x - z * .41, n.y - z * .41, z * .82); if (n.z > 60) tx(n.ten, n.x, n.y + z / 2 + 15, 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 6, max: W - 40 }); G.restore(); }
   veBan(g) { G.save(); G.translate(W / 2, g.cy); this.veBang(W + 2 * OX + 120, 'rgba(18,16,24,.86)'); G.restore(); }
@@ -124,16 +127,28 @@ class Fight3 extends Fight {
   // mức hình: chạm là đổi, đang bị máy hạ nét thì chạm để lên lại. Nhớ cho các trận sau
   doiMuc() { const ha = SAN.chat !== 'nhe' && SAN.nac > 0; SAN.datChat(ha || SAN.chat === 'nhe' ? 'dep' : 'nhe'); H3.muc = SAN.haMuc || 0; S.opt.c3 = SAN.chat; commit(); H3.ban = 1; }
   drawSkills(g, mine, sel) {
-    const b = this.b, X0 = this.x, u = X0.u, y = g.ky, h = g.kh, vi0 = sel && b.vi(b.cur, this.sel); veTin(LOIH.nhac(b, { mine, i: sel ? this.sel : -1, tin: this.tinH, moi: this.used < 1 && !S.tut.kn, auto: this.auto }), this, g.ty, !!vi0);
-    if (!u || b.over && !SAN.dangDien) return; const own = u.side === 0, aw = Math.min(h, 92);
-    // con đang đi
-    rr(10, y + 4, aw, h, 12, 'rgba(12,20,24,.4)'); rr(8, y, aw, h, 12, own ? '#2b5560' : '#6b2f2a', INK, 3); G.save(); G.beginPath(); G.roundRect(10, y + 2, aw - 4, h - 4, 10); G.clip(); G.fillStyle = EL[u.el].l; G.fillRect(8, y, aw, h - 19); const za = Math.min(aw * .9, (h - 17) * 1.06); drawArt(G, u.id, u.evo, 8 + (aw - za) / 2, y + (h - 19 - za) / 2 + 2, za); G.fillStyle = own ? '#2b5560' : '#6b2f2a'; G.fillRect(8, y + h - 19, aw, 20); G.restore(); rr(8, y, aw, h, 12, null, own ? GOLD : '#ff9a6b', 3); tx(u.ten, 8 + aw / 2, y + h - 11, 12.5, '#fff', { al: 'center', max: aw - 10 }); zone('au', 6, y - 4, aw + 4, h + 12, () => openUnit(this, u), { snd: 0 });
-    const x0 = 8 + aw + 8, w = (W - 8 - x0 - 24) / 4; if (!own) G.globalAlpha = .86;
-    u.kn.forEach((k, i) => { const on = mine && this.sel === i, x = x0 + i * (w + 8), kh = KN_MO[i] > u.lv; theTran(x, y - (on ? 4 : 0), w, h, k, u.el, i, { sel: on, cho: X0.vi[i], so: !kh && i < 3 ? X0.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: X0.no, noMax: i === 3 ? X0.can : 0, mui: own && !kh ? X0.khac[i] : 0, nghen: X0.nghen && (i === 1 || i === 2) && !kh && !X0.cd[i] }); zone('k' + i, x - 4, y - 6, w + 8, h + 14, () => this.pick(i), { snd: 0 }); }); G.globalAlpha = 1;
+    const b = this.b, X0 = this.x, u = X0.u, K = this.khungKy(), vi0 = sel && b.vi(b.cur, this.sel), tx0 = u && (!b.over || SAN.dangDien) ? 10 + K.aw + 10 : 10, maxTin = Math.max(80, K.x0 - 18 - tx0);
+    veTin(LOIH.nhac(b, { mine, i: sel ? this.sel : -1, tin: this.tinH, moi: this.used < 1 && !S.tut.kn, auto: this.auto }), this, H - 34, !!vi0, tx0, maxTin);
+    if (!u || b.over && !SAN.dangDien) return; const own = u.side === 0;
+    this.veConDi(K, u, own);
+    rr(K.x0 - 8, K.y - 6, K.dockW + 16, K.z + 12, 16, 'rgba(10,26,34,.58)', 'rgba(248,236,210,.24)', 1.5);
+    zone('kbar', K.x0 - 12, K.y - 10, K.dockW + 24, K.z + 24, null, { snd: 0 });
+    if (!own) G.globalAlpha = .86;
+    u.kn.forEach((k, i) => {
+      const ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, kh = KN_MO[i] > u.lv;
+      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { sel: on, soi, cho: X0.vi[i], so: !kh && i < 3 ? X0.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: X0.no, noMax: i === 3 ? X0.can : 0, mui: own && !kh ? X0.khac[i] : 0, nghen: X0.nghen && (i === 1 || i === 2) && !kh && !X0.cd[i] });
+      zone('k' + i, ix - K.gp / 2, K.y - 6, K.z + K.gp, K.z + 16, () => this.pick(i), {
+        snd: 0, giuMs: 240,
+        giu: () => { this.soi = i; sfx('tap', { v: .35 }); say(LOI.doc(u.kn[i], u, i)); H3.ban = 1; },
+        giuKeo: (mx, my) => { const cu = this.soi; this.keoSoi(g, u, mx, my); if (this.soi !== cu) H3.ban = 1; },
+        tha: () => { this.soi = -1; H3.ban = 1; },
+      });
+    });
+    G.globalAlpha = 1;
   }
   drawLog() { G.fillStyle = 'rgba(8,20,26,.35)'; G.fillRect(-OX - 1, -OY - 1, OX + 1, H + 2 * OY + 60); G.fillStyle = '#101e26'; G.fillRect(W, -OY - 6, OX + 60, H + 2 * OY + 70); super.drawLog(); }
-  // chỗ đặt thông báo ngắn [trái, phải, đáy]: đè lên dòng tin phía trên ô kỹ năng, chỗ không có con nào đứng. Né nhật ký và bảng đọc đang mở
-  choTin() { const y = this.geo().ty + 23; if (this.nk.mo) return [0, W - (this.nk.rong || 0), y]; const k = this.sel >= 0 && this.mine ? this.b.cur.kn[this.sel] : null, w = k ? Math.min(W / 2 - 14, 470) + 8 : 0; return !k ? [0, W, y] : khoMinh(k) ? [0, W - w, y] : [w, W, y]; }
+  // chỗ đặt thông báo ngắn [trái, phải, đáy]: né nhật ký đang mở
+  choTin() { const y = this.geo().ty + 6; return [0, this.nk.mo ? W - (this.nk.rong || 0) : W, y]; }
 }
 function toast3(dt) {
   if (!toastS) return; const t = toastS.t += dt; if (t > 2400) { toastS = null; return; } const k = calm() ? 1 : Math.min(1, t / 160) * Math.min(1, (2400 - t) / 200), [a, b, day] = scr.choTin && !modals.length ? scr.choTin() : [0, W, 0], ls = lines(toastS.s, Math.min(b - a - 46, 460), 14, 'x'), w = Math.max(...ls.map(l => tw_(l, 14))) + 30, h = ls.length * 18 + 13, x = (a + b - w) / 2, y = day ? day - h + (1 - k) * 10 : 48 - (1 - k) * 12;
