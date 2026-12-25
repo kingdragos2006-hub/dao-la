@@ -1,6 +1,6 @@
 // ===== Tiến trình: bản lưu, thưởng, lên cấp, tiến hoá, trang bị (thuần số liệu) =====
 // v giữ nguyên 1: bản cũ đọc thẳng vào được, trường nào thiếu thì lấy mặc định ở đây. tang: cành cao nhất đã qua, mai: đá mài
-const newSave = () => ({ v: 1, t: 0, dev: '', team: [], own: {}, bag: [], gid: 1, xu: 60, la: 5, ho: 0, mai: 0, tang: 0, clear: 0, wins: 0, tut: { ho6: 1 }, opt: { snd: 1, nh: 6, tg: 8, spd: 1 }, k: 6, bat: { v: 0, n: 0, h: {} }, dem: STAGES.map(() => 0), moc: 0, cd: {}, nk: { vao: 0, roi: 0, n: 0, loi: '' }, qua: { q_khoai: 2, q_omai: 1 }, ht: { q: ['q_khoai', 'q_omai', ''], b: '', v: -1 } });
+const newSave = () => ({ v: 1, t: 0, dev: '', team: [], own: {}, bag: [], gid: 1, xu: 60, la: 5, ho: 0, mai: 0, tang: 0, clear: 0, wins: 0, tut: { ho6: 1 }, opt: { snd: 1, nh: 6, tg: 8, spd: 1 }, k: 6, bat: { v: 0, n: 0, h: {} }, dem: STAGES.map(() => 0), moc: 0, cd: {}, nk: { vao: 0, roi: 0, n: 0, loi: '', am: '' }, qua: { q_khoai: 2, q_omai: 1 }, ht: { q: ['q_khoai', 'q_omai', ''], b: '', v: -1 } });
 // dem: ấn đã có ở từng ải đêm (bit 1 thắng, 2 không ai gục, 4 thắng nhanh), moc: mốc ấn đã nhận, cd: câu đố (1 đã giải, 2 đã về đội), bat: trốn tìm (v số ván, n số lần úp được, h số lần từng con thoát)
 // team: xếp theo chỗ đứng, 0 bên trái, 1 ở giữa, 2 bên phải
 // qua: số quà mỗi loại, ht: hành trang (q ba ô quà, b bảo vật, v bản cũ dùng để chọn vùng, giờ mỗi con tự có sức của quê nó), own[id].tm: điểm thân mật
@@ -238,7 +238,7 @@ function cleanSave(x) {
   S.dem = STAGES.map((_, i) => num(Array.isArray(x.dem) ? x.dem[i] : 0, 0, 0, 7)); S.moc = num(x.moc, 0, 0, MOC_AN.length);
   for (const id of DO_IDS) { const v = num((x.cd || {})[id], 0, 0, 2); if (S.own[id]) S.cd[id] = 2; else if (v) S.cd[id] = v === 2 ? 1 : v; }
   if (x.bat) { S.bat.v = num(x.bat.v, 0); S.bat.n = num(x.bat.n, 0); for (const id of SP_IDS) { const h = num((x.bat.h || {})[id], 0, 0, 9); if (h) S.bat.h[id] = h; } }
-  if (x.nk) S.nk = { vao: num(x.nk.vao, 0), roi: num(x.nk.roi, 0), n: num(x.nk.n, 0), loi: String(x.nk.loi || '').slice(0, 220) }; // nk: số trận đã vào, đã bỏ, và lỗi gần nhất nếu có
+  if (x.nk) S.nk = { vao: num(x.nk.vao, 0), roi: num(x.nk.roi, 0), n: num(x.nk.n, 0), loi: String(x.nk.loi || '').slice(0, 220), am: String(x.nk.am || '').slice(0, 260) }; // nk: số trận đã vào, đã bỏ, và lỗi gần nhất nếu có
   // hành trang: bản lưu cũ được một ít quà để thử
   if (x.k >= 5) { S.qua = {}; for (const k of Q_IDS) { const n = num((x.qua || {})[k], 0, 0, QUA_CAP); if (n) S.qua[k] = n; } const h = x.ht || {}; S.ht = { q: [0, 1, 2].map(i => Q_IDS.includes((h.q || [])[i]) ? h.q[i] : ''), b: B_IDS.includes(h.b) ? h.b : '', v: [0, 1, 2].includes(h.v) ? h.v : -1 }; }
   else { S.qua = { q_khoai: 3, q_omai: 2, q_bong: 2, q_nha: 1 }; S.ht = { q: ['q_khoai', 'q_omai', 'q_bong'], b: '', v: -1 }; }

@@ -145,7 +145,7 @@ const TG = {
   // sân 3D gọi tiếng theo tên chung chung; thay bằng tiếng theo từng sự kiện
   noi3d(N) { if (!N || N.coTieng) return; N.coTieng = 1; N.am = () => {};  const m = N.mot, d = N.dienKN, an = f => { try { f(); } catch (e) {} }; N.mot = function (e, o) { an(() => TG.kien(e)); return m.call(this, e, o); }; N.dienKN = function (e, s) { an(() => { Am.t3 = 1; TG.kien(e); Am.t3 = 0; }); return d.call(this, e, s); }; },
 };
-function sfx(n, o) { try { TG.phat(n, o); } catch (e) {} }
-function audioWake() { try { Am.day(); TG.san(); } catch (e) {} }
+function sfx(n, o) { try { TG.phat(n, o); } catch (e) { Am.ghiLoi('tiếng ' + n, e); } }
+function audioWake() { try { Am.day(); TG.san(); } catch (e) { Am.ghiLoi('chạm', e); } }
 { const m = Tran3D.mo; Tran3D.mo = function (M) { const r = m.call(this, M); try { TG.noi3d(M && M.SAN); } catch (e) {} return r; }; }
 document.addEventListener('visibilitychange', () => Am.an(document.hidden));
