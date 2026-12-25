@@ -74,7 +74,7 @@ Tình hình lúc 21:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và 
 
 ## Đưa lên link chơi
 
-Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là gộp vào `main`. Phần còn lại tự chạy: ban ngày cứ mỗi giờ Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
+Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là gộp vào `main`. Phần còn lại tự chạy: từ 6 giờ tới 23 giờ, mỗi giờ một lần, Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
 
 - Gộp xong thì nói với chủ kho là "đã vào `main`, chừng một giờ nữa có trên link", đừng nói là game đã đổi ngay.
 - Trước khi đưa lên, Claude ghép `main`, chạy cả bộ thử, đọc phần vừa đổi (tên và thú tự nghĩ, tiếng CC0 có nguồn, không có địa chỉ ngoài hay mã gửi dữ liệu đi), mở thử với bản lưu thật và giữ nguyên bản lưu đó.
