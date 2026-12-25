@@ -1,13 +1,5 @@
 // ===== Kho đồ và lò rèn =====
 // ---- hình riêng của phần đồ ---- bac: sao bậc, nhuộm theo màu bậc nên luôn vẽ bằng saoBac()
-Object.assign(ICON, {
-  i_bac: a => a.p('M50 6L62 38L96 40L69 60L79 93L50 74L21 93L31 60L4 40L38 38Z', 'C', { lw: 8 }),
-  i_dongm: a => { a.p('M6 44H66V74H6Z', '#fffaf0', { lw: 6, sh: [['M16 59H54', '#b87a48', 7]] }); a.e(70, 34, 27, 27, '#57a84c', { lw: 6 }); a.l('M70 20V48M56 34H84', 9, '#fff'); },
-  i_dongt: a => { a.p('M6 44H66V74H6Z', '#fffaf0', { lw: 6, sh: [['M16 59H54', '#b87a48', 7]] }); a.p('M72 8L96 38H84V72H60V38H48Z', '#f7c52e', { lw: 6 }); },
-  i_deo: a => { a.p('M28 8L6 26L17 42L25 37V84H63V37L71 42L82 26L60 8Q44 24 28 8Z', '#4fa79b', { lw: 6 }); a.e(72, 70, 24, 24, '#57a84c', { lw: 6 }); a.l('M60 70L69 79L84 61', 8, '#fff'); },
-  i_thao: a => { a.p('M28 8L6 26L17 42L25 37V84H63V37L71 42L82 26L60 8Q44 24 28 8Z', '#b9ad98', { lw: 6 }); a.e(72, 70, 24, 24, '#d5402b', { lw: 6 }); a.l('M59 70H85', 9, '#fff'); },
-});
-Object.assign(BTG, { kho: ['i_gio', 'Món đang có'], dongm: ['i_dongm', 'Thêm một dòng phụ'], dongt: ['i_dongt', 'Tăng một dòng phụ'], deo: ['i_deo', 'Đeo'], thao: ['i_thao', 'Tháo ra'] });
 // bậc của món đồ: q sao sáng, đủ = 1 thì vẽ mờ cả những sao còn thiếu. Trả về bề ngang
 const saoBac = (q, x, y, z, du) => { const n = du ? 4 : q; for (let i = 0; i < n; i++) { G.save(); if (i >= q) G.globalAlpha *= .3; ico(G, 'i_bac', x + i * z * .98, y - z / 2, z, i < q ? QUAL[q].c : '#b9aa88'); G.restore(); } goi(x - 4, y - z / 2 - 6, n * z + 8, z + 12, 'Bậc ' + QUAL[q].ten, 'Bậc ' + q + ' trên 4', 'sao'); return n * z * .98; };
 // gắn tên cho nút vừa vẽ, giữ tay là đọc được

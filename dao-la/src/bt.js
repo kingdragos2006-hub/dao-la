@@ -16,12 +16,20 @@ const BTG = {
   danh: ['i_danh', 'Vào trận'], lai: ['i_lai', 'Đánh lại'], vua: ['i_vua', 'Tốc độ vừa'], nhanh: ['i_nhanh', 'Tốc độ nhanh'], tu: ['i_tu', 'Tự đánh'], nk: ['nhatky', 'Nhật ký trận'], so: ['i_so', 'Cách tính'], dep: ['i_khoi', 'Hình đẹp'], nhehinh: ['i_khoinhe', 'Hình nhẹ, mát máy'], choi: ['i_choi', 'Chơi'],
   xu: ['xu', 'Xu'], la: ['la', 'Lá trắng', 'Thổi lúc trốn tìm, lá bay tới chỗ con đang trốn'], ho: ['ho', 'Hổ phách', 'Để tiến hoá, đổi nhánh và ghép đồ'], mai: ['mai', 'Đá mài', 'Để rèn đồ'], tui: ['tui', 'Quà quê'], qua: ['i_hop', 'Thưởng lần đầu'], do: ['ao', 'Đồ'], d_vong: ['vong', 'Vòng'], d_ao: ['ao', 'Áo'], d_guoc: ['guoc', 'Guốc'],
   dat_: ['dat', 'Đảo'], tron: ['tron', 'Trốn Tìm'], da: ['thap', 'Cây Đa'], thu: ['i_thu', 'Thú'], duyen: ['duyen', 'Duyên', 'Có đủ đôi thì hai con đó được cộng'], hoi3: ['hoi3', 'Hội', 'Có đủ số con thì cả hội được cộng'], vung: ['i_vung', 'Sức vùng', 'Con quê ở vùng nào được sức vùng đó'], v0: ['v_suong', 'Bãi Sương'], v1: ['v_nuoc', 'Vịnh Nồm'], v2: ['v_sam', 'Đỉnh Sấm Khan'], dem: ['trang', 'Đảo đêm'], ngay: ['nang', 'Đảo ban ngày'],
-  tich: ['i_tich', 'Đã có'], chua: ['i_chua', 'Chưa có'], cauhoi: ['i_chua', 'Câu đố'], co: ['i_co', 'Đang trong đội'], nha: ['i_nha', 'Đang ở nhà'], moi: ['i_moi', 'Mới'], meo: ['i_meo', 'Mẹo'], loc: ['i_loc', 'Lọc'], ds: ['i_ds', 'Mọi loại'], gio: ['i_gio', 'Đang có'], bua: ['i_bua', 'Rèn'], doi: ['i_doi', 'Đổi dòng phụ'], ghep: ['i_ghep', 'Ghép'], ban_: ['i_ban_', 'Bán hoặc rã'], tot: ['i_tot', 'Đeo đồ tốt nhất'], re: ['i_re', 'Nhánh tiến hoá'], an: ['i_an', 'Cho ăn'],
-  cho0: ['i_cho0', 'Đứng bên trái'], cho1: ['i_cho1', 'Đứng ở giữa'], cho2: ['i_cho2', 'Đứng bên phải'], xep: ['i_xep', 'Xếp chỗ đứng'], than: ['i_than', 'Thân mật'], keu: ['i_keu', 'Tiếng kêu'], xx: ['i_xx', 'Khả năng gặp'], buoc: ['guoc', 'Đường chạy về gốc đa'], mat: ['mat', 'Dễ gặp hơn'], cup: ['i_cup', 'Thắng trận'], song: ['i_song', 'Không con nào gục'], vui: ['i_nui', 'Về đảo'],
+  tich: ['i_tich', 'Đã có'], chua: ['i_chua', 'Chưa có'], nha: ['i_nha', 'Đang ở nhà'], moi: ['i_moi', 'Mới'], meo: ['i_meo', 'Mẹo'], loc: ['i_loc', 'Lọc'], ds: ['i_ds', 'Mọi loại'], bua: ['i_bua', 'Rèn'], doi: ['i_doi', 'Đổi dòng phụ'], ghep: ['i_ghep', 'Ghép'], ban_: ['i_ban_', 'Bán hoặc rã'], tot: ['i_tot', 'Đeo đồ tốt nhất'], re: ['i_re', 'Nhánh tiến hoá'], an: ['i_an', 'Cho ăn'],
+  cho0: ['i_cho0', 'Đứng bên trái'], cho1: ['i_cho1', 'Đứng ở giữa'], cho2: ['i_cho2', 'Đứng bên phải'], xep: ['i_xep', 'Xếp chỗ đứng'], than: ['i_than', 'Thân mật'], keu: ['i_keu', 'Tiếng kêu'], xx: ['i_xx', 'Khả năng gặp'], mat: ['mat', 'Dễ gặp hơn'], cup: ['i_cup', 'Thắng trận'], song: ['i_song', 'Không con nào gục'], vui: ['i_nui', 'Về đảo'],
   nhac: ['i_nhac', 'Nhạc'], loa: ['i_loa', 'Tiếng'], man: ['i_man', 'Toàn màn hình'], xoa: ['i_xoa', 'Xoá hết, chơi lại'], sach_: ['i_sach_', 'Cách chơi'], chu: ['i_chu', 'Hiện tên cạnh hình'], xoay: ['xoay', 'Tự nằm ngang', 'Khi máy không tự xoay'], st: ['guong', 'Cài đặt'], giu: ['i_tay', 'Giữ tay để đọc tên'],
+  trum: ['i_trum', 'Trùm', 'Máu dày, cưỡng lại Tê và Ngủ gật một nửa số lần'], mo: ['i_mo', 'Qua rồi thì mở ra'], son: ['i_son', 'Ấn son', 'Mỗi ải đêm có ba ấn'],
+  cau: ['cau', 'Câu đố', 'Giải được thì nó ra gặp'], trongdoi: ['i_co', 'Đang trong đội'], do_: ['i_ao', 'Đồ đang đeo'], vaodoi: ['i_vaodoi', 'Cho vào đội'], ve: ['i_ve', 'Về dáng hiện tại'], khac: ['i_khac', 'Khác dáng hiện tại'],
+  kho: ['i_gio', 'Món đang có'], dongm: ['i_dongm', 'Thêm một dòng phụ'], dongt: ['i_dongt', 'Tăng một dòng phụ'], deo: ['i_deo', 'Đeo'], thao: ['i_thao', 'Tháo ra'],
+  kn_: ['i_kn', 'Dùng một kỹ năng'], trung: ['i_trung', 'Bị đánh trúng'], thua: ['i_thua', 'Thua trận'], thoat: ['i_thoat', 'Để nó chạy thoát'],
+  thi: ['i_thi', 'Thì được', 'Đủ điều kiện bên trái thì được thứ bên phải'],
 };
 for (const e of RING) BTG[e] = [e, 'Hệ ' + EL[e].ten]; for (const f in FX) BTG['f_' + f] = [FXI[f], FX[f].ten, FX[f].mo];
-const tenBT = k => (BTG[k] || [0, ''])[1], hinhBT = k => BTG[k] ? BTG[k][0] : k;
+BTG.xuongcuoi = ['i_xuongcuoi', 'Xuống mới nhất']; BTG.hoso = ['i_hoso', 'Hồ sơ', 'Hai nhánh, chiêu cuối và duyên của nó'];
+const tenBT = k => (BTG[k] || [0, ''])[1], hinhBT = k => BTG[k] ? BTG[k][0] : k[0] === 'k' && k[1] === '_' ? k.slice(2) : k;
+// [hình, tên, câu] của một khoá: ngoài bảng BTG còn {k_<kỹ năng>}, {m0_<thú>_<dáng>} mặt thú phe mình, {m1_...} mặt thú phe địch, quà quê, bảo vật
+function nghiaBT(k) { if (BTG[k]) return BTG[k]; if (k[0] === 'k' && KN[k.slice(2)]) return [k.slice(2), KN[k.slice(2)].ten]; const m = /^m([01])_(\w+)_(\d)$/.exec(k); if (m) return [null, tenThu(m[2], +m[3]), m[1] === '1' ? 'Phe địch' : 'Đội mình']; const h = QUA[k] || BAU[k]; return h ? [k, h.ten, moHT(h) + '.'] : null; }
 
 // ---- giữ tay để đọc tên ---- nằm chung mảng với vùng chạm nên thay màn hay mở bảng là tự hết
 let BONG = null;
@@ -45,16 +53,20 @@ function nhanMoi(k) { if (!S) return true; if (S.opt.ten) return true; if (quenM
 const BDL = new Map();
 function xepBH(s, size, f = 'x') {
   const key = f + Math.round(size * 20) + '|' + Math.round(tw_('Khiên', 20, f) * 9) + '|' + s; let v = BDL.get(key); if (v) return v; const z = size * 1.34, it = []; let x = 0, cuoi = '';
-  for (const p of String(s).split(/(\{\w+\})/)) { if (!p) continue; const m = /^\{(\w+)\}$/.exec(p); if (m) { if (cuoi === 'h') x -= z * .08; it.push({ k: m[1], x, w: z }); x += z; cuoi = 'h'; } else { const t = p; if (cuoi === 'h' && t[0] !== ' ') x += size * .16; it.push({ t, x }); x += tw_(t, size, f); cuoi = 't'; } }
+  for (const p of String(s).split(/(\{\w+\})/)) { if (!p) continue; const m = /^\{(\w+)\}$/.exec(p); if (m) { const w = m[1] === 'sang' ? z * .8 : z; if (cuoi === 'h') x -= z * .08; it.push({ k: m[1], x: x - (z - w) / 2, w: z }); x += w; cuoi = 'h'; } else { const t = p; if (cuoi === 'h' && t[0] !== ' ') x += size * .16; it.push({ t, x }); x += tw_(t, size, f); cuoi = 't'; } }
   v = { w: x, it, z }; if (BDL.size > 600) BDL.clear(); BDL.set(key, v); return v;
 }
 // hiệu ứng luôn nằm trong ô vuông, đỏ là xấu, xanh là tốt, đúng như trên thẻ thú: vì Bỏng với hệ Lửa dùng chung ngọn lửa
-function veHinh(g, k, x, y, z) { if (k[0] !== 'f' || k[1] !== '_') return ico(g, hinhBT(k), x, y, z); const f = k.slice(2), p = z * .06; rr(x + p, y + p, z - p * 2, z - p * 2, z * .26, FX[f].xau ? '#7e2b33' : '#2d6b4f', '#fff', Math.max(1, z * .07), g); ico(g, FXI[f], x + z * .15, y + z * .15, z * .7); }
+function veHinh(g, k, x, y, z, col) {
+  if (k === 'sang') { const c = y + z / 2, a = x + z * .16, b = x + z * .84, d = z * .2; g.beginPath(); g.moveTo(a, c); g.lineTo(b - 1, c); g.moveTo(b - d, c - d); g.lineTo(b, c); g.lineTo(b - d, c + d); g.lineWidth = Math.max(1.8, z * .12); g.lineCap = g.lineJoin = 'round'; g.strokeStyle = col || INK; return g.stroke(); }
+  if (k[0] === 'm' && k[2] === '_') { const m = /^m([01])_(\w+)_(\d)$/.exec(k); if (m) { const p = z * .03, q = z - p * 2; rr(x + p, y + p, q, q, z * .28, EL[SPECIES[m[2]].el].l, null, 0, g); g.save(); g.beginPath(); g.roundRect(x + p, y + p, q, q, z * .28); g.clip(); drawArt(g, m[2], +m[3], x + p, y + p, q); g.restore(); return rr(x + p, y + p, q, q, z * .28, null, m[1] === '1' ? '#e4674f' : '#4a9be0', Math.max(1.6, z * .1), g); } }
+  if (k[0] !== 'f' || k[1] !== '_') return ico(g, hinhBT(k), x, y, z); const f = k.slice(2), p = z * .06; rr(x + p, y + p, z - p * 2, z - p * 2, z * .26, FX[f].xau ? '#7e2b33' : '#2d6b4f', '#fff', Math.max(1, z * .07), g); ico(g, FXI[f], x + z * .15, y + z * .15, z * .7);
+}
 const bhW = (s, size, f) => xepBH(s, size, f).w;
 /* Vẽ một dòng, y là giữa dòng như tx(). o: f, al, max (chật thì thu nhỏ), out/ow (viền chữ), g, cau (câu đầy đủ, giữ tay ở đâu trên dòng cũng đọc được), goi = 0 (không gắn tên) */
 function bh(s, x, y, size, col = INK, o = {}) {
   let v = xepBH(s, size, o.f); if (o.max && v.w > o.max) { size *= o.max / v.w; v = xepBH(s, size, o.f); } if (o.al === 'center') x -= v.w / 2; else if (o.al === 'right') x -= v.w; const g = o.g || G;
-  for (const i of v.it) if (i.t) tx(i.t, x + i.x, y, size, col, { f: o.f, out: o.out, ow: o.ow, g }); else { veHinh(g, i.k, x + i.x, y - v.z / 2, v.z); if (!o.cau && o.goi !== 0 && BTG[i.k]) goi(x + i.x - 5, y - v.z / 2 - 6, v.z + 10, v.z + 12, BTG[i.k][1], BTG[i.k][2], BTG[i.k][0]); }
+  for (const i of v.it) if (i.t) tx(i.t, x + i.x, y, size, col, { f: o.f, out: o.out, ow: o.ow, g }); else { veHinh(g, i.k, x + i.x, y - v.z / 2, v.z, col); if (!o.cau && o.goi !== 0) { const b = nghiaBT(i.k); if (b) goi(x + i.x - 5, y - v.z / 2 - 6, v.z + 10, v.z + 12, b[1], b[2], b[0]); } }
   if (o.cau) goi(x - 4, y - v.z / 2 - 5, v.w + 8, v.z + 10, o.cau); return v.w;
 }
 // ngắt dòng ở chỗ có hai dấu cách; một ý dài quá khung thì mới bẻ ở dấu cách đơn

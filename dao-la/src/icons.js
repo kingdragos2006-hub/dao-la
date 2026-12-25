@@ -23,9 +23,9 @@ const ICON = {
   ao: a => { a.p('M30 12L8 32L20 48L28 42V90H72V42L80 48L92 32L70 12Q50 30 30 12Z', 'C', { lw: 6 }); a.l('M50 26V88M42 44H50M50 58H58', 4); },
   guoc: a => { a.p('M8 66Q10 50 30 54Q60 58 90 50Q98 62 88 70L82 86H70L64 74H34L28 86H12Z', 'C', { lw: 6 }); a.l('M26 56Q40 24 62 56', 13); a.l('M26 56Q40 24 62 56', 5, '#cf3f2b'); },
 };
-const icoCache = new Map();
+const icoCache = new Map(), MAU_GOC = { vong: '#e3a512', ao: '#d5402b', guoc: '#c98a52', i_bac: '#f7c52e' }; // hình có phần đổi màu được thì khi không nói màu gì sẽ lấy màu này
 function icoOf(name, px, tint) {
-  px = Math.max(12, Math.ceil(px / 4) * 4); const k = name + px + (tint || ''); let c = icoCache.get(k); if (c) return c;
+  tint = tint || MAU_GOC[name]; px = Math.max(12, Math.ceil(px / 4) * 4); const k = name + px + (tint || ''); let c = icoCache.get(k); if (c) return c;
   c = mkCanvas(px, px); const g = c.getContext('2d'); g.scale(px / 108, px / 108); g.translate(4, 4); const a = pen(g);
   if (tint) { const p0 = a.p, l0 = a.l; a.p = (d, f, o) => p0(d, f === 'C' ? tint : f, o); a.l = (d, w, col) => l0(d, w, col === 'C' ? tint : col); }
   (ICON[name] || MOTIF[name])(a); icoCache.set(k, c); return c;

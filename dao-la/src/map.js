@@ -1,11 +1,5 @@
 // ===== Bản đồ, đảo đêm, Cây Đa và các tờ kèm theo. Ải, vùng, đêm, cành chưa mở vẫn xem trước được đủ =====
 // nghĩa chỉ có ở mấy màn này, cùng lối với BTG ở bt.js
-Object.assign(BTG, { trum: ['i_trum', 'Trùm', 'Máu dày, cưỡng lại Tê và Ngủ gật một nửa số lần'], mo: ['i_mo', 'Qua rồi thì mở ra'], son: ['i_son', 'Ấn son', 'Mỗi ải đêm có ba ấn'] });
-Object.assign(ICON, {
-  i_trum: a => { a.p('M12 80L6 32L30 50L50 12L70 50L94 32L88 80Z', '#f7c52e', { lw: 6, sh: [['M56 8L100 26V86H60Z', '#d8930c']] }); a.p('M12 74H88V92H12Z', '#e88f1c', { lw: 5.5 }); a.e(50, 58, 9, 9, '#d5402b', { lw: 5 }); },
-  i_mo: a => { a.t('M30 50V32Q30 12 48 12Q62 12 66 26', 8, '#cfd4cc', 5); a.p('M18 48H82V92H18Z', '#6db04c', { lw: 6, sh: [['M58 44H88V96H58Z', '#4a8a35']] }); a.l('M50 82V60M40 68L50 58L60 68', 6, '#fff'); },
-  i_son: a => { a.p('M20 8H80Q92 8 92 20V80Q92 92 80 92H20Q8 92 8 80V20Q8 8 20 8Z', '#d5402b', { lw: 6 }); a.p('M26 24H74V76H26Z', '#d5402b', { lw: 0 }); a.l('M24 22H76V78H24Z', 5, '#fff6dd'); a.p('M36 64Q32 34 66 34Q68 66 36 64Z', '#fff6dd', { lw: 0 }); a.l('M32 70L44 56', 4, '#fff6dd'); },
-});
 // chỗ đứng của các ô, theo phần của khoảng trống: [ngang, dọc]
 const NODE = [[0, .9], [.34, .08], [.67, 1], [1, 0]], NODE_DA = [[0, 1], [.24, .5], [.5, .88], [.75, .3], [1, 0]];
 function duong(pt) { G.save(); G.lineCap = 'round'; for (const [lw, c] of [[13, 'rgba(42,24,32,.75)'], [7, '#f3e2b8']]) { G.lineWidth = lw; G.strokeStyle = c; if (lw === 7) G.setLineDash([2, 13]); G.beginPath(); pt.forEach(([x, y], i) => { if (!i) G.moveTo(x, y); else { const [a, b] = pt[i - 1]; G.bezierCurveTo(a + (x - a) * .5, b, a + (x - a) * .5, y, x, y); } }); G.stroke(); } G.restore(); }

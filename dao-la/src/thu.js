@@ -1,12 +1,5 @@
 // ===== Danh sách thú: con đang có trước, con chưa có sau, tờ câu đố, chỗ rủ từng con =====
 const SP_XEP = SP_IDS.filter(i => !SPECIES[i].mot).sort((a, b) => RING.indexOf(SPECIES[a].el) - RING.indexOf(SPECIES[b].el) || QUE[a] - QUE[b]);
-Object.assign(BTG, { cau: ['cau', 'Câu đố', 'Giải được thì nó ra gặp'], trongdoi: ['i_co', 'Đang trong đội'], do_: ['i_ao', 'Đồ đang đeo'], vaodoi: ['i_vaodoi', 'Cho vào đội'], ve: ['i_ve', 'Về dáng hiện tại'], khac: ['i_khac', 'Khác dáng hiện tại'] });
-Object.assign(ICON, {
-  i_ao: a => { a.p('M30 12L8 32L20 48L28 42V90H72V42L80 48L92 32L70 12Q50 30 30 12Z', '#d5402b', { lw: 6, sh: [['M56 24L70 8L98 32L80 52L74 96H54Z', '#a32a1c']] }); a.l('M50 26V88M42 44H50M50 58H58', 4); },
-  i_vaodoi: a => { a.l('M18 6V96', 12); a.l('M18 6V96', 4.5, '#e6c497'); a.p('M22 10Q46 0 60 12Q72 20 88 14L77 34L86 52Q70 58 56 51Q42 44 22 54Z', '#d5402b', { lw: 6, sh: [['M56 6Q66 38 46 58H94V6Z', '#a32a1c']] }); a.e(70, 72, 24, 24, '#57a84c', { lw: 5.5 }); a.l('M70 59V85M57 72H83', 8.5, '#fff'); },
-  i_ve: a => { a.g.lineCap = 'round'; a.g.lineJoin = 'round'; const d = 'M90 84Q92 42 44 42'; a.l(d, 23); a.l(d, 11, '#fffaf0'); a.p('M48 10V74L8 42Z', '#fffaf0', { lw: 6 }); },
-  i_khac: a => { a.e(50, 50, 42, 42, '#f0b42e', { lw: 6, sh: [['M62 6Q98 50 56 96H100V6Z', '#d8930c']] }); a.g.lineCap = 'round'; a.l('M28 40H72M28 60H72M62 24L38 76', 8); },
-});
 // dãy nhãn bằng hình, mỗi nhãn là [dòng, câu đầy đủ khi giữ tay, nền]; chật thì xuống dòng. ve = 0: chỉ đo. Trả về chiều cao
 function dayNhan(x, y, w, ds, z = 14.5, ve = 1) { z = chuMin(z); const h = z + 14; let X = 0, q = 0; for (const [s, cau, nen] of ds) { const n = bhW(s, z) + 18; if (X && X + n > w) { X = 0; q += h + 6; } if (ve) { rr(x + X, y + q, n, h, h / 2, nen || '#ecdcb8', '#c2a97f', 1.8); bh(s, x + X + 9, y + q + h / 2, z, INK, { cau }); } X += n + 7; } return ds.length ? q + h : 0; }
 const mui = (x, y) => { G.save(); G.translate(x, y); G.scale(.7, .7); G.beginPath(); G.moveTo(12, 8); G.lineTo(22, 17); G.lineTo(12, 26); G.strokeStyle = INK; G.lineWidth = 4; G.lineCap = 'round'; G.lineJoin = 'round'; G.stroke(); G.restore(); };

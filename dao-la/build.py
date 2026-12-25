@@ -3,7 +3,7 @@ import base64,os,shutil
 R=os.path.dirname(os.path.abspath(__file__));b=lambda n:base64.b64encode(open(os.path.join(R,'fonts',n),'rb').read()).decode()
 t=open(R+'/src/index.tpl.html',encoding='utf8').read()
 for k,n in {'DELA':'DelaGothicOne-Regular.woff2','BE6':'BeVietnamPro-SemiBold.woff2','BE8':'BeVietnamPro-ExtraBold.woff2'}.items(): t=t.replace('%%'+k+'%%',b(n))
-F=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','icons6','art4','scenes','ui','bt','save','cards','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','capnhat','game']
+F=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','icons6','art4','scenes','ui','bt','save','cards','nk','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','capnhat','game']
 s='\n'.join('<script>\n'+open(f'{R}/src/{f}.js',encoding='utf8').read().rstrip()+'\n</script>' for f in F)
 assert '</script' not in ''.join(open(f'{R}/src/{f}.js',encoding='utf8').read() for f in F)
 os.makedirs(R+'/dist',exist_ok=True);open(R+'/dist/index.html','w',encoding='utf8',newline='\n').write(t.replace('%%SCRIPTS%%',s));print(os.path.getsize(R+'/dist/index.html'))

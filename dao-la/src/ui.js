@@ -125,7 +125,8 @@ function stepAnims(dt) { const list = anims; anims = []; for (const a of list) {
 let parts = [], floats = [], shk = 0;
 function burst(x, y, n, o = {}) { if (calm()) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = o.an != null ? o.an + (Math.random() - .5) * (o.sp || 1) : Math.random() * 6.283, v = (o.v || 160) * (.35 + Math.random() * .8); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up || 0), g: o.g == null ? 260 : o.g, t: 0, life: (o.life || 600) * (.6 + Math.random() * .6), s: (o.s || 6) * (.6 + Math.random() * .8), c: Array.isArray(o.c) ? o.c[i % o.c.length] : o.c, k: o.k || 'dot', r: Math.random() * 6, vr: (Math.random() - .5) * 9, ic: o.ic }); } nudge(900); }
 const ring = (x, y, c, r = 60, lw = 8) => { parts.push({ x, y, vx: 0, vy: 0, g: 0, t: 0, life: 380, s: r, c, k: 'ring', lw }); nudge(500); };
-function float(x, y, s, c, size = 26, o = {}) { const hw = Math.max(tw_(s, size, 'd'), o.sub ? tw_(o.sub, 13.5) : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
+const coH = s => String(s).includes('{'); // chữ có hình trong ngoặc nhọn, xem bt.js
+function float(x, y, s, c, size = 26, o = {}) { const rg = (t, z, f) => coH(t) ? bhW(t, z, f) : tw_(t, z, f), hw = Math.max(rg(s, size, 'd'), o.sub ? rg(o.sub, 16, 'x') : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
 const EC = { nuoc: ['#5fb4dc', '#d9f1f6', '#2f7fb8'], lua: ['#ee5a2c', '#fbd15c', '#f2992b'], co: ['#6db04c', '#c4e09a', '#3f7d36'], dat: ['#b87a48', '#e6c497', '#7d4a28'], dien: ['#f7c52e', '#fff7cf', '#e3a512'], gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], x: ['#f8ecd2', '#d9cdb8', '#fff'] };
 function drawParts(dt) {
   const s = dt / 1000 * Math.max(1, TS);
@@ -139,7 +140,7 @@ function drawParts(dt) {
   }
   G.globalAlpha = 1;
   floats = floats.filter(f => (f.t += dt * Math.max(1, TS * .8)) < f.life);
-  for (const f of floats) { const k = f.t / f.life, pop = k < .14 ? EASE.back(k / .14) : 1; G.save(); G.translate(f.x + f.dx * k, f.y - 34 * EASE.out(k)); G.scale(pop, pop); G.globalAlpha = k > .72 ? (1 - k) / .28 : 1; tx(f.s, 0, 0, f.size, f.c, { f: 'd', al: 'center', out: INK }); if (f.sub) tx(f.sub, 0, f.size * .82, 13.5, f.sc || '#fff', { al: 'center', out: INK, ow: 4 }); G.restore(); }
+  for (const f of floats) { const k = f.t / f.life, pop = k < .14 ? EASE.back(k / .14) : 1; G.save(); G.translate(f.x + f.dx * k, f.y - 34 * EASE.out(k)); G.scale(pop, pop); G.globalAlpha = k > .72 ? (1 - k) / .28 : 1; (coH(f.s) ? bh : tx)(f.s, 0, 0, f.size, f.c, { f: 'd', al: 'center', out: INK, goi: 0 }); if (f.sub) (coH(f.sub) ? bh : tx)(f.sub, 0, f.size * .82 + (coH(f.sub) ? 3 : 0), coH(f.sub) ? 16 : 13.5, f.sc || '#fff', { f: 'x', al: 'center', out: INK, ow: 4, goi: 0 }); G.restore(); }
   G.globalAlpha = 1;
 }
 

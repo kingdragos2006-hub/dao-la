@@ -1,12 +1,5 @@
 // ===== Thân mật, hành trang, nút hành trang =====
 // ---- hình riêng của mấy tờ này ---- cách nạp bảo vật, và mấy việc làm cho thú thân hơn
-Object.assign(ICON, {
-  i_kn: a => { a.g.save(); a.g.translate(44, 54); a.g.rotate(-.16); a.p('M-32 -40H32V40H-32Z', '#fffaf0', { lw: 6, sh: [['M-24 -32H24V10H-24Z', '#8cc6d6'], ['M-20 24H20', '#b87a48', 7]] }); a.p('M4 -32L-14 -8H-2L-6 10L14 -14H2Z', '#f7c52e', { lw: 4 }); a.g.restore(); a.p('M82 4L87 17L99 22L87 27L82 40L77 27L65 22L77 17Z', '#f7c52e', { lw: 4.5 }); },
-  i_trung: a => { a.e(42, 58, 35, 34, '#3f8fd0', { lw: 5.5, sh: [['M52 20Q74 60 40 94H80V20Z', '#276497']] }); a.l('M20 50L34 56L20 62M56 50L44 56L56 62M34 76Q42 70 50 76', 6, '#fff'); a.p('M74 2L78 18L94 10L86 26L100 34L84 38L88 54L74 44L62 54L64 38L48 32L64 26L58 10L72 18Z', '#f2802b', { lw: 5 }); },
-  i_thua: a => { a.l('M22 6V96', 12); a.l('M22 6V96', 4.5, '#e6c497'); a.p('M26 12Q44 4 58 14Q74 24 92 16V58Q74 66 58 56Q44 46 26 54Z', '#fffaf0', { lw: 6, sh: [['M62 10Q72 40 52 62H98V10Z', '#d9cdb8']] }); },
-  i_thoat: a => { a.p('M36 60Q50 58 56 38L78 44Q80 60 98 64Q102 78 94 82H36Q30 72 36 60Z', '#e2b84c', { lw: 6 }); a.l('M4 44H34M2 62H24M8 80H26', 7); for (const [x, y, z] of [[16, 26, 9], [34, 20, 7]]) a.e(x, y, z, z, '#d9cdb8', { lw: 5 }); },
-});
-Object.assign(BTG, { kn_: ['i_kn', 'Dùng một kỹ năng'], trung: ['i_trung', 'Bị đánh trúng'], thua: ['i_thua', 'Thua trận'], thoat: ['i_thoat', 'Để nó chạy thoát'] });
 // bảo vật nạp bằng việc gì: { nap: khoá hình }
 const NAP_H = { kn: 'kn_', trung: 'trung', khac: 'len', vong: 'vd', guc: 'guc' }, bhNap = d => '{' + NAP_H[d.nap] + '}×' + d.du;
 const NAU_H = '#4b3a3c', SAM_H = '#8e2320', NHAT_H = '#6d6256';

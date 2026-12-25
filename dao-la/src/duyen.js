@@ -1,7 +1,5 @@
 // ===== Màn duyên, hội, vùng và các tờ "được cộng gì" =====
 // Viết bằng hình: bên trái mũi tên là điều kiện, bên phải là được gì. Câu đủ chữ nằm ở goi(): giữ tay lên thẻ là đọc được
-Object.assign(BTG, { thi: ['i_thi', 'Thì được', 'Đủ điều kiện bên trái thì được thứ bên phải'] });
-Object.assign(ICON, { i_thi: a => a.p('M6 38H50V14L94 50L50 86V62H6Z', '#f0b42e', { lw: 6.5, sh: [['M4 52H100L48 92V64H4Z', '#c98412']] }) });
 const TIN_XANH = '#2d6b4f', CHU_MO = '#5d4a48', DO_CHU = '#8e2320';
 // hàng chấm bậc: b bậc đang có, n tổng số bậc
 const chamBac = (x, y, b, n, z = 9) => { for (let i = 0; i < n; i++) { G.save(); G.translate(x + z / 2 + i * (z + 3), y); G.rotate(.785); rr(-z * .38, -z * .38, z * .76, z * .76, 2, i < b ? RED : '#cbbd9c', INK, 1.8); G.restore(); } return n * (z + 3); };
