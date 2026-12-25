@@ -2,11 +2,11 @@
 
 Đảo Lá là game web đánh lượt 3 đấu 3, tiếng Việt, màn ngang, chơi trên điện thoại Oppo Find X7 và máy tính bảng. JavaScript thuần, không framework, tất cả vẽ bằng mã trên canvas, trận đấu là 3D (three.js). Có 24 loài thường (mỗi loài một dạng gốc, hai nhánh tiến hoá) và 6 thú câu đố.
 
-Hai AI cùng làm kho này: **Antigravity thêm thú mới và đang giữ phần âm thanh. Claude lo luật trận, 3D và giao diện.** Chủ kho quyết mọi chuyện còn lại. Nói chuyện với chủ kho bằng tiếng Việt, ngắn, đi thẳng vào việc.
+Hai AI cùng làm kho này: Antigravity và Claude. **Cả hai có quyền như nhau: sửa tệp nào cũng được, tự gộp việc của mình vào `main`, không phải chờ bên kia soát.** Đổi lại là phải giữ đúng mục "Nhánh và gộp". Chủ kho cho phép vậy lúc 21:31 ngày 25/12/2026, và quyết mọi chuyện còn lại. Nói chuyện với chủ kho bằng tiếng Việt, ngắn, đi thẳng vào việc.
 
 ## Luật không được phá
 
-1. **Mọi thứ đều tự nghĩ.** Tên, thú, hình, nhạc, tiếng, kỹ năng, lời kể đều là của riêng game này, lấy cảm hứng từ đồ vật và chuyện quê Việt Nam. Không dùng, không nhái, không vẽ lại nhân vật của game, phim, hãng nào (kể cả Pokémon và các game nhái nó). Không tải hình, mô hình, phông chữ từ trên mạng về. Âm thanh thì chủ kho cho dùng tiếng thu thật bản quyền CC0, chỉ bên đang giữ âm thanh thêm, nguồn từng tệp ghi ở `dao-la/am-thu/NGUON.md`; không lấy tiếng từ game, phim, nhãn hàng nào. Vẽ xong mà thấy giống nhân vật có sẵn thì đổi cho khác hẳn.
+1. **Mọi thứ đều tự nghĩ.** Tên, thú, hình, nhạc, tiếng, kỹ năng, lời kể đều là của riêng game này, lấy cảm hứng từ đồ vật và chuyện quê Việt Nam. Không dùng, không nhái, không vẽ lại nhân vật của game, phim, hãng nào (kể cả Pokémon và các game nhái nó). Không tải hình, mô hình, phông chữ từ trên mạng về. Âm thanh thì chủ kho cho dùng tiếng thu thật bản quyền CC0, bên nào thêm cũng phải ghi nguồn từng tệp ở `dao-la/am-thu/NGUON.md`; không lấy tiếng từ game, phim, nhãn hàng nào. Vẽ xong mà thấy giống nhân vật có sẵn thì đổi cho khác hẳn.
 2. **Không có độ hiếm, mọi con mạnh ngang nhau.** Dạng nào cũng đúng 340 điểm chỉ số (máu tính 5 ăn 1), giá tiến hoá như nhau, tỉ lệ thắng quanh 50%.
 3. **Mỗi con đúng 4 kỹ năng chủ động và 1 bị động.**
 4. **Lời kể kỹ năng là một đoạn văn liền mạch chừng hai câu**, rõ, đủ số, dễ hiểu, không gạch đầu dòng.
@@ -14,7 +14,7 @@ Hai AI cùng làm kho này: **Antigravity thêm thú mới và đang giữ phầ
 6. Không điểm danh, không thể lực, không nhiệm vụ ngày, không rút thăm.
 7. **Bản lưu cũ phải mở được.** Không đổi mã (`id`) của thú, kỹ năng, món đồ đã có, không xoá thú.
 8. Không đưa lên kho: khoá, mật khẩu, email, bản lưu thật của người chơi, tài liệu về game khác. Kho phải để riêng tư.
-9. Không tự đăng game đi đâu. Bản đang chạy do Claude đăng sau khi đã ghép và thử.
+9. Không tự đưa game ra chỗ công khai nào. Bản chủ kho đang chơi thì xem mục "Đưa lên link chơi".
 
 ## Chạy và thử
 
@@ -31,52 +31,55 @@ node thu.cjs kn net  # chỉ chạy vài phép
 
 Sửa gì dính tới tiếng thì chạy thêm `node thu.cjs am/goi am/may`. Tiếng của kỹ năng mới tự chọn theo hệ và loại chiêu, chỉ tiếng kêu của thú là phải viết: xem mục 4 của `THEM-THU.md`.
 
-## Ai giữ tệp nào
-
-| Antigravity | Claude |
-|---|---|
-| `dao-la/src/data.js`, `data2.js`, `data3.js`: phần thú, nhánh, quê, món mê, hội, duyên | `dao-la/src/engine.js`, `progress.js`, `battle.js`, `noi.js`, `save.js` |
-| `dao-la/src/skills.js`: bảng `KN` và `NET` | `dao-la/src/skills.js`: phần mã còn lại |
-| `dao-la/src/van_*.js`: lời kể của thú mới | `dao-la/src/ui.js`, `cards.js`, `fab.js`, `icons*.js` cũ |
-| **từ 20:03 ngày 25/12/2026**, tới khi chủ kho đổi lại: `dao-la/src/am.js`, `tiengthu.js`, `tieng.js`, `nhac.js`, `dao-la/tieng/`, `dao-la/am-thu/`, `dao-la/test/am/` | lời gọi `sfx()` và `snd` nằm trong các màn, bảng `NUT_KEU` ở `ui.js` |
-| `dao-la/src/art4.js`: hình và biểu tượng của thú mới | `dao-la/src/nap.js`, `mo3d.js`, `dao-la/3d/`, cả `dao-la-3d/` |
-| `THEM-THU.md` | mọi màn còn lại (`menu`, `thu`, `trang`, `map`, `bat`, `hanh`, `duyen`...), `build.py`, `thu.cjs`, `AGENTS.md` |
-
-Thêm một con thú vẫn phải chạm vài tệp của Claude, mỗi tệp một dòng: `engine.js`, `bat.js`, `tieng.js` và `test/net.cjs`. Được phép, nhưng **chỉ thêm dòng mới của riêng mình đúng chỗ `THEM-THU.md` chỉ, không sửa dòng đang có, không định dạng lại tệp**. Nhiều dòng trong mã này rất dài, hai bên cùng sửa một dòng là chắc chắn đụng nhau. Cần sửa gì khác trong tệp của bên kia thì viết vào mô tả PR, đừng tự sửa.
-
 ## Nhánh và gộp
 
-- `main` luôn ghép được và đạt hết bộ thử. Không đẩy thẳng lên `main`.
-- Mỗi PR có thay đổi người chơi thấy hoặc nghe được thì thêm 1 mục mới lên đầu mảng `CAP_NHAT` trong `dao-la/src/capnhat.js` (mã `ma` không trùng, ngày, tiêu đề, vài dòng ngắn). Phép thử `capnhat` kiểm khuôn và popup.
-- Antigravity làm trên nhánh `antigravity/<tên-con-thú>`, Claude trên nhánh `claude/<việc>`. Mỗi con thú một nhánh, một PR.
-- Trước khi bắt đầu và trước khi mở PR: `git fetch origin` rồi `git merge origin/main`, chạy lại `npm run thu`.
-- Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt.
-- PR ghi: thêm gì, đã thử gì, chỗ nào chưa chắc. Chỉ gộp khi chủ kho đã gật với đúng PR đó.
+`main` lúc nào cũng phải ghép được và đạt hết bộ thử. Bên nào cũng tự gộp PR của mình, miễn đủ các bước sau, theo đúng thứ tự:
+
+1. **Kéo trước khi bắt đầu:** `git fetch origin` rồi tách nhánh từ `origin/main` mới nhất. Antigravity đặt tên `antigravity/<việc>`, Claude đặt `claude/<việc>`. Mỗi việc một nhánh, một PR.
+2. **Báo trước là mình đang chạm gì:** xem mục "Ai đang làm gì".
+3. **Kéo lại trước khi gộp:** `git fetch origin`, `git merge origin/main`, rồi `npm run thu` trên bản vừa trộn. Phải thấy "Đạt hết". Bên kia vừa gộp thêm gì trong lúc đó thì kéo và thử lại lần nữa.
+4. **Tự gộp PR** bằng nút Merge (tạo merge commit), rồi xoá nhánh của mình.
+
+Không được làm, dù là bên nào:
+
+- Không `push --force` lên `main`, không viết lại lịch sử của `main` hay của nhánh bên kia, không đẩy thẳng lên `main` mà bỏ qua PR.
+- Không xoá, không hoàn tác việc của bên kia. Thấy việc đó hỏng thì viết vào PR của nó hoặc mở issue nói rõ hỏng chỗ nào. Hỏng tới mức không mở được game thì được sửa ngay chỗ hỏng, sửa ít nhất có thể, và ghi lại trong PR.
+- Không tắt, không xoá, không nới phép thử cho qua. Đổi luật chơi làm phép thử cũ sai thì sửa phép thử trong cùng PR và nói vì sao.
+- Không gộp PR của bên kia hộ, trừ khi chủ kho bảo.
+
+Mấy điều nữa cho khỏi đụng nhau:
+
+- Nhiều dòng trong mã này rất dài, hai bên cùng sửa một dòng là chắc chắn đụng. Thêm được dòng mới thì đừng sửa dòng đang có, và đừng định dạng lại tệp.
 - Đụng nhau ở phần dữ liệu thì thường là giữ cả hai bên. Không hiểu dòng của bên kia thì hỏi chủ kho, đừng xoá.
+- Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt. PR ghi: thêm gì, đã thử gì, chỗ nào chưa chắc.
+- PR nào có thay đổi người chơi thấy hoặc nghe được thì thêm 1 mục mới lên đầu mảng `CAP_NHAT` trong `dao-la/src/capnhat.js` (mã `ma` không trùng, ngày, tiêu đề, vài dòng ngắn). Phép thử `capnhat` kiểm khuôn và popup.
+- Đổi kiểu bản lưu thì chỉ thêm khoá mới có sẵn giá trị mặc định. Bản lưu cũ phải mở được: `node thu.cjs luucu`.
 
 ## Ai đang làm gì
 
-Bảng sống là danh sách PR đang mở: https://github.com/kingdragos2006-hub/dao-la/pulls. Không ghi bảng riêng trong tệp, vì tệp chỉ thấy được sau khi gộp nên lúc nào cũng cũ.
+Đây là bảng báo bận cho khỏi giẫm chân nhau, không phải bảng cấm. Bảng sống là danh sách PR đang mở: https://github.com/kingdragos2006-hub/dao-la/pulls
 
-- Bắt đầu việc nào thì đẩy nhánh và mở PR ngay từ commit đầu, tên mở đầu bằng `[đang làm]`, ví dụ `[đang làm] Thú mới: Nồi Đất`. Mô tả ghi hai dòng: làm gì, sẽ chạm những tệp nào.
-- Trước khi bắt đầu thì đọc các PR đang mở. Tệp mình định sửa đã có người giữ thì làm phần khác trước, hoặc viết vào PR đó.
-- Xong và `npm run thu` đạt hết thì bỏ chữ `[đang làm]`: đó là lúc bên kia được soát.
-- Bỏ dở thì đóng PR, đừng để treo.
+- Bắt đầu việc nào thì đẩy nhánh và mở PR ngay từ commit đầu, tên mở đầu bằng `[đang làm]`, ví dụ `[đang làm] Thú mới: Nồi Đất`. Mô tả ghi hai dòng: làm gì, đang chạm những tệp nào.
+- Trước khi bắt đầu thì đọc các PR đang mở. Tệp mình định sửa đang có người sửa dở thì làm phần khác trước, hoặc viết vào PR đó để chờ nó gộp xong.
+- Xong và thử đạt hết thì bỏ chữ `[đang làm]` rồi tự gộp. Bỏ dở thì đóng PR, đừng để treo.
 
-Khi Antigravity mở PR xong, Claude làm lần lượt:
+Tình hình lúc 21:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
 
-1. Soát theo các luật ở trên, chạy bộ thử và phép cân sức, viết chỗ cần sửa vào PR. Sửa phần thú là việc của Antigravity.
-2. Nặn mô hình 3D cho con mới. PR âm thanh thì thử đủ kiểu máy và đo độ to, không sửa hộ.
-3. Hỏi chủ kho rồi mới gộp và đưa lên bản đang chạy.
-
-Tình hình lúc 20:05 ngày 25/12/2026: `main` trùng với bản đang chạy, 30 con, đủ nhạc, tiếng thu thật, 3D.
-
-| Ai | Đang làm | Tránh chạm |
+| Bên | Đang bận ở | Quen tay |
 |---|---|---|
-| Antigravity | sửa lại âm thanh | mọi màn hình, `ui.js`, `cards.js`, `fab.js` |
-| Claude | tối ưu giao diện, thay chữ bằng biểu tượng, nhánh `claude/giao-dien` | các tệp âm thanh ở bảng trên |
+| Antigravity | âm thanh: `am.js`, `tieng.js`, `tiengthu.js`, `nhac.js`, `tieng/`, `am-thu/`, `test/am/`; tờ báo cập nhật `capnhat.js` | thú mới: `data*.js`, bảng `KN` và `NET` ở `skills.js`, `van_*.js`, `art4.js` |
+| Claude | giao diện, PR #4: gần hết các màn trong `dao-la/src/` (`ui`, `cards`, `battle`, `menu`, `fab`, `map`, `thu`, `trang`, `do`, `kq`, `duyen`, `hanh`, `bat`, `icons*`) và `dao-la-3d/` | luật trận, bản lưu, trận 3D và mô hình 3D |
 
 Đang chờ chủ kho chọn: thú mới, tác dụng của ba chỗ đứng. Chưa ai làm trước.
+
+## Đưa lên link chơi
+
+Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là gộp vào `main`. Phần còn lại tự chạy: từ 6 giờ tới 23 giờ, mỗi giờ một lần, Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
+
+- Gộp xong thì nói với chủ kho là "đã vào `main`, chừng một giờ nữa có trên link", đừng nói là game đã đổi ngay.
+- Trước khi đưa lên, Claude ghép `main`, chạy cả bộ thử, đọc phần vừa đổi (tên và thú tự nghĩ, tiếng CC0 có nguồn, không có địa chỉ ngoài hay mã gửi dữ liệu đi), mở thử với bản lưu thật và giữ nguyên bản lưu đó.
+- Trượt một điều là link giữ nguyên bản cũ, Claude báo chủ kho hỏng ở đâu. Bên nào gộp phần hỏng thì sửa phần đó.
+- Chỉ đổi tệp hướng dẫn thì không đưa lên, vì game không đổi.
 
 ## Sửa âm thanh thì cần biết
 
@@ -91,4 +94,4 @@ Tình hình lúc 20:05 ngày 25/12/2026: `main` trùng với bản đang chạy,
 
 ## Thêm thú mới
 
-Làm theo `THEM-THU.md`, có đủ từng bước, từng tệp và các phép thử.
+Làm theo `THEM-THU.md`, có đủ từng bước, từng tệp và các phép thử. Bên nào thêm cũng được. Con mới chưa có mô hình 3D vẫn đánh được, Claude nặn mô hình sau.
