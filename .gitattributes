@@ -3,5 +3,6 @@
 *.ttf binary
 *.png binary
 dao-la/3d/** -diff
+dao-la/tieng/** -diff
 dao-la-3d/luoi/** -diff
 dao-la-3d/lib/** -diff

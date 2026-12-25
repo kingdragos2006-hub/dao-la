@@ -12,6 +12,6 @@ const chay = l => new Promise(xong => { const [t, ...a] = l.split(' '), d = Date
     const D = path.join(G, 'dist'), K = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8' };
     return require('http').createServer((q, r) => { let u = decodeURIComponent(q.url.split('?')[0]); if (u.endsWith('/')) u += 'index.html'; const f = path.join(D, u); if (!f.startsWith(D + path.sep) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'Content-Type': K[path.extname(f)] || 'application/octet-stream', 'Cache-Control': 'no-store' }); fs.createReadStream(f).pipe(r); }).listen(8080, '127.0.0.1', () => console.log('Chơi ở http://localhost:8080, bấm Ctrl+C để tắt'));
   }
-  const L = a.length ? PHEP.filter(p => a.includes(p.split(' ')[0])) : PHEP.slice(); let hong = 0; await Promise.all([0, 1, 2].map(async () => { while (L.length) { const m = await chay(L.shift()); hong += m; }; }));
+  const L = a.length ? PHEP.filter(p => a.includes(p.split(' ')[0])) : PHEP.slice(); let hong = 0; if (!L.length) { console.log('Không có phép nào tên ' + a.join(', ') + '. Có: ' + [...new Set(PHEP.map(p => p.split(' ')[0]))].join(', ')); process.exit(1); } await Promise.all([0, 1, 2].map(async () => { while (L.length) { const m = await chay(L.shift()); hong += m; }; }));
   console.log(hong ? hong + ' phép hỏng' : 'Đạt hết'); process.exit(hong ? 1 : 0);
 })();
