@@ -97,10 +97,10 @@ class Fight {
     if (this.dead) return;
     if (e.t === 'miss') { this.noi(c, x, y); tw(140, k => { V.dx = (v.side ? 1 : -1) * 22 * k; }).then(() => tw(200, k => { V.dx = (v.side ? 1 : -1) * 22 * (1 - k); })); TG.kien(e); await wait(300); return; }
     burst(x, y, e.big ? 26 : 13, { c: col, v: e.big ? 260 : 170, s: e.big ? 8 : 6, k: e.el === 'co' || !e.el ? 'card' : 'dot' }); ring(x, y, col[1], e.big ? 80 : 46, e.big ? 11 : 7);
-    if (e.mul > 1 && !calm()) shk = Math.max(shk, 5); if (e.big && !calm()) shk = Math.max(shk, 10); TG.kien(e);
-    V.flash = .9; tw(170, k => { V.flash = .9 * (1 - k); }, 'lin'); if (!calm()) tw(280, k => { V.shk = (1 - k); }, 'lin');
+    const L = LUC[lucDon(e, this.cur.c)]; if (!calm()) shk = Math.max(shk, L.rung); chop(L.chop, EL[e.el] ? EL[e.el].l : null); TG.kien(e);
+    V.flash = .9; tw(170, k => { V.flash = .9 * (1 - k); }, 'lin'); if (!calm()) tw(280, k => { V.shk = (1 - k) * (.35 + .35 * lucDon(e, this.cur.c)); }, 'lin');
     const s0 = V.sh; tw(140, k => { V.sh = s0 + (e.shield - s0) * k; });
-    this.noi(c, x, y - 10);
+    this.noi(c, x, y - 10); dungHinh(L.khung);
     if (e.real) this.hpTo(v, e.hp); await wait(this.multi ? 100 : e.big ? 320 : 230);
   }
   async koAnim(v) { const V = this.v.get(v), [x, y] = this.pos(v); await wait(130); if (this.dead) return; burst(x, y, 22, { c: ['#f8ecd2', EL[v.el].c, '#5a4a48'], v: 200, k: 'card', s: 9 }); V.fx = {}; await tw(320, k => { V.dk = .72 * k; V.rot = (v.side ? .14 : -.14) * k; V.sc = 1 - .12 * k; V.dy = 8 * k; }); say(`${v.ten} gục`); }
@@ -145,7 +145,7 @@ class Fight {
     }
     if (this.shots) for (const s of this.shots) { const x = s.x0 + (s.x1 - s.x0) * s.k, y = s.y0 + (s.y1 - s.y0) * s.k - Math.sin(s.k * 3.14) * 34, z = 40; ico(G, s.el || 'phep', x - z / 2, y - z / 2, z); if (Math.random() < .8) parts.push({ x, y, vx: 0, vy: 0, g: 0, t: 0, life: 260, s: 8, c: EC[s.el || 'x'][0], k: 'dot', r: 0, vr: 0 }); }
     if (this.tia) this.veTia(this.tia); if (this.the) this.veThe(g); if (this.nh) this.tenKN(g); G.restore();
-    this.drawGiua(g, mine); this.drawTop(g); if (this.tuiMo && !b.over) this.drawTui(g, mine); else this.drawSkills(g, mine, sel);
+    veChop(dt); this.drawGiua(g, mine); this.drawTop(g); if (this.tuiMo && !b.over) this.drawTui(g, mine); else this.drawSkills(g, mine, sel);
     if (this.hien) { const n = this.hien, z = n.z * n.e; G.save(); G.globalAlpha = clamp(n.a, 0, 1); glowBox(n.x - z / 2, n.y - z / 2, z, z, '#ffe58a', .9); rr(n.x - z / 2, n.y - z / 2, z, z, z * .26, '#fff6dd', INK, 3.5); ico(G, n.k, n.x - z * .41, n.y - z * .41, z * .82); if (n.z > 60) (n.hep ? lines(n.ten, 100, 16, 'd') : [n.ten]).forEach((t, i) => tx(t, n.x, n.y + z / 2 + (n.hep ? 13 : 15) + i * 18, n.hep ? 16 : 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: n.hep ? 5 : 6, max: W - 40 })); G.restore(); }
     if (sel) this.drawMo(g, sel, duoc); if (sel && tg && KN[sel].suc) for (const v of tg) this.est(v, sel, g);
     if (this.ban) { G.save(); G.translate(W / 2, g.cy); this.veBang(W); G.restore(); }

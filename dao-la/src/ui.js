@@ -119,7 +119,18 @@ const nudge = (ms = 500) => { busyUntil = Math.max(busyUntil, now + ms); };
 const EASE = { out: t => 1 - Math.pow(1 - t, 3), io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, lin: t => t, in: t => t * t * t, back: t => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2), bounce: t => { const n = 7.56, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984; } };
 const tw = (d, f, ease = 'out', real) => new Promise(res => { anims.push({ t: 0, d: Math.max(1, d), f, e: EASE[ease], res, real }); if (f) f(0); });
 const wait = d => tw(d, null, 'lin');
-function stepAnims(dt) { const list = anims; anims = []; for (const a of list) { a.t += dt * (a.real ? 1 : TS); const k = Math.min(1, a.t / a.d); if (a.f) a.f(a.e(k)); if (k < 1) anims.push(a); else a.res(); } }
+/* ---- lực của đòn ---- rung màn, chớp sáng, khựng một nhịp. Bản 2D gọi trong hitAnim, bản 3D gọi trong SAN.mot, cả hai đúng lúc đòn chạm (sự kiện 'hit').
+   Khựng là mọi chuyển động đứng lại vài khung hình rồi chạy tiếp: tiếng nổ theo sự kiện nên vẫn đúng lúc, chỉ các việc sau đó cùng lùi lại bấy nhiêu.
+   LUC[mức]: rung (điểm ảnh ở bản 2D), rung3 (máy quay 3D), khung (ms), chop (độ đậm). Đòn thường mức 0: không có gì. Đánh cả đám thì chỉ nhát đầu khựng và chớp */
+const LUC = [{ rung: 0, rung3: 0, khung: 0, chop: 0 }, { rung: 4, rung3: .06, khung: 0, chop: 0 }, { rung: 10, rung3: .15, khung: 70, chop: .2 }, { rung: 16, rung3: .25, khung: 120, chop: .34 }];
+let dungMs = 0, dungLuc = -1e9, chopS = null;
+function dungHinh(ms) { if (!ms || now - dungLuc < 260) return; dungLuc = now; dungMs = ms / Math.sqrt(Math.max(1, TS)); nudge(ms + 200); }
+function chop(a, c) { if (!a || calm() || chopS && now - chopS.t0 < 420) return; chopS = { a, c, t0: now, t: 0 }; nudge(320); }
+// mức lực của một đòn: 0 thường, 1 khắc hệ hay mất nhiều máu, 2 chí mạng hoặc hạ gục, 3 chiêu cuối. e: sự kiện 'hit' của luật trận, k: khoá kỹ năng
+function lucDon(e, k) { const p = (e.real || 0) / e.v.max; if (!e.real && e.sh) return Math.min(1, e.big ? 1 : 0); return KN[k] && KN[k].ult ? p < .08 ? 2 : 3 : e.crit || e.hp <= 0 ? 2 : e.mul > 1 || p >= .3 ? 1 : 0; }
+// lớp sáng phủ cả màn, tắt trong 1/5 giây
+function veChop(dt, x = 0, y = 0, w = W, h = H) { const c = chopS; if (!c) return; c.t += dt; const k = c.t / 210; if (k >= 1) { chopS = null; return; } G.save(); G.globalAlpha = c.a * (1 - k) * (1 - k); G.fillStyle = c.c || '#fff8e4'; G.fillRect(x, y, w, h); G.restore(); }
+function stepAnims(dt) { let real = dt; if (dungMs > 0) { const n = Math.min(dungMs, dt); dungMs -= n; dt -= n; } const list = anims; anims = []; for (const a of list) { a.t += a.real ? real : dt * TS; const k = Math.min(1, a.t / a.d); if (a.f) a.f(a.e(k)); if (k < 1) anims.push(a); else a.res(); } }
 
 // ---- hạt và chữ bay ----
 let parts = [], floats = [], shk = 0;
@@ -129,7 +140,7 @@ const coH = s => String(s).includes('{'); // chữ có hình trong ngoặc nhọ
 function float(x, y, s, c, size = 26, o = {}) { const rg = (t, z, f) => coH(t) ? bhW(t, z, f) : tw_(t, z, f), hw = Math.max(rg(s, size, 'd'), o.sub ? rg(o.sub, 16, 'x') : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
 const EC = { nuoc: ['#5fb4dc', '#d9f1f6', '#2f7fb8'], lua: ['#ee5a2c', '#fbd15c', '#f2992b'], co: ['#6db04c', '#c4e09a', '#3f7d36'], dat: ['#b87a48', '#e6c497', '#7d4a28'], dien: ['#f7c52e', '#fff7cf', '#e3a512'], gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], x: ['#f8ecd2', '#d9cdb8', '#fff'] };
 function drawParts(dt) {
-  const s = dt / 1000 * Math.max(1, TS);
+  if (dungMs > 0) dt *= .12;  const s = dt / 1000 * Math.max(1, TS);
   parts = parts.filter(p => (p.t += dt * Math.max(1, TS)) < p.life);
   for (const p of parts) {
     p.x += p.vx * s; p.y += p.vy * s; p.vy += p.g * s; p.r += p.vr * s; const k = p.t / p.life; G.globalAlpha = k > .6 ? (1 - k) / .4 : 1; G.fillStyle = p.c;
