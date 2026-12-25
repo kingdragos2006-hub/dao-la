@@ -22,7 +22,7 @@ const TiengThu = window.TiengThu = {
   // có mẫu thì chạy f, chưa mở nén thì mở gấp rồi chạy. Trả về false khi gói chưa có mặt: người gọi tự lo tiếng thay
   khi(ten, f) { const k = 'tt ' + ten, b = Am.kho.get(k); if (b) { f(b); return true; } if (this.tho[ten] === undefined || this.loi[ten]) { this.tai(this.cua[ten]).catch(() => {}); return false; } const l = Am.doi.get(k); if (l) l.push(f); else Am.doi.set(k, [f]); this.xin(ten, 1); return true; },
   giai() {
-    while (this.dangGiai < 2 && this.hang.length) { const ten = this.hang.shift(); if (Am.kho.has('tt ' + ten)) continue; this.dangGiai++; const x = () => { this.dangGiai--; this.giai(); }; this.mo(ten).then(b => { Am.cat('tt ' + ten, b); x(); }, e => { if (this.may) this.loi[ten] = 1; Am.doi.delete('tt ' + ten); Am.ghiLoi('mở ' + ten, e); x(); }); }
+    while (this.dangGiai < 2 && this.hang.length) { const ten = this.hang.shift(); if (Am.kho.has('tt ' + ten)) continue; this.dangGiai++; const x = () => { this.dangGiai--; if (this.hang.length) setTimeout(() => this.giai(), 20); /* chừa vài khung hình giữa hai tiếng cho game khỏi khựng */ }; this.mo(ten).then(b => { Am.cat('tt ' + ten, b); x(); }, e => { if (this.may) this.loi[ten] = 1; Am.doi.delete('tt ' + ten); Am.ghiLoi('mở ' + ten, e); x(); }); }
   },
   // mở nén một mẫu. Mỗi trình duyệt chừa đầu tệp mp3 một khác, nên dò lại chỗ tiếng bắt đầu rồi đối với chỗ đã đo lúc đóng gói: b.dau là giây cần bỏ qua, b.moc là từ đầu tiếng tới lúc chạm
   async mo(ten) {
@@ -72,9 +72,9 @@ const TiengThu = window.TiengThu = {
         const s0 = max(i0, Math.round(t * sr)), len = min(N - s0, Math.round(T * 5.2 * sr)); if (len <= 0) return;
         const [gL, gR] = panG(pan), atk = max(1, Math.round(.0014 * sr));
         const H = [[1, 1, T], [2.002, .38, T * .62], [3.01, .16 * sang, T * .36], [4.72, .08 * sang, T * .2]].filter(([k]) => f * k < sr * .43);
-        const st = H.map(([k, w, td]) => ({ w, q: TAU * f * k / sr, r: exp(-1 / (td * sr)), ph: 0 }));
+        const st = H.map(([k, w, td]) => ({ w, cq: cos(TAU * f * k / sr), sq: sin(TAU * f * k / sr), r: exp(-1 / (td * sr)), s: 0, c: 1 }));
         for (let i = 0; i < len; i++) {
-          let v = 0; for (const h of st) { h.ph += h.q; v += h.w * sin(h.ph); h.w *= h.r; }
+          let v = 0; for (let j = 0; j < st.length; j++) { const h = st[j], s1 = h.s * h.cq + h.c * h.sq; h.c = h.c * h.cq - h.s * h.sq; h.s = s1; v += h.w * s1; h.w *= h.r; }
           const env = i < atk ? i / atk : 1; v *= a * env;
           L[s0 + i] += v * gL; R[s0 + i] += v * gR;
         }
@@ -84,30 +84,30 @@ const TiengThu = window.TiengThu = {
       // nhát chém sắc / gió cắt kiểu anime quét qua hai tai
       const chem = (t, f0, f1, a, d, p0 = -.58, p1 = .58) => {
         const s0 = max(i0, Math.round(t * sr)), len = min(N - s0, Math.round(d * sr)); if (len <= 0) return;
-        let b1 = 0, b2 = 0, ph = 0;
+        let b1 = 0, b2 = 0, ph = 0, f = f0, g = 0, h = 1, env = 0, gL = 0, gR = 0; const k = .45; // hệ số tính lại mỗi 8 mẫu, tai không phân biệt được mà nhẹ máy
         for (let i = 0; i < len; i++) {
-          const u = i / len, f = min(sr * .42, f0 * pow(f1 / f0, u)), g = Math.tan(Math.PI * f / sr), k = .45, h = 1 / (1 + g * (g + k));
+          if (!(i & 7)) { const u = i / len; f = min(sr * .42, f0 * pow(f1 / f0, u)); g = Math.tan(Math.PI * f / sr); h = 1 / (1 + g * (g + k)); env = sin(Math.PI * pow(u, .65)) * exp(-u * 1.4); [gL, gR] = panG(p0 + (p1 - p0) * u); }
           const x = rnd() * 2 - 1, v3 = x - b2, v1 = h * (b1 + g * v3), v2 = b2 + g * v1; b1 = 2 * v1 - b1; b2 = 2 * v2 - b2;
           ph += TAU * f / sr;
-          const env = sin(Math.PI * pow(u, .65)) * exp(-u * 1.4), sig = (v1 * k * 1.4 + sin(ph) * .18) * a * env;
-          const [gL, gR] = panG(p0 + (p1 - p0) * u); L[s0 + i] += sig * gL; R[s0 + i] += sig * gR;
+          const sig = (v1 * k * 1.4 + sin(ph) * .18) * a * env;
+          L[s0 + i] += sig * gL; R[s0 + i] += sig * gR;
         }
       };
       // lực rầm rừ đầm sâu (có hoà âm bậc 2 nghe rõ trên loa điện thoại, kèm rền hai tai cho đòn nặng/chiêu cuối)
       const ram = (t, f0, f1, a, d, roll = 0) => {
         const s0 = max(i0, Math.round(t * sr)), len = min(N - s0, Math.round(d * sr)); if (len <= 0) return;
         const atk = max(1, Math.round(.002 * sr)), aR = exp(-TAU * 210 / sr), aH = exp(-TAU * 62 / sr);
-        let ph = 0, lL = 0, lR = 0, hL = 0, hR = 0;
+        let ph = 0, lL = 0, lR = 0, hL = 0, hR = 0, e65 = 1, e31 = 1, e22 = 1; const r65 = exp(-6.5 / len), r31 = exp(-3.1 / len), r22 = exp(-2.2 / len);
         for (let i = 0; i < len; i++) {
-          const u = i / len, f = f1 + (f0 - f1) * exp(-u * 6.5); ph += TAU * f / sr;
-          const env = (i < atk ? i / atk : 1) * exp(-u * 3.1), body = (sin(ph) * .85 + sin(ph * 2) * .42 + sin(ph * 3) * .14) * a * env;
+          const u = i / len; ph += TAU * (f1 + (f0 - f1) * e65) / sr; const s1 = sin(ph), c1 = cos(ph), s2 = 2 * s1 * c1, s3 = s1 * (3 - 4 * s1 * s1);
+          const env = (i < atk ? i / atk : 1) * e31, body = (s1 * .85 + s2 * .42 + s3 * .14) * a * env;
           let rL = 0, rR = 0;
           if (roll > 0) {
-            const trem = (.65 + .35 * sin(TAU * 13 * i / sr)) * roll * a * exp(-u * 2.2) * sin(Math.PI * min(1, u * 4));
+            const trem = (.65 + .35 * sin(TAU * 13 * i / sr)) * roll * a * e22 * (u < .25 ? sin(Math.PI * u * 4) : 0);
             lL = lL * aR + (rnd() * 2 - 1) * (1 - aR); hL = hL * aH + lL * (1 - aH); rL = (lL - hL) * 2.8 * trem;
             lR = lR * aR + (rnd() * 2 - 1) * (1 - aR); hR = hR * aH + lR * (1 - aH); rR = (lR - hR) * 2.8 * trem;
           }
-          L[s0 + i] += body + rL; R[s0 + i] += body + rR;
+          L[s0 + i] += body + rL; R[s0 + i] += body + rR; e65 *= r65; e31 *= r31; e22 *= r22;
         }
       };
       // tia điện xẹt sắc giòn hai tai

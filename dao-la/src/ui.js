@@ -77,7 +77,7 @@ function onLost(e) { const p = P; if (p && p.id === e.pointerId) setTimeout(() =
 function onDown(e) {
   if (P) { if (e.isPrimary === false) { const z = zoneAt(...ptr(e)); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const [x, y] = ptr(e); const z = zoneAt(x, y);
   P = { id: e.pointerId, x, y, x0: x, y0: y, z, moved: false, sc: scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0), t: now };
-  pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(400);
+  { const p = P; if (!(z && z.cham)) setTimeout(() => giuTay(p), 340); } pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
   if (z && z.cham) try { z.cham(x, y); } catch (err) { vuong(err); }
   if (e.cancelable && e.preventDefault) e.preventDefault();
 }
@@ -91,15 +91,19 @@ function onMove(e) {
 const NUT_KEU = { bk: 'lui', bq: 'lui', no: 'lui', ven: 'lui', mp: 'lui', mx: 'dong', nkx: 'dong', nkx0: 'dong', fabx: 'dong', go: 'dongy', fight: 'dongy', yes: 'dongy', ok: 'dongy', choi: 'dongy', dung: 'dongy', tm: 'dongy', di: 'dongy', ev: 'dongy', dgap: 'dongy', xt: 'dongy', nx: 'dongy', ag: 'dongy', cau: 'dongy', qmang: 'dongy', moc: 'mo' };
 function onUp(e) {
   if (!P || e.pointerId !== P.id) return; const p = P, [x, y] = ptr(e); P = null; pressed = null; nudge(300); audioWake();
-  if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
+  if (p.da) return; if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
   if (e.type === 'pointercancel' || p.moved && !(p.z && !p.sc && inZ(p.z, x, y))) return;
+  if (!p.moved && !(p.z && p.z.fn)) { const g = goiTai(x, y); if (g) return hienBong(g); }
   if (p.z && inZ(p.z, x, y) && p.z.fn) { if (p.z.snd !== 0) sfx(p.z.snd || NUT_KEU[p.z.id] || 'tap'); try { p.z.fn(x, y); } catch (err) { vuong(err); } }
 }
 
+/* o.k: khoá biểu tượng (bảng BTG trong bt.js) thay cho chữ: mới gặp thì hình kèm chữ, quen rồi chỉ còn hình, giữ tay thì đọc được chữ. o.so: dòng biểu tượng đứng cạnh hình, như giá phải trả. o.chu = 1: luôn kèm chữ */
 function btn(id, x, y, w, h, label, fn, o = {}) {
   const dis = o.dis, dn = isP(id) && !dis ? 3 : 0, c = dis ? '#8f8a80' : o.c || RED, lip = dis ? '#69655d' : o.lip || shade(c, -.32), lh = 5;
   rr(x, y + lh, w, h - lh, 13, lip, INK, 3); rr(x, y + dn, w, h - lh, 13, c, INK, 3);
   G.fillStyle = 'rgba(255,255,255,.2)'; G.beginPath(); G.roundRect(x + 7, y + dn + 4, w - 14, 4, 2); G.fill();
+  if (o.k) { const cy = y + dn + (h - lh) / 2, sz = o.size || 16, col = o.col || '#fff', so = o.so || '', ss = Math.min(sz, 15), ws = so ? bhW(so, ss) + 9 : 0, z = o.is || clamp(h * .6, 20, 38), chu = (o.chu || nhanMoi(o.nk || o.k)) && label, lw = chu ? tw_(label, sz, o.f || 'x') + 7 : 0, vua = z + ws + lw <= w - 14, duoi = chu && !vua && !so && h >= 44, W1 = z + ws + (vua ? lw : 0); let X = x + w / 2 - W1 / 2; if (duoi) { const zz = z * .74; ico(G, hinhBT(o.k), x + w / 2 - zz / 2, cy - zz * .5 - 6, zz); tx(label, x + w / 2, cy + zz * .5 + .5, 12, col, { f: 'x', al: 'center', max: w - 8 }); } else { ico(G, hinhBT(o.k), X, cy - z / 2, z); X += z; if (chu && vua) { tx(label, X + 7, cy, sz, col, { f: o.f || 'x' }); X += lw; } if (so) bh(so, X + 9, cy, ss, col, { goi: 0, max: x + w - X - 14 }); }
+    return zone(id, x - 2, y - 2, w + 4, h + 4, dis ? (o.why ? () => toast(o.why) : null) : fn, { snd: dis ? 'khong' : o.snd, ten: label, cau: o.cau || (dis ? o.why : null), ic: hinhBT(o.k) }); }
   const cy = y + dn + (h - lh) / 2, sz = o.size || 16, ic = o.ic ? (o.is || sz * 1.5) : 0, col = o.col || '#fff';
   const lw = Math.min(tw_(label, sz, o.f || 'x'), w - 16 - ic - (ic ? 4 : 0)), x0 = x + w / 2 - (lw + (ic ? ic + 4 : 0)) / 2;
   if (ic) ico(G, o.ic, x0, cy - ic / 2, ic); const sub = o.sub ? 7 : 0;
@@ -115,16 +119,28 @@ const nudge = (ms = 500) => { busyUntil = Math.max(busyUntil, now + ms); };
 const EASE = { out: t => 1 - Math.pow(1 - t, 3), io: t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2, lin: t => t, in: t => t * t * t, back: t => 1 + 2.7 * Math.pow(t - 1, 3) + 1.7 * Math.pow(t - 1, 2), bounce: t => { const n = 7.56, d = 2.75; return t < 1 / d ? n * t * t : t < 2 / d ? n * (t -= 1.5 / d) * t + .75 : t < 2.5 / d ? n * (t -= 2.25 / d) * t + .9375 : n * (t -= 2.625 / d) * t + .984; } };
 const tw = (d, f, ease = 'out', real) => new Promise(res => { anims.push({ t: 0, d: Math.max(1, d), f, e: EASE[ease], res, real }); if (f) f(0); });
 const wait = d => tw(d, null, 'lin');
-function stepAnims(dt) { const list = anims; anims = []; for (const a of list) { a.t += dt * (a.real ? 1 : TS); const k = Math.min(1, a.t / a.d); if (a.f) a.f(a.e(k)); if (k < 1) anims.push(a); else a.res(); } }
+/* ---- lực của đòn ---- rung màn, chớp sáng, khựng một nhịp. Bản 2D gọi trong hitAnim, bản 3D gọi trong SAN.mot, cả hai đúng lúc đòn chạm (sự kiện 'hit').
+   Khựng là mọi chuyển động đứng lại vài khung hình rồi chạy tiếp: tiếng nổ theo sự kiện nên vẫn đúng lúc, chỉ các việc sau đó cùng lùi lại bấy nhiêu.
+   LUC[mức]: rung (điểm ảnh ở bản 2D), rung3 (máy quay 3D), khung (ms), chop (độ đậm). Đòn thường mức 0: không có gì. Đánh cả đám thì chỉ nhát đầu khựng và chớp */
+const LUC = [{ rung: 0, rung3: 0, khung: 0, chop: 0 }, { rung: 4, rung3: .06, khung: 0, chop: 0 }, { rung: 10, rung3: .15, khung: 70, chop: .2 }, { rung: 16, rung3: .25, khung: 120, chop: .34 }];
+let dungMs = 0, dungLuc = -1e9, chopS = null;
+function dungHinh(ms) { if (!ms || now - dungLuc < 260) return; dungLuc = now; dungMs = ms / Math.sqrt(Math.max(1, TS)); nudge(ms + 200); }
+function chop(a, c) { if (!a || calm() || chopS && now - chopS.t0 < 420) return; chopS = { a, c, t0: now, t: 0 }; nudge(320); }
+// mức lực của một đòn: 0 thường, 1 khắc hệ hay mất nhiều máu, 2 chí mạng hoặc hạ gục, 3 chiêu cuối. e: sự kiện 'hit' của luật trận, k: khoá kỹ năng
+function lucDon(e, k) { const p = (e.real || 0) / e.v.max; if (!e.real && e.sh) return Math.min(1, e.big ? 1 : 0); return KN[k] && KN[k].ult ? p < .08 ? 2 : 3 : e.crit || e.hp <= 0 ? 2 : e.mul > 1 || p >= .3 ? 1 : 0; }
+// lớp sáng phủ cả màn, tắt trong 1/5 giây
+function veChop(dt, x = 0, y = 0, w = W, h = H) { const c = chopS; if (!c) return; c.t += dt; const k = c.t / 210; if (k >= 1) { chopS = null; return; } G.save(); G.globalAlpha = c.a * (1 - k) * (1 - k); G.fillStyle = c.c || '#fff8e4'; G.fillRect(x, y, w, h); G.restore(); }
+function stepAnims(dt) { let real = dt; if (dungMs > 0) { const n = Math.min(dungMs, dt); dungMs -= n; dt -= n; } const list = anims; anims = []; for (const a of list) { a.t += a.real ? real : dt * TS; const k = Math.min(1, a.t / a.d); if (a.f) a.f(a.e(k)); if (k < 1) anims.push(a); else a.res(); } }
 
 // ---- hạt và chữ bay ----
 let parts = [], floats = [], shk = 0;
 function burst(x, y, n, o = {}) { if (calm()) n = Math.ceil(n / 3); for (let i = 0; i < n; i++) { const a = o.an != null ? o.an + (Math.random() - .5) * (o.sp || 1) : Math.random() * 6.283, v = (o.v || 160) * (.35 + Math.random() * .8); parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v - (o.up || 0), g: o.g == null ? 260 : o.g, t: 0, life: (o.life || 600) * (.6 + Math.random() * .6), s: (o.s || 6) * (.6 + Math.random() * .8), c: Array.isArray(o.c) ? o.c[i % o.c.length] : o.c, k: o.k || 'dot', r: Math.random() * 6, vr: (Math.random() - .5) * 9, ic: o.ic }); } nudge(900); }
 const ring = (x, y, c, r = 60, lw = 8) => { parts.push({ x, y, vx: 0, vy: 0, g: 0, t: 0, life: 380, s: r, c, k: 'ring', lw }); nudge(500); };
-function float(x, y, s, c, size = 26, o = {}) { const hw = Math.max(tw_(s, size, 'd'), o.sub ? tw_(o.sub, 13.5) : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
+const coH = s => String(s).includes('{'); // chữ có hình trong ngoặc nhọn, xem bt.js
+function float(x, y, s, c, size = 26, o = {}) { const rg = (t, z, f) => coH(t) ? bhW(t, z, f) : tw_(t, z, f), hw = Math.max(rg(s, size, 'd'), o.sub ? rg(o.sub, 16, 'x') : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
 const EC = { nuoc: ['#5fb4dc', '#d9f1f6', '#2f7fb8'], lua: ['#ee5a2c', '#fbd15c', '#f2992b'], co: ['#6db04c', '#c4e09a', '#3f7d36'], dat: ['#b87a48', '#e6c497', '#7d4a28'], dien: ['#f7c52e', '#fff7cf', '#e3a512'], gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], x: ['#f8ecd2', '#d9cdb8', '#fff'] };
 function drawParts(dt) {
-  const s = dt / 1000 * Math.max(1, TS);
+  if (dungMs > 0) dt *= .12;  const s = dt / 1000 * Math.max(1, TS);
   parts = parts.filter(p => (p.t += dt * Math.max(1, TS)) < p.life);
   for (const p of parts) {
     p.x += p.vx * s; p.y += p.vy * s; p.vy += p.g * s; p.r += p.vr * s; const k = p.t / p.life; G.globalAlpha = k > .6 ? (1 - k) / .4 : 1; G.fillStyle = p.c;
@@ -135,7 +151,7 @@ function drawParts(dt) {
   }
   G.globalAlpha = 1;
   floats = floats.filter(f => (f.t += dt * Math.max(1, TS * .8)) < f.life);
-  for (const f of floats) { const k = f.t / f.life, pop = k < .14 ? EASE.back(k / .14) : 1; G.save(); G.translate(f.x + f.dx * k, f.y - 34 * EASE.out(k)); G.scale(pop, pop); G.globalAlpha = k > .72 ? (1 - k) / .28 : 1; tx(f.s, 0, 0, f.size, f.c, { f: 'd', al: 'center', out: INK }); if (f.sub) tx(f.sub, 0, f.size * .82, 13.5, f.sc || '#fff', { al: 'center', out: INK, ow: 4 }); G.restore(); }
+  for (const f of floats) { const k = f.t / f.life, pop = k < .14 ? EASE.back(k / .14) : 1; G.save(); G.translate(f.x + f.dx * k, f.y - 34 * EASE.out(k)); G.scale(pop, pop); G.globalAlpha = k > .72 ? (1 - k) / .28 : 1; (coH(f.s) ? bh : tx)(f.s, 0, 0, f.size, f.c, { f: 'd', al: 'center', out: INK, goi: 0 }); if (f.sub) (coH(f.sub) ? bh : tx)(f.sub, 0, f.size * .82 + (coH(f.sub) ? 3 : 0), coH(f.sub) ? 16 : 13.5, f.sc || '#fff', { f: 'x', al: 'center', out: INK, ow: 4, goi: 0 }); G.restore(); }
   G.globalAlpha = 1;
 }
 

@@ -5,6 +5,9 @@ const CHO = [[-2.45, -2.45, 60], [-1.9, -.6, 60], [-2.75, 1.3, 60]], TEN_CHO = [
 const choDung = (i, side) => { const [x, z, h] = CHO[i] || CHO[1]; return side ? { x: -x, z: -z, yaw: QUAY_DICH } : { x, z, yaw: h }; };
 const TO_TRUM = 1.42, khoaDang = u => u.id + (+u.evo || ''), daNan = u => !!LUOI[khoaDang(u)]; // trùm to gấp rưỡi; mỗi dáng tiến hoá một lưới riêng
 const DIEN = {}, NGHI = {}; // DIEN[id][kỹ năng](c): cách đánh của từng con. NGHI[id](con, t): cử động riêng lúc đứng chờ
+// chữ nổi trong trận. Trong game thì viết bằng hình (bt.js, nk.js); trang thử dùng bản game cũ, chưa có bh(), nên vẫn viết bằng lời
+const CHU3 = typeof LOIH === 'object' ? { do_: '{khien}', khien: '{khien}+', fx: (id, ten) => ten ? LOIH.fx(id) : `{f_${id}}`, cuoi: '{cuoi}', dau: '{dau}', mat: id => `{f_${id}}{luot}−1`, net: '{net}', sach: '{sach}', vo: '{pha}', day: '{song}', duNo: '{no}{tich}', dau_: (chi, m) => LOI.dau(chi, m) }
+  : { do_: 'Đỡ', khien: 'Khiên ', fx: id => FX[id].ten, cuoi: 'Đi sau cùng', dau: 'Đi ngay', mat: id => id === 'ngu' ? 'Đang ngủ, mất lượt' : 'Tê! Mất lượt', net: '', sach: 'Gỡ sạch', vo: 'Vỡ khiên', day: 'Đứng dậy', duNo: 'Đủ nộ', dau_: (chi, m) => chi ? 'Chí mạng' + (m > 1 ? ', khắc hệ' : '') : m > 1 ? 'Khắc hệ' : m < 1 ? 'Bị kháng' : '' };
 const VA = { lua: 'lua', co: 'la', dat: 'dat', dien: 'dien', nuoc: 'nuoc', gio: 'gio' }; // hệ nào nổ ra miếng đất nào
 const AN_SAN = { luoi: 0, nham: 1 }; // khớp mặc định thu về 0 ở lớp diễn (lưỡi cóc)
 const coS = (ten, s) => s == null ? (AN_SAN[ten] === 0 ? [0, 0, 0] : [1, 1, 1]) : typeof s === 'number' ? [s, s, s] : s;
@@ -200,22 +203,23 @@ const SAN = {
     const B = this.bien, H = this.hieu, C = u => this.con(u);
     if (e.t === 'hit') {
       const v = C(e.v), a = C(e.u), va = !ctx || ctx.va, lon = e.big ? 1.6 : 1; this.am(e.big ? 'big' : 'hit'); if (va) { const p = v.noi('tam'); p.lerp(this.cam.c.position, .06); H.no(p, VA[e.el] || 'trang', { n: e.big ? 22 : 12, luc: lon, len: 1 }); if (KN[ctx ? ctx.k : ''] && KN[ctx.k].k === 'c') H.vet(p, a.s, e.crit ? '#ffd84a' : '#fff6e0'); }
-      if (e.big || e.mul > 1) { this.cam.rung(e.big ? .16 : .08); } if (e.big && !nhanh) this.chamLai(.25, 90); v.trungDon(e.big ? 1.5 : 1, a); B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : 'Đỡ', { kieu: 'danh', to: clamp(e.d / v.u.max, 0, .6), chi: e.crit, khac: e.mul }); B.khien(v, e.shield); if (e.real) B.hp(v, e.hp); await wait(nhanh ? 90 : e.big ? 300 : 210);
+      // lực của đòn: rung, chớp, khựng theo mức (lucDon, LUC ở ui.js của game); trang thử chưa có thì như cũ
+      if (typeof lucDon === 'function') { const n = lucDon(e, ctx && ctx.k), L = LUC[n]; if (L.rung3) this.cam.rung(L.rung3); chop(L.chop, e.el && typeof EL === 'object' ? EL[e.el].l : null); dungHinh(L.khung); v.trungDon([.75, 1, 1.5, 1.8][n], a); } else { if (e.big || e.mul > 1) this.cam.rung(e.big ? .16 : .08); if (e.big && !nhanh) this.chamLai(.25, 90); v.trungDon(e.big ? 1.5 : 1, a); } B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : CHU3.do_, { kieu: 'danh', to: clamp(e.d / v.u.max, 0, .6), chi: e.crit, khac: e.mul }); B.khien(v, e.shield); if (e.real) B.hp(v, e.hp); await wait(nhanh ? 90 : e.big ? 300 : 210);
     }
     else if (e.t === 'miss') { const v = C(e.v); this.am('leaf'); B.so(v, 'Né!', { kieu: 'ne' }); v.neDon(); await wait(nhanh ? 110 : 260); }
-    else if (e.t === 'burn') { const v = C(e.v); H.no(v.noi('tam'), 'lua', { n: 9, len: 1.3, luc: .7 }); B.so(v, '−' + e.d, { kieu: 'bong', sub: 'Bỏng' }); B.hp(v, e.hp); v.loe(.2); this.am('hit'); await wait(260); }
+    else if (e.t === 'burn') { const v = C(e.v); H.no(v.noi('tam'), 'lua', { n: 9, len: 1.3, luc: .7 }); B.so(v, '−' + e.d, { kieu: 'bong', sub: CHU3.fx('bong') }); B.hp(v, e.hp); v.loe(.2); this.am('hit'); await wait(260); }
     else if (e.t === 'heal') { const v = C(e.v); if (e.h > 0) { this.am('heal'); H.hoiMau(v.noi('chan'), { beo: v.diem.beo * v.to }); B.so(v, '+' + e.h, { kieu: 'hoi' }); B.hp(v, e.hp); } await wait(nhanh ? 70 : 220); }
-    else if (e.t === 'shield') { const v = C(e.v); this.am('shield'); H.khien(v.noi('chan'), KHIEN[v.u.el], { beo: v.diem.beo * .82 * v.to, cao: Math.min(1.7, v.diem.cao) * .74 * v.to }); B.so(v, 'Khiên ' + e.s, { kieu: 'khien' }); B.khien(v, e.shield); await wait(nhanh ? 70 : 220); }
-    else if (e.t === 'fx') { const v = C(e.v); B.fx(v, e.id, e.off ? 0 : v.u.fx[e.id] || 1); if (!e.off) { B.so(v, FX[e.id].ten, { kieu: FX[e.id].xau ? 'xau' : 'tot' }); if (!nhanh) await wait(100); } }
-    else if (e.t === 'delay') { B.so(C(e.v), 'Đi sau cùng', { kieu: 'tot' }); await wait(110); }
-    else if (e.t === 'keo') { B.so(C(e.v), 'Đi ngay', { kieu: 'tot' }); await wait(130); }
-    else if (e.t === 'skip') { const v = C(e.u); this.luot(e.u); B.so(v, e.id === 'ngu' ? 'Đang ngủ, mất lượt' : 'Tê! Mất lượt', { kieu: 'xau' }); if (e.id === 'te') { H.no(v.noi('dinh'), 'dien', { n: 10 }); v.dong({ than: { r: [0, 0, 9] } }, 60).then(() => v.dong({ than: { r: [0, 0, -9] } }, 80)).then(() => v.dong({ than: {} }, 80)); B.fx(v, 'te', 0); } else v.nhamT = 700; await wait(620); }
+    else if (e.t === 'shield') { const v = C(e.v); this.am('shield'); H.khien(v.noi('chan'), KHIEN[v.u.el], { beo: v.diem.beo * .82 * v.to, cao: Math.min(1.7, v.diem.cao) * .74 * v.to }); B.so(v, CHU3.khien + e.s, { kieu: 'khien' }); B.khien(v, e.shield); await wait(nhanh ? 70 : 220); }
+    else if (e.t === 'fx') { const v = C(e.v); B.fx(v, e.id, e.off ? 0 : v.u.fx[e.id] || 1); if (!e.off) { B.so(v, CHU3.fx(e.id, 1), { kieu: FX[e.id].xau ? 'xau' : 'tot' }); if (!nhanh) await wait(100); } }
+    else if (e.t === 'delay') { B.so(C(e.v), CHU3.cuoi, { kieu: 'tot' }); await wait(110); }
+    else if (e.t === 'keo') { B.so(C(e.v), CHU3.dau, { kieu: 'tot' }); await wait(130); }
+    else if (e.t === 'skip') { const v = C(e.u); this.luot(e.u); B.so(v, CHU3.mat(e.id), { kieu: 'xau' }); if (e.id === 'te') { H.no(v.noi('dinh'), 'dien', { n: 10 }); v.dong({ than: { r: [0, 0, 9] } }, 60).then(() => v.dong({ than: { r: [0, 0, -9] } }, 80)).then(() => v.dong({ than: {} }, 80)); B.fx(v, 'te', 0); } else v.nhamT = 700; await wait(620); }
     else if (e.t === 'no') { const v = C(e.u); B.no(v, e.no, this.canNo ? this.canNo(e.u) : 100); }
-    else if (e.t === 'net') { const v = C(e.u); B.so(v, NET[e.u.nt].ten, { kieu: 'net' }); await wait(nhanh ? 50 : 130); }
-    else if (e.t === 'dmg') { const v = C(e.v), p = v.noi('tam'); this.am('hit'); if (e.el === 'dien') H.set(v.noi('chan'), {}); H.no(p, VA[e.el] || 'trang', { n: 9, luc: .8 }); v.trungDon(.7); B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : 'Đỡ', { kieu: 'phu' }); B.khien(v, e.shield); if (e.real) B.hp(v, e.hp); await wait(nhanh ? 110 : 190); }
-    else if (e.t === 'clean') { const v = C(e.v); for (const k in FX) if (FX[k].xau) B.fx(v, k, 0); H.no(v.noi('tam'), 'trang', { n: 8, len: 1.4, luc: .6 }); B.so(v, 'Gỡ sạch', { kieu: 'tot' }); await wait(80); }
-    else if (e.t === 'pha') { const v = C(e.v); this.am('ko'); H.no(v.noi('tam'), 'manh', { n: 14 }); B.so(v, 'Vỡ khiên', { kieu: 'khien' }); B.khien(v, 0); this.cam.rung(.08); await wait(160); }
-    else if (e.t === 'day') { const v = C(e.v); this.am('up'); await v.dungDay(); B.so(v, 'Đứng dậy', { kieu: 'tot' }); B.hp(v, e.h); await wait(200); }
+    else if (e.t === 'net') { const v = C(e.u); B.so(v, CHU3.net + NET[e.u.nt].ten, { kieu: 'net' }); await wait(nhanh ? 50 : 130); }
+    else if (e.t === 'dmg') { const v = C(e.v), p = v.noi('tam'); this.am('hit'); if (e.el === 'dien') H.set(v.noi('chan'), {}); H.no(p, VA[e.el] || 'trang', { n: 9, luc: .8 }); v.trungDon(.7); B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : CHU3.do_, { kieu: 'phu' }); B.khien(v, e.shield); if (e.real) B.hp(v, e.hp); await wait(nhanh ? 110 : 190); }
+    else if (e.t === 'clean') { const v = C(e.v); for (const k in FX) if (FX[k].xau) B.fx(v, k, 0); H.no(v.noi('tam'), 'trang', { n: 8, len: 1.4, luc: .6 }); B.so(v, CHU3.sach, { kieu: 'tot' }); await wait(80); }
+    else if (e.t === 'pha') { const v = C(e.v); this.am('ko'); H.no(v.noi('tam'), 'manh', { n: 14 }); B.so(v, CHU3.vo, { kieu: 'khien' }); B.khien(v, 0); this.cam.rung(.08); await wait(160); }
+    else if (e.t === 'day') { const v = C(e.v); this.am('up'); await v.dungDay(); B.so(v, CHU3.day, { kieu: 'tot' }); B.hp(v, e.h); await wait(200); }
     else if (e.t === 'ko') { const v = C(e.v); await wait(110); this.am('ko'); if (typeof say === 'function') say(`${v.u.ten} gục`); H.no(v.noi('tam'), 'manh', { n: 18, luc: 1.1 }); B.guc(v); this.cam.rung(.1); await v.guc(); }
     else if (e.t === 'turn') { this.luot(e.u); for (const c of this.cons) this.bien.dongBo(c); }
     if (this.ngoai && ['turn', 'round', 'ht', 'bau'].includes(e.t)) await this.ngoai(e);
@@ -223,10 +227,10 @@ const SAN = {
   async ket(thang) { this.luot(null); this.chon(null); const l = this.cons.filter(c => c.song && c.side === (thang ? 0 : 1)); if (l.length) { const m = l.reduce((p, c) => p.add(c.noi('tam')), v3()).multiplyScalar(1 / l.length); const cao = Math.max(...l.map(c => c.diem.cao * c.to)), cz = Math.max(1, cao / 1.85); /* có trùm cao thì lùi máy ra cho khỏi cụt đầu */ this.cam.canh({ nhin: [m.x, .8 * cz, m.z], xa: cz * Math.max(7.2, 2.5 / (2 * Math.tan(15 * RAD) * Math.max(.25, 1 - (this.che_[0] + this.che_[1]) / this.h))), goc: thang ? 48 : -78, cao: 13 }, 1000); for (const c of this.cons) if (!c.song) tw(500, k => c.lat.scale.setScalar(Math.max(1e-3, (1 - k) * c.to)), 'io'); } this.bien.an(true); if (thang) for (const c of l) this.hieu.no(c.noi('dinh'), 'la', { n: 10, len: 1.6 }); const lan = this.lanDien; for (let i = 0; i < 2 && this.lanDien === lan; i++) await Promise.all(l.map((c, k) => wait(k * 90).then(() => this.lanDien === lan && c.nhay(.5, 380)))); },
   // ---- mỗi khung hình ---- dt: ms thật
   buoc(dt) {
-    if (this.tocT > 0) { this.tocT -= dt; if (this.tocT <= 0) this.tocK = 1; } const d = dt * (typeof TS === 'number' ? TS : 1) * this.tocK, s = d * .001; this.t += s; CL.gio.value = this.t;
+    if (this.tocT > 0) { this.tocT -= dt; if (this.tocT <= 0) this.tocK = 1; } const dung = typeof dungMs === 'number' && dungMs > 0, d = dt * (typeof TS === 'number' ? TS : 1) * (dung ? .04 : this.tocK), s = d * .001; this.t += s; CL.gio.value = this.t;
     for (const c of this.cons) { c.buoc(d); const z = c.moTo ? .45 : 0; if (c.song) c.un.toi.value += (z - c.un.toi.value) * Math.min(1, dt / 90); }
     this.cam.buoc(dt); this.canh.capNhat(this.t, s); if (this.sg) this.veSuong(dt); this.hieu.capNhat(s); const pul = .5 + .5 * Math.sin(this.t * 6); if (this.cl) { const m = this.vLuot, p = this.cl.g.position, b = this.cl.diem.beo * this.cl.to + .28; m.visible = this.cl.song; m.position.x = p.x; m.position.z = p.z; m.scale.set(b, b, .6); }
-    (this.dsChon || []).forEach((c, i) => { const m = this.vChon[i]; if (!m) return; m.position.x = c.g.position.x; m.position.z = c.g.position.z; const b = (c.diem.beo * c.to + .3) * (1 + .06 * pul); m.scale.set(b, b, .6); m.material.emissiveIntensity = .25 + .5 * pul; }); this.bien.capNhat(d, dt);
+    (this.dsChon || []).forEach((c, i) => { const m = this.vChon[i]; if (!m) return; m.position.x = c.g.position.x; m.position.z = c.g.position.z; const b = (c.diem.beo * c.to + .3) * (1 + .06 * pul); m.scale.set(b, b, .6); m.material.emissiveIntensity = .25 + .5 * pul; }); this.bien.capNhat(dung ? dt : d, dt);
   },
   // ---- sương quấn chân ---- ds: những con quê Bãi Sương (hai vòng đầu được nhẹ đòn), null là tan
   suong(ds) {

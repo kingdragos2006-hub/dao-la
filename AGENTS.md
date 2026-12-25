@@ -63,12 +63,12 @@ Mấy điều nữa cho khỏi đụng nhau:
 - Trước khi bắt đầu thì đọc các PR đang mở. Tệp mình định sửa đang có người sửa dở thì làm phần khác trước, hoặc viết vào PR đó để chờ nó gộp xong.
 - Xong và thử đạt hết thì bỏ chữ `[đang làm]` rồi tự gộp. Bỏ dở thì đóng PR, đừng để treo.
 
-Tình hình lúc 21:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
+Tình hình lúc 22:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
 
 | Bên | Đang bận ở | Quen tay |
 |---|---|---|
 | Antigravity | âm thanh: `am.js`, `tieng.js`, `tiengthu.js`, `nhac.js`, `tieng/`, `am-thu/`, `test/am/`; tờ báo cập nhật `capnhat.js` | thú mới: `data*.js`, bảng `KN` và `NET` ở `skills.js`, `van_*.js`, `art4.js` |
-| Claude | giao diện, PR #4: gần hết các màn trong `dao-la/src/` (`ui`, `cards`, `battle`, `menu`, `fab`, `map`, `thu`, `trang`, `do`, `kq`, `duyen`, `hanh`, `bat`, `icons*`) và `dao-la-3d/` | luật trận, bản lưu, trận 3D và mô hình 3D |
+| Claude | không sửa dở tệp nào, giao diện bằng hình đã vào `main` | luật trận, bản lưu, trận 3D và mô hình 3D |
 
 Đang chờ chủ kho chọn: thú mới, tác dụng của ba chỗ đứng. Chưa ai làm trước.
 
@@ -91,6 +91,16 @@ Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của
 - Tiếng trúng đòn nổ đúng lúc `N.mot` báo đòn chạm, tiếng lấy đà hết đúng lúc đó (`CHAM` là số đo từng chiêu). Loa điện thoại gần như không có tiếng dưới 300 Hz.
 - Cài đặt của người chơi nằm ở `S.opt.nh` (nhạc) và `S.opt.tg` (tiếng), 0 tới 10. Không đổi tên hai khoá này, bản lưu cũ đang dùng.
 - Thử: `node thu.cjs am/goi am/may trungten`, rồi `npm run thu`. `am/may` giả 15 kiểu máy, có cả điện thoại 48000 và máy thiếu từng bộ phận. Nghe và đo thật thì `npm i node-web-audio-api`, rồi `node test/am/chieu.cjs <thư mục>` (tiếng từng chiêu ra WAV) và `node test/am/tran.cjs da 60` (nguyên một trận), chạy trong `dao-la/`. Cuối cùng phải nghe trên điện thoại thật.
+
+## Giao diện: hình thay chữ
+
+Chủ kho muốn càng ít chữ càng tốt. Thêm màn, thêm nút thì đọc `dao-la/BIEU-TUONG.md` trước: mỗi nghĩa một hình ở mọi màn, hình lấy từ bảng `BTG` trong `src/bt.js`, giữ tay là hiện tên, tên thú và tên kỹ năng thì để chữ. Soi mọi màn: `node dao-la/test/moiman.cjs x7 /tmp/man`.
+
+## Lúc đòn chạm
+
+- Mỗi cú trúng là đúng một sự kiện: trận 3D gọi `N.mot(e)` với `e.t === 'hit'`, trận 2D gọi `hitAnim(e)`. Tiếng, rung, chớp, khựng và số sát thương đều bắn từ chỗ đó nên khớp nhau. Đừng hẹn giờ riêng cho thứ nào.
+- Độ mạnh: `lucDon(e, k)` trong `src/ui.js` trả 0 đòn thường, 1 khắc hệ hoặc mất từ 30% máu, 2 chí mạng hoặc hạ gục, 3 chiêu cuối. Bảng `LUC` ghi rung, khựng, chớp của từng mức, sửa số ở đó.
+- `dungHinh(ms)` khựng hình một nhịp, không quá 8 khung và không lặp trong 260 ms. `chop(độ đậm, màu)` chớp một lần, không lặp trong 420 ms. Bật giảm chuyển động (`calm()`) thì không rung, không chớp. Khựng xảy ra sau khi tiếng đã nổ nên không làm lệch tiếng. Thử: `node thu.cjs luc`.
 
 ## Thêm thú mới
 

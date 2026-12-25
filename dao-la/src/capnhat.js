@@ -2,10 +2,22 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-25-bieu-tuong',
+    ngay: '25/12/2026',
+    ten: 'Ít chữ hơn, đòn có lực hơn',
+    ic: 'i_tay',
+    muc: [
+      'Mọi màn dùng hình thay cho chữ. Giữ tay lên hình nào là hiện tên hình đó.',
+      'Nút mới gặp vẫn kèm tên trong ba lần đầu. Muốn lúc nào cũng có tên thì bật trong Cài đặt.',
+      'Chí mạng, hạ gục và chiêu cuối có rung màn, chớp sáng và khựng một nhịp.',
+      'Cách chơi gọn lại, có thêm bảng nghĩa của mọi hình.',
+    ],
+  },
+  {
     ma: '2026-12-25-am-thanh-sac-net',
     ngay: '25/12/2026',
     ten: 'Âm thanh sắc nét, vang sân đình',
-    ic: 'chuong',
+    ic: 'i_loa',
     muc: [
       'Lọc sạch tiếng đục trầm, nâng độ giòn sắc kiểu game thẻ bài: đòn chém bén, chí mạng và khắc hệ kêu keng nổi bật, đỡ đòn và vỡ khiên tách bạch hẳn.',
       'Mỗi hệ có sắc thái riêng dễ nhận ra ngay giữa trận: lửa rầm rừ kèm tia nổ, nước ríu rít giọt bắn, điện xẹt giòn, đất rung trầm chắc, gió rít bén, cỏ leng keng trong trẻo.',
@@ -16,7 +28,7 @@ const CAP_NHAT = [
     ma: '2026-12-25-am-thanh',
     ngay: '25/12/2026',
     ten: 'Âm thanh vang và rõ hơn',
-    ic: 'chuong',
+    ic: 'i_loa',
     muc: [
       'Hiệu ứng đòn đánh, chiêu cuối, chí mạng, khắc hệ, hồi máu và nút bấm được làm lại nghe vang, có lực và rõ hơn trên loa điện thoại.',
       'Nhạc nền giữ nguyên.',
@@ -28,9 +40,9 @@ const CAP_NHAT = [
 // hiển thị tờ "Có gì mới" (dùng sheet sẵn có của game; sau này thống nhất lại giao diện cùng Claude)
 function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
   if (!ban) return;
-  const ds = xemCu ? CAP_NHAT : [ban];
+  const ds = xemCu ? CAP_NHAT : [].concat(ban);
   const sc = { y: 0 };
-  const coCu = CAP_NHAT.length > 1;
+  const coCu = xemCu || CAP_NHAT.length > ds.length;
   const wMax = 520;
   const tinhCao = w => {
     const rw = w - 58;
@@ -48,8 +60,8 @@ function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
       let q = top + 2;
       for (const b of ds) {
         rr(x + 18, q, w - 36, 26, 9, '#fff6dd', GOLD, 2);
-        if (b.ic && typeof ICONS !== 'undefined' && ICONS[b.ic]) ico(G, b.ic, x + 24, q + 3, 20);
-        const tx0 = b.ic && typeof ICONS !== 'undefined' && ICONS[b.ic] ? x + 49 : x + 28;
+        if (b.ic && ICON[b.ic]) ico(G, b.ic, x + 24, q + 3, 20);
+        const tx0 = b.ic && ICON[b.ic] ? x + 49 : x + 28;
         tx(b.ten, tx0, q + 13, 14.5, RED, { f: 'd', max: w - 130 });
         tx(b.ngay, x + w - 28, q + 13, 12.2, '#6b5750', { al: 'right', f: 'b' });
         q += 34;
@@ -70,10 +82,10 @@ function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
     }
     if (coCu) {
       const bw = (w - 50) / 2;
-      btn('cncu', x + 18, y + h - 56, bw, 44, xemCu ? 'Chỉ bản mới nhất' : 'Các bản trước', () => { closeModal(); moCapNhat(ban, xemCu ? 0 : 1); }, { size: 14.5, c: '#2b6a78' });
-      btn('cnok', x + 32 + bw, y + h - 56, bw, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd' });
+      btn('cncu', x + 18, y + h - 56, bw, 44, xemCu ? 'Chỉ bản mới nhất' : 'Các bản trước', () => { closeModal(); moCapNhat(ban, xemCu ? 0 : 1); }, { size: 14.5, c: '#2b6a78', k: xemCu ? 've' : 'nk', chu: 1 });
+      btn('cnok', x + 32 + bw, y + h - 56, bw, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd', k: 'tich', chu: 1 });
     } else {
-      btn('cnok', x + w / 2 - 115, y + h - 56, 230, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd' });
+      btn('cnok', x + w / 2 - 115, y + h - 56, 230, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd', k: 'tich', chu: 1 });
     }
   }));
 }
@@ -83,11 +95,13 @@ function kiemCapNhat(man, moiTao) {
   const moi = CAP_NHAT[0];
   if (!moi || !S || !S.tut || S.tut.cn === moi.ma) return;
   if (moiTao) { S.tut.cn = moi.ma; commit(); return; }
+  if (!S.tut.v9) return; // lần vào này tờ dạy giữ tay (itChu trong kq.js) sắp hiện, để lần vào bản đồ sau mới báo, không bật hai tờ liền nhau
   setTimeout(() => {
     if (scr === man && !trans && !modals.length && S && S.tut.cn !== moi.ma) {
+      const i = CAP_NHAT.findIndex(b => b.ma === S.tut.cn), lo = i > 0 ? CAP_NHAT.slice(0, i) : moi; // bỏ lỡ mấy bản thì gộp hết vào một tờ
       S.tut.cn = moi.ma;
       commit();
-      moCapNhat(moi);
+      moCapNhat(lo);
     }
   }, 750);
 }

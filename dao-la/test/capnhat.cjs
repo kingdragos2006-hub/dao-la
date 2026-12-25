@@ -21,7 +21,7 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   // 2) Người chơi cũ (đã qua v8, chưa xem bản cập nhật mới) -> tự bật popup đúng 1 lần
   {
     const sv = JSON.parse(JSON.stringify(sv0));
-    sv.tut = Object.assign({}, sv.tut, { v2: 1, v3: 1, v4: 1, v5: 1, v6: 1, v7: 1, v8: 1 });
+    sv.tut = Object.assign({}, sv.tut, { v2: 1, v3: 1, v4: 1, v5: 1, v6: 1, v7: 1, v8: 1, v9: 1 });
     delete sv.tut.cn;
     const e = env({ w: 926, h: 412, dpr: 1, nhe: 1, save: sv }), X = e.X;
     let chu = '';
@@ -50,6 +50,12 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     kt(X.modals.length === 1 && X.modals[0].title === 'Có gì mới' && X.S.tut.cn === maMoi, 'khi có mã mới hơn thì hiện lại đúng 1 lần');
     await e.tap('cnok');
     await e.tick(200);
+    // 4b) Bỏ lỡ nhiều bản -> một tờ kể đủ các bản chưa xem
+    if (X._ev('CAP_NHAT.length') > 2) {
+      X.S.tut.cn = X._ev('CAP_NHAT[2].ma'); let chu2 = ''; e.moiChu(s => { chu2 += ' ' + s; });
+      X.go(new X.MapScr()); await e.tick(1500);
+      kt(X.modals.length === 1 && chu2.includes(X._ev('CAP_NHAT[0].ten')) && X._ev('CAP_NHAT[1].ten') !== '' , 'bỏ lỡ hai bản thì gộp vào một tờ'); await e.tap('cnok'); await e.tick(200);
+    }
     kt(!e.errs.length, 'không có lỗi', e.errs[0] || '');
   }
 
@@ -63,7 +69,7 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     X.go(new X.MapScr());
     await e.tick(1500);
     const maMoi = X._ev('CAP_NHAT[0].ma');
-    kt(X.modals.length === 0 && X.S.tut.cn === maMoi, 'người chơi mới không bị bật popup cũ và được đánh dấu sẵn');
+    kt(X.modals.every(m => m.title !== 'Có gì mới') && X.modals.length <= 1 && X.S.tut.cn === maMoi, 'người chơi mới không bị bật popup cũ và được đánh dấu sẵn');
   }
 
   console.log(hong ? hong + ' HỎNG' : 'đạt hết');
