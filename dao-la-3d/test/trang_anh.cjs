@@ -1,0 +1,27 @@
+// Chụp trang như người chơi thấy: sân 3D dưới, lớp chữ trên. node test/trang.cjs anh [a|b|c] [nhóm] ; tam <id> <ô 0..3> [số ô] [cách ms] [máu] [cỡ]
+const fs = require('fs'), { createCanvas, R } = require('./trang_gia.cjs'); const CO = { a: [926, 418, 2], b: [780, 340, 2], c: [1357, 870, 1.5], d: [418, 926, 2], e: [1357, 760, 1.2] };
+module.exports = (V, T) => {
+  const { mo, vaoDau, cuoi, ok, EP, danh, KET } = T, a3 = process.argv[3], a4 = process.argv[4];
+  // một tấm nhiều ô: cả màn diễn của một kỹ năng, để tìm lúc đẹp nhất và soi từng nhịp
+  V.tam = async () => {
+    const [id, i, n = 12, cach = 200, mau = 0, co = 'a', rong = 640] = process.argv.slice(3), [w, h] = CO[co], q = +rong / w, t = await mo({ w, h, dpr: q < 1 ? 1 : q, seed: 17 }); await vaoDau(t); if (process.env.NHE) await t.nut('chnhe'); t.lay(EP(id, +i, +mau, +process.env.DICH || 0)); await t.nut('vao'); await danh(t, id, +i, null, +process.env.DICH || 0); await t.nhip(+process.env.TU || 0);
+    const cot = 2, W = Math.round(w * q), H = Math.round(h * q), c = createCanvas(cot * W, Math.ceil(n / cot) * H), g = c.getContext('2d'); let k = 0; for (; k < n && (t.lay('SAN.dangDien') || k < 2); k++) { const im = t.ghep(); g.drawImage(im, k % cot * W, (k / cot | 0) * H, W, H); g.fillStyle = 'rgba(0,0,0,.65)'; g.fillRect(k % cot * W, (k / cot | 0) * H + H - 16, 58, 16); g.fillStyle = '#fff'; g.font = '12px "Be Vi"'; g.fillText((+process.env.TU || 0) + k * cach + ' ms', k % cot * W + 4, (k / cot | 0) * H + H - 4); await t.nhip(+cach, 16.7); }
+    const f = `${R}/shots/trang_tam_${id}_${i}${mau > 0 ? '_guc' : ''}${co === 'a' ? '' : '_' + co}${process.env.NHE ? '_nhe' : ''}${process.env.HT || ''}.png`; fs.writeFileSync(f, c.toBuffer('image/png')); console.log(f, k, 'ô'); cuoi(t, 'tấm ' + id); t.dong();
+  };
+  // 18 kỹ năng thường, mỗi con một hàng: ngay lúc chạm (có số bay) cộng 80 ms
+  V.cham = async () => {
+    const [w, h] = CO[a3 || 'a'], q = 600 / w, W = 600, H = Math.round(h * q), c = createCanvas(W * 3, H * 6), g = c.getContext('2d'); for (const [y, id] of (process.argv[4] || 'cualo,mang,nghe,coc,heo,nieu').split(',').entries()) for (const i of [0, 1, 2]) { const t = await mo({ w, h, dpr: 1, seed: 17 + i }); await vaoDau(t); t.lay(EP(id, i, .6)); await t.nut('vao'); await danh(t, id, i); for (let k = 0; k < 200 && !t.lay('SAN.dangDien && SAN.bien.bay.some(b => b.t0 < 25)'); k++) await t.khung(16.7); await t.nhip(80); g.drawImage(t.ghep(), i * W, y * H, W, H); t.dong(); }
+    fs.writeFileSync(`${R}/shots/trang_cham_${a3 || 'a'}${a4 ? '_' + a4.replace(/,/g, '') : ''}.png`, c.toBuffer('image/png'));
+  };
+  // các cảnh chính ở một cỡ màn hình
+  V.anh = async () => {
+    const k = a3 || 'a', [w, h, dpr] = CO[k], nh = a4 || 'chinh', o = { w, h, dpr }, F = (t, ten) => { t.chup(k + '_' + ten); console.log('trang_' + k + '_' + ten); };
+    if (nh === 'chinh') { let t = await mo({ ...o, seed: 5 }); await t.doi(`scr.name !== 'boot'`); if (t.lay('DOC')) { await t.nhip(200); F(t, 'doc'); } await vaoDau(t); await t.nhip(1500); F(t, 'dau'); t.lay(EP('cualo', 0, .13)); await t.nut('vao'); await t.doi('scr.mine'); await t.nhip(1500); F(t, 'luot'); await t.nut('k0'); await t.nhip(500); F(t, 'chon'); await t.nut('k3'); await t.nhip(400); F(t, 'chon_cuoi'); await t.nut('k0'); await t.nhip(200); await t.con(1, 0); let max = 0; for (let i = 0; i < 100 && !t.lay('SAN.bien.bay && SAN.bien.bay.length'); i++) await t.khung(16.7); await t.nhip(130); F(t, 'trung'); await t.nhip(330); F(t, 'guc'); await t.nhip(500); F(t, 'guc2'); await t.doi('scr.mine'); await t.nhip(900); F(t, 'sau_guc'); await t.nut('nk'); await t.nhip(500); F(t, 'nhatky'); await t.nut('nkx'); await t.nhip(300); const i = t.lay('SAN.cons.find(c => c.side && c.song).i'); await t.con(1, i); await t.nhip(400); F(t, 'thongtin'); await t.nut('mx'); await t.nhip(100); await t.nut('ba'); await t.nut('bs'); await t.doi(`scr.het`, 200000); await t.nhip(1300); F(t, 'mung'); await t.doi(`scr.name === 'ket'`); await t.nhip(700); F(t, 'ket'); cuoi(t, 'ảnh ' + k); t.dong(); }
+    if (nh === 'banminh') { const t = await mo({ ...o, seed: 5 }); await vaoDau(t); t.lay(EP('mang', 2)); await t.nut('vao'); await danh(t, 'mang', 2, async () => F(t, 'chon_ban')); t.dong(); }
+    if (nh === 'loi') { const t = await mo({ ...o, seed: 5 }); await vaoDau(t); await t.nut('vao'); await t.doi('scr.mine'); t.lay('vuong(new Error("thử"))'); await t.nhip(300); F(t, 'vuong'); t.lay('modals = []; toast("Máy tụt khung hình, t hạ độ nét một nấc")'); t.lay('danhLai()'); await t.doi('scr.mine'); t.lay('toast("Máy tụt khung hình, t hạ độ nét một nấc")'); await t.nhip(500); F(t, 'thongbao'); t.dong(); }
+    // chiêu cuối: lúc nào cũng chụp cỡ thật, giờ ghi trong DINH
+    if (nh === 'cuoi') for (const [id, ds] of Object.entries(DINH)) { if (process.argv[5] && process.argv[5] !== id) continue; const t = await mo({ ...o, seed: 17 }); await vaoDau(t); t.lay(EP(id, 3)); await t.nut('vao'); await danh(t, id, 3); let T0 = 0; for (const m of ds) { await t.nhip(m - T0); T0 = m; F(t, 'cuoi_' + id + '_' + m); } t.dong(); }
+    if (nh === 'mot') for (const s of process.argv.slice(5)) { const [id, i, m] = s.split(':'); const t = await mo({ ...o, seed: 17 }); await vaoDau(t); t.lay(EP(id, +i)); await t.nut('vao'); await danh(t, id, +i); await t.nhip(+m); F(t, id + '_' + i + '_' + m); t.dong(); }
+  };
+  const DINH = { cualo: [500, 1500], mang: [600, 1500], nghe: [600, 1500], coc: [800, 1500], heo: [900, 1500], nieu: [600, 1500] };
+};

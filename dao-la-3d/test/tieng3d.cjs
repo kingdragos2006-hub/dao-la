@@ -1,0 +1,9 @@
+// tiếng trong trận 3D: ghi lại tên tiếng theo thời gian, dò trùng và dò sự kiện không có tiếng
+const { moGame } = require('./ghep_gia.cjs'); const fs = require('fs');
+(async () => {
+  const L = fs.readFileSync(__dirname + '/ghep.cjs', 'utf8'); const src = L.slice(0, L.indexOf('const VIEC') > 0 ? L.indexOf('const VIEC') : 0);
+  const t = await moGame({ seed: 11 }); await t.nhip(900); const luu = fs.readFileSync(require('path').resolve(__dirname, '../../dao-la/test/v4/save_het.json'), 'utf8'); t.lay(`S = cleanSave(${luu}); S.opt.nh = 6; S.opt.tg = 8; S.opt.auto = 1; for (let i = 2; i < 30; i++) S.tut['v' + i] = 1; S.tut.x3 = 1; commit(); go(new MapScr(1));`); await t.nhip(700);
+  t.lay(`globalThis.__tg = []; globalThis.__ev = {}; Am.ac = { state: 'running', createBuffer: () => ({ getChannelData: () => ({ set() {} }), length: 1, numberOfChannels: 1 }) }; Am.gio = () => performance.now() / 1000; Am.day = () => {}; Am.keu = () => {}; Am.nho = () => {}; { const p0 = TG.phat; TG.phat = function (n, o) { __tg.push([Am.gio() + (o && o.tre || 0), n]); return p0.call(this, n, o); }; const k0 = TG.kien; TG.kien = function (e) { const n = __tg.length, da = this.roi.has(e); k0.call(this, e); const k = e.t + (da ? ' lặp' : __tg.length > n ? ' có' : ' im'); __ev[k] = (__ev[k] || 0) + 1; }; }`);
+  t.lay(`vaoTran(${process.argv[2] || '{canh:10}'})`); await t.doi('scr instanceof Fight && !trans', 25000); t.lay('__tg.length = 0; globalThis.__t0 = Am.gio()'); const laf = t.lay('scr.constructor.name'); try { await t.doi("scr.name === 'result'", 120000); } catch (e) { console.log('chưa xong', e.message); } await t.nhip(500);
+  console.log(laf, JSON.stringify(t.lay('__ev'))); console.log(t.lay("__tg.map(a => (a[0] - __t0).toFixed(2) + ' ' + a[1]).join(' | ')").slice(0, 3000)); console.log('lỗi', t.loi ? t.loi.length : t.D && t.D.loi.length, (t.D ? t.D.loi : t.loi || []).slice(0, 3)); process.exit();
+})();

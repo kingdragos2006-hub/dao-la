@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đảo Lá</title>
+<meta name="claude:search" content="Đảo Lá is a turn-based creature battle game in Vietnamese, played in landscape. You pick three creatures and fight 3 against 3 on a 3D clay-style field you can turn and zoom, or in 2D card view. Each creature has four active skills and one passive, with a live battle log. Find creatures in a hide and seek mini game, level, evolve and gear them, clear 12 day and 12 night stages, solve riddles and climb an endless banyan tree. 30 original creatures inspired by Vietnamese animals and objects. Also: creature collecting RPG, turn-based RPG, game đấu thú, game trốn tìm.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#123f4c">
+<style>
+@font-face{font-family:Dela;src:url(data:font/woff2;base64,%%DELA%%) format("woff2")}
+@font-face{font-family:"Be Vi";font-weight:600;src:url(data:font/woff2;base64,%%BE6%%) format("woff2")}
+@font-face{font-family:"Be Vi";font-weight:800;src:url(data:font/woff2;base64,%%BE8%%) format("woff2")}
+:root{color-scheme:dark;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:#123f4c;overscroll-behavior:none}
+#game{display:block;touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#boot{position:fixed;inset:0;display:grid;place-content:center;text-align:center;color:#f8ecd2;font:600 17px/1.5 "Be Vi",sans-serif;pointer-events:none}
+#boot b{font:44px/1.1 Dela,"Be Vi",sans-serif;font-weight:400}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="game" role="application" aria-label="Đảo Lá, game đấu thú 3 đấu 3, chơi ngang"></canvas>
+<div id="boot"><b>Đảo Lá</b><span>Đang lùa thú vào chuồng</span></div>
+<div id="live" aria-live="polite"></div>
+<noscript>Game cần JavaScript để chạy.</noscript>
+%%SCRIPTS%%
+</body>
+</html>

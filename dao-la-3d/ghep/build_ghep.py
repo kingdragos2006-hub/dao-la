@@ -1,0 +1,56 @@
+# Ghép phần trận 3D để cắm vào game chính. Chạy: python3 ghep/build_ghep.py
+# Ra: ghep/ra/nap.js (nằm trong index.html của game), ghep/ra/3d/ (đăng cạnh index.html), ghep/ra/tep.json (danh sách file).
+import glob,hashlib,json,os,re,shutil,subprocess,sys
+Q=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(Q);RA=Q+'/ra';DEM=Q+'/.dem';d=lambda p:open(os.path.join(R,p),encoding='utf8').read()
+ten=lambda p:os.path.basename(p)[:-3]
+VUNG={'da':'san_gan san_phu san_nen san_xa'.split()} # sân gốc đa; ba vùng kia lấy theo luoi/san_<vùng>_*.js và src/canh_<vùng>.js
+LU=[ten(p) for p in sorted(glob.glob(R+'/luoi/*.js'))];DO=[k for k in LU if k.startswith('do_')]
+for v in ('suong','nom','sam'):
+    l=[k for k in LU if k.startswith('san_'+v+'_')]
+    if l and os.path.exists(f'{R}/src/canh_{v}.js'): VUNG[v]=l
+THU=[k for k in LU if k!='thu' and not k.startswith(('do_','san_')) and re.fullmatch(r'[a-z_]+[12]?',k)]
+if len(sys.argv)>1: THU=[k for k in THU if k in sys.argv[1].split(',')] # chỉ vài con, để thử cho nhanh
+
+# ---- lưới đã gói, nhớ lại theo giờ sửa file ----
+os.makedirs(DEM,exist_ok=True);goc=os.path.getmtime(Q+'/goi.cjs');can=[k for k in DO+THU+[x for v in VUNG.values() for x in v] if not os.path.exists(f'{DEM}/{k}.js') or os.path.getmtime(f'{DEM}/{k}.js')<max(goc,os.path.getmtime(f'{R}/luoi/{k}.js'))]
+for i in range(0,len(can),12): subprocess.run(['node',Q+'/goi.cjs',DEM]+can[i:i+12],check=True)
+luoi=lambda k:open(f'{DEM}/{k}.js',encoding='utf8').read()
+
+ES=next((p for p in (R+'/node_modules/.bin/esbuild',R+'/../node_modules/.bin/esbuild') if os.path.exists(p)),None)
+def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì để nguyên
+    if not ES: return s
+    return subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,check=True).stdout
+
+# ---- mã chung ----
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/cuchi.js','src/hud.js','ghep/src/tran_ghep.js']
+than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
+# tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
+TEN={'THREE'}
+for f in ['ghep/src/dau.js']+[f for f in MA if f]:
+    for l in d(f).split('\n'):
+        m=re.match(r'(?:async )?function\s+(\w+)|class\s+(\w+)',l)
+        if m: TEN.add(m[1] or m[2])
+        elif re.match(r'(const|let|var)\s',l): TEN.update(re.findall(r'(?:^(?:const|let|var)\s+|,\s*)([A-Za-z_$][\w$]*)\s*=(?![=>])',l))
+dung=lambda s:sorted(k for k in TEN if re.search(r'(?<![\w$])(?:(?<!\.)|(?<=\.\.\.))'+re.escape(k)+r'(?![\w$])',s))
+ma=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]
+
+ra={}; kho=set() # ra: tên file -> nội dung chưa có mã; kho: tên mà các file con cần
+def con(k,s):
+    t=dung(s);kho.update(t);ra[k]=gon("if (Tran3D.nhan('"+k+"', '%%MA%%')) Tran3D.them(function (M) { const { "+', '.join(t)+' } = M; {\n'+s+'\n} });\n')
+dien=lambda k:[f'src/{x}_{k}.js' for x in ('dien','nghi') if (x,k)!=('dien','chung') and os.path.exists(f'{R}/src/{x}_{k}.js')] # dien_chung.js là bộ động tác chung, không phải của Bánh Chưng
+for k in THU:
+    id=k if k in LU and not k[-1] in '12' else k[:-1]; con('thu/'+k,luoi(k)+'\n'.join(d(f) for f in dien(id)))
+for v,l in VUNG.items(): con('san/'+v,'\n'.join(luoi(k) for k in l)+('' if v=='da' else d(f'src/canh_{v}.js')))
+ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
+
+# ---- ghi ----
+shutil.rmtree(RA+'/3d',ignore_errors=True);TEP={}
+for k,s in ra.items():
+    m=ma(s);s=s.replace('%%MA%%',m);assert '</script' not in s.lower() and '<!--' not in s,k
+    p=f'{RA}/3d/{k}.js';os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8',newline='\n').write(s);TEP[k]=[len(s.encode()),m]
+nap=d('ghep/src/nap.js').replace('{/*TEP*/}',json.dumps(TEP,separators=(',',':')));assert '</script' not in nap.lower() and '<!--' not in nap
+open(RA+'/nap.js','w',encoding='utf8',newline='\n').write(nap);json.dump({'nap':len(nap.encode()),'tep':{f'3d/{k}.js':v[0] for k,v in TEP.items()}},open(RA+'/tep.json','w'),indent=1)
+kb=lambda n:f'{n/1024:.0f}';t=[TEP[k][0] for k in TEP if k.startswith('thu/')]
+print('nap.js',kb(len(nap.encode())),'KB, ma.js',kb(TEP['ma'][0]),'KB;','sân:',', '.join(f"{k[4:]} {kb(TEP[k][0])}" for k in TEP if k.startswith('san/')))
+print(len(t),'dáng thú, mỗi dáng',kb(min(t)),'tới',kb(max(t)),'KB, tổng',kb(sum(t)),'KB:',', '.join(f"{k[4:]} {kb(TEP[k][0])}" for k in sorted(TEP) if k.startswith('thu/')))
+print('cả thư mục 3d:',kb(sum(v[0] for v in TEP.values())),'KB; một trận nặng nhất ngoài ma.js:',kb(sum(sorted(t)[-6:])+max(TEP[k][0] for k in TEP if k.startswith('san/'))),'KB')

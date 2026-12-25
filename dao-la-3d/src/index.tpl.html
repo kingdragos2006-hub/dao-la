@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Đảo Lá 3D</title>
+<meta name="claude:search" content="Đảo Lá 3D is a single trial battle in Vietnamese: three clay creatures fight three others, turn by turn, in a 3D village yard under a banyan tree. You drag to turn the yard, pinch to zoom, tap one of four skills per creature, then a target; a finisher needs a full rage bar, and a battle log shows how each number was worked out. It measures frames per second and has a light and a high quality level. Hand-kneaded clay, stop-motion look, played in landscape. Nothing is saved. Also: 3D turn-based RPG demo, game đấu thú 3D.">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#123f4c">
+<style>
+@font-face{font-family:Dela;src:url(data:font/woff2;base64,%%DELA%%) format("woff2")}
+@font-face{font-family:"Be Vi";font-weight:600;src:url(data:font/woff2;base64,%%BE6%%) format("woff2")}
+@font-face{font-family:"Be Vi";font-weight:800;src:url(data:font/woff2;base64,%%BE8%%) format("woff2")}
+:root{color-scheme:dark;--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+html,body{height:100%;margin:0;overflow:hidden;background:#123f4c;overscroll-behavior:none}
+#san,#game{position:fixed;left:0;top:0;display:block}
+#game{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent}
+#boot{position:fixed;inset:0;display:grid;place-content:center;gap:6px;text-align:center;background:#123f4c;color:#f8ecd2;font:600 17px/1.5 "Be Vi",sans-serif;pointer-events:none}
+#boot b{font:44px/1.1 Dela,"Be Vi",sans-serif;font-weight:400}
+#ve2d{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);box-shadow:0 0 0 100vmax rgba(8,18,24,.72);padding:13px 22px;border-radius:14px;border:3px solid #2a1820;background:#f0b42e;color:#2a1820;font:800 17px/1.2 "Be Vi",sans-serif;text-decoration:none}
+#ve2d[hidden]{display:none}
+#ve2d:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<canvas id="san" aria-hidden="true"></canvas>
+<canvas id="game" role="application" aria-label="Đảo Lá 3D, trận thử 3 đấu 3, chơi ngang"></canvas>
+<div id="boot"><b>Đảo Lá 3D</b><span>Đang mở</span></div>
+<a id="ve2d" hidden target="_blank" rel="noopener">Bấm đây để mở Đảo Lá bản 2D</a>
+<div id="live" aria-live="polite"></div>
+<noscript>Game cần JavaScript để chạy.</noscript>
+%%SCRIPTS%%
+</body>
+</html>

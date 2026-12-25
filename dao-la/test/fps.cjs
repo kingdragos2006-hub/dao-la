@@ -1,0 +1,10 @@
+// Đo giờ vẽ một khung lúc bấm nút menu liên tục. node test/fps.cjs [cỡ] [bản lưu]. Đọc: trung bình / 95% / chậm nhất (ms), số lệnh vẽ mỗi khung, số canvas mới tạo
+const fs=require('fs'),path=require('path'),env=require('./env.cjs');const SZ={phone:[800,360,2.5],x7:[926,340,2.5],pad:[1357,870,1.4]};const [,,co='x7',sv='/tmp/that3.json']=process.argv;
+(async()=>{const [w,h,d]=SZ[co],e=env({w,h,dpr:d,save:JSON.parse(fs.readFileSync(sv)),seed:5}),X=e.X;await e.tick(500);X.S.tut.v7=X.S.tut.v6=X.S.tut.v8=1;X.S.tut.tron=1;X.S.tut.da=1;const G=X.lay('G');let ops=0;const P=Object.getPrototypeOf(G);for(const k of ['fill','stroke','fillText','strokeText','drawImage','fillRect'])if(P[k]){const f=P[k];P[k]=function(...a){ops++;return f.apply(this,a)}}
+ const M={map:()=>new X.MapScr(),thu:()=>new X.ThuScr(),do:()=>new X.DoScr(),duyen:()=>new X.DuyenScr(),bat:()=>new X.BatScr(),da:()=>new X.DaScr(),dem:()=>new X.MapScr(0,1)};const raf=X.lay('step');
+ for(const m in M){X.modals.length=0;X.go(M[m]());await e.tick(1800);const o=X.oFab(),x=o.x+o.z/2,y=o.y+o.z/2,t=[],n=[];X._ev('globalThis.__s=step;step=function(dt){const a=__pf();__s(dt);G.getImageData(0,0,1,1);__t(__pf()-a)}');const g=e.X;let cv0=e.cv.n;
+  globalThis.t0=0;X.lay('globalThis').__pf=()=>Number(process.hrtime.bigint())/1e6;let o0=ops;X.lay('globalThis').__t=v=>{t.push(v);n.push(ops-o0);o0=ops};
+  // 14 cú bấm, cách nhau 130 ms, màn hình 120 hình một giây
+  for(let i=0;i<10;i++){e.ev('pointerdown',x,y);await e.tick(40,8);e.ev('pointerup',x,y);await e.tick(90,8)}
+  X._ev('step=__s');await e.tick(500);X._ev('fab.mo=0;fab.k=0');const s=t.slice().sort((a,b)=>a-b),q=p=>s[Math.min(s.length-1,s.length*p|0)],tb=t.reduce((a,b)=>a+b,0)/t.length;console.log(m.padEnd(6),'khung',t.length,'| ms giữa',q(.5).toFixed(1),'95%',q(.95).toFixed(1),s[s.length-1].toFixed(1),'| lệnh',Math.round(n.reduce((a,b)=>a+b,0)/n.length),'| khung vẽ lại cả màn',n.filter(v=>v>90).length,'| canvas mới',e.cv.n-cv0)}
+ console.log('lỗi',e.errs.length,e.errs[0]||'')})();

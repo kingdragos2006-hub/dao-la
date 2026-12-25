@@ -1,0 +1,12 @@
+node_modules/
+__pycache__/
+# ghép lại được từ mã nguồn
+dao-la/dist/
+dao-la-3d/dist/
+dao-la-3d/ghep/ra/
+dao-la-3d/ghep/.dem/
+dao-la-3d/shots/
+# bản lưu thật của người chơi, khoá, nhật ký: không bao giờ đưa lên kho
+.env*
+*.log
+that*.json

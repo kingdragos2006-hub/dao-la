@@ -1,0 +1,21 @@
+{
+  "name": "dao-la",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Đảo Lá: game web đánh lượt 3 đấu 3",
+  "scripts": {
+    "ghep": "node thu.cjs ghep",
+    "thu": "node thu.cjs",
+    "choi": "node thu.cjs choi"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "jsdom": "^31.3.0"
+  },
+  "optionalDependencies": {
+    "esbuild": "^0.28.2",
+    "gl": "10.0.0-rc.3",
+    "meshoptimizer": "^1.3.0",
+    "three": "0.186.1"
+  }
+}

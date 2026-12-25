@@ -1,0 +1,281 @@
+// ===== Kỹ năng: mỗi con đúng 4 kỹ năng chủ động và 1 bị động. Chữ mô tả sinh thẳng từ số liệu nên luôn khớp với luật =====
+/* to: e một địch, E mọi địch, 2 hai địch khác nhau, r3 r4 r5 số lần đánh ngẫu nhiên, a một đồng đội, A cả đội, s bản thân
+   suc: phần trăm chỉ số, k: c Công (trừ theo Giáp) hay p Phép (trừ theo Kháng), n: không tính hệ, lan: số nhát
+   gay: [[hiệu ứng, tỉ lệ, số lượt]] lên địch trúng đòn, cho: [[hiệu ứng, số lượt]] cho đồng đội, tu: như cho nhưng cho bản thân
+   hoi, khien: phần trăm máu tối đa cho mục tiêu là đồng đội; với đòn đánh: khien cho bản thân, hoiM hồi bản thân, hoiY hồi đồng đội ít máu nhất
+   no: nộ cho cả đội (hoặc cho mục tiêu nếu to là a), noM: nộ cho bản thân, cuop: lấy nộ của địch, hut: hút máu, ket: địch dưới nửa máu thì đau thêm
+   neu: [hiệu ứng, phần trăm đau thêm], xuyen: bỏ qua phần trăm Giáp hoặc Kháng, pha: phá khiên, tan: xoá hiệu ứng tốt, day: đẩy lượt, nhanh: kéo lượt, sach: gỡ xấu, chi: chí mạng cộng thêm, cd: số lượt hồi */
+const NO_MAX = 100, NO_DUNG = 25, NO_BI = 10, KN_MO = [1, 2, 5, 1];
+const KN = {
+  // Cua Lò: làm địch Bỏng rồi đánh con đang Bỏng
+  kepthan: { ten: 'Kẹp Than', k: 'c', suc: 155, to: 'e', gay: [['bong', 25, 2]] },
+  cangdo: { ten: 'Càng Đỏ', k: 'c', suc: 215, to: 'e', gay: [['bong', 60, 2]], cd: 2 },
+  monaplo: { ten: 'Mở Nắp Lò', k: 'c', suc: 160, to: 'E', gay: [['bong', 35, 2]], cd: 3 },
+  nungchay: { ten: 'Nung Chảy', k: 'c', suc: 510, to: 'e', gay: [['nut', 100, 2]] },
+  ralo: { ten: 'Mẻ Bánh Ra Lò', to: 'A', hoi: 32, cho: [['hang', 2]] },
+  // Thòi Lòi
+  quaybun: { ten: 'Quẫy Bùn', k: 'c', suc: 165, to: 'e', gay: [['cay', 25, 1]] },
+  phongvay: { ten: 'Phóng Vây', k: 'c', suc: 230, to: 'e', gay: [['uot', 100, 3]], cd: 2 },
+  nhaytrieu: { ten: 'Nhảy Triều', k: 'c', suc: 255, to: 'e', neu: ['uot', 30], cd: 3 },
+  songbuom: { ten: 'Sóng Dựng Buồm', k: 'c', suc: 235, to: 'E', gay: [['uot', 100, 3]] },
+  quangluoi: { ten: 'Quăng Lưới', k: 'c', suc: 250, to: 'E', gay: [['cham', 100, 2]] },
+  // Măng
+  bemang: { ten: 'Bẹ Măng', k: 'p', suc: 145, to: 'e', khien: 6 },
+  requan: { ten: 'Rễ Quấn', k: 'p', suc: 205, to: 'e', gay: [['cham', 80, 2]], cd: 2 },
+  nhumam: { ten: 'Nhú Mầm', to: 'a', hoi: 28, cho: [['hoi', 2]], cd: 3 },
+  luytre: { ten: 'Luỹ Tre', to: 'A', hoi: 18, khien: 24 },
+  dungneu: { ten: 'Dựng Nêu', k: 'p', suc: 490, to: 'e', gay: [['te', 40, 1]] },
+  // Ve Rè
+  rere: { ten: 'Rè Rè', k: 'p', suc: 135, to: 'e', gay: [['cham', 25, 2]] },
+  nhieusong: { ten: 'Nhiễu Sóng', k: 'p', suc: 210, to: 'e', gay: [['te', 30, 1]], cd: 2 },
+  ranhe: { ten: 'Ran Hè', k: 'p', suc: 180, to: 'E', cd: 3 },
+  samdau: { ten: 'Sấm Đầu Mùa', k: 'p', suc: 480, to: 'e', gay: [['te', 50, 1]] },
+  hatkhuya: { ten: 'Hát Tới Khuya', k: 'p', suc: 250, to: 'E', gay: [['cay', 70, 2]] },
+  // Nghê Con
+  cangom: { ten: 'Cắn Gốm', k: 'c', suc: 130, to: 'e', gay: [['nut', 25, 2]] },
+  trungmat: { ten: 'Lườm Kẻ Lạ', to: 's', khien: 21, tu: [['gong', 1]], noM: 15, cd: 3 },
+  giamsan: { ten: 'Giậm Sân Đình', k: 'c', suc: 205, to: 'E', gay: [['nut', 50, 2]], cd: 3 },
+  giucua: { ten: 'Giữ Cửa', to: 'A', khien: 32, tu: [['gong', 2]] },
+  menran: { ten: 'Men Rạn', k: 'c', suc: 340, to: 'e', gay: [['nut', 100, 3]] },
+  // Diều Sáo
+  quetduoi: { ten: 'Quệt Đuôi', k: 'p', suc: 165, to: 'e', chi: 15 },
+  thoidat: { ten: 'Thổi Dạt', k: 'p', suc: 235, to: 'e', day: 1, cd: 2 },
+  tiengsao: { ten: 'Tiếng Sáo', to: 'A', hoi: 10, cho: [['nhanh', 3]], no: 8, cd: 3 },
+  baove: { ten: 'Bão Về', k: 'p', suc: 325, to: 'E', day: 1 },
+  phonggiay: { ten: 'Gấp Rồi Phóng', k: 'p', suc: 405, to: 'e', xuyen: 40 },
+  // Culi Than
+  nemtan: { ten: 'Ném Tàn', k: 'p', suc: 140, to: 'e', gay: [['bong', 25, 2]] },
+  vongkhoi: { ten: 'Vòng Khói', k: 'p', suc: 205, to: 'e', gay: [['cay', 70, 2]], cd: 2 },
+  omthan: { ten: 'Ôm Than', to: 's', khien: 16, tu: [['hang', 3]], noM: 25, cd: 3 },
+  demruc: { ten: 'Đêm Rực', k: 'p', suc: 305, to: 'E', gay: [['bong', 60, 2]] },
+  khoimu: { ten: 'Khói Mù Trời', k: 'p', suc: 235, to: 'E', gay: [['cay', 80, 2]] },
+  // Nghé Đầm
+  hucnhe: { ten: 'Húc Nhẹ', k: 'c', suc: 120, to: 'e', hoiM: 4 },
+  dambun: { ten: 'Đằm Bùn', to: 's', khien: 20, tu: [['gong', 1]], noM: 15, cd: 3 },
+  nuocmat: { ten: 'Nước Mát', to: 'A', hoi: 20, sach: 1, cd: 3 },
+  trauve: { ten: 'Trâu Về', k: 'c', suc: 415, to: 'e', khien: 22 },
+  cayruong: { ten: 'Cày Vỡ Ruộng', k: 'c', suc: 245, to: 'E', gay: [['nut', 60, 2]] },
+  // Dê Cuộn
+  huccuon: { ten: 'Húc Cuộn', k: 'c', suc: 140, to: 'e', chi: 15 },
+  vachda: { ten: 'Phóng Vách Đá', k: 'c', suc: 230, to: 'e', chi: 20, cd: 2 },
+  napsung: { ten: 'Nạp Sừng', to: 's', khien: 10, tu: [['hang', 3]], noM: 25, cd: 3 },
+  setsung: { ten: 'Sét Hai Sừng', k: 'c', suc: 365, to: '2', gay: [['te', 30, 1]] },
+  batduoc: { ten: 'Bắt Được Rồi', k: 'c', suc: 155, to: 'r4' },
+  // Cò Nón
+  mo: { ten: 'Mổ Tép', k: 'c', suc: 130, to: 'e', chi: 20 },
+  saicanh: { ten: 'Sải Cánh', k: 'c', suc: 240, to: 'e', chi: 30, cd: 2 },
+  nghiengnon: { ten: 'Nghiêng Nón', to: 's', khien: 16, tu: [['ne', 2]], noM: 25, cd: 3 },
+  muathao: { ten: 'Múa Quai Thao', k: 'c', suc: 210, to: 'r3', chi: 15 },
+  ganhgao: { ten: 'Gánh Gạo Về', to: 'A', hoi: 27, khien: 18 },
+  // Bé Chưng
+  lanvuong: { ten: 'Lăn Vuông', k: 'c', suc: 150, to: 'e', khien: 6 },
+  buoclat: { ten: 'Buộc Lạt', k: 'c', suc: 215, to: 'e', gay: [['te', 35, 1]], cd: 2 },
+  goila: { ten: 'Gói Lá', to: 'a', khien: 36, sach: 1, cd: 3 },
+  mobanh: { ten: 'Mở Bánh', to: 'A', hoi: 35, cho: [['hang', 2]] },
+  catkhoanh: { ten: 'Cắt Khoanh', k: 'c', suc: 125, to: 'e', lan: 3, gay: [['nghen', 30, 2]] },
+  // Rùa Bia
+  dapmai: { ten: 'Đập Mai', k: 'c', suc: 160, to: 'e', khien: 6 },
+  khacten: { ten: 'Khắc Tên', k: 'c', suc: 195, to: 'e', gay: [['nut', 100, 3]], cd: 2 },
+  biado: { ten: 'Bia Đổ', k: 'c', suc: 250, to: 'e', gay: [['cham', 60, 2]], cd: 3 },
+  bangvang: { ten: 'Bảng Vàng', to: 'A', khien: 24, cho: [['hang', 3]], no: 15 },
+  congthap: { ten: 'Cõng Cả Tháp', to: 'A', hoi: 15, khien: 22, tu: [['gong', 2]] },
+  // Niêu Con
+  govung: { ten: 'Gõ Vung', k: 'p', suc: 125, to: 'e', hoiY: 5 },
+  phahoi: { ten: 'Phà Hơi', k: 'p', suc: 195, to: 'e', gay: [['bong', 70, 2]], cd: 2 },
+  xoicom: { ten: 'Xới Cơm', to: 'a', hoi: 33, sach: 1, no: 15, cd: 3 },
+  daynieu: { ten: 'Đầy Niêu', to: 'A', hoi: 28, cho: [['hoi', 2]] },
+  gionrum: { ten: 'Giòn Rụm', k: 'p', suc: 445, to: 'e', gay: [['nghen', 100, 2]] },
+  // Đèn Xếp
+  xepgiay: { ten: 'Xếp Giấy', k: 'p', suc: 135, to: 'e', gay: [['bong', 25, 2]] },
+  bongngua: { ten: 'Bóng Ngựa', k: 'p', suc: 140, to: '2', gay: [['bong', 40, 2]], cd: 2 },
+  thapnen: { ten: 'Thắp Nến', to: 'a', khien: 20, cho: [['hang', 3]], no: 20, cd: 3 },
+  demram: { ten: 'Đêm Rằm', k: 'p', suc: 225, to: 'r3', gay: [['bong', 60, 2]] },
+  lenden: { ten: 'Cả Phố Lên Đèn', to: 'A', hoi: 30, khien: 15, cho: [['hang', 2]], no: 15 },
+  // Thúng Chai
+  maicheo: { ten: 'Gõ Mái Chèo', k: 'c', suc: 145, to: 'e', gay: [['uot', 35, 2]] },
+  upthung: { ten: 'Úp Thúng', to: 'A', khien: 17, cd: 3 },
+  lacthung: { ten: 'Lắc Thúng', k: 'c', suc: 185, to: 'E', gay: [['uot', 100, 3]], cd: 3 },
+  matthuyen: { ten: 'Mắt Thuyền Mở', k: 'c', suc: 410, to: 'e', gay: [['uot', 100, 3]], khien: 26 },
+  chonoi: { ten: 'Chợ Nổi Họp', to: 'A', hoi: 24, khien: 18, no: 25 },
+  // Mực Nghiên
+  chammuc: { ten: 'Chấm Mực', k: 'p', suc: 145, to: 'e', cuop: 8 },
+  xinchu: { ten: 'Xin Chữ', k: 'p', suc: 215, to: 'e', cuop: 20, cd: 2 },
+  vaymuc: { ten: 'Vẩy Mực', k: 'p', suc: 135, to: 'E', gay: [['cay', 40, 2]], cd: 3 },
+  muabut: { ten: 'Múa Bút', k: 'p', suc: 400, to: 'e', ket: 40 },
+  nuongmuc: { ten: 'Nướng Thơm Lừng', k: 'p', suc: 225, to: 'E', noM: 20 },
+  // Bắp Chuối
+  nemvo: { ten: 'Ném Vỏ', k: 'c', suc: 155, to: 'e', gay: [['cham', 25, 2]] },
+  votron: { ten: 'Vỏ Trơn', k: 'c', suc: 210, to: 'e', gay: [['cham', 80, 2]], cd: 2 },
+  quatla: { ten: 'Quật Tàu Lá', k: 'c', suc: 185, to: 'E', cd: 3 },
+  rungbuong: { ten: 'Rụng Cả Buồng', k: 'c', suc: 160, to: 'r3', hut: 35 },
+  tebuot: { ten: 'Mát Tê Răng', k: 'c', suc: 285, to: 'E', gay: [['cham', 80, 2]] },
+  // Trầu Têm
+  quetvoi: { ten: 'Quệt Vôi', k: 'p', suc: 145, to: 'e', hut: 25 },
+  caymoi: { ten: 'Cay Môi', k: 'p', suc: 205, to: 'e', hut: 50, cd: 2 },
+  moitrau: { ten: 'Mời Trầu', to: 'a', hoi: 24, cho: [['hang', 2]], cd: 3 },
+  canhphuong: { ten: 'Cánh Phượng', to: 'A', hoi: 30, khien: 18, cho: [['nhanh', 2]] },
+  quettrau: { ten: 'Quết Trầu Đỏ', k: 'p', suc: 435, to: 'e', hut: 50 },
+  // Loa Con
+  aloalo: { ten: 'A Lô A Lô', k: 'p', suc: 125, to: 'e', no: 5 },
+  tiendien: { ten: 'Thu Tiền Điện', k: 'p', suc: 215, to: 'e', cuop: 20, cd: 2 },
+  namgio: { ten: 'Năm Giờ Sáng', to: 'A', cho: [['nhanh', 3]], sach: 1, no: 15, cd: 3 },
+  caphuong: { ten: 'Cả Phường Ơi', k: 'p', suc: 250, to: 'E', gay: [['te', 30, 1]] },
+  banhkhuc: { ten: 'Bánh Khúc Đây', to: 'A', hoi: 34, no: 25 },
+  // Cóc Tía
+  luoidai: { ten: 'Lưỡi Dài', k: 'c', suc: 165, to: 'e', gay: [['uot', 35, 2]] },
+  nghienrang: { ten: 'Nghiến Răng', to: 's', khien: 25, tu: [['gai', 3]], noM: 15, cd: 3 },
+  trongtroi: { ten: 'Gõ Trống Trời', k: 'c', suc: 130, to: 'E', gay: [['te', 15, 1]], cd: 3 },
+  kientroi: { ten: 'Kiện Trời', k: 'c', suc: 430, to: 'e', gay: [['te', 60, 1]] },
+  muatrut: { ten: 'Mưa Như Trút', k: 'c', suc: 220, to: 'E', gay: [['uot', 100, 3]], khien: 16 },
+  // Heo Đất
+  uimom: { ten: 'Ủi Mõm', k: 'c', suc: 165, to: 'e', gay: [['nut', 20, 2]] },
+  boong: { ten: 'Bỏ Ống', to: 's', khien: 23, noM: 30, cd: 3 },
+  lanlongloc: { ten: 'Lăn Lông Lốc', k: 'c', suc: 285, to: 'e', gay: [['nut', 50, 2]], cd: 3 },
+  dapheo: { ten: 'Đập Heo', k: 'c', suc: 305, to: 'E', noM: 25 },
+  xuban: { ten: 'Xu Bắn Tứ Tung', k: 'c', suc: 145, to: 'r4', no: 10 },
+  // Cối Đá
+  nghienhat: { ten: 'Nghiến Hạt', k: 'c', suc: 160, to: 'e', ket: 20 },
+  xayhai: { ten: 'Xay Hai Vòng', k: 'c', suc: 115, to: 'e', lan: 2, cd: 2 },
+  dethot: { ten: 'Đè Thớt', k: 'c', suc: 245, to: 'e', gay: [['cham', 60, 2]], cd: 3 },
+  xaytoiben: { ten: 'Xay Tới Bến', k: 'c', suc: 105, to: 'e', lan: 4 },
+  giatoi: { ten: 'Giã Tới Khuya', k: 'c', suc: 205, to: 'e', lan: 2, gay: [['nut', 60, 2]] },
+  // Mo Cau
+  phephay: { ten: 'Phe Phẩy', k: 'p', suc: 150, to: 'e', gay: [['ngu', 15, 1]] },
+  quatnguoc: { ten: 'Quạt Ngược', k: 'p', suc: 210, to: 'e', pha: 1, tan: 1, cd: 2 },
+  keomo: { ten: 'Kéo Mo', to: 'a', hoi: 21, khien: 18, nhanh: 1, cd: 3 },
+  chintrau: { ten: 'Ba Bò Chín Trâu', k: 'p', suc: 315, to: 'E', noM: 25 },
+  chemua: { ten: 'Che Mưa Che Gió', to: 'A', khien: 28, sach: 1, tu: [['gong', 2]] },
+  // Lạc Non
+  modong: { ten: 'Mỏ Đồng', k: 'c', suc: 160, to: 'e', chi: 10 },
+  luonvong: { ten: 'Lượn Vòng', k: 'c', suc: 195, to: 'e', tu: [['nhanh', 2]], cd: 2 },
+  trongdong: { ten: 'Nhịp Trống', to: 'A', khien: 3, cho: [['hang', 2]], cd: 4 },
+  danchim: { ten: 'Đàn Chim Về', k: 'c', suc: 115, to: 'r4', chi: 15 },
+  rangno: { ten: 'Nổ Lách Tách', k: 'c', suc: 130, to: 'r5', gay: [['nghen', 20, 2]] },
+  // Giếng Làng
+  thagau: { ten: 'Thả Gàu', k: 'p', suc: 140, to: 'e', gay: [['uot', 35, 2]] },
+  gautrong: { ten: 'Gàu Nước Trong', to: 'a', hoi: 30, sach: 1, cd: 2 },
+  tiengvong: { ten: 'Tiếng Vọng', k: 'p', suc: 175, to: 'E', gay: [['uot', 100, 3]], cd: 3 },
+  vottrang: { ten: 'Vớt Trăng', to: 'A', hoi: 28, khien: 14, no: 15 },
+  // Phích Hoa
+  batnut: { ten: 'Bật Nút', k: 'p', suc: 150, to: 'e', gay: [['bong', 35, 2]] },
+  rotnuoc: { ten: 'Rót Nước Sôi', k: 'p', suc: 205, to: 'e', gay: [['bong', 80, 3]], cd: 2 },
+  giunhiet: { ten: 'Giữ Nhiệt', to: 'A', khien: 8, cho: [['hoi', 2]], cd: 3 },
+  soiuc: { ten: 'Sôi Ùng Ục', k: 'p', suc: 280, to: 'E', gay: [['bong', 70, 2]] },
+  // Cây Rơm
+  rutrom: { ten: 'Rút Rơm', k: 'c', suc: 145, to: 'e', gay: [['cay', 20, 1]] },
+  ramrom: { ten: 'Rơm Rặm', k: 'c', suc: 190, to: 'e', gay: [['cay', 70, 2]], cd: 2 },
+  trumrom: { ten: 'Trùm Rơm', to: 's', khien: 26, tu: [['gong', 2]], noM: 15, cd: 3 },
+  ngarom: { ten: 'Đổ Cả Cây Rơm', k: 'c', suc: 250, to: 'E', gay: [['ngu', 25, 1]] },
+  // Ông Bình Vôi
+  gonap: { ten: 'Gõ Nắp', k: 'p', suc: 155, to: 'e', gay: [['nut', 25, 2]] },
+  voianda: { ten: 'Vôi Ăn Da', k: 'p', suc: 220, to: 'e', gay: [['nut', 80, 2]], cd: 2 },
+  mimmieng: { ten: 'Mím Miệng', to: 's', khien: 28, noM: 30, cd: 3 },
+  dovoi: { ten: 'Đổ Vôi', k: 'p', suc: 290, to: 'E', gay: [['nghen', 60, 2]] },
+  // Tivi Lồi
+  votivi: { ten: 'Vỗ Một Cái', k: 'p', suc: 140, to: 'e', gay: [['ngu', 15, 1]] },
+  nhieuhat: { ten: 'Nhiễu Hạt', k: 'p', suc: 190, to: 'e', gay: [['te', 35, 1]], cd: 2 },
+  anten: { ten: 'Xoay Ăng Ten', to: 'A', khien: 10, cho: [['nhanh', 3]], no: 8, cd: 3 },
+  dutsong: { ten: 'Đứt Sóng', k: 'p', suc: 425, to: 'e', gay: [['te', 80, 1]] },
+  // Dây Phơi
+  kepphoi: { ten: 'Kẹp Phơi', k: 'c', suc: 155, to: 'e', chi: 10 },
+  tayao: { ten: 'Tay Áo Quất', k: 'c', suc: 115, to: 'e', lan: 2, cd: 2 },
+  giatkep: { ten: 'Gió Giật Kẹp', to: 's', khien: 12, tu: [['ne', 2]], noM: 20, cd: 3 },
+  bayday: { ten: 'Bay Cả Dây', k: 'c', suc: 160, to: 'r4', pha: 1 },
+};
+for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; for (const k of [s.ult, s.ult2]) if (k) KN[k].ult = 1; }
+// bốn kỹ năng của một con, đúng thứ tự ô
+const knOf = (id, evo) => [...SPECIES[id].bo, ultOf(id, evo)];
+
+// ---- Bị động ---- (doi: thưởng cho cả đội ngay khi vào trận)
+const NET = {
+  cualo:    { ten: 'Lò Không Tắt', mo: 'Đánh địch đang Bỏng thì sát thương +25%.' },
+  cualo2:   { ten: 'Bẻ Đôi Ổ Bánh', mo: 'Mỗi lần dùng kỹ năng đánh trúng, đồng đội ít máu nhất (tính cả mình) hồi 6% máu tối đa.' },
+  culi:     { ten: 'Nhìn Rất Lâu', mo: 'Đánh địch đã đi lượt trong vòng này thì sát thương +20%.' },
+  culi2:    { ten: 'Tan Vào Khói', mo: 'Cuối lượt của mình, 30% nhận Né: tránh hẳn 1 đòn kế tiếp, giữ tối đa 2 lượt.' },
+  nieu:     { ten: 'Ăn Mãi Không Hết', mo: 'Đầu mỗi vòng, đồng đội ít máu nhất hồi 6% máu tối đa.' },
+  nieu2:    { ten: 'Cháy Cạnh', mo: 'Bị đánh trúng thì 45% làm kẻ đánh bị Bỏng 2 lượt.' },
+  den:      { ten: 'Đèn Trong Bụng', mo: 'Đầu mỗi vòng, 50% làm một địch ngẫu nhiên bị Bỏng 2 lượt.' },
+  den2:     { ten: 'Thắp Cho Nhau', mo: 'Dùng kỹ năng cho đồng đội hoặc cả đội thì cả đội +10 nộ.' },
+  thoiloi:  { ten: 'Lặn Mất', mo: 'Lần đầu tiên trong trận còn dưới 40% máu thì nhận Né: tránh hẳn 1 đòn kế tiếp, giữ tối đa 2 lượt.' },
+  thoiloi2: { ten: 'Mắc Lưới Rồi', mo: 'Đánh địch đang Chậm thì sát thương +30%.' },
+  ngheo:    { ten: 'Đằm Bùn Cả Ngày', mo: 'Cuối lượt của mình hồi 4% máu tối đa.' },
+  ngheo2:   { ten: 'Khoẻ Như Trâu', mo: 'Khi còn dưới 50% máu, sát thương gây ra +35%.' },
+  thung:    { ten: 'Chở Cả Nhà', mo: 'Vào trận, cả đội có sẵn khiên bằng 8% máu tối đa của từng con.', doi: 1 },
+  thung2:   { ten: 'Cây Sào Treo Hàng', mo: 'Vào trận, mỗi đồng đội (tính cả mình) nhận ngẫu nhiên Hăng, Lộng gió hoặc Hồi, kéo dài 2 lượt.' },
+  muc:      { ten: 'Phun Mực', mo: 'Bị đánh trúng thì 35% làm kẻ đánh bị Cay mắt 1 lượt.' },
+  muc2:     { ten: 'Một Nắng Là Đủ', mo: 'Chiêu cuối chỉ cần 75 nộ thay vì 100.' },
+  mang:     { ten: 'Lớn Như Thổi', mo: 'Từ vòng 2, đầu mỗi vòng Phép tăng thêm 6%, cộng dồn tối đa 5 lần.' },
+  mang2:    { ten: 'Đuổi Vận Xui', mo: 'Mỗi hiệu ứng xấu đang có trên địch làm sát thương đánh vào nó +12%.' },
+  chung:    { ten: 'Gói Kỹ Mấy Lớp', mo: 'Mọi khiên nhận được dày thêm 35%.' },
+  chung2:   { ten: 'Lăn Thêm Vòng Nữa', mo: 'Đánh gục một địch thì được đi thêm một lượt ngay, mỗi vòng tối đa 1 lần.' },
+  chuoi:    { ten: 'Chặt Lại Mọc', mo: 'Lần đầu bị đánh gục thì đứng dậy với 20% máu tối đa và sạch mọi hiệu ứng.' },
+  chuoi2:   { ten: 'Lạnh Buốt', mo: 'Mỗi nhát đánh trúng có 45% làm địch bị Chậm 2 lượt.' },
+  trau:     { ten: 'Đầu Câu Chuyện', mo: 'Đồng đội được nó hồi máu hoặc cho khiên thì được gỡ hết hiệu ứng xấu.' },
+  trau2:    { ten: 'Say Trầu', mo: 'Mỗi nhát đánh trúng có 35% làm địch bị Cay mắt 2 lượt.' },
+  vere:     { ten: 'Vang Cả Xóm', mo: 'Dùng kỹ năng hệ Điện đánh 1 địch thì một địch khác ngẫu nhiên chịu 25% sát thương đó.' },
+  vere2:    { ten: 'Cả Xóm Mất Ngủ', mo: 'Đầu mỗi vòng, 45% làm một địch ngẫu nhiên bị Chậm 2 lượt.' },
+  de:       { ten: 'Thích Leo Cao', mo: 'Khi còn trên 70% máu, tỉ lệ chí mạng +20%.' },
+  de2:      { ten: 'Quờ Quạng', mo: 'Dùng kỹ năng đánh 1 địch thì 40% quờ thêm một địch khác, gây 50% sát thương đó.' },
+  loa:      { ten: 'Gọi Dậy Đúng Giờ', mo: 'Cả đội Tốc +8% suốt trận.', doi: 1 },
+  loa2:     { ten: 'Rao Khắp Phố', mo: 'Mỗi nhát đánh trúng có 30% lấy 12 nộ của địch đó cho mình.' },
+  coc:      { ten: 'Người Nhà Trời', mo: 'Bị đánh mất máu thì sét giật lại kẻ đánh, sát thương bằng 20% số máu vừa mất.' },
+  coc2:     { ten: 'Gọi Mưa', mo: 'Đầu mỗi vòng, một địch ngẫu nhiên bị Ướt 2 lượt.' },
+  nghe:     { ten: 'Gác Cổng', mo: 'Khi đang Chắn đòn, sát thương nhận vào −20%.' },
+  nghe2:    { ten: 'Lớp Men Lam', mo: 'Sát thương nhận từ kỹ năng dùng Phép −30%.' },
+  rua:      { ten: 'Xoa Đầu Lấy Hên', mo: 'Vào trận, cả đội có sẵn 20 nộ.', doi: 1 },
+  rua2:     { ten: 'Chậm Mà Chắc', mo: 'Nếu đi sau cùng trong vòng, cuối lượt cả đội nhận khiên 5% máu tối đa.' },
+  heo:      { ten: 'Để Dành', mo: 'Cuối lượt của mình +10 nộ. Có nó trong đội, thắng trận được thêm 25% xu.' },
+  heo2:     { ten: 'Rơi Xu', mo: 'Bị đánh trúng thì 30% cả đội +8 nộ.' },
+  coi:      { ten: 'Nhai Kỹ', mo: 'Đánh liên tục cùng một địch, mỗi nhát sau đau thêm 10%, tối đa +30%. Đổi mục tiêu thì tính lại.' },
+  coi2:     { ten: 'Cãi Chày Cãi Cối', mo: 'Không bao giờ bị Tê, Chậm, Cay mắt hay Ngủ gật.' },
+  dieu:     { ten: 'Gặp Gió', mo: 'Khi đang Lộng gió, sát thương gây ra +20%.' },
+  dieu2:    { ten: 'Nhẹ Như Giấy', mo: 'Bị đánh thì 30% lượn theo gió, chỉ nhận một nửa sát thương.' },
+  co:       { ten: 'Giả Bù Nhìn', mo: 'Vào trận đã có sẵn Né: tránh hẳn 1 đòn đầu tiên, giữ tối đa 2 lượt.' },
+  co2:      { ten: 'Lặn Lội Sớm Khuya', mo: 'Đầu lượt của mình, đồng đội ít máu nhất (tính cả mình) hồi 6% máu tối đa.' },
+  mocau:    { ten: 'Phú Ông Xin Đổi', mo: 'Đầu lượt của mình, 35% một kỹ năng đang hồi được dùng lại ngay.' },
+  mocau2:   { ten: 'Mưa Gió Mặc Kệ', mo: 'Đòn đầu tiên nhận trong mỗi vòng, sát thương −35%.' },
+  lac:      { ten: 'Bay Đầu Đàn', mo: 'Cả đội Công và Phép +7% suốt trận.', doi: 1 },
+  lac2:     { ten: 'Bung Vỏ', mo: 'Lần đầu tiên còn dưới 50% máu, Công và Tốc +25% tới hết trận.' },
+  gieng:    { ten: 'Không Bao Giờ Cạn', mo: 'Đầu mỗi vòng chẵn (2, 4, 6...), cả đội +15 nộ.' },
+  phich:    { ten: 'Nóng Cả Ngày', mo: 'Còn nó đứng, địch bị Bỏng mất 9% máu tối đa mỗi lượt thay vì 6%.' },
+  rom:      { ten: 'Được Nắng', mo: 'Từ vòng 4 trở đi, sát thương gây ra +25%.' },
+  voi:      { ten: 'Già Hoá Keo', mo: 'Kỹ năng mở đầu (ô 1) gây thêm 35% sát thương.' },
+  tivi:     { ten: 'Phim Dài Tập', mo: 'Địch mất lượt vì Tê hoặc Ngủ gật thì mất thêm 10% máu tối đa.' },
+  phoi:     { ten: 'Gió Lên Là Bay', mo: 'Vòng 1 và vòng 2 luôn được đi trước mọi con khác.' },
+};
+const netK = (id, evo) => evo === 2 && NET[id + '2'] ? id + '2' : id;
+const netOf = (id, evo) => NET[netK(id, evo)];
+
+// ---- Chữ mô tả ----
+const O_TEN = ['Mở đầu', 'Kỹ năng 2', 'Kỹ năng 3', 'Chiêu cuối'];
+const lc = s => /^(Công|Phép|Giáp|Kháng|Tốc)/.test(s) ? s : s[0].toLowerCase() + s.slice(1);
+const aiTo = d => ({ e: d.lan ? `1 địch tự chọn, đánh ${d.lan} nhát` : '1 địch tự chọn', E: 'cả 3 địch', 2: '2 địch ngẫu nhiên khác nhau', a: '1 đồng đội tự chọn (chọn mình cũng được)', A: 'cả đội', s: 'bản thân' }[d.to] || `địch ngẫu nhiên, đánh ${d.to[1]} nhát, có thể trùng một con`);
+const fxMo = (f, n) => `${FX[f].ten} ${n} lượt (${lc(FX[f].mo)})`;
+/* Mô tả đủ số, mỗi ý một dòng: [[nhãn, chữ]]. x: con đang xem { atk, mag, nt } để tính luôn ra con số */
+function dongKN(k, el, o = 0, x) {
+  const d = KN[k], L = [], ai = d.to === 'a' ? 'đồng đội đó' : d.to === 'A' ? 'mỗi đồng đội' : 'bản thân', cs = d.k === 'c' ? 'Công' : 'Phép';
+  L.push(['Mục tiêu', aiTo(d) + '.']);
+  if (d.suc) {
+    const A = x ? d.k === 'c' ? x.atk : x.mag : 0;
+    L.push(['Sát thương', `${d.suc}% ${cs}${d.lan || d.to[0] === 'r' ? ' mỗi nhát' : ''}${A ? ` (${cs} ${A}, gốc ${Math.round(A * d.suc / 100)})` : ''}, trừ theo ${d.k === 'c' ? 'Giáp' : 'Kháng'} của địch. ${d.n ? 'Không tính hệ.' : 'Hệ ' + EL[el].ten + '.'}`]);
+    const t = []; if (d.chi) t.push(`Tỉ lệ chí mạng +${d.chi}%.`); if (d.neu) t.push(`Địch đang ${FX[d.neu[0]].ten} thì sát thương +${d.neu[1]}%.`); if (d.ket) t.push(`Địch còn dưới 50% máu thì sát thương +${d.ket}%.`); if (d.xuyen) t.push(`Bỏ qua ${d.xuyen}% ${d.k === 'c' ? 'Giáp' : 'Kháng'}.`); if (d.pha) t.push('Phá hết khiên của địch trước khi đánh.'); if (d.tan) t.push('Xoá hết hiệu ứng tốt của địch.'); if (t.length) L.push(['Khi đánh', t.join(' ')]);
+  }
+  for (const [f, p, n] of d.gay || []) L.push(['Gây', `${p < 100 ? p + '% làm' : 'Chắc chắn làm'} địch trúng đòn bị ${fxMo(f, n)}.`]);
+  if (!d.suc) { const t = []; if (d.hoi) t.push(`Hồi ${d.hoi}% máu tối đa cho ${ai}.`); if (d.khien) t.push(`Khiên ${d.khien}% máu tối đa cho ${ai}.`); if (d.sach) t.push(`Gỡ hết hiệu ứng xấu của ${ai}.`); if (d.nhanh) t.push('Đồng đội đó được đi ngay sau lượt này.'); if (t.length) L.push(['Hỗ trợ', t.join(' ')]); for (const [f, n] of d.cho || []) L.push(['Cho', `${ai === 'bản thân' ? 'Bản thân' : ai === 'mỗi đồng đội' ? 'Cả đội' : 'Đồng đội đó'} nhận ${fxMo(f, n)}.`]); }
+  else { const t = []; if (d.hut) t.push(`Hồi cho mình ${d.hut}% số máu địch vừa mất.`); if (d.hoiM) t.push(`Hồi cho mình ${d.hoiM}% máu tối đa.`); if (d.hoiY) t.push(`Đồng đội ít máu nhất hồi ${d.hoiY}% máu tối đa.`); if (d.khien) t.push(`Nhận khiên ${d.khien}% máu tối đa.`); if (d.day) t.push('Đẩy địch trúng đòn xuống đi cuối vòng; con nào đã đi rồi thì vòng sau đi cuối.'); if (t.length) L.push(['Kèm theo', t.join(' ')]); }
+  for (const [f, n] of d.tu || []) L.push(['Tự nhận', fxMo(f, n) + '.']);
+  const t = []; if (d.no) t.push(`${d.to === 'a' ? 'Đồng đội đó' : 'Cả đội'} +${d.no} nộ.`); if (d.noM) t.push(`Bản thân +${d.noM} nộ.`); if (d.cuop) t.push(`Lấy ${d.cuop} nộ của địch trúng đòn cho mình.`); if (t.length) L.push(['Nộ', t.join(' ')]);
+  L.push(['Cách dùng', d.ult ? `Cần đủ ${x && x.nt === 'muc2' ? 75 : 100} nộ, dùng xong nộ về 0${d.noM ? ' rồi mới cộng' : ''}. Không phải chờ hồi.` : `${d.cd ? `Dùng xong phải chờ ${d.cd} lượt của nó mới dùng lại được. ` : 'Lượt nào cũng dùng được. '}Mỗi lần dùng được +${NO_DUNG} nộ.${o && KN_MO[o] > 1 ? ` Mở khi đạt cấp ${KN_MO[o]}.` : ''}`]);
+  return L;
+}
+const moTa = (k, el, o, x) => dongKN(k, el, o, x).map(l => l[0] + ': ' + l[1]).join(' ');
+// bản rút gọn cho ô bấm: [biểu tượng, chữ, chữ ngắn hơn khi ô hẹp]
+function ganKN(k) {
+  const d = KN[k], L = [], ai = { e: '1 địch', E: 'cả 3 địch', 2: '2 địch', a: '1 bạn', A: 'cả đội', s: 'mình' }[d.to] || d.to[1] + ' nhát';
+  if (d.suc) L.push([d.k === 'c' ? 'cong' : 'phep', d.suc + '%' + (d.lan ? ' ×' + d.lan : '') + ' ' + ai, d.suc + '%' + (d.lan ? ' ×' + d.lan : '') + ' ' + (d.to === 'E' ? 'cả 3' : ai)]);
+  if (d.hoi) L.push(['tim', 'Hồi ' + d.hoi + '% ' + ai]); if (d.khien) L.push(['khien', 'Khiên ' + d.khien + '% ' + (d.suc ? 'mình' : ai), 'Khiên ' + d.khien + '%']);
+  for (const [f, p, n] of d.gay || []) L.push([FXI[f], (p < 100 ? p + '% ' : '') + FX[f].ten + ' ' + n + ' lượt', (p < 100 ? p + '% ' : '') + FX[f].ten]); for (const [f, n] of [...d.cho || [], ...d.tu || []]) L.push([FXI[f], FX[f].ten + ' ' + n + ' lượt', FX[f].ten]);
+  if (d.cuop) L.push(['no', 'Lấy ' + d.cuop + ' nộ']); if (d.hut) L.push(['tim', 'Hút ' + d.hut + '%']); if (d.neu) L.push([FXI[d.neu[0]], FX[d.neu[0]].ten + ': +' + d.neu[1] + '%']); if (d.ket) L.push(['sao', 'Dưới nửa máu +' + d.ket + '%', 'Kết liễu +' + d.ket + '%']); if (d.xuyen) L.push(['quatnguoc', 'Bỏ qua ' + d.xuyen + '% thủ', 'Xuyên ' + d.xuyen + '%']);
+  if (d.pha) L.push(['quatnguoc', 'Phá khiên']); if (d.day) L.push(['gio', 'Đẩy lượt']); if (d.nhanh) L.push(['keomo', 'Cho đi ngay']); if (d.sach) L.push(['nuocmat', 'Gỡ hiệu ứng xấu', 'Gỡ xấu']); if (d.chi) L.push(['sao', 'Chí mạng +' + d.chi + '%']); if (d.hoiM) L.push(['tim', 'Tự hồi ' + d.hoiM + '%']); if (d.hoiY) L.push(['tim', 'Bạn yếu hồi ' + d.hoiY + '%', 'Bạn hồi ' + d.hoiY + '%']); if (d.no) L.push(['no', (d.to === 'a' ? 'Bạn đó' : 'Đội') + ' +' + d.no + ' nộ']); if (d.noM) L.push(['no', '+' + d.noM + ' nộ']);
+  return L;
+}

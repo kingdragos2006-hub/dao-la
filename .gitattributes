@@ -1,0 +1,7 @@
+* text=auto eol=lf
+*.woff2 binary
+*.ttf binary
+*.png binary
+dao-la/3d/** -diff
+dao-la-3d/luoi/** -diff
+dao-la-3d/lib/** -diff

@@ -1,0 +1,84 @@
+// ===== Đợt ba: nhánh tiến hoá thứ hai, thú câu đố, đảo đêm =====
+Object.assign(FX, {});
+const NHANH = {
+  cualo:   { ten: 'Cua Bánh Mì', st: [8, -6, 0, 4, 8, 0], ult: 'ralo', vai: ['Dồn một đòn thật đau', 'Vừa đánh vừa nuôi đội'], ta: 'Bỏ nung gốm, chuyển sang nướng bánh. Sáu giờ sáng cả bãi thơm mùi bơ.' },
+  culi:    { ten: 'Culi Khói', st: [-2, 0, 2, 0, 4, 6], ult: 'khoimu', vai: ['Đốt cả đám địch', 'Che mắt địch, khó trúng đòn'], ta: 'Than tàn thì thành khói. Vẫn chậm, nhưng giờ chẳng ai nhìn thấy nó chậm.' },
+  nieu:    { ten: 'Niêu Cháy', st: [4, 0, 14, 4, -2, -4], ult: 'gionrum', vai: ['Nuôi cả đội', 'Đánh đau, chạm vào là bỏng'], ta: 'Quên tắt bếp có một lần mà nổi tiếng luôn. Miếng cháy là miếng ngon nhất.' },
+  den:     { ten: 'Đèn Phố', st: [6, 0, -8, 4, 6, 4], ult: 'lenden', vai: ['Đốt nhiều đòn liên tiếp', 'Hồi máu và bơm nộ cho đội'], ta: 'Rủ thêm hai đứa em ra treo đầu ngõ. Có nó là cả phố khỏi lạc đường.' },
+  thoiloi: { ten: 'Thòi Lưới', st: [2, 8, 0, 4, 2, 2], ult: 'quangluoi', vai: ['Tạt ướt cả đám địch', 'Kìm chân rồi mới đánh'], ta: 'Bị mắc lưới một lần, từ đó đi đâu cũng vác lưới theo để mắc người khác.' },
+  ngheo:   { ten: 'Trâu Cày', st: [0, 20, 0, 2, 0, 6], ult: 'cayruong', vai: ['Đứng chắn, sống dai', 'Càng đau càng húc mạnh'], ta: 'Đi trước, cái cày theo sau. Xong ruộng nhà thì cày hộ ruộng người ta.' },
+  thung:   { ten: 'Ghe Chợ Nổi', st: [2, -4, 0, 0, 6, 10], ult: 'chonoi', vai: ['Đỡ đòn rồi húc lại', 'Phát đồ cho cả đội'], ta: 'Bán gì thì treo cái đó lên cây sào. Hôm nay treo dứa, mai chưa biết.' },
+  muc:     { ten: 'Mực Một Nắng', st: [-4, 0, 0, -2, 0, 4], ult: 'nuongmuc', vai: ['Kết liễu con yếu máu', 'Tung chiêu cuối liên tục'], ta: 'Phơi đúng một nắng, thiếu thì ươn, thừa thì dai. Nó canh giờ kỹ lắm.' },
+  mang:    { ten: 'Cây Nêu', st: [-2, 0, 8, 0, 0, 8], ult: 'dungneu', vai: ['Che chắn và hồi máu', 'Phạt con dính hiệu ứng xấu'], ta: 'Đứng giữa sân từ hai ba tháng Chạp. Chuông khánh kêu là xui xẻo tự tránh đường.' },
+  chung:   { ten: 'Anh Tét', st: [-4, 0, 0, -4, -4, 10], ult: 'catkhoanh', vai: ['Lì đòn, tiếp sức cả đội', 'Lăn nhanh, hạ xong đi tiếp'], ta: 'Bà con phương Nam của Bé Chưng. Tròn nên lăn được, lăn được nên tới trước.' },
+  chuoi:   { ten: 'Kem Chuối', st: [8, 8, 0, 4, 4, -2], ult: 'tebuot', vai: ['Đánh dồn và hút máu', 'Làm cả đám địch chậm lại'], ta: 'Ngủ quên trong ngăn đá một đêm, dậy thấy mình dính đầy lạc rang và nước cốt dừa.' },
+  trau:    { ten: 'Cụ Trầu', st: [0, 0, 6, 2, 0, -4], ult: 'quettrau', vai: ['Nuôi đội, gỡ hiệu ứng xấu', 'Đánh cay mắt và hút máu'], ta: 'Răng đen nhánh, chuyện gì cũng biết. Hỏi một câu là ngồi nghe hết buổi.' },
+  vere:    { ten: 'Ve Kẹo Kéo', st: [8, 0, 0, 4, 4, -4], ult: 'hatkhuya', vai: ['Giật đau một con', 'Quấy cho cả đám địch yếu đi'], ta: 'Sắm cái loa kéo, đi hát dạo khắp đảo. Hàng xóm góp tiền xin nó nghỉ.' },
+  de:      { ten: 'Dê Bịt Mắt', st: [4, 5, 0, 0, 0, -2], ult: 'batduoc', vai: ['Hai đòn sét, hay làm tê', 'Đánh bừa mà trúng nhiều'], ta: 'Chơi bịt mắt với tụi trẻ rồi quên cởi khăn. Húc đâu cũng kêu bắt được rồi.' },
+  loa:     { ten: 'Loa Rao Đêm', st: [6, 0, -2, 2, 2, -2], ult: 'banhkhuc', vai: ['Đánh cả đám, hay làm tê', 'Hồi máu, moi nộ của địch'], ta: 'Mười giờ đêm vẫn rao. Nghe thì đói, chạy ra tới cửa thì nó đi mất rồi.' },
+  coc:     { ten: 'Cóc Cầu Mưa', st: [4, -4, 0, 2, 4, 4], ult: 'muatrut', vai: ['Kiện một con tới cùng', 'Tạt ướt rồi giật cả đám'], ta: 'Che lá khoai ngồi nghiến răng. Trời nghe quen, chưa kịp gọi đã mưa.' },
+  nghe:    { ten: 'Nghê Men Lam', st: [-6, 12, 0, -2, 14, 6], ult: 'menran', vai: ['Giữ cửa cho cả đội', 'Đánh đau, chịu phép giỏi'], ta: 'Vào lò thêm lần nữa, ra thành đồ quý. Từ đó đi đứng nhẹ hẳn, sợ mẻ.' },
+  rua:     { ten: 'Rùa Cõng Tháp', st: [2, -6, 0, 6, 6, -8], ult: 'congthap', vai: ['Tiếp lửa cho đội đánh', 'Bức tường của cả đội'], ta: 'Ngủ giữa hồ lâu quá, dậy thấy trên lưng có cái tháp. Thôi cõng luôn.' },
+  heo:     { ten: 'Heo Dán Keo', st: [-2, 4, 0, -4, -4, 4], ult: 'xuban', vai: ['Để dành rồi đập một lần', 'Bắn nhiều đòn, đau là ra nộ'], ta: 'Bị đập hồi cuối năm, tự dán lại bằng băng keo. Từ đó nói gì cũng sặc ra xu.' },
+  coi:     { ten: 'Cối Giã Gạo', st: [0, 4, 0, 4, 6, 2], ult: 'giatoi', vai: ['Bám một con mà nghiền', 'Lì, không gì làm nó khựng'], ta: 'Hai cái chày thay nhau giã. Cãi nhau với nó thì mệt, nó cãi tới sáng.' },
+  dieu:    { ten: 'Diều Giấy Vở', st: [-2, 0, 0, 0, 4, 12], ult: 'phonggiay', vai: ['Thổi dạt cả đám địch', 'Lượn né, phóng đau một con'], ta: 'Gấp từ trang vở bị điểm kém. Bay cao tới mức cô giáo cũng khen.' },
+  co:      { ten: 'Cò Gánh Gạo', st: [10, -4, 0, 4, 4, 0], ult: 'ganhgao', vai: ['Đánh nhanh, chí mạng cao', 'Vừa đánh vừa chăm đội'], ta: 'Lặn lội bờ sông từ mờ sáng. Hai đầu gánh lúc nào cũng cân nhau.' },
+  mocau:   { ten: 'Mo Áo Tơi', st: [4, 0, -4, 8, 6, -8], ult: 'chemua', vai: ['Quạt cả đám, xoay kỹ năng nhanh', 'Đứng chắn cho cả đội'], ta: 'Khâu thêm mấy lớp lá cọ là thành áo tơi. Mưa bão cỡ nào cũng đứng ngoài đồng.' },
+  lac:     { ten: 'Lạc Rang', st: [4, 2, 0, 4, 0, -4], ult: 'rangno', vai: ['Dẫn cả đội đánh mạnh', 'Càng đau càng nổ to'], ta: 'Có người nghe chữ lạc rồi hiểu nhầm. Nó cũng nhầm theo, giờ mặn và giòn.' },
+};
+for (const id in NHANH) { const s = SPECIES[id], n = NHANH[id]; s.ten[2] = n.ten; s.ult2 = n.ult; s.ta2 = n.ta; s.vai = n.vai; s.st2 = s.st.map((v, i) => v * (1 + n.st[i] / 100)); }
+
+// Thú trong câu đố: chỉ có một dạng, sinh ra đã đủ lớn. Giải được câu đố thì được gặp
+RAR[4] = { ten: 'Câu Đố', c: '#5b3f8c', bat: 0, hp: 0 };
+Object.assign(SPECIES, {
+  gieng: { ten: ['Giếng Làng', 'Giếng Làng', 'Giếng Làng'], el: 'nuoc', rar: 4, mot: 1, st: [378, 40, 65, 62, 62, 36], bo: ['thagau', 'gautrong', 'tiengvong'], ult: 'vottrang', vai: ['Hồi máu, bơm nộ cho cả đội'], ta: 'Miệng lúc nào cũng há mà không nói câu nào. Đêm rằm giữ hộ cả làng mặt trăng.' },
+  phich: { ten: ['Phích Hoa', 'Phích Hoa', 'Phích Hoa'], el: 'lua', rar: 4, mot: 1, st: [302, 42, 70, 54, 56, 52], bo: ['batnut', 'rotnuoc', 'giunhiet'], ult: 'soiuc', vai: ['Làm cả đám địch bỏng nặng hơn'], ta: 'Ngoài thì hoa lá, trong thì sôi sùng sục. Ba ngày sau rót ra vẫn còn nóng.' },
+  rom:   { ten: ['Cây Rơm', 'Cây Rơm', 'Cây Rơm'], el: 'co', rar: 4, mot: 1, st: [356, 70, 40, 60, 54, 40], bo: ['rutrom', 'ramrom', 'trumrom'], ult: 'ngarom', vai: ['Trận càng dài càng mạnh'], ta: 'Đội cái nồi thủng ngồi góc sân. Gà vào ngủ nhờ, trẻ con vào trốn tìm, ai nó cũng giấu.' },
+  voi:   { ten: ['Ông Bình Vôi', 'Ông Bình Vôi', 'Ông Bình Vôi'], el: 'dat', rar: 4, mot: 1, st: [366, 40, 70, 68, 62, 34], bo: ['gonap', 'voianda', 'mimmieng'], ult: 'dovoi', vai: ['Đòn mở đầu mà vẫn đau'], ta: 'Càng nhiều tuổi miệng càng bé lại. Hỏi xin tí vôi cũng phải ngồi nói chuyện nửa buổi.' },
+  tivi:  { ten: ['Tivi Lồi', 'Tivi Lồi', 'Tivi Lồi'], el: 'dien', rar: 4, mot: 1, st: [300, 38, 70, 50, 58, 60], bo: ['votivi', 'nhieuhat', 'anten'], ult: 'dutsong', vai: ['Làm địch mất lượt'], ta: 'Cả xóm từng ngồi trước mặt nó. Muốn nét thì xoay ăng ten, muốn nữa thì vỗ một cái.' },
+  phoi:  { ten: ['Dây Phơi', 'Dây Phơi', 'Dây Phơi'], el: 'gio', rar: 4, mot: 1, st: [292, 72, 42, 48, 52, 74], bo: ['kepphoi', 'tayao', 'giatkep'], ult: 'bayday', vai: ['Ra tay trước, đánh nhiều nhát'], ta: 'Cái áo kẻ sọc bỏ quên trên dây từ hè trước. Gió lên là múa, gió tắt là ngủ.' },
+});
+SP_IDS.push('gieng', 'phich', 'rom', 'voi', 'tivi', 'phoi');
+const DO_IDS = SP_IDS.filter(i => SPECIES[i].mot);
+// Câu đố tự đặt. xet: xem nhật ký một trận thắng (tk) để biết đã giải chưa
+const CAU_DO = {
+  gieng: { manh: 1.36, hpm: 2.55, do: 'Miệng tròn mà chẳng nói năng, ngày soi mây trắng, đêm rằm ngậm trăng.', goi: 'Nó thích lúc nào cũng đầy tới miệng. Thắng một trận khi có ít nhất 2 con trong đội đang đầy 100 nộ.', xet: t => t.day >= 2 },
+  phich: { manh: 1.16, hpm: 3.0, do: 'Áo thì in cả vườn hoa, bụng thì sôi mãi mà da vẫn lành.', goi: 'Nó mê hơi nóng. Trong một trận thắng, hạ ít nhất 2 địch lúc chúng đang Bỏng.', xet: t => t.koBong >= 2 },
+  rom:   { manh: 1.02, hpm: 2.8, do: 'Nắng càng to nó càng vui, chân không mà đội nồi ngồi giữa sân.', goi: 'Nó đợi tới lúc nắng gắt nhất. Thắng một trận kéo dài tới vòng 10 trở đi.', xet: t => t.vong >= HOT_ROUND },
+  voi:   { manh: 0.96, hpm: 2.75, do: 'Tuổi cao thì miệng nhỏ dần, cho ai một chút, tiếc thân nửa ngày.', goi: 'Nó keo lắm. Thắng một trận mà cả đội không tung chiêu cuối lần nào.', xet: t => !t.cuoi },
+  tivi:  { manh: 1.16, hpm: 3.1, do: 'Không chân mà kể chuyện xa, hễ mà nhiễu hạt, vỗ ra vài lần.', goi: 'Nó hay đứng hình. Trong một trận thắng, làm địch mất lượt vì Tê ít nhất 2 lần.', xet: t => t.te >= 2 },
+  phoi:  { manh: 1.08, hpm: 2.9, do: 'Có tay mà chẳng có người, gió lên thì múa, gió ngồi thì treo.', goi: 'Nó thích nhanh gọn. Thắng một trận trong 3 vòng đầu.', xet: t => t.vong <= 3 },
+};
+for (const [h, l] of Object.entries({ bep: ['phich'], ben: ['gieng'], dinh: ['gieng'], trua: ['rom', 'phoi'], vuon: ['rom', 'voi'], amy: ['tivi'], leo: ['phoi'], ngoai: ['phich', 'voi', 'tivi'] })) HOI[h].tv.push(...l);
+
+/* Đảo đêm: mỗi ải có một luật riêng, cấp đội bị ép về tran. foe: [thú, nhánh, hệ số máu]. vong: mốc của ấn thứ ba */
+const DEM = [
+  { luat: { ten: 'Hụt hơi', mo: 'Mọi nộ nhận được chỉ còn một nửa', it: 0.5, ic: 'no' }, day: 1.24, lv: 9, foe: [['mocau', 1], ['dieu', 1], ['loa', 2]] },
+  { luat: { ten: 'Đất khát', mo: 'Không ai hồi máu được', hoi: 0, ic: 'tim' }, day: 1.16, lv: 10, foe: [['cualo', 1], ['co', 1], ['thoiloi', 2]] },
+  { luat: { ten: 'Cổng khoá', mo: 'Đầu mỗi vòng một con địch được Chắn đòn, thay nhau', khoa: 1, ic: 'khoa' }, day: 1.07, lv: 10, foe: [['nghe', 1], ['coi', 2], ['chuoi', 1]] },
+  { luat: { ten: 'Nước dâng', mo: 'Đầu mỗi vòng ai cũng bị Ướt 2 lượt', uot: 1, ic: 'nuoc' }, lv: 11, foe: [['vere', 1], ['coc', 2, 1.3], ['thung', 1]] },
+  { luat: { ten: 'Lún chân', mo: 'Dùng kỹ năng 2, 3 hoặc chiêu cuối xong thì tự bị Chậm 2 lượt', lun: 1, ic: 'requan' }, day: 0.9, lv: 13, foe: [['ngheo', 2], ['coi', 1], ['heo', 2]] },
+  { luat: { ten: 'Trăng tròn', mo: 'Kỹ năng dùng Phép +35% sát thương, kỹ năng dùng Công −35%', k: 'p', ic: 'phep' }, day: 0.86, lv: 14, foe: [['trau', 1], ['muc', 1], ['culi', 2]] },
+  { luat: { ten: 'Đêm hội', mo: 'Kỹ năng mở đầu (ô 1) chỉ còn 35% sát thương', nau: 0.35, ic: 'net' }, day: 1.14, lv: 14, foe: [['nghe', 2], ['den', 2], ['lac', 1]] },
+  { luat: { ten: 'Gió ngược', mo: 'Mỗi vòng, con nào Tốc thấp hơn thì đi trước', nguoc: 1, ic: 'gio' }, day: 0.8, lv: 15, foe: [['rua', 1], ['ngheo', 1, 1.12], ['chung', 1]] },
+  { luat: { ten: 'Trăng khuyết', mo: 'Kỹ năng dùng Công +35% sát thương, kỹ năng dùng Phép −35%', k: 'c', ic: 'cong' }, day: 0.86, lv: 18, foe: [['de', 2], ['chung', 2], ['co', 1]] },
+  { luat: { ten: 'Cháy rừng', mo: 'Đầu mỗi vòng, con nào không phải hệ Lửa hay Nước đều bị Bỏng 1 lượt', chay: 1, ic: 'lua' }, lv: 19, foe: [['culi', 1], ['den', 1], ['nieu', 2]] },
+  { luat: { ten: 'Mây dày', mo: 'Kỹ năng 2 và 3 phải chờ hồi thêm 1 lượt', cham: 1, ic: 'la' }, lv: 19, foe: [['lac', 2], ['dieu', 2], ['mocau', 1]] },
+  { luat: { ten: 'Sét tìm người', mo: 'Đầu mỗi vòng, sét đánh con nhiều máu nhất mỗi bên, mất 14% máu tối đa', set: 14, ic: 'dien' }, day: 0.97, lv: 20, foe: [['loa', 1], ['coc', 1, 1.25], ['vere', 2]] },
+];
+const MEO_DEM = [
+  'Chiêu cuối tới rất trễ nên chọn con có kỹ năng 2 và 3 đánh đau. Địch có hai con Gió, con hệ Điện ở đây rất sáng.',
+  'Con chuyên hồi máu ở đây coi như ngồi chơi. Đánh nhanh, hoặc đỡ bằng khiên và Né.',
+  'Kỹ năng đánh cả 3 địch hoặc đánh ngẫu nhiên thì không bị chặn, đem con có nhiều kỹ năng loại đó.',
+  'Ai cũng Ướt nên kỹ năng hệ Điện đau thêm 30%, mà địch có hai con Điện. Con hệ Đất vừa chịu được vừa đánh lại rất đau.',
+  'Đòn mạnh là tự lún. Đánh bằng kỹ năng mở đầu, để đòn mạnh cho cú chốt. Địch nhiều Đất, con hệ Cỏ có lợi.',
+  'Đem con đánh Phép. Con nào Kháng cao thì đứng được lâu.',
+  'Kỹ năng mở đầu gần như bỏ, canh lượt hồi của kỹ năng 2 và 3. Đem con khắc đúng hệ của địch.',
+  'Con chậm lại đi trước: Rùa, Cụ Trầu, Mo Cau áo tơi. Làm địch Chậm ở đây là giúp nó.',
+  'Đem con đánh Công. Con nào Giáp cao thì đứng được lâu.',
+  'Con hệ Nước không cháy mà còn khắc Lửa, đem được mấy con thì đem.',
+  'Kỹ năng hồi lâu nên kỹ năng mở đầu và chiêu cuối gánh cả trận. Địch toàn Gió, con hệ Điện ăn điểm.',
+  'Sét tìm con nhiều máu nhất nên mở khiên sớm cho nó. Địch toàn Điện, con hệ Đất vừa lì vừa đánh đau.',
+];
+DEM.forEach((d, i) => { d.meo = MEO_DEM[i]; d.vong = STAGES[i].boss ? 7 : 5; d.tran = d.lv + 1; [d.dq, d.dc, d.dlv] = [[1, 2, 4], [2, 3, 6], [2, 6, 9]][STAGES[i].a]; }); // dq, dc: bậc và cấp đồ địch đeo; dlv: trần cấp đồ của mình
+const AN = ['Thắng trận', 'Không con nào gục', 'Thắng nhanh'];
