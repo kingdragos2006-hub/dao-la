@@ -1,0 +1,95 @@
+// ===== Thông báo cập nhật (tạm): sau mỗi bản cập nhật, thêm 1 mục mới lên đầu mảng CAP_NHAT =====
+// Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
+const CAP_NHAT = [
+  {
+    ma: '2026-12-25-am-thanh',
+    ngay: '25/12/2026',
+    ten: 'Âm thanh vang và rõ hơn',
+    ic: 'chuong',
+    muc: [
+      'Hiệu ứng đòn đánh, chiêu cuối, chí mạng, khắc hệ, hồi máu và nút bấm được làm lại nghe vang, có lực và rõ hơn trên loa điện thoại.',
+      'Nhạc nền giữ nguyên.',
+      'Từ giờ sau mỗi bản cập nhật, game sẽ tự hiện một tờ thông báo ngắn như thế này để bạn nắm ngay có gì mới.',
+    ],
+  },
+];
+
+// hiển thị tờ "Có gì mới" (dùng sheet sẵn có của game; sau này thống nhất lại giao diện cùng Claude)
+function moCapNhat(ban = CAP_NHAT[0], xemCu = 0) {
+  if (!ban) return;
+  const ds = xemCu ? CAP_NHAT : [ban];
+  const sc = { y: 0 };
+  const coCu = CAP_NHAT.length > 1;
+  const wMax = 520;
+  const tinhCao = w => {
+    const rw = w - 58;
+    let h = 48;
+    for (const b of ds) {
+      h += 30;
+      for (const s of b.muc) h += lines(s, rw, 14).length * 20 + 6;
+      h += 10;
+    }
+    return clamp(h + 68, 196, 360);
+  };
+  openModal(sheet(wMax, tinhCao, xemCu ? 'Nhật ký cập nhật' : 'Có gì mới', (x, y, w, h) => {
+    const top = y + 48, vh = h - 114, rw = w - 58;
+    const ve = () => {
+      let q = top + 2;
+      for (const b of ds) {
+        rr(x + 18, q, w - 36, 26, 9, '#fff6dd', GOLD, 2);
+        if (b.ic && typeof ICONS !== 'undefined' && ICONS[b.ic]) ico(G, b.ic, x + 24, q + 3, 20);
+        const tx0 = b.ic && typeof ICONS !== 'undefined' && ICONS[b.ic] ? x + 49 : x + 28;
+        tx(b.ten, tx0, q + 13, 14.5, RED, { f: 'd', max: w - 130 });
+        tx(b.ngay, x + w - 28, q + 13, 12.2, '#6b5750', { al: 'right', f: 'b' });
+        q += 34;
+        for (const s of b.muc) {
+          G.beginPath(); G.arc(x + 28, q + 8, 3.2, 0, 7); G.fillStyle = RED; G.fill();
+          const n = para(s, x + 40, q, rw, 14, INK, { lh: 20 });
+          q += n + 6;
+        }
+        q += 8;
+      }
+      return q - top;
+    };
+    const need = tinhCao(w) - 114;
+    if (need > vh + 2) {
+      scrollBox(sc, x + 6, top, w - 12, vh, sc.full || need + 16, () => { sc.full = ve(); });
+    } else {
+      ve();
+    }
+    if (coCu) {
+      const bw = (w - 50) / 2;
+      btn('cncu', x + 18, y + h - 56, bw, 44, xemCu ? 'Chỉ bản mới nhất' : 'Các bản trước', () => { closeModal(); moCapNhat(ban, xemCu ? 0 : 1); }, { size: 14.5, c: '#2b6a78' });
+      btn('cnok', x + 32 + bw, y + h - 56, bw, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd' });
+    } else {
+      btn('cnok', x + w / 2 - 115, y + h - 56, 230, 44, 'Đã hiểu', closeModal, { size: 16, f: 'd' });
+    }
+  }));
+}
+
+// kiểm tra và tự mở thông báo đúng 1 lần khi vào màn bản đồ chính (bỏ qua người mới tạo đội và tránh chồng lên tờ coGiMoi cũ)
+function kiemCapNhat(man, moiTao) {
+  const moi = CAP_NHAT[0];
+  if (!moi || !S || !S.tut || S.tut.cn === moi.ma) return;
+  if (moiTao) { S.tut.cn = moi.ma; commit(); return; }
+  setTimeout(() => {
+    if (scr === man && !trans && !modals.length && S && S.tut.cn !== moi.ma) {
+      S.tut.cn = moi.ma;
+      commit();
+      moCapNhat(moi);
+    }
+  }, 750);
+}
+
+// gắn vào MapScr mà không cần sửa map.js (giảm đụng mã với nhánh giao diện của Claude)
+{
+  const MapGoc = MapScr;
+  MapScr = class extends MapGoc {
+    constructor(sel, dem) {
+      // người mới (chưa thắng trận nào, chưa qua ải, chưa chơi trốn tìm) hoặc người đang xem tờ coGiMoi cũ (!v8) thì đánh dấu sẵn để không bật chồng 2 bảng
+      const moiTao = S && S.tut && ((!S.tut.v8) || (!S.tut.cn && !S.wins && !S.clear && !(S.bat && S.bat.v)));
+      super(sel, dem);
+      kiemCapNhat(this, moiTao);
+    }
+  };
+}

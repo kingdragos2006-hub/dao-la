@@ -47,6 +47,7 @@ Thêm một con thú vẫn phải chạm vài tệp của Claude, mỗi tệp m�
 ## Nhánh và gộp
 
 - `main` luôn ghép được và đạt hết bộ thử. Không đẩy thẳng lên `main`.
+- Mỗi PR có thay đổi người chơi thấy hoặc nghe được thì thêm 1 mục mới lên đầu mảng `CAP_NHAT` trong `dao-la/src/capnhat.js` (mã `ma` không trùng, ngày, tiêu đề, vài dòng ngắn). Phép thử `capnhat` kiểm khuôn và popup.
 - Antigravity làm trên nhánh `antigravity/<tên-con-thú>`, Claude trên nhánh `claude/<việc>`. Mỗi con thú một nhánh, một PR.
 - Trước khi bắt đầu và trước khi mở PR: `git fetch origin` rồi `git merge origin/main`, chạy lại `npm run thu`.
 - Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt.

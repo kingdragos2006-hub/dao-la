@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');const {createCanvas,Path2D,GlobalFonts}=require('@napi-rs/canvas');
 const S0=process.env.SRC?path.resolve(process.env.SRC)+'/':path.join(__dirname,'../src/'),F=path.join(__dirname,'../fonts/');
 GlobalFonts.registerFromPath(F+'DelaGothicOne-Regular.sub.ttf','Dela');GlobalFonts.registerFromPath(F+'BeVietnamPro-SemiBold.sub.ttf','Be Vi');GlobalFonts.registerFromPath(F+'BeVietnamPro-ExtraBold.sub.ttf','Be Vi');
-const FILES=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','art4','scenes','ui','save','cards','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','game'];
+const FILES=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','art4','scenes','ui','save','cards','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','capnhat','game'];
 // nhe: bút vẽ giả, chỉ giữ phép biến đổi và đo chữ (đo bằng bút thật, nhớ lại). Nhanh hơn cả chục lần, dùng cho các phép thử chỉ đọc chữ và bấm nút; không chụp ảnh được.
 // Chữ vẽ vào ảnh đệm được nhớ theo ảnh, lúc dán ảnh lên màn thì e.docAnh báo lại, nên nhãn vẽ sẵn trên thẻ cũng đọc được
 const THAT=createCanvas(4,4).getContext('2d'),DO=new Map();
@@ -44,7 +44,7 @@ function env({w=780,h=360,dpr=2,save=null,claude=null,seed=null,diu=0,nhe=0}={})
     tay(k,cx,cy,id){L[k]({clientX:X.ROT?w-cy:cx,clientY:X.ROT?cx:cy,pointerId:id,type:k,cancelable:true,preventDefault(){}})},
     async tapXY(x,y){e.ev('pointerdown',x,y);await e.tick(48);e.ev('pointerup',x,y);await e.tick(32)},
     // coi như đã xem mọi tờ báo cái mới và lời nhắc, để không bảng nào tự bung ra giữa phép thử. Tờ mới thêm sau này (v8, v9...) cũng nằm trong đây
-    daXem(S=X.S){for(let i=2;i<30;i++)S.tut['v'+i]=1;S.tut.tron=S.tut.ht=S.tut.da=1},
+    daXem(S=X.S){for(let i=2;i<30;i++)S.tut['v'+i]=1;S.tut.tron=S.tut.ht=S.tut.da=1;const cn=X._ev('typeof CAP_NHAT!=="undefined"&&CAP_NHAT[0]&&CAP_NHAT[0].ma');if(cn)S.tut.cn=cn},
     zone:id=>[...X.zones].reverse().find(z=>z.id===id),
     async tap(id){const z=e.zone(id);if(!z)throw new Error('khong thay nut '+id+' o man '+X.scr.name+' co: '+X.zones.map(z=>z.id).join(','));await e.tapXY(z.x+z.w/2,z.y+z.h/2);return true},
     // sang mục khác bằng nút tròn: bung hàng, chờ hàng mở hết, chạm mục. Đang ở mục đó rồi thì thôi. Màn con thì lùi ra trước
