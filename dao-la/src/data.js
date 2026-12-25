@@ -15,20 +15,20 @@ const elMul = (a, d) => !a ? 1 : beats(a) === d ? STRONG : beats(d) === a ? WEAK
 
 // Hiệu ứng
 const FX = {
-  bong:  { ten: 'Bỏng',   xau: 1, mo: 'Cuối lượt mất 6% máu tối đa' },
-  uot:   { ten: 'Ướt',    xau: 1, mo: 'Nhận thêm 30% sát thương hệ Điện, dập tắt Bỏng' },
-  te:    { ten: 'Tê',     xau: 1, mo: 'Mất lượt kế tiếp, sau đó 2 lượt không bị Tê hay Ngủ gật lại' },
-  ngu:   { ten: 'Ngủ gật', xau: 1, mo: 'Mất lượt cho tới khi tỉnh, bị đánh thì tỉnh ngay' },
-  cham:  { ten: 'Chậm',   xau: 1, mo: 'Tốc −35%' },
-  nut:   { ten: 'Nứt giáp', xau: 1, mo: 'Giáp và Kháng −30%' },
-  cay:   { ten: 'Cay mắt', xau: 1, mo: 'Sát thương gây ra −25%' },
-  nghen: { ten: 'Nghẹn',  xau: 1, mo: 'Không dùng được kỹ năng 2 và 3' },
-  hang:  { ten: 'Hăng',   mo: 'Sát thương gây ra +30%' },
-  nhanh: { ten: 'Lộng gió', mo: 'Tốc +30%' },
-  gong:  { ten: 'Chắn đòn', mo: 'Địch đánh 1 mục tiêu thì phải đánh con này trước' },
-  ne:    { ten: 'Né',     mo: 'Tránh hẳn 1 đòn kế tiếp' },
-  hoi:   { ten: 'Hồi',    mo: 'Cuối lượt hồi 8% máu tối đa' },
-  gai:   { ten: 'Dội đòn', mo: 'Ai đánh trúng thì chịu lại 30% sát thương đó' },
+  bong:  { ten: 'Bỏng',     xau: 1, mo: 'Cuối mỗi lượt mất 6% máu tối đa' },
+  uot:   { ten: 'Ướt',      xau: 1, mo: 'Dập tắt ngay Bỏng và nhận thêm 30% sát thương từ đòn hệ Điện' },
+  te:    { ten: 'Tê',       xau: 1, mo: 'Mất lượt kế tiếp; sau đó miễn Tê và Ngủ gật trong 2 lượt' },
+  ngu:   { ten: 'Ngủ gật',  xau: 1, mo: 'Mất lượt đến khi tự tỉnh, nhưng bị đánh trúng là tỉnh ngay' },
+  cham:  { ten: 'Chậm',     xau: 1, mo: 'Giảm 35% Tốc, dễ phải đi sau trong vòng' },
+  nut:   { ten: 'Nứt giáp', xau: 1, mo: 'Giảm 30% cả Giáp lẫn Kháng, khiến bị đánh đau hơn' },
+  cay:   { ten: 'Cay mắt',  xau: 1, mo: 'Giảm 25% sát thương cho mọi đòn đánh ra' },
+  nghen: { ten: 'Nghẹn',    xau: 1, mo: 'Tạm khoá kỹ năng 2 và 3 (chỉ dùng được đòn mở đầu và chiêu cuối)' },
+  hang:  { ten: 'Hăng',     mo: 'Tăng 30% sát thương cho mọi đòn đánh ra' },
+  nhanh: { ten: 'Lộng gió', mo: 'Tăng 30% Tốc, giúp dễ được đi trước trong vòng' },
+  gong:  { ten: 'Chắn đòn', mo: 'Hút mọi đòn đánh 1 mục tiêu của địch về phía mình (đòn đánh cả đội vẫn trúng như cũ)' },
+  ne:    { ten: 'Né',       mo: 'Tránh hoàn toàn 1 nhát đánh kế tiếp vào mình' },
+  hoi:   { ten: 'Hồi',      mo: 'Cuối mỗi lượt tự hồi 8% máu tối đa' },
+  gai:   { ten: 'Dội đòn',  mo: 'Phản lại 30% sát thương cho kẻ vừa đánh trúng mình' },
 };
 const tenThu = (id, evo) => SPECIES[id].ten[+evo || 0];
 
@@ -115,12 +115,12 @@ const LINE = {
 };
 // a: vùng bắt đầu rơi
 const SETS = {
-  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', h2: 'Gây thêm 8%', h3: '2 vòng đầu gây thêm 20%', a: 0 },
-  gom: { ten: 'Gốm Cổ', c: '#a86a3a', h2: 'Máu +10%', h3: 'Vào trận có khiên 18% máu', a: 0 },
-  bac: { ten: 'Gió Bấc', c: '#4fa79b', h2: 'Tốc +8%', h3: 'Chí mạng +15%', a: 0 },
-  luavan: { ten: 'Lụa Vân', c: '#c75f8f', h2: 'Giáp và Kháng +10%', h3: 'Cuối lượt hồi 4% máu', a: 1 },
-  suong: { ten: 'Sương Muối', c: '#6f8fc4', h2: 'Hiệu ứng xấu dễ dính hơn 15%', h3: 'Đánh con dính hiệu ứng xấu đau hơn 18%', a: 1 },
-  dong: { ten: 'Đồng Đen', c: '#5c6b4a', h2: 'Công và Phép +6%', h3: 'Hạ một con thì hồi 20% máu', a: 2 },
+  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', h2: 'Sát thương đánh ra +8%', h3: 'Trong 2 vòng đầu, sát thương đánh ra +20%', a: 0 },
+  gom: { ten: 'Gốm Cổ', c: '#a86a3a', h2: 'Máu tối đa +10%', h3: 'Vào trận có sẵn khiên bằng 18% máu tối đa', a: 0 },
+  bac: { ten: 'Gió Bấc', c: '#4fa79b', h2: 'Tốc +8%', h3: 'Tỉ lệ chí mạng +15%', a: 0 },
+  luavan: { ten: 'Lụa Vân', c: '#c75f8f', h2: 'Giáp và Kháng +10%', h3: 'Cuối mỗi lượt tự hồi 4% máu tối đa', a: 1 },
+  suong: { ten: 'Sương Muối', c: '#6f8fc4', h2: 'Tỉ lệ gây hiệu ứng xấu +15%', h3: 'Đánh địch đang dính hiệu ứng xấu đau thêm 18%', a: 1 },
+  dong: { ten: 'Đồng Đen', c: '#5c6b4a', h2: 'Công và Phép +6%', h3: 'Mỗi lần hạ gục một địch, hồi ngay 20% máu tối đa', a: 2 },
 };
 const QUAL = { 1: { ten: 'Thường', c: '#7d8a8c' }, 2: { ten: 'Tốt', c: '#2f7fb8' }, 3: { ten: 'Xịn', c: '#d99a12' }, 4: { ten: 'Gia Truyền', c: '#c8362c' } };
 // GEAR_CAP: cấp cao nhất; từ GEAR_DA trở đi cần đá mài; mỗi GEAR_MOC cấp thì thêm hoặc tăng một dòng phụ
@@ -150,7 +150,7 @@ const LA_GIA = 40; // giá một lá trắng
 // Cây Đa: leo không giới hạn, mỗi cành một trận, 5 cành có một chủ cành
 const DA_MO = 4; // mở sau khi qua 4 ải
 const LUAT = [
-  { ten: 'Trời hanh', mo: 'Đòn hệ Lửa đau hơn 25%', el: 'lua' }, { ten: 'Mưa ngâu', mo: 'Đòn hệ Nước đau hơn 25%', el: 'nuoc' }, { ten: 'Nắng to', mo: 'Đầu mỗi vòng ai cũng +10 nộ', nang: 10 },
-  { ten: 'Gió lùa', mo: 'Đòn hệ Gió đau hơn 25%', el: 'gio' }, { ten: 'Đất nứt', mo: 'Đòn hệ Đất đau hơn 25%', el: 'dat' }, { ten: 'Trời nồm', mo: 'Hồi máu chỉ còn một nửa', hoi: 0.5 },
-  { ten: 'Sấm rền', mo: 'Đòn hệ Điện đau hơn 25%', el: 'dien' }, { ten: 'Cây ra lá', mo: 'Đòn hệ Cỏ đau hơn 25%', el: 'co' },
+  { ten: 'Trời hanh', mo: 'Mọi đòn hệ Lửa đánh đau thêm 25%', el: 'lua' }, { ten: 'Mưa ngâu', mo: 'Mọi đòn hệ Nước đánh đau thêm 25%', el: 'nuoc' }, { ten: 'Nắng to', mo: 'Đầu mỗi vòng, mọi con hai bên đều +10 nộ', nang: 10 },
+  { ten: 'Gió lùa', mo: 'Mọi đòn hệ Gió đánh đau thêm 25%', el: 'gio' }, { ten: 'Đất nứt', mo: 'Mọi đòn hệ Đất đánh đau thêm 25%', el: 'dat' }, { ten: 'Trời nồm', mo: 'Mọi hiệu ứng hồi máu chỉ còn một nửa', hoi: 0.5 },
+  { ten: 'Sấm rền', mo: 'Mọi đòn hệ Điện đánh đau thêm 25%', el: 'dien' }, { ten: 'Cây ra lá', mo: 'Mọi đòn hệ Cỏ đánh đau thêm 25%', el: 'co' },
 ];

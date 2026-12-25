@@ -41,9 +41,9 @@ const hoiMo = (k, m) => HK[HOI[k].k](so(HOI[k].h[m - 1]));
 
 // Sức vùng: mỗi vùng một sức, mạnh theo số thú quê ở vùng đó đã có, và chỉ giúp con quê ở vùng đó. Con nào vào trận thì tự có sức của quê nó
 const VUNG = [
-  { ten: 'Sương Che Lối', ic: 'v_suong', moc: [4, 8, 12], h: [14, 22, 30], mo: v => '2 vòng đầu ăn đòn nhẹ hơn ' + so(v) + '%', ngan: v => '2 vòng đầu nhẹ đòn ' + so(v) + '%' },
-  { ten: 'Hơi Nước Mát', ic: 'v_nuoc', moc: [3, 6, 10], h: [6, 10, 13], mo: v => 'Vòng 3, 6, 9 hồi ' + so(v) + '% máu', ngan: v => 'Vòng 3, 6, 9 hồi ' + so(v) + '% máu' },
-  { ten: 'Sấm Gọi Tên', ic: 'v_sam', moc: [2, 5, 8], h: [5, 9, 13], mo: v => 'Vòng 2, 5, 8 gọi sét đánh con địch nhiều máu nhất, làm nó mất ' + so(v) + '% máu', ngan: v => 'Vòng 2, 5, 8 gọi sét ' + so(v) + '% máu' },
+  { ten: 'Sương Che Lối', ic: 'v_suong', moc: [4, 8, 12], h: [14, 22, 30], mo: v => 'Trong 2 vòng đầu, ăn đòn nhẹ hơn ' + so(v) + '%', ngan: v => '2 vòng đầu nhẹ đòn ' + so(v) + '%' },
+  { ten: 'Hơi Nước Mát', ic: 'v_nuoc', moc: [3, 6, 10], h: [6, 10, 13], mo: v => 'Đầu các vòng 3, 6, 9 tự hồi ' + so(v) + '% máu tối đa', ngan: v => 'Vòng 3, 6, 9 hồi ' + so(v) + '% máu' },
+  { ten: 'Sấm Gọi Tên', ic: 'v_sam', moc: [2, 5, 8], h: [5, 9, 13], mo: v => 'Đầu các vòng 2, 5, 8 gọi sét đánh địch nhiều máu nhất, mất ' + so(v) + '% máu', ngan: v => 'Vòng 2, 5, 8 gọi sét ' + so(v) + '% máu' },
 ];
 // quê của từng con: vùng đầu tiên nó chịu ra chơi; thú câu đố có quê riêng
 const QUE = { gieng: 1, voi: 1, phoi: 1, rom: 2, phich: 2, tivi: 2 };
@@ -68,11 +68,11 @@ const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich
 
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {
-  b_mo:    { ten: 'Mõ Cá Gỗ', nap: 'kn', du: 9, cach: 'Đội mình dùng một kỹ năng thì mõ kêu một tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
-  b_am:    { ten: 'Ấm Chè Đầu Đình', nap: 'trung', du: 10, cach: 'Đội mình bị đánh trúng một đòn thì ấm nóng thêm một chút', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
-  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', nap: 'khac', du: 5, cach: 'Đội mình đánh trúng một đòn khắc hệ thì đuốc bén thêm một nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
-  b_khanh: { ten: 'Khánh Đá', nap: 'vong', du: 3, cach: 'Cứ mỗi vòng khánh ngân một tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
-  b_kieu:  { ten: 'Kiệu Rước Làng', nap: 'guc', du: 2, cach: 'Có một con gục, bất kể bên nào, thì kiệu tiến thêm một đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
+  b_mo:    { ten: 'Mõ Cá Gỗ', nap: 'kn', du: 9, cach: 'Mỗi lần đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
+  b_am:    { ten: 'Ấm Chè Đầu Đình', nap: 'trung', du: 10, cach: 'Mỗi lần đồng đội bị địch đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
+  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', nap: 'khac', du: 5, cach: 'Mỗi lần đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
+  b_khanh: { ten: 'Khánh Đá', nap: 'vong', du: 3, cach: 'Cứ qua mỗi vòng đấu, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
+  b_kieu:  { ten: 'Kiệu Rước Làng', nap: 'guc', du: 2, cach: 'Mỗi khi có 1 con bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
 };
 const B_IDS = Object.keys(BAU);
 // chữ mô tả sinh thẳng từ số liệu nên không lệch với luật được

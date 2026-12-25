@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-25-mo-ta-ro-rang',
+    ngay: '25/12/2026',
+    ten: 'Mô tả kỹ năng và tính năng rõ ràng hơn',
+    ic: 'i_sach_',
+    muc: [
+      'Viết lại toàn bộ gần 200 mô tả kỹ năng và bị động của 30 thú: vẫn giữ nét dân dã gần gũi nhưng bỏ chữ vòng vo, nói rõ mục tiêu, con số và tác dụng hiệu ứng ngay trong câu.',
+      'Làm rõ giải thích hiệu ứng (Bỏng, Ướt, Tê, Nứt giáp, Chắn đòn...), bộ trang bị, bảo vật làng, sức vùng, luật Đảo Đêm và thời tiết Cây Đa.',
+      'Bổ sung giải thích chi tiết hơn cho bảng Cách chơi, Nghĩa của hình và chú thích khi giữ tay lên biểu tượng.',
+    ],
+  },
+  {
     ma: '2026-12-25-trang-thu-giua',
     ngay: '25/12/2026',
     ten: 'Trang thú: thú đứng giữa màn',
