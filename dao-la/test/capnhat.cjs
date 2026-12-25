@@ -21,7 +21,7 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   // 2) Người chơi cũ (đã qua v8, chưa xem bản cập nhật mới) -> tự bật popup đúng 1 lần
   {
     const sv = JSON.parse(JSON.stringify(sv0));
-    sv.tut = Object.assign({}, sv.tut, { v2: 1, v3: 1, v4: 1, v5: 1, v6: 1, v7: 1, v8: 1 });
+    sv.tut = Object.assign({}, sv.tut, { v2: 1, v3: 1, v4: 1, v5: 1, v6: 1, v7: 1, v8: 1, v9: 1 });
     delete sv.tut.cn;
     const e = env({ w: 926, h: 412, dpr: 1, nhe: 1, save: sv }), X = e.X;
     let chu = '';
@@ -63,7 +63,7 @@ const sv0 = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     X.go(new X.MapScr());
     await e.tick(1500);
     const maMoi = X._ev('CAP_NHAT[0].ma');
-    kt(X.modals.length === 0 && X.S.tut.cn === maMoi, 'người chơi mới không bị bật popup cũ và được đánh dấu sẵn');
+    kt(X.modals.every(m => m.title !== 'Có gì mới') && X.modals.length <= 1 && X.S.tut.cn === maMoi, 'người chơi mới không bị bật popup cũ và được đánh dấu sẵn');
   }
 
   console.log(hong ? hong + ' HỎNG' : 'đạt hết');

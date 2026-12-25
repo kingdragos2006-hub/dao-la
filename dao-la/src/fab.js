@@ -3,7 +3,7 @@ const RAIL = 0, FAB = 58; // FAB: cạnh của nút. Màn nào gọi khung() th�
 const oFab = () => ({ x: W - 8 - FAB, y: H - 8 - FAB, z: FAB });
 // cur: mục của màn đang vẽ. mo: đang mở. k: dải đã bung tới đâu, 0 tới 1. t: lúc bấm gần nhất. man: màn của lần vẽ trước
 const fab = { cur: null, mo: 0, k: 0, t: -1e4, man: null };
-const MUC = [['map', 'Đảo', 'dat', () => new MapScr()], ['bat', 'Trốn Tìm', 'tron', () => new BatScr()], ['da', 'Cây Đa', 'thap', () => new DaScr()], ['thu', 'Thú', 'sao', () => new ThuScr()], ['duyen', 'Duyên', 'duyen', () => new DuyenScr()], ['do', 'Đồ', 'ao', () => new DoScr()], ['st', 'Cài đặt', 'guong', null]];
+const MUC = [['map', 'Đảo', 'dat_', () => new MapScr()], ['bat', 'Trốn Tìm', 'tron', () => new BatScr()], ['da', 'Cây Đa', 'da', () => new DaScr()], ['thu', 'Thú', 'thu', () => new ThuScr()], ['duyen', 'Duyên', 'duyen', () => new DuyenScr()], ['do', 'Đồ', 'do', () => new DoScr()], ['st', 'Cài đặt', 'st', null]];
 // mục nào đang có việc: chỉ dùng thông tin sẵn có
 const mucCham = k => k === 'thu' ? Object.keys(S.own).some(id => canEvo(S, id)) || DO_IDS.some(id => S.cd[id] === 1) : k === 'da' ? S.clear >= DA_MO && !S.tut.da : k === 'bat' ? !S.bat.v : false;
 
@@ -47,7 +47,7 @@ function veFab(dt) {
     G.fillStyle = `rgba(8,18,24,${.5 * k})`; G.fillRect(0, 0, W, H);
     const n = MUC.length, cw = Math.min(Math.max(66, 48 / U), (x - 22) / n), w = z + (n * cw + 14) * k, X = x + z - w; rr(X, y + 4, w, z, z / 2, 'rgba(12,20,24,.45)');
     G.save(); G.beginPath(); G.roundRect(X, y, w, z, z / 2); G.fillStyle = PAPER; G.fill(); G.clip();
-    MUC.forEach((m, i) => { const [id, t, ic] = m, px = X + 12 + i * cw, on = id === fab.cur, dn = isP('nv' + id) ? 1.5 : 0; if (px > x) return; if (on) rr(px + 1, y + 5, cw - 2, z - 10, 15, RED, INK, 2.5); ico(G, ic, px + cw / 2 - 14.5, y + 7 + dn, 29, '#e6c497'); tx(t, px + cw / 2, y + z - 14 + dn, 12.5, on ? '#fff' : INK, { al: 'center', max: cw - 5 }); if (!on && coCham(id)) cham(px + cw - 15, y + 13, 5.5); if (fab.mo && fab.k === 1) zone('nv' + id, px, y - 6, cw, z + 14, () => doiMuc(m)); });
+    MUC.forEach((m, i) => { const [id, t, ic] = m, px = X + 12 + i * cw, on = id === fab.cur, dn = isP('nv' + id) ? 1.5 : 0; if (px > x) return; if (on) rr(px + 1, y + 5, cw - 2, z - 10, 15, RED, INK, 2.5); const chu = nhanMoi('nv_' + id), zz = chu ? 29 : 38; ico(G, hinhBT(ic), px + cw / 2 - zz / 2, y + (chu ? 7 : (z - zz) / 2) + dn, zz); if (chu) tx(t, px + cw / 2, y + z - 14 + dn, 12.5, on ? '#fff' : INK, { al: 'center', max: cw - 5 }); if (!on && coCham(id)) cham(px + cw - 15, y + 13, 5.5); if (fab.mo && fab.k === 1) zone('nv' + id, px, y - 6, cw, z + 14, () => doiMuc(m), { ten: t, ic: hinhBT(ic) }); });
     G.restore(); rr(X, y, w, z, z / 2, null, INK, 3);
   }
   // nút: đóng là nón lá, mở là dấu đóng
@@ -57,6 +57,6 @@ function veFab(dt) {
   if (k > .5) { G.rotate((k - 1) * 1.57); G.lineCap = 'round'; G.beginPath(); G.moveTo(-9, -9); G.lineTo(9, 9); G.moveTo(9, -9); G.lineTo(-9, 9); G.strokeStyle = INK; G.lineWidth = 10; G.stroke(); G.strokeStyle = '#fff'; G.lineWidth = 5; G.stroke(); }
   else { G.rotate(k * 1.57); const q = z * 1.06; ico(G, 'non', -q / 2, -q / 2, q); ico(G, 'lanon', -16, -21, 32); }
   G.restore();
-  if (k < .1) { rr(cx - 23, y + z - 17 + d, 46, 18, 9, PAPER, INK, 2.5); tx('Menu', cx, y + z - 8 + d, 12.5, INK, { al: 'center' }); if (MUC.some(m => m[0] !== fab.cur && coCham(m[0]))) cham(cx + z / 2 - 8, y + 8 + d, 7); }
-  const c = Math.max(z + 12, 56 / U); zone('fab', W - c, H - c, c, c, () => { if (!fabVua()) moFab(!fab.mo); }, { snd: 0 });
+  if (k < .1) { if (nhanMoi('fab')) { rr(cx - 23, y + z - 17 + d, 46, 18, 9, PAPER, INK, 2.5); tx('Menu', cx, y + z - 8 + d, 12.5, INK, { al: 'center' }); } if (MUC.some(m => m[0] !== fab.cur && coCham(m[0]))) cham(cx + z / 2 - 8, y + 8 + d, 7); }
+  const c = Math.max(z + 12, 56 / U); zone('fab', W - c, H - c, c, c, () => { if (!fabVua()) moFab(!fab.mo); }, { snd: 0, ten: 'Menu', ic: 'non' });
 }

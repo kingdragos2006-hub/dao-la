@@ -22,6 +22,12 @@ Chủ kho muốn giao diện càng ít chữ càng tốt. Luật chung cho mọi
 | `nhanCap(x, y, cấp, cỡ)` | nhãn cấp |
 | `bhHK[k](v)`, `bhVung[i](v)`, `bhSuc(b)`, `bhKN(k)`, `bhHT(món)`, `bhDo(g)`, `bhBo[bộ]`, `bhGia({ xu, mai, ho, la })` | số liệu thành dòng hình |
 
-Trong dòng, `{khoá}` là một khoá của `BTG`, `{f_bong}` là hiệu ứng (tự nằm trong ô vuông đỏ hoặc xanh), hoặc thẳng tên hình trong `ICON`.
+| `nutTran(ds, x, y, h, cho)` | hàng nút góc trên của trận, xếp từ phải sang |
+| `veTin(t, f, y, vang)` | dòng tin dưới sân, `t` là chuỗi hình của `nkHinh()` |
+| `LOIH` | mọi lời nhắc trong trận viết bằng hình: `nhac`, `nhacTui`, `uoc`, `vong`, `fx` |
+
+Trong dòng, `{khoá}` là một khoá của `BTG`, `{f_bong}` là hiệu ứng (tự nằm trong ô vuông đỏ hoặc xanh), `{k_<kỹ năng>}` là hình kỹ năng, `{m0_<thú>_<dạng>}` và `{m1_...}` là mặt thú đội mình và phe địch, `{sang}` là mũi tên theo màu chữ, hoặc thẳng tên hình trong `ICON`.
+
+Nhật ký trận: máy đánh (`battle` trong lõi) vẫn ghi bằng câu chữ, `src/nk.js` đổi từng câu ra dòng hình lúc vẽ. Thêm kiểu câu mới vào nhật ký thì thêm một nhánh trong `nkHinh()`, câu nào chưa có nhánh thì hiện nguyên chữ. Cài đặt có công tắc "Hiện tên cạnh hình" (`S.opt.ten`). Thêm khoá vào `BTG` thì thêm luôn vào `NGHIA` trong `menu.js` để nó có mặt ở bảng "Nghĩa của hình".
 
 Soi mọi màn: `node test/moiman.cjs x7 /tmp/man '^40'` (cỡ `x7`, `day`, `pad`, `phone`; chữ cuối lọc tên ảnh). Ghép ảnh: `python3 test/ghepanh.py ra.png 2 1000 ảnh...`.
