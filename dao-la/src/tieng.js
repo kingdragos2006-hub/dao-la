@@ -88,8 +88,60 @@ const TIENG_LAM = taoTieng(DSP);
 // ---- phát tiếng trong game ----
 // lúc đòn chạm trong sân 3D, phần nghìn giây kể từ lúc ra chiêu, đo ở tốc độ thường. Chiêu mới chưa có ở đây thì lần đầu đoán, lần sau dùng số vừa đo
 const CHAM = Object.fromEntries('quetduoi:718 mo:701 modong:701 maicheo:518 kepthan:668 dapmai:534 thoidat:501 saicanh:401 upthung:735 cangdo:785 khacten:701 luonvong:701 trongdong:735 tiengsao:701 nghiengnon:668 lacthung:451 monaplo:1119 biado:751 baove:1152 matthuyen:1286 nungchay:1670 muathao:952 bangvang:1202 danchim:885 phonggiay:1169 ganhgao:1102 rangno:818 chonoi:1136 ralo:1202 thagau:601 gautrong:685 tiengvong:484 vottrang:1202 quaybun:484 chammuc:668 phongvay:401 xinchu:551 nhaytrieu:534 vaymuc:785 songbuom:1553 muabut:1169 quangluoi:1169 congthap:1085 nuongmuc:1470 batnut:585 rotnuoc:551 giunhiet:701 soiuc:1470 bemang:735 nemvo:518 lanvuong:534 requan:868 votron:401 buoclat:701 nhumam:1069 quatla:451 goila:685 luytre:1971 rungbuong:952 mobanh:1102 tebuot:1353 dungneu:1269 catkhoanh:1002 rutrom:518 ramrom:701 trumrom:551 ngarom:1169 rere:568 uimom:785 nhieusong:384 boong:785 ranhe:501 lanlongloc:551 samdau:1269 dapheo:2171 hatkhuya:1269 xuban:885 gonap:585 voianda:701 mimmieng:468 dovoi:1486 cangom:635 govung:852 luoidai:451 trungmat:635 phahoi:818 nghienrang:785 giamsan:1002 xoicom:969 trongtroi:918 giucua:2104 daynieu:1804 kientroi:1887 menran:1119 gionrum:1169 muatrut:1419 votivi:668 nhieuhat:384 anten:735 dutsong:1169 huccuon:534 aloalo:568 vachda:568 tiendien:451 napsung:367 namgio:701 setsung:1019 caphuong:1269 batduoc:885 banhkhuc:1102 xepgiay:668 nemtan:551 nghienhat:701 bongngua:518 vongkhoi:534 xayhai:568 thapnen:685 omthan:367 dethot:568 demram:1236 demruc:1486 xaytoiben:969 lenden:1102 khoimu:1269 giatoi:1069 kepphoi:534 tayao:568 giatkep:668 bayday:885 phephay:668 quetvoi:685 hucnhe:468 quatnguoc:568 caymoi:484 dambun:551 keomo:635 nuocmat:802 moitrau:601 chintrau:1152 canhphuong:1202 trauve:1119 chemua:1169 quettrau:1269 cayruong:1035'.split(' ').map(x => { const [k, v] = x.split(':'); return [k, +v]; }));
-// tiếng riêng của chiêu có vật thật: tên tiếng ky_... và những chiêu dùng nó, số đi kèm là to nhỏ. Chiêu mới muốn có thì thêm tên vào đây, không có cũng được
-const KY = {}; for (const [ten, l] of Object.entries({ lo: 'monaplo ralo govung.7 gonap.6', song: 'songbuom quangluoi.8 nuocmat.5 lacthung.6 matthuyen chonoi thagau.5 gautrong.6 vottrang', tre: 'luytre dungneu upthung.7 kepphoi.6', sam: 'samdau setsung.9 muatrut', da: 'giucua cayruong vachda.7 biado lanlongloc.8 xayhai.7 xaytoiben', loc: 'baove quatnguoc.7 chintrau giatkep.6', giay: 'phonggiay xepgiay.7 mobanh chammuc.5 xinchu.7 muabut', canh: 'saicanh canhphuong luonvong.8 danchim', vai: 'muathao chemua phephay.6 tayao.8 bayday', rom: 'goila.6 quatla.7 rungbuong keomo.6 rutrom.8 ramrom.8 trumrom ngarom', chieng: 'bangvang congthap demram tiengvong.6', chuong: 'lenden namgio.8 banhkhuc hatkhuya.7', soi: 'phahoi.7 daynieu nuongmuc.8 rotnuoc.8 soiuc', nhai: 'gionrum caymoi.7 moitrau.6 nghienrang.8 rangno.8', bang: 'tebuot', xu: 'tiendien boong dapheo xuban', trong: 'trongtroi kientroi trongdong', gia: 'nghienhat.7 giatoi', nhieu: 'nhieusong.8 votivi.8 nhieuhat dutsong anten.5 aloalo.5' })) for (const x of l.split(' ')) { const m = /^([a-z0-9]+?)(\.\d+)?$/.exec(x); KY[m[1]] = [ten, +(m[2] || 1)]; }
+// tiếng riêng của đủ 144 kỹ năng: tên tiếng ky_... (nằm ở gói ky.js và ky2.js) và những chiêu dùng nó, số đi kèm là to nhỏ
+const KY = {}; for (const [ten, l] of Object.entries({
+  // --- 19 tiếng thật cũ (gói ky.js) ---
+  lo: 'monaplo ralo nungchay demruc',
+  song: 'songbuom quangluoi.9 nuocmat.7 lacthung.85 matthuyen chonoi thagau.8 gautrong.85 vottrang',
+  tre: 'luytre dungneu upthung.9',
+  sam: 'samdau setsung.95 muatrut',
+  da: 'giucua cayruong vachda.85 biado xayhai.85 xaytoiben',
+  loc: 'baove quatnguoc.85 chintrau giatkep.8 thoidat.9',
+  giay: 'phonggiay xepgiay.85',
+  canh: 'saicanh canhphuong luonvong.9 danchim',
+  vai: 'muathao chemua phephay.8 tayao.9 bayday',
+  rom: 'goila.8 quatla.85 rungbuong keomo.8 rutrom.9 ramrom.9 trumrom ngarom mobanh',
+  chieng: 'bangvang congthap demram tiengvong.85',
+  chuong: 'lenden',
+  soi: 'phahoi.85 daynieu nuongmuc.9 rotnuoc.9 soiuc giunhiet.85',
+  nhai: 'gionrum caymoi.85 moitrau.8 nghienrang.9 rangno.9',
+  bang: 'tebuot',
+  xu: 'tiendien boong dapheo xuban',
+  trong: 'trongtroi kientroi trongdong',
+  gia: 'nghienhat.85 giatoi',
+  nhieu: 'nhieusong.9 votivi.9 nhieuhat dutsong anten.8',
+  // --- 28 tiếng thật CC0 mới (gói ky2.js) phủ kín 100% kỹ năng và sửa chỗ lạc quẻ ---
+  kep: 'kepthan.95 cangdo kepphoi.9',
+  bun: 'quaybun.95 dambun.9',
+  nhay: 'phongvay.95 nhaytrieu',
+  re: 'bemang.9 requan.95 buoclat.95',
+  mam: 'nhumam',
+  ve: 'rere.9 ranhe hatkhuya',
+  vung: 'govung.95 gonap.9 dapmai.95 mimmieng.9',
+  ran: 'cangom.95 menran',
+  gam: 'giamsan trungmat.95 dethot.95',
+  sao: 'tiengsao',
+  butve: 'quetduoi.9 chammuc.85 xinchu.9 muabut',
+  khoi: 'vongkhoi.95 khoimu nemtan.9 omthan.9',
+  huc: 'hucnhe.9 huccuon.95 trauve batduoc lanvuong.9',
+  nap: 'napsung',
+  mo: 'mo.95 modong.95 nghiengnon.85',
+  cat: 'catkhoanh',
+  duc: 'khacten',
+  xoi: 'xoicom.95 ganhgao',
+  ngua: 'bongngua',
+  diem: 'thapnen',
+  cheo: 'maicheo.95',
+  tet: 'vaymuc.95 quetvoi.9 quettrau voianda.95 dovoi',
+  truot: 'nemvo.9 votron',
+  loa: 'aloalo.95 caphuong',
+  rao: 'namgio banhkhuc',
+  luoi: 'luoidai',
+  heo: 'uimom.95 lanlongloc',
+  but: 'batnut',
+})) for (const x of l.split(' ')) { const m = /^([a-z0-9]+?)(\.\d+)?$/.exec(x); KY[m[1]] = [ten, +(m[2] || 1)]; }
+// những chiêu mà tiếng đặc trưng nên ngân rõ ngay từ nhịp ra chiêu / phát hiệu (sáo diều, nạp sừng, thắp nến, loa phường, ve kêu...)
+const KY_SOM = new Set('tiengsao napsung thapnen namgio banhkhuc aloalo caphuong rere ranhe hatkhuya trungmat nhumam dambun nghiengnon anten boong xoicom ganhgao ralo mobanh daynieu lenden chonoi vottrang moitrau canhphuong bangvang congthap giucua luytre upthung goila nuocmat gautrong keomo chemua trumrom giatkep trongdong nghienrang omthan giunhiet mimmieng'.split(' '));
 const TG = {
   cuoi: {}, roi: new WeakSet(), L: null, luot: {}, hoc: {}, bien: { tap: .02, dongy: 0, thuong: 0, tim: 0, len: 0, ghep: 0, luot: 0, thay: 0, up: 0, hoi: 0, bau: 0, qua: 0, duyen: 0, tot: 0, khien: .015, day: 0, xonghoa: 0, tienhoa: 0, dayno: 0, chieucuoi: 0 }, // L: chiêu đang diễn; bien: đổi cao thấp ngẫu nhiên bao nhiêu phần, 0 là giữ đúng giọng
   // phân tầng độ to (TiengThu.dep đã chuẩn hoá mẫu gốc theo nhóm nên bảng này chia tầng rõ: nút gọn < đòn thường < chí mạng/khắc hệ/vỡ khiên < chiêu cuối & thưởng)
@@ -106,7 +158,8 @@ const TG = {
     hoi: 1.24, hoi_to: 1.34, khien: 1.24, khien_to: 1.32, tot: 1.2, tot_to: 1.28, nhanh: 1.2, sach: 1.24,
     xau: 1.14, cham: 1.14, nutgiap: 1.24, cay: 1.16, nghen: 1.14, ngu: 1.12, dot: 1.22, uot: 1.2, te: 1.26,
     dayno: 1.28, guc: 1.32, day: 1.32, net: 1.24, luot: 1.2, vong: 1.28, qua: 1.26, bau: 1.34, chieucuoi: 1.34,
-    ky_trong: 1.14, ky_sam: 1.24, ky_gia: 1.16, ky_chieng: 1.28, ky_da: 1.2, ky_canh: 1.16, ky_soi: 1.16, ky_tre: 1.2, ky_loc: 1.2, ky_vai: 1.16, ky_song: 1.22, ky_chuong: 1.3, ky_lo: 1.22, ky_nhai: 1.14, ky_bang: 1.26, ky_rom: 1.16, ky_xu: 1.26, ky_giay: 1.14, ky_nhieu: 1.16,
+    ky_trong: 1.28, ky_sam: 1.34, ky_gia: 1.28, ky_chieng: 1.34, ky_da: 1.3, ky_canh: 1.26, ky_soi: 1.26, ky_tre: 1.28, ky_loc: 1.28, ky_vai: 1.26, ky_song: 1.3, ky_chuong: 1.34, ky_lo: 1.32, ky_nhai: 1.26, ky_bang: 1.34, ky_rom: 1.26, ky_xu: 1.32, ky_giay: 1.24, ky_nhieu: 1.26,
+    ky_kep: 1.32, ky_bun: 1.3, ky_nhay: 1.3, ky_re: 1.28, ky_mam: 1.32, ky_ve: 1.3, ky_vung: 1.34, ky_ran: 1.34, ky_gam: 1.36, ky_sao: 1.32, ky_butve: 1.28, ky_khoi: 1.28, ky_huc: 1.34, ky_nap: 1.32, ky_mo: 1.3, ky_cat: 1.34, ky_duc: 1.34, ky_xoi: 1.3, ky_ngua: 1.32, ky_diem: 1.3, ky_cheo: 1.32, ky_tet: 1.3, ky_truot: 1.34, ky_loa: 1.32, ky_rao: 1.32, ky_luoi: 1.34, ky_heo: 1.32, ky_but: 1.36,
   },
   // độ vang sân đình tách tầng mạnh: nút bấm gọn nhẹ (0.14-0.24), đòn thường vang rõ (0.48-0.56), đòn nặng/chí mạng/khắc hệ/vỡ khiên ngân rộng (0.8-0.95), chiêu cuối/hồi/thưởng/duyên/tiến hoá vang dài rực rỡ (0.98-1.15)
   VANG: {
@@ -115,7 +168,8 @@ const TG = {
     chi: .92, khac: .88, vokhien: .96, hoi: .84, hoi_to: 1.06, khien: .8, khien_to: 1.02, tot: .68, tot_to: .9, nhanh: .66, sach: .74,
     dayno: .86, guc: .82, day: .98, qua: .86, bau: 1.1, vong: 1.02, chieucuoi: 1.06,
     thuong: 1.04, ghep: 1.02, tim: .88, len: 1.04, duyen: 1.12, thay: .84, up: .84, nut: .72, xonghoa: 1.15, tienhoa: .92,
-    ky_chieng: 1.06, ky_chuong: 1.06, ky_trong: .84, ky_sam: 1.08, ky_song: .86, ky_bang: .9, ky_da: .76, ky_loc: .8,
+    ky_chieng: 1.08, ky_chuong: 1.08, ky_trong: .92, ky_sam: 1.1, ky_song: .9, ky_bang: .94, ky_da: .84, ky_loc: .86,
+    ky_sao: 1.04, ky_gam: .96, ky_vung: .9, ky_ran: .9, ky_duc: .92, ky_loa: .96, ky_rao: .98, ky_mam: .9, ky_xoi: .88, ky_diem: .88, ky_nap: .9, ky_ve: .84, ky_but: .82, ky_cheo: .86, ky_nhay: .84, ky_huc: .82, ky_cat: .8, ky_kep: .74, ky_luoi: .78, ky_truot: .82, ky_ngua: .8, ky_heo: .76, ky_bun: .76, ky_tet: .76, ky_khoi: .84, ky_re: .78, ky_mo: .74, ky_butve: .78,
   },
   muc(ten) { return this.MUC[ten] || (ten.startsWith('keu_') ? 1.18 : 1); },
   vang(ten) {
@@ -124,7 +178,7 @@ const TG = {
     if (/_to$/.test(ten)) return .84;
     if (ten.startsWith('trung_')) return .52;
     if (ten.startsWith('tu_')) return .42;
-    if (ten.startsWith('ky_')) return .68;
+    if (ten.startsWith('ky_')) return .78;
     if (ten.startsWith('keu_')) return .48;
     return .42;
   },
@@ -163,34 +217,54 @@ const TG = {
   f(ten, u, o = {}) { this.phat(ten, Object.assign(u ? { pan: this.ben(u) } : {}, o, o.tre ? { tre: o.tre / Math.max(1, TS) } : null)); },
   // bao lâu nữa thì đòn chạm, giây
   lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[e.c] || CHAM[e.c] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / Math.max(1, TS); },
-  // ra chiêu: lấy đà theo hệ, đà hết đúng lúc đòn chạm. Đòn công có thêm tiếng vút, chiêu đỡ đần thì là tiếng gom hơi
+  // ra chiêu: lấy đà theo hệ, đà hết đúng lúc đòn chạm. Chiêu phát hiệu/hỗ trợ/hiệu lệnh cho tiếng đặc trưng ngân sớm để nghe rõ tên chiêu ngay lúc tung
   ra(e) {
-    const d = KN[e.c], u = e.u, den = this.lucCham(e); this.L = { c: e.c, d, he: u.el, ky: KY[e.c], t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
+    const d = KN[e.c], u = e.u, den = this.lucCham(e), ky = KY[e.c]; this.L = { c: e.c, d, he: u.el, ky, t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
     if (d.ult) { Am.nho(.32, den, .016, .3); this.f('chieucuoi', null, { uu: 1, het: den, vang: 1.06 }); this.keu(u.id, { pan: this.ben(u), tre: .14, v: 1.12, het: den }); }
-    if (!d.suc) return this.f('tu_ho', u, { den }); const cong = d.k === 'c'; this.f('tu_' + u.el, u, { den, v: d.ult ? 1.25 : d.n ? .75 : cong ? .85 : 1.05 }); if (cong) this.f(d.ult ? 'vut_to' : 'vut', u, { pan: this.ben(u) * .35, den: den - .015 });
+    if (!d.suc) {
+      this.f('tu_ho', u, { den, v: ky ? .78 : 1 });
+      if (ky && KY_SOM.has(e.c)) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.06), tre: d.ult ? .12 : .04, uu: 1 }); }
+      return;
+    }
+    const cong = d.k === 'c'; this.f('tu_' + u.el, u, { den, v: d.ult ? 1.22 : d.n ? .74 : cong ? .82 : 1.0 });
+    if (cong) this.f(d.ult ? 'vut_to' : 'vut', u, { pan: this.ben(u) * .35, den: den - .015 });
+    if (ky && KY_SOM.has(e.c)) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.05), tre: Math.max(.02, den * .32), uu: !!d.ult }); }
   },
-  // kết quả đầu tiên của chiêu: ghi lại lúc chạm thật, rồi tiếng riêng của chiêu nếu có
-  dau(L, u) { if (!L || L.xong) return; L.xong = 1; if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * Math.max(1, TS); if (ms > 150 && ms < 3500) this.hoc[L.c] = ms; } if (L.ky) this.f('ky_' + L.ky[0], u, { v: L.ky[1] * (L.d.ult ? 1.15 : .98), tre: L.d.ult ? .1 : .035, uu: !!L.d.ult }); },
-  // đòn trúng: thường, nặng (chí mạng), chiêu cuối. Từ mục tiêu thứ hai trở đi nhỏ hơn và cao dần để đếm được mấy đòn
+  // kết quả đầu tiên của chiêu: ghi lại lúc chạm thật, rồi bật tiếng riêng của chiêu rõ nét ngay nhịp chạm (căn đúng mốc nếu mẫu có khúc lấy đà)
+  dau(L, u) {
+    if (!L || L.xong) return; L.xong = 1;
+    if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * Math.max(1, TS); if (ms > 150 && ms < 3500) this.hoc[L.c] = ms; }
+    if (L.ky && !L.daKy) {
+      L.daKy = 1;
+      const ten = 'ky_' + L.ky[0], tho = TiengThu.tho[ten], coMoc = tho && tho[1] > 0;
+      const o = { v: L.ky[1] * (L.d.ult ? 1.18 : 1.08), uu: 1 };
+      if (coMoc) o.den = 0; else o.tre = L.d.ult ? .022 : .006;
+      this.f(ten, u, o);
+    }
+  },
+  // đòn trúng: thường, nặng (chí mạng), chiêu cuối. Vừa giữ lực hệ + độ vang, vừa chừa khoảng thoáng cho tiếng riêng của chiêu bật rõ; đòn nhiều nhát cho tiếng riêng nảy nhịp theo
   trung(e) {
-    const L = this.L, n = L ? L.n++ : 0, v = e.v, d = L && L.d || {}, el = e.el || 'x', chan = !e.real && e.sh, cuoi = d.ult && !n && el !== 'x', k = (e.mul < 1 ? .72 : 1) * (n ? .76 : 1) * (chan ? .52 : 1), o = { den: 0, v: k, nhanh: (e.mul < 1 ? .87 : 1) * (1 + .045 * Math.min(4, n)) };
+    const L = this.L, n = L ? L.n++ : 0, v = e.v, d = L && L.d || {}, el = e.el || 'x', chan = !e.real && e.sh, cuoi = d.ult && !n && el !== 'x', coKy = !!(L && L.ky), k = (e.mul < 1 ? .72 : 1) * (n ? .76 : 1) * (chan ? .52 : 1), o = { den: 0, v: k * (coKy && !cuoi ? .88 : 1), nhanh: (e.mul < 1 ? .87 : 1) * (1 + .045 * Math.min(4, n)) };
     if (chan) this.f('do', v, { uu: 1, v: n ? .85 : 1.05 });
     if (cuoi) {
       Am.nho(.18, 1.35, .014, .36);
       this.f('cuoi_' + el, v, Object.assign({}, o, { uu: 1, pan: this.ben(v) * .28, vang: 1.1 }));
-      this.f('trung_' + el + '_to', v, Object.assign({}, o, { uu: 1, pan: -this.ben(v) * .36, tre: .03, v: k * .62, nhanh: .96, vang: .95 }));
+      this.f('trung_' + el + '_to', v, Object.assign({}, o, { uu: 1, pan: -this.ben(v) * .36, tre: .03, v: k * .58, nhanh: .96, vang: .95 }));
     } else {
       if (!n) Am.nho(e.big || e.crit || e.mul > 1 ? .36 : .68, e.big || e.crit || e.mul > 1 ? .48 : .2, .014, e.big ? .28 : .2);
       this.f('trung_' + el + (e.big ? '_to' : ''), v, Object.assign({}, o, { uu: e.big || e.crit }));
     }
     if (!chan) {
-      if (el === 'x' && L) this.f('trung_' + L.he, v, { den: 0, v: k * .56, pan: this.ben(v) * .65 });
-      if (d.k === 'c' || el === 'gio') this.f('dam', v, { den: 0, pan: this.ben(v) * .55, v: k * (d.k !== 'c' ? .35 : el === 'x' ? .88 : el === 'gio' ? .42 : el === 'co' ? .62 : .65) });
-      else if (!n) this.f('dam', v, { den: 0, pan: this.ben(v) * .5, v: k * (cuoi ? .58 : e.big ? .48 : .34), nhanh: .94 });
+      if (el === 'x' && L) this.f('trung_' + L.he, v, { den: 0, v: k * .52, pan: this.ben(v) * .65 });
+      if (d.k === 'c' || el === 'gio') this.f('dam', v, { den: 0, pan: this.ben(v) * .55, v: k * (d.k !== 'c' ? .36 : el === 'x' ? .88 : el === 'gio' ? .44 : el === 'co' ? .64 : .66) });
+      else if (!n) this.f('dam', v, { den: 0, pan: this.ben(v) * .5, v: k * (cuoi ? .58 : e.big ? .48 : .36), nhanh: .94 });
     }
     if (e.crit) this.f('chi', v, { tre: .012, uu: 1, pan: this.ben(v) * .58, v: n ? .88 : 1.15, vang: .94 });
     if (e.mul > 1 && !(L && L.da.khac)) { if (L) L.da.khac = 1; this.f('khac', v, { tre: .042, uu: 1, pan: -this.ben(v) * .28, v: 1.14, vang: .9 }); }
-    this.dau(L, v);
+    if (n === 0) this.dau(L, v);
+    else if (coKy && n <= 2 && (d.lan > 1 || d.to === '2' || /^r\d$/.test(d.to || ''))) {
+      this.f('ky_' + L.ky[0], v, { v: L.ky[1] * .76, nhanh: 1 + .055 * n, tre: .006 });
+    }
   },
   // hồi máu, khiên, trạng thái: mỗi thứ một lần cho cả chiêu, cả đội cùng được thì tiếng rộng hơn
   phu(ten, u, id) {

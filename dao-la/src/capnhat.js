@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-am-thanh-144-ky-nang',
+    ngay: '26/12/2026',
+    ten: 'Âm thanh kỹ năng chuẩn xác, vui nhộn, lực và vang',
+    ic: 'i_loa',
+    muc: [
+      'Bổ sung 28 nhóm tiếng thu thật miễn phí bản quyền (CC0) phủ kín 100% cả 144 kỹ năng: càng cua kẹp, quẫy bùn, sáo diều, ve kêu mùa hè, gõ vung gốm, men rạn, bật nút phích, trượt vỏ chuối, lưỡi cóc táp, đục đá khắc tên, vó ngựa, loa phường, heo đất ủi mõm...',
+      'Sửa các chỗ tiếng chưa khớp tên chiêu (loa phường, gõ vung/nắp, múa bút, ve hát...) và tách rõ nhịp ra chiêu với nhịp trúng đòn.',
+      'Giữ trọn lực đánh, độ vang sân đình và giữ nguyên nhạc nền game.',
+    ],
+  },
+  {
     ma: '2026-12-26-dong-huong',
     ngay: '26/12/2026',
     ten: 'Đổi tên "Sức vùng" thành "Đồng hương"',

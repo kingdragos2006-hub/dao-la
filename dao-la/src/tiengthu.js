@@ -4,7 +4,7 @@
 // Gói chưa tới hoặc tải hỏng thì TG (tieng.js) dùng tiếng tổng hợp thay, không bao giờ im.
 const TiengThu = window.TiengThu = {
   // gói: [số byte, mã, tên các tiếng]. Dòng này do am-thu/dong.py ghi, đừng sửa tay
-  TEP: {"lua":[123648,"76bfb472","tu_lua trung_lua1 trung_lua2 trung_lua3 trung_lua_to1 trung_lua_to2 cuoi_lua"],"tran":[407367,"d2fe0a79","dot uot te dam1 trung_x1 dam2 trung_x2 dam3 trung_x3 trung_x_to1 trung_x_to2 vut1 vut2 vut_to ne chi khac do khien vokhien hoi hoi_to khien_to tot tot_to nhanh xau cham nutgiap cay nghen ngu sach dayno guc day net luot vong qua bau chieucuoi tu_ho"],"nuoc":[98696,"5eb9e265","tu_nuoc trung_nuoc1 trung_nuoc2 trung_nuoc3 trung_nuoc_to1 trung_nuoc_to2 cuoi_nuoc"],"dien":[112776,"6466bc9b","tu_dien trung_dien1 trung_dien2 trung_dien3 trung_dien_to1 trung_dien_to2 cuoi_dien"],"dat":[92916,"31baff12","tu_dat trung_dat1 trung_dat2 trung_dat3 trung_dat_to1 trung_dat_to2 cuoi_dat"],"gio":[91754,"b0ecf668","tu_gio trung_gio1 trung_gio2 trung_gio3 trung_gio_to1 trung_gio_to2 cuoi_gio"],"co":[87675,"ec221e85","tu_co trung_co1 trung_co2 trung_co3 trung_co_to1 trung_co_to2 cuoi_co"],"ky":[238605,"38c97684","ky_trong ky_chieng ky_chuong ky_tre ky_song ky_loc ky_da ky_lo ky_xu ky_giay ky_vai ky_soi ky_nhieu ky_nhai ky_rom ky_canh ky_bang ky_gia ky_sam"],"nut":[196493,"a67ef856","tap lui mo dong bung gap lat trang chon dongy khong xu thuong deo ren ghep doi an tim len duyen la stamp phahoai"],"tron":[147839,"af3dc641","dem lo vach khongco thay buoc0 buoc1 vap up thoat thoila nut xonghoa"]},
+  TEP: {"lua":[123648,"76bfb472","tu_lua trung_lua1 trung_lua2 trung_lua3 trung_lua_to1 trung_lua_to2 cuoi_lua"],"tran":[407367,"d2fe0a79","dot uot te dam1 trung_x1 dam2 trung_x2 dam3 trung_x3 trung_x_to1 trung_x_to2 vut1 vut2 vut_to ne chi khac do khien vokhien hoi hoi_to khien_to tot tot_to nhanh xau cham nutgiap cay nghen ngu sach dayno guc day net luot vong qua bau chieucuoi tu_ho"],"nuoc":[98696,"5eb9e265","tu_nuoc trung_nuoc1 trung_nuoc2 trung_nuoc3 trung_nuoc_to1 trung_nuoc_to2 cuoi_nuoc"],"dien":[112776,"6466bc9b","tu_dien trung_dien1 trung_dien2 trung_dien3 trung_dien_to1 trung_dien_to2 cuoi_dien"],"dat":[92916,"31baff12","tu_dat trung_dat1 trung_dat2 trung_dat3 trung_dat_to1 trung_dat_to2 cuoi_dat"],"gio":[91754,"b0ecf668","tu_gio trung_gio1 trung_gio2 trung_gio3 trung_gio_to1 trung_gio_to2 cuoi_gio"],"co":[87675,"ec221e85","tu_co trung_co1 trung_co2 trung_co3 trung_co_to1 trung_co_to2 cuoi_co"],"ky":[238605,"38c97684","ky_trong ky_chieng ky_chuong ky_tre ky_song ky_loc ky_da ky_lo ky_xu ky_giay ky_vai ky_soi ky_nhieu ky_nhai ky_rom ky_canh ky_bang ky_gia ky_sam"],"ky2":[175318,"212e6187","ky_kep ky_bun ky_nhay ky_re ky_mam ky_ve ky_vung ky_ran ky_gam ky_sao ky_butve ky_khoi ky_huc ky_nap ky_mo ky_cat ky_duc ky_xoi ky_ngua ky_diem ky_cheo ky_tet ky_truot ky_loa ky_rao ky_luoi ky_heo ky_but"],"nut":[196493,"a67ef856","tap lui mo dong bung gap lat trang chon dongy khong xu thuong deo ren ghep doi an tim len duyen la stamp phahoai"],"tron":[147839,"af3dc641","dem lo vach khongco thay buoc0 buoc1 vap up thoat thoila nut xonghoa"]},
   goc: 'tieng/', CHO: 20000, cua: {}, tho: {}, cho: {}, loi: {}, loiG: {}, cu: {}, dangGiai: 0, hang: [], may: null, // cua: tiếng nằm ở gói nào; tho: mẫu còn nén; cho: gói đang tải; loi, loiG: tiếng, gói nào hỏng
   dung() { for (const g in this.TEP) for (const t of this.TEP[g][2].split(' ')) this.cua[t] = g; },
   co(ten) { return this.cua[ten] !== undefined; },
@@ -43,7 +43,7 @@ const TiengThu = window.TiengThu = {
       const isUiNhe = /^(tap|lui|lat|mo|dong|bung|gap|trang|la|buoc\d|dem)$/.test(ten);
       // 1) làm sạch trầm đục, nâng độ sáng và bén đầu cú chạm trên mẫu gốc
       const dry = new Float32Array(n0);
-      const aHp = exp(-TAU * (isHit || isUlt || /^(guc|vokhien|ky_trong|ky_sam|ky_da|ky_lo)$/.test(ten) ? 48 : 95) / sr);
+      const aHp = exp(-TAU * (isHit || isUlt || /^(guc|vokhien|ky_trong|ky_sam|ky_da|ky_lo|ky_gam|ky_huc|ky_heo|ky_cheo|ky_but|ky_vung)$/.test(ten) ? 46 : 88) / sr);
       const aLp = exp(-TAU * 1900 / sr), aF = exp(-1 / (.0022 * sr)), aS = exp(-1 / (.036 * sr));
       let lHp = 0, lLp = 0, ef = 0, es = 0;
       for (let i = i0; i < n0; i++) {
@@ -56,12 +56,12 @@ const TiengThu = window.TiengThu = {
       // chuẩn hoá độ to gốc theo nhóm (60 ms đỉnh) để tiếng nhỏ không bị chìm mà vẫn giữ khoảng sạch không méo
       const win = max(1, Math.round(.06 * sr)); let e = 0, maxE = 1e-10, pk = 1e-9;
       for (let i = i0; i < n0; i++) { const v = dry[i]; e += v * v; if (i - i0 >= win) { const u = dry[i - win]; e -= u * u; } if (e > maxE) maxE = e; const av = abs(v); if (av > pk) pk = av; }
-      const tgt = isUlt ? .24 : isTo || /^(chi|khac|vokhien|guc|bau)$/.test(ten) ? .21 : isHit ? .185 : isUiNhe ? .125 : .165;
-      const gain = min(tgt / sqrt(maxE / win), .64 / pk);
+      const tgt = isUlt ? .24 : isTo || /^(chi|khac|vokhien|guc|bau)$/.test(ten) ? .21 : ten.startsWith('ky_') ? .205 : isHit ? .185 : isUiNhe ? .125 : .165;
+      const gain = min(tgt / sqrt(maxE / win), .68 / pk);
       for (let i = i0; i < n0; i++) dry[i] *= gain;
 
       // 2) kéo đuôi vừa đủ để lớp chuông leng keng / rầm rừ ngân trọn không bị cụt
-      const extra = isUlt || /^(hoi_to|khien_to|thuong|duyen|ghep|len|tim|bau|day|vong)$/.test(ten) ? .68 : isTo || /^(chi|khac|vokhien|hoi|khien|tot_to|dayno|xu|ren|thay|up|ky_chieng|ky_chuong|ky_sam)$/.test(ten) ? .45 : isHit || /^(do|ne|tot|nhanh|sach|qua|guc|dongy|luot|net)$/.test(ten) ? .28 : .08;
+      const extra = isUlt || /^(hoi_to|khien_to|thuong|duyen|ghep|len|tim|bau|day|vong)$/.test(ten) ? .68 : isTo || /^(chi|khac|vokhien|hoi|khien|tot_to|dayno|xu|ren|thay|up|ky_chieng|ky_chuong|ky_sam|ky_sao|ky_gam|ky_vung|ky_loa|ky_rao|ky_xoi|ky_mam|ky_diem)$/.test(ten) ? .48 : isHit || ten.startsWith('ky_') || /^(do|ne|tot|nhanh|sach|qua|guc|dongy|luot|net)$/.test(ten) ? .3 : .08;
       const N = max(n0, hit + Math.round(extra * sr));
       const L = new Float32Array(N), R = new Float32Array(N);
       for (let i = i0; i < n0; i++) L[i] = R[i] = dry[i];
@@ -176,11 +176,20 @@ const TiengThu = window.TiengThu = {
       else if (ten === 'chon' || ten === 'deo' || ten === 'doi') { keng(t0, ten === 'chon' ? 1568 : 1760, .1, .12, .2, 1); }
       else if (isUiNhe) { keng(t0, ten === 'lui' || ten === 'dong' || ten === 'gap' ? 1319 : 1976, .065, .05, 0, .85); }
       else if (/^tu_/.test(ten)) { chem(b.dau, 900, 3600, .16, max(.18, b.moc), -.45, .45); }
-      else if (ten === 'ky_chieng' || ten === 'ky_chuong') { keng(t0, ten === 'ky_chieng' ? 587 : 1175, .16, .5, -.35, 1.1); keng(t0 + .02, ten === 'ky_chieng' ? 880 : 1760, .13, .44, .35, 1.1); }
-      else if (ten === 'ky_sam' || ten === 'ky_trong' || ten === 'ky_da' || ten === 'ky_lo') { ram(t0, 155, 48, .27, .52, .58); }
-      else if (ten === 'ky_song' || ten === 'ky_soi') { giot(t0, 8, .15, .38); }
-      else if (ten === 'ky_bang' || ten === 'ky_xu') { vo(t0, 9, .11, .3, 2600, 4800); }
-      else if (ten === 'ky_loc' || ten === 'ky_canh' || ten === 'ky_vai') { chem(t0, 1400, 4200, .22, .24, -.6, .6); }
+      else if (ten === 'ky_chieng' || ten === 'ky_chuong') { keng(t0, ten === 'ky_chieng' ? 587 : 1175, .17, .52, -.35, 1.1); keng(t0 + .02, ten === 'ky_chieng' ? 880 : 1760, .14, .46, .35, 1.1); }
+      else if (ten === 'ky_sam' || ten === 'ky_trong' || ten === 'ky_da' || ten === 'ky_lo' || ten === 'ky_gam') { ram(t0, ten === 'ky_gam' ? 140 : 155, 44, .32, .56, .66); }
+      else if (ten === 'ky_huc' || ten === 'ky_heo') { ram(t0, 175, 56, .28, .3, .34); }
+      else if (ten === 'ky_vung' || ten === 'ky_duc') { keng(t0, ten === 'ky_duc' ? 2349 : 988, .15, .32, -.32, 1.15); keng(t0 + .014, ten === 'ky_duc' ? 3520 : 1480, .11, .24, .32, 1.1); ram(t0, 165, 62, .18, .2, .16); }
+      else if (ten === 'ky_ran' || ten === 'ky_bang' || ten === 'ky_xu') { vo(t0, 10, .13, .32, 2400, 5000); if (ten === 'ky_ran') ram(t0, 170, 58, .2, .22, .24); }
+      else if (ten === 'ky_kep' || ten === 'ky_cat' || ten === 'ky_mo') { chem(t0, 3800, 1400, .24, .1, -.52, .52); keng(t0 + .004, ten === 'ky_cat' ? 2794 : 1976, .11, .14, .35, 1.15); ram(t0, 190, 72, .18, .14, 0); }
+      else if (ten === 'ky_song' || ten === 'ky_soi' || ten === 'ky_bun' || ten === 'ky_nhay' || ten === 'ky_cheo' || ten === 'ky_tet') { giot(t0, ten === 'ky_bun' || ten === 'ky_tet' ? 7 : 9, .17, .36); if (ten === 'ky_cheo' || ten === 'ky_nhay' || ten === 'ky_bun') ram(t0, 165, 58, .2, .22, .22); }
+      else if (ten === 'ky_but') { ram(t0, 220, 68, .26, .22, .18); giot(t0 + .02, 5, .14, .22); }
+      else if (ten === 'ky_loc' || ten === 'ky_canh' || ten === 'ky_vai' || ten === 'ky_butve' || ten === 'ky_khoi' || ten === 'ky_re') { chem(t0, 1500, 4400, .24, .22, -.62, .62); }
+      else if (ten === 'ky_luoi' || ten === 'ky_truot') { chem(max(b.dau, t0 - .08), 1400, 4600, .25, .16, -.6, .6); ram(t0, 190, 68, .22, .18, .16); }
+      else if (ten === 'ky_nap' || ten === 'ky_ve') { xet(t0, ten === 'ky_nap' ? 10 : 6, ten === 'ky_nap' ? .22 : .12, .36); }
+      else if (ten === 'ky_sao' || ten === 'ky_mam' || ten === 'ky_xoi' || ten === 'ky_diem') { chuoi(t0 + .03, ten === 'ky_sao' ? [1175, 1760, 2349] : [1047, 1568, 2093], .06, .1, .34, .6); }
+      else if (ten === 'ky_loa' || ten === 'ky_rao') { keng(t0 + .02, 1319, .1, .28, -.3, 1.05); keng(t0 + .12, 1760, .09, .3, .3, 1.05); }
+      else if (ten === 'ky_ngua') { ram(t0, 180, 74, .18, .18, .12); }
 
       // 4) chặn đỉnh mềm và khép đuôi mượt để không bao giờ vỡ hay nổ tách
       const fade = min(N - i0, Math.round(.012 * sr));
