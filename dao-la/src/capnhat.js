@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-25-trang-thu-giua',
+    ngay: '25/12/2026',
+    ten: 'Trang thú: thú đứng giữa màn',
+    ic: 'i_thu',
+    muc: [
+      'Trang chi tiết thú đổi sang bố cục 3 cột cân đối: con thú đứng ngay giữa màn hình (xoay 3D trực tiếp không còn bị nút Cho ăn che đầu).',
+      'Bên trái là các tab dạng tiến hoá, bị động và kỹ năng; bên phải là chỉ số, đồ đang đeo, duyên/hội và nút vào đội hoặc tiến hoá.',
+    ],
+  },
+  {
     ma: '2026-12-25-bieu-tuong',
     ngay: '25/12/2026',
     ten: 'Ít chữ hơn, đòn có lực hơn',

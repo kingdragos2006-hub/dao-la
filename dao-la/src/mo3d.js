@@ -80,11 +80,11 @@ const Thu3D = window.Thu3D = {
     const T = Tran3D, dung = () => { if (this.S !== s || !this.may()) return; const R = this.R; s.o = 0; const o = this.conMoi(id, evo); this.dung(o.c); R.s.add(o.g); const xong = () => { if (this.S !== s || this.R !== R) { this.boCon(o); return; } R.san = 1; o.c.nghiK = 1; o.c.chop = 1600; s.o = o; s.t = 0; nudge(400); }; if (R.san) xong(); else R.r.compileAsync(R.s, R.cam).then(xong, xong); }, hong = e => { console.warn('thú 3D', k, e); if (this.S === s) s.hong = 1; };
     if (T.da.has('ma') && T.da.has('thu/' + k)) try { dung(); } catch (e) { hong(e); } else Promise.all([T.tep('ma'), T.tep('thu/' + k)]).then(dung).catch(hong); return s;
   },
-  /* vẽ mô hình sống vào bảng bên trái rộng L cao H của trang chu; ô vuông của con thú có tâm (cx, cy), cạnh as. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
-  song(chu, id, evo, dt, L, H, cx, cy, as) {
+  /* vẽ mô hình sống vào khung rộng L cao H đặt ở mép trái x0 của trang chu; ô vuông của con thú có tâm (cx, cy) trong khung, cạnh as. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
+  song(chu, id, evo, dt, L, H, cx, cy, as, x0 = 0) {
     if (!this.o() || this.hong > 1) return 0; const s = this.goi(chu, id, evo), o = s.o; if (!o) return 0; const dung = modals.length > 0, q = Math.min(RS(), 2.2, Math.sqrt(1.1e6 / (L * H)));
     if (!s.keo && s.vx) { s.yaw += s.vx * dt; s.vx *= Math.pow(.93, dt / 16); if (Math.abs(s.vx) < .01) s.vx = 0; nudge(60); } if (s.yaw > 180) s.yaw -= 360; else if (s.yaw < -180) s.yaw += 360;
-    try { if (!calm() && !dung) { s.t = Math.min(1, s.t + dt / 500); o.c.nghiK = s.t; o.c.buoc(dt); } const z = as * LE_K, lx = LE / 200 * as; this.ve(o, Math.round(L * q), Math.round(H * q), (cx - as / 2 - lx) * q, (cy - as / 2 - lx) * q, z * q, s.yaw, s.cao); G.drawImage(this.R.cv, 0, 0, L, H); return 1; }
+    try { if (!calm() && !dung) { s.t = Math.min(1, s.t + dt / 500); o.c.nghiK = s.t; o.c.buoc(dt); } const z = as * LE_K, lx = LE / 200 * as; this.ve(o, Math.round(L * q), Math.round(H * q), (cx - as / 2 - lx) * q, (cy - as / 2 - lx) * q, z * q, s.yaw, s.cao); G.drawImage(this.R.cv, x0, 0, L, H); return 1; }
     catch (e) { console.warn('thú 3D', e); this.hong++; this.tha(chu); return 0; }
   },
   // chỗ chạm để xoay; chạm một cái thì quay về góc đầu
