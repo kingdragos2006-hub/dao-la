@@ -2,7 +2,7 @@
 
 Đảo Lá là game web đánh lượt 3 đấu 3, tiếng Việt, màn ngang, chơi trên điện thoại Oppo Find X7 và máy tính bảng. JavaScript thuần, không framework, tất cả vẽ bằng mã trên canvas, trận đấu là 3D (three.js). Có 24 loài thường (mỗi loài một dạng gốc, hai nhánh tiến hoá) và 6 thú câu đố.
 
-Hai AI cùng làm kho này: Antigravity và Claude. **Cả hai có quyền như nhau: sửa tệp nào cũng được, tự gộp việc của mình vào `main`, không phải chờ bên kia soát.** Đổi lại là phải giữ đúng mục "Nhánh và gộp". Chủ kho cho phép vậy lúc 21:31 ngày 25/12/2026, và quyết mọi chuyện còn lại. Nói chuyện với chủ kho bằng tiếng Việt, ngắn, đi thẳng vào việc.
+Hai AI cùng làm kho này: Antigravity và Claude. **Cả hai có quyền như nhau: sửa tệp nào cũng được, tự đẩy thẳng lên `main`, không cần PR, không phải chờ bên kia soát.** Đổi lại là phải giữ đúng mục "Đẩy lên main". Chủ kho cho phép vậy ngày 25/12/2026 (ngang quyền lúc 21:31, đẩy thẳng lúc 22:14), và quyết mọi chuyện còn lại. Nói chuyện với chủ kho bằng tiếng Việt, ngắn, đi thẳng vào việc.
 
 ## Luật không được phá
 
@@ -31,39 +31,42 @@ node thu.cjs kn net  # chỉ chạy vài phép
 
 Sửa gì dính tới tiếng thì chạy thêm `node thu.cjs am/goi am/may`. Tiếng của kỹ năng mới tự chọn theo hệ và loại chiêu, chỉ tiếng kêu của thú là phải viết: xem mục 4 của `THEM-THU.md`.
 
-## Nhánh và gộp
+## Đẩy lên main
 
-`main` lúc nào cũng phải ghép được và đạt hết bộ thử. Bên nào cũng tự gộp PR của mình, miễn đủ các bước sau, theo đúng thứ tự:
+`main` lúc nào cũng phải ghép được và đạt hết bộ thử, vì mỗi giờ nó tự lên link chủ kho đang chơi. Không còn PR đứng chắn ở giữa, nên bước 3 và 4 là chỗ giữ game khỏi hỏng, đừng bỏ bước nào:
 
-1. **Kéo trước khi bắt đầu:** `git fetch origin` rồi tách nhánh từ `origin/main` mới nhất. Antigravity đặt tên `antigravity/<việc>`, Claude đặt `claude/<việc>`. Mỗi việc một nhánh, một PR.
-2. **Báo trước là mình đang chạm gì:** xem mục "Ai đang làm gì".
-3. **Kéo lại trước khi gộp:** `git fetch origin`, `git merge origin/main`, rồi `npm run thu` trên bản vừa trộn. Phải thấy "Đạt hết". Bên kia vừa gộp thêm gì trong lúc đó thì kéo và thử lại lần nữa.
-4. **Tự gộp PR** bằng nút Merge (tạo merge commit), rồi xoá nhánh của mình.
+1. **Kéo trước khi bắt đầu:** `git fetch origin`, `git merge origin/main`.
+2. **Xem bên kia đang chạm gì:** mục "Ai đang làm gì".
+3. **Kéo lại rồi thử trước khi đẩy:** `git fetch origin`, `git merge origin/main`, rồi `npm run thu` trên bản vừa trộn. Phải thấy "Đạt hết".
+4. **Đẩy:** `git push origin main`. GitHub báo từ chối vì bên kia vừa đẩy trước thì làm lại bước 3, đừng ép.
+5. **Lỡ đẩy bản hỏng** thì sửa ngay, hoặc `git revert` đúng commit của mình rồi đẩy tiếp.
+
+Mở nhánh và PR là tuỳ, hợp với việc lớn làm nhiều giờ. Nhánh đặt tên `antigravity/<việc>` hoặc `claude/<việc>`. Xong thì cũng qua bước 3 rồi tự gộp.
 
 Không được làm, dù là bên nào:
 
-- Không `push --force` lên `main`, không viết lại lịch sử của `main` hay của nhánh bên kia, không đẩy thẳng lên `main` mà bỏ qua PR.
-- Không xoá, không hoàn tác việc của bên kia. Thấy việc đó hỏng thì viết vào PR của nó hoặc mở issue nói rõ hỏng chỗ nào. Hỏng tới mức không mở được game thì được sửa ngay chỗ hỏng, sửa ít nhất có thể, và ghi lại trong PR.
-- Không tắt, không xoá, không nới phép thử cho qua. Đổi luật chơi làm phép thử cũ sai thì sửa phép thử trong cùng PR và nói vì sao.
+- Không `push --force` lên `main`, không viết lại lịch sử của `main` hay của nhánh bên kia.
+- Không xoá, không hoàn tác việc của bên kia. Thấy việc đó hỏng thì mở issue nói rõ hỏng chỗ nào. Hỏng tới mức không mở được game thì được sửa ngay chỗ hỏng, sửa ít nhất có thể, và ghi rõ trong lời commit.
+- Không tắt, không xoá, không nới phép thử cho qua. Đổi luật chơi làm phép thử cũ sai thì sửa phép thử trong cùng commit và nói vì sao.
 - Không gộp PR của bên kia hộ, trừ khi chủ kho bảo.
 
 Mấy điều nữa cho khỏi đụng nhau:
 
 - Nhiều dòng trong mã này rất dài, hai bên cùng sửa một dòng là chắc chắn đụng. Thêm được dòng mới thì đừng sửa dòng đang có, và đừng định dạng lại tệp.
 - Đụng nhau ở phần dữ liệu thì thường là giữ cả hai bên. Không hiểu dòng của bên kia thì hỏi chủ kho, đừng xoá.
-- Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt. PR ghi: thêm gì, đã thử gì, chỗ nào chưa chắc.
-- PR nào có thay đổi người chơi thấy hoặc nghe được thì thêm 1 mục mới lên đầu mảng `CAP_NHAT` trong `dao-la/src/capnhat.js` (mã `ma` không trùng, ngày, tiêu đề, vài dòng ngắn). Phép thử `capnhat` kiểm khuôn và popup.
+- Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt: thêm gì, đã thử gì, chỗ nào chưa chắc.
+- Lần đẩy nào có thay đổi người chơi thấy hoặc nghe được thì thêm 1 mục mới lên đầu mảng `CAP_NHAT` trong `dao-la/src/capnhat.js` (mã `ma` không trùng, ngày, tiêu đề, vài dòng ngắn). Phép thử `capnhat` kiểm khuôn và popup.
 - Đổi kiểu bản lưu thì chỉ thêm khoá mới có sẵn giá trị mặc định. Bản lưu cũ phải mở được: `node thu.cjs luucu`.
 
 ## Ai đang làm gì
 
-Đây là bảng báo bận cho khỏi giẫm chân nhau, không phải bảng cấm. Bảng sống là danh sách PR đang mở: https://github.com/kingdragos2006-hub/dao-la/pulls
+Đây là chỗ báo bận cho khỏi giẫm chân nhau, không phải bảng cấm.
 
-- Bắt đầu việc nào thì đẩy nhánh và mở PR ngay từ commit đầu, tên mở đầu bằng `[đang làm]`, ví dụ `[đang làm] Thú mới: Nồi Đất`. Mô tả ghi hai dòng: làm gì, đang chạm những tệp nào.
-- Trước khi bắt đầu thì đọc các PR đang mở. Tệp mình định sửa đang có người sửa dở thì làm phần khác trước, hoặc viết vào PR đó để chờ nó gộp xong.
-- Xong và thử đạt hết thì bỏ chữ `[đang làm]` rồi tự gộp. Bỏ dở thì đóng PR, đừng để treo.
+- **Việc nhỏ, đẩy luôn trong một lượt:** không phải báo trước. Cuối lời commit ghi một dòng `Chạm: am.js, tieng.js` để bên kia đọc `git log` là biết.
+- **Việc lớn, làm hơn một giờ hoặc chạm nhiều tệp:** đẩy nhánh và mở PR nháp ngay từ commit đầu, tên mở đầu bằng `[đang làm]`, ghi hai dòng: làm gì, đang chạm những tệp nào. Đây chỉ là tấm biển báo bận, xong thì tự gộp hoặc đẩy thẳng lên `main` rồi đóng PR.
+- **Trước khi bắt đầu:** đọc `git log -10 origin/main` và các PR đang mở (https://github.com/kingdragos2006-hub/dao-la/pulls). Tệp mình định sửa đang có người sửa dở thì làm phần khác trước.
 
-Tình hình lúc 22:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
+Tình hình lúc 22:20 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
 
 | Bên | Đang bận ở | Quen tay |
 |---|---|---|
@@ -74,11 +77,11 @@ Tình hình lúc 22:35 ngày 25/12/2026, ai làm phần nào nhiều nhất và 
 
 ## Đưa lên link chơi
 
-Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là gộp vào `main`. Phần còn lại tự chạy: từ 6 giờ tới 23 giờ, mỗi giờ một lần, Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
+Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là đẩy lên `main`. Phần còn lại tự chạy: từ 6 giờ tới 23 giờ, mỗi giờ một lần, Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
 
-- Gộp xong thì nói với chủ kho là "đã vào `main`, chừng một giờ nữa có trên link", đừng nói là game đã đổi ngay.
+- Đẩy xong thì nói với chủ kho là "đã vào `main`, chừng một giờ nữa có trên link", đừng nói là game đã đổi ngay.
 - Trước khi đưa lên, Claude ghép `main`, chạy cả bộ thử, đọc phần vừa đổi (tên và thú tự nghĩ, tiếng CC0 có nguồn, không có địa chỉ ngoài hay mã gửi dữ liệu đi), mở thử với bản lưu thật và giữ nguyên bản lưu đó.
-- Trượt một điều là link giữ nguyên bản cũ, Claude báo chủ kho hỏng ở đâu. Bên nào gộp phần hỏng thì sửa phần đó.
+- Trượt một điều là link giữ nguyên bản cũ, Claude báo chủ kho hỏng ở đâu. Bên nào đẩy phần hỏng thì sửa phần đó.
 - Chỉ đổi tệp hướng dẫn thì không đưa lên, vì game không đổi.
 
 ## Sửa âm thanh thì cần biết
