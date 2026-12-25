@@ -2,7 +2,7 @@
 
 Ví dụ dưới dùng `id` là `noi`. `id` viết thường, không dấu, không trùng con nào, đặt rồi thì không đổi nữa. Khoá của kỹ năng cũng phải là khoá mới. Trước khi viết, xem một con cùng hệ có sẵn (ví dụ `mocau`, hệ Gió) bằng `git grep -nw mocau -- dao-la/src`: con mới cần có mặt ở đúng những chỗ đó.
 
-Mỗi lần chỉ thêm một loài. Bên nào làm cũng được, thử đạt hết thì tự đẩy lên `main` theo `AGENTS.md`.
+Mỗi lần chỉ thêm một loài. Copilot làm ở nhánh `copilot/<id>` rồi mở PR, Antigravity thử và gộp. Vai của từng bên ở `AGENTS.md`.
 
 ## 1. Chỉ số và ba dạng
 
@@ -37,13 +37,13 @@ Tiếng chiêu thức không phải thêm gì: game tự chọn tiếng thu th�
 
 - `src/bat.js`, dòng mới ngay trên `const CHO_TRON`: `TIENG.noi = 'lộc cộc';` (chữ tiếng nó phát ra lúc trốn tìm)
 - `src/tieng.js`, dòng mới ngay trên dòng chú thích `// lúc tung từng kỹ năng`: `KEU.noi = '...';` (tiếng kêu, hợp với chữ ở trên)
-- Kỹ năng nào có vật kêu rất rõ (chuông, trống, xu, giấy, nước sôi...) thì gắn thêm tiếng riêng ở bảng `KY`, hoặc ghi vào lời commit để bên đang làm âm thanh gắn
+- Kỹ năng nào có vật kêu rất rõ (chuông, trống, xu, giấy, nước sôi...) thì gắn thêm tiếng riêng ở bảng `KY`, hoặc ghi vào PR để bên đang làm âm thanh gắn
 
 Bảng cũ là những dòng rất dài, đừng sửa vào trong. Dòng này phải nằm trong hàm `taoTieng` vì nó chạy cả ở luồng phụ. Chủ kho nghe thử rồi chỉnh sau.
 
 ## 5. Mô hình 3D: làm sau cũng được
 
-Chưa cần làm gì để đẩy lên. Con chưa có mô hình thì trong trận 3D tự hiện thành tấm đất cắt theo hình vẽ, vẫn đánh được. Ghi trong lời commit là con này cần nặn 3D, Claude nặn sau. Muốn tự nặn thì đọc `dao-la-3d/NAN.md`; đừng sửa tay `nap.js` và `3d/`, hai chỗ đó do `dao-la-3d/ghep/build_ghep.py` ghi ra.
+Chưa cần làm gì để đẩy lên. Con chưa có mô hình thì trong trận 3D tự hiện thành tấm đất cắt theo hình vẽ, vẫn đánh được. Ghi trong PR là con này cần nặn 3D, Antigravity nặn sau. Muốn tự nặn thì đọc `dao-la-3d/NAN.md`; đừng sửa tay `nap.js` và `3d/`, hai chỗ đó do `dao-la-3d/ghep/build_ghep.py` ghi ra.
 
 ## 6. Thử
 

@@ -4,7 +4,7 @@ Game web đánh lượt 3 đấu 3, tiếng Việt, tự làm từ đầu tới 
 
 - `dao-la/`: game. Mã ở `src/`, ghép bằng `build.py`, phép thử ở `test/`. Chi tiết ở `dao-la/README.md`.
 - `dao-la-3d/`: xưởng nặn mô hình đất và trận 3D, cắm vào game theo `dao-la-3d/ghep/GHEP.md`.
-- `AGENTS.md`: luật chung và cách hai AI cùng làm, bên nào cũng được tự đẩy lên `main`. `THEM-THU.md`: cách thêm một con thú.
+- `AGENTS.md`: luật chung và vai của ba AI cùng làm. `THEM-THU.md`: cách thêm một con thú.
 
 ```
 npm install

@@ -2,7 +2,15 @@
 
 Đảo Lá là game web đánh lượt 3 đấu 3, tiếng Việt, màn ngang, chơi trên điện thoại Oppo Find X7 và máy tính bảng. JavaScript thuần, không framework, tất cả vẽ bằng mã trên canvas, trận đấu là 3D (three.js). Có 24 loài thường (mỗi loài một dạng gốc, hai nhánh tiến hoá) và 6 thú câu đố.
 
-Hai AI cùng làm kho này: Antigravity và Claude. **Cả hai có quyền như nhau: sửa tệp nào cũng được, tự đẩy thẳng lên `main`, không cần PR, không phải chờ bên kia soát.** Đổi lại là phải giữ đúng mục "Đẩy lên main". Chủ kho cho phép vậy ngày 25/12/2026 (ngang quyền lúc 21:31, đẩy thẳng lúc 22:14), và quyết mọi chuyện còn lại. Nói chuyện với chủ kho bằng tiếng Việt, ngắn, đi thẳng vào việc.
+Ba AI cùng làm kho này, chủ kho chia vai lúc 22:26 ngày 25/12/2026. Lời chủ kho đứng trên cả ba. Nói chuyện với chủ kho bằng tiếng Việt, ngắn, đi thẳng vào việc.
+
+## Ai lo việc gì
+
+- **Antigravity, làm chính:** mọi phần mã: âm thanh, giao diện, 3D và nặn mô hình thú, trận đấu. Có máy thật nên lo luôn PR của Copilot: kéo về, chạy cả bộ thử, sai chỗ nào thì sửa và ghi lời nhận xét, đạt hết thì gộp.
+- **Copilot, làm thú và chữ:** thú mới, mỗi lần một con, lời kể kỹ năng, sửa lỗi nhỏ. Đọc kho qua mạng, có khi không chạy được bộ thử, nên làm ở nhánh `copilot/<việc>` rồi mở PR. Chưa chạy thử thì ghi rõ "chưa thử" trong PR. Không đẩy thẳng lên `main`, trừ khi đã tự chạy cả bộ thử thấy "Đạt hết".
+- **Claude, quản lý:** không viết mã tính năng. Quyết định bốn loại việc ở dưới, gỡ chỗ hai bên không thống nhất, và soát lần cuối trước khi bản mới lên link.
+
+**Việc phải duyệt trước khi viết mã:** luật trận, con số cân bằng của cả game, kiểu bản lưu, cơ chế mới, và chỗ Antigravity với Copilot không thống nhất. Mở PR tên `[cần duyệt] ...`, trong đó viết vài dòng đề xuất: muốn đổi gì, vì sao, ảnh hưởng tới đâu. Chủ kho chuyển cho Claude, có câu trả lời rồi mới viết mã. Việc khác thì cứ làm, không phải hỏi.
 
 ## Luật không được phá
 
@@ -41,14 +49,14 @@ Sửa gì dính tới tiếng thì chạy thêm `node thu.cjs am/goi am/may`. Ti
 4. **Đẩy:** `git push origin main`. GitHub báo từ chối vì bên kia vừa đẩy trước thì làm lại bước 3, đừng ép.
 5. **Lỡ đẩy bản hỏng** thì sửa ngay, hoặc `git revert` đúng commit của mình rồi đẩy tiếp.
 
-Mở nhánh và PR là tuỳ, hợp với việc lớn làm nhiều giờ. Nhánh đặt tên `antigravity/<việc>` hoặc `claude/<việc>`. Xong thì cũng qua bước 3 rồi tự gộp.
+Với Antigravity, mở nhánh và PR là tuỳ, hợp với việc lớn làm nhiều giờ, nhánh đặt tên `antigravity/<việc>`, xong thì cũng qua bước 3 rồi tự gộp. Copilot thì luôn qua PR như mục "Ai lo việc gì".
 
 Không được làm, dù là bên nào:
 
 - Không `push --force` lên `main`, không viết lại lịch sử của `main` hay của nhánh bên kia.
 - Không xoá, không hoàn tác việc của bên kia. Thấy việc đó hỏng thì mở issue nói rõ hỏng chỗ nào. Hỏng tới mức không mở được game thì được sửa ngay chỗ hỏng, sửa ít nhất có thể, và ghi rõ trong lời commit.
 - Không tắt, không xoá, không nới phép thử cho qua. Đổi luật chơi làm phép thử cũ sai thì sửa phép thử trong cùng commit và nói vì sao.
-- Không gộp PR của bên kia hộ, trừ khi chủ kho bảo.
+- Không gộp PR của bên khác, trừ Antigravity gộp PR của Copilot. PR `[cần duyệt]` thì chưa ai được gộp khi chưa có câu trả lời.
 
 Mấy điều nữa cho khỏi đụng nhau:
 
@@ -66,22 +74,15 @@ Mấy điều nữa cho khỏi đụng nhau:
 - **Việc lớn, làm hơn một giờ hoặc chạm nhiều tệp:** đẩy nhánh và mở PR nháp ngay từ commit đầu, tên mở đầu bằng `[đang làm]`, ghi hai dòng: làm gì, đang chạm những tệp nào. Đây chỉ là tấm biển báo bận, xong thì tự gộp hoặc đẩy thẳng lên `main` rồi đóng PR.
 - **Trước khi bắt đầu:** đọc `git log -10 origin/main` và các PR đang mở (https://github.com/kingdragos2006-hub/dao-la/pulls). Tệp mình định sửa đang có người sửa dở thì làm phần khác trước.
 
-Tình hình lúc 22:20 ngày 25/12/2026, ai làm phần nào nhiều nhất và quen tay nhất:
-
-| Bên | Đang bận ở | Quen tay |
-|---|---|---|
-| Antigravity | âm thanh: `am.js`, `tieng.js`, `tiengthu.js`, `nhac.js`, `tieng/`, `am-thu/`, `test/am/`; tờ báo cập nhật `capnhat.js` | thú mới: `data*.js`, bảng `KN` và `NET` ở `skills.js`, `van_*.js`, `art4.js` |
-| Claude | không sửa dở tệp nào, giao diện bằng hình đã vào `main` | luật trận, bản lưu, trận 3D và mô hình 3D |
-
 Đang chờ chủ kho chọn: thú mới, tác dụng của ba chỗ đứng. Chưa ai làm trước.
 
 ## Đưa lên link chơi
 
-Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity không ghi vào link đó được.** Vì vậy với cả hai bên, bước cuối của mọi việc là đẩy lên `main`. Phần còn lại tự chạy: từ 6 giờ tới 23 giờ, mỗi giờ một lần, Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
+Chủ kho chơi game ở một link riêng nằm trong tài khoản Claude của họ. **Antigravity và Copilot không ghi vào link đó được.** Vì vậy bước cuối của mọi việc là đẩy lên `main`. Phần còn lại tự chạy: từ 6 giờ tới 23 giờ, mỗi giờ một lần, Claude so `main` với bản trên link, khác thì đưa bản mới lên. Chủ kho chọn cách này lúc 21:32 ngày 25/12/2026.
 
 - Đẩy xong thì nói với chủ kho là "đã vào `main`, chừng một giờ nữa có trên link", đừng nói là game đã đổi ngay.
 - Trước khi đưa lên, Claude ghép `main`, chạy cả bộ thử, đọc phần vừa đổi (tên và thú tự nghĩ, tiếng CC0 có nguồn, không có địa chỉ ngoài hay mã gửi dữ liệu đi), mở thử với bản lưu thật và giữ nguyên bản lưu đó.
-- Trượt một điều là link giữ nguyên bản cũ, Claude báo chủ kho hỏng ở đâu. Bên nào đẩy phần hỏng thì sửa phần đó.
+- Trượt một điều là link giữ nguyên bản cũ, Claude báo chủ kho hỏng ở đâu và thuộc phần ai, không tự sửa. Bên nào đẩy phần hỏng thì sửa phần đó.
 - Chỉ đổi tệp hướng dẫn thì không đưa lên, vì game không đổi.
 
 ## Sửa âm thanh thì cần biết
@@ -107,4 +108,4 @@ Chủ kho muốn càng ít chữ càng tốt. Thêm màn, thêm nút thì đọc
 
 ## Thêm thú mới
 
-Làm theo `THEM-THU.md`, có đủ từng bước, từng tệp và các phép thử. Bên nào thêm cũng được. Con mới chưa có mô hình 3D vẫn đánh được, Claude nặn mô hình sau.
+Làm theo `THEM-THU.md`, có đủ từng bước, từng tệp và các phép thử. Copilot lo phần này, Antigravity thử và gộp. Con mới chưa có mô hình 3D vẫn đánh được, Antigravity nặn mô hình sau.
