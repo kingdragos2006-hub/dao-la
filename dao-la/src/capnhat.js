@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-the-bai-thu-tien-hoa',
+    ngay: '26/12/2026',
+    ten: 'Thẻ bài thú tiến hoá tràn viền và hiệu ứng động',
+    ic: 'i_lon',
+    muc: [
+      'Thiết kế lại thẻ bài thú trong mục Thú (cùng màn So 2 nhánh và Tiến hoá) theo kiểu thẻ sưu tầm với viền hai lớp, nền chuyển sắc và ruy-băng tên.',
+      'Thú càng tiến hoá (nhánh 1, nhánh 2, thú câu đố đã lớn hoặc cấp cao từ 20) càng nổi bật với khung mạ vàng/ánh ngọc, hoa văn theo hệ (lửa, sóng, lá, đá, sét, mây gió) và hình thú phóng to tràn khỏi viền thẻ.',
+      'Thêm chuỗi hiệu ứng động lặp mượt cho thẻ: đung đưa lơ lửng, hào quang quay, viền đổi màu, ánh kim shiny quét chéo, sao lấp lánh và bốc khói / tàn lửa / bong bóng / lá bay / tia sét / làn gió theo hệ.',
+    ],
+  },
+  {
     ma: '2026-12-26-am-thanh-144-ky-nang',
     ngay: '26/12/2026',
     ten: 'Âm thanh kỹ năng chuẩn xác, vui nhộn, lực và vang',
