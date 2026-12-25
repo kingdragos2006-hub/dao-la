@@ -6,7 +6,7 @@ Hai AI cùng làm kho này: **Antigravity thêm thú mới. Claude lo luật tr�
 
 ## Luật không được phá
 
-1. **Mọi thứ đều tự nghĩ.** Tên, thú, hình, nhạc, tiếng, kỹ năng, lời kể đều là của riêng game này, lấy cảm hứng từ đồ vật và chuyện quê Việt Nam. Không dùng, không nhái, không vẽ lại nhân vật của game, phim, hãng nào (kể cả Pokémon và các game nhái nó). Không tải hình, mô hình, âm thanh, phông chữ từ trên mạng về. Vẽ xong mà thấy giống nhân vật có sẵn thì đổi cho khác hẳn.
+1. **Mọi thứ đều tự nghĩ.** Tên, thú, hình, nhạc, tiếng, kỹ năng, lời kể đều là của riêng game này, lấy cảm hứng từ đồ vật và chuyện quê Việt Nam. Không dùng, không nhái, không vẽ lại nhân vật của game, phim, hãng nào (kể cả Pokémon và các game nhái nó). Không tải hình, mô hình, phông chữ từ trên mạng về. Âm thanh thì chủ kho cho dùng tiếng thu thật bản quyền CC0, chỉ Claude thêm, nguồn từng tệp ghi ở `dao-la/am-thu/NGUON.md`; không lấy tiếng từ game, phim, nhãn hàng nào. Vẽ xong mà thấy giống nhân vật có sẵn thì đổi cho khác hẳn.
 2. **Không có độ hiếm, mọi con mạnh ngang nhau.** Dạng nào cũng đúng 340 điểm chỉ số (máu tính 5 ăn 1), giá tiến hoá như nhau, tỉ lệ thắng quanh 50%.
 3. **Mỗi con đúng 4 kỹ năng chủ động và 1 bị động.**
 4. **Lời kể kỹ năng là một đoạn văn liền mạch chừng hai câu**, rõ, đủ số, dễ hiểu, không gạch đầu dòng.
@@ -35,7 +35,7 @@ node thu.cjs kn net  # chỉ chạy vài phép
 |---|---|
 | `dao-la/src/data.js`, `data2.js`, `data3.js`: phần thú, nhánh, quê, món mê, hội, duyên | `dao-la/src/engine.js`, `progress.js`, `battle.js`, `noi.js`, `save.js` |
 | `dao-la/src/skills.js`: bảng `KN` và `NET` | `dao-la/src/skills.js`: phần mã còn lại |
-| `dao-la/src/van_*.js`: lời kể của thú mới | `dao-la/src/am.js`, `tieng.js`, `nhac.js` |
+| `dao-la/src/van_*.js`: lời kể của thú mới | `dao-la/src/am.js`, `tiengthu.js`, `tieng.js`, `nhac.js`, `dao-la/tieng/`, `dao-la/am-thu/` |
 | `dao-la/src/art4.js`: hình và biểu tượng của thú mới | `dao-la/src/nap.js`, `mo3d.js`, `dao-la/3d/`, cả `dao-la-3d/` |
 | `THEM-THU.md` | mọi màn còn lại (`menu`, `thu`, `trang`, `map`, `bat`, `hanh`, `duyen`...), `build.py`, `thu.cjs`, `AGENTS.md` |
 

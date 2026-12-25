@@ -1,5 +1,6 @@
 // ===== Tiếng động =====
-/* Mỗi tiếng là một công thức ngắn: 'chất liệu*cao thấp:to nhỏ@lúc nào', nối nhau bằng dấu cộng. Ví dụ 'gom*1.2:.5+nuoc@.1' là cú gõ gốm hơi cao, nhẹ, rồi tiếng nước sau 0,1 giây.
+/* Nút bấm và chiêu thức kêu bằng tiếng thu thật (tiengthu.js). Phần tổng hợp dưới đây giữ ba việc: tiếng kêu của từng con (KEU), tiếng tiến hoá, và bản thay khi gói tiếng thu chưa tải được.
+   Mỗi tiếng tổng hợp là một công thức ngắn: 'chất liệu*cao thấp:to nhỏ@lúc nào', nối nhau bằng dấu cộng. Ví dụ 'gom*1.2:.5+nuoc@.1' là cú gõ gốm hơi cao, nhẹ, rồi tiếng nước sau 0,1 giây.
    Chất liệu nằm trong taoTieng, tổng hợp bằng mã. Hàm này không dùng gì ngoài DSP vì chữ của nó còn chạy ở luồng phụ */
 function taoTieng(D) {
   const { moi, chum, on, quet, em, toVua, bang, xuc, Loc, SR, kep, doc } = D, { pow, max, min, sin, PI, exp } = Math, CUA = bang(Array.from({ length: 14 }, (_, k) => 1 / (k + 1))), VUONG = bang(Array.from({ length: 9 }, (_, k) => k % 2 ? 0 : 1 / (k + 1)));
@@ -73,79 +74,112 @@ function taoTieng(D) {
   };
   // tiếng riêng của từng con, theo đúng chữ TIENG ở bat.js; sáu con câu đố và ba tiếng đánh lạc hướng cũng ở đây
   const KEU = { cualo: 'go*1.9:.8+go*1.7:.8@.13+lua*1.4:.2@.05', thoiloi: 'giot*.6+nuoc*1.2:.4@.02+giot*.5@.25+nuoc:.4@.27', mang: 'ket*1.2:.9+la:.4@.05+ket*1.35:.9@.28', vere: 're+re*1.06@.38', nghe: 'gom*.45+da:.6+gom*.4@.17+da:.6@.17', dieu: 'sao*1.1+gio*1.2:.6', culi: 'kho', ngheo: 'tho*.9+tho*.6@.36+hum*.9:.4@.36', de: 'xet+xet*1.25@.24', co: 'nay+nay*1.25@.2', chung: 'la:.9+giay*.7:.6@.08+la*.8@.3', rua: 'nhao*.9+da:.5@.01+nhao*.75@.22+da*.9:.5@.23', nieu: 'boi+boi*.8:.7@.2', den: 'keng*.6:.6+keng*.8:.5@.12+keng*.5:.6@.26+lua*1.5:.25', thung: 'ket*.7+nuoc*.8:.3@.12+ket*.6@.32', muc: 'giot*.75+giot*.62@.2+nuoc*1.3:.2@.21', chuoi: 'bup*1.2+bup@.17+nhao*1.3:.3@.18', trau: 'nhao*1.4:.8+nhao*1.6:.8@.17', loa: 'alo+alo*1.02@.52+loa:.15', coc: 'ket*1.5+ket*1.8@.27', heo: 'xu+chuong*2.2:.3+xu*.9@.2+chuong*2:.3@.2', coi: 'ket*.6+da:.3+ket*.75@.28+da:.3@.28', mocau: 'vai*1.3+vai*1.1@.14+vai*1.25@.28', lac: 'gu', gieng: 'giot*.7+giot*.7:.5@.26+giot*.7:.25@.52+chieng*1.3:.12', phich: 'bong*.8+khi*1.1:.6@.05', rom: 'la*1.3+vai:.5@.1+la*1.1:.8@.26', voi: 'gom*.7:.7+hum@.1', tivi: 'loa+khi*.8:.4+loa*1.35@.2', phoi: 'vai*.9+vai*1.2:.8@.16+keng*.7:.2@.2', ga0: 'tac', ga1: 'meo', ga2: 'quac' };
-  // lúc tung từng kỹ năng: nghe ra được nó làm bằng gì
-  const KN_ = {
-    kepthan: 'go*1.8:.7+lua*1.2:.7@.05', cangdo: 'sat*.9:.7+lua:.9@.04', monaplo: 'sat*.7:.6+khi:.5@.05+lua*.8@.08', nungchay: 'lua*.6+boi*.7:.7@.1+lua*.9@.3', ralo: 'sat*.8:.5+khi:.5@.05+chuong*1.2:.4@.2',
-    quaybun: 'nhao*.7+dat*1.3:.5@.05', phongvay: 'vut*1.4:.8+nuoc*1.2:.7@.05', nhaytrieu: 'nay*.8:.5+nuoc*.8@.16', songbuom: 'gio*.8+nuoc*.6@.1+nuoc*.8:.8@.35', quangluoi: 'vut*.7+rung*1.4:.5@.1+nuoc:.6@.25',
-    bemang: 'tre*.9:.8+la:.6@.03', requan: 'ket*.8:.7+dat*1.3:.6@.08', nhumam: 'nay*1.3:.5+la*1.3:.5@.1+keng*.75:.3@.2', luytre: 'tre*.7+tre*.85@.08+tre@.16+la@.2', dungneu: 'tre*.6+chuong*1.5:.4@.15+keng*.8:.4@.25+vai@.3',
-    rere: 're', nhieusong: 're*1.3:.7+loa*1.5:.7@.1+xet:.5@.2', ranhe: 're*.95+re*1.05@.2+re*1.1:.8@.4', samdau: 'set*.8+re:.4@.4', hatkhuya: 'loa*.8:.6+re*.8@.1+re*1.2@.35+chuong*.75:.3@.5',
-    cangom: 'nhai*.8+gom*.7:.8@.06', trungmat: 'hum*.8+keng*.5:.4@.2', giamsan: 'dat+da*.8:.8@.02+dat*.9:.8@.18', giucua: 'go*.45+da*.6@.03+chieng:.6@.1', menran: 'gom*.6+gom*.8@.06+gom*1.1@.13+gom*1.5@.21+gom*2:.7@.3',
-    quetduoi: 'vai*1.3+vut*1.2:.6@.06', thoidat: 'gio*1.1+vai:.5@.2', tiengsao: 'sao+sao*1.335:.7@.3', baove: 'gio*.6+gio*.9@.2+gio*1.3@.45+vai:.7@.3', phonggiay: 'giay+giay*1.2@.14+vut*1.5@.32',
-    nemtan: 'vut:.7+lua*1.5:.6@.1', vongkhoi: 'tho*.8+tho*1.1:.8@.2', omthan: 'da*1.3:.4+lua*.8:.7@.05', demruc: 'lua*.6+lua*.9@.2+lua*1.2@.4', khoimu: 'tho*.6+khi*.6:.8@.15+tho*.8@.4',
-    hucnhe: 'bup*.9+hum:.4', dambun: 'nhao*.6+boi*.8:.6@.1', nuocmat: 'nuoc*1.1:.7+giot:.6@.25+giot*1.3:.5@.4', trauve: 'hum*.7+dat*.9@.2+dat*.8@.42+chuong*.6:.3@.3', cayruong: 'ket*.5:.6+dat@.1+dat*.85@.3+dat*1.1:.7@.45',
-    huccuon: 'bup+go*.7:.6@.02', vachda: 'vut*.8:.6+da*.8@.14+da*1.1:.6@.22', napsung: 'xet*.7:.7+hut:.6@.05', setsung: 'xet*.8+set@.18+set*1.2:.8@.42', batduoc: 'vut+xet@.1+vut*1.2@.22+xet*1.2@.32',
-    mo: 'go*2.1:.8+giot:.3@.03', saicanh: 'vai*.8+vai:.8@.16', nghiengnon: 'vai*1.4:.5+hut*.8:.4@.05', muathao: 'vai*1.2+keng*.7:.3@.05+vai*1.4@.2+vai*1.6@.38', ganhgao: 'ket*.9:.5+ket:.5@.2+chuong:.4@.3+chuong*1.335:.4@.42',
-    lanvuong: 'bup*.7+la:.5@.02+bup*.75@.18', buoclat: 'ket*1.3:.6+vut*1.3:.5@.1', goila: 'la+giay*.8:.6@.15', mobanh: 'giay:.7+khi*.8:.5@.1+chuong*.89:.5@.25', catkhoanh: 'vut*1.4+nhao*.9@.12+go*.8:.6@.16',
-    dapmai: 'da*.6+gom*.4:.7', khacten: 'nhai*1.4:.6+gom*1.1:.6@.08+gom*1.2:.6@.18', biado: 'da*.5:.8+dat*.8@.14+da*.7@.2', bangvang: 'chieng+trong*1.1:.7+trong*1.1:.7@.2+chuong*1.5:.3@.35', congthap: 'da*.5+da*.6@.14+da*.7@.28+chieng*.75:.8@.3',
-    govung: 'sat*.75:.8+gom*.6:.5@.02', phahoi: 'khi*.8+tho:.6', xoicom: 'go*1.1:.6+go*1.2:.6@.12+khi*.6:.4@.05', daynieu: 'boi:.7+go*.9:.5@.2+chuong*.89:.5@.25+chuong*1.12:.5@.37', gionrum: 'nhai*.8+nhai*1.1@.13+gom*.9:.5@.2+lua:.7@.1',
-    xepgiay: 'giay*.9+giay*1.2:.8@.13', bongngua: 'bup*1.3:.6+bup*1.1:.6@.1+bup*1.3:.6@.2+lua*1.4:.4', thapnen: 'nhai*1.8:.3+lua*1.6:.5@.05+keng*.6:.4@.2', demram: 'chieng*1.2:.6+keng*.75:.5@.15+keng*.9:.5@.3+keng:.5@.45', lenden: 'keng*.5:.5+keng*.6:.5@.1+keng*.67:.5@.2+keng*.8:.5@.3+keng:.5@.4+lua*1.3:.3',
-    maicheo: 'go*.7+nuoc*1.2:.6@.04', upthung: 'bup*.6+tre*.5:.8@.02+giot*.6:.4@.15', lacthung: 'ket*.6:.6+nuoc*.8@.08+nuoc*1.1:.8@.3', matthuyen: 'keng*.5:.6+hut*.8:.6@.05+nuoc*.7@.35', chonoi: 'alo*1.2:.4+go*1.2:.5@.1+nuoc:.6@.15+chuong*1.335:.4@.35',
-    chammuc: 'giot*.6+giot*.8:.7@.12', xinchu: 'giay*.7:.7+nhao*1.1:.6@.08+giot*.7:.5@.2', vaymuc: 'vut:.7+nuoc*1.3@.08', muabut: 'vut*.9+vut*1.1@.16+vut*1.3@.32+giot*.5@.45', nuongmuc: 'lua*.9:.9+khi*1.1:.7@.1+boi*1.2:.5@.2',
-    nemvo: 'vut*1.2:.6+nhao*1.2@.12', votron: 'nhao*1.5+nay*1.4:.6@.08', quatla: 'vut*.6+la*.9@.08+go*.6:.6@.12', rungbuong: 'la+bup@.15+bup*.9@.27+bup*1.1@.4+bup*.8@.52', tebuot: 'khi*1.4:.6+keng*1.2:.5@.1+keng*1.5:.4@.2+gom*1.6:.4@.3',
-    quetvoi: 'nhao+giay*.7:.5@.05', caymoi: 'nhai:.7+khi*1.3:.5@.12', moitrau: 'giay*.9:.6+chuong*1.12:.4@.12', canhphuong: 'vai+vai*1.2:.8@.15+sao*1.2:.5@.1+chuong*1.335:.4@.35', quettrau: 'nhao*.8+nhao*.6@.15+dat*1.2:.6@.2',
-    aloalo: 'alo+loa:.4', tiendien: 'loa*1.1:.7+xu@.12+xet:.4@.2', namgio: 'loa*.7:.6+chuong*.89:.5@.16+chuong*1.12:.5@.3+chuong*1.5:.5@.44', caphuong: 'loa*.6+alo*.8@.12+alo*.85@.5', banhkhuc: 'alo*1.1:.8+khi*.7:.3@.3+chuong:.4@.4',
-    luoidai: 'nhao*1.1:.8+vut*1.5:.6@.02+nhao*1.4@.12', nghienrang: 'ket*1.4+ket*1.7@.25', trongtroi: 'trong+trong*1.1@.15+set:.6@.2', kientroi: 'trong*.9+trong@.16+trong*1.1@.3+set@.4', muatrut: 'set*.7:.7+nuoc*.7@.2+nuoc@.4+nuoc*1.3:.8@.55',
-    uimom: 'hum*1.2:.7+dat*1.4:.6@.08', boong: 'xu*.9+gom*.5:.6@.1', lanlongloc: 'rung*.6+xu:.4@.1+da:.7@.35', dapheo: 'gom*.45+gom*.7@.04+xu@.1+xu*1.2@.25+dat:.7', xuban: 'xu*1.2+vut*1.3:.6@.05+xu*.9@.16+xu*1.4@.3+xu@.45',
-    nghienhat: 'nhai*.7+ket*.5:.6@.02', xayhai: 'ket*.45+da:.4+ket*.5@.26+da:.4@.26', dethot: 'da*.5+dat*.7:.8@.03', xaytoiben: 'ket*.4+ket*.5@.2+ket*.65@.4+dat*.8@.5', giatoi: 'trong*.8+da*.7:.6+trong*.8@.24+da*.7:.6@.24+trong*.7@.5',
-    phephay: 'vai*1.1:.7+gio*1.3:.4@.05', quatnguoc: 'vai*.9:.8+gio@.06', keomo: 'ket*1.1:.5+la*.9:.6@.08+vut:.4@.2', chintrau: 'gio*.7+vai@.1+vai*1.1@.28+vai*1.25@.46', chemua: 'vai*.7+giot*1.2:.3@.2+giot:.3@.32+giot*1.4:.3@.41+khi:.2@.15',
-    modong: 'sat*1.4:.8+go*1.8:.5@.02', luonvong: 'gio*1.4:.8+vut*1.2@.22', trongdong: 'chieng*1.3:.5+trong*1.3:.8+trong*1.3:.7@.18+trong*1.5:.7@.28', danchim: 'gu*1.6:.6+vai*1.4:.7@.1+gu*1.8:.5@.25+vai*1.6:.7@.35', rangno: 'nhai*1.2+go*2@.1+go*2.3@.18+go*1.9@.27+go*2.2@.34+go*2@.44',
-    thagau: 'ket*.8:.5+nuoc*.7@.18', gautrong: 'giot*.7+nuoc*1.2:.6@.08+keng*.6:.3@.2', tiengvong: 'hum+hum:.6@.24+hum:.35@.48+giot*.5:.4@.1', vottrang: 'nuoc*.7:.7+keng*.45:.6@.15+keng*.6:.5@.3+keng*.75:.5@.45',
-    batnut: 'bong+khi*1.3:.5@.03', rotnuoc: 'boi*1.3:.7+khi:.7@.08+nuoc:.6@.05', giunhiet: 'bup*.8:.7+khi*.5:.4@.05+keng*.5:.4@.2', soiuc: 'boi*.6+boi*.8@.2+khi*.8@.3+boi@.45',
-    rutrom: 'la*1.4:.8+vut:.5@.05', ramrom: 'la*1.2+nhai*1.5:.4@.05+la*1.5:.7@.18', trumrom: 'la*.7+vai*.7:.6@.08', ngarom: 'ket*.6:.6+la*.7@.15+la*.9@.3+la*1.1@.45+dat*.8@.35',
-    gonap: 'gom*.75+gom*.7:.6@.1', voianda: 'khi*1.1:.8+nhao:.5@.03+boi*1.5:.4@.1', mimmieng: 'hum*.9+da*.9:.4@.2', dovoi: 'dat*1.2:.7+khi*.7@.08+nhao*.6@.2+khi@.35',
-    votivi: 'bup+rung*.8:.4@.02+loa:.5@.12', nhieuhat: 'khi*.9:.9+loa*1.7:.4@.1', anten: 'ket*1.6:.4+loa*1.2:.6@.12+keng*.9:.4@.3', dutsong: 'loa*.7+khi*.7@.08+xet@.25+sut*.7:.8@.4',
-    kepphoi: 'tre*1.9+tre*2.1@.09', tayao: 'vai*.9+vut*1.1:.7@.08', giatkep: 'vut*1.4+tre*2@.05+hut*1.2:.4@.1', bayday: 'gio*.9+vai@.12+tre*2:.6@.2+vai*1.2@.3+tre*2.2:.6@.38+vai*1.4@.48',
-  };
+  // lúc tung từng kỹ năng: không phải thêm gì cho thú mới, tiếng chiêu thức tự chọn theo hệ và loại chiêu (TG ở dưới)
   function nau(ct, to, d = .5) {
     const y = moi(d + .35); hat = 1; for (let i = 0; i < ct.length; i++) hat = hat * 31 + ct.charCodeAt(i) & 65535; R = xuc(hat + 1); for (const k of ct.split('+')) { const m = /^([a-z]+)(?:\*([\d.]+))?(?::([\d.]+))?(?:@([\d.]+))?$/.exec(k); if (!m || !C[m[1]]) throw new Error('chất liệu lạ ' + k); C[m[1]](y, +(m[2] || 1), +(m[3] || 1), +(m[4] || 0)); }
     let n = y.length; while (n > 2000 && Math.abs(y[n - 1]) < .002) n--; return toVua(em(y.slice(0, n), .0006, min(.12, n / SR * .3)), to, .9);
   }
   // tiến hoá: ba giây rưỡi dâng dần
   function dang() { const y = moi(3.7); [131, 196, 262, 392].forEach((f, i) => quet(y, { f, f1: f * 2, d: 3.6, a: .3 - i * .04, T: 99, vao: 3 - i * .4, song: bang([1, .4, .2, .1]), rung: .004, nr: 5 })); on(y, { f: 400, f1: 4200, q: 1.5, a: .5, T: .1, d: 3.6, vao: 3.4, hat: 5 }); R = xuc(9); rac(26, .3, 3.2, (s, u) => C.keng(y, [.5, .56, .67, .75, 1][R() * 5 | 0] * (1 + u), .1 + .16 * u, s)); return toVua(em(y, .02, .12), .13, .85); }
-  return { T, KEU, KN: KN_, C, nau, ten: () => [...Object.keys(T), 'tienhoa', ...Object.keys(KEU).map(k => 'keu_' + k), ...Object.keys(KN_).map(k => 'kn_' + k)], lam: ten => ten === 'tienhoa' ? dang() : ten.startsWith('keu_') ? nau(KEU[ten.slice(4)], .11, 1) : ten.startsWith('kn_') ? nau(KN_[ten.slice(3)], .11, 1) : nau(...T[ten]) };
+  return { T, KEU, C, nau, ten: () => [...Object.keys(T), 'tienhoa', ...Object.keys(KEU).map(k => 'keu_' + k)], lam: ten => ten === 'tienhoa' ? dang() : ten.startsWith('keu_') ? nau(KEU[ten.slice(4)], .11, 1) : nau(...T[ten]) };
 }
 const TIENG_LAM = taoTieng(DSP);
 
 // ---- phát tiếng trong game ----
+// lúc đòn chạm trong sân 3D, phần nghìn giây kể từ lúc ra chiêu, đo ở tốc độ thường. Chiêu mới chưa có ở đây thì lần đầu đoán, lần sau dùng số vừa đo
+const CHAM = Object.fromEntries('quetduoi:718 mo:701 modong:701 maicheo:518 kepthan:668 dapmai:534 thoidat:501 saicanh:401 upthung:735 cangdo:785 khacten:701 luonvong:701 trongdong:735 tiengsao:701 nghiengnon:668 lacthung:451 monaplo:1119 biado:751 baove:1152 matthuyen:1286 nungchay:1670 muathao:952 bangvang:1202 danchim:885 phonggiay:1169 ganhgao:1102 rangno:818 chonoi:1136 ralo:1202 thagau:601 gautrong:685 tiengvong:484 vottrang:1202 quaybun:484 chammuc:668 phongvay:401 xinchu:551 nhaytrieu:534 vaymuc:785 songbuom:1553 muabut:1169 quangluoi:1169 congthap:1085 nuongmuc:1470 batnut:585 rotnuoc:551 giunhiet:701 soiuc:1470 bemang:735 nemvo:518 lanvuong:534 requan:868 votron:401 buoclat:701 nhumam:1069 quatla:451 goila:685 luytre:1971 rungbuong:952 mobanh:1102 tebuot:1353 dungneu:1269 catkhoanh:1002 rutrom:518 ramrom:701 trumrom:551 ngarom:1169 rere:568 uimom:785 nhieusong:384 boong:785 ranhe:501 lanlongloc:551 samdau:1269 dapheo:2171 hatkhuya:1269 xuban:885 gonap:585 voianda:701 mimmieng:468 dovoi:1486 cangom:635 govung:852 luoidai:451 trungmat:635 phahoi:818 nghienrang:785 giamsan:1002 xoicom:969 trongtroi:918 giucua:2104 daynieu:1804 kientroi:1887 menran:1119 gionrum:1169 muatrut:1419 votivi:668 nhieuhat:384 anten:735 dutsong:1169 huccuon:534 aloalo:568 vachda:568 tiendien:451 napsung:367 namgio:701 setsung:1019 caphuong:1269 batduoc:885 banhkhuc:1102 xepgiay:668 nemtan:551 nghienhat:701 bongngua:518 vongkhoi:534 xayhai:568 thapnen:685 omthan:367 dethot:568 demram:1236 demruc:1486 xaytoiben:969 lenden:1102 khoimu:1269 giatoi:1069 kepphoi:534 tayao:568 giatkep:668 bayday:885 phephay:668 quetvoi:685 hucnhe:468 quatnguoc:568 caymoi:484 dambun:551 keomo:635 nuocmat:802 moitrau:601 chintrau:1152 canhphuong:1202 trauve:1119 chemua:1169 quettrau:1269 cayruong:1035'.split(' ').map(x => { const [k, v] = x.split(':'); return [k, +v]; }));
+// tiếng riêng của chiêu có vật thật: tên tiếng ky_... và những chiêu dùng nó, số đi kèm là to nhỏ. Chiêu mới muốn có thì thêm tên vào đây, không có cũng được
+const KY = {}; for (const [ten, l] of Object.entries({ lo: 'monaplo ralo govung.7 gonap.6', song: 'songbuom quangluoi.8 nuocmat.5 lacthung.6 matthuyen chonoi thagau.5 gautrong.6 vottrang', tre: 'luytre dungneu upthung.7 kepphoi.6', sam: 'samdau setsung.9 muatrut', da: 'giucua cayruong vachda.7 biado lanlongloc.8 xayhai.7 xaytoiben', loc: 'baove quatnguoc.7 chintrau giatkep.6', giay: 'phonggiay xepgiay.7 mobanh chammuc.5 xinchu.7 muabut', canh: 'saicanh canhphuong luonvong.8 danchim', vai: 'muathao chemua phephay.6 tayao.8 bayday', rom: 'goila.6 quatla.7 rungbuong keomo.6 rutrom.8 ramrom.8 trumrom ngarom', chieng: 'bangvang congthap demram tiengvong.6', chuong: 'lenden namgio.8 banhkhuc hatkhuya.7', soi: 'phahoi.7 daynieu nuongmuc.8 rotnuoc.8 soiuc', nhai: 'gionrum caymoi.7 moitrau.6 nghienrang.8 rangno.8', bang: 'tebuot', xu: 'tiendien boong dapheo xuban', trong: 'trongtroi kientroi trongdong', gia: 'nghienhat.7 giatoi', nhieu: 'nhieusong.8 votivi.8 nhieuhat dutsong anten.5 aloalo.5' })) for (const x of l.split(' ')) { const m = /^([a-z0-9]+?)(\.\d+)?$/.exec(x); KY[m[1]] = [ten, +(m[2] || 1)]; }
 const TG = {
-  cuoi: {}, roi: new WeakSet(), con: '', conT: 0, bien: { tap: .02, tim: 0, len: 0, ghep: 0, luot: 0, thay: 0, up: 0, hoi: 0, bau: 0, day: 0, xonghoa: 0, tienhoa: 0, dayno: 0 }, // bien: đổi cao thấp ngẫu nhiên bao nhiêu phần, 0 là giữ đúng giọng
-  // phát tiếng ten. o: tre (giây), pan, v, nhanh, vang, uu (không bị bỏ). Cùng một tiếng dồn dập quá 45 phần nghìn giây thì bỏ bớt
+  cuoi: {}, roi: new WeakSet(), L: null, luot: {}, hoc: {}, bien: { tap: .02, dongy: 0, thuong: 0, tim: 0, len: 0, ghep: 0, luot: 0, thay: 0, up: 0, hoi: 0, bau: 0, qua: 0, duyen: 0, tot: 0, khien: .015, day: 0, xonghoa: 0, tienhoa: 0, dayno: 0, chieucuoi: 0 }, // L: chiêu đang diễn; bien: đổi cao thấp ngẫu nhiên bao nhiêu phần, 0 là giữ đúng giọng
+  // tiếng có nhiều bản thu thì xoay vòng cho khỏi chán tai
+  ban(ten) { const n = /^trung_.*_to$/.test(ten) || ten === 'vut' ? 2 : /^trung_/.test(ten) || ten === 'dam' ? 3 : 0; if (!n) return ten; const i = this.luot[ten] = ((this.luot[ten] || 0) + 1) % n; return ten + (i + 1); },
+  // chưa có tiếng thu thì dùng tiếng tổng hợp nào, '' là im
+  thay(ten) { const T = TIENG_LAM.T; if (T[ten] || ten === 'tienhoa' || ten.startsWith('keu_')) return ten; const m = /^cuoi_(.*)/.exec(ten); if (m) return 'trung_' + m[1] + '_to'; const k = ten.replace(/_to$/, ''); return T[k] ? k : { dongy: 'chon', thuong: 'xu', vut: 'ne', khac: 'chi', nhanh: 'tot', cham: 'xau', nutgiap: 'vokhien', cay: 'xau', nghen: 'xau', uot: 'trung_nuoc' }[k] || ''; },
+  /* phát tiếng ten. o: v, pan, nhanh, vang, uu (không bị bỏ), tre (giây).
+     den: chỗ chạm của tiếng phải rơi đúng sau bấy nhiêu giây. Tiếng lấy đà dài hơn thì vào giữa chừng, ngắn hơn thì đợi rồi mới kêu.
+     het: sau bấy nhiêu giây thì tắt hẳn, nhường chỗ cho tiếng khác.
+     Cùng một tiếng dồn dập quá 45 phần nghìn giây thì bỏ bớt */
   phat(ten, o = {}) {
-    if (!Am.ac || Am.ac.state !== 'running' || !Am.mucTieng()) return; const t = Am.gio() + (o.tre || 0); if (Math.abs(t - (this.cuoi[ten] || -9)) < .045) return; this.cuoi[ten] = t;
-    const b = this.bien[ten.split('_')[0]], r = b == null ? .035 : b; Am.khi('tg ' + ten, m => { const g = Am.gio(); if (g - t < .12) Am.keu(m, Object.assign({}, o, { t: Math.max(t, g), nhanh: (o.nhanh || 1) * (1 + (Math.random() * 2 - 1) * r) })); });
+    const ac = Am.ac; if (!ac || !Am.mucTieng()) return; if (ac.state !== 'running') { if (ac.state !== 'suspended' || o.lai || document.hidden) return; const h = Date.now(), p = ac.resume(); if (p && p.then) p.then(() => { if (Date.now() - h < 350) this.phat(ten, Object.assign({}, o, { lai: 1 })); }, () => {}); return; }
+    const k = this.ban(ten), g0 = Am.gio(), t = g0 + (o.den || 0) + (o.tre || 0); if (Math.abs(t - (this.cuoi[k] || -9)) < .045) return; this.cuoi[k] = t; const r = this.bien[ten.split('_')[0]], nh = (o.nhanh || 1) * (1 + (Math.random() * 2 - 1) * (r == null ? .035 : r));
+    const choi = b => { const g = Am.gio(), co = o.den != null; if (o.den > 0 ? t - g < .06 : g - t > .12) return; const s = t - (co ? (b.moc || 0) / nh : 0), bo = Math.max(0, g - s); Am.keu(b, Object.assign({}, o, { t: Math.max(s, g), nhanh: nh, tu: (b.dau || 0) + (co ? bo * nh : 0), vao: co && bo > .004 ? o.den > 0 ? .03 : Math.min(.025, .004 + bo * .25) : 0 })); };
+    if (TiengThu.co(k) && TiengThu.khi(k, choi)) return; const c = this.thay(ten); if (c && !(o.den > 0)) Am.khi('tg ' + c, choi);
   },
-  // làm sẵn những tiếng hay dùng, rồi tiếng của trận sắp đánh
-  san() { if (this.xong || !Am.ac) return; this.xong = 1; Am.xep([...Object.keys(TIENG_LAM.T), 'tienhoa'].map(k => 'tg ' + k)); },
-  sanTran(us) { if (!Am.ac || !Am.mucTieng()) return; const l = new Set(); for (const u of us) { for (const k of u.kn || knOf(u.id, u.evo)) if (TIENG_LAM.KN[k]) l.add('tg kn_' + k); l.add('tg keu_' + u.id); } Am.xep([...l]); },
+  // lần chạm đầu: mở sẵn gói nút, làm sẵn tiếng tiến hoá
+  san() { if (this.xong || !Am.ac) return; this.xong = 1; this.nut(); Am.xep(['tg tienhoa']); },
+  nut() { TiengThu.san(TiengThu.TEP.nut ? TiengThu.TEP.nut[2].split(' ') : []); },
+  can(g) { if (Am.mucTieng() && TiengThu.TEP[g]) TiengThu.san(TiengThu.TEP[g][2].split(' ')); },
+  // những tiếng một trận cần, theo hệ và chiêu của sáu con
+  cuaTran(us) { const l = new Set(TiengThu.TEP.tran ? TiengThu.TEP.tran[2].split(' ') : []); for (const u of us) { const el = SPECIES[u.id].el; for (const t of TiengThu.TEP[el] ? TiengThu.TEP[el][2].split(' ') : []) l.add(t); for (const k of u.kn || knOf(u.id, u.evo)) if (KY[k]) l.add('ky_' + KY[k][0]); } return [...l]; },
+  sanTran(us) { this.L = null; if (!Am.mucTieng()) return; TiengThu.san(this.cuaTran(us)); if (Am.ac) Am.xep([...new Set(us.map(u => 'tg keu_' + u.id))]); },
+  // lúc rảnh ngoài menu: tải trước gói tiếng của trận kế tiếp, chưa mở nén
+  truoc() { if (!Am.mucTieng()) return; const at = Math.min(S.clear, STAGES.length - 1), l = this.cuaTran([...S.team.map(id => ({ id, evo: S.own[id].evo })), ...foesFor(at)]); for (const g of new Set(l.map(t => TiengThu.cua[t]))) TiengThu.tai(g).catch(() => {}); },
   // tiếng kêu của một con
   keu(id, o) { if (TIENG_LAM.KEU[id]) this.phat('keu_' + id, o); },
   ben: u => u && u.side ? .34 : -.34,
-  // sự kiện của luật trận (engine.js) thành tiếng, dùng chung cho trận 2D và 3D
+
+  // ---- sự kiện của luật trận (engine.js) thành tiếng, dùng chung cho trận 2D và 3D ----
   NGAY: { round: 1, turn: 1, skip: 1, burn: 1, heal: 1, shield: 1, fx: 1, delay: 1, no: 1, net: 1, dmg: 1, clean: 1, pha: 1, keo: 1, ht: 1, day: 1, ko: 1 }, // những sự kiện kêu ngay khi trận 2D diễn tới; đòn đánh thì chờ lúc chạm
-  kien(e) {
-    if (this.roi.has(e)) return; this.roi.add(e); const f = (ten, u, o = {}) => this.phat(ten, Object.assign(u ? { pan: this.ben(u) } : {}, o, o.tre ? { tre: o.tre / Math.max(1, TS) } : null));
-    if (e.t === 'card') { const d = KN[e.c], u = e.u; if (d.ult) { Am.nho(.45, 1.5); f('chieucuoi', null, { uu: 1 }); this.keu(u.id, { pan: this.ben(u), tre: .16, v: .9 }); f('kn_' + e.c, u, { tre: .42, v: 1.25, uu: 1 }); } else f('kn_' + e.c, u, { v: .95, tre: u.side && !(Am.t3) ? .2 : .06 }); }
-    else if (e.t === 'hit') { if (!e.real && e.sh) f('do', e.v); else f('trung_' + (e.el || 'x') + (e.big ? '_to' : ''), e.v, { v: e.mul > 1 ? 1.15 : e.mul < 1 ? .75 : 1, nhanh: e.mul < 1 ? .88 : 1, uu: e.big }); if (e.crit) f('chi', e.v, { tre: .015 }); }
-    else if (e.t === 'miss') f('ne', e.v); else if (e.t === 'burn') f('dot', e.v); else if (e.t === 'heal') { if (e.h > 0) f('hoi', e.v, { v: .85 }); } else if (e.t === 'shield') f('khien', e.v);
-    else if (e.t === 'fx') { if (!e.off) f(e.id === 'te' ? 'te' : e.id === 'ngu' ? 'ngu' : FX[e.id] && FX[e.id].xau ? 'xau' : 'tot', e.v, { v: .8, tre: .06 }); } else if (e.t === 'delay') f('xau', e.v); else if (e.t === 'keo') f('tot', e.v); else if (e.t === 'skip') f(e.id === 'te' ? 'te' : 'ngu', e.u);
-    else if (e.t === 'no') { if (e.d > 0 && e.no >= NO_MAX && e.no - e.d < NO_MAX) f('dayno', e.u, { tre: .05 }); } else if (e.t === 'net') f('net', e.u); else if (e.t === 'dmg') f(e.el === 'dien' ? 'te' : 'trung_' + (e.el || 'x'), e.v, { v: .75 });
-    else if (e.t === 'clean') f('sach', e.v); else if (e.t === 'pha') f('vokhien', e.v, { uu: 1 }); else if (e.t === 'day') f('day', e.v, { uu: 1 }); else if (e.t === 'ko') { f('guc', e.v, { tre: .11, uu: 1 }); this.keu(e.v.id, { pan: this.ben(e.v), tre: .14, v: .55, nhanh: .74 }); }
-    else if (e.t === 'turn') { if (!e.u.side && scr.auto === false) f('luot', null, { tre: .05 }); } else if (e.t === 'round') { if (e.n > 1) f('vong'); } else if (e.t === 'ht') f(QUA[e.k] ? 'qua' : 'bau', null, { uu: 1 });
+  FXT: { bong: 'dot', uot: 'uot', te: 'te', ngu: 'ngu', cham: 'cham', nut: 'nutgiap', cay: 'cay', nghen: 'nghen', nhanh: 'nhanh' }, // trạng thái nào kêu tiếng nào, không có thì tốt: tot, xấu: xau
+  f(ten, u, o = {}) { this.phat(ten, Object.assign(u ? { pan: this.ben(u) } : {}, o, o.tre ? { tre: o.tre / Math.max(1, TS) } : null)); },
+  // bao lâu nữa thì đòn chạm, giây
+  lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[e.c] || CHAM[e.c] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / Math.max(1, TS); },
+  // ra chiêu: lấy đà theo hệ, đà hết đúng lúc đòn chạm. Đòn công có thêm tiếng vút, chiêu đỡ đần thì là tiếng gom hơi
+  ra(e) {
+    const d = KN[e.c], u = e.u, den = this.lucCham(e); this.L = { c: e.c, d, he: u.el, ky: KY[e.c], t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
+    if (d.ult) { Am.nho(.42, den); this.f('chieucuoi', null, { uu: 1, het: den }); this.keu(u.id, { pan: this.ben(u), tre: .16, v: .8, het: den }); }
+    if (!d.suc) return this.f('tu_ho', u, { den }); const cong = d.k === 'c'; this.f('tu_' + u.el, u, { den, v: d.ult ? 1.25 : d.n ? .6 : cong ? .75 : 1 }); if (cong) this.f(d.ult ? 'vut_to' : 'vut', u, { pan: this.ben(u) * .4, den: den - .015 });
+  },
+  // kết quả đầu tiên của chiêu: ghi lại lúc chạm thật, rồi tiếng riêng của chiêu nếu có
+  dau(L, u) { if (!L || L.xong) return; L.xong = 1; if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * Math.max(1, TS); if (ms > 150 && ms < 3500) this.hoc[L.c] = ms; } if (L.ky) this.f('ky_' + L.ky[0], u, { v: L.ky[1] * (L.d.ult ? 1.1 : .9), tre: L.d.ult ? .12 : .04, uu: !!L.d.ult }); },
+  // đòn trúng: thường, nặng (chí mạng), chiêu cuối. Từ mục tiêu thứ hai trở đi nhỏ hơn và cao dần để đếm được mấy đòn
+  trung(e) {
+    const L = this.L, n = L ? L.n++ : 0, v = e.v, d = L && L.d || {}, el = e.el || 'x', chan = !e.real && e.sh, cuoi = d.ult && !n && el !== 'x', k = (e.mul < 1 ? .68 : 1) * (n ? .74 : 1) * (chan ? .5 : 1), o = { den: 0, v: k, nhanh: (e.mul < 1 ? .87 : 1) * (1 + .045 * Math.min(4, n)) };
+    if (chan) this.f('do', v, { uu: 1, v: n ? .8 : 1 }); if (cuoi) { Am.nho(.28, 1.1); this.f('cuoi_' + el, v, Object.assign(o, { uu: 1, pan: this.ben(v) * .5 })); } else { if (e.big && !n) Am.nho(.5, .45); this.f('trung_' + el + (e.big ? '_to' : ''), v, Object.assign(o, { uu: e.big })); }
+    if (!chan) { if (el === 'x' && L) this.f('trung_' + L.he, v, { den: 0, v: k * .45 }); if (d.k === 'c' || el === 'gio') this.f('dam', v, { den: 0, v: k * (d.k !== 'c' ? .2 : el === 'x' ? .8 : el === 'gio' ? .18 : el === 'co' ? .4 : .5) }); }
+    if (e.crit) this.f('chi', v, { tre: .02, uu: 1, v: n ? .75 : 1 }); if (e.mul > 1 && !(L && L.da.khac)) { if (L) L.da.khac = 1; this.f('khac', v, { tre: .05, v: .9 }); } this.dau(L, v);
+  },
+  // hồi máu, khiên, trạng thái: mỗi thứ một lần cho cả chiêu, cả đội cùng được thì tiếng rộng hơn
+  phu(ten, u, id) {
+    const L = this.L, d = L && L.d, danh = d && d.suc; if (L) { if (L.da[id]) return; } const sau = L && (L.da.hoi || L.da.khien) && id !== 'hoi'; if (L) L.da[id] = 1; this.dau(L, u); const to = d && !danh && d.to === 'A' && /^(hoi|khien|tot)$/.test(ten);
+    this.f(ten + (to ? '_to' : ''), u, { v: danh || !L ? .6 : sau ? .65 : 1, tre: danh ? .14 : sau ? .2 : 0, pan: to ? 0 : this.ben(u) });
+  },
+  kien(e) { if (this.roi.has(e)) return; this.roi.add(e); try { this.kien_(e); } catch (x) { Am.ghiLoi('tiếng trận', x); } }, // tiếng hỏng thì trận vẫn phải chạy
+  kien_(e) {
+    const f = (t, u, o) => this.f(t, u, o);
+    switch (e.t) {
+      case 'card': return this.ra(e);
+      case 'hit': return this.trung(e);
+      case 'miss': if (this.L) this.L.n++; f('ne', e.v, { den: 0 }); return this.dau(this.L, e.v);
+      case 'burn': return f('dot', e.v);
+      case 'heal': return e.h > 0 ? this.phu('hoi', e.v, 'hoi') : 0;
+      case 'shield': return this.phu('khien', e.v, 'khien');
+      case 'fx': return e.off ? 0 : this.phu(this.FXT[e.id] || (FX[e.id] && FX[e.id].xau ? 'xau' : 'tot'), e.v, 'fx ' + (this.FXT[e.id] || (FX[e.id] && FX[e.id].xau ? 'xau' : 'tot')));
+      case 'clean': return this.phu('sach', e.v, 'sach');
+      case 'delay': return this.phu('cham', e.v, 'cham');
+      case 'keo': return this.phu('nhanh', e.v, 'nhanh');
+      case 'skip': return f(e.id === 'te' ? 'te' : 'ngu', e.u);
+      case 'no': return e.d > 0 && e.no >= NO_MAX && e.no - e.d < NO_MAX ? f('dayno', e.u, { tre: .05 }) : 0;
+      case 'net': return f('net', e.u);
+      case 'dmg': return f('trung_' + (e.el || 'x'), e.v, { den: 0, v: .62 });
+      case 'pha': return f('vokhien', e.v, { uu: 1, tre: .03 });
+      case 'day': return f('day', e.v, { uu: 1 });
+      case 'ko': f('guc', e.v, { tre: .11, uu: 1 }); return this.keu(e.v.id, { pan: this.ben(e.v), tre: .14, v: .55, nhanh: .74 });
+      case 'turn': this.L = null; return !e.u.side && scr.auto === false ? f('luot', null, { tre: .05 }) : 0;
+      case 'round': this.L = null; return e.n > 1 ? f('vong') : 0;
+      case 'ht': return f(QUA[e.k] ? 'qua' : 'bau', null, { uu: 1 });
+    }
   },
   // sân 3D gọi tiếng theo tên chung chung; thay bằng tiếng theo từng sự kiện
-  noi3d(N) { if (!N || N.coTieng) return; N.coTieng = 1; N.am = () => {};  const m = N.mot, d = N.dienKN, an = f => { try { f(); } catch (e) {} }; N.mot = function (e, o) { an(() => TG.kien(e)); return m.call(this, e, o); }; N.dienKN = function (e, s) { an(() => { Am.t3 = 1; TG.kien(e); Am.t3 = 0; }); return d.call(this, e, s); }; },
+  noi3d(N) { if (!N || N.coTieng) return; N.coTieng = 1; N.am = () => {}; const m = N.mot, d = N.dienKN, an = f => { try { f(); } catch (e) { Am.ghiLoi('tiếng trận', e); } }; N.mot = function (e, o) { an(() => TG.kien(e)); return m.call(this, e, o); }; N.dienKN = function (e, s) { an(() => { Am.t3 = 1; TG.kien(e); Am.t3 = 0; }); return d.call(this, e, s); }; },
 };
-function sfx(n, o) { try { TG.phat(n, o); } catch (e) {} }
-function audioWake() { try { Am.day(); TG.san(); } catch (e) {} }
-{ const m = Tran3D.mo; Tran3D.mo = function (M) { const r = m.call(this, M); try { TG.noi3d(M && M.SAN); } catch (e) {} return r; }; }
+// nút bấm: một lần chạm có thể gọi mấy tiếng một lúc (chạm, đóng bảng, chuyển màn). Gom lại, chỉ giữ tiếng nói rõ việc vừa làm
+const TIENG_NUT = { tap: 1, lui: 1, mo: 1, dong: 1, chon: 1, dongy: 1, khong: 1, trang: 1, lat: 1 }; let nutCho = null;
+function xaNut() { const l = new Set(nutCho.l), rieng = nutCho.rieng; nutCho = null; if (l.size > 1 || rieng) l.delete('tap'); if (l.size > 1 || rieng) l.delete('dong'); if (rieng) { l.delete('dongy'); l.delete('chon'); } for (const n of l) TG.phat(n, { uu: 1 }); }
+function sfx(n, o) { try { if (TIENG_NUT[n] && !o) { if (!nutCho) { nutCho = { l: [], rieng: 0 }; Promise.resolve().then(() => { try { xaNut(); } catch (e) { nutCho = null; Am.ghiLoi('nút', e); } }); } nutCho.l.push(n); return; } if (nutCho && !(o && o.tre)) nutCho.rieng = 1; TG.phat(n, o); } catch (e) { Am.ghiLoi('tiếng ' + n, e); } }
+function audioWake() { try { Am.day(); TG.san(); } catch (e) { Am.ghiLoi('chạm', e); } }
+TiengThu.dung();
+{ const m = Tran3D.mo, t = Tran3D.truoc; Tran3D.mo = function (M) { const r = m.call(this, M); try { TG.noi3d(M && M.SAN); } catch (e) {} return r; }; Tran3D.truoc = async function () { await t.call(this); const n = navigator.connection; if (!(n && (n.saveData || n.effectiveType && n.effectiveType !== '4g')) && scr.name !== 'battle') TG.truoc(); }; }
+setTimeout(() => { try { if (Am.mucTieng()) TG.nut(); } catch (e) {} }, 1200); // gói nút tải lúc trang vừa yên, để lần chạm đầu đã có tiếng thật
 document.addEventListener('visibilitychange', () => Am.an(document.hidden));

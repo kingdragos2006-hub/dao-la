@@ -1,0 +1,691 @@
+{
+"tu_lua": [
+"catching-fire:flame_0.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"trung_lua1": [
+"25-cc0-bang-firework-sfx:fw_04.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"trung_lua2": [
+"25-cc0-bang-firework-sfx:fw_03.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"trung_lua3": [
+"25-cc0-bang-firework-sfx:fw_04.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"trung_lua_to1": [
+"25-cc0-bang-firework-sfx:cannon_02.ogg",
+"25-cc0-bang-firework-sfx:fw_04.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"trung_lua_to2": [
+"25-cc0-bang-firework-sfx:cannon_02.ogg",
+"25-cc0-bang-firework-sfx:fw_03.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"flare-ignition:ignition.flac",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"cuoi_lua": [
+"25-cc0-bang-firework-sfx:cannon_02.ogg",
+"25-cc0-bang-firework-sfx:fw_03.ogg",
+"25-cc0-bang-firework-sfx:fw_04.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"flare-ignition:ignition.flac",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"dot": [
+"30-cc0-sfx-loops:rain.ogg",
+"catching-fire:flame_0.ogg",
+"ogazuhl-sound-effects:torchBurning.ogg"
+],
+"tu_nuoc": [
+"40-cc0-water-splash-slime-sfx:loop_bubbles_02.ogg",
+"water-waves:wave_03_cc0-11505__transitking__wavesound.flac"
+],
+"trung_nuoc1": [
+"100-cc0-sfx:splash_01.ogg",
+"40-cc0-water-splash-slime-sfx:bubble_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_05.ogg",
+"action-sounds:Drop In Water.wav"
+],
+"trung_nuoc2": [
+"100-cc0-sfx:splash_01.ogg",
+"40-cc0-water-splash-slime-sfx:bubble_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_11.ogg",
+"action-sounds:Drop In Water.wav"
+],
+"trung_nuoc3": [
+"100-cc0-sfx:splash_01.ogg",
+"40-cc0-water-splash-slime-sfx:bubble_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_02.ogg",
+"action-sounds:Drop In Water.wav"
+],
+"trung_nuoc_to1": [
+"40-cc0-water-splash-slime-sfx:bubble_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_07.ogg",
+"action-sounds:Drop In Water.wav",
+"ocean-splash:cannon_miss_0.ogg",
+"water-waves:wave_04_cc0-11505__transitking__wavesound.flac"
+],
+"trung_nuoc_to2": [
+"40-cc0-water-splash-slime-sfx:bubble_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_07.ogg",
+"action-sounds:Drop In Water.wav",
+"ocean-splash:cannon_miss_0.ogg",
+"water-waves:wave_04_cc0-11505__transitking__wavesound.flac"
+],
+"cuoi_nuoc": [
+"40-cc0-water-splash-slime-sfx:bubble_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_07.ogg",
+"action-sounds:Drop In Water.wav",
+"ocean-splash:cannon_miss_0.ogg",
+"water-waves:wave_02_cc0-11505__transitking__wavesound.flac",
+"water-waves:wave_04_cc0-11505__transitking__wavesound.flac",
+"waterflow-sound:waterflow.mp3"
+],
+"uot": [
+"40-cc0-water-splash-slime-sfx:bubble_02.ogg",
+"40-cc0-water-splash-slime-sfx:splash_10.ogg",
+"40-cc0-water-splash-slime-sfx:splash_12.ogg"
+],
+"tu_dien": [
+"electricity-game-sound-pack:snaploop.wav"
+],
+"trung_dien1": [
+"electricity-game-sound-pack:snaploop.wav",
+"misc-sfx-pack:ElectricSpark.ogg",
+"misc-sfx-pack:LightningStrike.ogg"
+],
+"trung_dien2": [
+"electricity-game-sound-pack:snaploop.wav",
+"misc-sfx-pack:ElectricSpark.ogg",
+"misc-sfx-pack:LightningStrike.ogg"
+],
+"trung_dien3": [
+"electricity-game-sound-pack:snaploop.wav",
+"misc-sfx-pack:ElectricSpark.ogg",
+"misc-sfx-pack:LightningStrike.ogg"
+],
+"trung_dien_to1": [
+"100-cc0-sfx-2:sfx100v2_thunder_01.ogg",
+"electricity-game-sound-pack:snaploop.wav",
+"misc-sfx-pack:LightningStrike.ogg"
+],
+"trung_dien_to2": [
+"100-cc0-sfx-2:sfx100v2_thunder_01.ogg",
+"electricity-game-sound-pack:snaploop.wav",
+"misc-sfx-pack:LightningStrike.ogg"
+],
+"cuoi_dien": [
+"100-cc0-sfx-2:sfx100v2_thunder_01.ogg",
+"electricity-game-sound-pack:snaploop.wav",
+"misc-sfx-pack:LightningStrike.ogg"
+],
+"te": [
+"electricity-game-sound-pack:snaploop.wav"
+],
+"tu_dat": [
+"80-cc0-rpg-sfx:stones_03.ogg",
+"cave-in:cave_in_-_starninjas_0.ogg",
+"moving-boulder:move_boulder_0.ogg"
+],
+"trung_dat1": [
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_breaking_01.ogg",
+"80-cc0-rpg-sfx:stones_02.ogg",
+"breaking-rock:rock_break_0.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"trung_dat2": [
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_falling_03.ogg",
+"80-cc0-rpg-sfx:stones_02.ogg",
+"breaking-rock:rock_break_0.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"trung_dat3": [
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_breaking_03.ogg",
+"80-cc0-rpg-sfx:stones_02.ogg",
+"breaking-rock:rock_break_0.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"trung_dat_to1": [
+"75-cc0-breaking-falling-hit-sfx:bfh1_falling_01.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_falling_01.ogg",
+"80-cc0-rpg-sfx:stones_01.ogg",
+"breaking-rock:rock_break_0.ogg",
+"cave-in:cave_in_-_starninjas_0.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"trung_dat_to2": [
+"75-cc0-breaking-falling-hit-sfx:bfh1_falling_01.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_falling_01.ogg",
+"80-cc0-rpg-sfx:stones_01.ogg",
+"breaking-rock:rock_break_0.ogg",
+"cave-in:cave_in_-_starninjas_0.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"cuoi_dat": [
+"75-cc0-breaking-falling-hit-sfx:bfh1_falling_01.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_falling_01.ogg",
+"80-cc0-rpg-sfx:stones_01.ogg",
+"breaking-rock:rock_break_0.ogg",
+"cave-in:cave_in_-_starninjas_0.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"tu_gio": [
+"large-wings-flap:wings_flap_large.flac"
+],
+"trung_gio1": [
+"37-hitspunches:hit25.mp3",
+"swish-bamboo-stick-weapon-swhoshes:swosh-29.flac"
+],
+"trung_gio2": [
+"37-hitspunches:hit25.mp3",
+"swish-bamboo-stick-weapon-swhoshes:swosh-42.flac"
+],
+"trung_gio3": [
+"37-hitspunches:hit25.mp3",
+"swish-bamboo-stick-weapon-swhoshes:swosh-36.flac"
+],
+"trung_gio_to1": [
+"air-whoosh:whoosh2_0.wav",
+"air-woosh-move:air_move.wav",
+"large-wings-flap:wings_flap_large.flac",
+"swish-bamboo-stick-weapon-swhoshes:swosh-29.flac"
+],
+"trung_gio_to2": [
+"air-whoosh:whoosh2_0.wav",
+"air-woosh-move:air_move.wav",
+"large-wings-flap:wings_flap_large.flac",
+"swish-bamboo-stick-weapon-swhoshes:swosh-29.flac"
+],
+"cuoi_gio": [
+"air-woosh-move:air_move.wav",
+"large-wings-flap:wings_flap_large.flac",
+"swish-bamboo-stick-weapon-swhoshes:swosh-29.flac",
+"wind:Wind3.ogg",
+"windy-ambient-noise:windy_ambiance_0.ogg"
+],
+"tu_co": [
+"20-rustles-dry-leaves:rustle08.flac",
+"20-rustles-dry-leaves:rustle13.flac",
+"sound-effects-pack:crumples1.wav"
+],
+"trung_co1": [
+"10-impactshield-blocks:impact.3.ogg",
+"20-rustles-dry-leaves:rustle02.flac",
+"20-rustles-dry-leaves:rustle10.flac",
+"37-hitspunches:hit29.mp3",
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg"
+],
+"trung_co2": [
+"10-impactshield-blocks:impact.3.ogg",
+"20-rustles-dry-leaves:rustle10.flac",
+"20-rustles-dry-leaves:rustle17.flac",
+"37-hitspunches:hit29.mp3",
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg"
+],
+"trung_co3": [
+"10-impactshield-blocks:impact.3.ogg",
+"20-rustles-dry-leaves:rustle10.flac",
+"20-rustles-dry-leaves:rustle16.flac",
+"37-hitspunches:hit29.mp3",
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg"
+],
+"trung_co_to1": [
+"20-rustles-dry-leaves:rustle10.flac",
+"20-rustles-dry-leaves:rustle13.flac",
+"35-wooden-crackshitsdestructions:crack02.mp3",
+"35-wooden-crackshitsdestructions:impactwood15.mp3",
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg"
+],
+"trung_co_to2": [
+"20-rustles-dry-leaves:rustle10.flac",
+"35-wooden-crackshitsdestructions:crack02.mp3",
+"35-wooden-crackshitsdestructions:impactwood15.mp3",
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg"
+],
+"cuoi_co": [
+"20-rustles-dry-leaves:rustle10.flac",
+"20-rustles-dry-leaves:rustle13.flac",
+"35-wooden-crackshitsdestructions:crack02.mp3",
+"35-wooden-crackshitsdestructions:crack05.mp3",
+"35-wooden-crackshitsdestructions:impactwood15.mp3",
+"35-wooden-crackshitsdestructions:impactwood17.mp3",
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg",
+"tree-chop-fall-thud:chop-tree-fall.ogg"
+],
+"dam1": [
+"37-hitspunches:hit06.mp3",
+"thwack-sounds:thwack-09.wav"
+],
+"trung_x1": [
+"37-hitspunches:hit06.mp3",
+"thwack-sounds:thwack-09.wav"
+],
+"dam2": [
+"37-hitspunches:hit20.mp3",
+"thwack-sounds:thwack-07.wav"
+],
+"trung_x2": [
+"37-hitspunches:hit20.mp3",
+"thwack-sounds:thwack-07.wav"
+],
+"dam3": [
+"37-hitspunches:hit33.mp3",
+"thwack-sounds:thwack-09.wav"
+],
+"trung_x3": [
+"37-hitspunches:hit33.mp3",
+"thwack-sounds:thwack-09.wav"
+],
+"trung_x_to1": [
+"35-wooden-crackshitsdestructions:impactwood23.mp3",
+"37-hitspunches:hit36.mp3",
+"thwack-sounds:thwack-07.wav"
+],
+"trung_x_to2": [
+"35-wooden-crackshitsdestructions:impactwood23.mp3",
+"37-hitspunches:hit24.mp3",
+"thwack-sounds:thwack-09.wav"
+],
+"vut1": [
+"air-woosh-move:air_move.wav",
+"swish-bamboo-stick-weapon-swhoshes:swosh-36.flac"
+],
+"vut2": [
+"20-rustles-dry-leaves:rustle10.flac",
+"air-woosh-move:air_move.wav",
+"swish-bamboo-stick-weapon-swhoshes:swosh-42.flac"
+],
+"vut_to": [
+"air-woosh-move:air_move.wav",
+"large-wings-flap:wings_flap_large.flac"
+],
+"ne": [
+"swish-bamboo-stick-weapon-swhoshes:swosh-29.flac"
+],
+"chi": [
+"54-casino-sound-effects-cards-dice-chips:card-shove-3.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_glass_breaking_05.ogg",
+"hit-sounds:Metal Hit 2.wav",
+"misc-sfx-pack:MetalDing.ogg"
+],
+"khac": [
+"35-wooden-crackshitsdestructions:impactwood07.mp3",
+"75-cc0-breaking-falling-hit-sfx:bfh1_hit_01.ogg"
+],
+"do": [
+"10-impactshield-blocks:impact.9.ogg",
+"hit-sounds:Metal Hit 1.wav",
+"misc-sfx-pack:MetalDing.ogg"
+],
+"khien": [
+"100-cc0-metal-and-wood-sfx:metal_slam_01.ogg",
+"misc-sfx-pack:MetalDing.ogg",
+"sound-effects-pack:UI_032.wav"
+],
+"vokhien": [
+"37-hitspunches:hit33.mp3",
+"75-cc0-breaking-falling-hit-sfx:bfh1_glass_breaking_04.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_glass_falling_02.ogg",
+"glass-break:glass_breaking.wav"
+],
+"hoi": [
+"40-cc0-water-splash-slime-sfx:bubble_02.ogg",
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_022.wav"
+],
+"hoi_to": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"40-cc0-water-splash-slime-sfx:bubble_02.ogg",
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_022.wav"
+],
+"khien_to": [
+"100-cc0-metal-and-wood-sfx:metal_slam_01.ogg",
+"misc-sfx-pack:MetalDing.ogg",
+"sound-effects-pack:UI_032.wav"
+],
+"tot": [
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:djembe1.wav",
+"sound-effects-pack:djembe2.wav"
+],
+"tot_to": [
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:djembe1.wav",
+"sound-effects-pack:djembe2.wav"
+],
+"nhanh": [
+"air-woosh-move:air_move.wav",
+"sound-effects-pack:djembe3.wav"
+],
+"xau": [
+"energy-drain:qubodup-PowerDrain.flac",
+"sound-effects-pack:UI_022.wav"
+],
+"cham": [
+"40-cc0-water-splash-slime-sfx:slime_10.ogg",
+"40-cc0-water-splash-slime-sfx:slime_15.ogg",
+"energy-drain:qubodup-PowerDrain.flac"
+],
+"nutgiap": [
+"10-impactshield-blocks:impact.3.ogg",
+"35-wooden-crackshitsdestructions:crack05.mp3",
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_breaking_03.ogg"
+],
+"cay": [
+"sound-effects-pack:cough3.wav"
+],
+"nghen": [
+"sound-effects-pack:gulp1.wav"
+],
+"ngu": [
+"action-sounds:Sleep Snorf.wav"
+],
+"sach": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"40-cc0-water-splash-slime-sfx:splash_14.ogg"
+],
+"dayno": [
+"catching-fire:flame_0.ogg",
+"ogazuhl-sound-effects:torchBurning.ogg",
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_031.wav",
+"sound-effects-pack:djembe1.wav"
+],
+"guc": [
+"100-cc0-metal-and-wood-sfx:misc_03.ogg",
+"50-rpg-sound-effects:cloth3.ogg",
+"energy-drain:qubodup-PowerDrain.flac",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"day": [
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_022.wav",
+"sound-effects-pack:djembe1.wav",
+"sound-effects-pack:djembe2.wav"
+],
+"net": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg"
+],
+"luot": [
+"100-cc0-metal-and-wood-sfx:wood_hammer_02.ogg",
+"sound-effects-pack:UI_020.wav"
+],
+"vong": [
+"100-cc0-sfx:gong_02.ogg",
+"sound-effects-pack:djembe1.wav"
+],
+"qua": [
+"7-eating-crunches:crunch.1.ogg",
+"sound-effects-pack:UI_020.wav",
+"various-paper-sound-effects:Paper Crushed - 1.wav"
+],
+"bau": [
+"100-cc0-sfx:gong_01.ogg",
+"100-cc0-sfx:gong_02.ogg",
+"sound-effects-pack:UI_031.wav",
+"sound-effects-pack:djembe1.wav"
+],
+"chieucuoi": [
+"100-cc0-sfx:gong_01.ogg",
+"100-cc0-sfx:gong_02.ogg",
+"sound-effects-pack:djembe1.wav",
+"sound-effects-pack:djembe2.wav"
+],
+"tu_ho": [
+"25-sounds-from-avalanche-minigame:jingle.ogg"
+],
+"ky_trong": [
+"sound-effects-pack:djembe1.wav"
+],
+"ky_chieng": [
+"100-cc0-sfx:gong_01.ogg",
+"100-cc0-sfx:gong_02.ogg"
+],
+"ky_chuong": [
+"sound-effects-pack:UI_015.wav"
+],
+"ky_tre": [
+"10-impactshield-blocks:impact.4.ogg",
+"10-impactshield-blocks:impact.5.ogg",
+"10-impactshield-blocks:impact.9.ogg"
+],
+"ky_song": [
+"sound-effects-pack:tap-water-2.wav",
+"water-waves:wave_02_cc0-11505__transitking__wavesound.flac"
+],
+"ky_loc": [
+"large-wings-flap:wings_flap_large.flac"
+],
+"ky_da": [
+"80-cc0-rpg-sfx:stones_03.ogg",
+"stone-door:stone_door.ogg"
+],
+"ky_lo": [
+"100-cc0-metal-and-wood-sfx:metal_slam_01.ogg",
+"100-cc0-sfx-2:sfx100v2_air_01.ogg",
+"50-rpg-sound-effects:metalPot2.ogg"
+],
+"ky_xu": [
+"coin-sounds-1:Coin10.mp3",
+"coin-sounds-1:Coin11.mp3",
+"coin-sounds-1:Coin5.mp3",
+"coin-sounds-1:Coin7.mp3"
+],
+"ky_giay": [
+"10-book-page-flips:book_flip.9.ogg",
+"various-paper-sound-effects:Paper Crushed - 1.wav"
+],
+"ky_vai": [
+"50-rpg-sound-effects:cloth1.ogg",
+"50-rpg-sound-effects:cloth3.ogg",
+"50-rpg-sound-effects:cloth4.ogg",
+"air-woosh-move:air_move.wav"
+],
+"ky_soi": [
+"100-cc0-sfx-2:sfx100v2_air_01.ogg",
+"30-cc0-sfx-loops:water_boiling.ogg",
+"40-cc0-water-splash-slime-sfx:loop_bubbles_1.ogg"
+],
+"ky_nhieu": [
+"frequency-static-sound-effects:static1.wav"
+],
+"ky_nhai": [
+"7-eating-crunches:crunch.2.ogg",
+"7-eating-crunches:crunch.7.ogg"
+],
+"ky_rom": [
+"20-rustles-dry-leaves:rustle04.flac",
+"20-rustles-dry-leaves:rustle13.flac"
+],
+"ky_canh": [
+"large-wings-flap:wings_flap_large.flac"
+],
+"ky_bang": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"ice-breakingshattering:LedasLuzta.ogg",
+"ice-breakingshattering:LedasLuzta5.ogg"
+],
+"ky_gia": [
+"100-cc0-metal-and-wood-sfx:wood_hammer_01.ogg",
+"moving-boulder:boulder_drop_0.ogg"
+],
+"ky_sam": [
+"100-cc0-sfx-2:sfx100v2_thunder_01.ogg"
+],
+"tap": [
+"51-ui-sound-effects-buttons-switches-and-clicks:click3.wav",
+"pop-sounds:pop7.ogg"
+],
+"lui": [
+"pop-sounds:pop7.ogg"
+],
+"mo": [
+"10-book-page-flips:book_flip.1.ogg",
+"54-casino-sound-effects-cards-dice-chips:card-slide-7.ogg",
+"pop-sounds:pop1.ogg"
+],
+"dong": [
+"10-book-page-flips:book_flip.1.ogg",
+"50-rpg-sound-effects:bookPlace1.ogg",
+"pop-sounds:pop1.ogg"
+],
+"bung": [
+"air-woosh-move:air_move.wav",
+"pop-sounds:pop3.ogg"
+],
+"gap": [
+"pop-sounds:pop3.ogg"
+],
+"lat": [
+"54-casino-sound-effects-cards-dice-chips:card-place-1.ogg",
+"54-casino-sound-effects-cards-dice-chips:card-slide-1.ogg"
+],
+"trang": [
+"50-rpg-sound-effects:bookFlip2.ogg"
+],
+"chon": [
+"100-cc0-metal-and-wood-sfx:wood_hit_05.ogg",
+"sound-effects-pack:UI_020.wav"
+],
+"dongy": [
+"100-cc0-metal-and-wood-sfx:wood_hammer_01.ogg",
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"sound-effects-pack:UI_020.wav"
+],
+"khong": [
+"100-cc0-metal-and-wood-sfx:wood_hammer_01.ogg",
+"sound-effects-pack:fruit3.wav"
+],
+"xu": [
+"coin-sounds-1:Coin5.mp3",
+"coin-sounds-1:Coin7.mp3"
+],
+"thuong": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"coin-sounds-1:Coin10.mp3",
+"coin-sounds-1:Coin7.mp3",
+"sound-effects-pack:UI_020.wav"
+],
+"deo": [
+"50-rpg-sound-effects:beltHandle1.ogg",
+"50-rpg-sound-effects:handleSmallLeather.ogg",
+"50-rpg-sound-effects:metalLatch.ogg"
+],
+"ren": [
+"100-cc0-sfx-2:sfx100v2_air_01.ogg",
+"hammer-on-anvil:forger_0.ogg"
+],
+"ghep": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"fireball-1:105016__julien-matthey__jm-fx-fireball-01.wav",
+"hammer-on-anvil:forger_0.ogg",
+"sound-effects-pack:UI_020.wav"
+],
+"doi": [
+"54-casino-sound-effects-cards-dice-chips:dice-shake-1.ogg",
+"54-casino-sound-effects-cards-dice-chips:dice-throw-1.ogg"
+],
+"an": [
+"7-eating-crunches:crunch.1.ogg",
+"7-eating-crunches:crunch.6.ogg"
+],
+"tim": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"7-eating-crunches:crunch.1.ogg",
+"7-eating-crunches:crunch.6.ogg",
+"sound-effects-pack:UI_020.wav"
+],
+"len": [
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_022.wav",
+"sound-effects-pack:djembe2.wav"
+],
+"duyen": [
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_022.wav"
+],
+"la": [
+"20-rustles-dry-leaves:rustle10.flac"
+],
+"stamp": [
+"50-rpg-sound-effects:bookPlace3.ogg",
+"sound-effects-pack:fruit1.wav"
+],
+"phahoai": [
+"energy-drain:qubodup-PowerDrain.flac"
+],
+"dem": [
+"10-impactshield-blocks:impact.9.ogg",
+"100-cc0-metal-and-wood-sfx:wood_hammer_01.ogg"
+],
+"lo": [
+"100-cc0-sfx:gong_02.ogg",
+"sound-effects-pack:djembe1.wav"
+],
+"vach": [
+"20-rustles-dry-leaves:rustle02.flac",
+"20-rustles-dry-leaves:rustle10.flac"
+],
+"khongco": [
+"20-rustles-dry-leaves:rustle16.flac",
+"energy-drain:qubodup-PowerDrain.flac"
+],
+"thay": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"20-rustles-dry-leaves:rustle10.flac",
+"pop-sounds:pop1.ogg",
+"sound-effects-pack:UI_020.wav"
+],
+"buoc0": [
+"different-steps-on-wood-stone-leaves-gravel-and-mud:leaves01.ogg",
+"sound-effects-pack:step2.wav"
+],
+"buoc1": [
+"different-steps-on-wood-stone-leaves-gravel-and-mud:leaves01.ogg",
+"sound-effects-pack:step2.wav"
+],
+"vap": [
+"20-rustles-dry-leaves:rustle05.flac",
+"37-hitspunches:hit22.mp3",
+"sound-effects-pack:stumble.wav"
+],
+"up": [
+"100-cc0-metal-and-wood-sfx:wood_close_02.ogg",
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:flip.wav"
+],
+"thoat": [
+"air-woosh-move:air_move.wav",
+"energy-drain:qubodup-PowerDrain.flac"
+],
+"thoila": [
+"20-rustles-dry-leaves:rustle13.flac",
+"large-wings-flap:wings_flap_large.flac"
+],
+"nut": [
+"10-impactshield-blocks:impact.3.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_glass_breaking_04.ogg",
+"75-cc0-breaking-falling-hit-sfx:bfh1_rock_breaking_01.ogg"
+],
+"xonghoa": [
+"100-cc0-sfx-2:sfx100v2_glass_01.ogg",
+"100-cc0-sfx:gong_01.ogg",
+"100-cc0-sfx:gong_02.ogg",
+"25-cc0-bang-firework-sfx:fw_04.ogg",
+"25-sounds-from-avalanche-minigame:jingle.ogg",
+"sound-effects-pack:UI_020.wav",
+"sound-effects-pack:UI_022.wav",
+"sound-effects-pack:djembe1.wav"
+]
+}

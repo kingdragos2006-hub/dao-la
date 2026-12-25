@@ -110,19 +110,19 @@ class Fight {
   khac(u, k) { return LOI.khac(this.b, u, k); } // bản 3D (nap.js) hỏi qua đây
   pick(i) {
     const u = this.actU; if (!u) return; if (!this.mine) { moKN(u.kn[i], u.el, i, u); return; }
-    const c = this.b.cur, vi = this.b.vi(c, i); if (vi) { if (this.sel === i) this.sel = -1; else { this.sel = i; toast(vi); } return; }
+    const c = this.b.cur, vi = this.b.vi(c, i); if (vi) { sfx('khong'); if (this.sel === i) this.sel = -1; else { this.sel = i; toast(vi); } return; }
     if (this.sel === i) { if (!this.can1(i)) return this.commit(i, null); this.sel = -1; return; } this.sel = i; sfx('chon'); say(LOI.doc(c.kn[i], c, i));
   }
-  commit(i, v) { const r = this.input; if (!r || !this.mine || this.b.vi(this.b.cur, i)) return; this.input = null; this.sel = -1; this.used++; try { NOI.danh(this.tran, i, v); } catch (e) { return vuong(e); } r(); }
+  commit(i, v) { const r = this.input; if (!r || !this.mine || this.b.vi(this.b.cur, i)) return; this.input = null; this.sel = -1; this.used++; sfx('dongy', { v: .5 }); try { NOI.danh(this.tran, i, v); } catch (e) { return vuong(e); } r(); }
   // ---- quà quê ----
   moTui() { if (!this.b.qua.some(Boolean)) return toast(LOI.tuiRong(this.tran)); this.tuiMo = !this.tuiMo; this.sel = -1; this.qs = -1; sfx(this.tuiMo ? 'mo' : 'dong'); }
-  chonQua(i) { const b = this.b, k = b.qua[i]; if (!k) return; const vi = !this.mine ? 'Chờ tới lượt đội mình' : b.viAn(i); if (vi) return toast(vi); const d = QUA[k]; if (this.qs === i) { if (!LOI.mot(k)) return this.an(i, null); this.qs = -1; return; } this.qs = i; sfx('chon'); say(d.ten + '. ' + moHT(d)); }
+  chonQua(i) { const b = this.b, k = b.qua[i]; if (!k) return; const vi = !this.mine ? 'Chờ tới lượt đội mình' : b.viAn(i); if (vi) { sfx('khong'); return toast(vi); } const d = QUA[k]; if (this.qs === i) { if (!LOI.mot(k)) return this.an(i, null); this.qs = -1; return; } this.qs = i; sfx('chon'); say(d.ten + '. ' + moHT(d)); }
   an(i, v) { const r = this.input; if (!r || !this.mine || this.b.viAn(i)) return; this.input = null; this.qs = -1; this.tuiMo = false; try { if (!NOI.an(this.tran, i, v)) { this.input = r; return; } } catch (e) { return vuong(e); } r('qua'); }
   // tự đánh có dùng quà không: bật tắt ở Hành trang
   async tuAn() { if (!NOI.tuAn(this.tran)) return; await this.play(this.b.take()); if (!this.dead) await wait(200); }
   tapUnit(u) {
-    if (this.mine && this.qs >= 0) { const l = this.b.anAi(this.qs), k = this.b.qua[this.qs], p = LOI.phi(k, u); if (l.includes(u)) return p ? toast(p) : this.an(this.qs, LOI.mot(k) ? u : null); this.qs = -1; return; }
-    if (this.mine && this.sel >= 0) { const c = this.b.cur, k = c.kn[this.sel], t = this.b.targets(c, k); if (this.b.vi(c, this.sel)) { this.sel = -1; return; } if (t.includes(u)) return this.commit(this.sel, this.can1(this.sel) ? u : null); const p = LOI.chan(k, u); if (p) return toast(p); this.sel = -1; return; }
+    if (this.mine && this.qs >= 0) { const l = this.b.anAi(this.qs), k = this.b.qua[this.qs], p = LOI.phi(k, u); if (l.includes(u)) return p ? (sfx('khong'), toast(p)) : this.an(this.qs, LOI.mot(k) ? u : null); this.qs = -1; return; }
+    if (this.mine && this.sel >= 0) { const c = this.b.cur, k = c.kn[this.sel], t = this.b.targets(c, k); if (this.b.vi(c, this.sel)) { this.sel = -1; return; } if (t.includes(u)) return this.commit(this.sel, this.can1(this.sel) ? u : null); const p = LOI.chan(k, u); if (p) { sfx('khong'); return toast(p); } this.sel = -1; return; }
     if (u.hp > 0) openUnit(this, u);
   }
   toggleAuto() { this.auto = !this.auto; this.tuiMo = false; this.qs = -1; NOI.tuDanh(this.auto); if (this.auto && this.input) { const r = this.input; this.input = null; this.sel = -1; try { NOI.may(this.tran); } catch (e) { return vuong(e); } r(); } }

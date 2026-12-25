@@ -101,7 +101,7 @@ function luatTron() {
 
 class Tron {
   constructor(a) {
-    this.name = 'tron'; this.a = a; this.t = 0; this.pha = 'mo'; this.pt = 0; this.ba = tronBa(S, a, Math.random); this.he = 0; this.giu = false; this.lo = 0; this.luot = VE_LUOT; this.gio = GIO_TIM * 1000; this.la1 = 0; this.up = []; this.thoat = []; this.thay = {}; this.xong = null; this.bong = []; this.keu = 900; this.lac = CHO_TRON.map(() => 0);
+    TG.can('tron'); this.name = 'tron'; this.a = a; this.t = 0; this.pha = 'mo'; this.pt = 0; this.ba = tronBa(S, a, Math.random); this.he = 0; this.giu = false; this.lo = 0; this.luot = VE_LUOT; this.gio = GIO_TIM * 1000; this.la1 = 0; this.up = []; this.thoat = []; this.thay = {}; this.xong = null; this.bong = []; this.keu = 900; this.lac = CHO_TRON.map(() => 0);
     const ds = CHO_TRON.map((_, i) => i).sort(() => Math.random() - .5); this.cho = CHO_TRON.map((_, i) => ({ k: CHO_TRON[ds[i]], mo: 0, id: null, d: 0 })); const c3 = this.cho.map((_, i) => i).sort(() => Math.random() - .5).slice(0, 3);
     this.chay = this.ba.map((id, i) => ({ id, tu: 700 + i * 2050, d: 1500 + Math.random() * 500, i: c3[i] })); // lúc bắt đầu chạy, chạy mất bao lâu, tới chỗ nào
     this.canh = []; let q = 900 + Math.random() * 500; while (q < 7000) { const d = 750 + Math.random() * 450; this.canh.push([q, q + d]); q += d + 850 + Math.random() * 900; } // quãng con canh mở mắt

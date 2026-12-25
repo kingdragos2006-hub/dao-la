@@ -8,7 +8,7 @@
 const THANG = { bac: [0, 2, 5, 7, 9], nam: [0, 3, 5, 7, 10], huynh: [0, 2, 4, 7, 9], oan: [0, 4, 5, 7, 9], thuong: [0, 2, 5, 7, 10] };
 const BAI = {
   // nhà: màn đảo và mọi mục ngoài trận
-  nha: { to: 0.72, nhip: 94, goc: 60, dieu: 'bac', o: 16, nen: ['song', .05], giai: {
+  nha: { to: 0.9, nhip: 94, goc: 60, dieu: 'bac', o: 16, nen: ['song', .05], giai: {
     a: ["5:2 1' 5 4:2 3 4 | 5:3 4 3:2 2:2 | 3:2 4 5 1':2 2' 1' | 5:4~ -:2 4 5 | 1':2 5 4 5:2 3:2 | 4 3 2:2 1:2 2 3 | 4:2 5 4 3 2 1 2 | 1:6~ -:2", '1 3 3 2 3 4 1 1'],
     b: ["2':3 1' 5:2 1':2 | 2':2 3' 2' 1':4~ | 1' 5 4:2 5 4 3:2 | 4:4~ -:4 | 3 4 5:2 1':3 5 | 4:2 5 3 2:4~ | 1 2 3 5 4:2 2:2 | 1:6~ -:2", '3 3 1 4 3 2 4 1'] },
     doan: [{ g: 'a', hat: [['tranh', 0, 1]], dem: [['thua', 'tranh', -12, .45], ['mot', 'tram', -24, .8]], go: { lac: ['..o...o...o...o.', .35] }, a: 1 },
@@ -26,7 +26,7 @@ const BAI = {
       { g: 'b', hat: [['trung', 12, .8]], dem: [['cuon', 'nguyet', 0, .45], ['tram', 'tram', -24, .95]], go: { t_com: ['X.....x.x.....x.', .7], mo: ['..x.x...x.x...x.', .4] }, don: 1 }],
     lop: { cang: { dem: [['chay', 'nguyet', -12, .4]], go: { t_cai: ['X...x...X...x...', .7], senh: ['x.x.x.x.x.x.x.x.', .3] } } } },
   // Bãi Sương ban đêm
-  suong_d: { to: 0.78, nhip: 72, goc: 57, dieu: 'nam', o: 16, nen: ['de', .05], giai: {
+  suong_d: { to: 0.98, nhip: 72, goc: 57, dieu: 'nam', o: 16, nen: ['de', .05], giai: {
     a: ["1:3~ 2 3:4~ | 4:3 3 2:4~ | 3:2 4:2 5:3~ 4 | 4:6~ -:2 | 5:3 4 3:2 4:2 | 3:2 2:2 1:4~ | 5,:2 1:2 2:3 1 | 1:6~ -:2", '3 2 5 1 5 1 2 1'],
     b: ["1':4~ 5:2 4:2 | 5:4~ -:2 3:2 | 4:3 3 2:2 3:2 | 1:6~ -:2 | 2:2 3:2 4:3~ 3 | 4:2 5:2 4:4~ | 3:2 2 1 5,:2 2:2 | 1:6~ -:2", '2 5 1 1 5 2 5 1'] },
     doan: [{ g: 'a', hat: [['bau', 0, 1]], dem: [['thua', 'tranh', 0, .4], ['mot', 'tram', -12, .8], ['nen', 'nen', -12, .9]], go: { t_cai: ['o..o............', .4], mo: ['........o.......', .3] } },
@@ -42,7 +42,7 @@ const BAI = {
       { g: 'b', hat: [['sao', 12, 1], ['trung', 12, .5]], dem: [['cuon', 'tranh', 0, .45], ['dap', 'tram', -24, .95], ['nen', 'nen', -12, .8]], go: { t_com: ['X...x.X...x.', .85], phach: ['..o.o...o.o.', .4], t_de: ['......x...o.', .5] }, don: 1 },
       { g: 'b', hat: [['nguyet', 0, 1]], dem: [['nhip', 'trung', 0, .4], ['tram', 'tram', -24, .95]], go: { t_com: ['X.....x...x.', .8], mo: ['x...x.x...x.', .4], senh: ['......o.....', .35] }, don: 1 }],
     lop: { cang: { dem: [['dap', 'nguyet', -12, .45]], go: { t_cai: ['X.....X.....', .75], senh: ['x.x.x.x.x.x.', .3] } } } },
-  nom_d: { to: 0.85, nhip: 76, goc: 55, dieu: 'oan', o: 12, nen: ['ech', .035], giai: {
+  nom_d: { to: 1.1, nhip: 76, goc: 55, dieu: 'oan', o: 12, nen: ['ech', .035], giai: {
     a: ["3:3~ 2:3 | 1:3 5,:3 | 1:2 2 3:3~ | 2:6~ | 4:3~ 5:2 4 | 3:3 2:3 | 5,:2 1 2:2 3 | 1:6~", '1 3 1 1 1 5 5 1'],
     b: ["5:3~ 4:3 | 3:2 4 5:3 | 1':3~ 5:2 4 | 4:6~ | 3:2 2 1:3 | 2:3 3:3~ | 5,:2 1 2:2 1 | 1:6~", '1 3 1 1 5 1 5 1'] },
     doan: [{ g: 'a', hat: [['bau', 0, 1]], dem: [['thua', 'tranh', 0, .42], ['mot', 'tram', -12, .85], ['nen', 'nen', -12, .9]], go: { mo: ['......o.....', .3], t_cai: ['o...........', .4] } },
@@ -50,7 +50,7 @@ const BAI = {
       { g: 'a', hat: [['sao', 12, .85]], dem: [['cuon', 'tranh', 0, .38], ['mot', 'tram', -12, .85], ['nen', 'nen', -12, .9]], go: { t_cai: ['x.....o.....', .45], mo: ['......o...o.', .35] } }],
     lop: { cang: { dem: [['tram', 'tram', -12, .5]], go: { t_com: ['x.....x...x.', .6] } } } },
   // Đỉnh Sấm Khan ban ngày: trống dồn
-  sam: { to: 0.75, nhip: 132, goc: 57, dieu: 'nam', o: 16, nen: ['gio', .07], giai: {
+  sam: { to: 0.69, nhip: 132, goc: 57, dieu: 'nam', o: 16, nen: ['gio', .07], giai: {
     a: ["1 1 2 3 4:2 3 4 | 5:2 4 3 4:4^ | 4 5 1' 5 4 3 2 3 | 4:2 3 2 1:4 | 1':2 5 1' 5 4 3:2 | 4 3 4 5 4:4~ | 3 4 3 2 3 2 1 5, | 1:4 -:2 3 4", '1 2 2 1 3 2 5 1'],
     b: ["1':3 2' 1':2 5:2 | 4:2 5 1' 5:4~ | 4:3 5 4:2 3:2 | 2 3 4 3 2:4 | 1' 1' 5 4 5 4 3:2 | 4 4 3 2 3:4 | 1 2 3 4 5 4 5 1' | 1':6^ -:2", '2 2 5 2 3 5 2 1'] },
     doan: [{ g: 'a', hat: [['nguyet', 12, 1]], dem: [['dap', 'tram', -24, 1], ['chay', 'nguyet', 0, .35]], go: { t_cai: ['X.....x.X.......', .9], tang: ['x...x...x...x...', .35], t_de: ['..o.o.xo..o.o.xo', .5] }, don: 1 },
@@ -58,7 +58,7 @@ const BAI = {
       { g: 'b', hat: [['tranh', 12, 1], ['nguyet', 0, .6]], dem: [['dap', 'tram', -24, 1], ['nen', 'nen', -12, .9]], go: { t_cai: ['X...x...X...x.x.', .95], t_de: ['..x...x...x...xx', .5], chum: ['x...............', .35] }, a: 1 },
       { g: 'b', hat: [['sao', 12, 1], ['tranh', 0, .6]], dem: [['chay', 'nguyet', 0, .45], ['dap', 'tram', -24, 1], ['nen', 'nen', -12, .9]], go: { t_cai: ['X..x..x.X..x..x.', .95], t_de: ['x.x.x.xxx.x.x.xx', .5], senh: ['..o...o...o...o.', .35] }, don: 1 }],
     lop: { cang: { dem: [['chay', 'tram', -24, .5]], go: { chum: ['o...o...o...o...', .25], t_com: ['x.xxx.xxx.xxx.xx', .5] } } } },
-  sam_d: { to: 0.79, nhip: 92, goc: 52, dieu: 'nam', o: 16, nen: ['gio', .1], giai: {
+  sam_d: { to: 1.07, nhip: 92, goc: 52, dieu: 'nam', o: 16, nen: ['gio', .1], giai: {
     a: ["1:2 -:2 1 2 1:2 | 5,:4~ -:4 | 1:2 -:2 3 4 3:2 | 2:4~ -:4 | 4:2 - 4 5:2 4:2 | 3:2 4 3 2:4~ | 1 2 3:2 2:2 5,:2 | 1:4~ -:4", '1 5 3 2 2 5 2 1'],
     b: ["1':3~ 5 4:4 | 5:3~ 4 3:4 | 4:2 3 2 3:2 1:2 | 2:6~ -:2 | 1:2 2 3 4:2 5:2 | 4 3 2:2 3:4~ | 2:2 1:2 5,:2 2:2 | 1:6~ -:2", '1 5 1 2 2 5 2 1'] },
     doan: [{ g: 'a', hat: [['bau', 0, 1]], dem: [['mot', 'tram', -12, 1], ['nen', 'nen', 0, .9]], go: { t_cai: ['X..x....o..o....', .8], tang: ['........o...o...', .3] } },
@@ -66,7 +66,7 @@ const BAI = {
       { g: 'a', hat: [['nguyet', 12, .8], ['bau', 0, .7]], dem: [['chay', 'tranh', 0, .3], ['dap', 'tram', -12, .8], ['nen', 'nen', 0, .9]], go: { t_cai: ['X..x..x.X..x....', .9], t_de: ['......o.......oo', .4] }, don: 1 }],
     lop: { cang: { dem: [['chay', 'tram', -12, .45]], go: { t_com: ['x..xx..xx..xx..x', .6], chum: ['........o.......', .25] } } } },
   // trùm
-  trum: { to: 0.79, nhip: 142, goc: 50, dieu: 'nam', o: 16, giai: {
+  trum: { to: 0.66, nhip: 142, goc: 50, dieu: 'nam', o: 16, giai: {
     a: ["1:3 2 1:2 5,:2 | 1:3 3 2:4~ | 1:2 2 3 4:3 3 | 2:2 1:2 5,:4 | 4:3 5 4:2 3:2 | 4:2 5 4 3:4~ | 2 3 2 1 5,:2 2:2 | 1:6^ -:2", '1 2 1 2 5 5 2 1'],
     b: ["1':2 5 1' 5:2 4:2 | 5:2 4 5 4:4~ | 4 4 3 4 5:2 4:2 | 3:2 2:2 1:4 | 1':2 5 1' 2':2 1':2 | 5 4 5 1' 5:4~ | 4 3 2 3 2 1 5, 2 | 1:6^ -:2", '2 2 5 1 2 5 2 1'] },
     doan: [{ g: 'a', hat: [['nguyet', 12, .9], ['bau', 12, .5]], dem: [['chay', 'tram', -12, .9], ['nen', 'nen', 0, .9]], go: { t_cai: ['X..x..X...x.X...', 1], t_de: ['x.oox.oox.oox.oo', .4], cong: ['x...............', .3, 4] }, don: 1 },
@@ -75,7 +75,7 @@ const BAI = {
       { g: 'b', hat: [['tranh', 24, .9], ['sao', 12, .7]], dem: [['chay', 'tram', -12, .95], ['nen', 'nen', 0, 1]], go: { t_cai: ['X.....X.....X...', .95], tang: ['x.x.x.x.x.x.x.x.', .35], t_de: ['....x.......x.xx', .5] }, don: 1 }],
     lop: { cang: { dem: [['chay', 'nguyet', 12, .3]], go: { t_com: ['X.xxX.xxX.xxX.xx', .55], senh: ['x.x.x.x.x.x.x.x.', .3] } } } },
   // thú câu đố: lạ lùng, nghịch
-  cau: { to: 0.83, nhip: 106, goc: 60, dieu: 'huynh', o: 16, lac: .14, giai: {
+  cau: { to: 0.91, nhip: 106, goc: 60, dieu: 'huynh', o: 16, lac: .14, giai: {
     a: ["1 - 3 - 5 4 3 - | 2 - 4 - 3:2/ -:2 | 1 - 3 - 5 4 5 1' | 4:3~ 3 2:2 -:2 | 3 3 - 3 5 - 4 - | 2 2 - 2 4 - 3 - | 1 2 3 5 4 2 3 2 | 1:2 -:2 1' -:3", '1 4 1 4 1 4 1 1'],
     b: ["5:3/ 4 3:2 -:2 | 4:3/ 3 2:2 -:2 | 1 2 3 4 5 - 1' - | 5:4~ -:4 | 5 - 5 4 3 - 3 2 | 1 - 2 - 4:2/ 3:2 | 5, - 1 - 2 3 2 - | 1:2 -:6", '5 4 1 2 5 1 5 1'] },
     doan: [{ g: 'a', hat: [['trung', 0, 1]], dem: [['nhip', 'nguyet', 0, .45], ['tram', 'tram', -24, .95]], go: { mo: ['x...x.x...x.x...', .5], tang: ['....x.......x...', .4] } },
@@ -84,7 +84,7 @@ const BAI = {
       { g: 'b', hat: [['sao', 12, .9], ['bau', 0, .5]], dem: [['cuon', 'trung', 0, .4], ['tram', 'tram', -24, .95]], go: { t_com: ['X..x..x...x.x...', .7], phach: ['....x.......x...', .4], senh: ['..o...o...o...o.', .3] }, don: 1 }],
     lop: { cang: { dem: [['chay', 'nguyet', 0, .35]], go: { t_de: ['x.xxx.xxx.xxx.xx', .4], t_cai: ['X.......X.......', .7] } } } },
   // Cây Đa: vắng, cao, có cồng
-  da: { to: 0.78, nhip: 86, goc: 55, dieu: 'thuong', o: 16, nen: ['gio', .06], giai: {
+  da: { to: 0.9, nhip: 86, goc: 55, dieu: 'thuong', o: 16, nen: ['gio', .06], giai: {
     a: ["1:4~ 4:4 | 3:3 4 3:4~ | 5:3 4 3:2 4:2 | 2:6~ -:2 | 1:2 2:2 3:2 5:2 | 4:6~ 3:2 | 2:3 3 2:2 5,:2 | 1:6~ -:2", '1 3 5 4 3 1 5 1'],
     b: ["1':4~ 5:2 4:2 | 5:3 4 3:4 | 4:2 5:2 1':2 2':2 | 1':6~ -:2 | 2':3 1' 5:2 4:2 | 3:2 4:2 2:4~ | 1:2 3:2 2:2 5,:2 | 1:6~ -:2", '4 5 4 3 4 5 3 1'] },
     doan: [{ g: 'a', hat: [['tranh', 12, .9]], dem: [['mot', 'tram', -12, .9], ['nen', 'nen', -12, 1]], go: { cong: ['x...............', .3, 2], t_cai: ['o..........o....', .45] } },
@@ -93,7 +93,7 @@ const BAI = {
       { g: 'b', hat: [['trung', 12, .8], ['tranh', 0, .5]], dem: [['nhip', 'nguyet', 0, .35], ['tram', 'tram', -12, .85], ['nen', 'nen', -12, .9]], go: { t_com: ['x.....x...x.....', .6], t_cai: ['x...............', .6], senh: ['............o...', .3] }, don: 1 }],
     lop: { cang: { dem: [['dap', 'tram', -12, .6]], go: { t_com: ['X..x..x.X..x..x.', .7], t_de: ['....x.......x.xx', .45] } } } },
   // Trốn Tìm: rón rén. Lúc đếm thì chỉ có mõ và trầm, lớp tim bật lúc đi tìm
-  tron: { to: 0.87, nhip: 118, goc: 62, dieu: 'huynh', o: 16, lac: .1, giai: {
+  tron: { to: 0.97, nhip: 118, goc: 62, dieu: 'huynh', o: 16, lac: .1, giai: {
     a: ["1 3 4 3 5 4 3:2 | 1 3 4 3 2:2 -:2 | 2 4 5 4 1' 5 4:2 | 5 4 3 2 1:2 -:2 | 1' 1' 5 4 5:2 3:2 | 4 4 3 2 3:2 1:2 | 2 3 4 5 4 3 2 3 | 1:2 1':2 -:4", '1 4 4 1 5 1 4 1'],
     b: ["5 - 5 - 4 5 1':2 | 4 - 4 - 3 4 5:2 | 3 - 3 4 5 4 3 2 | 3:2 2:2 1:4 | 1 2 3:2 2 3 4:2 | 3 4 5:2 4 5 1':2 | 2' 1' 5 4 3 4 2 3 | 1:2 -:6", '1 1 5 4 4 1 4 1'] },
     doan: [{ g: 'a', gl: 'tim', hat: [['trung', 0, .9]], dem: [['tram', 'tram', -24, .9]], go: { mo: ['x...x...x...x.o.', .5], lac: ['..o...o...o...o.', .35] } },
@@ -101,12 +101,12 @@ const BAI = {
       { g: 'a', gl: 'tim', hat: [['tranh', 12, .7], ['trung', 0, .5]], dem: [['tram', 'tram', -24, .9]], go: { mo: ['x...x...x...x.o.', .5], phach: ['..o...o...o...o.', .3] } }],
     lop: { tim: { dem: [['nhip', 'tranh', 0, .4]], go: { t_com: ['x.....o...o.....', .45] } } } },
   // chạy đua về gốc
-  dua: { to: 0.65, nhip: 164, goc: 62, dieu: 'huynh', o: 16, giai: {
+  dua: { to: 0.6, nhip: 164, goc: 62, dieu: 'huynh', o: 16, giai: {
     a: ["1' 1' 5 4 5 4 3 4 | 5 5 4 3 4 3 2:2 | 2 3 4 5 4 5 1' 5 | 1' 5 4 3 2:2 1:2", '1 2 4 1'] },
     doan: [{ g: 'a', hat: [['nguyet', 12, .9], ['trung', 12, .6]], dem: [['dap', 'tram', -24, 1], ['chay', 'tranh', 0, .35]], go: { t_com: ['X.xxX.xxX.xxX.xx', .8], phach: ['..x...x...x...x.', .45], senh: ['x.x.x.x.x.x.x.x.', .3] } }, { g: 'a', hat: [['sao', 12, 1], ['nguyet', 0, .6]], dem: [['dap', 'tram', -24, 1], ['chay', 'tranh', 0, .35]], go: { t_com: ['X.xxX.xxX.xxX.xx', .85], t_de: ['....x.......x...', .6], senh: ['x.x.x.x.x.x.x.x.', .3] } }] },
   // thắng, thua: một câu rồi thôi
   thang: { to: 0.92, nhip: 128, goc: 62, dieu: 'bac', o: 16, mot: 1, giai: { a: ["3 4 5 1':2 5 1' 2' | 1':6^ -:2", '3 1'] }, doan: [{ g: 'a', hat: [['tranh', 12, 1], ['sao', 12, .9], ['nguyet', 0, .7]], dem: [['cuon', 'tranh', 0, .5], ['dap', 'tram', -24, 1], ['nen', 'nen', -12, .9]], go: { t_cai: ['x.x.x.xxX...x...', .9, 1], t_de: ['xxxxxxxxx.......', .5], cong: ['........x.......', .35], chum: ['........x.......', .4], senh: ['x.x.x.x.x.x.x...', .4] } }] },
-  thua: { to: 0.91, nhip: 76, goc: 57, dieu: 'nam', o: 16, mot: 1, giai: { a: ["4:2 3:2 2:2 1:2 | 5,:6~ -:2", '1 5'] }, doan: [{ g: 'a', hat: [['bau', 0, 1]], dem: [['thua', 'tranh', 0, .4], ['mot', 'tram', -12, .9], ['nen', 'nen', -12, .8]], go: { t_cai: ['o..o....o.......', .5], mo: ['............o...', .3] } }] },
+  thua: { to: 1.36, nhip: 76, goc: 57, dieu: 'nam', o: 16, mot: 1, giai: { a: ["4:2 3:2 2:2 1:2 | 5,:6~ -:2", '1 5'] }, doan: [{ g: 'a', hat: [['bau', 0, 1]], dem: [['thua', 'tranh', 0, .4], ['mot', 'tram', -12, .9], ['nen', 'nen', -12, .8]], go: { t_cai: ['o..o....o.......', .5], mo: ['............o...', .3] } }] },
 };
 // kiểu đệm: [bước, cách bậc gốc mấy bậc ('n' là quãng năm), dài mấy bước, to nhỏ]
 const KIEU_DEM = {
@@ -133,7 +133,8 @@ const Nhac = {
       if (D.a) { const o = n * O - 5, N = 10; for (let i = 0; i < N; i++) ds.push({ t: o + i * .5, k: 'tranh', m: cao(16 - i) , d: 3, v: .22 + .02 * i, x: 'a' }); } // tiếng á: vuốt dây từ cao xuống
       ds.sort((a, b) => a.t - b.t); return { dai: n * O, ds };
     });
-    const mau = new Set(); for (const D of doan) for (const e of D.ds) mau.add(Am.mau(e.k, e.m)[0]); if (B.nen) mau.add('nc ' + B.nen[0]); const v = { doan, mau: [...mau], buoc: 60 / B.nhip / 4 }; this.tom.set(ten, v); return v;
+    const mau = new Set(B.nen ? ['nc ' + B.nen[0]] : []); for (const e of doan[0].ds) if (!e.lop) mau.add(Am.mau(e.k, e.m)[0]); const dau = [...mau]; for (const D of doan) for (const e of D.ds) mau.add(Am.mau(e.k, e.m)[0]); const v = { doan, dau, mau: [...mau], // dau: đủ những mẫu này là bắt đầu chơi được, phần sau làm tiếp trong lúc chơi
+      buoc: 60 / B.nhip / 4 }; this.tom.set(ten, v); return v;
   },
   // ---- chọn bài theo màn ----
   can() {
@@ -162,9 +163,9 @@ const Nhac = {
   xuong(D, e, t) { if (e.lop && !this.lop.has(e.lop)) return; const B = D.B, le = B.lac && e.t % 4 === 2 ? B.lac * D.b.buoc * 2 : 0, h = t + le + (e.k === 'nen' ? 0 : Math.random() * .009); if (e.chinh && e.d >= 4 && e.k !== 'trung' && Math.random() < .24) this.not(D, Object.assign({}, e, { m: e.tren, d: .5, v: e.v * .5, x: '' }), Math.max(Am.gio(), h - .07)); this.not(D, e, h); },
   buoc() {
     const c = Am.ac; if (!c || c.state !== 'running') return; const t = Am.gio(); this.don(); const im = !Am.mucNhac(), can = im ? '' : this.can(); this.muon = can;
-    if (can !== this.ten || can && !this.dang) { if (!can) { if (this.dang) this.bo(this.dang, .7); this.ten = ''; } else { const b = this.dich(can), thieu = b.mau.filter(k => !Am.co(k)); if (thieu.length) Am.xep(thieu, 1); if (!thieu.length || thieu.length < b.mau.length * .25 && !BAI[can].nen) { if (this.dang) this.bo(this.dang, BAI[can].mot || can === 'dua' ? .25 : .9); this.ten = can; this.moBai(can); } else if (this.dang && BAI[this.dang.ten].mot) this.dang = null; } }
+    if (can !== this.ten || can && !this.dang) { if (!can) { if (this.dang) this.bo(this.dang, .7); this.ten = ''; } else { const b = this.dich(can), thieu = b.mau.filter(k => !Am.co(k)); if (thieu.length) Am.xep(thieu, 1); if (!b.dau.some(k => !Am.co(k))) { if (this.dang) this.bo(this.dang, BAI[can].mot || can === 'dua' ? .25 : .9); this.ten = can; this.moBai(can); } else if (this.dang && BAI[this.dang.ten].mot) this.dang = null; } }
     const D = this.dang; if (!D) return; if (D.het) { if (t > D.t0 + .6) scr.nhacX = 1; return; } const T = D.b.doan;
     for (let dem = 0; dem < 400; dem++) { const d = T[D.i % T.length], e = d.ds[D.n]; if (!e || D.het) { if (D.het) break; D.t0 += d.dai * D.b.buoc; D.n = 0; D.i++; if (D.B.mot && D.i >= T.length) { D.het = 1; } if (D.t0 > t + this.TRUOC + 2) break; continue; } const u = D.t0 + e.t * D.b.buoc; if (u > t + this.TRUOC) break; if (u < t - .12) D.t0 += t - u + .05; this.xuong(D, e, Math.max(t, D.t0 + e.t * D.b.buoc)); D.n++; }
   },
-  chay() { if (this.may) return; this.may = setInterval(() => { try { this.buoc(); } catch (e) { if (!this.loi) { this.loi = 1; console.warn('nhạc', e); } } }, 130); try { this.buoc(); } catch (e) {} },
+  chay() { if (this.may) return; this.may = setInterval(() => { try { this.buoc(); } catch (e) { Am.ghiLoi('nhạc', e); } }, 130); try { this.buoc(); } catch (e) { Am.ghiLoi('nhạc', e); } },
 };
