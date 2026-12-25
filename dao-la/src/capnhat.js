@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-25-am-thanh-sac-net',
+    ngay: '25/12/2026',
+    ten: 'Âm thanh sắc nét, vang sân đình',
+    ic: 'chuong',
+    muc: [
+      'Lọc sạch tiếng đục trầm, nâng độ giòn sắc kiểu game thẻ bài: đòn chém bén, chí mạng và khắc hệ kêu keng nổi bật, đỡ đòn và vỡ khiên tách bạch hẳn.',
+      'Mỗi hệ có sắc thái riêng dễ nhận ra ngay giữa trận: lửa rầm rừ kèm tia nổ, nước ríu rít giọt bắn, điện xẹt giòn, đất rung trầm chắc, gió rít bén, cỏ leng keng trong trẻo.',
+      'Tăng độ vang sân đình rộng cho chiêu cuối, hồi máu, nhận thưởng và tiếng thú kêu sống động hơn; nút bấm vang gọn nhẹ, nhạc nền giữ nguyên.',
+    ],
+  },
+  {
     ma: '2026-12-25-am-thanh',
     ngay: '25/12/2026',
     ten: 'Âm thanh vang và rõ hơn',
