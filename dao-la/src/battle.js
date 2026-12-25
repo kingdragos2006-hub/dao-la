@@ -306,7 +306,7 @@ const BTRO = {
   // từng nguồn của một con: ic hình, ten, b bậc đang có trên n bậc, s dòng hình, cau câu đầy đủ, kia con cùng duyên [thú, dáng, đang trong trận]
   nguon(b, u) {
     const l = u.bo.ds.map(d => { const Q = d.l === 'duyen' && DUYEN[d.k], k = Q && Q.c.find(c => c !== u.id), x = Q && b.units.find(x => !x.side && x.id === k); return { ic: Q ? 'duyen' : 'hoi3', ten: d.ten, b: d.b, n: Q ? Q.h.length : HOI[d.k].h.length, s: bhHK[d.n](so(d.v)), kia: Q ? [k, x ? x.evo : S.own[k] ? S.own[k].evo : 0, x ? 1 : 0] : null, cau: (Q ? 'Với ' + d.ai + (x ? ' (đang cùng trận)' : ' (đang ở nhà)') : 'Đã ' + d.ai + ' trong hội') + ': ' + lc(d.mo) + '.' }; });
-    const V = u.vung; if (V) l.push({ ic: VUNG[V.i].ic, ten: VUNG[V.i].ten, b: V.m, n: VUNG[V.i].moc.length, s: bhVung[V.i](so(V.v)), mo: !V.i && b.round > 2, cau: 'Sức vùng ' + AREAS[V.i].ten + ': ' + lc(VUNG[V.i].ngan(V.v)) + (V.i || b.round < 3 ? '.' : '. Giờ đã qua.') }); return l;
+    const V = u.vung; if (V) l.push({ ic: VUNG[V.i].ic, ten: VUNG[V.i].ten, b: V.m, n: VUNG[V.i].moc.length, s: bhVung[V.i](so(V.v)), mo: !V.i && b.round > 2, cau: 'Đồng hương ' + AREAS[V.i].ten + ': ' + lc(VUNG[V.i].ngan(V.v)) + (V.i || b.round < 3 ? '.' : '. Giờ đã qua.') }); return l;
   },
   // thanh cuộn thấy được trên nền giấy sáng
   thanh(sc) { if (!(sc.max > 0)) return; const k = sc.vh * sc.vh / (sc.vh + sc.max); rr(sc.x0 + sc.vw + 1, sc.y0 + (sc.vh - k) * sc.y / sc.max, 4, k, 2, 'rgba(90,60,40,.5)'); },

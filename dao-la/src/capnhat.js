@@ -2,6 +2,15 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-dong-huong',
+    ngay: '26/12/2026',
+    ten: 'Đổi tên "Sức vùng" thành "Đồng hương"',
+    ic: 'i_vung',
+    muc: [
+      'Đổi tên "Sức vùng" trên toàn bộ game thành "Đồng hương" cho gần gũi và dễ hiểu hơn (cùng bộ với Duyên và Hội).',
+    ],
+  },
+  {
     ma: '2026-12-26-keo-tha-va-ky-nang-gon',
     ngay: '26/12/2026',
     ten: 'Kéo thả nhanh và ô kỹ năng gọn góc phải',

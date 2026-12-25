@@ -101,7 +101,7 @@ class DuyenScr {
   }
   draw() {
     drawScene(G, 'suong', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.76)'; G.fillRect(0, 0, W, H); const mn = !this.ve, xt = mn ? 13 : 50; if (mn) khung('duyen', '', []); else thanh('', () => go(this.ve()), []); const B = sucBo(S), dem = l => B.ds.filter(d => d.l === l).length;
-    hangTab(xt, 3, [['duyen', 'Duyên', dem('duyen') + '/' + D_IDS.length, 'Ở nhà cũng tính, nhưng chỉ hai con có duyên được cộng'], ['hoi3', 'Hội', dem('hoi') + '/' + Object.keys(HOI).length, 'Ở nhà cũng tính, nhưng chỉ con trong hội được cộng'], ['vung', 'Vùng', [0, 1, 2].filter(a => mucVung(S, a)).length + '/3', 'Con quê ở đâu tự được sức vùng ở đó, khỏi phải chọn']].map(([k, ten, so, cau], i) => ({ id: 'dt' + i, k, ten, so, cau, on: this.tab === i, fn: () => { if (this.tab === i) return; this.tab = i; this.sel = null; this.sc = { y: 0 }; this.s2 = { y: 0 }; this.xep(); } })), { h: 34, max: W - xt - 12 });
+    hangTab(xt, 3, [['duyen', 'Duyên', dem('duyen') + '/' + D_IDS.length, 'Ở nhà cũng tính, nhưng chỉ hai con có duyên được cộng'], ['hoi3', 'Hội', dem('hoi') + '/' + Object.keys(HOI).length, 'Ở nhà cũng tính, nhưng chỉ con trong hội được cộng'], ['vung', 'Đồng hương', [0, 1, 2].filter(a => mucVung(S, a)).length + '/3', 'Con quê ở đâu tự được đồng hương ở đó, khỏi phải chọn']].map(([k, ten, so, cau], i) => ({ id: 'dt' + i, k, ten, so, cau, on: this.tab === i, fn: () => { if (this.tab === i) return; this.tab = i; this.sel = null; this.sc = { y: 0 }; this.s2 = { y: 0 }; this.xep(); } })), { h: 34, max: W - xt - 12 });
     const y = 48, h = H - y - this.day() - 14; if (this.tab === 0) this.duyen(10, y, h); else if (this.tab === 1) this.hoi(10, y, h); else this.vung(10, y, h);
   }
   // thanh dưới: ba con trong đội, mỗi con đang được gì. Mở từ menu thì chừa ô nút tròn bên phải. Trả về chiều cao
@@ -157,7 +157,7 @@ class DuyenScr {
   }
 }
 
-const DEM_NUA = '{dem}{duyen}{hoi3}50%', DEM_CAU = 'Ban đêm duyên và hội còn một nửa, sức vùng giữ nguyên';
+const DEM_NUA = '{dem}{duyen}{hoi3}50%', DEM_CAU = 'Ban đêm duyên và hội còn một nửa, đồng hương giữ nguyên';
 // một con đang được gì, từng nguồn một. Con chưa có thì tính thử như đã về
 function sucSheet(id, hs = 1) {
   const co = !!S.own[id], T = co ? S : Object.assign({}, S, { own: Object.assign({}, S.own, { [id]: { lv: 1, exp: 0, evo: 0, tm: 0, g: {} } }) }), b = sucCua(T, id, hs), ten = tenCo(id), ve = scr, di = !scr.tran, a = QUE[id], sc = { y: 0 }, tri = (n, h) => n === 'nang' ? Math.ceil(h * hs) : r2(h * hs), R = [];

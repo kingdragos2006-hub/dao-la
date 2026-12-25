@@ -34,10 +34,10 @@ function nkHinh(b, e) {
   else if (m = /^Bảo vật (.+?)(?: đủ (\d+) [^:]+)?: /.exec(s)) { const k = nkTim(BAU, m[1]), B = BAU[k]; h = `{${k}}${B.ten}  ${m[2] ? '' : bhNap(B) + '  {sang} '}${bhHT(B)}`; }
   else if (/^Túi quà: /.test(s)) h = '{tui}  ' + s.slice(9).split(', ').map(t => `{${nkTim(QUA, t)}}`).join(' ');
   else if (m = /^Đội mình dùng (.+?)(?: (?:lên|cho) (\{m\w+\}))?: /.exec(s)) { const k = nkTim(QUA, m[1]); h = `{ban3} {${k}}${m[1]}${m[2] ? '  {sang} ' + m[2] : ''}  ${bhHT(QUA[k])}`; }
-  else if (m = /^Sức vùng .+?, ([^:]+)$/.exec(s)) { const i = VUNG.findIndex(v => v.ten === m[1]); h = `{v${i}}${m[1]}`; }
+  else if (m = /^Đồng hương .+?, ([^:]+)$/.exec(s)) { const i = VUNG.findIndex(v => v.ten === m[1]); h = `{v${i}}${m[1]}`; }
   else if (m = /^Luật (.+)$/.exec(s)) h = `{${luatH(b.luat)}}${m[1]}`;
   else if (/được cộng riêng: /.test(s)) h = `${matH(u)} ${bhSuc({ them: u.bo.them, vung: u.vung })}`;
-  else if (e.c && u && u.bo && (m = /^(?:Duyên )?(.+?) (?:bậc|mức) (\d)/.exec(s))) { const d = u.bo.ds.find(d => d.ten === m[1]); h = d ? `{${d.l === 'duyen' ? 'duyen' : 'hoi3'}}${d.ten}  ${bhHK[d.n](so(d.v))}` : u.vung && /^Sức vùng/.test(s) ? `{v${u.vung.i}}${VUNG[u.vung.i].ten}  ${bhVung[u.vung.i](so(u.vung.v))}` : null; }
+  else if (e.c && u && u.bo && (m = /^(?:Duyên )?(.+?) (?:bậc|mức) (\d)/.exec(s))) { const d = u.bo.ds.find(d => d.ten === m[1]); h = d ? `{${d.l === 'duyen' ? 'duyen' : 'hoi3'}}${d.ten}  ${bhHK[d.n](so(d.v))}` : u.vung && /^Đồng hương/.test(s) ? `{v${u.vung.i}}${VUNG[u.vung.i].ten}  ${bhVung[u.vung.i](so(u.vung.v))}` : null; }
   else if (/^Vào trận/.test(s)) h = `{danh}Vào trận${b.luat ? `  {${luatH(b.luat)}}${b.luat.ten}: ${lc(b.luat.mo)}` : ''}`; else if (/^Ban đêm, duyên/.test(s)) h = '{dem}{duyen}{hoi3}50%'; else if (/soi được bộ sưu tập/.test(s)) h = `{dich3}{duyen}  ${bhSuc({ them: b.ht.dich })}`;
   if (h == null) { h = s; for (const [r, f] of NKQ) if (r.test(s)) { h = s.replace(r, f); break; } } return e.h = h.replace(/ {3,}/g, '  ').trim();
 }

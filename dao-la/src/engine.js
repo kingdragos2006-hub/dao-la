@@ -113,9 +113,9 @@ class Battle {
     this.ghi('info', null, 'Vào trận.' + (luat ? ` Luật ở đây: ${luat.ten}. ${luat.mo}.` : ''));
     // ai được gì: ghi theo từng con, rồi từng nguồn
     for (const x of this.units) if (!x.side && (x.bo.ds.length || x.vung)) {
-      this.ghi('ht', x, `${this.goi(x)} được cộng riêng: ${[x.bo.ds.length ? lc(moThem(x.bo.them)) : '', x.vung ? 'sức vùng ' + AREAS[x.vung.i].ten : ''].filter(Boolean).join(', ')}.`); this.trong = 1;
+      this.ghi('ht', x, `${this.goi(x)} được cộng riêng: ${[x.bo.ds.length ? lc(moThem(x.bo.them)) : '', x.vung ? 'đồng hương ' + AREAS[x.vung.i].ten : ''].filter(Boolean).join(', ')}.`); this.trong = 1;
       for (const d of x.bo.ds) this.ghi('info', x, `${d.l === 'duyen' ? `Duyên ${d.ten} bậc ${d.b}, với ${d.ai}` : `${d.ten} mức ${d.b}, ${d.ai}`}: ${lc(d.mo)}.`);
-      if (x.vung) this.ghi('info', x, `Sức vùng ${AREAS[x.vung.i].ten} mức ${x.vung.m}, ${VUNG[x.vung.i].ten}: ${lc(VUNG[x.vung.i].mo(x.vung.v))}.`); this.trong = 0;
+      if (x.vung) this.ghi('info', x, `Đồng hương ${AREAS[x.vung.i].ten} mức ${x.vung.m}, ${VUNG[x.vung.i].ten}: ${lc(VUNG[x.vung.i].mo(x.vung.v))}.`); this.trong = 0;
     }
     if (ht.hs && ht.hs !== 1 && this.units.some(x => x.bo.ds.length)) this.ghi('info', null, 'Ban đêm, duyên và hội chỉ còn một nửa, số ở trên đã tính rồi.');
     if (this.bau) { const B = BAU[this.bau.k]; this.ghi('ht', null, `Bảo vật ${B.ten}: ${lc(B.cach)}. Đủ ${B.du} ${B.dv}: ${lc(moHT(B))}.`); }
@@ -187,7 +187,7 @@ class Battle {
   hoiVong() { for (const u of this.units) if (u.them.hoi && u.hp > 0 && u.hp < u.max) this.healU(u, r2(u.them.hoi), 'nhờ duyên và hội'); }
   // sức vùng chạy theo vòng: từng con quê ở vùng đó tự hưởng hoặc tự ra tay
   sucVung() {
-    const r = this.round; if (r > 9) return; const L = i => { this.push('ht', { k: VUNG[i].ic, ten: VUNG[i].ten }); this.trong = 0; this.ghi('ht', null, `Sức vùng ${AREAS[i].ten}, ${VUNG[i].ten}:`); this.trong = 1; }, cua = i => this.live(0).filter(u => u.vung && u.vung.i === i);
+    const r = this.round; if (r > 9) return; const L = i => { this.push('ht', { k: VUNG[i].ic, ten: VUNG[i].ten }); this.trong = 0; this.ghi('ht', null, `Đồng hương ${AREAS[i].ten}, ${VUNG[i].ten}:`); this.trong = 1; }, cua = i => this.live(0).filter(u => u.vung && u.vung.i === i);
     if (r % 3 === 0) { const l = cua(1).filter(u => u.hp < u.max); if (l.length) { L(1); for (const u of l) this.healU(u, u.vung.v); } }
     if (r % 3 === 2) { const l = cua(2); if (l.length && this.live(1).length) { L(2); for (const u of l) { const t = this.live(1).sort((p, q) => q.hp - p.hp)[0]; if (t) { this.ghi('info', u, `${this.goi(u)} gọi sét đánh ${this.goi(t)}.`); this.raw(t, ptMau(t, u.vung.v), 'dien', so(u.vung.v) + '% máu tối đa'); } } } }
     this.trong = 0;
