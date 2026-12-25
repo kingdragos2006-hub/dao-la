@@ -2,7 +2,7 @@
 
 Ví dụ dưới dùng `id` là `noi`. `id` viết thường, không dấu, không trùng con nào, đặt rồi thì không đổi nữa. Khoá của kỹ năng cũng phải là khoá mới. Trước khi viết, xem một con cùng hệ có sẵn (ví dụ `mocau`, hệ Gió) bằng `git grep -nw mocau -- dao-la/src`: con mới cần có mặt ở đúng những chỗ đó.
 
-Mỗi lần chỉ thêm một loài, một nhánh `antigravity/<id>`.
+Mỗi lần chỉ thêm một loài, một nhánh `antigravity/<id>` hoặc `claude/<id>`. Bên nào làm cũng được, thử đạt hết thì tự gộp theo `AGENTS.md`.
 
 ## 1. Chỉ số và ba dạng
 
@@ -37,13 +37,13 @@ Tiếng chiêu thức không phải thêm gì: game tự chọn tiếng thu th�
 
 - `src/bat.js`, dòng mới ngay trên `const CHO_TRON`: `TIENG.noi = 'lộc cộc';` (chữ tiếng nó phát ra lúc trốn tìm)
 - `src/tieng.js`, dòng mới ngay trên dòng chú thích `// lúc tung từng kỹ năng`: `KEU.noi = '...';` (tiếng kêu, hợp với chữ ở trên)
-- Kỹ năng nào có vật kêu rất rõ (chuông, trống, xu, giấy, nước sôi...) thì ghi vào mô tả PR, Claude gắn thêm tiếng riêng ở bảng `KY`
+- Kỹ năng nào có vật kêu rất rõ (chuông, trống, xu, giấy, nước sôi...) thì gắn thêm tiếng riêng ở bảng `KY`, hoặc ghi vào mô tả PR để bên đang làm âm thanh gắn
 
-Bảng cũ là những dòng rất dài, đừng sửa vào trong. Dòng này phải nằm trong hàm `taoTieng` vì nó chạy cả ở luồng phụ. Claude sẽ đo và chỉnh lại sau, chủ kho nghe thử.
+Bảng cũ là những dòng rất dài, đừng sửa vào trong. Dòng này phải nằm trong hàm `taoTieng` vì nó chạy cả ở luồng phụ. Chủ kho nghe thử rồi chỉnh sau.
 
-## 5. Mô hình 3D: để Claude làm
+## 5. Mô hình 3D: làm sau cũng được
 
-Không cần làm gì. Con chưa có mô hình thì trong trận 3D tự hiện thành tấm đất cắt theo hình vẽ, vẫn đánh được. Ghi trong PR là con này cần nặn 3D. Đừng sửa `nap.js`, `3d/` hay `dao-la-3d/`.
+Chưa cần làm gì để gộp. Con chưa có mô hình thì trong trận 3D tự hiện thành tấm đất cắt theo hình vẽ, vẫn đánh được. Ghi trong PR là con này cần nặn 3D, Claude nặn sau. Muốn tự nặn thì đọc `dao-la-3d/NAN.md`; đừng sửa tay `nap.js` và `3d/`, hai chỗ đó do `dao-la-3d/ghep/build_ghep.py` ghi ra.
 
 ## 6. Thử
 
@@ -52,7 +52,7 @@ Không cần làm gì. Con chưa có mô hình thì trong trận 3D tự hiện 
 3. Cân sức, chạy trong `dao-la/`: `node test/cansuc.cjs 60000 1 14`. Mỗi dạng của con mới nên thắng 46 tới 54%. Lệch thì chỉnh số trong `KN`, giữ nguyên 340 điểm.
 4. `npm run choi`, tự chơi một trận có con mới, xem trang của nó đủ ba dạng, và bắt nó trong trốn tìm.
 
-## Bảng kiểm trước khi mở PR
+## Bảng kiểm trước khi gộp
 
 - [ ] 340 điểm ở cả ba dạng, 5 kỹ năng, 2 bị động, 7 đoạn kể
 - [ ] 3 hình, 5 biểu tượng, 1 tiếng kêu
