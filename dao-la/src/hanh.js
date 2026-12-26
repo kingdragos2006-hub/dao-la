@@ -310,11 +310,8 @@ function khoThuSheet(at, slot0 = 0) {
       rr(lx + 6, sy, lw - 12, sh, 9, '#fff6dd', '#c9b07c', 1.6);
       const tChon = 'Đang chọn: ' + tenCo(sid) + ' (' + lc(CHO_TEN[slot]) + ')';
       tx(tChon, lx + 13, sy + 13, zc, RED, { max: lw - 26 });
-      if (sh >= 42) {
-        if (hasB) {
-          if (sh >= 66) tx('Chạm / kéo thú bên phải để thay', lx + 13, sy + 33, zc, CHU_MO, { f: 'b', max: lw - 26 });
-          bh(bhSuc(sb), lx + 13, sy + sh - 13, 13.5, TIN_XANH, { max: lw - 26, goi: 0 });
-        } else tx('Chạm / kéo thú bên phải để thay', lx + 13, sy + sh - 13, zc, CHU_MO, { f: 'b', max: lw - 26 });
+      if (sh >= 42 && hasB) {
+        bh(bhSuc(sb), lx + 13, sy + sh - 13, 13.5, TIN_XANH, { max: lw - 26, goi: 0 });
       }
     }
 
@@ -401,8 +398,12 @@ function khoThuSheet(at, slot0 = 0) {
 const dem_ = at => at && at.dem != null, cao_ = rh => rh > 110 ? 18 : rh > 80 ? 16.5 : 15.5;
 // nút nhỏ cạnh nút vào trận: thấy ngay đang mang gì và mấy con trong đội đang được duyên giúp; chạm để đổi
 function nutHanh(x, y, h, at, ve) {
-  const w = 78, H1 = hoTro(S, at), z = 21, q = S.ht.q.map((k, i) => tuiQua(S)[i]), dem = dem_(at), l = dem ? [H1.qua[0] || null] : q, nc = S.team.filter(id => H1.rieng[id] && !rong_(H1.rieng[id])).length; rr(x, y + 4, w, h, 13, shade('#b98a3a', -.4), INK, 3); rr(x, y + (isP('hanh') ? 2 : 0), w, h, 13, '#f3e2b8', INK, 3); const Y = y + (isP('hanh') ? 2 : 0) + h / 2 - z - 1;
-  for (let i = 0; i < 3; i++) { const X = x + 6 + i * (z + 1.5); if (l[i]) ico(G, l[i], X, Y, z); else rr(X + 4, Y + 4, z - 8, z - 8, 5, 'rgba(42,24,32,.12)', 'rgba(42,24,32,.35)', 1.5); } if (H1.bau) ico(G, H1.bau, x + 6, Y + z + 1.5, z); else ico(G, 'khoa', x + 8, Y + z + 4, z - 5);
-  G.save(); if (!nc) G.globalAlpha = .45; ico(G, 'duyen', x + 30, Y + z + 2.5, 19); G.restore(); tx(nc + '/' + S.team.length, x + 50, Y + z + 12.5, 12.6, nc ? '#2d5b2f' : CHU_MO, { max: 25 });
-  if (!S.tut.ht) { G.beginPath(); G.arc(x + w - 3, y + 2, 7, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); } zone('hanh', x - 2, y - 3, w + 4, h + 8, () => go(new HanhScr(ve, at))); datTen('Hành trang', [q.filter(Boolean).map(k => QUA[k].ten).join(', ') || 'Chưa mang quà', H1.bau && BAU[H1.bau].ten, nc + '/' + S.team.length + ' con đang được cộng'].filter(Boolean).join('. '), 'tui'); return w + 8;
+  const w = 82, H1 = hoTro(S, at), z = 17, q = S.ht.q.map((k, i) => tuiQua(S)[i]), dem = dem_(at), l = dem ? [H1.qua[0] || null] : q, nc = S.team.filter(id => H1.rieng[id] && !rong_(H1.rieng[id])).length, d = isP('hanh') ? 2 : 0;
+  rr(x, y + 4, w, h, 13, shade('#b98a3a', -.4), INK, 3); rr(x, y + d, w, h, 13, '#f3e2b8', INK, 3);
+  const Y = y + d + 4;
+  for (let i = 0; i < 3; i++) { const X = x + 5 + i * (z + 2); if (l[i]) ico(G, l[i], X, Y, z); else rr(X + 2.5, Y + 2.5, z - 5, z - 5, 4, 'rgba(42,24,32,.12)', 'rgba(42,24,32,.35)', 1.4); }
+  if (H1.bau) ico(G, H1.bau, x + w - z - 5, Y, z); else ico(G, 'khoa', x + w - z - 3, Y + 2, z - 4);
+  tx('Hành trang', x + w / 2, y + d + h - 10, chuMin(12), INK, { al: 'center', max: w - 8 });
+  if (!S.tut.ht) { G.beginPath(); G.arc(x + w - 3, y + 2, 7, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); }
+  zone('hanh', x - 2, y - 3, w + 4, h + 8, () => go(new HanhScr(ve, at))); datTen('Hành trang', [q.filter(Boolean).map(k => QUA[k].ten).join(', ') || 'Chưa mang quà', H1.bau && BAU[H1.bau].ten, nc + '/' + S.team.length + ' con đang được cộng'].filter(Boolean).join('. '), 'tui'); return w + 6;
 }

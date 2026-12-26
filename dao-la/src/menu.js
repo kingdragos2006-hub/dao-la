@@ -156,8 +156,8 @@ function settings() {
     keo(0, 'nh', 'nhac', Am.mucNhac()); keo(1, 'tg', 'loa', Am.mucTieng());
     // công tắc. id giữ số cũ, bộ thử đang gọi theo
     const cong = (i, id, bt, ten, cau, on, fn, hu) => {
-      const [X, q] = O(i, 3, w3, y + 100, 54), chu = nhanMoi('st_' + bt); rr(X, q, w3, 46, 12, on && !hu ? '#d9ebc4' : '#ecdcb8', INK, 2); G.save(); if (hu) G.globalAlpha = .45; ico(G, hinhBT(bt), X + 9, q + 8, 30); G.restore(); const X1 = X + w3 - 58;
-      if (chu) { const l = lines(ten, w3 - 108, 12.5, 'b').slice(0, 2); l.forEach((t, j) => tx(t, X + 45, q + 23 + (j - (l.length - 1) / 2) * 15, 12.5, INK, { f: 'b', max: w3 - 106 })); }
+      const [X, q] = O(i, 3, w3, y + 100, 54); rr(X, q, w3, 46, 12, on && !hu ? '#d9ebc4' : '#ecdcb8', INK, 2); G.save(); if (hu) G.globalAlpha = .45; ico(G, hinhBT(bt), X + 9, q + 8, 30); G.restore(); const X1 = X + w3 - 58;
+      const l = lines(ten, w3 - 108, 12.5, 'b').slice(0, 2); l.forEach((t, j) => tx(t, X + 45, q + 23 + (j - (l.length - 1) / 2) * 15, 12.5, INK, { f: 'b', max: w3 - 106 }));
       if (hu) ico(G, 'khoa', X1 + 15, q + 10, 26); else { rr(X1, q + 9, 50, 28, 14, on ? '#57a84c' : '#a69a88', INK, 2.5); G.beginPath(); G.arc(X1 + (on ? 36 : 14), q + 23, 9.5, 0, 7); G.fillStyle = '#fff'; G.fill(); G.lineWidth = 2.5; G.strokeStyle = INK; G.stroke(); }
       zone(id, X, q - 2, w3, 50, hu ? () => toast(hu) : fn, { ten, cau: hu || cau, ic: hinhBT(bt) });
     };
@@ -167,7 +167,6 @@ function settings() {
     cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = 0; commit(); }, d3 ? 0 : Tran3D.chu());
     cong(3, 'st4', 'so', 'Nhật ký có cách tính', 'Mỗi dòng nhật ký kèm phép tính', S.opt.ct !== 0, () => { S.opt.ct = S.opt.ct === 0 ? 1 : 0; commit(); });
     cong(4, 'st5', 'xoay', 'Tự nằm ngang', 'Khi máy không tự xoay', XOAYV, () => datXoay(!XOAYV));
-    cong(5, 'st7', 'chu', 'Hiện tên cạnh hình', 'Bật thì nút nào cũng kèm chữ', S.opt.ten, () => { S.opt.ten = S.opt.ten ? 0 : 1; quenL = {}; commit(); });
     const am = Am.hong > 2, coLog = typeof moCapNhat === 'function'; ico(G, am ? 'i_loa' : 'i_luu', x + 20, y + 210, 18); tx(am ? 'Máy này không mở được tiếng, thử tải lại trang.' : saveNote(), x + 43, y + 219, 12.5, am ? '#8e2320' : '#5d4a48', { f: 'b', max: w - (coLog ? 196 : 66) });
     if (coLog) {
       const lw0 = 122, lx0 = x + w - 18 - lw0, ly0 = y + 205, d0 = isP('cnlog') ? 1.5 : 0;
@@ -187,7 +186,7 @@ function buyLeaf() { openModal(sheet(400, 214, 'Mua lá trắng', (x, y, w, h) =
 function thanh(title, back, kho = ['xu', 'ho', 'la'], x0 = 0) {
   G.fillStyle = 'rgba(12,30,38,.88)'; G.fillRect(x0, 0, W - x0, 40); veDayDen(x0 + 6, 39, W - x0 - 12, now * .001); let x = x0 + 12; if (back) { ibtn('bk', x0 + 8, 4, 30, 'la-chay', back); x = x0 + 48; }
   let rx = W - 8; const R = (ic, n, fn) => { const t = String(n), w = tw_(t, 14.5) + 32 + (fn ? 22 : 0); rx -= w; rr(rx, 6, w, 28, 14, 'rgba(255,255,255,.12)', null); ico(G, ic, rx + 3, 7.5, 25); tx(t, rx + 29, 20, 14.5, '#fff'); if (!fn && BTG[ic]) goi(rx, 2, w, 36, BTG[ic][1], BTG[ic][2], ic); if (fn) { rr(rx + w - 24, 9, 21, 21, 7, '#3d8b57', INK, 2); tx('+', rx + w - 13.5, 19, 16, '#fff', { al: 'center' }); zone('r' + ic, rx - 2, 0, w + 4, 40, fn, { ten: BTG[ic][1], cau: BTG[ic][2], ic }); } rx -= 5; }; for (const k of kho) R(k, S[k], k === 'la' ? buyLeaf : null);
-  if (title) tx(title, x, 20, 18, '#fff', { f: 'd', max: rx - x - 4 }); return rx;
+  if (title) tx(title, x, 20, 18, '#fff', { f: 'd', max: rx - x - 4 }); thanh.rx = rx; return rx;
 }
 // tên mục trên thanh: chỉ còn hình của mục, mới gặp thì kèm chữ. Trả về chỗ bắt đầu còn trống
 function khung(cur, title, kho) {
@@ -262,6 +261,6 @@ function step(dt) {
   now += dt; if (!DOC) stepAnims(dt); zones = []; scrollers = []; scrollNow = null; datKhung(); fab.cur = null;
   if (DOC) { fab.mo = fab.k = 0; nhacXoay(dt); drawToast(dt); return; }
   scr.draw(dt); { const k = scr.nk && scr.nk.mo ? scr.nk.rong || 0 : 0; if (k) { G.save(); G.beginPath(); G.rect(0, 0, W - k, H); G.clip(); } drawParts(dt); if (k) G.restore(); } veFab(dt); if (modals.length) modals[modals.length - 1].draw(dt); else if (cloud.pend && scr.name !== 'battle' && scr.name !== 'evo' && scr.name !== 'tron' && !trans && S) conflict();
-  if (trans) { trans.t += dt; const T = 230, n = 9, cw = W / n; if (trans.t >= T && !trans.done) { trans.done = true; const x = trans.next, cu = scr; scr = x; if (cu.huy) try { cu.huy(); } catch (e) { console.error(e); } parts = []; floats = []; shk = dungMs = 0; chopS = null; if (x.tran) x.run(); } const back = trans.done, k0 = back ? (trans.t - T) / T : trans.t / T; zones = []; for (let i = 0; i < n; i++) { const k = clamp(k0 * 1.7 - i / n * .7, 0, 1), s = back ? 1 - k : k; if (s <= 0) continue; const w = cw * s + 1; G.fillStyle = i % 2 ? DEEP : DEEP2; G.fillRect(i * cw + (cw - w) / 2, 0, w, H); if (s > .55) ico(G, 'la', i * cw + cw / 2 - 20 * s, H / 2 - 20, 40 * s); } if (trans.t > T * 2.05) trans = null; nudge(100); }
+  if (trans) { trans.t += dt; const T = 230, n = 9, cw = W / n; if (trans.t >= T && !trans.done) { trans.done = true; const x = trans.next, cu = scr; scr = x; if (cu.huy) try { cu.huy(); } catch (e) { console.error(e); } parts = []; floats = []; shk = dungMs = 0; chopS = null; if (x.tran) x.run(); } if (trans.t > T * 2.05) { trans = null; } else { const back = trans.done, k0 = back ? (trans.t - T) / T : trans.t / T; zones = []; for (let i = 0; i < n; i++) { const k = clamp(k0 * 1.7 - i / n * .7, 0, 1), s = back ? 1 - k : k; if (s <= 0) continue; const w = cw * s + 1; G.fillStyle = i % 2 ? DEEP : DEEP2; G.fillRect(i * cw + (cw - w) / 2, 0, w, H); if (s > .55) ico(G, 'la', i * cw + cw / 2 - 20 * s, H / 2 - 20, 40 * s); } } nudge(100); }
   giuLui(); drawToast(dt); veBong(dt);
 }

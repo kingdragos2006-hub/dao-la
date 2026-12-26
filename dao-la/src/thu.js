@@ -54,8 +54,20 @@ class ThuScr {
   // đội hình và những gì đội đang được. Lực đội với nút xếp chỗ nằm trên thanh đầu màn, nhường chỗ cho ba tấm thẻ
   doi(x0, lw) {
     const B = sucBo(S), R = sucDoi(S), suu = B.suu, pw = lucDoiMinh(), nd = B.ds.length, xp = x0 + lw;
-    nutHinh('xc', xp - 34, 1.5, 34, 'xep', () => choSheet(), { c: '#2b7a6b' }); bh('{luc}' + pw, xp - 46, 20, 18.5, '#fff', { al: 'right' });
-    nutHinh('bhe', xp + 10, 1.5, 34, 'len', () => bangHeSheet(), { ten: 'Bảng khắc hệ', cau: 'Xem khắc, bị khắc, kháng, vô hiệu của 12 hệ', c: '#2b6a78' });
+    const zN = chuMin(12.4), rxBar = (thanh.rx || W - 210) - 8;
+    const wNut = ten => Math.max(78, Math.ceil(38 + tw_(ten, zN)));
+    const nutBar = (id, x, k, ten, fn, c, cau) => {
+      const w = wNut(ten), h = 30, d = isP(id) ? 1.5 : 0;
+      rr(x, 6 + d, w, h, 9.5, shade(c, -.4), INK, 2.2); rr(x, 4 + d, w, h, 9.5, c, INK, 2.2); veTuyetNut(x, 4 + d, w, h, 9.5, .72);
+      ico(G, hinhBT(k), x + 6, 9 + d, 20); tx(ten, x + 28, 19 + d, zN, '#fff', { max: w - 33 });
+      zone(id, x - 3, 0, w + 6, 40, fn, { ten, cau: cau || tenBT(k), ic: hinhBT(k) });
+      return w;
+    };
+    const wBhe = wNut('Khắc hệ'), wXc = wNut('Đổi chỗ');
+    const xBhe = Math.min(rxBar - wBhe, Math.max(xp + 14, 306)), xXc = xBhe - wXc - 7;
+    nutBar('xc', xXc, 'xep', 'Đổi chỗ', () => choSheet(), '#2b7a6b', 'Đổi vị trí trái – giữa – phải của 3 con trong đội');
+    nutBar('bhe', xBhe, 'len', 'Khắc hệ', () => bangHeSheet(), '#2b6a78', 'Xem khắc, bị khắc, kháng, vô hiệu của 12 hệ');
+    bh('{luc}' + pw, xXc - 10, 20, 17, '#fff', { al: 'right', max: Math.max(60, xXc - 104) });
     let y = 58; const tw0 = (lw - 14) / 3, th = Math.min(tw0 * 1.24, H * .39, H - y - 170), K = this.keo;
     S.team.forEach((id, i) => {
       const u = S.own[id], x = x0 + 2 + i * (tw0 + 5), cx = x + tw0 / 2; this.oDoi[i] = [x, y, tw0, th + 23];
@@ -204,7 +216,7 @@ function choSheet(xong) {
   };
   // sân chiếm hết tờ: ba cái nong là ba chỗ, tự nói hết nên không cần tên tờ hay lời dặn
   const m = sheet(720, () => Math.min(470, H - 12), '', (x, y, w, h) => {
-    const fs = chuMin(12.5), fx = x + 11, fy = y + 11, fw = w - 22, fh = h - 22, loi = 'Chạm hai con hoặc kéo thả để đổi', moi = nhanMoi('xepcho') && tw_(loi, fs) <= fw * .28 - 58;
+    const fx = x + 11, fy = y + 11, fw = w - 22, fh = h - 22;
     G.save(); G.beginPath(); G.roundRect(fx, fy, fw, fh, 12); G.clip(); drawScene(G, 'san', fx, fy, fw, fh);
     // bên kia sân: ba chỗ của địch, chỉ để hiểu hướng nhìn
     const cx = fx + fw / 2, hb = 34, yb = fy + fh - 9 - hb, yn = yb - 17, dx = fw * .315, ye = fy + Math.max(27, fh * .11); for (const k of [-1, 0, 1]) { veNong(cx + k * fw * .16, ye, fw * .056, 10, 1); G.save(); G.globalAlpha *= .85; hinh('dich', cx + k * fw * .16 - 12, ye - 16, 24, 'Phía địch'); G.restore(); }
@@ -240,7 +252,7 @@ function choSheet(xong) {
         }
       });
     });
-    G.restore(); rr(fx, fy, fw, fh, 12, null, INK, 3); nutHinh('chom', fx + 7, fy + 5, 32, 'meo', () => toast(NOI), { ten: 'Chỗ đứng', cau: NOI }); if (moi) tx(loi, fx + 50, fy + 22, fs, '#fffaf0', { out: INK, ow: 4 }); ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
+    G.restore(); rr(fx, fy, fw, fh, 12, null, INK, 3); nutHinh('chom', fx + 7, fy + 5, 32, 'meo', () => toast(NOI), { ten: 'Chỗ đứng', cau: NOI }); ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
   });
   openModal(m); say(doc()); if (xong) { const canh = () => { if (modals.includes(m)) setTimeout(canh, 60); else try { xong(); } catch (e) { vuong(e); } }; setTimeout(canh, 60); }
 }

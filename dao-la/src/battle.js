@@ -35,8 +35,8 @@ class Fight {
   bao() { const s = LOI.tin(this.b); if (s) { this.tin = s; this.tinH = LOIH.tin(this.b); } }
   // ---- vị trí ----
   khungKy() {
-    const z = clamp(Math.min(H * .215, (W - 140) / 4.6), 58, 86), gp = clamp(Math.round(z * .13), 8, 12), dockW = z * 4 + gp * 3, x0 = W - 10 - dockW, y = H - z - 10, aw = clamp(Math.round(z * 1.06), 72, 86);
-    return { z, gp, dockW, x0, y, aw, ix: i => x0 + i * (z + gp) };
+    const z = clamp(Math.min(H * .215, (W - 140) / 4.6), 58, 86), w = clamp(Math.max(z + 12, 88), 82, 106), gp = clamp(Math.round(z * .11), 6, 10), dockW = w * 4 + gp * 3, x0 = W - 10 - dockW, y = H - z - 10, aw = clamp(Math.round(z * 1.06), 72, 86);
+    return { z, w, gp, dockW, x0, y, aw, ix: i => x0 + i * (w + gp) };
   }
   geo() {
     const g = {}, K = this.khungKy(); g.kh = K.z; g.ky = K.y; g.ty = g.ky - 10; const top = 44, free = g.ty - top; g.uh = Math.min(free - 14, ((W / 2 - 34) / 3 - 8) * 1.27); g.uw = g.uh / 1.27; const lech = clamp((free - g.uh) / 2 - 4, 3, 46), mid = top + free / 2 + 1;
@@ -219,23 +219,23 @@ class Fight {
     if (!chiVe) zone('au', ax - 4, ay - 4, aw + 8, h + 10, () => openUnit(this, u), { snd: 0 });
   }
   keoSoi(g, u, mx, my) {
-    const K = this.khungKy(); if (my < K.y - 26 || my > H + 12) return;
+    const K = this.khungKy(), kw = K.w || K.z; if (my < K.y - 26 || my > H + 12) return;
     for (let i = 0; i < 4; i++) {
       const ix = K.ix(i);
-      if (mx >= ix - K.gp / 2 && mx <= ix + K.z + K.gp / 2) {
+      if (mx >= ix - K.gp / 2 && mx <= ix + kw + K.gp / 2) {
         if (this.soi !== i) { this.soi = i; sfx('tap', { v: .25 }); say(LOI.doc(u.kn[i], u, i)); }
         return;
       }
     }
   }
   veNutDung(g, i, k) {
-    const K = this.khungKy(), d = KN[k], bw = clamp(K.z + 24, 94, 118), bh = 42, ix = K.ix(i), x = clamp(ix + K.z / 2 - bw / 2, 8, W - bw - 8), y = K.y - bh - 12;
+    const K = this.khungKy(), kw = K.w || K.z, d = KN[k], bw = clamp(kw + 20, 94, 118), bh = 42, ix = K.ix(i), x = clamp(ix + kw / 2 - bw / 2, 8, W - bw - 8), y = K.y - bh - 12;
     btn('dung', x, y, bw, bh, 'Dùng', () => this.commit(i, null), { k: 'dung', chu: 1, size: 15, c: d.suc ? RED : '#3d8b57' });
   }
   // khung mô tả chi tiết chỉ hiện khi nhấn giữ icon kỹ năng, nằm ngay trên icon đó, kèm loại kỹ năng chính
   veMoGiu(g, u, i) {
     const k = u && u.kn && u.kn[i]; if (!k || !KN[k]) return;
-    const d = KN[k], K = this.khungKy(), ix = K.ix(i), icx = ix + K.z / 2;
+    const d = KN[k], K = this.khungKy(), kw = K.w || K.z, ix = K.ix(i), icx = ix + kw / 2;
     const loai = loaiKN(k), L0 = nhanKN(k, u.el, KN_MO[i] > u.lv ? i : 0, u.nt).map(t => t.replace(/^Dùng được \+/, '+'));
     const s = vanKN(k, u), co = fxCo(k), vi = this.b.vi(u, i);
     const w = clamp(W * .42, 286, 396), iw = w - 24, z = chuMin(13), lh = z * 1.38, zL = chuMin(12), hL = zL + 8;
@@ -280,9 +280,9 @@ class Fight {
     zone('kbar', K.x0 - 12, K.y - 10, K.dockW + 24, K.z + 24, null, { snd: 0 });
     if (!own) G.globalAlpha = .84;
     u.kn.forEach((k, i) => {
-      const ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, vi = b.vi(u, i), kh = KN_MO[i] > u.lv;
-      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { sel: on, soi, cho: vi, so: !kh && i < 3 ? u.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: this.v.get(u).no, noMax: i === 3 ? b.canNo(u) : 0, mui: own && !kh ? LOI.khac(b, u, k) : 0, nghen: u.fx.nghen && (i === 1 || i === 2) && !kh && !u.cd[i] });
-      zone('k' + i, ix - K.gp / 2, K.y - 6, K.z + K.gp, K.z + 16, () => this.pick(i), {
+      const kw = K.w || K.z, ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, vi = b.vi(u, i), kh = KN_MO[i] > u.lv;
+      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { w: kw, sel: on, soi, cho: vi, so: !kh && i < 3 ? u.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: this.v.get(u).no, noMax: i === 3 ? b.canNo(u) : 0, mui: own && !kh ? LOI.khac(b, u, k) : 0, nghen: u.fx.nghen && (i === 1 || i === 2) && !kh && !u.cd[i] });
+      zone('k' + i, ix - K.gp / 2, K.y - 6, kw + K.gp, K.z + 16, () => this.pick(i), {
         snd: 0, giuMs: 240,
         giu: () => { this.soi = i; sfx('tap', { v: .35 }); say(LOI.doc(u.kn[i], u, i)); },
         giuKeo: (mx, my) => this.keoSoi(g, u, mx, my),

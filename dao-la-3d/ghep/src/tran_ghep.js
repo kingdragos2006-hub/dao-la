@@ -155,9 +155,9 @@ class Fight3 extends Fight {
     zone('kbar', K.x0 - 12, K.y - 10, K.dockW + 24, K.z + 24, null, { snd: 0 });
     if (!own) G.globalAlpha = .86;
     u.kn.forEach((k, i) => {
-      const ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, kh = KN_MO[i] > u.lv;
-      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { sel: on, soi, cho: X0.vi[i], so: !kh && i < 3 ? X0.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: X0.no, noMax: i === 3 ? X0.can : 0, mui: own && !kh ? X0.khac[i] : 0, nghen: X0.nghen && (i === 1 || i === 2) && !kh && !X0.cd[i] });
-      zone('k' + i, ix - K.gp / 2, K.y - 6, K.z + K.gp, K.z + 16, () => this.pick(i), {
+      const kw = K.w || K.z, ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, kh = KN_MO[i] > u.lv;
+      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { w: kw, sel: on, soi, cho: X0.vi[i], so: !kh && i < 3 ? X0.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: X0.no, noMax: i === 3 ? X0.can : 0, mui: own && !kh ? X0.khac[i] : 0, nghen: X0.nghen && (i === 1 || i === 2) && !kh && !X0.cd[i] });
+      zone('k' + i, ix - K.gp / 2, K.y - 6, kw + K.gp, K.z + 16, () => this.pick(i), {
         snd: 0, giuMs: 240,
         giu: () => { this.soi = i; sfx('tap', { v: .35 }); say(LOI.doc(u.kn[i], u, i)); H3.ban = 1; },
         giuKeo: (mx, my) => { const cu = this.soi; this.keoSoi(g, u, mx, my); if (this.soi !== cu) H3.ban = 1; },

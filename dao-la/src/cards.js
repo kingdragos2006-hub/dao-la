@@ -689,31 +689,47 @@ function loaiKN(k) {
   else if (tangSuc) L.push(['Tăng sức', '#b8730c', '#fff']);
   return L.slice(0, 3);
 }
-// ô kỹ năng gọn trong trận: chỉ giữ icon vuông to rõ ở góc dưới phải. o: sel, soi, cho, so, khoa, no, noMax, mui, nghen
+// ô kỹ năng gọn trong trận: icon to rõ + dải tên chiêu ở mép dưới (chiêu cuối đủ nộ vẫn đọc rõ tên). o: w, sel, soi, cho, so, khoa, no, noMax, mui, nghen
 function theIcon(x, y, z, k, el, i, o = {}) {
-  const d = KN[k], on = !o.cho, nho = chuMin(12), r = z * .2;
-  if (o.sel || o.soi) { glowBox(x, y, z, z, o.soi ? '#fff3c4' : GOLD, o.soi ? .95 : 1); rr(x - 3.5, y - 3.5, z + 7, z + 7, r + 3, null, o.soi ? '#fff3c4' : GOLD, 4); }
-  rr(x + 2, y + 4, z, z, r, 'rgba(8,16,22,.48)');
-  oKN(x, y, z, k, el, { toi: !on });
-  if (d.ult && o.noMax) {
+  const d = KN[k], on = !o.cho, nho = chuMin(12), w = o.w || z, r = Math.min(z, w) * .2, th = 19, ih = z - th;
+  const E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el];
+  if (o.sel || o.soi) { glowBox(x, y, w, z, o.soi ? '#fff3c4' : GOLD, o.soi ? .95 : 1); rr(x - 3.5, y - 3.5, w + 7, z + 7, r + 3, null, o.soi ? '#fff3c4' : GOLD, 4); }
+  rr(x + 2, y + 4, w, z, r, 'rgba(8,16,22,.48)');
+  rr(x, y, w, z, r, !on ? '#5b6a6d' : E.l, d.ult ? GOLD : INK, d.ult ? 3.5 : 2.5);
+  G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, z - 4, Math.max(2, r - 2)); G.clip();
+  G.fillStyle = E.c; G.globalAlpha = .3;
+  for (let j = -1; j < 6; j++) { G.beginPath(); G.moveTo(x + j * w * .28, y); G.lineTo(x + j * w * .28 + w * .14, y); G.lineTo(x + j * w * .28 - w * .34 + w * .14, y + z); G.lineTo(x + j * w * .28 - w * .34, y + z); G.fill(); }
+  G.globalAlpha = !on ? .45 : 1;
+  const iz = Math.min(w - 10, ih - 2);
+  ico(G, k, x + (w - iz) / 2, y + 2 + (ih - iz) / 2, iz);
+  if (d.ult && o.noMax && !on) {
     const p = clamp((o.no || 0) / o.noMax, 0, 1);
-    if (!on) {
-      G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, z * .16); G.clip();
-      G.fillStyle = 'rgba(18,16,24,.58)'; G.fillRect(x, y, z, z * (1 - p));
-      G.fillStyle = 'rgba(240,180,46,.32)'; G.fillRect(x, y + z * (1 - p), z, z * p);
-      G.restore();
-    }
-    rr(x, y, z, z, r, null, on ? GOLD : '#b89444', on ? 4 : 2.8);
+    G.globalAlpha = 1;
+    G.fillStyle = 'rgba(18,16,24,.58)'; G.fillRect(x, y, w, ih * (1 - p));
+    G.fillStyle = 'rgba(240,180,46,.32)'; G.fillRect(x, y + ih * (1 - p), w, ih * p);
+  } else if (!on) {
+    G.globalAlpha = 1;
+    G.fillStyle = 'rgba(18,16,24,.56)'; G.fillRect(x, y, w, ih);
   }
-  const cx = x + z / 2, cy = y + z / 2;
+  // dải tên chiêu ở mép dưới: luôn đọc rõ, chiêu cuối đủ nộ nền đỏ son viền vàng nổi bật
+  G.globalAlpha = 1;
+  G.fillStyle = d.ult && on ? 'rgba(104,26,18,.94)' : 'rgba(14,26,32,.88)';
+  G.fillRect(x, y + ih, w, th + 2);
+  if (d.ult && on) { G.fillStyle = GOLD; G.fillRect(x, y + ih, w, 1.5); }
+  // rút gọn bằng dấu ba chấm nếu tên quá dài, giữ cỡ chữ không dưới chuMin(12)
+  let ten = d.ten;
+  if (tw_(ten, nho, 'x') > w - 8) { while (ten.length > 3 && tw_(ten + '…', nho, 'x') > w - 8) ten = ten.slice(0, -1).trimEnd(); ten += '…'; }
+  tx(ten, x + w / 2, y + ih + th / 2, nho, d.ult && on ? '#ffe9a3' : on ? '#fff' : '#d2d8da', { al: 'center' });
+  G.restore();
+  rr(x, y, w, z, r, null, d.ult ? (on ? GOLD : '#b89444') : INK, d.ult ? (on ? 3.8 : 2.8) : 2.5);
+  const cx = x + w / 2, cy = y + ih / 2;
   if (!on) {
-    if (!(d.ult && o.noMax)) rr(x, y, z, z, r, 'rgba(18,16,24,.6)');
-    if (o.so) { tx(o.so, cx, cy + 1, Math.max(nho + 4, z * .44), '#fff', { f: 'd', al: 'center', out: INK, ow: 5 }); }
-    else if (o.khoa) { ico(G, 'khoa', cx - z * .24, cy - z * .42, z * .48); bh('{cap}' + o.khoa, cx, cy + z * .26, Math.max(nho, z * .22), '#ffe9a3', { al: 'center', out: INK, ow: 3.5, goi: 0 }); }
-    else if (d.ult && o.noMax) { tx(Math.floor(o.no || 0) + '/' + o.noMax, cx, cy + 2, Math.max(nho, z * .22), '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 4, max: z - 8 }); }
+    if (o.so) { tx(o.so, cx, cy + 1, Math.max(nho + 4, ih * .52), '#fff', { f: 'd', al: 'center', out: INK, ow: 5 }); }
+    else if (o.khoa) { ico(G, 'khoa', cx - ih * .24, cy - ih * .44, ih * .48); bh('{cap}' + o.khoa, cx, cy + ih * .28, Math.max(nho, ih * .26), '#ffe9a3', { al: 'center', out: INK, ow: 3.5, goi: 0 }); }
+    else if (d.ult && o.noMax) { tx(Math.floor(o.no || 0) + '/' + o.noMax, cx, cy + 1, Math.max(nho, ih * .28), '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 4, max: w - 8 }); }
   }
-  if (o.nghen) { const s = clamp(z * .38, 22, 28); rr(x + z - s - 2, y + 2, s, s, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + z - s, y + 4, s - 4); }
-  else if (o.mui) { G.save(); G.translate(x + z - 9, y + 8); G.scale(.86, .86); muiKhac(0, 0, o.mui); G.restore(); }
+  if (o.nghen) { const s = clamp(ih * .44, 20, 26); rr(x + w - s - 2, y + 2, s, s, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - s, y + 4, s - 4); }
+  else if (o.mui) { G.save(); G.translate(x + w - 9, y + 8); G.scale(.86, .86); muiKhac(0, 0, o.mui); G.restore(); }
 }
 // cỡ chữ không bao giờ hiện dưới 12 thật trên máy: màn thấp bị thu nhỏ (U < 1) thì bù lại
 const chuMin = n => Math.max(n, 12.05 / Math.min(1, U));

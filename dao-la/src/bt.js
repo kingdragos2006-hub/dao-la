@@ -45,9 +45,9 @@ function veBong(dt) {
   if (ic) ico(G, b.ic, x + 9, y + 5, 24); tx(b.ten, x + 12 + ic, y + 8 + z1 * .55, z1, '#ffe9a3', { max: w - 22 - ic }); ls.forEach((l, i) => tx(l, x + 12, y + 11 + z1 * 1.2 + z2 * 1.32 * (i + .5), z2, PAPER, { f: 'b' })); G.restore();
 }
 
-// ---- nút đã quen chưa ---- ba lần đầu gặp ở một màn thì còn kèm tên. Bấm hay giữ đọc rồi cũng coi là quen dần
-const QUEN = 3; let quenM = null, quenL = null;
-function nhanMoi(k) { if (!S) return true; if (S.opt.ten) return true; if (quenM !== scr) { quenM = scr; quenL = {}; } if (quenL[k] == null) { const m = S.tut.bt || (S.tut.bt = {}), n = m[k] | 0; quenL[k] = n < QUEN ? 1 : 0; if (n < QUEN) m[k] = n + 1; } return !!quenL[k]; }
+// ---- nút luôn hiện tên khi đủ chỗ (bỏ cơ chế giấu tên theo QUEN) ----
+let quenM = null, quenL = null;
+function nhanMoi() { return true; }
 
 // ---- một dòng có hình ----
 const BDL = new Map();
@@ -77,12 +77,47 @@ function bhDoan(s, x, y, w, size, col, o = {}) { const lh = o.lh || size * 1.5; 
 function hinh(k, x, y, z, ten, cau) { const b = BTG[k]; ico(G, hinhBT(k), x, y, z); goi(x - 4, y - 4, z + 8, z + 8, ten || b && b[1], cau || b && !ten && b[2], hinhBT(k)); }
 
 // ---- nút bằng hình ----
-/* Hàng tab: cái đang mở có hình và tên, cái khác chỉ có hình; mới gặp mà đủ chỗ thì cái nào cũng có tên.
-   ds: [{ id, k, ten, on, fn, so (chữ nhỏ sau hình, như '2/18'), mo (nền khi mở), chu (màu chữ khi mở), nen, dis, cham }]. o: h, max (bề ngang được dùng), khe, deu = 1 chia đều cho hết chỗ. Trả về bề ngang đã dùng */
+/* Hàng tab: luôn hiện hình kèm tên trên mọi tab; chật thì dùng tên ngắn (d.tat), thu cỡ chữ tới chuMin(12) hoặc xếp số xuống dưới tên.
+   ds: [{ id, k, ten, tat, on, fn, so (chữ nhỏ sau hình, như '2/18'), mo (nền khi mở), chu (màu chữ khi mở), nen, dis, cham }]. o: h, max, khe, deu = 1. Trả về bề ngang đã dùng */
 function hangTab(x, y, ds, o = {}) {
-  const h = o.h || 34, z = Math.min(h * .74, 27), khe = o.khe == null ? 7 : o.khe, cs = 13.5, nho = Math.max(h * 1.32, 46), wc = (d, t) => Math.max(nho, 18 + z + (d.so ? tw_(d.so, 13) + 5 : 0) + (t ? tw_(d.ten, cs) + 6 : 0)), moi = ds.map(d => nhanMoi(d.nk || d.k)).some(Boolean);
-  let ws = ds.map(d => wc(d, 1)), tong = l => l.reduce((a, b) => a + b, 0) + khe * (ds.length - 1); const du = moi && tong(ws) <= (o.max || 1e9); if (!du) ws = ds.map(d => wc(d, d.on && !o.goncahai)); if (tong(ws) > (o.max || 1e9)) ws = ds.map(d => wc(d, 0)); const cong = o.deu && o.max ? Math.max(0, (o.max - tong(ws)) / ds.length) : 0; let X = x;
-  ds.forEach((d, i) => { const w = ws[i] + cong, chu = wc(d, 1) <= ws[i] + .1, nen = d.on ? d.mo || GOLD : d.nen || '#2b5560', mau = d.on ? d.chu || INK : '#fff', dn = isP(d.id) ? 1.5 : 0, rong = z + (d.so ? tw_(d.so, 13) + 5 : 0) + (chu ? tw_(d.ten, cs) + 6 : 0); rr(X, y + dn, w, h, 11, nen, INK, 2.5); if (d.on && !d.dis) veTuyetNut(X, y + dn, w, h, 11, .72); let q = X + (w - rong) / 2; G.save(); if (d.dis) G.globalAlpha = .55; ico(G, hinhBT(d.k), q, y + dn + (h - z) / 2, z); q += z; if (chu) { tx(d.ten, q + 6, y + dn + h / 2, cs, mau); q += tw_(d.ten, cs) + 6; } if (d.so) tx(d.so, q + 5, y + dn + h / 2, 13, mau); G.restore(); if (d.cham) { G.beginPath(); G.arc(X + w - 5, y + 5, 5.5, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); } zone(d.id, X - khe / 2, y - 6, w + khe, h + 12, d.fn, { snd: d.snd == null ? 'lat' : d.snd, ten: d.ten + (d.so ? ' ' + d.so : ''), cau: d.cau, ic: hinhBT(d.k) }); X += w + khe; });
+  const h = o.h || 34, z0 = Math.min(h * .72, 26), khe = o.khe == null ? 6 : o.khe, max = o.max || 1e9, nho = chuMin(12);
+  let cs = 13.5, z = z0, tat = 0, stack = 0;
+  const tenC = d => tat && d.tat ? d.tat : d.ten;
+  const wc = (d, csz, iz, st) => {
+    const t = tenC(d), lt = t ? tw_(t, csz) : 0, ls = d.so ? tw_(d.so, Math.max(nho, csz - .5)) : 0;
+    if (st && lt && ls) return Math.max(44, 14 + iz + Math.max(lt, ls) + 5);
+    return Math.max(44, 16 + iz + (lt ? lt + 5 : 0) + (ls ? ls + 4 : 0));
+  };
+  const tong = l => l.reduce((a, b) => a + b, 0) + khe * (ds.length - 1);
+  let ws = ds.map(d => wc(d, cs, z, 0));
+  if (tong(ws) > max) { tat = 1; ws = ds.map(d => wc(d, cs, z, 0)); }
+  if (tong(ws) > max) { cs = nho; z = Math.min(h * .6, 20); ws = ds.map(d => wc(d, cs, z, 0)); }
+  if (tong(ws) > max && h >= 32) { stack = 1; ws = ds.map(d => wc(d, cs, z, 1)); }
+  const totW = tong(ws);
+  if (totW > max && totW > 0) { const sc = (max - khe * (ds.length - 1)) / ws.reduce((a, b) => a + b, 0); ws = ws.map(w => Math.max(38, w * sc)); }
+  const cong = o.deu && max < 1e8 ? Math.max(0, (max - tong(ws)) / ds.length) : 0; let X = x;
+  ds.forEach((d, i) => {
+    const w = ws[i] + cong, label = tenC(d), nen = d.on ? d.mo || GOLD : d.nen || '#2b5560', mau = d.on ? d.chu || INK : '#fff', dn = isP(d.id) ? 1.5 : 0;
+    rr(X, y + dn, w, h, 11, nen, INK, 2.5); if (d.on && !d.dis) veTuyetNut(X, y + dn, w, h, 11, .72);
+    G.save(); if (d.dis) G.globalAlpha = .55;
+    const iz = Math.min(z, Math.max(16, w - 12));
+    if (stack && label && d.so) {
+      const tw1 = Math.max(18, w - iz - 14), q = X + Math.max(5, (w - (iz + 4 + Math.min(Math.max(tw_(label, cs), tw_(d.so, nho)), tw1))) / 2);
+      ico(G, hinhBT(d.k), q, y + dn + (h - iz) / 2, iz);
+      tx(label, q + iz + 4, y + dn + h * .33, cs, mau, { max: tw1 });
+      tx(d.so, q + iz + 4, y + dn + h * .74, nho, mau, { max: tw1 });
+    } else {
+      const szSo = Math.max(nho, cs - .5), sw = d.so ? tw_(d.so, szSo) : 0, maxT = Math.max(16, w - iz - 14 - (sw ? sw + 4 : 0)), lw = label ? Math.min(tw_(label, cs), maxT) : 0;
+      const rong = iz + (lw ? lw + 5 : 0) + (sw ? sw + 4 : 0); let q = X + Math.max(5, (w - rong) / 2);
+      ico(G, hinhBT(d.k), q, y + dn + (h - iz) / 2, iz); q += iz;
+      if (label) { tx(label, q + 5, y + dn + h / 2, cs, mau, { max: maxT }); q += lw + 5; }
+      if (d.so) tx(d.so, q + 4, y + dn + h / 2, szSo, mau);
+    }
+    G.restore();
+    if (d.cham) { G.beginPath(); G.arc(X + w - 5, y + 5, 5.5, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); }
+    zone(d.id, X - khe / 2, y - 6, w + khe, h + 12, d.fn, { snd: d.snd == null ? 'lat' : d.snd, ten: d.ten + (d.so ? ' ' + d.so : ''), cau: d.cau, ic: hinhBT(d.k) });
+    X += w + khe;
+  });
   return X - x - khe;
 }
 // nút vuông nhỏ chỉ có hình. o: c nền, on đang bật, ten, cau, so (góc dưới phải), cham (chấm vàng), mo (mờ đi), snd

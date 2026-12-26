@@ -225,8 +225,29 @@ function btn(id, x, y, w, h, label, fn, o = {}) {
     veTuyetNut(x, y + dn, w, h - lh, 13, w >= 120 ? 1 : .85);
     if (w >= 96 && h >= 44) veHoaTet(x + w - 7, y + dn + 6, 4.8, c === RED || c === '#c98412' ? 1 : 0);
   }
-  if (o.k) { const cy = y + dn + (h - lh) / 2, sz = o.size || 16, col = o.col || '#fff', so = o.so || '', ss = Math.min(sz, 15), ws = so ? bhW(so, ss) + 9 : 0, z = o.is || clamp(h * .6, 20, 38), chu = (o.chu || nhanMoi(o.nk || o.k)) && label, lw = chu ? tw_(label, sz, o.f || 'x') + 7 : 0, vua = z + ws + lw <= w - 14, duoi = chu && !vua && !so && h >= 44, W1 = z + ws + (vua ? lw : 0); let X = x + w / 2 - W1 / 2; if (duoi) { const zz = z * .74; ico(G, hinhBT(o.k), x + w / 2 - zz / 2, cy - zz * .5 - 6, zz); tx(label, x + w / 2, cy + zz * .5 + .5, 12, col, { f: 'x', al: 'center', max: w - 8 }); } else { ico(G, hinhBT(o.k), X, cy - z / 2, z); X += z; if (chu && vua) { tx(label, X + 7, cy, sz, col, { f: o.f || 'x' }); X += lw; } if (so) bh(so, X + 9, cy, ss, col, { goi: 0, max: x + w - X - 14 }); }
-    return zone(id, x - 2, y - 2, w + 4, h + 4, dis ? (o.why ? () => toast(o.why) : null) : fn, { snd: dis ? 'khong' : o.snd, ten: label, cau: o.cau || (dis ? o.why : null), ic: hinhBT(o.k) }); }
+  if (o.k) {
+    const cy = y + dn + (h - lh) / 2, sz0 = o.size || 16, nho = chuMin(12), col = o.col || '#fff', so = o.so || '', ss = Math.max(nho, Math.min(sz0, 14.5)), ws = so ? bhW(so, ss) + 7 : 0, z0 = o.is || clamp(h * .58, 20, 34), coTen = !!label && w >= 40;
+    let sz = sz0, z = z0, lw = coTen ? tw_(label, sz, o.f || 'x') + 6 : 0;
+    if (coTen && z + ws + lw > w - 12) { sz = Math.max(nho, Math.min(sz0, 13.5)); z = Math.min(z0, 24); lw = tw_(label, sz, o.f || 'x') + 5; }
+    const vua = z + ws + lw <= w - 12, duoi = coTen && !vua && !so && h >= 42, haiHang = coTen && !vua && !!so && h >= 42;
+    if (duoi) {
+      const zz = Math.min(z * .76, h - lh - 22);
+      ico(G, hinhBT(o.k), x + w / 2 - zz / 2, cy - zz * .5 - 6.5, zz);
+      tx(label, x + w / 2, cy + zz * .5 + 1.5, nho, col, { f: 'x', al: 'center', max: w - 8 });
+    } else if (haiHang) {
+      const zz = Math.min(20, (h - lh) * .42), lw2 = Math.min(tw_(label, nho, 'x'), w - zz - 16), rw = zz + 5 + lw2, x1 = x + (w - rw) / 2;
+      ico(G, hinhBT(o.k), x1, y + dn + (h - lh) * .28 - zz / 2, zz);
+      tx(label, x1 + zz + 5, y + dn + (h - lh) * .28, nho, col, { f: 'x', max: w - zz - 14 });
+      bh(so, x + w / 2, y + dn + (h - lh) * .72, nho, col, { al: 'center', goi: 0, max: w - 10 });
+    } else {
+      const maxL = coTen ? Math.max(20, w - 12 - z - ws) : 0, lw1 = coTen ? Math.min(lw, maxL) : 0, W1 = z + ws + lw1;
+      let X = x + w / 2 - W1 / 2;
+      ico(G, hinhBT(o.k), X, cy - z / 2, z); X += z;
+      if (coTen) { tx(label, X + 5, cy, sz, col, { f: o.f || 'x', max: maxL - 4 }); X += lw1; }
+      if (so) bh(so, X + 7, cy, ss, col, { goi: 0, max: Math.max(16, x + w - X - 11) });
+    }
+    return zone(id, x - 2, y - 2, w + 4, h + 4, dis ? (o.why ? () => toast(o.why) : null) : fn, { snd: dis ? 'khong' : o.snd, ten: label, cau: o.cau || (dis ? o.why : null), ic: hinhBT(o.k) });
+  }
   const cy = y + dn + (h - lh) / 2, sz = o.size || 16, ic = o.ic ? (o.is || sz * 1.5) : 0, col = o.col || '#fff';
   const lw = Math.min(tw_(label, sz, o.f || 'x'), w - 16 - ic - (ic ? 4 : 0)), x0 = x + w / 2 - (lw + (ic ? ic + 4 : 0)) / 2;
   if (ic) ico(G, o.ic, x0, cy - ic / 2, ic); const sub = o.sub ? 7 : 0;

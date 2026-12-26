@@ -56,8 +56,10 @@ class BatScr {
   }
   draw(dt) {
     this.t += dt; drawScene(G, AREAS[this.a].sc, 0, 0, W, H); khung('bat', '', ['ho', 'la']); const a = this.a, x0 = 10, w = W - 20, thap = H < 345, mo = tronMo(S, a), kho = zones.find(z => z.id === 'rla'), rx = kho ? kho.x : W - 200, n0 = zones.length;
-    hangTab(13, 3, AREAS.map((A, i) => { const m = tronMo(S, i); return { id: 'ba' + i, k: 'v' + i, ten: A.ten, on: i === a, dis: !m && i !== a, cau: m ? null : 'Qua ải ' + STAGES[i * 4 - 1].ten + ' là mở', fn: () => { if (i !== this.a) { this.a = i; this.sc = { y: 0 }; } } }; }), { h: 34, max: rx - 13 - 58 }); zones.slice(n0).forEach((z, i) => { if (!tronMo(S, i)) ico(G, 'khoa', z.x + z.w - 17, 0, 17); }); nutHinh('bh', rx - 45, 4, 31, 'sach_', luatTron, { ten: 'Luật và quà' });
-    const y = 48, h = H - y - 10, w2 = clamp(W * .25, 206, 236), w1 = w - w2 - 10, gp = 7, col = w1 > 610 ? 3 : 2, cw = (w1 - 20 - gp * (col - 1)) / col, L = this.ds();
+    const bhZ = chuMin(12.2), bhW0 = Math.max(88, 30 + tw_('Luật chơi', bhZ)), bhX = rx - bhW0 - 8;
+    hangTab(13, 3, AREAS.map((A, i) => { const m = tronMo(S, i); return { id: 'ba' + i, k: 'v' + i, ten: i === 2 ? 'Đỉnh Sấm' : A.ten, tat: i === 2 ? 'Đỉnh Sấm' : A.ten, on: i === a, dis: !m && i !== a, cau: m ? null : 'Qua ải ' + STAGES[i * 4 - 1].ten + ' là mở', fn: () => { if (i !== this.a) { this.a = i; this.sc = { y: 0 }; } } }; }), { h: 34, max: bhX - 20 }); zones.slice(n0).forEach((z, i) => { if (!tronMo(S, i)) ico(G, 'khoa', z.x + z.w - 17, 0, 17); });
+    { const d = isP('bh') ? 1.5 : 0; rr(bhX, 6 + d, bhW0, 31, 9.5, shade('#2b6a78', -.4), INK, 2.2); rr(bhX, 4 + d, bhW0, 31, 9.5, '#2b6a78', INK, 2.2); veTuyetNut(bhX, 4 + d, bhW0, 31, 9.5, .72); ico(G, hinhBT('sach_'), bhX + 6, 9 + d, 20); tx('Luật chơi', bhX + 29, 19.5 + d, bhZ, '#fff', { max: bhW0 - 34 }); zone('bh', bhX - 3, 0, bhW0 + 6, 40, luatTron, { ten: 'Luật chơi', cau: 'Ba bước chơi, khác biệt ba vùng và phần thưởng', ic: hinhBT('sach_') }); }
+    const y = 48, h = H - y - 10, w2 = clamp(W * .29, 232, 272), w1 = w - w2 - 10, gp = 7, col = w1 > 610 ? 3 : 2, cw = (w1 - 20 - gp * (col - 1)) / col, L = this.ds();
     rr(x0, y, w1, h, 12, 'rgba(12,47,58,.88)', INK, 3); { let X = x0 + 10; for (const [t, kho, c] of vungMo(a)) { const ww = bhW(t, 14.5) + 18; rr(X, y + 6, ww, 26, 10, kho ? '#ffe3a0' : '#d5e6dd', INK, 1.8); bh(t, X + 9, y + 19, 14.5, kho ? '#6b3d08' : '#214a3c', { cau: c }); X += ww + 7; } const co = L.filter(q => q.co).length; bh('{thu}' + co + '/' + L.length, x0 + w1 - 14, y + 19, 14.5, '#dfeeee', { al: 'right', cau: 'Đã có ' + co + '/' + L.length + ' con' }); }
     const hg = []; for (let i = 0; i < L.length; i += col) hg.push(L.slice(i, i + col).some(q => !q.ra) ? 86 : 68); let cao = hg.reduce((s, k) => s + k + gp, 0); const du = clamp((h - 42 - cao) / hg.length, 0, 22), z = 50 + du * .28; hg.forEach((k, i) => { hg[i] = k + du; }); cao += du * hg.length; // ít con mà màn cao thì giãn hàng ra cho đầy
     scrollBox(this.sc, x0 + 8, y + 36, w1 - 20, h - 42, cao, () => {
@@ -71,8 +73,22 @@ class BatScr {
     });
     // bên phải: làm được gì thì được gì, rồi nút chơi nằm trên dải bung của nút tròn; máy thấp thì nút nằm ngay bên trái nút tròn
     const F = oFab(), x2 = x0 + w1 + 10, ph = F.y - 8 - y, Q = quaTron(), ai = mo ? '' : STAGES[a * 4 - 1].ten, con = Math.max(0, a * 4 - S.clear); panel(x2, y, w2, ph, { r: 12 });
-    const D = [...mo ? [] : [['{khoa}', ai, 'Qua ải ' + ai + ' ở ' + AREAS[a - 1].ten + ' là vào chơi được']], ['{moi}', '{cap}' + (mo ? tronLv(S, a) : capVe(a)), 'Con mới thì về đội ở cấp ' + (mo ? tronLv(S, a) : capVe(a).replace('-', ' tới '))], ['{thu}1', `{xu}${Q.xu}  {than}${THAN_DUOC.up}`, 'Úp 1 con được ' + Q.xu + ' xu và ' + THAN_DUOC.up + ' thân mật'], ['{tich}', '{ho}' + Q.ho, 'Úp trúng con đã có thì được ' + Q.ho + ' hổ phách'], ['{thu}3', `{la}${Q.la}  {tui}${Q.qua}`, 'Úp đủ 3 con thêm ' + Q.la + ' lá trắng và ' + Q.qua + ' món quà quê'], ['{chua}', '{xx}×' + so(Q.de), 'Con chưa có thì dễ gặp gấp ' + so(Q.de) + ' lần']];
-    const vet = S.bat.v ? 26 : 0, day = y + ph - (thap ? 5 : 62), rh = clamp((day - vet - y - 8) / D.length, 26, 44), sz = rh > 38 ? 18 : 16; let q = y + 7; D.forEach(([t, p, c], i) => { if (i) { G.fillStyle = 'rgba(42,24,32,.13)'; G.fillRect(x2 + 12, q, w2 - 24, 1.5); } dongThuong(x2 + 10, q, w2 - 20, rh, 58, t, p, c, sz); q += rh; });
+    const D = [
+      ...mo ? [] : [['khoa', 'Qua ải ' + ai + ' để mở', 'Qua ải ' + ai + ' ở ' + AREAS[a - 1].ten + ' là vào chơi được']],
+      ['moi', 'Con mới về đội: cấp ' + (mo ? tronLv(S, a) : capVe(a)), 'Con mới thì về đội ở cấp ' + (mo ? tronLv(S, a) : capVe(a).replace('-', ' tới '))],
+      ['thu', 'Úp 1 con: ' + Q.xu + ' xu, ' + THAN_DUOC.up + ' thân mật', 'Úp 1 con được ' + Q.xu + ' xu và ' + THAN_DUOC.up + ' thân mật'],
+      ['tich', 'Úp trùng: +' + Q.ho + ' hổ phách', 'Úp trúng con đã có thì được ' + Q.ho + ' hổ phách'],
+      ['la', 'Úp đủ 3: +' + Q.la + ' lá, ' + Q.qua + ' quà', 'Úp đủ 3 con thêm ' + Q.la + ' lá trắng và ' + Q.qua + ' món quà quê'],
+      ['chua', 'Con chưa có: dễ gặp ×' + so(Q.de), 'Con chưa có thì dễ gặp gấp ' + so(Q.de) + ' lần'],
+    ];
+    const vet = S.bat.v ? 26 : 0, day = y + ph - (thap ? 5 : 62), rh = clamp((day - vet - y - 8) / D.length, 26, 44), sz = chuMin(rh > 36 ? 13 : 12.2), izR = Math.min(20, rh - 6); let q = y + 7;
+    D.forEach(([ic, txt, c], i) => {
+      if (i) { G.fillStyle = 'rgba(42,24,32,.13)'; G.fillRect(x2 + 12, q, w2 - 24, 1.5); }
+      ico(G, hinhBT(ic), x2 + 10, q + (rh - izR) / 2, izR);
+      tx(txt, x2 + 14 + izR, q + rh / 2, sz, ic === 'khoa' ? '#8e2320' : INK, { f: 'b', max: w2 - 24 - izR });
+      goi(x2 + 8, q, w2 - 16, rh, c, null, hinhBT(ic));
+      q += rh;
+    });
     if (!thap && day - vet - q > 90) { const m = (q + day - vet) / 2, g = (w2 - 28) / 3; rr(x2 + 12, m - 34, w2 - 24, 68, 12, '#ecdcb8', INK, 2); ['matnham', 'tr_bui', 'guoc'].forEach((k, i) => { const cx = x2 + 14 + g * (i + .5); ico(G, k, cx - 21, m - 21, 42, '#c98a45'); if (i) ico(G, 'i_thi', cx - g / 2 - 8, m - 8, 16); goi(cx - g / 2, m - 34, g, 68, ['Úp mặt đếm', 'Đi tìm', 'Chạy về gốc đa'][i], ['Hé lá nhìn trộm lúc con canh nhắm mắt', 'Nghe tiếng kêu rồi lật chỗ trốn', 'Bấm đúng bên có dấu guốc để về trước nó'][i]); }); }
     if (vet && day - q > 20) bh(`{tron}${S.bat.v}  {tich}${S.bat.n}`, x2 + w2 / 2, Math.max((q + day) / 2, day - 18), 15, '#2d6b4f', { al: 'center', cau: 'Đã chơi ' + S.bat.v + ' ván, úp được ' + S.bat.n + ' lần' });
     const choi = () => go(new Tron(a)), o = mo ? w2 < 225 || thap ? { k: 'choi', nk: 'choivan', size: thap ? 15 : 16.5 } : { k: 'choi', nk: 'choivan', size: 18, f: 'd' } : { k: 'khoa', nk: 'choivan', so: ai, size: 15, dis: 1, why: 'Đang ở ải ' + STAGES[Math.min(S.clear, STAGES.length - 1)].ten + '. Qua hết ' + AREAS[a - 1].ten + ' thì vào đây chơi được' }, nh = mo ? 'Chơi một ván' : 'Còn ' + con + ' ải nữa'; if (thap) btn('choi', x2, F.y + 2, F.x - 10 - x2, 54, nh, choi, o); else btn('choi', x2 + 12, y + ph - 62, w2 - 24, 52, nh, choi, o);

@@ -956,10 +956,6 @@ class Detail {
       if (chopS) veChop(dt, 0, 0, stageW, H);
       zone('san', 0, 46, stageW, Math.max(44, day - 46), () => this.chamSan(), { snd: 0, drag: k => { if (k === 'end' && Xem3D.laCham()) this.chamSan(); } });
       if (Xem3D.daChinh()) Xem3D.nutGoc(stageW - 42, 48, 30);
-      if (!Xem3D.dangDien()) {
-        const z = chuMin(12), t = 'Chạm thả chiêu · Kéo xoay · Chạm đôi về góc đầu', maxW = stageW - 20, w = Math.min(maxW, tw_(t, z) + 18), X = cx0 - w / 2, Y = day - z - 10;
-        if (w >= 70) { rr(X, Y, w, z + 7, z / 2 + 4, 'rgba(26,18,26,.62)'); tx(t, X + w / 2, Y + z / 2 + 3.5, z, '#fff6dd', { al: 'center', max: w - 10 }); }
-      }
     } else {
       const rgD = G.createRadialGradient(cx0, cy, 18, cx0, cy + 14, Math.max(stageW, H) * .76);
       rgD.addColorStop(0, '#fffef4'); rgD.addColorStop(.4, bacD ? dc3 : E.l); rgD.addColorStop(.82, bacD ? dc1 : dc3); rgD.addColorStop(1, bacD ? dc0 : E.d);
@@ -1061,35 +1057,34 @@ class Detail {
       const dx0 = 8, dw = stageW - 16;
       panel(dx0, dockY, dw, dockH, { r: 13, fill: 'rgba(16,40,48,.9)', bd: GOLD });
       if (kAn >= .55) {
-        // chế độ ẩn bảng phải: thú nằm chính giữa, chân sân khấu có đủ 4 ô kỹ năng + nút Thả chiêu ngẫu nhiên
-        const kn = knOf(id, f), sz = Math.min(46, dockH - 12), kg = 6, randW = clamp(W * .15, 96, 132);
-        const randX = dx0 + dw - 8 - randW, sk0X = randX - 8 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;
+        // chế độ ẩn bảng phải: thú nằm chính giữa, chân sân khấu có đủ 4 ô kỹ năng + nút Thả chiêu + Cho ăn (chỉ hiện khi bảng phải ẩn)
+        const kn = knOf(id, f), sz = Math.min(46, dockH - 12), kg = 6, randW = clamp(W * .14, 94, 126);
+        const wThan = co && !thu ? 78 : 0;
+        const randX = dx0 + dw - 8 - randW, thanX = wThan ? randX - 6 - wThan : randX;
+        const sk0X = (wThan ? thanX : randX) - 8 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;
         kn.forEach((k, i) => {
           const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i || this.song3 && Xem3D.dangDien() && Xem3D.cuoi() === i;
           if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.2);
           oKN(X, skY, sz, k, sp.el);
           zone('pk' + i, X - 2, skY - 3, sz + 4, sz + 6, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
         });
+        if (wThan) {
+          const n = soTim(o), dT = isP('than') ? 1.5 : 0;
+          rr(thanX, skY + dT, wThan, sz, 10, '#fff4d8', INK, 2.2);
+          ico(G, 'i_an', thanX + 6, skY + (sz - 20) / 2 + dT, 20);
+          tx('Cho ăn', thanX + 28, skY + sz * .36 + dT, chuMin(12), '#8c2848', { max: wThan - 32 });
+          bh('{than}' + n + '/5', thanX + 28, skY + sz * .74 + dT, chuMin(12), '#a83a62', { goi: 0, max: wThan - 32 });
+          zone('than', thanX - 2, skY - 3, wThan + 4, sz + 6, () => thanSheet(id), { ten: 'Cho ăn · Thân mật ' + n + '/5', cau: THAN_TEN[n], ic: 'i_than' });
+        }
         btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14, c: '#c98412' });
         const iw = Math.max(80, sk0X - dx0 - 20), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
         tx(tenThu(id, f), dx0 + 12, dockY + dockH * .34, 19, '#fffdf4', { f: 'd', max: iw });
         tx(dangTen + ' · Cấp ' + lv + (f && sp.vai ? ' · ' + sp.vai[f - 1] : ''), dx0 + 12, dockY + dockH * .73, chuMin(12.2), '#ffe9a3', { f: 'b', max: iw });
       } else {
-        // chế độ chia đôi: tên + thanh cấp/EXP (hoặc nút thử cấp) bên trái, nút Thả chiêu + Cho ăn gọn bên phải
+        // chế độ chia đôi: tên + thanh cấp/EXP bên trái, nút Thả chiêu có chữ rõ bên phải (nút Cho ăn nằm trong tab Bồi dưỡng để tránh trùng)
         const bh1 = dockH - 12, by1 = dockY + 6;
-        let rx1 = dx0 + dw - 8;
-        const wCast = dw >= 325 ? 88 : 44;
-        rx1 -= wCast;
-        btn('ngauchieu', rx1, by1, wCast, bh1, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: dw >= 325 ? 1 : 0, size: 13, c: '#c98412', cau: 'Xem thú thả một kỹ năng ngẫu nhiên' });
-        if (co && !thu) {
-          const n = soTim(o), wThan = dw >= 355 ? 64 : 54;
-          rx1 -= wThan + 6;
-          const dT = isP('than') ? 1.5 : 0;
-          rr(rx1, by1 + dT, wThan, bh1, 10, '#fff4d8', INK, 2.2);
-          ico(G, 'i_an', rx1 + (wThan - 20) / 2, by1 + 3 + dT, 20);
-          bh('{than}' + n + '/5', rx1 + wThan / 2, by1 + bh1 - 10 + dT, chuMin(12), '#a83a62', { al: 'center', goi: 0, max: wThan - 6 });
-          zone('than', rx1 - 2, by1 - 3, wThan + 4, bh1 + 6, () => thanSheet(id), { ten: 'Thân mật ' + n + '/5, cho ăn', cau: THAN_TEN[n], ic: 'i_than' });
-        }
+        const wCast = clamp(dw * .34, 96, 118), rx1 = dx0 + dw - 8 - wCast;
+        btn('ngauchieu', rx1, by1, wCast, bh1, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 13.5, c: '#c98412', cau: 'Xem thú thả một kỹ năng ngẫu nhiên' });
         const lw0 = Math.max(80, rx1 - dx0 - 16);
         tx(tenThu(id, f), dx0 + 10, dockY + dockH * .32, 18.5, '#fffdf4', { f: 'd', max: lw0 });
         if (!co) {
@@ -1133,10 +1128,6 @@ class Detail {
     }
     G.restore();
     zone('xemthu', Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
-    if (!this.chieu) {
-      const z = chuMin(12), t = 'Chạm vào thú để xem thả chiêu', maxW = Cw - 20, w = Math.min(maxW, tw_(t, z) + 18), X = cx0 - w / 2, Y = day - z - 10;
-      if (w >= 70) { rr(X, Y, w, z + 7, z / 2 + 4, 'rgba(26,18,26,.62)'); tx(t, X + w / 2, Y + z / 2 + 3.5, z, '#fff6dd', { al: 'center', max: w - 10 }); }
-    }
   }
   huy() { clearTimeout(this.tapTimer); this.song3 = 0; this.xoayDuoc = 0; if (typeof Xem3D !== 'undefined') Xem3D.tha(this); Thu3D.tha(this); }
   // con chưa có: chọn cấp để tính thử (gọn ngay trong thanh chân sân khấu)
@@ -1153,8 +1144,8 @@ class Detail {
   bangPhai(D, Rx, Rw, anDang) {
     const id = this.id, sp = SPECIES[id], { o, co, f, thu, lv, B } = D, veD = () => this;
     const by = H - 52, topY = 48, bodyH = by - topY - 6;
-    // hàng 3 tab tính năng luôn hiện rõ chữ (Kỹ năng · Bồi dưỡng · Trang bị) + huy hiệu cộng hưởng (suc)
-    const sucW = 46, tabMax = Rw - sucW - 6;
+    // hàng 3 tab tính năng luôn hiện rõ chữ (Kỹ năng · Bồi dưỡng · Trang bị) + nút Duyên có tên rõ
+    const zTab = chuMin(12), sucW = Math.max(70, 26 + tw_('Duyên', zTab)), tabMax = Rw - sucW - 5;
     const tong = [bhSuu(D.suu), bhSuc(B)].filter(Boolean).join('  ');
     {
       const tabs = [
@@ -1162,23 +1153,24 @@ class Detail {
         { id: 'dt1', k: 'than', ten: 'Bồi dưỡng', on: this.tab === 1, fn: () => { this.tab = 1; } },
         { id: 'dt2', k: 'do', ten: 'Trang bị', on: this.tab === 2, fn: () => { this.tab = 2; } },
       ];
-      const gap = 5, tw1 = (tabMax - gap * 2) / 3, th1 = 34, showAll = tabMax >= 268, iz = 20, zt = chuMin(12.6);
+      const gap = 4, tw1 = (tabMax - gap * 2) / 3, th1 = 34, iz = 18;
       tabs.forEach((tb, idx) => {
         const tx0 = Rx + idx * (tw1 + gap), dT = isP(tb.id) && !tb.on ? 1.5 : 0;
         rr(tx0, 7 + dT, tw1, th1, 11, tb.on ? PAPER : '#1c4450', tb.on ? GOLD : 'rgba(248,236,210,.42)', tb.on ? 2.8 : 2);
         if (tb.on) veTuyetNut(tx0, 7 + dT, tw1, th1, 11, .72);
-        const coChu = showAll || tb.on, lw = coChu ? Math.min(tw_(tb.ten, zt), tw1 - iz - 14) : 0;
-        const tot = iz + (coChu ? 5 + lw : 0), x0 = tx0 + (tw1 - tot) / 2;
+        const lw = Math.min(tw_(tb.ten, zTab), tw1 - iz - 11), tot = iz + 4 + lw, x0 = tx0 + Math.max(4, (tw1 - tot) / 2);
         ico(G, hinhBT(tb.k), x0, 7 + (th1 - iz) / 2 + dT, iz);
-        if (coChu) tx(tb.ten, x0 + iz + 5, 7 + th1 / 2 + dT, zt, tb.on ? RED : '#f2eee4', { max: tw1 - iz - 14 });
+        tx(tb.ten, x0 + iz + 4, 7 + th1 / 2 + dT, zTab, tb.on ? RED : '#f2eee4', { max: tw1 - iz - 10 });
         if (!anDang) zone(tb.id, tx0 - 2, 3, tw1 + 4, th1 + 8, tb.fn, { snd: 'lat', ten: tb.ten, ic: hinhBT(tb.k) });
       });
     }
     {
-      const sx = Rx + Rw - sucW, dS = isP('suc') ? 1.5 : 0;
+      const sx = Rx + Rw - sucW, dS = isP('suc') ? 1.5 : 0, izS = 18;
       rr(sx, 7 + dS, sucW, 34, 11, tong ? '#dcebc4' : '#24525f', tong ? '#57a84c' : 'rgba(248,236,210,.45)', 2.4);
-      ico(G, 'duyen', sx + (sucW - 24) / 2, 12 + dS, 24);
-      if (tong) { G.beginPath(); G.arc(sx + sucW - 6, 13 + dS, 4.8, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 1.6; G.strokeStyle = INK; G.stroke(); }
+      const swT = tw_('Duyên', zTab), xS = sx + Math.max(4, (sucW - izS - 4 - swT) / 2);
+      ico(G, 'duyen', xS, 15 + dS, izS);
+      tx('Duyên', xS + izS + 4, 24 + dS, zTab, tong ? '#23563f' : '#f2eee4', { max: sucW - izS - 10 });
+      if (tong) { G.beginPath(); G.arc(sx + sucW - 5, 12 + dS, 4.5, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 1.6; G.strokeStyle = INK; G.stroke(); }
       if (!anDang) zone('suc', sx - 2, 3, sucW + 4, 42, () => { if (typeof sucSheet === 'function') sucSheet(id); else go(new DuyenScr(0, null, veD)); }, { ten: co ? thu ? 'Ở dạng này được cộng' : 'Duyên và Sưu tập' : 'Về đội là được cộng ngay', cau: [D.suu.n ? 'Sưu tập: ' + moSuu(D.suu) : '', bhSuc(B) ? 'Duyên: ' + moCua(B) : ''].filter(Boolean).join('. ') || 'Chưa được cộng gì', ic: 'duyen' });
     }
 
@@ -1202,10 +1194,10 @@ class Detail {
     if (thu) btn('ven', Rx, by, bw, 46, 'Về hiện tại', () => { this.f = null; }, { k: 've', c: '#4b6a70', size: 14.5 });
     else {
       const cho = S.team.indexOf(id), inT = cho >= 0;
-      btn('tm', Rx, by, sp.mot ? Rw : bw, 46, inT ? 'Trong đội' : 'Cho vào đội', () => {
-        if (inT) return toast('Nó đang đứng ' + lc(CHO_TEN[cho]) + '. Muốn thay thì mở con khác rồi bấm Cho vào đội');
+      btn('tm', Rx, by, sp.mot ? Rw : bw, 46, inT ? 'Đổi chỗ' : 'Cho vào đội', () => {
+        if (inT) return choSheet();
         this.swap();
-      }, { k: inT ? 'cho' + cho : 'vaodoi', nk: inT ? 'trongdoi' : 'vaodoi', cau: inT ? CHO_TEN[cho] : '', c: inT ? '#4b6a70' : '#3d8b57', size: 14.5 });
+      }, { k: inT ? 'xep' : 'vaodoi', nk: inT ? 'doicho' : 'vaodoi', cau: inT ? 'Đang đứng ' + lc(CHO_TEN[cho]) + '. Chạm để đổi vị trí trong đội' : '', c: inT ? '#2b7a6b' : '#3d8b57', size: 14.5 });
     }
     if (!sp.mot) {
       const ok = canEvo(S, id), g = o.evo ? doiNhGia(S, id) : c;
@@ -1280,10 +1272,9 @@ class Detail {
     zone('diem', Rx, y - 2, Rw, 24, () => diemSheet(id, [f], co), { ten: 'Tổng điểm chỉ số ' + DIEM_ST, cau: 'Con nào cũng bằng nhau, chỉ khác cách chia. Chạm để xem', ic: 'i_can' });
     y += 23;
 
-    // phần dưới cuộn mượt: Thân mật/Cho ăn (hoặc Chỗ tìm) + Tổng cộng hưởng + Sưu tập & Duyên
+    // phần dưới cuộn mượt: Thân mật/Cho ăn (hoặc Chỗ tìm) + một dòng tổng Sưu tập & Duyên bấm vào được + từng Duyên đôi
     const vh = Math.max(60, y0 + H0 - y), R = [], su = suuCua(id), suu = D.suu;
     const them = (ic, ten, dong, on, fn, cau, x = {}) => R.push(Object.assign({ ic, ten, dong, on, fn, cau }, x));
-    them('i_suu', 'Sưu tập (' + suu.n + '/' + SP_IDS.length + ' loài)', (co ? 'Góp: ' : 'Có nó góp: ') + su.bh + (bhSuu(suu) ? ' · ' + bhSuu(suu) : ''), co ? 1 : 0, () => go(new DuyenScr(1, id, veD)), 'Mỗi loài đã có cộng thẳng cho cả đàn (ban đêm giữ nguyên): ' + moSuu(suu) + '. Loài này góp ' + su.ten + '.');
     for (const k of duyenCua(id)) { const Q = DUYEN[k], b = bacDuyen(Sx, k), kia = Q.c.find(c => c !== id), ok = S.own[kia], T = tenThu(kia, ok ? ok.evo : 0); them('duyen', Q.ten, bhHK[Q.k](co ? so(Q.h[Math.max(0, b - 1)]) : gach(Q.h)), b, () => go(new DuyenScr(0, k, veD)), co ? b ? Q.ten + ' bậc ' + b + ', với ' + T + ': ' + lc(HK[Q.k](so(Q.h[b - 1]))) : Q.ten + ': thiếu ' + T + ', đủ đôi thì ' + lc(HK[Q.k](so(Q.h[0]))) : 'Duyên ' + Q.ten + ' với ' + T + (ok ? ' (đã có): có con này là đủ đôi, mỗi con được ' : ' (cũng chưa có): đủ đôi thì mỗi con được ') + lc(HK[Q.k](tuToi(Q.h))), { kia, bac: co ? Q.h.length : 0 }); }
     if (!this.sr) this.sr = { y: 0 };
     scrollBox(this.sr, Rx, y, Rw, vh, this.rh || 120, () => {
@@ -1545,9 +1536,9 @@ class XemThu {
     });
     btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14.5, c: '#c98412' });
     const infoW = Math.max(80, sk0X - 28), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
-    const vai = f ? sp.vai[f - 1] : (this.song3 ? 'Chạm thả chiêu · Kéo xoay · Chạm đôi về góc đầu' : 'Chạm vào thú để xem thả chiêu');
+    const vai = f && sp.vai ? sp.vai[f - 1] : sp.vai ? sp.vai[0] : '';
     tx(tenThu(id, f), 22, dockY + dockH * .34, 20, '#fffdf4', { f: 'd', max: infoW });
-    tx(dangTen + ' · ' + vai, 22, dockY + dockH * .72, chuMin(12.2), '#ffe9a3', { f: 'b', max: infoW });
+    tx(dangTen + ' · Cấp ' + lv + (vai ? ' · ' + vai : ''), 22, dockY + dockH * .72, chuMin(12.2), '#ffe9a3', { f: 'b', max: infoW });
   }
 }
 

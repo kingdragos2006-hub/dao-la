@@ -55,21 +55,20 @@ function demHaSheet(i, P1, P1t) {
   }));
 }
 function bdDai(k, at, ve, P1, P2, foes, them, fill, op = {}) {
-  panel(k.x, k.sy, k.sw, k.sh, { fill }); const x = k.x + 7 + nutHanh(k.x + 7, k.sy + 4, 46, at, ve) + 4, w = k.x + k.sw - 13 - x, eff = op.eff != null ? op.eff : P1, r = eff / P2, y1 = k.sy + 17.5, y2 = k.sy + 41;
+  panel(k.x, k.sy, k.sw, k.sh, { fill }); const x = k.x + 7 + nutHanh(k.x + 7, k.sy + 4, 48, at, ve) + 4, w = k.x + k.sw - 12 - x, eff = op.eff != null ? op.eff : P1, r = eff / P2, ha = op.demHa, y1 = k.sy + (ha ? 11.5 : 17.5), y2 = k.sy + (ha ? 28.5 : 41);
   const d = {}, heL = heCo(); for (const f of foes) for (const e of heL) { const sp = SPECIES[f.id], m = elMul(e, sp.el, sp.el2); if (m > 1) d[e] = (d[e] || 0) + (f.boss ? 1.5 : 1) * (m >= 2 ? 1.5 : 1); } const l = Object.keys(d).sort((a, b) => d[b] - d[a]).slice(0, 3);
-  const w1 = tw_(P1, 14.5), w2 = tw_(P2, 14.5), bx = x + 26 + w1 + 6, bw = w - 32 - w1 - w2 - 6, bh_ = 14, p = clamp(eff / (eff + P2), .1, .9), X = bx + bw * p; ico(G, 'i_luc', x, y1 - 11, 22); tx(P1, x + 26, y1, 14.5, '#276497'); tx(P2, x + w, y1, 14.5, '#a83a28', { al: 'right' });
-  G.save(); G.beginPath(); G.roundRect(bx, y1 - bh_ / 2, bw, bh_, bh_ / 2); G.clip(); G.fillStyle = '#3f8fd0'; G.fillRect(bx, y1 - bh_, X - bx, bh_ * 2); G.fillStyle = '#d8573f'; G.fillRect(X, y1 - bh_, bw, bh_ * 2); G.fillStyle = 'rgba(255,255,255,.28)'; G.fillRect(bx, y1 - bh_ / 2 + 2.5, bw, 3); G.restore(); rr(bx, y1 - bh_ / 2, bw, bh_, bh_ / 2, null, INK, 2.5); G.fillStyle = INK; G.fillRect(bx + bw / 2 - 1, y1 + bh_ / 2, 2, 4); G.fillRect(bx + bw / 2 - 1, y1 - bh_ / 2 - 4, 2, 4); rr(X - 4, y1 - bh_ / 2 - 3, 8, bh_ + 6, 4, '#fff6dd', INK, 2.2);
-  const ha = op.demHa, haT = ha ? 'Đêm: tính tới cấp ' + ha.tran : '', haZ = chuMin(12), haW = ha ? Math.min(w * .66, tw_(haT, haZ) + 14) : 0;
-  const t = ha ? haW : them ? bhW(them[0], 13.5) : 0;
-  bh('{len} ' + l.map(e => '{' + heBT(e) + '}').join(''), x - 1, y2, 16, INK, { max: Math.max(40, w - t - 8) });
+  const w1 = tw_(P1, 14), w2 = tw_(P2, 14), bx = x + 23 + w1 + 5, bw = Math.max(24, w - 28 - w1 - w2 - 5), bh_ = ha ? 11 : 14, p = clamp(eff / (eff + P2), .1, .9), X = bx + bw * p; ico(G, 'i_luc', x, y1 - 10, 20); tx(P1, x + 23, y1, 14, '#276497'); tx(P2, x + w, y1, 14, '#a83a28', { al: 'right' });
+  G.save(); G.beginPath(); G.roundRect(bx, y1 - bh_ / 2, bw, bh_, bh_ / 2); G.clip(); G.fillStyle = '#3f8fd0'; G.fillRect(bx, y1 - bh_, X - bx, bh_ * 2); G.fillStyle = '#d8573f'; G.fillRect(X, y1 - bh_, bw, bh_ * 2); G.fillStyle = 'rgba(255,255,255,.28)'; G.fillRect(bx, y1 - bh_ / 2 + 2, bw, 2.5); G.restore(); rr(bx, y1 - bh_ / 2, bw, bh_, bh_ / 2, null, INK, 2.2); G.fillStyle = INK; G.fillRect(bx + bw / 2 - 1, y1 + bh_ / 2, 2, 3.5); G.fillRect(bx + bw / 2 - 1, y1 - bh_ / 2 - 3.5, 2, 3.5); rr(X - 3.5, y1 - bh_ / 2 - 2.5, 7, bh_ + 5, 3.5, '#fff6dd', INK, 2);
+  const zN = chuMin(12), t = !ha && them ? bhW(them[0], 13) + 6 : 0;
+  bh('{len} Nên mang ' + l.map(e => '{' + heBT(e) + '}').join(''), x - 1, y2, ha ? zN : 13, INK, { max: Math.max(60, w - t) });
   if (ha) {
-    const px = x + w - haW, py = y2 - 11;
-    rr(px, py, haW, 22, 8, '#d8d0ee', '#5b3f8c', 1.8);
-    tx(haT, px + haW / 2, y2, haZ, '#3c2966', { al: 'center', max: haW - 10 });
-  } else if (them) bh(them[0], x + w, y2, 13.5, INK, { al: 'right', cau: them[1] });
-  const cau = 'Lực đội ' + P1 + (eff !== P1 ? ' (vào đêm ' + eff + ')' : '') + ', địch ' + P2 + (r > 1.05 ? ', dễ thở. ' : r > .85 ? ', ngang cơ. ' : ', khó đấy. '); goi(x - 4, k.sy, w + 8, 30, cau.slice(0, -2), 'Thanh nghiêng về bên nào thì bên đó mạnh hơn', 'i_luc');
+    const haT = 'Đêm: tính tới cấp ' + ha.tran, haW = Math.min(w, tw_(haT, zN) + 14), px = x + w - haW, y3 = k.sy + 46.5, py = y3 - 9.5;
+    rr(px, py, haW, 19, 7.5, '#d8d0ee', '#5b3f8c', 1.6);
+    tx(haT, px + haW / 2, y3, zN, '#3c2966', { al: 'center', max: haW - 8 });
+  } else if (them) bh(them[0], x + w, y2, 13, INK, { al: 'right', cau: them[1] });
+  const cau = 'Lực đội ' + P1 + (eff !== P1 ? ' (vào đêm ' + eff + ')' : '') + ', địch ' + P2 + (r > 1.05 ? ', dễ thở. ' : r > .85 ? ', ngang cơ. ' : ', khó đấy. '); goi(x - 4, k.sy, w + 8, 24, cau.slice(0, -2), 'Thanh nghiêng về bên nào thì bên đó mạnh hơn', 'i_luc');
   zone('luc', x - 2, k.sy, w + 6, k.sh, () => toast(cau + l.map(e => 'Hệ ' + EL[e].ten + ' khắc ' + [...new Set(foes.filter(f => elMul(e, SPECIES[f.id].el, SPECIES[f.id].el2) > 1).map(f => tenThu(f.id, f.evo)))].join(', ')).join('. ')));
-  if (ha) zone('demha', x + w - haW - 3, y2 - 14, haW + 6, 28, () => demHaSheet(ha.i, P1, eff), { ten: haT, cau: 'Chạm để xem mức tính cấp thú, đồ và duyên ở ải đêm này', ic: 'i_dem' });
+  if (ha) { const haT = 'Đêm: tính tới cấp ' + ha.tran, haW = Math.min(w, tw_(haT, zN) + 14); zone('demha', x + w - haW - 3, k.sy + 34, haW + 6, 26, () => demHaSheet(ha.i, P1, eff), { ten: haT, cau: 'Chạm để xem mức tính cấp thú, đồ và duyên ở ải đêm này', ic: 'i_dem' }); }
 }
 
 // ---- Phần thưởng: không chép số, mà cho hàm kết toán thật chạy thử trên một bản nháp rồi đọc ra phần chắc có và phần hên xui ----
@@ -199,8 +198,8 @@ class MapScr {
     this.t += dt; this.bao(dt); const D = this.dem, ar = AREAS[this.a]; drawScene(G, ar.sc + (D ? '_d' : ''), 0, 0, W, H); khung('map', D ? 'Đảo đêm' : 'Đảo Lá'); const K = bdKhung(), { x0, L } = K, mo = S.clear >= 4;
     // ba vùng kèm số ải đã qua (ban đêm là số ấn), rồi tab sang đêm hay về ngày. Vùng chưa tới vẫn mở ra xem được
     const moV = i => D ? demMo(S, i * 4) : S.clear >= i * 4, dem1 = i => D ? [0, 1, 2, 3].reduce((a, k) => a + [0, 1, 2].filter(q => S.dem[i * 4 + k] >> q & 1).length, 0) + '/12' : clamp(S.clear - i * 4, 0, 4) + '/4';
-    const ds = AREAS.map((a, i) => ({ id: 'ar' + i, k: 'v' + i, ten: a.ten, on: i === this.a, khoa: !moV(i), dis: !moV(i) && i !== this.a, so: moV(i) ? dem1(i) : '', cau: moV(i) ? null : 'Hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' thì mở', fn: () => { this.a = i; this.sel = D ? this.demSel(i) : clamp(S.clear, i * 4, i * 4 + 3); } }));
-    ds.push({ id: 'dem', k: D ? 'ngay' : 'dem', ten: D ? 'Đảo ban ngày' : 'Đảo đêm', nen: D ? '#c98412' : '#37326b', khoa: !D && !mo, dis: !D && !mo, cau: !D && !mo ? 'Hạ trùm ' + STAGES[3].ten + ' thì mở' : null, fn: () => go(new MapScr(D ? this.sel : this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a), !D)) });
+    const ds = AREAS.map((a, i) => ({ id: 'ar' + i, k: 'v' + i, ten: i === 2 ? 'Đỉnh Sấm' : a.ten, tat: i === 2 ? 'Đỉnh Sấm' : a.ten, on: i === this.a, khoa: !moV(i), dis: !moV(i) && i !== this.a, so: moV(i) ? dem1(i) : '', cau: moV(i) ? null : 'Hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' thì mở', fn: () => { this.a = i; this.sel = D ? this.demSel(i) : clamp(S.clear, i * 4, i * 4 + 3); } }));
+    ds.push({ id: 'dem', k: D ? 'ngay' : 'dem', ten: D ? 'Ngày' : 'Đêm', tat: D ? 'Ngày' : 'Đêm', nen: D ? '#c98412' : '#37326b', khoa: !D && !mo, dis: !D && !mo, cau: !D && !mo ? 'Hạ trùm ' + STAGES[3].ten + ' thì mở' : null, fn: () => go(new MapScr(D ? this.sel : this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a), !D)) });
     hangTab(x0, 47, ds, { h: 35, max: L - x0, deu: 1 }); ds.forEach(d => d.khoa && bdKhoaTab(d.id));
     // hàng dưới cùng: nút hỏi hoặc số ấn, và nếu vùng còn khoá thì hạ trùm nào mới mở
     let X = x0; if (D) X += bdChu('san', x0, H - 43, '{son}' + soAn(S) + '/' + STAGES.length * 3, 200, demSheet, { c: '#37326b', col: '#ffe9a3', cau: 'Đang có ' + soAn(S) + '/' + STAGES.length * 3 + ' ấn, đủ mốc thì có quà' }) + 9; else { ibtn('hp', x0 + 1, H - 44, 33, 'hoi', help); X += 45; }
