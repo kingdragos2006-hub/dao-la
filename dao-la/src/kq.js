@@ -154,7 +154,7 @@ const Ceil2 = n => Math.ceil(n / 2);
 const muiKq = (x, y) => { G.strokeStyle = '#8a5200'; G.lineWidth = 3; G.lineCap = G.lineJoin = 'round'; G.beginPath(); G.moveTo(x - 4, y - 6); G.lineTo(x + 2, y); G.lineTo(x - 4, y + 6); G.stroke(); };
 const tip = at => {
   if (at.dem != null) return 'Luật ' + DEM[at.dem].luat.ten.toLowerCase() + '. ' + DEM[at.dem].meo + ' Thua vẫn được nửa kinh nghiệm.';
-  if (at.do) { const sp = SPECIES[at.do], kh = heChong(sp.el, sp.el2)[0]; return 'Nó đi hai lượt mỗi vòng nên Tê, Ngủ gật, Chậm, Cay mắt rất đáng tiền.' + (kh ? ' Con hệ ' + EL[kh].ten + ' đánh nó đau nhất.' : '') + ' Thử lại lúc nào cũng được.'; }
+  if (at.do) { const sp = SPECIES[at.do], kh = heChong(sp.el, sp.el2)[0]; return 'Lượt của nó tới nhanh gấp đôi nên Tê, Ngủ gật, Chậm, Cay mắt rất đáng tiền.' + (kh ? ' Con hệ ' + EL[kh].ten + ' đánh nó đau nhất.' : '') + ' Thử lại lúc nào cũng được.'; }
   if (typeof at === 'object') { const st = canhOf(at.canh), ev = S.team.find(id => canEvo(S, id)); if (ev) return tenThu(ev, 0) + ' đủ điều kiện tiến hoá rồi, vào mục Thú làm ngay đi.'; const dem = {}; st.foe.forEach(f => { const e = SPECIES[f[0]].el; dem[e] = (dem[e] || 0) + (f[3] > 1 ? 2 : 1); }); const e = Object.keys(dem).sort((a, b) => dem[b] - dem[a])[0], kh = heChong(e)[0]; return 'Cành ' + at.canh + ' luôn ra đúng đội này.' + (kh ? ' Thử đưa con hệ ' + EL[kh].ten + ' vào vì đánh đau hệ ' + EL[e].ten + ',' : ' Thử') + ' nâng đồ ở lò rèn, hoặc đổi quà và bảo vật ở Hành trang. Thua vẫn được nửa kinh nghiệm.'; }
   return tipAi(at);
 };

@@ -19,7 +19,7 @@ const r=X.rngFrom(+process.env.SEED||77),ngau=a=>a[Math.floor(r()*a.length)];
 const F=[];for(const id of X.SP_IDS)if(X.SPECIES[id].mot)F.push([id,0]);else F.push([id,1],[id,2]);
 const doi=()=>{const o=[];while(o.length<3){const f=ngau(F);if(!o.some(x=>x[0]===f[0]))o.push(f)}return o};
 const doDeo=()=>{if(!process.env.DO)return[];const T={gid:1,xu:1e9,mai:1e9,bag:[]},o=[];while(o.length<3){const g=X.rollGear(T,r,3,2);if(o.some(k=>k.o===g.o))continue;while(g.lv<6)X.nangGear(T,g,r);o.push(g)}return o};
-const dau=(A,B,lv,ra,rb,seed)=>{const mk=t=>t.map(([id,evo])=>({id,lv,evo,gears:doDeo()})),b=new X.Battle([mk(A),mk(B)],X.rngFrom(seed),null,{rieng:ra,rieng2:rb});let n=0;while(b.next()){b.auto(0);b.take();if(++n>600)return{w:0,r:b.round}}return{w:b.over,r:b.round}};
+const dau=(A,B,lv,ra,rb,seed)=>{const mk=t=>t.map(([id,evo])=>({id,lv,evo,gears:doDeo()})),b=new X.Battle([mk(A),mk(B)],X.rngFrom(seed),null,{rieng:ra,rieng2:rb});let n=0;while(b.next()){b.auto(0);b.take();if(++n>600)return{w:0,r:b.luotSo}}return{w:b.over,r:b.luotSo}};
 const rong=()=>({them:null,ds:[],vung:null}),dem=()=>{const o={};return{o,cho(k,w){const x=o[k]||(o[k]=[0,0]);x[0]++;x[1]+=w}}},ti=x=>x[1]/x[0]*100,f1=v=>(v>0?'+':'')+v.toFixed(1);
 const cach=process.argv[2]||'du',T=+process.argv[3]||20000,med=a=>a.slice().sort((x,y)=>x-y)[a.length>>1];
 // bộ sưu tập: đủ 30 con ở mức cao nhất, hoặc 15 con cấp 12 hai tim (tính cả ba con trong đội)

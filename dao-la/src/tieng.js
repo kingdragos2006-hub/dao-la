@@ -214,9 +214,9 @@ const TG = {
   // ---- sự kiện của luật trận (engine.js) thành tiếng, dùng chung cho trận 2D và 3D ----
   NGAY: { round: 1, turn: 1, skip: 1, burn: 1, heal: 1, shield: 1, fx: 1, delay: 1, no: 1, net: 1, dmg: 1, clean: 1, pha: 1, keo: 1, ht: 1, day: 1, ko: 1 }, // những sự kiện kêu ngay khi trận 2D diễn tới; đòn đánh thì chờ lúc chạm
   FXT: { bong: 'dot', uot: 'uot', te: 'te', ngu: 'ngu', cham: 'cham', nut: 'nutgiap', cay: 'cay', nghen: 'nghen', nhanh: 'nhanh' }, // trạng thái nào kêu tiếng nào, không có thì tốt: tot, xấu: xau
-  f(ten, u, o = {}) { this.phat(ten, Object.assign(u ? { pan: this.ben(u) } : {}, o, o.tre ? { tre: o.tre / Math.max(1, TS) } : null)); },
+  f(ten, u, o = {}) { this.phat(ten, Object.assign(u ? { pan: this.ben(u) } : {}, o, o.tre ? { tre: o.tre / TS } : null)); },
   // bao lâu nữa thì đòn chạm, giây
-  lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[e.c] || CHAM[e.c] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / Math.max(1, TS); },
+  lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[e.c] || CHAM[e.c] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / TS; },
   // ra chiêu: lấy đà theo hệ, đà hết đúng lúc đòn chạm. Chiêu phát hiệu/hỗ trợ/hiệu lệnh cho tiếng đặc trưng ngân sớm để nghe rõ tên chiêu ngay lúc tung
   ra(e) {
     const d = KN[e.c], u = e.u, den = this.lucCham(e), ky = KY[e.c]; this.L = { c: e.c, d, he: u.el, ky, t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
@@ -233,7 +233,7 @@ const TG = {
   // kết quả đầu tiên của chiêu: ghi lại lúc chạm thật, rồi bật tiếng riêng của chiêu rõ nét ngay nhịp chạm (căn đúng mốc nếu mẫu có khúc lấy đà)
   dau(L, u) {
     if (!L || L.xong) return; L.xong = 1;
-    if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * Math.max(1, TS); if (ms > 150 && ms < 3500) this.hoc[L.c] = ms; }
+    if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * TS; if (ms > 150 && ms < 3500) this.hoc[L.c] = ms; }
     if (L.ky && !L.daKy) {
       L.daKy = 1;
       const ten = 'ky_' + L.ky[0], tho = TiengThu.tho[ten], coMoc = tho && tho[1] > 0;

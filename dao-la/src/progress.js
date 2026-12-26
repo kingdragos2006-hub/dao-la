@@ -10,7 +10,7 @@ const unitOf = (S, id) => { const o = S.own[id]; return { id, lv: o.lv, evo: o.e
 const CHO_TEN = ['Bên trái', 'Ở giữa', 'Bên phải'];
 function doiCho(S, i, j) { const t = S.team; [t[i], t[j]] = [t[j], t[i]]; } // hai con đổi chỗ cho nhau
 const teamUnits = S => S.team.map(id => unitOf(S, id));
-// lực: chỉ số, cộng phần quy đổi của khiên, hồi máu mỗi vòng, đỡ đòn và nộ sẵn để thưởng nào cũng thấy lực tăng
+// lực: chỉ số, cộng phần quy đổi của khiên, hồi máu mỗi lượt, đỡ đòn và nộ sẵn để thưởng nào cũng thấy lực tăng
 const powerOfU = (u, them, suu = null) => { const s = statsOf(u.id, u.lv, u.evo, u.gears || [], them, suu), t = them || THEM0(), them2 = s.hp * 0.4 * ((1 + t.khien * 0.0075 + t.hoi * 0.04) / (1 - t.giam / 100) - 1) + t.nang * 0.4; return Math.round((powerOf(s) + them2) * (0.5 + 0.5 * (u.hpm || 1))); };
 // rieng: { id: { them } } lấy từ sucDoi (gắn thêm _suu không liệt kê để powerOfT tự cộng Sưu tập)
 const powerOfT = (us, rieng, suu = null) => { const ks = us.map(u => netK(u.id, u.evo)), f = suu || (rieng && rieng._suu) || null; return us.reduce((a, u) => a + powerOfU(u, themOf(ks, rieng && rieng[u.id] && rieng[u.id].them), f), 0); };
@@ -237,7 +237,7 @@ function demDo(i) {
 const demFoes = i => DEM[i].foe.map(([id, evo, hpm], k) => ({ id, lv: DEM[i].lv, evo, hpm: (hpm || 1) * (DEM[i].day || 1), boss: hpm > 1, gears: demDo(i)[k] }));
 const soAn = S => S.dem.reduce((a, v) => a + (v & 1) + (v >> 1 & 1) + (v >> 2 & 1), 0);
 const MOC_AN = [12, 24, 36];
-// ---- Thú câu đố: một con, đi hai lượt mỗi vòng, mạnh ngang đội của người chơi ----
+// ---- Thú câu đố: một con, lượt tới nhanh gấp đôi, mạnh ngang đội của người chơi ----
 const doLv = S => clamp(Math.round(S.team.reduce((a, id) => a + S.own[id].lv, 0) / 3), 8, LV_CAP);
 // nó soi đồ của con mạnh nhì đội mà đeo y như vậy
 const doFoes = (S, id) => { const g = teamUnits(S).sort((a, b) => powerOfU(b) - powerOfU(a))[1].gears.filter(Boolean); return [{ id, lv: doLv(S), evo: 0, hpm: CAU_DO[id].hpm || 2.8, manh: CAU_DO[id].manh || 1, boss: true, luot: 2, vt: 1, gears: g }]; };

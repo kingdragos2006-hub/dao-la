@@ -19,7 +19,7 @@ for(const k of X.B_IDS){const B=X.BAU[k],s=X.moHT(B),b=ab({bau:k});b.next();b.ba
 // Chỉ số thú trong bản này nhân 1000 để việc làm tròn không che mất 1%: đo được đúng từng phần trăm
 const Y=mo();for(const id of Y.SP_IDS){const s=Y.SPECIES[id];s.st=s.st.map(v=>v*1000);if(s.st2)s.st2=s.st2.map(v=>v*1000)}
 const LOAI=['mau','thu','toc','cong','chi','khien','nang','hoi','giam'],D1=s=>+s.replace(',','.');
-const DOC={khien:/có khiên ([\d,]+)% máu/i,nang:/có sẵn ([\d,]+) nộ/i,hoi:/mỗi vòng hồi ([\d,]+)% máu/i,giam:/ăn đòn nhẹ hơn ([\d,]+)%/i,thu:/giáp và kháng \+([\d,]+)%/i,toc:/tốc \+([\d,]+)%/i,cong:/công và phép \+([\d,]+)%/i,chi:/chí mạng \+([\d,]+)%/i,mau:/máu \+([\d,]+)%/i};
+const DOC={khien:/có khiên ([\d,]+)% máu/i,nang:/có sẵn ([\d,]+) nộ/i,hoi:/đầu lượt của nó hồi ([\d,]+)% máu/i,giam:/ăn đòn nhẹ hơn ([\d,]+)%/i,thu:/giáp và kháng \+([\d,]+)%/i,toc:/tốc \+([\d,]+)%/i,cong:/công và phép \+([\d,]+)%/i,chi:/chí mạng \+([\d,]+)%/i,mau:/máu \+([\d,]+)%/i};
 const docMo=s=>{const o={};for(const k of LOAI){const m=DOC[k].exec(s);if(m)o[k]=D1(m[1])}return o},cong=(...l)=>{const o=Object.fromEntries(LOAI.map(k=>[k,0]));for(const x of l)for(const k in x)o[k]=Math.round((o[k]+x[k])*100)/100;return o};
 const hong=s=>/undefined|NaN|null|Infinity|\[object|\d\.\d/.test(s);
 // tự tính lại từ bảng, không nhờ sucCua: con này phải được những duyên nào
@@ -35,8 +35,8 @@ function thu(S,ht,dich){const us=Y.teamUnits(S),A=new Y.Battle([us,dich],Y.rngFr
 function doCon(A,B,j,u0){const a=A.units[j],b=B.units[j],hp0=u0.hpm||1,g=Y.statsOf(u0.id,u0.lv,u0.evo,u0.gears||[],null),pc=(x,y,z)=>(x-y)/z*100,o={},mh=u0.manh||1;
  o.mau=pc(a.max,b.max,g.hp*hp0);o.thu=pc(a.def,b.def,g.def);o.thu2=pc(a.res,b.res,g.res);o.toc=pc(a.spd,b.spd,g.spd);o.cong=pc(a.atk,b.atk,g.atk*mh);o.cong2=pc(a.mag,b.mag,g.mag*mh);o.chi=a.crit-b.crit;const ch=a.nt==='chung'?1.6:1,goc=v=>v.max/(v.boss||1);o.khien=(a.shield/goc(a)-b.shield/goc(b))/ch*100;o.nang=a.no-b.no;o.tran=[a.shield>=Math.round(a.max*.5)-1,a.no>=100];return o}
 // ăn một đòn ở vòng r: tích các hệ số trừ giáp, chí mạng và dao động
-const dongDon=(b,ke,u,r)=>{b.round=r;u.hp=u.max;u.shield=0;u.fx={};const at=b.log.length;b.hit(ke,u,K1);const e=b.log.slice(at).find(q=>q.t==='hit');return{x:e.F.slice(1).filter(f=>!['chí mạng','dao động'].includes(f[0])).reduce((a,f)=>a*f[1],1),e}};
-const dauVong=(b,r)=>{sach(b);for(const u of b.units)if(!u.side&&u.hp>0)u.hp=Math.round(u.max*.4);b.round=r-1;b.q=[];b.log.length=0;b.over=0;const h=b.units.map(u=>u.hp);b.next();return b.units.map((u,i)=>u.hp-h[i])};
+const dongDon=(b,ke,u,r)=>{ke.soLuot=u.soLuot=r;b.luotSo=1;u.hp=u.max;u.shield=0;u.fx={};const at=b.log.length;b.hit(ke,u,K1);const e=b.log.slice(at).find(q=>q.t==='hit');return{x:e.F.slice(1).filter(f=>!['chí mạng','dao động'].includes(f[0])).reduce((a,f)=>a*f[1],1),e}};
+const dauVong=(b,r)=>{sach(b);for(const u of b.units)if(!u.side&&u.hp>0)u.hp=Math.round(u.max*.4);b.log.length=0;b.over=0;b.dang=null;b.units.forEach(u=>u.con=u.side?9:.001);b.luotSo=1;const h=b.units.map(u=>u.hp);for(const v of b.units)if(!v.side){v.con=-1;v.soLuot=r-1;const u=b.next();if(u!==v)throw new Error('sai con');b.dang=null;v.con=9}return b.units.map((u,i)=>u.hp-h[i])};
 let lan=0,conN=0,chuN=0;
 function soat(S,at,t){lan++;const hs=at&&at.dem!=null?.5:1,ht=Y.hoTro(S,at),R={};
  T(t+': hoTro đúng khuôn',!('them' in ht)&&!('ds' in ht)&&!('vung' in ht)&&Object.keys(ht.rieng).join()===S.team.join()&&ht.hs===hs&&ht.suu.n===Object.keys(S.own).length,Object.keys(ht).join());
@@ -86,7 +86,7 @@ let bacN=0;for(const k in Y.DUYEN){const D=Y.DUYEN[k],[a,b]=D.c,dk=Y.DK[D.t],kh=
   const o=doCon(A,B2,3,foe[0]);for(const k of LOAI)if(!['hoi','giam'].includes(k))T('câu đố: '+k+' đúng trung bình',gan(o[k],tb[k],.03),id+' chữ '+tb[k]+' thật '+o[k]);
   // kiểm dichSuu cộng phẳng cho trùm câu đố
   {const f0=A.units[3],f3=A3.units[3],hpm=foe[0].hpm||1,mh=foe[0].manh||1;T('câu đố: dichSuu cộng đúng',Math.abs(f3.max-f0.max-Math.round(ht.dichSuu.mau*hpm))<=1&&Math.abs(f3.atk-f0.atk-Math.round(ht.dichSuu.cong*mh))<=1&&f3.def-f0.def===ht.dichSuu.thu&&f3.spd-f0.spd===ht.dichSuu.toc,id)}
-  sach(A);sach(B2);const f=A.units[3];const x=dongDon(A,A.units[0],f,4).x/dongDon(B2,B2.units[0],B2.units[3],4).x;T('câu đố: ăn đòn nhẹ đúng',gan(x,1-tb.giam/100,.0051),x+' '+tb.giam);sach(A);f.hp=Math.round(f.max*.4);const h=f.hp;A.round=0;A.q=[];A.next();T('câu đố: hồi đầu vòng đúng',gan((f.hp-h)/(f.max/f.boss)*100,tb.hoi,.03),id+' '+(f.hp-h)/(f.max/f.boss)*100+' '+tb.hoi)}}
+  sach(A);sach(B2);const f=A.units[3];const x=dongDon(A,A.units[0],f,4).x/dongDon(B2,B2.units[0],B2.units[3],4).x;T('câu đố: ăn đòn nhẹ đúng',gan(x,1-tb.giam/100,.0051),x+' '+tb.giam);sach(A);f.hp=Math.round(f.max*.4);const h=f.hp;A.dang=null;A.units.forEach(u=>u.con=1);f.con=-1;A.luotSo=1;A.next();T('câu đố: hồi đầu lượt đúng',gan((f.hp-h)/(f.max/f.boss)*100,tb.hoi,.03),id+' '+(f.hp-h)/(f.max/f.boss)*100+' '+tb.hoi)}}
 // ban đêm: duyên đúng một nửa, sưu tập giữ nguyên, túi quà một ô
 {const S=X.newSave();for(const i of X.SP_IDS){X.addThu(S,i,30,1);S.own[i].tm=85}S.team=X.SP_IDS.slice(0,3);let m={},ai={};for(const i of X.SP_IDS){const h=X.sucCua(S,i),d=X.sucCua(S,i,.5);T('ban đêm duyên còn một nửa',LOAI.every(k=>k==='nang'?d.them[k]>=h.them[k]/2&&d.them[k]<h.them[k]/2+h.ds.length:Math.abs(h.them[k]/2-d.them[k])<.02),i);for(const k of LOAI)if(h.them[k]>(m[k]||0)){m[k]=h.them[k];ai[k]=i}}T('đêm chỉ một ô quà',X.hoTro(S,{dem:3}).qua.length<=1,'');console.log('đủ bộ, một con được nhiều nhất:',LOAI.map(k=>k+' '+m[k]+' ('+ai[k]+')').join(', '))}
 

@@ -45,7 +45,7 @@ const V = [['phone', 800, 360], ['x7', 926, 340], ['pad', 1357, 870]];
     X.settings(); await e.tick(300, 40);
     r = await doc(); chup('03_caidat');
     T(`${co} Cài đặt đã bỏ nút "Hiện tên cạnh hình" (st7)`, !e.zone('st7') && !r.chu.some(s => s.includes('Hiện tên')));
-    T(`${co} Cài đặt hiện tên công tắc dù đã chơi lâu`, r.chu.some(s => s.includes('Đánh nhanh')) && r.chu.some(s => s.includes('Tự đánh')));
+    T(`${co} Cài đặt hiện tên công tắc dù đã chơi lâu`, r.chu.some(s => s.includes('Tốc độ: Vừa')) && r.chu.some(s => s.includes('Tự đánh')));
     await e.tap('mx'); await e.tick(200, 40);
 
     // 3) Trốn Tìm: nút Luật chơi + bảng bên phải viết thành vế ngắn dễ đọc

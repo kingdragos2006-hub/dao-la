@@ -235,7 +235,7 @@ const Xem3D = window.Xem3D = {
       try { if (typeof TG !== 'undefined' && TG.sanTran) TG.sanTran([caster]); } catch (e) {}
       b.next(); b.take();
       const allies = b.units.filter(u => !u.side && u !== caster), foes = b.units.filter(u => u.side);
-      b.q = [caster, ...foes, ...allies]; b.cuaU = caster; caster.no = 100; caster.cd = [0, 0, 0, 0];
+      b.q = [caster, ...foes, ...allies]; b.cuaU = b.dang = caster; caster.no = 100; caster.cd = [0, 0, 0, 0];
       if (d.hoi || d.hoiM || d.hoiY || caster.nt === 'cualo2') for (const u of [caster, ...allies]) u.hp = Math.round(u.max * .55);
       if (d.sach || caster.nt === 'trau' && (d.hoi || d.khien)) for (const u of [caster, ...allies]) u.fx.cham = 2;
       if (d.pha) for (const u of foes) u.shield = Math.round(caster.max * .45);

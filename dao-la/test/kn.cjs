@@ -3,7 +3,7 @@ const X=require('./sim.cjs'),{SP_IDS,SPECIES,KN,FX,Battle,rngFrom,knOf,dongKN,EL
 const FXT={};for(const f in FX)FXT[FX[f].ten]=f;const loi=[],bao=(n,t)=>loi.push(n+': '+t);let dem=0,seen=new Set();
 const mk=(id,evo,seed)=>{const o=SP_IDS.filter(i=>i!==id&&!SPECIES[i].mot);const t=[id,o[0],o[1]].map((i,j)=>({id:i,lv:20,evo:j?0:evo})),d=[2,3,4].map(j=>({id:o[j],lv:20,evo:0}));const b=new Battle([t,d],rngFrom(seed));
  for(const u of b.units){u.nt='khong';u.nk={};u.fx={};u.shield=0;u.no=0;u.giam=0;u.them={hoi:0};u.set={};if(u.side){u.max=u.hp=200000}else{u.hp=Math.round(u.max*.4)}}
- b.units[1].hp=Math.round(b.units[1].max*.2);const U=b.units;b.round=1;b.q=[U[0],U[3],U[1],U[4],U[2],U[5]];b.log=[];b.ev=[];b.cuaU=U[0];return b};
+ b.units[1].hp=Math.round(b.units[1].max*.2);const U=b.units;b.luotSo=1;b.dang=U[0];b.xep();b.log=[];b.ev=[];b.cuaU=U[0];return b};
 const gan=(x,p,n)=>Math.abs(x-p*n)<=4.2*Math.sqrt(n*p*(1-p))+.6;
 for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[1,2])knOf(id,evo).forEach((k,i)=>{if(seen.has(k))return;seen.add(k);dem++;const d=KN[k],b0=mk(id,evo,1),u0=b0.units[0],L=dongKN(k,u0.el,i,u0),dong={};for(const [a,t] of L)(dong[a]=dong[a]||[]).push(t);const all=L.map(l=>l.join(': ')).join(' | '),N=n=>bao(k+' '+d.ten,n);
  if(/một chút|khá |rất |có thể |ngẫu hứng|vài|hơi /.test(all.replace('có thể trùng một con','')))N('chữ mơ hồ: '+all);

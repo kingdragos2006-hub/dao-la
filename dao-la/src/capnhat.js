@@ -2,6 +2,20 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-5-2-ai-nhanh-chan-hon',
+    ngay: '26/12/2026',
+    ten: 'v2.5.2 — Ai Nhanh Chân Hơn',
+    ic: 'toc',
+    muc: [
+      'Bỏ hẳn vòng đấu. Mỗi con tự chờ tới lượt mình, Tốc càng cao thì đi được càng nhiều lượt.',
+      'Hàng hình trên cùng là các lượt sắp tới, một con nhanh có thể hiện nhiều lần.',
+      'Chiêu đẩy lượt đưa địch xuống cuối hàng chờ, chiêu kéo lượt cho bạn đi ngay.',
+      'Bị động và luật ải trước tính theo vòng nay tính theo lượt, cả đàn được cân lại sức.',
+      'Tốc độ đánh có thêm mức Chậm để nhìn kỹ từng chiêu.',
+      'Trong trận có nút Cài đặt ở góc trái, Thoát trận nằm trong đó.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-5-1-dan-cu-vo-moi',
     ngay: '26/12/2026',
     ten: 'v2.5.1 — Đàn Cũ Võ Mới',

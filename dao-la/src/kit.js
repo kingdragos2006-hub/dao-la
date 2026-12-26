@@ -5,11 +5,11 @@ KIT.cualo = {
   kieu: 8,
   y: 'Mồi Bỏng rồi đánh vào địch đang Bỏng để rút lượt chờ, dồn Mở Nắp Lò xả hơi nóng cực đau.',
   kn: {
-    kepthan: { ten: 'Kẹp Than', k: 'c', suc: 105, to: 'e', gay: [['bong', 50, 2]], khi: ['dich_bong', { rut: 1 }] },
-    cangdo: { ten: 'Càng Đỏ', k: 'c', suc: 135, to: 'e', gay: [['bong', 80, 2]], khi: ['dich_bong', { rut: 1 }], cd: 2 },
-    monaplo: { ten: 'Mở Nắp Lò', k: 'c', suc: 165, to: 'E', gay: [['bong', 65, 2]], cd: 5 },
-    nungchay: { ten: 'Nung Chảy', k: 'c', suc: 465, to: 'e', gay: [['nut', 100, 2]], ult: 1 },
-    ralo: { ten: 'Mẻ Bánh Ra Lò', to: 'A', hoi: 23, cho: [['hang', 2]], ult: 1 }
+    kepthan: { ten: 'Kẹp Than', k: 'c', suc: 110, to: 'e', gay: [['bong', 50, 2]], khi: ['dich_bong', { rut: 1 }] },
+    cangdo: { ten: 'Càng Đỏ', k: 'c', suc: 145, to: 'e', gay: [['bong', 80, 2]], khi: ['dich_bong', { rut: 1 }], cd: 2 },
+    monaplo: { ten: 'Mở Nắp Lò', k: 'c', suc: 175, to: 'E', gay: [['bong', 65, 2]], cd: 5 },
+    nungchay: { ten: 'Nung Chảy', k: 'c', suc: 440, to: 'e', gay: [['nut', 100, 2]], ult: 1 },
+    ralo: { ten: 'Mẻ Bánh Ra Lò', to: 'A', hoi: 26, cho: [['hang', 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -26,11 +26,11 @@ KIT.thoiloi = {
   kieu: 9,
   y: 'Nối đúng chuỗi ba bước Quẫy Bùn, Phóng Vây rồi Nhảy Triều để tung cú vồ chốt cực đau.',
   kn: {
-    quaybun: { ten: 'Quẫy Bùn', k: 'c', suc: 140, to: 'e', gay: [['cay', 35, 1]] },
-    phongvay: { ten: 'Phóng Vây', k: 'c', suc: 165, to: 'e', gay: [['uot', 100, 3]], sau: ['quaybun', { suc: 35, gay: [['cham', 70, 2]] }], cd: 2 },
-    nhaytrieu: { ten: 'Nhảy Triều', k: 'c', suc: 220, to: 'e', sau: ['phongvay', { suc: 110 }], cd: 3 },
-    songbuom: { ten: 'Sóng Dựng Buồm', k: 'c', suc: 245, to: 'E', gay: [['uot', 100, 3]], ult: 1 },
-    quangluoi: { ten: 'Quăng Lưới', k: 'c', suc: 245, to: 'E', gay: [['cham', 100, 2]], ult: 1 }
+    quaybun: { ten: 'Quẫy Bùn', k: 'c', suc: 135, to: 'e', gay: [['cay', 35, 1]] },
+    phongvay: { ten: 'Phóng Vây', k: 'c', suc: 155, to: 'e', gay: [['uot', 100, 3]], sau: ['quaybun', { suc: 35, gay: [['cham', 70, 2]] }], cd: 2 },
+    nhaytrieu: { ten: 'Nhảy Triều', k: 'c', suc: 210, to: 'e', sau: ['phongvay', { suc: 110 }], cd: 3 },
+    songbuom: { ten: 'Sóng Dựng Buồm', k: 'c', suc: 240, to: 'E', gay: [['uot', 100, 3]], ult: 1 },
+    quangluoi: { ten: 'Quăng Lưới', k: 'c', suc: 275, to: 'E', gay: [['cham', 100, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -47,10 +47,10 @@ KIT.mang = {
   kieu: 1,
   y: 'Ba ô đều không phải chờ, xoay tay linh hoạt giữa đánh bọc khiên, trói làm chậm và hồi máu đồng đội.',
   kn: {
-    bemang: { ten: 'Bẹ Măng', k: 'p', suc: 165, to: 'e', khien: 7 },
-    requan: { ten: 'Rễ Quấn', k: 'p', suc: 145, to: 'e', gay: [['cham', 75, 2]] },
-    nhumam: { ten: 'Nhú Mầm', to: 'a', hoi: 12 },
-    luytre: { ten: 'Luỹ Tre', to: 'A', hoi: 18, khien: 23, ult: 1 },
+    bemang: { ten: 'Bẹ Măng', k: 'p', suc: 170, to: 'e', khien: 7 },
+    requan: { ten: 'Rễ Quấn', k: 'p', suc: 150, to: 'e', gay: [['cham', 75, 2]] },
+    nhumam: { ten: 'Nhú Mầm', to: 'a', hoi: 13 },
+    luytre: { ten: 'Luỹ Tre', to: 'A', hoi: 19, khien: 24, ult: 1 },
     dungneu: { ten: 'Dựng Nêu', k: 'p', suc: 435, to: 'e', gay: [['te', 40, 1]], ult: 1 }
   },
   bidong: null,
@@ -68,11 +68,11 @@ KIT.vere = {
   kieu: 4,
   y: 'Đốt nộ thay lượt chờ để rền vang gây Tê và quét cả đám liên tục, đổi lại chiêu cuối tới muộn hơn.',
   kn: {
-    rere: { ten: 'Rè Rè', k: 'p', suc: 170, to: 'e', gay: [['cham', 30, 2]] },
-    nhieusong: { ten: 'Nhiễu Sóng', k: 'p', suc: 205, to: 'e', gay: [['te', 30, 1]], gia: { no: 30 } },
-    ranhe: { ten: 'Ran Hè', k: 'p', suc: 190, to: 'E', gia: { no: 40 } },
-    samdau: { ten: 'Sấm Đầu Mùa', k: 'p', suc: 500, to: 'e', gay: [['te', 50, 1]], ult: 1 },
-    hatkhuya: { ten: 'Hát Tới Khuya', k: 'p', suc: 210, to: 'E', gay: [['cay', 70, 2]], ult: 1 }
+    rere: { ten: 'Rè Rè', k: 'p', suc: 160, to: 'e', gay: [['cham', 30, 2]] },
+    nhieusong: { ten: 'Nhiễu Sóng', k: 'p', suc: 195, to: 'e', gay: [['te', 30, 1]], gia: { no: 30 } },
+    ranhe: { ten: 'Ran Hè', k: 'p', suc: 180, to: 'E', gia: { no: 40 } },
+    samdau: { ten: 'Sấm Đầu Mùa', k: 'p', suc: 730, to: 'e', gay: [['te', 50, 1]], ult: 1 },
+    hatkhuya: { ten: 'Hát Tới Khuya', k: 'p', suc: 115, to: 'E', gay: [['cay', 70, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -89,17 +89,17 @@ KIT.nghe = {
   kieu: 7,
   y: 'Bật Chắn đòn gài bẫy rình kẻ dám đánh mình để phạt Nứt giáp, địch né không đánh thì thu 15 nộ.',
   kn: {
-    cangom: { ten: 'Cắn Gốm', k: 'c', suc: 105, to: 'e', gay: [['nut', 35, 2]] },
-    trungmat: { ten: 'Lườm Kẻ Lạ', to: 's', khien: 13, tu: [['gong', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 110, gay: [['nut', 100, 2]] }, hut_han: { noM: 15 } }, cd: 3 },
-    giamsan: { ten: 'Giậm Sân Đình', k: 'c', suc: 110, to: 'E', gay: [['nut', 55, 2]], cd: 3 },
-    giucua: { ten: 'Giữ Cửa', to: 'A', khien: 23, tu: [['gong', 2]], ult: 1 },
-    menran: { ten: 'Men Rạn', k: 'c', suc: 410, to: 'e', gay: [['nut', 100, 3]], ult: 1 }
+    cangom: { ten: 'Cắn Gốm', k: 'c', suc: 120, to: 'e', gay: [['nut', 35, 2]] },
+    trungmat: { ten: 'Lườm Kẻ Lạ', to: 's', khien: 15, tu: [['gong', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 110, gay: [['nut', 100, 2]] }, hut_han: { noM: 15 } }, cd: 3 },
+    giamsan: { ten: 'Giậm Sân Đình', k: 'c', suc: 125, to: 'E', gay: [['nut', 55, 2]], cd: 3 },
+    giucua: { ten: 'Giữ Cửa', to: 'A', khien: 26, tu: [['gong', 2]], ult: 1 },
+    menran: { ten: 'Men Rạn', k: 'c', suc: 425, to: 'e', gay: [['nut', 100, 3]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
   ke: {
     cangom: 'Nghê Con ngoạm thẳng bộ hàm gốm cứng vào một địch, gây {suc} Công và {gay.nut} làm Nứt giáp trong {luot.nut} lượt. Đòn đánh thẳng thắn, không phải chờ lượt.',
-    trungmat: 'Nghê tự dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt và gài bẫy lườm giữ 2 vòng với {cd} lượt chờ. Kẻ nào đánh vào Nghê liền bị húc trả 110% Công và chắc chắn Nứt giáp 2 lượt; hết hạn chưa ai dám đánh thì Nghê nhận 15 nộ.',
+    trungmat: 'Nghê tự dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt và gài bẫy lườm giữ 2 lượt với {cd} lượt chờ. Kẻ nào đánh vào Nghê liền bị húc trả 110% Công và chắc chắn Nứt giáp 2 lượt; hết hạn chưa ai dám đánh thì Nghê nhận 15 nộ.',
     giamsan: 'Nghê giậm mạnh bốn chân làm rung chuyển cả sân đình, gây {suc} Công lên mọi địch và {gay.nut} làm Nứt giáp trong {luot.nut} lượt. Kỹ năng cần {cd} lượt chờ.',
     giucua: 'Nghê đứng sừng sững trước cổng đình dựng khiên {khien} máu tối đa cho cả đội và tự bật Chắn đòn 2 lượt. Mọi đòn đơn của địch đều bị kéo thẳng về phía nó.',
     menran: 'Nghê dồn sức húc nứt lớp men xanh vào một kẻ địch, gây {suc} Công và chắc chắn làm Nứt giáp trong {luot.nut} lượt. Vết rạn sâu khiến mục tiêu chịu đòn sau đau điếng.'
@@ -110,11 +110,11 @@ KIT.dieu = {
   kieu: 10,
   y: 'Nương theo nhịp đồng đội để quệt đau cùng mục tiêu và đẩy lùi sâu hơn những địch đang dính xấu.',
   kn: {
-    quetduoi: { ten: 'Quệt Đuôi', k: 'p', suc: 140, to: 'e', chi: 15, khi: ['ban_vua_danh_cung_dich', { suc: 30 }] },
-    thoidat: { ten: 'Thổi Dạt', k: 'p', suc: 170, to: 'e', day: 1, khi: ['dich_dinh_xau', { suc: 45 }], cd: 2 },
-    tiengsao: { ten: 'Tiếng Sáo', to: 'A', hoi: 8, cho: [['nhanh', 2]], no: 10, cd: 3 },
-    baove: { ten: 'Bão Về', k: 'p', suc: 270, to: 'E', day: 1, ult: 1 },
-    phonggiay: { ten: 'Gấp Rồi Phóng', k: 'p', suc: 360, to: 'e', xuyen: 40, ult: 1 }
+    quetduoi: { ten: 'Quệt Đuôi', k: 'p', suc: 80, to: 'e', chi: 15, khi: ['ban_vua_danh_cung_dich', { suc: 30 }] },
+    thoidat: { ten: 'Thổi Dạt', k: 'p', suc: 95, to: 'e', day: 1, khi: ['dich_dinh_xau', { suc: 45 }], cd: 2 },
+    tiengsao: { ten: 'Tiếng Sáo', to: 'A', hoi: 5, cho: [['nhanh', 2]], no: 10, cd: 3 },
+    baove: { ten: 'Bão Về', k: 'p', suc: 190, to: 'E', day: 1, ult: 1 },
+    phonggiay: { ten: 'Gấp Rồi Phóng', k: 'p', suc: 355, to: 'e', xuyen: 40, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -134,7 +134,7 @@ KIT.culi = {
     nemtan: { ten: 'Ném Tàn', k: 'p', suc: 175, to: 'e', gay: [['bong', 35, 2]] },
     vongkhoi: { ten: 'Vòng Khói', k: 'p', suc: 200, to: 'e', gay: [['cay', 70, 2]], gia: { mau: 8 } },
     omthan: { ten: 'Ôm Than', to: 's', tu: [['hang', 2]], noM: 10, gia: { mau: 10 } },
-    demruc: { ten: 'Đêm Rực', k: 'p', suc: 300, to: 'E', gay: [['bong', 65, 2]], ult: 1 },
+    demruc: { ten: 'Đêm Rực', k: 'p', suc: 275, to: 'E', gay: [['bong', 65, 2]], ult: 1 },
     khoimu: { ten: 'Khói Mù Trời', k: 'p', suc: 200, to: 'E', gay: [['cay', 80, 2]], ult: 1 }
   },
   bidong: null,
@@ -152,11 +152,11 @@ KIT.ngheo = {
   kieu: 6,
   y: 'Đổi qua lại giữa dáng Đằm dựng khiên hồi đội và dáng Cày húc đau phá giáp.',
   kn: {
-    hucnhe: { ten: 'Húc Nhẹ', k: 'c', suc: 160, to: 'e', hoiM: 5, dang2: { k: 'c', suc: 150, to: 'e', gay: [['nut', 30, 2]] } },
+    hucnhe: { ten: 'Húc Nhẹ', k: 'c', suc: 205, to: 'e', hoiM: 5, dang2: { k: 'c', suc: 150, to: 'e', gay: [['nut', 30, 2]] } },
     dambun: { ten: 'Đằm Bùn', to: 's', dang: 1, tu: [['hang', 2]], noM: 10, cd: 1, dang2: { to: 's', dang: 1, khien: 15, tu: [['gong', 1]], noM: 10, cd: 1 } },
-    nuocmat: { ten: 'Nước Mát', to: 'A', hoi: 14, sach: 1, cd: 3, doi: 1, dang2: { k: 'c', suc: 145, to: 'E', gay: [['nut', 50, 2]], cd: 3 } },
-    trauve: { ten: 'Trâu Về', k: 'c', suc: 485, to: 'e', khien: 26, ult: 1 },
-    cayruong: { ten: 'Cày Vỡ Ruộng', k: 'c', suc: 210, to: 'E', gay: [['nut', 60, 2]], ult: 1 }
+    nuocmat: { ten: 'Nước Mát', to: 'A', hoi: 18, sach: 1, cd: 3, doi: 1, dang2: { k: 'c', suc: 145, to: 'E', gay: [['nut', 50, 2]], cd: 3 } },
+    trauve: { ten: 'Trâu Về', k: 'c', suc: 580, to: 'e', khien: 31, ult: 1 },
+    cayruong: { ten: 'Cày Vỡ Ruộng', k: 'c', suc: 190, to: 'E', gay: [['nut', 60, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -173,10 +173,10 @@ KIT.de = {
   kieu: 2,
   y: 'Húc và nạp sừng tích dấu điện rồi xả toàn bộ vào một mục tiêu bằng cú phóng dễ chí mạng.',
   kn: {
-    huccuon: { ten: 'Húc Cuộn', k: 'c', suc: 125, to: 'e', chi: 15, tich: ['dien', 1] },
-    vachda: { ten: 'Phóng Vách Đá', k: 'c', suc: 150, to: 'e', chi: 35, xa: ['dien', 35], cd: 2 },
+    huccuon: { ten: 'Húc Cuộn', k: 'c', suc: 120, to: 'e', chi: 15, tich: ['dien', 1] },
+    vachda: { ten: 'Phóng Vách Đá', k: 'c', suc: 145, to: 'e', chi: 35, xa: ['dien', 35], cd: 2 },
     napsung: { ten: 'Nạp Sừng', to: 's', khien: 11, tu: [['hang', 2]], noM: 15, tich: ['dien', 2], cd: 3 },
-    setsung: { ten: 'Sét Hai Sừng', k: 'c', suc: 350, to: '2', gay: [['te', 30, 1]], ult: 1 },
+    setsung: { ten: 'Sét Hai Sừng', k: 'c', suc: 330, to: '2', gay: [['te', 30, 1]], ult: 1 },
     batduoc: { ten: 'Bắt Được Rồi', k: 'c', suc: 120, to: 'r4', ult: 1 }
   },
   bidong: null,
@@ -194,18 +194,18 @@ KIT.co = {
   kieu: 7,
   y: 'Nghiêng nón dựng Né gài bẫy rình kẻ đánh mình để né trọn rồi mổ phản chí mạng.',
   kn: {
-    mo: { ten: 'Mổ Tép', k: 'c', suc: 145, to: 'e', chi: 20 },
-    saicanh: { ten: 'Sải Cánh', k: 'c', suc: 195, to: 'e', chi: 30, cd: 2 },
+    mo: { ten: 'Mổ Tép', k: 'c', suc: 130, to: 'e', chi: 20 },
+    saicanh: { ten: 'Sải Cánh', k: 'c', suc: 180, to: 'e', chi: 30, cd: 2 },
     nghiengnon: { ten: 'Nghiêng Nón', to: 's', tu: [['ne', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 180, chi: 35 }, hut_han: { noM: 15 } }, cd: 3 },
-    muathao: { ten: 'Múa Quai Thao', k: 'c', suc: 200, to: 'r3', chi: 15, ult: 1 },
-    ganhgao: { ten: 'Gánh Gạo Về', to: 'A', hoi: 17, khien: 11, ult: 1 }
+    muathao: { ten: 'Múa Quai Thao', k: 'c', suc: 210, to: 'r3', chi: 15, ult: 1 },
+    ganhgao: { ten: 'Gánh Gạo Về', to: 'A', hoi: 14, khien: 9, ult: 1 }
   },
   bidong: null,
   bidong2: null,
   ke: {
     mo: 'Cò Nón thò chiếc mỏ dài mổ nhanh vào một địch, gây {suc} Công và cộng thêm 20% tỉ lệ chí mạng. Đòn đánh gọn nhẹ, không phải chờ lượt.',
     saicanh: 'Cò tung đôi cánh rộng lao xẹt qua một địch gây {suc} Công với 30% tỉ lệ chí mạng, chờ {cd} lượt. Cú sải cánh sắc gọn rất dễ chém trúng điểm yếu.',
-    nghiengnon: 'Cò nghiêng vành nón che mặt nhận Né 2 lượt và đặt bẫy rình giữ 2 vòng, chờ {cd} lượt. Kẻ nào đánh vào Cò sẽ đánh hụt rồi ăn cú mổ phản 180% Công với 35% chí mạng; hết hạn chưa nổ thì Cò nhận 15 nộ.',
+    nghiengnon: 'Cò nghiêng vành nón che mặt nhận Né 2 lượt và đặt bẫy rình giữ 2 lượt, chờ {cd} lượt. Kẻ nào đánh vào Cò sẽ đánh hụt rồi ăn cú mổ phản 180% Công với 35% chí mạng; hết hạn chưa nổ thì Cò nhận 15 nộ.',
     muathao: 'Cò xoay vành nón quai thao múa tít tung 3 đòn ngẫu nhiên vào phe địch, mỗi đòn gây {suc} Công và cộng thêm 15% tỉ lệ chí mạng. Dải lụa bay phấp phới mà đòn nào cũng hiểm.',
     ganhgao: 'Cò tất tả gánh đôi thúng gạo đầy về cho cả đội, hồi {hoi} máu tối đa và dựng khiên {khien} máu tối đa cho mọi đồng đội. Đủ cơm no áo ấm để cả nhà đánh tiếp.'
   }
@@ -215,11 +215,11 @@ KIT.chung = {
   kieu: 12,
   y: 'Giữ nhịp khung chuẩn quen thuộc: đánh bọc khiên, buộc lạt gây Tê và gói lá che chắn gỡ xấu.',
   kn: {
-    lanvuong: { ten: 'Lăn Vuông', k: 'c', suc: 135, to: 'e', khien: 6 },
-    buoclat: { ten: 'Buộc Lạt', k: 'c', suc: 150, to: 'e', gay: [['te', 30, 1]], cd: 2 },
-    goila: { ten: 'Gói Lá', to: 'a', khien: 25, sach: 1, cd: 3 },
-    mobanh: { ten: 'Mở Bánh', to: 'A', hoi: 30, cho: [['hang', 2]], ult: 1 },
-    catkhoanh: { ten: 'Cắt Khoanh', k: 'c', suc: 140, to: 'e', lan: 3, gay: [['nghen', 30, 2]], ult: 1 }
+    lanvuong: { ten: 'Lăn Vuông', k: 'c', suc: 170, to: 'e', khien: 8 },
+    buoclat: { ten: 'Buộc Lạt', k: 'c', suc: 190, to: 'e', gay: [['te', 30, 1]], cd: 2 },
+    goila: { ten: 'Gói Lá', to: 'a', khien: 32, sach: 1, cd: 3 },
+    mobanh: { ten: 'Mở Bánh', to: 'A', hoi: 37, cho: [['hang', 2]], ult: 1 },
+    catkhoanh: { ten: 'Cắt Khoanh', k: 'c', suc: 110, to: 'e', lan: 3, gay: [['nghen', 30, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -236,11 +236,11 @@ KIT.rua = {
   kieu: 8,
   y: 'Tự khắc tên hoá thành tấm bia Chắn đòn để rút lượt chờ, dồn cú Bia Đổ nặng nề đè nát địch.',
   kn: {
-    dapmai: { ten: 'Đập Mai', k: 'c', suc: 85, to: 'e', gay: [['nut', 40, 2]] },
-    khacten: { ten: 'Khắc Tên', to: 's', khien: 8, tu: [['gong', 1]], rut: 1, cd: 1, doi: 1 },
-    biado: { ten: 'Bia Đổ', k: 'c', suc: 235, to: 'e', gay: [['cham', 80, 2]], cd: 5 },
+    dapmai: { ten: 'Đập Mai', k: 'c', suc: 120, to: 'e', gay: [['nut', 40, 2]] },
+    khacten: { ten: 'Khắc Tên', to: 's', khien: 11, tu: [['gong', 1]], rut: 1, cd: 1, doi: 1 },
+    biado: { ten: 'Bia Đổ', k: 'c', suc: 330, to: 'e', gay: [['cham', 80, 2]], cd: 5 },
     bangvang: { ten: 'Bảng Vàng', to: 'A', khien: 18, cho: [['hang', 2]], no: 15, ult: 1 },
-    congthap: { ten: 'Cõng Cả Tháp', to: 'A', hoi: 12, khien: 18, tu: [['gong', 2]], ult: 1 }
+    congthap: { ten: 'Cõng Cả Tháp', to: 'A', hoi: 17, khien: 26, tu: [['gong', 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -257,11 +257,11 @@ KIT.nieu = {
   kieu: 5,
   y: 'Trữ hai suất Xới Cơm để cứu đội kịp lúc rồi nạp đều từng suất sau mỗi hai lượt.',
   kn: {
-    govung: { ten: 'Gõ Vung', k: 'p', suc: 120, to: 'e', hoiY: 5 },
-    phahoi: { ten: 'Phà Hơi', k: 'p', suc: 165, to: 'e', gay: [['bong', 70, 2]], cd: 2 },
-    xoicom: { ten: 'Xới Cơm', to: 'a', hoi: 16, sach: 1, no: 10, suat: { co: 2, nap: 2 } },
+    govung: { ten: 'Gõ Vung', k: 'p', suc: 140, to: 'e', hoiY: 5 },
+    phahoi: { ten: 'Phà Hơi', k: 'p', suc: 190, to: 'e', gay: [['bong', 70, 2]], cd: 2 },
+    xoicom: { ten: 'Xới Cơm', to: 'a', hoi: 18, sach: 1, no: 10, suat: { co: 2, nap: 2 } },
     daynieu: { ten: 'Đầy Niêu', to: 'A', hoi: 22, cho: [['hoi', 2]], ult: 1 },
-    gionrum: { ten: 'Giòn Rụm', k: 'p', suc: 485, to: 'e', gay: [['nghen', 100, 2]], ult: 1 }
+    gionrum: { ten: 'Giòn Rụm', k: 'p', suc: 450, to: 'e', gay: [['nghen', 100, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -278,11 +278,11 @@ KIT.den = {
   kieu: 9,
   y: 'Xoay vòng liên tục như đèn kéo quân, chỉ cần không lặp ô vừa dùng là được thưởng nhẹ nối mãi không dứt.',
   kn: {
-    xepgiay: { ten: 'Xếp Giấy', k: 'p', suc: 125, to: 'e', gay: [['bong', 30, 2]], sau: ['khac', { suc: 25, noM: 5 }] },
-    bongngua: { ten: 'Bóng Ngựa', k: 'p', suc: 110, to: '2', gay: [['bong', 40, 2]], sau: ['khac', { suc: 20, no: 5 }], cd: 1 },
-    thapnen: { ten: 'Thắp Nến', to: 'a', khien: 13, cho: [['hang', 2]], no: 10, sau: ['khac', { khien: 5, no: 5 }], cd: 2 },
+    xepgiay: { ten: 'Xếp Giấy', k: 'p', suc: 130, to: 'e', gay: [['bong', 30, 2]], sau: ['khac', { suc: 25, noM: 5 }] },
+    bongngua: { ten: 'Bóng Ngựa', k: 'p', suc: 115, to: '2', gay: [['bong', 40, 2]], sau: ['khac', { suc: 20, no: 5 }], cd: 1 },
+    thapnen: { ten: 'Thắp Nến', to: 'a', khien: 14, cho: [['hang', 2]], no: 10, sau: ['khac', { khien: 5, no: 5 }], cd: 2 },
     demram: { ten: 'Đêm Rằm', k: 'p', suc: 165, to: 'r3', gay: [['bong', 55, 2]], ult: 1 },
-    lenden: { ten: 'Cả Phố Lên Đèn', to: 'A', hoi: 17, khien: 11, cho: [['hang', 2]], no: 10, ult: 1 }
+    lenden: { ten: 'Cả Phố Lên Đèn', to: 'A', hoi: 16, khien: 10, cho: [['hang', 2]], no: 10, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -299,11 +299,11 @@ KIT.thung = {
   kieu: 6,
   y: 'Lật giữa dáng Ngửa chèo lắc tạt ướt cả đám và dáng Úp che khiên gỡ xấu cho cả đội.',
   kn: {
-    maicheo: { ten: 'Gõ Mái Chèo', k: 'c', suc: 170, to: 'e', gay: [['uot', 50, 2]], dang2: { k: 'c', suc: 120, to: 'e', khien: 7 } },
+    maicheo: { ten: 'Gõ Mái Chèo', k: 'c', suc: 180, to: 'e', gay: [['uot', 50, 2]], dang2: { k: 'c', suc: 120, to: 'e', khien: 7 } },
     upthung: { ten: 'Úp Thúng', to: 'A', dang: 1, khien: 9, cd: 1, dang2: { to: 'A', dang: 1, cho: [['nhanh', 2]], no: 6, cd: 1 } },
-    lacthung: { ten: 'Lắc Thúng', k: 'c', suc: 175, to: 'E', gay: [['uot', 100, 3]], cd: 3, doi: 1, dang2: { to: 'A', khien: 12, sach: 1, cd: 3 } },
-    matthuyen: { ten: 'Mắt Thuyền Mở', k: 'c', suc: 375, to: 'e', gay: [['uot', 100, 3]], khien: 21, ult: 1 },
-    chonoi: { ten: 'Chợ Nổi Họp', to: 'A', hoi: 26, khien: 17, no: 15, ult: 1 }
+    lacthung: { ten: 'Lắc Thúng', k: 'c', suc: 185, to: 'E', gay: [['uot', 100, 3]], cd: 3, doi: 1, dang2: { to: 'A', khien: 12, sach: 1, cd: 3 } },
+    matthuyen: { ten: 'Mắt Thuyền Mở', k: 'c', suc: 450, to: 'e', gay: [['uot', 100, 3]], khien: 25, ult: 1 },
+    chonoi: { ten: 'Chợ Nổi Họp', to: 'A', hoi: 22, khien: 15, no: 15, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -320,11 +320,11 @@ KIT.muc = {
   kieu: 4,
   y: 'Chấm mực cướp nộ của địch rồi tiêu chính nộ đó vẽ chiêu liên tục không cần chờ lượt.',
   kn: {
-    chammuc: { ten: 'Chấm Mực', k: 'p', suc: 140, to: 'e', cuop: 10 },
-    xinchu: { ten: 'Xin Chữ', k: 'p', suc: 200, to: 'e', ket: 25, gia: { no: 25 } },
-    vaymuc: { ten: 'Vẩy Mực', k: 'p', suc: 130, to: 'E', gay: [['cay', 60, 2]], gia: { no: 35 } },
-    muabut: { ten: 'Múa Bút', k: 'p', suc: 420, to: 'e', ket: 35, ult: 1 },
-    nuongmuc: { ten: 'Nướng Thơm Lừng', k: 'p', suc: 310, to: 'E', noM: 20, ult: 1 }
+    chammuc: { ten: 'Chấm Mực', k: 'p', suc: 145, to: 'e', cuop: 10 },
+    xinchu: { ten: 'Xin Chữ', k: 'p', suc: 205, to: 'e', ket: 25, gia: { no: 25 } },
+    vaymuc: { ten: 'Vẩy Mực', k: 'p', suc: 135, to: 'E', gay: [['cay', 60, 2]], gia: { no: 35 } },
+    muabut: { ten: 'Múa Bút', k: 'p', suc: 465, to: 'e', ket: 35, ult: 1 },
+    nuongmuc: { ten: 'Nướng Thơm Lừng', k: 'p', suc: 345, to: 'E', noM: 20, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -344,8 +344,8 @@ KIT.chuoi = {
     nemvo: { ten: 'Ném Vỏ', k: 'c', suc: 185, to: 'e', gay: [['cham', 30, 2]] },
     votron: { ten: 'Vỏ Trơn', k: 'c', suc: 200, to: 'e', gay: [['cham', 80, 2]], gia: { mau: 8 } },
     quatla: { ten: 'Quật Tàu Lá', k: 'c', suc: 175, to: 'E', gia: { mau: 16 } },
-    rungbuong: { ten: 'Rụng Cả Buồng', k: 'c', suc: 140, to: 'r3', hut: 35, ult: 1 },
-    tebuot: { ten: 'Mát Tê Răng', k: 'c', suc: 440, to: 'E', gay: [['cham', 80, 2]], ult: 1 }
+    rungbuong: { ten: 'Rụng Cả Buồng', k: 'c', suc: 145, to: 'r3', hut: 35, ult: 1 },
+    tebuot: { ten: 'Mát Tê Răng', k: 'c', suc: 505, to: 'E', gay: [['cham', 80, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -365,8 +365,8 @@ KIT.trau = {
     quetvoi: { ten: 'Quệt Vôi', k: 'p', suc: 115, to: 'e', hut: 25, khi: ['dich_dinh_xau', { suc: 25 }] },
     caymoi: { ten: 'Cay Môi', k: 'p', suc: 160, to: 'e', hut: 45, khi: ['dich_dinh_xau', { suc: 40, gay: [['cay', 60, 2]] }], cd: 2 },
     moitrau: { ten: 'Mời Trầu', to: 'a', hoi: 19, cho: [['hang', 2]], khi: ['ban_vua_hoi', { hoi: 8, no: 10 }], cd: 3 },
-    canhphuong: { ten: 'Cánh Phượng', to: 'A', hoi: 23, khien: 13, cho: [['nhanh', 2]], ult: 1 },
-    quettrau: { ten: 'Quết Trầu Đỏ', k: 'p', suc: 335, to: 'e', hut: 45, ult: 1 }
+    canhphuong: { ten: 'Cánh Phượng', to: 'A', hoi: 21, khien: 12, cho: [['nhanh', 2]], ult: 1 },
+    quettrau: { ten: 'Quết Trầu Đỏ', k: 'p', suc: 380, to: 'e', hut: 45, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -383,11 +383,11 @@ KIT.loa = {
   kieu: 11,
   y: 'Chỉ một ô đánh nhẹ, hai ô còn lại không gây sát thương mà chuyên moi nộ, đẩy lượt địch và kéo nhịp cả đội.',
   kn: {
-    aloalo: { ten: 'A Lô A Lô', k: 'p', suc: 175, to: 'e', no: 6 },
+    aloalo: { ten: 'A Lô A Lô', k: 'p', suc: 95, to: 'e', no: 6 },
     tiendien: { ten: 'Thu Tiền Điện', to: 'e', cuop: 35, day: 1, cd: 2, doi: 1 },
     namgio: { ten: 'Năm Giờ Sáng', to: 'A', cho: [['nhanh', 2]], sach: 1, no: 18, cd: 3 },
-    caphuong: { ten: 'Cả Phường Ơi', k: 'p', suc: 250, to: 'E', gay: [['te', 30, 1]], ult: 1 },
-    banhkhuc: { ten: 'Bánh Khúc Đây', to: 'A', hoi: 36, no: 20, ult: 1 }
+    caphuong: { ten: 'Cả Phường Ơi', k: 'p', suc: 165, to: 'E', gay: [['te', 30, 1]], ult: 1 },
+    banhkhuc: { ten: 'Bánh Khúc Đây', to: 'A', hoi: 39, no: 20, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -404,11 +404,11 @@ KIT.coc = {
   kieu: 3,
   y: 'Trả bằng máu của mình để dựng khiên gai phản đòn và gõ trống giật sét liên tục không cần chờ.',
   kn: {
-    luoidai: { ten: 'Lưỡi Dài', k: 'c', suc: 185, to: 'e', gay: [['uot', 40, 2]] },
-    nghienrang: { ten: 'Nghiến Răng', to: 's', khien: 23, tu: [['gai', 2]], noM: 10, gia: { mau: 8 } },
-    trongtroi: { ten: 'Gõ Trống Trời', k: 'c', suc: 125, to: 'E', gay: [['te', 20, 1]], gia: { mau: 12 } },
-    kientroi: { ten: 'Kiện Trời', k: 'c', suc: 470, to: 'e', gay: [['te', 50, 1]], ult: 1 },
-    muatrut: { ten: 'Mưa Như Trút', k: 'c', suc: 205, to: 'E', gay: [['uot', 100, 3]], khien: 15, ult: 1 }
+    luoidai: { ten: 'Lưỡi Dài', k: 'c', suc: 200, to: 'e', gay: [['uot', 40, 2]] },
+    nghienrang: { ten: 'Nghiến Răng', to: 's', khien: 25, tu: [['gai', 2]], noM: 10, gia: { mau: 8 } },
+    trongtroi: { ten: 'Gõ Trống Trời', k: 'c', suc: 135, to: 'E', gay: [['te', 20, 1]], gia: { mau: 12 } },
+    kientroi: { ten: 'Kiện Trời', k: 'c', suc: 520, to: 'e', gay: [['te', 50, 1]], ult: 1 },
+    muatrut: { ten: 'Mưa Như Trút', k: 'c', suc: 185, to: 'E', gay: [['uot', 100, 3]], khien: 13, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -425,10 +425,10 @@ KIT.heo = {
   kieu: 2,
   y: 'Ủi mõm và bỏ ống để dành dấu Xu trong bụng rồi lăn lông lốc xả sạch xu quét cả đám địch.',
   kn: {
-    uimom: { ten: 'Ủi Mõm', k: 'c', suc: 165, to: 'e', gay: [['nut', 25, 2]], tich: ['xu', 1] },
-    boong: { ten: 'Bỏ Ống', to: 's', khien: 23, noM: 20, tich: ['xu', 2], cd: 2 },
-    lanlongloc: { ten: 'Lăn Lông Lốc', k: 'c', suc: 140, to: 'E', gay: [['nut', 45, 2]], xa: ['xu', 25], cd: 3 },
-    dapheo: { ten: 'Đập Heo', k: 'c', suc: 265, to: 'E', noM: 20, ult: 1 },
+    uimom: { ten: 'Ủi Mõm', k: 'c', suc: 190, to: 'e', gay: [['nut', 25, 2]], tich: ['xu', 1] },
+    boong: { ten: 'Bỏ Ống', to: 's', khien: 27, noM: 20, tich: ['xu', 2], cd: 2 },
+    lanlongloc: { ten: 'Lăn Lông Lốc', k: 'c', suc: 165, to: 'E', gay: [['nut', 45, 2]], xa: ['xu', 25], cd: 3 },
+    dapheo: { ten: 'Đập Heo', k: 'c', suc: 295, to: 'E', noM: 20, ult: 1 },
     xuban: { ten: 'Xu Bắn Tứ Tung', k: 'c', suc: 160, to: 'r4', no: 10, ult: 1 }
   },
   bidong: null,
@@ -446,11 +446,11 @@ KIT.coi = {
   kieu: 9,
   y: 'Nối nhịp hai bước từ Nghiến Hạt sang Xay Hai Vòng hoặc Đè Thớt vào cùng một mục tiêu để nghiền nát.',
   kn: {
-    nghienhat: { ten: 'Nghiến Hạt', k: 'c', suc: 135, to: 'e', ket: 20 },
-    xayhai: { ten: 'Xay Hai Vòng', k: 'c', suc: 90, to: 'e', lan: 2, sau: ['nghienhat', { suc: 25, xuyen: 20, cung_dich: 1 }], cd: 2 },
-    dethot: { ten: 'Đè Thớt', k: 'c', suc: 195, to: 'e', gay: [['cham', 60, 2]], sau: ['nghienhat', { suc: 55, gay: [['nut', 75, 2]], cung_dich: 1 }], cd: 3 },
-    xaytoiben: { ten: 'Xay Tới Bến', k: 'c', suc: 115, to: 'e', lan: 4, ult: 1 },
-    giatoi: { ten: 'Giã Tới Khuya', k: 'c', suc: 255, to: 'e', lan: 2, gay: [['nut', 70, 2]], ult: 1 }
+    nghienhat: { ten: 'Nghiến Hạt', k: 'c', suc: 165, to: 'e', ket: 20 },
+    xayhai: { ten: 'Xay Hai Vòng', k: 'c', suc: 110, to: 'e', lan: 2, sau: ['nghienhat', { suc: 25, xuyen: 20, cung_dich: 1 }], cd: 2 },
+    dethot: { ten: 'Đè Thớt', k: 'c', suc: 235, to: 'e', gay: [['cham', 60, 2]], sau: ['nghienhat', { suc: 55, gay: [['nut', 75, 2]], cung_dich: 1 }], cd: 3 },
+    xaytoiben: { ten: 'Xay Tới Bến', k: 'c', suc: 125, to: 'e', lan: 4, ult: 1 },
+    giatoi: { ten: 'Giã Tới Khuya', k: 'c', suc: 240, to: 'e', lan: 2, gay: [['nut', 70, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -467,11 +467,11 @@ KIT.mocau = {
   kieu: 1,
   y: 'Ba ô đều không phải chờ, xoay tay linh hoạt giữa ru ngủ, phá khiên xoá phép và kéo lượt cứu đội.',
   kn: {
-    phephay: { ten: 'Phe Phẩy', k: 'p', suc: 160, to: 'e', gay: [['ngu', 15, 1]] },
-    quatnguoc: { ten: 'Quạt Ngược', k: 'p', suc: 170, to: 'e', pha: 1, tan: 1 },
+    phephay: { ten: 'Phe Phẩy', k: 'p', suc: 155, to: 'e', gay: [['ngu', 15, 1]] },
+    quatnguoc: { ten: 'Quạt Ngược', k: 'p', suc: 165, to: 'e', pha: 1, tan: 1 },
     keomo: { ten: 'Kéo Mo', to: 'a', hoi: 6, khien: 6, nhanh: 1 },
-    chintrau: { ten: 'Ba Bò Chín Trâu', k: 'p', suc: 235, to: 'E', noM: 20, ult: 1 },
-    chemua: { ten: 'Che Mưa Che Gió', to: 'A', khien: 33, sach: 1, tu: [['gong', 2]], ult: 1 }
+    chintrau: { ten: 'Ba Bò Chín Trâu', k: 'p', suc: 205, to: 'E', noM: 20, ult: 1 },
+    chemua: { ten: 'Che Mưa Che Gió', to: 'A', khien: 34, sach: 1, tu: [['gong', 2]], ult: 1 }
   },
   bidong: { ten: 'Phú Ông Xin Đổi', mo: 'Đầu mỗi lượt của mình, 35% nhận gió thuận giúp kỹ năng tung ra trong lượt đó tăng 25% sát thương, hồi máu hoặc khiên.' },
   bidong2: null,
@@ -488,11 +488,11 @@ KIT.lac = {
   kieu: 12,
   y: 'Giữ khung chờ chuẩn quen thuộc để đánh chí mạng, tự tăng tốc lượn vòng và gõ trống tiếp Hăng cho đội.',
   kn: {
-    modong: { ten: 'Mỏ Đồng', k: 'c', suc: 95, to: 'e', chi: 10 },
-    luonvong: { ten: 'Lượn Vòng', k: 'c', suc: 125, to: 'e', tu: [['nhanh', 2]], cd: 2 },
+    modong: { ten: 'Mỏ Đồng', k: 'c', suc: 85, to: 'e', chi: 10 },
+    luonvong: { ten: 'Lượn Vòng', k: 'c', suc: 115, to: 'e', tu: [['nhanh', 2]], cd: 2 },
     trongdong: { ten: 'Nhịp Trống', to: 'A', khien: 5, cho: [['hang', 2]], cd: 3 },
-    danchim: { ten: 'Đàn Chim Về', k: 'c', suc: 105, to: 'r4', chi: 15, ult: 1 },
-    rangno: { ten: 'Nổ Lách Tách', k: 'c', suc: 125, to: 'r5', gay: [['nghen', 25, 2]], ult: 1 }
+    danchim: { ten: 'Đàn Chim Về', k: 'c', suc: 95, to: 'r4', chi: 15, ult: 1 },
+    rangno: { ten: 'Nổ Lách Tách', k: 'c', suc: 130, to: 'r5', gay: [['nghen', 25, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -509,10 +509,10 @@ KIT.tivi = {
   kieu: 1,
   y: 'Ba ô đều không phải chờ, xoay kênh liên tục giữa ru ngủ, giật tê và xoay ăng ten tăng tốc đội.',
   kn: {
-    votivi: { ten: 'Vỗ Một Cái', k: 'p', suc: 170, to: 'e', gay: [['ngu', 15, 1]] },
-    nhieuhat: { ten: 'Nhiễu Hạt', k: 'p', suc: 140, to: 'e', gay: [['te', 20, 1]] },
-    anten: { ten: 'Xoay Ăng Ten', to: 'A', khien: 6, cho: [['nhanh', 2]], no: 5 },
-    dutsong: { ten: 'Đứt Sóng', k: 'p', suc: 535, to: 'e', gay: [['te', 65, 1]], ult: 1 }
+    votivi: { ten: 'Vỗ Một Cái', k: 'p', suc: 150, to: 'e', gay: [['ngu', 15, 1]] },
+    nhieuhat: { ten: 'Nhiễu Hạt', k: 'p', suc: 125, to: 'e', gay: [['te', 20, 1]] },
+    anten: { ten: 'Xoay Ăng Ten', to: 'A', khien: 5, cho: [['nhanh', 2]], no: 5 },
+    dutsong: { ten: 'Đứt Sóng', k: 'p', suc: 495, to: 'e', gay: [['te', 65, 1]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -528,10 +528,10 @@ KIT.voi = {
   kieu: 2,
   y: 'Gõ nắp và mím miệng tích lớp cặn vôi rồi xả Vôi Ăn Da để ăn mòn Nứt giáp kéo dài hơn.',
   kn: {
-    gonap: { ten: 'Gõ Nắp', k: 'p', suc: 140, to: 'e', gay: [['nut', 30, 2]], tich: ['voi', 1] },
-    voianda: { ten: 'Vôi Ăn Da', k: 'p', suc: 170, to: 'e', gay: [['nut', 100, 1]], xa: ['voi', 20], xa_luot: ['nut', 1], cd: 2 },
-    mimmieng: { ten: 'Mím Miệng', to: 's', khien: 23, noM: 20, tich: ['voi', 2], cd: 3 },
-    dovoi: { ten: 'Đổ Vôi', k: 'p', suc: 250, to: 'E', gay: [['nghen', 60, 2]], ult: 1 }
+    gonap: { ten: 'Gõ Nắp', k: 'p', suc: 175, to: 'e', gay: [['nut', 30, 2]], tich: ['voi', 1] },
+    voianda: { ten: 'Vôi Ăn Da', k: 'p', suc: 215, to: 'e', gay: [['nut', 100, 1]], xa: ['voi', 20], xa_luot: ['nut', 1], cd: 2 },
+    mimmieng: { ten: 'Mím Miệng', to: 's', khien: 29, noM: 20, tich: ['voi', 2], cd: 3 },
+    dovoi: { ten: 'Đổ Vôi', k: 'p', suc: 285, to: 'E', gay: [['nghen', 60, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -597,10 +597,10 @@ KIT.phich = {
   kieu: 5,
   y: 'Trữ sẵn 3 suất Rót Nước Sôi để dội Bỏng liên tiếp rồi chờ ruột phích đun nạp lại chậm rãi.',
   kn: {
-    batnut: { ten: 'Bật Nút', k: 'p', suc: 115, to: 'e', gay: [['bong', 35, 2]] },
-    rotnuoc: { ten: 'Rót Nước Sôi', k: 'p', suc: 150, to: 'e', gay: [['bong', 100, 3]], suat: { co: 3, nap: 4 } },
+    batnut: { ten: 'Bật Nút', k: 'p', suc: 125, to: 'e', gay: [['bong', 35, 2]] },
+    rotnuoc: { ten: 'Rót Nước Sôi', k: 'p', suc: 160, to: 'e', gay: [['bong', 100, 3]], suat: { co: 3, nap: 4 } },
     giunhiet: { ten: 'Giữ Nhiệt', to: 'A', khien: 6, cho: [['hoi', 2]], cd: 3 },
-    soiuc: { ten: 'Sôi Ùng Ục', k: 'p', suc: 220, to: 'E', gay: [['bong', 75, 2]], ult: 1 }
+    soiuc: { ten: 'Sôi Ùng Ục', k: 'p', suc: 230, to: 'E', gay: [['bong', 75, 2]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -614,18 +614,18 @@ KIT.phich = {
 
 KIT.phoi = {
   kieu: 5,
-  y: 'Tận dụng đi trước hai vòng đầu để xả hết 2 suất Tay Áo Quất thật sớm rồi chờ gió nạp rất lâu.',
+  y: 'Tận dụng đi đầu tiên lúc vào trận để xả hết 2 suất Tay Áo Quất thật sớm rồi chờ gió nạp rất lâu.',
   kn: {
-    kepphoi: { ten: 'Kẹp Phơi', k: 'c', suc: 110, to: 'e', chi: 10 },
-    tayao: { ten: 'Tay Áo Quất', k: 'c', suc: 90, to: 'e', lan: 2, chi: 15, suat: { co: 2, nap: 5 } },
-    giatkep: { ten: 'Gió Giật Kẹp', to: 's', khien: 10, tu: [['ne', 2]], noM: 15, cd: 3 },
-    bayday: { ten: 'Bay Cả Dây', k: 'c', suc: 120, to: 'r4', pha: 1, ult: 1 }
+    kepphoi: { ten: 'Kẹp Phơi', k: 'c', suc: 80, to: 'e', chi: 10 },
+    tayao: { ten: 'Tay Áo Quất', k: 'c', suc: 65, to: 'e', lan: 2, chi: 15, suat: { co: 2, nap: 5 } },
+    giatkep: { ten: 'Gió Giật Kẹp', to: 's', khien: 7, tu: [['ne', 2]], noM: 15, cd: 3 },
+    bayday: { ten: 'Bay Cả Dây', k: 'c', suc: 95, to: 'r4', pha: 1, ult: 1 }
   },
   bidong: null,
   bidong2: null,
   ke: {
     kepphoi: 'Dây Phơi bật chiếc kẹp gỗ kẹp phập vào một địch gây {suc} Công với 10% tỉ lệ chí mạng. Đòn đánh không phải chờ lượt, dùng đều tay khi đang chờ nạp suất quất.',
-    tayao: 'Hai ống tay áo phất phần phật quất liền 2 nhát vào một địch, mỗi nhát gây {suc} Công với 15% tỉ lệ chí mạng. Chiêu có sẵn 2 suất để xả dồn ngay vòng đầu, nhưng cần tới 5 lượt mới nạp lại 1 suất.',
+    tayao: 'Hai ống tay áo phất phần phật quất liền 2 nhát vào một địch, mỗi nhát gây {suc} Công với 15% tỉ lệ chí mạng. Chiêu có sẵn 2 suất để xả dồn ngay mấy lượt đầu, nhưng cần tới 5 lượt mới nạp lại 1 suất.',
     giatkep: 'Gió giật mạnh làm dây phơi chao đảo lên cao, tự dựng khiên {khien} máu tối đa, nhận Né trong 2 lượt và nạp {noM} nộ. Kỹ năng có {cd} lượt chờ.',
     bayday: 'Cơn gió lớn cuốn cả dây quần áo quật 4 cú ngẫu nhiên vào đội hình địch, mỗi cú gây {suc} Công và phá tan khiên trên mục tiêu. Mắc phải dây phơi lúc trời nổi gió thì chẳng lớp khiên nào chịu nổi.'
   }
@@ -633,13 +633,13 @@ KIT.phoi = {
 
 KIT.matna = {
   kieu: 6,
-  y: 'Lật qua lại giữa Mặt Cười tiếp lửa đội và Mặt Dữ đánh phép, canh đúng nhịp vòng chẵn trời tối đi trước.',
+  y: 'Lật qua lại giữa Mặt Cười tiếp lửa đội và Mặt Dữ đánh phép, canh đúng lúc trời tối đi trước.',
   ten: ['Mặt Nạ Giấy Bồi', 'Mặt Nạ Ông Địa'],
   ten2: 'Mặt Nạ Tuồng Đêm',
   el: ['dem', 'via'],
   st: [920, 106, 205, 145, 185, 175],
   st2: [860, 108, 225, 135, 175, 185],
-  vai: ['Tiếp lửa, lật mặt giữa hỗ trợ nộ và quấy phép theo nhịp đêm.', 'Tận dụng vòng tối đi trước để lật Mặt Dữ dồn phép chí tử.'],
+  vai: ['Tiếp lửa, lật mặt giữa hỗ trợ nộ và quấy phép theo nhịp đêm.', 'Tận dụng lúc trời tối đi trước để lật Mặt Dữ dồn phép chí tử.'],
   ta: 'Chiếc mặt nạ bồi từ nhiều lớp giấy báo phết hồ nếp, cứ đêm xuống lại bay lơ lửng dẫn hội đi trước.',
   ta2: 'Mặt nạ vẽ nét tuồng cổ sắc lẹm, hễ đèn tắt trời tối là lộ đôi mắt trợn đầy uy lực trên sân khấu.',
   duyen: {
@@ -666,11 +666,11 @@ KIT.matna = {
   },
   bidong: {
     ten: 'Trống Lân Nửa Đêm',
-    mo: 'Mỗi vòng chẵn (2, 4, 6...) trời đổ tối, toàn bộ phe mình được ưu tiên đi trước phe địch trong cả vòng đó.'
+    mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối tới lượt kế của nó: lượt của cả phe mình tới nhanh hơn 15%.'
   },
   bidong2: {
     ten: 'Đèn Sân Khấu Tắt',
-    mo: 'Mỗi vòng chẵn trời đổ tối, phe mình vẫn đi trước cả vòng đó, đồng thời mọi kỹ năng của Mặt Nạ trong vòng chẵn gây thêm 25% sát thương.'
+    mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối tới lượt kế của nó: lượt của cả phe mình tới nhanh hơn 15%, còn kỹ năng của Mặt Nạ gây thêm 25% sát thương.'
   },
   ke: {
     matna_cuoimim: 'Ở dáng Mặt Cười, Mặt Nạ lướt qua trêu một địch gây {suc} Phép và tiếp {no} nộ cho cả đội. Khi lật sang dáng Mặt Dữ, đòn hù đánh rát hơn gây 155% Phép và 35% làm Cay mắt trong 2 lượt.',
@@ -716,15 +716,15 @@ KIT.roinuoc = {
   },
   bidong: {
     ten: 'Giật Dây Ngầm',
-    mo: 'Đòn đánh đơn của địch có 20% bị Rối Nước giật dây chệch hướng trúng sang một con khác bên phe địch, tối đa 1 lần mỗi vòng.'
+    mo: 'Đòn đánh đơn của địch có 20% bị Rối Nước giật dây chệch hướng trúng sang một con khác bên phe địch, tối đa 1 lần sau mỗi lượt của Rối.'
   },
   bidong2: {
     ten: 'Rối Loạn Mặt Ao',
-    mo: 'Đòn đánh đơn của địch có 20% bị giật dây trúng sang phe địch (tối đa 1 lần mỗi vòng), và kẻ vừa bị giật dây còn bị Ướt trong 2 lượt.'
+    mo: 'Đòn đánh đơn của địch có 20% bị giật dây trúng sang phe địch (tối đa 1 lần sau mỗi lượt của Rối), và kẻ vừa bị giật dây còn bị Ướt trong 2 lượt.'
   },
   ke: {
     roinuoc_quatnuoc: 'Rối Nước khua tay quạt một làn nước ao vào một địch gây {suc} Phép và {gay.uot} làm Ướt trong {luot.uot} lượt. Đòn đánh gọn nhẹ, không phải chờ lượt.',
-    roinuoc_giatday: 'Rối tự bọc khiên {khien} máu tối đa và thả dây ngầm gài bẫy giữ 2 vòng, chờ {cd} lượt. Khi một địch định tung chiêu cuối, sợi dây giật phắt cướp ngay 35 nộ khiến chiêu cuối bị chặn hụt; hết hạn chưa nổ thì Rối nhận 15 nộ.',
+    roinuoc_giatday: 'Rối tự bọc khiên {khien} máu tối đa và thả dây ngầm gài bẫy giữ 2 lượt, chờ {cd} lượt. Khi một địch định tung chiêu cuối, sợi dây giật phắt cướp ngay 35 nộ khiến chiêu cuối bị chặn hụt; hết hạn chưa nổ thì Rối nhận 15 nộ.',
     roinuoc_teucuoi: 'Chú Tễu nhảy tớn lên trêu ghẹo một địch gây {suc} Phép, {gay.cay} làm Cay mắt trong {luot.cay} lượt và đẩy lùi lượt đi của nó. Kỹ năng cần {cd} lượt chờ.',
     roinuoc_haoman: 'Tấm mành tre thuỷ đình sập mạnh xuống một kẻ địch gây {suc} Phép, cướp 30 nộ của nó và chắc chắn làm Nghẹn trong {luot.nghen} lượt. Chưa kịp diễn xong vai thì địch đã bị kéo vào hậu trường.',
     roinuoc_rongphun: 'Rối Rồng ưỡn cổ phun trào luồng nước lớn trùm lên mọi địch gây {suc} Phép và chắc chắn làm Ướt trong {luot.uot} lượt. Mặt sân ngập nước mở đường cho cả đội tung đòn tiếp theo.'
@@ -733,19 +733,19 @@ KIT.roinuoc = {
 
 KIT.rom = {
   kieu: 8,
-  y: 'Không rút lượt chờ mà dồn sẵn cú Rơm Rặm chờ 4 lượt đã mở từ đầu trận, canh đúng mốc vòng 4 bùng sát thương.',
+  y: 'Không rút lượt chờ mà dồn sẵn cú Rơm Rặm chờ 4 lượt đã mở từ đầu trận, canh đúng lượt thứ 4 bùng sát thương.',
   kn: {
-    rutrom: { ten: 'Rút Rơm', k: 'c', suc: 105, to: 'e', gay: [['cay', 30, 1]] },
-    ramrom: { ten: 'Rơm Rặm', k: 'c', suc: 220, to: 'e', gay: [['cay', 100, 2]], cd: 4 },
-    trumrom: { ten: 'Trùm Rơm', to: 's', khien: 16, tu: [['gong', 2]], noM: 15, cd: 3 },
-    ngarom: { ten: 'Đổ Cả Cây Rơm', k: 'c', suc: 205, to: 'E', gay: [['ngu', 25, 1]], ult: 1 }
+    rutrom: { ten: 'Rút Rơm', k: 'c', suc: 120, to: 'e', gay: [['cay', 30, 1]] },
+    ramrom: { ten: 'Rơm Rặm', k: 'c', suc: 250, to: 'e', gay: [['cay', 100, 2]], cd: 4 },
+    trumrom: { ten: 'Trùm Rơm', to: 's', khien: 18, tu: [['gong', 2]], noM: 15, cd: 3 },
+    ngarom: { ten: 'Đổ Cả Cây Rơm', k: 'c', suc: 220, to: 'E', gay: [['ngu', 25, 1]], ult: 1 }
   },
   bidong: null,
   bidong2: null,
   ke: {
     rutrom: 'Cây Rơm rút một nắm rơm khô quẹt vào mặt một địch gây {suc} Công và {gay.cay} làm Cay mắt trong {luot.cay} lượt. Đòn đánh không phải chờ lượt để giữ nhịp suốt trận.',
     ramrom: 'Cây Rơm dồn bó rơm khô rát quất cực mạnh vào một địch gây {suc} Công và chắc chắn làm Cay mắt trong {luot.cay} lượt. Chiêu sẵn sàng ngay từ đầu trận nhưng có tới {cd} lượt chờ, cực đau khi đợi nắng từ vòng 4 trở đi.',
-    trumrom: 'Cây Rơm xù lớp rơm dày che kín thân dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt và nạp {noM} nộ. Kỹ năng có {cd} lượt chờ giúp trụ vững qua những vòng đầu.',
+    trumrom: 'Cây Rơm xù lớp rơm dày che kín thân dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt và nạp {noM} nộ. Kỹ năng có {cd} lượt chờ giúp trụ vững qua những lượt đầu.',
     ngarom: 'Cả cây rơm cao ngất đổ rầm xuống phủ kín mọi địch gây {suc} Công và {gay.ngu} làm Ngủ gật trong {luot.ngu} lượt. Vừa nặng vừa êm đến mức đám địch dễ lăn ra ngủ khì.'
   }
 };
@@ -804,10 +804,10 @@ KIT.gieng = {
   kieu: 11,
   y: 'Chỉ một ô thả gàu đánh nhẹ, hai ô còn lại không gây sát thương mà chuyên hồi sạch và vang vọng bơm nộ.',
   kn: {
-    thagau: { ten: 'Thả Gàu', k: 'p', suc: 105, to: 'e', gay: [['uot', 45, 2]] },
-    gautrong: { ten: 'Gàu Nước Trong', to: 'a', hoi: 15, sach: 1, cd: 2 },
+    thagau: { ten: 'Thả Gàu', k: 'p', suc: 170, to: 'e', gay: [['uot', 45, 2]] },
+    gautrong: { ten: 'Gàu Nước Trong', to: 'a', hoi: 24, sach: 1, cd: 2 },
     tiengvong: { ten: 'Tiếng Vọng', to: 'A', cho: [['hoi', 2]], no: 20, cd: 3, doi: 1 },
-    vottrang: { ten: 'Vớt Trăng', to: 'A', hoi: 20, khien: 10, no: 15, ult: 1 }
+    vottrang: { ten: 'Vớt Trăng', to: 'A', hoi: 27, khien: 13, no: 15, ult: 1 }
   },
   bidong: null,
   bidong2: null,

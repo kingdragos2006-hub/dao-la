@@ -4,7 +4,7 @@ const ctx={console,Math};vm.createContext(ctx);
 vm.runInContext(fs.readFileSync(S+'data.js','utf8')+fs.readFileSync(S+'data2.js','utf8')+fs.readFileSync(S+'data3.js','utf8')+['skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit'].map(f=>fs.readFileSync(S+f+'.js','utf8')).join('\n')+fs.readFileSync(S+'engine.js','utf8')+`;this.X={DUYEN,QUA,BAU,SUU_LOAI,suuCua,suuTong,moSuu,VAI_TRO,VT_IDS,vaiTroOf,SPECIES,SP_IDS,KN,NET,netK,knOf,dongKN,moTa,DEM,LUAT,SETS,STAGES,Battle,rngFrom,BANG_HE,HE_IDS,HE_CO,heCo,heThu,heChong,EL,statsOf,powerOf,el1,elMul,expNeed,FX,r2}`,ctx);
 module.exports=ctx.X;
 const {SP_IDS,SPECIES,Battle,rngFrom,STAGES}=ctx.X;
-function fight(A,B,seed,nA=0,nB=0){const b=new Battle([A,B],rngFrom(seed));let n=0;while(b.next()){b.auto(b.cur.side?nB:nA);b.take();if(++n>600)return{w:0,r:b.round}}return{w:b.over,r:b.round,b}}
+function fight(A,B,seed,nA=0,nB=0){const b=new Battle([A,B],rngFrom(seed));let n=0;while(b.next()){b.auto(b.cur.side?nB:nA);b.take();if(++n>600)return{w:0,r:b.luotSo}}return{w:b.over,r:b.luotSo,b}}
 module.exports.fight=fight;
 if(require.main!==module)return;
 const pick=(r,n)=>{const a=SP_IDS.filter(i=>!SPECIES[i].mot);const o=[];while(o.length<n)o.push(a.splice(Math.floor(r()*a.length),1)[0]);return o};

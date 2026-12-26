@@ -25,6 +25,6 @@ const vao=async e=>{const X=e.X;await e.tick(500);await e.tap('go');await e.tick
  // chạm sớm ngay lúc chuyển màn
  {const e=env({w:800,h:360,dpr:1,nhe:1,seed:9});const X=e.X;await e.tick(500);await e.tap('go');await e.tick(800);for(const i of ['cualo','mang','dieu'])await e.tap('s'+i);await e.tap('ok');await e.tick(520);await e.tap('fight');await e.tick(1500);T('chạm sớm: vào trận, không bị bảng che',X.scr.name==='battle'&&!X.modals.length)}
  // bỏ trận
- {const e=env({w:800,h:360,dpr:1,nhe:1,seed:9,save:mai});const X=e.X;await vao(e);await e.tap('fight');await e.until(()=>X.scr.mine,20000);await e.tap('bq');await e.tick(250);await e.tap('yes');await e.tick(900);T('bỏ trận về bản đồ',X.scr.name==='map'&&X.S.nk.roi===1);await e.tick(3000);T('bỏ rồi không báo lỗi',!X.modals.length&&!e.errs.length)}
+ {const e=env({w:800,h:360,dpr:1,nhe:1,seed:9,save:mai});const X=e.X;await vao(e);await e.tap('fight');await e.until(()=>X.scr.mine,20000);await e.tap('bq');await e.tick(250);T('nút góc trái mở cài đặt có thoát trận',!!e.zone('thoat')&&!!e.zone('tiep'));await e.tap('thoat');await e.tick(250);await e.tap('yes');await e.tick(900);T('bỏ trận về bản đồ',X.scr.name==='map'&&X.S.nk.roi===1);await e.tick(3000);T('bỏ rồi không báo lỗi',!X.modals.length&&!e.errs.length)}
  console.log('đường vào trận:',ok,'đạt,',bad,'hỏng');process.exit(bad?1:0)
 })().catch(x=>{console.error('HONG',x);process.exit(1)});

@@ -33,11 +33,11 @@ Object.assign(VAN, {
 Object.assign(VAN_NET, {
   cualo: 'Lò than gặp mùi khét càng cháy bùng. Khi đánh vào địch đang Bỏng (mất 6% máu tối đa cuối lượt), Cua Lò gây thêm 25% sát thương.',
   cualo2: 'Mỗi lần dùng kỹ năng đánh trúng địch, Cua Bánh Mì chia bánh hồi 6% máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
-  culi: 'Thong thả quan sát chờ đối thủ sơ hở. Địch nào đã đi lượt trong vòng này thì bị Culi đánh đau thêm 20%.',
+  culi: 'Thong thả quan sát chờ đối thủ sơ hở. Địch nào vừa đi lượt gần đây nhất thì bị Culi đánh đau thêm 30%.',
   culi2: 'Cuối mỗi lượt của mình, Culi Khói có 30% khả năng tan vào khói và nhận Né, tránh hẳn đòn đánh kế tiếp (giữ tối đa 2 lượt).',
-  nieu: 'Niêu cơm vét hoài vẫn còn. Đầu mỗi vòng, tự động hồi 6% máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
+  nieu: 'Niêu cơm vét hoài vẫn còn. Đầu lượt của nó, tự động hồi 6% máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
   nieu2: 'Thành niêu cháy cạnh nóng rẫy. Mỗi khi bị địch đánh trúng, có 45% khả năng làm kẻ đó Bỏng 2 lượt, cuối lượt mất 6% máu tối đa.',
-  den: 'Tàn lửa trong bụng đèn hay văng ra ngoài. Đầu mỗi vòng, có 50% khả năng làm một địch ngẫu nhiên bị Bỏng 2 lượt, cuối lượt mất 6% máu tối đa.',
+  den: 'Tàn lửa trong bụng đèn hay văng ra ngoài. Đầu lượt của nó, có 50% khả năng làm một địch ngẫu nhiên bị Bỏng 2 lượt, cuối lượt mất 6% máu tối đa.',
   den2: 'Đèn này mồi lửa cho đèn kia. Mỗi khi Đèn Phố dùng kỹ năng lên một đồng đội hoặc cả đội, cả đội đều được cộng thêm 10 nộ.',
   phich: 'Nước giữ nhiệt ba ngày vẫn sôi sùng sục. Chừng nào Phích Hoa còn đứng trên sân, địch bị Bỏng mất 9% máu tối đa mỗi lượt thay vì 6%.',
 });

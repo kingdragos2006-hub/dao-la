@@ -45,7 +45,7 @@ const veCho = (id, x, y, w, z, them = '') => { let l = noiRu(id) + them; if (bhW
 function tenVua(t, x, y, w, z, col) { if (tw_(t, 12.1) <= w) { tx(t, x, y, z, col, { max: w }); return 0; } lines(t, w, 12.3, 'x').slice(0, 2).forEach((l, i) => tx(l, x, y - 6.5 + i * 13.5, 12.3, col, { max: w })); return 1; }
 const rong_ = b => !b.ds.length;
 // chữ thưởng rút ngắn cho chỗ hẹp
-const HKN = { mau: v => 'Máu +' + v + '%', thu: v => 'Giáp, Kháng +' + v + '%', toc: v => 'Tốc +' + v + '%', cong: v => 'Công, Phép +' + v + '%', chi: v => 'Chí mạng +' + v + '%', khien: v => 'Khiên ' + v + '% máu', nang: v => 'Sẵn ' + v + ' nộ', hoi: v => 'Hồi ' + v + '% máu mỗi vòng', giam: v => 'Nhẹ đòn ' + v + '%' };
+const HKN = { mau: v => 'Máu +' + v + '%', thu: v => 'Giáp, Kháng +' + v + '%', toc: v => 'Tốc +' + v + '%', cong: v => 'Công, Phép +' + v + '%', chi: v => 'Chí mạng +' + v + '%', khien: v => 'Khiên ' + v + '% máu', nang: v => 'Sẵn ' + v + ' nộ', hoi: v => 'Hồi ' + v + '% máu mỗi lượt', giam: v => 'Nhẹ đòn ' + v + '%' };
 const haiCau = (k, v) => [HK[k](so(v)), HKN[k](so(v))];
 // tách một thưởng thành phần hình và phần số, để hình chỉ phải vẽ một lần cho cả dãy bậc
 const hinhHK = k => bhHK[k]('').match(/\{\w+\}/g), soHK = (k, v) => bhHK[k](so(v)).replace(/\{\w+\}/g, '');

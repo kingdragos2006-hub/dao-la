@@ -15,7 +15,7 @@ const X = mo(1), { SPECIES, SP_IDS, rngFrom } = X;
 const LON = SP_IDS.flatMap(i => SPECIES[i].mot ? [[i, 0]] : [[i, 1], [i, 2]]), NHO = SP_IDS.filter(i => !SPECIES[i].mot).map(i => [i, 0]), sanCua = lv => lv < 8 ? NHO : LON;
 const ten = ([i, e]) => SPECIES[i].ten[e], n = LON.length;
 const bocDoi = (F, r) => { const o = []; while (o.length < 3) { const j = Math.floor(r() * F.length); if (!o.some(k => F[k][0] === F[j][0])) o.push(j); } return o; };
-function tran(Y, F, a, b, lv, hat) { const mk = t => t.map(j => ({ id: F[j][0], lv, evo: F[j][1] })), B = new Y.Battle([mk(a), mk(b)], rngFrom(hat)); let c = 0; while (B.next()) { B.auto(0); B.take(); if (++c > 900) return { w: 0, r: B.round }; } return { w: B.over, r: B.round }; }
+function tran(Y, F, a, b, lv, hat) { const mk = t => t.map(j => ({ id: F[j][0], lv, evo: F[j][1] })), B = new Y.Battle([mk(a), mk(b)], rngFrom(hat)); let c = 0; while (B.next()) { B.auto(0); B.take(); if (++c > 900) return { w: 0, r: B.luotSo }; } return { w: B.over, r: B.luotSo }; }
 // số đếm: thắng và số trận của từng dạng, từng cặp đối mặt (A bên này, B bên kia), từng cặp chung đội
 const kho = () => ({ T: 0, trai: 0, treo: 0, vong: Array(80).fill(0), w: Array(n).fill(0), c: Array(n).fill(0), pw: Array(n * n).fill(0), pc: Array(n * n).fill(0), aw: Array(n * n).fill(0), ac: Array(n * n).fill(0) });
 const cong = (a, b) => { for (const k in b) if (Array.isArray(b[k])) b[k].forEach((v, i) => a[k][i] += v); else a[k] += b[k]; return a; };

@@ -79,11 +79,11 @@ function khacNhau(a, b) {
   // 3) Trong trận: mở bảng thông tin thú (openUnit) và hộp hỏi thoát trận -> nền vẫn sống, lượt đánh tạm dừng
   X.S.opt.auto = 1;
   X.go(new X.Fight(0)); await e.tick(700, 32);
-  await e.until(() => X.scr.name === 'battle' && X.scr.b && X.scr.b.round >= 1 && !X.scr.the, 10000);
+  await e.until(() => X.scr.name === 'battle' && X.scr.b && X.scr.b.luotSo >= 1 && !X.scr.the, 10000);
   const f = X.scr;
   const luot0 = f.b.log.length;
   // Mở hộp hỏi thoát trận (nhỏ hơn màn, để hở rõ sân trận hai bên)
-  await e.tap('bq'); await e.tick(300, 32);
+  await e.tap('bq'); await e.tick(300, 32); await e.tap('thoat'); await e.tick(300, 32);
   T('trong trận mở hộp hỏi thoát', X.modals.length === 1);
   await kiemDong('trong trận + hộp hỏi: cảnh vẫn sống sau 1 giây', [0, 44, 185, 240]);
   const luot1 = f.b.log.length;

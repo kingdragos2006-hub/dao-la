@@ -21,6 +21,8 @@ function vuong(e, at) {
 
 // ---- nút nhỏ ----
 const GLY = {
+  // bánh răng cài đặt
+  banhrang: g => { g.moveTo(23.5, 17); g.arc(17, 17, 6.5, 0, 6.29); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, c = Math.cos(a), d = Math.sin(a); g.moveTo(17 + c * 7.5, 17 + d * 7.5); g.lineTo(17 + c * 11, 17 + d * 11); } },
   'la-chay': g => { g.moveTo(15, 9); g.lineTo(8, 17); g.lineTo(15, 25); g.moveTo(8, 17); g.lineTo(26, 17); }, x: g => { g.moveTo(10, 10); g.lineTo(24, 24); g.moveTo(24, 10); g.lineTo(10, 24); }, plus: g => { g.moveTo(17, 9); g.lineTo(17, 25); g.moveTo(9, 17); g.lineTo(25, 17); },
   hoi: g => { g.moveTo(12, 13); g.bezierCurveTo(12, 6, 23, 6, 22.5, 13); g.bezierCurveTo(22, 17, 17, 16.5, 17, 20.5); g.moveTo(17, 25.6); g.lineTo(17, 25.8); }, rang: g => { for (const y of [10.5, 17, 23.5]) { g.moveTo(9, y); g.lineTo(25, y); } },
 };
@@ -115,9 +117,9 @@ function bangHeSheet(chon, el2 = null) {
 /* Cách chơi: năm tab, có riêng tab Bảng khắc hệ 12 hệ. Tab cuối là bảng nghĩa của mọi hình trong game */
 const GIUP = () => [
   { id: 'gp0', k: 'danh', ten: 'Trận', d: [
-    ['vd', 'Đánh theo từng vòng: mỗi vòng, con nào còn đứng cũng đi 1 lượt, Tốc càng cao càng đi trước.'], ['kn_', 'Chạm icon kỹ năng ở góc dưới phải để chọn ra đòn; nhấn giữ lên icon để xem mô tả chi tiết và loại kỹ năng. Bị động tự chạy, không cần bấm.'], ['khoa', `Kỹ năng ô 1 dùng tự do mỗi lượt; ô 2 mở ở cấp ${KN_MO[1]}, ô 3 mở ở cấp ${KN_MO[2]} và có số lượt chờ hồi sau khi dùng.`], ['no', `Đủ 100 nộ sẽ tung được chiêu cuối, dùng xong nộ về 0. Mỗi lần dùng kỹ năng khác được +${NO_DUNG} nộ, bị đánh trúng được +${NO_BI} nộ.`],
+    ['vd', 'Mỗi con tự chờ tới lượt mình. Tốc càng cao thì chờ càng ngắn, nên đi trước và đi được nhiều lượt hơn. Hàng hình ở trên cùng là các lượt sắp tới.'], ['kn_', 'Chạm icon kỹ năng ở góc dưới phải để chọn ra đòn; nhấn giữ lên icon để xem mô tả chi tiết và loại kỹ năng. Bị động tự chạy, không cần bấm.'], ['khoa', `Kỹ năng ô 1 dùng tự do mỗi lượt; ô 2 mở ở cấp ${KN_MO[1]}, ô 3 mở ở cấp ${KN_MO[2]} và có số lượt chờ hồi sau khi dùng.`], ['no', `Đủ 100 nộ sẽ tung được chiêu cuối, dùng xong nộ về 0. Mỗi lần dùng kỹ năng khác được +${NO_DUNG} nộ, bị đánh trúng được +${NO_BI} nộ.`],
     ['len', 'Khắc hệ 12 hệ cân bằng: khắc ×1,25 (song hệ khắc cả 2 là ×2), kháng ×0,8 (cả 2 là ×0,5), 1 khắc 1 kháng là ×1, vô hiệu là ×0 (0 sát thương và không gây hiệu ứng xấu). Đòn mở đầu (ô 1) không tính hệ nên luôn ×1.'], ['tui', 'Mỗi lượt được dùng 1 món quà quê mà không mất lượt đánh. Bảo vật làng tự nạp theo điều kiện riêng, đầy thì tự kích hoạt cho cả đội.'], ['dep', 'Trên sân 3D, kéo tay để xoay góc nhìn, chụm hai ngón để phóng to/thu nhỏ. Máy nóng có thể chuyển hình nhẹ hoặc tắt 3D trong Cài đặt.'], ['nk', 'Nhật ký trận ghi rõ từng đòn đánh, hiệu ứng và phép tính chi tiết để bạn dễ theo dõi.'],
-    ['sat', 'Đòn dùng Công bị Giáp cản bớt, đòn dùng Phép bị Kháng cản bớt; sau đó mới nhân thêm khắc hệ, chí mạng (×1,5) và các hiệu ứng. Với trùm, sát thương theo % máu tính trên máu gốc.'], ['ngay', `Từ vòng ${HOT_ROUND} trở đi, mỗi vòng sát thương của mọi đòn tăng thêm 20% để trận nhanh kết thúc.`]] },
+    ['sat', 'Đòn dùng Công bị Giáp cản bớt, đòn dùng Phép bị Kháng cản bớt; sau đó mới nhân thêm khắc hệ, chí mạng (×1,5) và các hiệu ứng. Với trùm, sát thương theo % máu tính trên máu gốc.'], ['ngay', `Từ lượt thứ ${HOT} của trận, cứ ${HOT_BUOC} lượt thì mọi đòn đau thêm 20% để trận nhanh kết thúc.`]] },
   { id: 'gp4', k: 'len', ten: 'Khắc hệ' },
   { id: 'gp1', k: 'thu', ten: 'Nuôi thú', d: [
     ['can', `Mọi thú, mọi nhánh tiến hoá đều có đúng ${DIEM_ST} điểm chỉ số gốc (máu tính 5 đổi 1), nên con nào cũng mạnh ngang nhau, chỉ khác lối đánh.`], ['exp', 'Thắng hay thua trận đều có kinh nghiệm lên cấp; các con đang ở nhà vẫn nhận một nửa kinh nghiệm.'], ['lon', `Đạt cấp ${EVO_LV} và có ${GIA_LON} hổ phách sẽ tiến hoá (chỉ số tăng ${Math.round((EVO_MUL - 1) * 100)}%). Bạn được chọn 1 trong 2 nhánh với bị động và chiêu cuối khác nhau, sau này vẫn đổi nhánh được.`], ['duyen', 'Duyên đôi: chỉ cần sở hữu đủ 2 con trong cặp (ngồi nhà cũng tính), cả 2 con đó lập tức được cộng sức mạnh. Cả 2 cùng nâng cấp/thân mật/tiến hoá sẽ tăng bậc duyên.'], ['suu', 'Sưu tập: mỗi loài thú bạn đã có cộng thẳng cho mọi thú của bạn (Máu +5, Công và Phép +1, Giáp và Kháng +1, hoặc Tốc +1), cộng sau phần trăm và giữ nguyên ban đêm.'], ['vt_muinhon', 'Nhãn vai trò: mỗi dạng thú có một nhãn (Mũi Nhọn, Quét Sân, Phá Đám, Lá Chắn, Chăm Đàn, Tiếp Lửa) giúp lọc và xếp đội nhanh hơn, không đổi sức mạnh.'],
@@ -142,8 +144,8 @@ function help(tab = 0, chonHe = 'lua') {
   }));
 }
 const NHO_AM = { nh: 6, tg: 8 }; // mức để bật lại khi chạm vào hình loa
-/* Cài đặt: hai thanh tiếng, sáu công tắc, ba nút. Hình thay chữ, mới gặp thì kèm tên */
-function settings() {
+/* Cài đặt: hai thanh tiếng, năm công tắc, ba nút. f: màn trận đang đánh (nếu mở trong trận), lúc đó hàng nút dưới là Cách chơi, Đánh tiếp, Thoát trận */
+function settings(f) {
   openModal(sheet(620, 300, 'Cài đặt', (x, y, w, h) => {
     const w2 = (w - 50) / 2, w3 = (w - 36 - 24) / 3, O = (i, n, ww, Y, hh) => [x + 18 + (i % n) * (ww + (n === 2 ? 14 : 12)), Y + (i / n | 0) * hh];
     // thanh kéo to nhỏ: kéo hoặc chạm vào thanh để chỉnh, chạm vào hình để tắt hay bật lại; cuối hàng Nhạc là nút tròn đổi bộ nhạc Đông Ấm / Gió Đảo
@@ -187,12 +189,12 @@ function settings() {
       zone(id, X, q - 2, w3, 50, hu ? () => toast(hu) : fn, { ten, cau: hu || cau, ic: hinhBT(bt) });
     };
     const d3 = Tran3D.coGL();
-    cong(0, 'st2', 'nhanh', 'Đánh nhanh', 'Gần gấp đôi tốc độ diễn', S.opt.spd > 1, () => { S.opt.spd = S.opt.spd > 1 ? 1 : 1.9; commit(); });
-    cong(1, 'st3', 'tu', 'Tự đánh', 'Đội tự chọn kỹ năng', S.opt.auto, () => { S.opt.auto = S.opt.auto ? 0 : 1; commit(); });
-    cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = 0; commit(); }, d3 ? 0 : Tran3D.chu());
+    cong(0, 'st2', tocNay()[2], 'Tốc độ: ' + tocNay()[1], 'Chạm để đổi Chậm, Vừa, Nhanh', S.opt.spd !== 1, f ? () => NOI.tocDo() : tocKe);
+    cong(1, 'st3', 'tu', 'Tự đánh', 'Đội tự chọn kỹ năng', f ? f.auto : S.opt.auto, f ? () => f.toggleAuto() : () => { S.opt.auto = S.opt.auto ? 0 : 1; commit(); });
+    cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = 0; commit(); }, !d3 ? Tran3D.chu() : f ? 'Đang đánh dở, ra khỏi trận rồi mới đổi được' : 0);
     cong(3, 'st4', 'so', 'Nhật ký có cách tính', 'Mỗi dòng nhật ký kèm phép tính', S.opt.ct !== 0, () => { S.opt.ct = S.opt.ct === 0 ? 1 : 0; commit(); });
     cong(4, 'st5', 'xoay', 'Tự nằm ngang', 'Khi máy không tự xoay', XOAYV, () => datXoay(!XOAYV));
-    const am = Am.hong > 2, coLog = typeof moCapNhat === 'function'; ico(G, am ? 'i_loa' : 'i_luu', x + 20, y + 210, 18); tx(am ? 'Máy này không mở được tiếng, thử tải lại trang.' : saveNote(), x + 43, y + 219, 12.5, am ? '#8e2320' : '#5d4a48', { f: 'b', max: w - (coLog ? 196 : 66) });
+    const am = Am.hong > 2, coLog = !f && typeof moCapNhat === 'function'; ico(G, am ? 'i_loa' : 'i_luu', x + 20, y + 210, 18); tx(am ? 'Máy này không mở được tiếng, thử tải lại trang.' : saveNote(), x + 43, y + 219, 12.5, am ? '#8e2320' : '#5d4a48', { f: 'b', max: w - (coLog ? 196 : 66) });
     if (coLog) {
       const lw0 = 122, lx0 = x + w - 18 - lw0, ly0 = y + 205, d0 = isP('cnlog') ? 1.5 : 0;
       rr(lx0, ly0 + d0, lw0, 28, 9, '#c98412', INK, 2);
@@ -201,6 +203,7 @@ function settings() {
       zone('cnlog', lx0 - 4, ly0 - 6, lw0 + 8, 40, () => { closeModal(); moCapNhat(CAP_NHAT[0], 1); }, { ten: 'Nhật ký cập nhật', cau: 'Đọc bản cập nhật mới nhất và tất cả các bản trước', ic: 'nhatky' });
     }
     const by = y + h - 60; btn('hp2', x + 18, by, w3, 48, 'Cách chơi', () => { closeModal(); help(); }, { k: 'sach_', size: 15, c: '#3d8b57' });
+    if (f) { btn('tiep', x + 30 + w3, by, w3, 48, 'Đánh tiếp', closeModal, { k: 'danh', size: 15, c: '#2b6a78' }); btn('thoat', x + 42 + w3 * 2, by, w3, 48, 'Thoát trận', () => { closeModal(); NOI.hoiBo(f.tran, () => f.quit()); }, { k: hinhBT('thua'), size: 15, c: '#c43d2b' }); return; }
     btn('fs', x + 30 + w3, by, w3, 48, 'Toàn màn hình', async () => { const r = await toanMan(); if (!r) toast('Chỗ này không cho mở toàn màn hình'); }, { k: 'man', size: 15, c: '#2b6a78' });
     btn('rs', x + 42 + w3 * 2, by, w3, 48, 'Xoá hết', () => { closeModal(); ask('Xoá hết?', 'Mất toàn bộ thú, đồ và ải đã qua, trên mọi máy dùng tài khoản này. Không lấy lại được.', 'Xoá', () => { S = null; try { localStorage.removeItem(LSK); } catch (e) {} modals.length = 0; trans = null; scr = new Starter(); nudge(1200); }); }, { k: 'xoa', chu: 1, size: 15, c: '#7b6a5c' });
   }));

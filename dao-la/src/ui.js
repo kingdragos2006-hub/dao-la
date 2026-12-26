@@ -275,7 +275,7 @@ const wait = d => tw(d, null, 'lin');
    LUC[mức]: rung (điểm ảnh ở bản 2D), rung3 (máy quay 3D), khung (ms), chop (độ đậm). Đòn thường mức 0: không có gì. Đánh cả đám thì chỉ nhát đầu khựng và chớp */
 const LUC = [{ rung: 0, rung3: 0, khung: 0, chop: 0 }, { rung: 4, rung3: .06, khung: 0, chop: 0 }, { rung: 10, rung3: .15, khung: 70, chop: .2 }, { rung: 16, rung3: .25, khung: 120, chop: .34 }];
 let dungMs = 0, dungLuc = -1e9, chopS = null;
-function dungHinh(ms) { if (!ms || now - dungLuc < 260) return; dungLuc = now; dungMs = ms / Math.sqrt(Math.max(1, TS)); nudge(ms + 200); }
+function dungHinh(ms) { if (!ms || now - dungLuc < 260) return; dungLuc = now; dungMs = ms / Math.sqrt(TS); nudge(ms + 200); }
 function chop(a, c) { if (!a || calm() || chopS && now - chopS.t0 < 420) return; chopS = { a, c, t0: now, t: 0 }; nudge(320); }
 // mức lực của một đòn: 0 thường, 1 khắc hệ hay mất nhiều máu, 2 chí mạng hoặc hạ gục, 3 chiêu cuối. e: sự kiện 'hit' của luật trận, k: khoá kỹ năng
 function lucDon(e, k) { if (e.mul === 0) return 0; const p = (e.real || 0) / e.v.max; if (!e.real && e.sh) return Math.min(1, e.big ? 1 : 0); return KN[k] && KN[k].ult ? p < .08 ? 2 : 3 : e.crit || e.hp <= 0 ? 2 : e.mul > 1 || p >= .3 ? 1 : 0; }
@@ -296,8 +296,8 @@ const EC = {
   x: ['#f8ecd2', '#d9cdb8', '#fff'],
 };
 function drawParts(dt) {
-  if (dungMs > 0) dt *= .12;  const s = dt / 1000 * Math.max(1, TS);
-  parts = parts.filter(p => (p.t += dt * Math.max(1, TS)) < p.life);
+  if (dungMs > 0) dt *= .12;  const s = dt / 1000 * TS;
+  parts = parts.filter(p => (p.t += dt * TS) < p.life);
   for (const p of parts) {
     p.x += p.vx * s; p.y += p.vy * s; p.vy += p.g * s; p.r += p.vr * s; const k = p.t / p.life; G.globalAlpha = k > .6 ? (1 - k) / .4 : 1; G.fillStyle = p.c;
     if (p.k === 'ring') { G.strokeStyle = p.c; G.lineWidth = p.lw * (1 - k); G.beginPath(); G.arc(p.x, p.y, p.s * EASE.out(k), 0, 7); G.stroke(); }

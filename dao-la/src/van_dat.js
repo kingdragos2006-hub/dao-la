@@ -34,7 +34,7 @@ Object.assign(VAN_NET, {
   nghe: 'Đã nhận việc canh cổng thì Nghê gồng rất cứng. Khi đang Chắn đòn (buộc địch đánh lẻ nhắm vào mình), mọi sát thương nhận vào giảm 20%.',
   nghe2: 'Lớp men lam bóng mịn làm phép trượt bớt ra ngoài. Mọi sát thương từ kỹ năng dùng Phép đánh vào Nghê đều giảm 30%.',
   rua: 'Trước trận ai cũng xoa đầu Rùa lấy may. Ngay khi vào trận, mỗi con trong đội có sẵn 20 nộ.',
-  rua2: 'Chậm mà chắc tay. Nếu Rùa đi lượt cuối cùng trong vòng, cuối lượt đó cả đội nhận lớp khiên bằng 5% máu tối đa.',
+  rua2: 'Chậm mà chắc tay. Cuối lượt của Rùa, nếu Rùa đang có Tốc thấp nhất trên sân thì cả đội nhận lớp khiên bằng 5% máu tối đa.',
   heo: 'Có đồng nào cất gọn đồng nấy. Cuối mỗi lượt của mình Heo cộng thêm 10 nộ, và nếu thắng trận thì cả đội được thêm 25% xu.',
   heo2: 'Vết băng keo hễ bị va chạm là rụng xu. Mỗi khi Heo bị đánh trúng, có 30% khả năng cả đội được cộng thêm 8 nộ.',
   coi: 'Nghiền mãi một chỗ thì cứng mấy cũng vỡ. Đánh liên tục cùng một địch thì mỗi nhát sau đau thêm 10% (tối đa 30%), đổi mục tiêu sẽ tính lại.',

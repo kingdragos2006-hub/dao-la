@@ -93,7 +93,7 @@ const CHUAN = {
       const [u, v] = b.units;
       u.no = 100; u.nt = 'khong'; u.nk = {}; v.nt = 'khong'; v.nk = {};
       v.shield = 200; v.no = 50; v.fx = { hang: 2 };
-      b.round = 1; b.q = [u, v]; b.log = []; b.ev = [];
+      b.luotSo = 1; b.dang = u; b.q = [u, v]; b.log = []; b.ev = [];
       return [b, u, v];
     };
     for (let s = 0; s < 30; s++) {
@@ -110,7 +110,7 @@ const CHUAN = {
         [{ id: 'dieu', lv: 20, evo: 1 }],
       ], X.rngFrom(13));
       const [u, v] = b.units; u.nt = 'khong'; u.nk = {}; v.nt = 'khong'; v.nk = {};
-      v.shield = 300; v.fx = { hang: 2 }; b.round = 1; b.q = [u, v]; b.log = []; b.ev = [];
+      v.shield = 300; v.fx = { hang: 2 }; b.luotSo = 1; b.dang = u; b.q = [u, v]; b.log = []; b.ev = [];
       const hp0 = v.hp;
       b.play(2, v);
       const h = b.log.find(e => e.t === 'hit');
@@ -128,7 +128,7 @@ const CHUAN = {
       const b = new X.Battle([[{ id: 'cualo', lv: 20, evo: 1 }], [{ id: 'mang', lv: 20, evo: 1 }]], X.rngFrom(5));
       const [u, v] = b.units; u.nt = 'khong'; u.nk = {}; v.nt = 'khong'; v.nk = {}; v.max = v.hp = 50000;
       v.el = 'co'; v.el2 = 'bang'; // Lửa đánh Cỏ/Băng = ×2
-      b.round = 1; b.q = [u, v]; b.log = []; b.ev = [];
+      b.luotSo = 1; b.dang = u; b.q = [u, v]; b.log = []; b.ev = [];
       b.play(1, v);
       const h2 = b.log.find(e => e.t === 'hit');
       T('trận thật song hệ ×2', h2 && h2.F.some(f => f[1] === 2 && /Lửa khắc Cỏ\/Băng/.test(f[0])), h2 && h2.ct);
@@ -146,7 +146,7 @@ const CHUAN = {
           [{ id: 'vere', lv: 20, evo: 1 }],
           [{ id: 'nghe', lv: 20, evo: 1 }],
         ], X.rngFrom(100 + s));
-        const [u, v] = b.units; u.no = 100; b.round = 1; b.q = [u, v];
+        const [u, v] = b.units; u.no = 100; b.luotSo = 1; b.dang = u; b.q = [u, v];
         const m = b.think(noise);
         const k = u.kn[m.i], d = X.KN[k];
         if (!d.suc || d.n || X.elMul(u.el, m.v.el, m.v.el2) > 0) dung++;
@@ -160,7 +160,7 @@ const CHUAN = {
           [{ id: 'vere', lv: 20, evo: 1 }],
           [{ id: 'nghe', lv: 20, evo: 1 }, { id: 'thoiloi', lv: 20, evo: 1 }],
         ], X.rngFrom(300 + s));
-        const [u, dat, nuoc] = b.units; u.no = 0; b.round = 1; b.q = [u, dat, nuoc];
+        const [u, dat, nuoc] = b.units; u.no = 0; b.luotSo = 1; b.dang = u; b.q = [u, dat, nuoc];
         const m = b.think(0);
         const d = X.KN[u.kn[m.i]];
         if (!d.suc || d.n || d.to !== 'e' || m.v !== dat) dung++;

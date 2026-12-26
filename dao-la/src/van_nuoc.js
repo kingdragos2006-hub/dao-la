@@ -39,5 +39,5 @@ Object.assign(VAN_NET, {
   thung2: 'Vào trận, mỗi con trong đội bốc ngẫu nhiên một hiệu ứng dùng 2 lượt. Hăng tăng 30% sát thương, Lộng gió tăng 30% Tốc, Hồi bù 8% máu tối đa cuối lượt.',
   muc: 'Đụng vào nghiên mực là dính bẩn. Địch đánh trúng nó có 35% khả năng bị Cay mắt 1 lượt, sát thương đánh ra giảm 25%.',
   muc2: 'Phơi đúng một nắng là vừa lửa. Chiêu cuối của Mực Một Nắng chỉ cần 75 nộ thay vì 100 nộ như các con khác.',
-  gieng: 'Múc mãi giếng làng vẫn đầy. Đầu các vòng chẵn (vòng 2, 4, 6...), cả đội được cộng thêm 15 nộ.',
+  gieng: 'Múc mãi giếng làng vẫn đầy. Cứ mỗi 2 lượt của Giếng, cả đội được cộng thêm 15 nộ.',
 });

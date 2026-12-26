@@ -2,9 +2,9 @@
 Object.assign(VAN, {
   // Diều Sáo
   quetduoi: 'Vung chiếc đuôi dài quệt vào một địch, gây sát thương {suc}. Đòn này cộng thêm {chi} tỉ lệ chí mạng, trúng chí mạng sẽ đau gấp rưỡi.',
-  thoidat: 'Lấy hơi thổi mạnh vào một địch, gây sát thương {suc} và đẩy nó xuống đi cuối vòng. Nếu địch đã đi lượt vòng này thì sang vòng sau phải đi cuối.',
+  thoidat: 'Lấy hơi thổi mạnh vào một địch, gây sát thương {suc} và đẩy nó xuống cuối hàng chờ. Con vừa bị đẩy phải đi xong một lượt mới đẩy được nữa.',
   tiengsao: 'Cất tiếng sáo vi vu hồi {hoi} máu tối đa và cộng {no} nộ cho cả đội. Tất cả còn được Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
-  baove: 'Kéo cơn bão quật qua ba con địch, đánh mỗi con {suc}. Cả ba đều bị đẩy xuống đi cuối vòng (nếu đã đi rồi thì vòng sau đi cuối).',
+  baove: 'Kéo cơn bão quật qua ba con địch, đánh mỗi con {suc}. Cả ba đều bị đẩy xuống cuối hàng chờ.',
   phonggiay: 'Vuốt nhọn mũi giấy phóng thẳng vào một địch, gây sát thương {suc}. Mũi nhọn bỏ qua {xuyen} Kháng của địch, giúp đòn đánh thấm sâu hơn.',
   // Cò Nón
   mo: 'Nhanh mắt mổ xuống một địch như gắp tép, gây sát thương {suc}. Tỉ lệ chí mạng được cộng thêm {chi}, đòn chí mạng gây sát thương gấp rưỡi.',
@@ -36,8 +36,8 @@ Object.assign(VAN_NET, {
   co: 'Đứng im giả bù nhìn khiến địch dễ đánh hụt. Ngay khi vào trận, Cò có sẵn Né tránh hẳn đòn đầu tiên (giữ tối đa 2 lượt).',
   co2: 'Chịu khó gánh gạo chăm lo cho đồng đội. Đầu mỗi lượt của mình, tự động hồi 6% máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
   mocau: 'Phú ông cứ nài đổi nhưng quạt mo vẫn lắc đầu. Đầu mỗi lượt của mình, có 35% khả năng một kỹ năng đang chờ hồi được dùng lại ngay.',
-  mocau2: 'Áo tơi khâu nhiều lớp lá chịu gió mưa rất bền. Nhát đánh đầu tiên trúng nó trong mỗi vòng bị giảm 35% sát thương.',
+  mocau2: 'Áo tơi khâu nhiều lớp lá chịu gió mưa rất bền. Nhát đánh đầu tiên trúng nó sau mỗi lượt của nó bị giảm 35% sát thương.',
   lac: 'Có chim đầu đàn dẫn đường thì cả đội thêm mạnh. Cả đội được tăng 7% Công và Phép suốt trận, dù Lạc có gục vẫn còn nguyên.',
   lac2: 'Lạc nứt vỏ ra mới thơm giòn. Lần đầu bị đánh xuống dưới 50% máu, nó tăng 25% cả Công lẫn Tốc cho tới hết trận.',
-  phoi: 'Gió vừa nổi lên là dây phơi bay ngay. Trong 4 vòng đầu, nó luôn đi trước mọi con khác (trừ khi bị đẩy lượt hoặc có con được kéo lượt).',
+  phoi: 'Gió vừa nổi lên là dây phơi bay ngay. Vào trận nó đi đầu tiên, và trong 4 lượt đầu của nó, lượt kế tiếp tới nhanh hơn 25%.',
 });

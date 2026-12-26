@@ -102,12 +102,12 @@ const FX = {
   uot:   { ten: 'Ướt',      xau: 1, ap: 'con', mo: 'Con đang bị Ướt được dập tắt ngay Bỏng và nhận thêm 30% sát thương từ đòn hệ Điện' },
   te:    { ten: 'Tê',       xau: 1, ap: 'con', mo: 'Con đang bị Tê mất lượt kế tiếp; sau đó nó miễn Tê và Ngủ gật trong 2 lượt' },
   ngu:   { ten: 'Ngủ gật',  xau: 1, ap: 'con', mo: 'Con đang Ngủ gật mất lượt cho đến khi tự tỉnh, nhưng bị đánh trúng là tỉnh ngay' },
-  cham:  { ten: 'Chậm',     xau: 1, ap: 'con', mo: 'Con đang bị Chậm giảm 35% Tốc, dễ phải đi sau trong vòng' },
+  cham:  { ten: 'Chậm',     xau: 1, ap: 'con', mo: 'Con đang bị Chậm giảm 35% Tốc, lượt kế tiếp tới muộn hơn' },
   nut:   { ten: 'Nứt giáp', xau: 1, ap: 'con', mo: 'Con đang bị Nứt giáp giảm 30% cả Giáp lẫn Kháng, khiến nó bị đánh đau hơn' },
   cay:   { ten: 'Cay mắt',  xau: 1, ap: 'con', mo: 'Con đang bị Cay mắt giảm 25% sát thương cho mọi đòn nó đánh ra' },
   nghen: { ten: 'Nghẹn',    xau: 1, ap: 'con', mo: 'Con đang bị Nghẹn bị tạm khoá kỹ năng 2 và 3, chỉ dùng được đòn mở đầu và chiêu cuối' },
   hang:  { ten: 'Hăng',     ap: 'con', mo: 'Con đang Hăng tăng 30% sát thương cho mọi đòn nó đánh ra' },
-  nhanh: { ten: 'Lộng gió', ap: 'con', mo: 'Con đang Lộng gió tăng 30% Tốc, giúp nó dễ được đi trước trong vòng' },
+  nhanh: { ten: 'Lộng gió', ap: 'con', mo: 'Con đang Lộng gió tăng 30% Tốc, lượt kế tiếp tới sớm hơn' },
   gong:  { ten: 'Chắn đòn', ap: 'con', mo: 'Con đang Chắn đòn hút mọi đòn đơn của phe bên kia về mình' },
   ne:    { ten: 'Né',       ap: 'con', mo: 'Con đang có Né tránh hoàn toàn 1 nhát đánh kế tiếp vào nó' },
   hoi:   { ten: 'Hồi',      ap: 'con', mo: 'Con đang có Hồi tự hồi 8% máu tối đa cuối mỗi lượt của nó' },
@@ -186,7 +186,7 @@ const EVO_LV = 8, LV_CAP = 30, EVO_MUL = 1.2, GIA_LON = 3; // GIA_LON: hổ phá
 const ultOf = (id, evo) => evo === 2 && SPECIES[id].ult2 || SPECIES[id].ult;
 // Câu mô tả các loại cộng thêm của Duyên (data3.js)
 const HK = { mau: v => 'Máu +' + v + '%', thu: v => 'Giáp và Kháng +' + v + '%', toc: v => 'Tốc +' + v + '%', cong: v => 'Công và Phép +' + v + '%', chi: v => 'Chí mạng +' + v + '%',
-  khien: v => 'Vào trận có khiên ' + v + '% máu', nang: v => 'Vào trận có sẵn ' + v + ' nộ', hoi: v => 'Đầu mỗi vòng hồi ' + v + '% máu', giam: v => 'Ăn đòn nhẹ hơn ' + v + '%' };
+  khien: v => 'Vào trận có khiên ' + v + '% máu', nang: v => 'Vào trận có sẵn ' + v + ' nộ', hoi: v => 'Đầu lượt của nó hồi ' + v + '% máu', giam: v => 'Ăn đòn nhẹ hơn ' + v + '%' };
 // Trang bị
 const SLOT = {
   vong: { ten: 'Vòng', mains: ['cong'] },
@@ -199,7 +199,7 @@ const LINE = {
 };
 // a: vùng bắt đầu rơi
 const SETS = {
-  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', ap: 'con', h2: 'Con mặc bộ này tăng 4% sát thương đánh ra', h3: 'Trong 2 vòng đầu, con mặc bộ này tăng thêm 10% sát thương đánh ra', a: 0 },
+  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', ap: 'con', h2: 'Con mặc bộ này tăng 4% sát thương đánh ra', h3: 'Trong 2 lượt đầu của mình, con mặc bộ này tăng thêm 10% sát thương đánh ra', a: 0 },
   gom: { ten: 'Gốm Cổ', c: '#a86a3a', ap: 'con', h2: 'Con mặc bộ này tăng 4% máu tối đa', h3: 'Vào trận, con mặc bộ này có sẵn khiên bằng 8% máu tối đa', a: 0 },
   bac: { ten: 'Gió Bấc', c: '#4fa79b', ap: 'con', h2: 'Con mặc bộ này tăng 8% Tốc', h3: 'Con mặc bộ này tăng 15% tỉ lệ chí mạng', a: 0 },
   luavan: { ten: 'Lụa Vân', c: '#c75f8f', ap: 'con', h2: 'Con mặc bộ này tăng 6% Giáp và Kháng', h3: 'Cuối mỗi lượt, con mặc bộ này tự hồi 3% máu tối đa', a: 1 },
@@ -234,7 +234,7 @@ const LA_GIA = 40; // giá một lá trắng
 // Cây Đa: leo không giới hạn, mỗi cành một trận, 5 cành có một chủ cành
 const DA_MO = 4; // mở sau khi qua 4 ải
 const LUAT = [
-  { ten: 'Trời hanh', ap: 'ca2', mo: 'Đòn hệ Lửa của cả hai bên đau thêm 25%', el: 'lua' }, { ten: 'Mưa ngâu', ap: 'ca2', mo: 'Đòn hệ Nước của cả hai bên đau thêm 25%', el: 'nuoc' }, { ten: 'Nắng to', ap: 'ca2', mo: 'Đầu mỗi vòng, mọi con ở cả hai bên +10 nộ', nang: 10 },
+  { ten: 'Trời hanh', ap: 'ca2', mo: 'Đòn hệ Lửa của cả hai bên đau thêm 25%', el: 'lua' }, { ten: 'Mưa ngâu', ap: 'ca2', mo: 'Đòn hệ Nước của cả hai bên đau thêm 25%', el: 'nuoc' }, { ten: 'Nắng to', ap: 'ca2', mo: 'Đầu lượt của mình, mỗi con ở cả hai bên +10 nộ', nang: 10 },
   { ten: 'Gió lùa', ap: 'ca2', mo: 'Đòn hệ Gió của cả hai bên đau thêm 25%', el: 'gio' }, { ten: 'Đất nứt', ap: 'ca2', mo: 'Đòn hệ Đất của cả hai bên đau thêm 25%', el: 'dat' }, { ten: 'Trời nồm', ap: 'ca2', mo: 'Cả hai bên: hồi máu chỉ còn một nửa', hoi: 0.5 },
   { ten: 'Sấm rền', ap: 'ca2', mo: 'Đòn hệ Điện của cả hai bên đau thêm 25%', el: 'dien' }, { ten: 'Cây ra lá', ap: 'ca2', mo: 'Đòn hệ Cỏ của cả hai bên đau thêm 25%', el: 'co' },
 ];

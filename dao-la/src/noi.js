@@ -2,12 +2,15 @@
    Luật trận (engine.js, class Battle) không biết gì về màn hình. Màn đánh chỉ làm hai việc: diễn các sự kiện b.take() trả về, và hỏi người chơi chọn gì.
    NOI: dựng trận, ghi sổ, chia thưởng, nạp và canh màn 3D. LOI: chữ và phép tính mà màn đánh nào cũng cần. Cả hai không vẽ gì và không biết class Fight vẽ ra sao,
    nên bản 2D (class Fight) và bản 3D dùng chung, không bản nào tự tính. Cách gắn bản 3D: xem GHEP3D.md */
+const TOC_CAU = 'Tốc cao thì lượt tới nhanh, nên xuất hiện nhiều lần hơn.';
+// tốc độ diễn: Chậm để nhìn kỹ chiêu, Vừa, Nhanh
+const TOC_DO = [[.6, 'Chậm', 'f_cham'], [1, 'Vừa', 'vua'], [1.9, 'Nhanh', 'nhanh']], tocNay = () => TOC_DO.find(t => t[0] === S.opt.spd) || TOC_DO[1], tocKe = () => { S.opt.spd = TOC_DO[(TOC_DO.indexOf(tocNay()) + 1) % 3][0]; commit(); };
 const NOI = {
   // dựng một trận. at: số ải, { canh }, { dem }, { do }. Trả về phiếu trận T, mọi thứ màn đánh cần đều ở trong đó
   tao(at) {
     const tr = tranOf(S, at), foes = tr.foes(Math.random), ht = hoTro(S, at), l = tr.luat, d = tr.kieu === 'do', hd = !!tr.haiDot, b = new Battle([teamFor(S, at), hd ? doiDot1(S, at, foes) : foes], Math.random, l, ht);
     // ten, mo, moMs: câu mở trận và để nó bao lâu; dong: đã có kết quả; quaDung: quà đã lấy ra dùng
-    return { at, tr, kieu: tr.kieu, st: tr.st, ten: tr.st.ten + (tr.kieu === 'dem' ? ' ban đêm' : ''), mo: l ? `{${luatH(l)}}${l.ten}: ${lc(l.mo)}` : d ? '{vd}{luot}2  {cup}{sang}{vaodoi}' : tr.st.boss ? '{trum}{sang}{guc}' : '{dich3}{sang}{guc}', moMs: l || d ? 1500 : 900,
+    return { at, tr, kieu: tr.kieu, st: tr.st, ten: tr.st.ten + (tr.kieu === 'dem' ? ' ban đêm' : ''), mo: l ? `{${luatH(l)}}${l.ten}: ${lc(l.mo)}` : d ? '{toc}×2  {cup}{sang}{vaodoi}' : tr.st.boss ? '{trum}{sang}{guc}' : '{dich3}{sang}{guc}', moMs: l || d ? 1500 : 900,
       sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [], dot: 1, tongDot: hd ? 2 : 1, dich2: hd ? foes : null };
   },
   // người chơi vừa vào trận / đánh xong / bỏ trận. Gọi mấy lần cũng chỉ tính một lần
@@ -29,7 +32,7 @@ const NOI = {
   // trận hỏng, không có kết quả: trả lại quà đã dùng
   tra(T) { if (!T.quaDung.length) return; for (const k of T.quaDung) themQua(S, k); T.quaDung = []; commit(); },
   // hai nút trên thanh: đánh nhanh, tự đánh. Nhớ vào bản lưu nên trận sau vẫn vậy
-  tocDo() { S.opt.spd = S.opt.spd > 1 ? 1 : 1.9; TS = S.opt.spd; commit(); },
+  tocDo() { tocKe(); TS = S.opt.spd; },
   tuDanh(on) { S.opt.auto = on ? 1 : 0; commit(); },
   hoiBo(T, f) { ask('Bỏ trận này?', T.b.an_ ? 'Không có thưởng, mấy món quà đã dùng cũng không lấy lại được.' : 'Không mất gì, chỉ là không có thưởng.', 'Bỏ trận', f); },
 
@@ -63,7 +66,7 @@ const LOI = {
     if (t === 'net') return { s: '{net}' + NET[e.u.nt].ten, c: '#ffe58a', z: 14, nho: 1, life: 1000 };
     if (t === 'no') return e.no >= b.canNo(e.u) && e.no - e.d < b.canNo(e.u) ? LOI.duNo : null;
     if (t === 'day') return { s: '{song}', c: '#ffe58a', z: 26 };
-    if (t === 'round') return e.n === HOT_ROUND ? { s: 'Nắng gắt!', mo: '{vd}{sat}+20%', life: 900 } : null;
+    if (t === 'round') return e.hot ? { s: 'Nắng gắt!', mo: '{sat}+20%', life: 900 } : null;
     if (t === 'gia_mau') return { s: '−' + e.d, c: '#ff8a8a', z: 19, sub: '{mau}', sc: '#ffc0c0' };
     if (t === 'suat') return e.nap ? { s: '+1 suất', c: '#b7f08c', z: 15, nho: 1, life: 800 } : null;
     if (t === 'dau') return e.d > 0 ? { s: '{sao}+' + e.d, c: '#ffe58a', z: 17, nho: 1, life: 800 } : e.d < 0 ? { s: '{sao}Xả ' + (-e.d), c: '#ffd080', z: 18, nho: 1, life: 850 } : null;
@@ -78,8 +81,6 @@ const LOI = {
   // dòng tin: hành động gần nhất và kết quả của nó. null: chưa có gì mới
   tin(b) { const L = b.log; let i = L.length - 1; while (i > 0 && L[i].t !== 'kn' && L[i].t !== 'luot') i--; const e = L[i]; if (!e || e.t !== 'kn' && e.t !== 'luot') return null; const kq = new Map(); for (let j = i + 1; j < L.length && L[j].c; j++) if (L[j].t === 'hit') { const k = b.goi(L[j].v), c = kq.get(k) || { r: 0, d: 0 }; c.r += L[j].real; c.d += L[j].d; kq.set(k, c); } return e.s + (kq.size ? ' ' + [...kq].map(([k, c]) => c.r ? `${k} mất ${c.r} máu` : c.d ? `${k} đỡ hết bằng khiên` : `${k} vô hiệu`).join(', ') + '.' : ''); },
   tuiRong: T => T.ht.qua.some(Boolean) ? 'Túi quà hết rồi' : 'Trận này không mang quà',
-  // thứ tự đi: [con, 0] của vòng này, rồi ['|'], rồi [con, 1] của vòng sau. q: hàng đang hiện (b.q chụp lúc có sự kiện turn, delay, keo)
-  thuTu: (b, q) => [...q.filter(u => u.hp > 0).map(u => [u, 0]), ['|'], ...(b.over ? [] : b.sorted([...b.live(0), ...b.live(1)])).map(u => [u, 1])],
   // câu đọc cho người khiếm thị lúc chọn hay mở một kỹ năng: tên, mấy nhãn nhỏ, rồi đúng đoạn văn đang hiện trên màn. i: ô thứ mấy, el: hệ của con đó (có u thì khỏi đưa)
   doc: (k, u, i, el) => KN[k].ten + '. ' + nhanKN(k, el || u && u.el, i, u && u.nt, u && u.dang).join(', ') + '. ' + vanKN(k, u),
   // kỹ năng hay món quà này phải chỉ vào một con không

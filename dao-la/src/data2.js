@@ -43,28 +43,28 @@ const DO_IDS = SP_IDS.filter(i => SPECIES[i].mot);
 const HE_CO = heCo();
 // Câu đố tự đặt. xet: xem nhật ký một trận thắng (tk) để biết đã giải chưa
 const CAU_DO = {
-  gieng: { manh: 1.42, hpm: 2.65, do: 'Miệng tròn mà chẳng nói năng, ngày soi mây trắng, đêm rằm ngậm trăng.', goi: 'Nó thích lúc nào cũng đầy tới miệng. Thắng một trận khi có ít nhất 2 con trong đội đang đầy 100 nộ.', xet: t => t.day >= 2 },
-  phich: { manh: 1.07, hpm: 2.9, do: 'Áo thì in cả vườn hoa, bụng thì sôi mãi mà da vẫn lành.', goi: 'Nó mê hơi nóng. Trong một trận thắng, hạ ít nhất 2 địch lúc chúng đang Bỏng.', xet: t => t.koBong >= 2 },
-  rom:   { manh: 1.07, hpm: 2.85, do: 'Nắng càng to nó càng vui, chân không mà đội nồi ngồi giữa sân.', goi: 'Nó đợi tới lúc nắng gắt nhất. Thắng một trận kéo dài tới vòng 10 trở đi.', xet: t => t.vong >= HOT_ROUND },
+  gieng: { manh: 1.25, hpm: 2.65, do: 'Miệng tròn mà chẳng nói năng, ngày soi mây trắng, đêm rằm ngậm trăng.', goi: 'Nó thích lúc nào cũng đầy tới miệng. Thắng một trận khi có ít nhất 2 con trong đội đang đầy 100 nộ.', xet: t => t.day >= 2 },
+  phich: { manh: 1.07, hpm: 2.6, do: 'Áo thì in cả vườn hoa, bụng thì sôi mãi mà da vẫn lành.', goi: 'Nó mê hơi nóng. Trong một trận thắng, hạ ít nhất 2 địch lúc chúng đang Bỏng.', xet: t => t.koBong >= 2 },
+  rom:   { manh: 1.07, hpm: 2.7, do: 'Nắng càng to nó càng vui, chân không mà đội nồi ngồi giữa sân.', goi: 'Nó đợi tới lúc nắng gắt nhất. Thắng một trận kéo dài tới lượt 40 trở đi, đếm cả lượt của hai bên.', xet: t => t.vong >= HOT },
   voi:   { manh: 0.96, hpm: 2.75, do: 'Tuổi cao thì miệng nhỏ dần, cho ai một chút, tiếc thân nửa ngày.', goi: 'Nó keo lắm. Thắng một trận mà cả đội không tung chiêu cuối lần nào.', xet: t => !t.cuoi },
   tivi:  { manh: 1.2, hpm: 3.15, do: 'Không chân mà kể chuyện xa, hễ mà nhiễu hạt, vỗ ra vài lần.', goi: 'Nó hay đứng hình. Trong một trận thắng, làm địch mất lượt vì Tê ít nhất 2 lần.', xet: t => t.te >= 2 },
-  phoi:  { manh: 1.07, hpm: 2.9, do: 'Có tay mà chẳng có người, gió lên thì múa, gió ngồi thì treo.', goi: 'Nó thích nhanh gọn. Thắng một trận trong 3 vòng đầu.', xet: t => t.vong <= 3 },
+  phoi:  { manh: 1.07, hpm: 3.05, do: 'Có tay mà chẳng có người, gió lên thì múa, gió ngồi thì treo.', goi: 'Nó thích nhanh gọn. Thắng một trận trước lượt thứ 18, đếm cả lượt của hai bên.', xet: t => t.vong < 18 },
 };
 
-/* Đảo đêm: mỗi ải có một luật riêng, cấp đội bị ép về tran. foe: [thú, nhánh, hệ số máu]. vong: mốc của ấn thứ ba */
+/* Đảo đêm: mỗi ải có một luật riêng, cấp đội bị ép về tran. foe: [thú, nhánh, hệ số máu]. vong: thắng trong chừng này lượt đi của cả hai bên thì được ấn thứ ba */
 const DEM = [
   { luat: { ten: 'Hụt hơi', ap: 'ca2', mo: 'Cả hai bên chỉ nhận một nửa lượng nộ', it: 0.5, ic: 'no' }, day: 1.11, lv: 9, foe: [['mocau', 1], ['dieu', 1], ['loa', 2]] },
   { luat: { ten: 'Đất khát', ap: 'ca2', mo: 'Không con nào ở cả hai bên hồi máu được', hoi: 0, ic: 'tim' }, day: 1.08, lv: 10, foe: [['cualo', 1], ['co', 1], ['thoiloi', 2]] },
-  { luat: { ten: 'Cổng khoá', ap: 'dich', mo: 'Đầu mỗi vòng, lần lượt một con phe địch nhận Chắn đòn', khoa: 1, ic: 'khoa' }, day: 1.07, lv: 10, foe: [['nghe', 1], ['coi', 2], ['chuoi', 1]] },
-  { luat: { ten: 'Nước dâng', ap: 'ca2', mo: 'Đầu mỗi vòng, mọi con ở cả hai bên bị Ướt 2 lượt, trúng đòn Điện đau thêm 30%', uot: 1, ic: 'nuoc' }, lv: 11, foe: [['vere', 1], ['coc', 2, 1.3], ['thung', 1]] },
+  { luat: { ten: 'Cổng khoá', ap: 'dich', mo: 'Vào trận và cứ sau 6 lượt đi, lần lượt một con phe địch nhận Chắn đòn', khoa: 1, ic: 'khoa' }, day: 1.07, lv: 10, foe: [['nghe', 1], ['coi', 2], ['chuoi', 1]] },
+  { luat: { ten: 'Nước dâng', ap: 'ca2', mo: 'Đầu lượt của mình, mỗi con ở cả hai bên bị Ướt 2 lượt, trúng đòn Điện đau thêm 30%', uot: 1, ic: 'nuoc' }, lv: 11, foe: [['vere', 1], ['coc', 2, 1.3], ['thung', 1]] },
   { luat: { ten: 'Lún chân', ap: 'ca2', mo: 'Con nào ở cả hai bên dùng kỹ năng 2, 3 hoặc chiêu cuối xong thì chính nó bị Chậm 2 lượt', lun: 1, ic: 'requan' }, day: 0.9, lv: 13, foe: [['ngheo', 2], ['coi', 1], ['heo', 2]] },
   { luat: { ten: 'Trăng tròn', ap: 'ca2', mo: 'Cả hai bên: kỹ năng dùng Phép đau thêm 35%, kỹ năng dùng Công yếu đi 35%', k: 'p', ic: 'phep' }, day: 0.81, lv: 14, foe: [['trau', 1], ['muc', 1], ['culi', 2]] },
   { luat: { ten: 'Đêm hội', ap: 'ca2', mo: 'Cả hai bên: kỹ năng ô 1 chỉ còn 35% sát thương', nau: 0.35, ic: 'net' }, day: 1.14, lv: 14, foe: [['nghe', 2], ['den', 2], ['lac', 1]] },
-  { luat: { ten: 'Gió ngược', ap: 'ca2', mo: 'Cả hai bên: con Tốc thấp hơn đi trước', nguoc: 1, ic: 'gio' }, day: 0.79, lv: 15, foe: [['rua', 1], ['ngheo', 1, 1.12], ['chung', 1]] },
+  { luat: { ten: 'Gió ngược', ap: 'ca2', mo: 'Cả hai bên: con Tốc thấp hơn đi trước và đi nhiều lượt hơn', nguoc: 1, ic: 'gio' }, day: 0.79, lv: 15, foe: [['rua', 1], ['ngheo', 1, 1.12], ['chung', 1]] },
   { luat: { ten: 'Trăng khuyết', ap: 'ca2', mo: 'Cả hai bên: kỹ năng dùng Công đau thêm 35%, kỹ năng dùng Phép yếu đi 35%', k: 'c', ic: 'cong' }, day: 0.88, lv: 18, foe: [['de', 2], ['chung', 2], ['co', 1]] },
-  { luat: { ten: 'Cháy rừng', ap: 'loc', apT: 'Mọi con không thuộc hệ Lửa hay Nước, cả hai bên', mo: 'Đầu mỗi vòng, mọi con ở cả hai bên không thuộc hệ Lửa hay Nước bị Bỏng 1 lượt', chay: 1, ic: 'lua' }, day: 0.95, lv: 19, foe: [['culi', 1], ['den', 1], ['nieu', 2]] },
+  { luat: { ten: 'Cháy rừng', ap: 'loc', apT: 'Mọi con không thuộc hệ Lửa hay Nước, cả hai bên', mo: 'Đầu lượt của mình, con nào không thuộc hệ Lửa hay Nước ở cả hai bên bị Bỏng 1 lượt', chay: 1, ic: 'lua' }, day: 0.95, lv: 19, foe: [['culi', 1], ['den', 1], ['nieu', 2]] },
   { luat: { ten: 'Mây dày', ap: 'ca2', mo: 'Cả hai bên: kỹ năng 2 và 3 phải chờ thêm 2 lượt', cham: 2, ic: 'la' }, day: 0.97, lv: 19, foe: [['lac', 2], ['dieu', 2], ['mocau', 1]] },
-  { luat: { ten: 'Sét tìm người', ap: 'ca2', mo: 'Đầu mỗi vòng, con nhiều máu nhất của mỗi bên mất 14% máu tối đa', set: 14, ic: 'dien' }, day: 0.97, lv: 20, foe: [['loa', 1], ['coc', 1, 1.25], ['vere', 2]] },
+  { luat: { ten: 'Sét tìm người', ap: 'ca2', mo: 'Vào trận và cứ sau 6 lượt đi, con nhiều máu nhất của mỗi bên mất 14% máu tối đa', set: 14, ic: 'dien' }, day: 0.97, lv: 20, foe: [['loa', 1], ['coc', 1, 1.25], ['vere', 2]] },
 ];
 const MEO_DEM = [
   'Nộ lên rất chậm nên hãy chọn thú có kỹ năng 2 và 3 mạnh. Địch có hai con Gió, đem hệ Điện khắc chế sẽ rất lợi.',
@@ -80,5 +80,5 @@ const MEO_DEM = [
   'Kỹ năng 2 và 3 hồi lâu nên kỹ năng mở đầu và chiêu cuối gánh sát thương. Địch toàn Gió, hệ Điện rất dễ thắng.',
   'Sét luôn đánh con nhiều máu nhất, hãy bọc khiên sớm cho nó. Địch toàn Điện nên hệ Đất vừa cứng vừa đánh thấm.',
 ];
-DEM.forEach((d, i) => { d.meo = MEO_DEM[i]; d.vong = STAGES[i].boss ? 7 : 5; d.tran = d.lv + 1; [d.dq, d.dc, d.dlv] = [[1, 2, 4], [2, 3, 6], [2, 6, 9]][STAGES[i].a]; }); // dq, dc: bậc và cấp đồ địch đeo; dlv: trần cấp đồ của mình
+DEM.forEach((d, i) => { d.meo = MEO_DEM[i]; d.vong = STAGES[i].boss ? 32 : 25; d.tran = d.lv + 1; [d.dq, d.dc, d.dlv] = [[1, 2, 4], [2, 3, 6], [2, 6, 9]][STAGES[i].a]; }); // dq, dc: bậc và cấp đồ địch đeo; dlv: trần cấp đồ của mình
 const AN = ['Thắng trận', 'Không con nào gục', 'Thắng nhanh'];
