@@ -137,5 +137,5 @@ LUAT_AI.forEach((l, i) => { Object.assign(STAGES[i], { luat: Object.assign({ mo:
 TOT_DEM.forEach((l, i) => { const cu = DEM[i].luat.ten; Object.assign(DEM[i].luat, l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });
 THEM_DA.forEach((l, i) => { const cu = LUAT[i].ten; Object.assign(LUAT[i], l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });
 // hệ số máu địch bù cho mặt luật mới, để tỉ lệ thắng từng ải gần như trước khi có luật (đo bằng máy đánh thử)
-[1, .97, 1.04, 1.02, 1.04, 1, 1.02, .95, .97, .97, 1, 1.02].forEach((x, i) => { STAGES[i].day = x; });
-[.92, 1.04, .93, 1.05, 1.02, 1, 1.03, 1, 1, 1.03, 1, .88].forEach((x, i) => { DEM[i].day = Math.round((DEM[i].day || 1) * x * 1000) / 1000; });
+[0.95, 1.09, 0.96, 1.02, 0.97, 1.07, 1.14, 1.03, 1.13, 1.2, 1, 0.99].forEach((x, i) => { STAGES[i].day = x; });
+[0.955, 0.815, 1.103, 0.96, 1.0, 1.037, 1.009, 1.038, 1.0, 0.937, 0.948, 0.855].forEach((x, i) => { DEM[i].day = Math.round((DEM[i].day || 1) * x * 1000) / 1000; });

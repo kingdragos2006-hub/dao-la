@@ -668,6 +668,30 @@ function thuCard(x, y, w, h, u, o = {}) {
     if (o.no != null) { const ny = by + bh + 1.5, nh = w * .062, pn = clamp(o.no / (o.noMax || 100), 0, 1); rr(bx, ny, bw, nh, nh / 2, INK); if (pn > 0) rr(bx + 1.5, ny + 1.5, Math.max(nh - 3, (bw - 3) * pn), nh - 3, nh / 2, pn >= 1 ? '#ffd84a' : '#e07b2f'); }
   }
   if (o.fx) { const ks = Object.keys(o.fx).filter(k => FX[k]), z = w * .19; ks.slice(0, 3).forEach((k, i) => { const fx = x + 3 + i * (z + 1), fy = y + h * .7 - z - 6; rr(fx, fy, z, z, z * .3, FX[k].xau ? '#7e2b33' : '#2d6b4f', '#fff', 1.8); ico(G, FXI[k], fx + z * .09, fy + z * .09, z * .82); }); const so = Math.max(chuMin(12), z * .5); if (ks.length > 3) { const fx = x + 3 + 3 * (z + 1), fy = y + h * .7 - z - 6; rr(fx, fy, z, z, z * .3, INK, '#fff', 1.8); tx('+' + (ks.length - 3), fx + z / 2, fy + z / 2, Math.max(chuMin(12), z * .52), '#fff', { al: 'center' }); } ks.slice(0, 3).forEach((k, i) => { if (o.fx[k] > 0 && o.fx[k] < 9) tx(o.fx[k], x + 3 + i * (z + 1) + z - so * .28, y + h * .7 - 6 - so * .2, so, '#fff', { al: 'center', out: INK, ow: 3 }); }); }
+  if (o.max && (o.dang === 2 || o.bay || o.dau)) {
+    const nho = chuMin(12), rW = w * .056;
+    let ly = y0 + (u.lv ? 24 : m + 2);
+    if (o.dang === 2) {
+      rr(x + m, y0 + wy, w - m * 2, wh, rW, null, '#ff9c38', 2.8);
+      const dw = tw_('D2', nho) + 10, dh = nho + 6;
+      rr(x + m + 2, ly, dw, dh, dh / 2, '#5e2b78', '#ffd84a', 1.8);
+      tx('D2', x + m + 2 + dw / 2, ly + dh / 2, nho, '#ffe9a3', { al: 'center' });
+      ly += dh + 3;
+    }
+    const dauE = o.dau ? Object.entries(o.dau).find(([, n]) => n > 0) : null;
+    if (dauE) {
+      const st = '{sao}' + dauE[1], dw = bhW(st, nho) + 10, dh = nho + 6;
+      rr(x + m + 2, ly, dw, dh, dh / 2, '#3b2710', dauE[1] >= 5 ? '#ffe58a' : GOLD, 1.8);
+      bh(st, x + m + 2 + dw / 2, ly + dh / 2, nho, '#ffe9a3', { al: 'center', goi: 0 });
+    }
+    if (o.bay) {
+      G.save(); G.setLineDash([5, 4]); rr(x + m + 2, y0 + wy + 2, w - m * 2 - 4, wh - 4, rW * .88, null, u.side ? '#ff8b78' : '#ffd84a', 2.2); G.restore();
+      const bTxt = u.side ? 'Bẫy?' : 'Bẫy:' + ({ bi_danh: 'Đánh', dich_hoi: 'Hồi', dich_cuoi: 'Cuối' }[o.bay.khi] || '1');
+      const bw = Math.min(w - m * 2 - 4, tw_(bTxt, nho) + 10), bh1 = nho + 6, bx1 = x + w - m - 2 - bw, by1 = y0 + wy + w * .23;
+      rr(bx1, by1, bw, bh1, bh1 / 2, u.side ? '#6b2330' : '#4e2668', u.side ? '#ff9a6b' : '#ffd84a', 1.8);
+      tx(bTxt, bx1 + bw / 2, by1 + bh1 / 2, nho, '#ffe9a3', { al: 'center', max: bw - 6 });
+    }
+  }
   if (o.dark) { rr(x - 2, y - 2, w + 4, h + 4, w * .1, `rgba(16,24,30,${o.dark})`); }
   if (o.flash) { G.globalAlpha = o.flash; rr(x, y, w, h, w * .085, '#fff'); G.globalAlpha = 1; }
 }
@@ -680,8 +704,8 @@ function oKN(x, y, z, k, el, o = {}) {
   G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, z * .16); G.clip(); G.fillStyle = E.c; G.globalAlpha = .3; for (let i = -1; i < 5; i++) { G.beginPath(); G.moveTo(x + i * z * .34, y); G.lineTo(x + i * z * .34 + z * .17, y); G.lineTo(x + i * z * .34 - z * .4 + z * .17, y + z); G.lineTo(x + i * z * .34 - z * .4, y + z); G.fill(); } G.globalAlpha = o.toi ? .45 : 1; ico(G, k, x + z * .06, y + z * .06, z * .88); G.restore();
 }
 // loại kỹ năng chính: mảng [nhãn, màu nền, màu chữ], tối đa 3 nhãn ngắn rõ
-function loaiKN(k) {
-  const d = KN[k]; if (!d) return [];
+function loaiKN(k, dang = 1) {
+  const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k]; if (!d) return [];
   const L = [], gay = d.gay || [], cho = d.cho || [], tu = d.tu || [];
   if (d.suc) L.push(['Sát thương', '#c43d2b', '#fff']);
   if (gay.some(g => g[0] === 'te' || g[0] === 'ngu' || g[0] === 'nghen') || d.day) L.push(['Khống chế', '#6a3d9a', '#fff']);
@@ -694,13 +718,16 @@ function loaiKN(k) {
   const tangSuc = !hoTro && (tu.some(c => c[0] === 'hang' || c[0] === 'nhanh') || d.noM && !d.suc);
   if (hoTro) L.push(['Hỗ trợ', '#b8730c', '#fff']);
   else if (tangSuc) L.push(['Tăng sức', '#b8730c', '#fff']);
+  if (d.bay) L.push(['Gài bẫy', '#6a3d9a', '#fff']);
+  if (d.dang) L.push(['Đổi dáng', '#36688a', '#fff']);
   return L.slice(0, 3);
 }
 // ô kỹ năng gọn trong trận: icon to rõ + dải tên chiêu ở mép dưới (chiêu cuối đủ nộ vẫn đọc rõ tên). o: w, sel, soi, cho, so, khoa, no, noMax, mui, nghen
 function theIcon(x, y, z, k, el, i, o = {}) {
-  const d = KN[k], on = !o.cho, nho = chuMin(12), w = o.w || z, r = Math.min(z, w) * .2, th = 19, ih = z - th;
+  const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], on = !o.cho, nho = chuMin(12), w = o.w || z, r = Math.min(z, w) * .2, th = 19, ih = z - th;
   const E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el];
   if (o.sel || o.soi) { glowBox(x, y, w, z, o.soi ? '#fff3c4' : GOLD, o.soi ? .95 : 1); rr(x - 3.5, y - 3.5, w + 7, z + 7, r + 3, null, o.soi ? '#fff3c4' : GOLD, 4); }
+  else if (o.dk && on) { const pD = calm() ? .85 : .6 + .35 * Math.sin(now * .007); glowBox(x, y, w, z, '#7ef2c8', pD); rr(x - 2.8, y - 2.8, w + 5.6, z + 5.6, r + 2.5, null, '#7ef2c8', 3.2); }
   rr(x + 2, y + 4, w, z, r, 'rgba(8,16,22,.48)');
   rr(x, y, w, z, r, !on ? '#5b6a6d' : E.l, d.ult ? GOLD : INK, d.ult ? 3.5 : 2.5);
   G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, z - 4, Math.max(2, r - 2)); G.clip();
@@ -733,19 +760,49 @@ function theIcon(x, y, z, k, el, i, o = {}) {
   if (!on) {
     if (o.so) { tx(o.so, cx, cy + 1, Math.max(nho + 4, ih * .52), '#fff', { f: 'd', al: 'center', out: INK, ow: 5 }); }
     else if (o.khoa) { ico(G, 'khoa', cx - ih * .24, cy - ih * .44, ih * .48); bh('{cap}' + o.khoa, cx, cy + ih * .28, Math.max(nho, ih * .26), '#ffe9a3', { al: 'center', out: INK, ow: 3.5, goi: 0 }); }
+    else if (o.suat && o.suat.co <= 0) { tx(o.suat.nap - o.suat.dem, cx, cy + 1, Math.max(nho + 3, ih * .46), '#cfe6ec', { f: 'd', al: 'center', out: INK, ow: 5 }); }
     else if (d.ult && o.noMax) { tx(Math.floor(o.no || 0) + '/' + o.noMax, cx, cy + 1, Math.max(nho, ih * .28), '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 4, max: w - 8 }); }
+    else if (d.gia && d.gia.no) { tx(Math.floor(o.no || 0) + '/' + d.gia.no, cx, cy + 1, Math.max(nho, ih * .28), '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 4, max: w - 8 }); }
   }
   if (o.nghen) { const s = clamp(ih * .44, 20, 26); rr(x + w - s - 2, y + 2, s, s, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - s, y + 4, s - 4); }
   else if (o.mui) { G.save(); G.translate(x + w - 9, y + 8); G.scale(.86, .86); muiKhac(0, 0, o.mui); G.restore(); }
+  let byL = y + 3;
+  if (d.gia && (d.gia.mau || d.gia.no)) {
+    const isM = !!d.gia.mau, txt = isM ? d.gia.mau + '%' : '' + d.gia.no, pw = 14 + tw_(txt, nho) + 6, ph = nho + 5;
+    rr(x + 3, byL, pw, ph, ph / 2, isM ? '#7e2228' : '#5c370c', isM ? '#ff8a8a' : '#ffd84a', 1.6);
+    const gx = x + 10, gy = byL + ph / 2;
+    G.save();
+    if (isM) { G.beginPath(); G.moveTo(gx, gy - 5); G.bezierCurveTo(gx + 4, gy - .5, gx + 4, gy + 4.5, gx, gy + 5); G.bezierCurveTo(gx - 4, gy + 4.5, gx - 4, gy - .5, gx, gy - 5); G.fillStyle = '#ff5c5c'; G.fill(); }
+    else { G.beginPath(); G.moveTo(gx + 1.5, gy - 5.5); G.lineTo(gx - 3.2, gy + .4); G.lineTo(gx + .2, gy + .4); G.lineTo(gx - 1.5, gy + 5.5); G.lineTo(gx + 3.2, gy - .4); G.lineTo(gx - .2, gy - .4); G.closePath(); G.fillStyle = '#ffd84a'; G.fill(); }
+    G.restore();
+    tx(txt, x + 16, gy, nho, isM ? '#fff' : '#ffe9a3');
+    byL += ph + 2;
+  }
+  if (o.dau != null && (d.tich || d.xa)) {
+    const txt = '' + o.dau, pw = 14 + tw_(txt, nho) + 6, ph = nho + 5;
+    rr(x + 3, byL, pw, ph, ph / 2, o.dau > 0 ? '#4a310e' : 'rgba(18,28,34,.8)', o.dau >= 5 ? '#ffe58a' : o.dau > 0 ? GOLD : '#8ea0a6', 1.6);
+    const gx = x + 10, gy = byL + ph / 2;
+    G.save(); G.beginPath(); G.moveTo(gx, gy - 4.5); G.lineTo(gx + 4, gy); G.lineTo(gx, gy + 4.5); G.lineTo(gx - 4, gy); G.closePath(); G.fillStyle = o.dau > 0 ? '#ffd84a' : '#8ea0a6'; G.fill(); G.restore();
+    tx(txt, x + 16, gy, nho, o.dau > 0 ? '#ffe9a3' : '#cfd8dc');
+  }
+  if (o.suat && o.suat.max > 0) {
+    const n = o.suat.max, sp1 = 11, sx0 = x + w / 2 - (n - 1) * sp1 / 2, sy = y + ih - 7;
+    for (let j = 0; j < n; j++) {
+      G.beginPath(); G.arc(sx0 + j * sp1, sy, 4, 0, 7);
+      G.fillStyle = j < o.suat.co ? '#8cf29a' : 'rgba(18,26,32,.82)'; G.fill();
+      G.lineWidth = 1.6; G.strokeStyle = j < o.suat.co ? INK : '#b6c6cc'; G.stroke();
+    }
+  }
+  if (o.dang === 2 && KN[k] && KN[k].dang2) { G.fillStyle = '#ff9c38'; G.fillRect(x + 3, y + ih - 1, w - 6, 2); }
 }
 // cỡ chữ không bao giờ hiện dưới 12 thật trên máy: màn thấp bị thu nhỏ (U < 1) thì bù lại
 const chuMin = n => Math.max(n, 12.05 / Math.min(1, U));
 /* Xếp thẻ kỹ năng: tên chạy ngang trên cùng, tranh bên trái, các ý bằng biểu tượng bên phải (bhKN). Thử chữ to với tranh to trước, chật thì thu dần, rồi mới dồn hai ý một dòng. Không bỏ con số nào.
    Trả về { z cỡ tranh, fs, lh, th cao phần tên, ds các dòng, ok: không phải ép } */
 const theNho = new Map();
-function xepThe(k, w, h) {
-  const key = [k, Math.round(w), Math.round(h), Math.round(chuMin(12) * 10), Math.round(tw_('Khiên', 20, 'x') * 9)].join(); let v = theNho.get(key); if (v) return v;
-  const L = bhKN(k), th = h < 62 ? 21 : 24, cho = h - th - 7, z0 = Math.min(cho, w * .36, 78), nho = chuMin(12);
+function xepThe(k, w, h, dang = 1) {
+  const key = [k, dang, Math.round(w), Math.round(h), Math.round(chuMin(12) * 10), Math.round(tw_('Khiên', 20, 'x') * 9)].join(); let v = theNho.get(key); if (v) return v;
+  const L = bhKN(k, dang), th = h < 62 ? 21 : 24, cho = h - th - 7, z0 = Math.min(cho, w * .36, 78), nho = chuMin(12);
   tim: for (const fs of [15, 14, 13, nho]) { if (fs < nho) continue; for (const q of [1, .84, .68]) { const z = Math.max(Math.min(z0, 30), z0 * q), W1 = w - z - 22; for (const ds of [L, bhDong(L.join('  '), W1, fs)]) if (ds.length * fs * 1.36 <= cho + 1 && ds.every(d => bhW(d, fs) <= W1)) { v = { z, fs, ds, ok: 1 }; break tim; } } }
   if (!v) { const z = Math.min(z0, 32); v = { z, fs: nho, ds: bhDong(L.join('  '), w - z - 20, nho), ok: 0 }; }
   v.th = th; v.lh = Math.min(v.fs * 1.55, cho / v.ds.length); if (theNho.size > 400) theNho.clear(); theNho.set(key, v); return v;
@@ -754,7 +811,7 @@ function xepThe(k, w, h) {
 const theCao = (ks, w, a = 56, b = 84) => { let h = a; while (h < b && ks.some(k => !xepThe(k, w, h).ok)) h += 2; return h; };
 /* Thẻ kỹ năng nằm ngang. o: sel, cho (chưa dùng được), so (số lượt chờ), no / noMax (thanh nộ của chiêu cuối), khoa (cấp mở) */
 function theKN(x, y, w, h, k, el, i, o = {}) {
-  const d = KN[k], E = d.n ? { c: '#7b6a5c', d: '#4d4038' } : EL[el], on = !o.cho, { z, fs, lh, th, ds } = xepThe(k, w, h), nho = chuMin(12);
+  const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], E = d.n ? { c: '#7b6a5c', d: '#4d4038' } : EL[el], on = !o.cho, { z, fs, lh, th, ds } = xepThe(k, w, h, o.dang), nho = chuMin(12);
   if (o.sel) { glowBox(x, y, w, h, GOLD); rr(x - 3, y - 3, w + 6, h + 6, 15, null, GOLD, 4); }
   rr(x + 2, y + 4, w, h, 12, 'rgba(12,20,24,.4)'); rr(x, y, w, h, 12, on ? PAPER : '#b9b2a2', d.ult && on ? GOLD : INK, d.ult && on ? 4 : 3);
   if (d.ult && o.noMax) { const p = clamp(o.no / o.noMax, 0, 1); G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, h - 4, 10); G.clip(); G.fillStyle = on ? '#ffe9a3' : 'rgba(240,180,46,.55)'; G.fillRect(x, y + h * (1 - p), w, h * p); G.restore(); }
@@ -771,7 +828,7 @@ function theKN(x, y, w, h, k, el, i, o = {}) {
 const TU_MAU = (() => { const m = {}; for (const k in FX) FX[k].ten.split(' ').forEach((t, i, a) => { (m[t] = m[t] || []).push([a, i, FX[k].xau ? '#b0331f' : '#2d6b4f', k]); }); return m; })();
 // màu của từng chữ: con số và tên hiệu ứng. Đầu câu chữ nào cũng viết hoa, nên "Hồi", "Chậm" ở đó chỉ là tên hiệu ứng khi chính kỹ năng này có nó (co: các hiệu ứng nó có, không đưa thì cứ tô)
 function toMau(ws, co) { const c = ws.map(w => /^[(+−]?\d+([.,]\d+)?%?[),.]*$/.test(w) ? '#8a5200' : null), s = ws.map(w => w.replace(/[(),.:!?“”]/g, '')); for (let i = 0; i < ws.length; i++) for (const [a, j, mau, k] of TU_MAU[s[i]] || []) if (!j && a.every((t, n) => s[i + n] === t) && !(co && (!i || /[.!?”]$/.test(ws[i - 1])) && !co.includes(k))) { a.forEach((_, n) => { c[i + n] = mau; }); break; } return c; }
-const fxCo = k => KN[k] ? [...KN[k].gay || [], ...KN[k].cho || [], ...KN[k].tu || [], KN[k].neu || []].map(l => l[0]) : Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten));
+const fxCo = k => { const d = KN[k]; if (!d) return NET[k] ? Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten)) : []; const ps = [d, d.dang2, d.sau && d.sau[1], d.khi && d.khi[1], d.bay && d.bay.lam].filter(Boolean); return [...ps.flatMap(p => [...p.gay || [], ...p.cho || [], ...p.tu || [], p.neu || [], p.xa_luot || []]).map(l => l[0]).filter(Boolean)]; };
 // một câu của nhanKN() thành dòng biểu tượng: [dòng, màu nền], hoặc null khi nói ra cũng như không
 // khung nhỏ ghi rõ bị khắc, kháng, vô hiệu hệ nào (hiển thị bên trong bảng thuộc tính khi nhấn vào ô hệ)
 function veKhacThu(idZ, x, y, w, el, el2, o = {}) {
@@ -799,7 +856,18 @@ function veKhacThu(idZ, x, y, w, el, el2, o = {}) {
 }
 function nhanBH(t) {
   let m; if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}', EL[e].l] : [t, '#e4d3ab']; } if (t === 'Không tính hệ') return ['{vohe}', '#e4d3ab']; if (t === 'Lượt nào cũng dùng được') return null;
-  if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['{luot}' + m[1], '#e4d3ab']; if (m = /^Cần (\d+) nộ$/.exec(t)) return ['{no}' + m[1], '#f3cf9a']; if (m = /\+(\d+) nộ$/.exec(t)) return ['{no}+' + m[1], '#f3cf9a']; if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['{khoa}{cap}' + m[1], '#d9cdb8']; if (/^Bị động/.test(t)) return ['{net}', '#e4d3ab']; return [t, '#e4d3ab'];
+  if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['{luot}' + m[1], '#e4d3ab']; if (m = /^Cần (\d+) nộ$/.exec(t)) return ['{no}' + m[1], '#f3cf9a']; if (m = /\+(\d+) nộ$/.exec(t)) return ['{no}+' + m[1], '#f3cf9a']; if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['{khoa}{cap}' + m[1], '#d9cdb8']; if (/^Bị động/.test(t)) return ['{net}', '#e4d3ab'];
+  if (m = /^Có (\d+) suất, nạp (\d+) lượt$/.exec(t)) return ['{luot}' + m[1] + ' suất/' + m[2] + 'L', '#e4d3ab'];
+  if (m = /^Trả (\d+)% máu$/.exec(t)) return ['{mau}−' + m[1] + '%', '#f6d5cd'];
+  if (m = /^Tốn (\d+) nộ$/.exec(t)) return ['{no}−' + m[1], '#f3cf9a'];
+  if (t === 'Đổi dáng') return ['{doi}Đổi dáng', '#d9e8f2'];
+  if (m = /^Gài bẫy (\d+) lượt$/.exec(t)) return ['{khien}Bẫy ' + m[1] + 'L', '#e8dcf2'];
+  if (m = /^Tích (\d+) dấu$/.exec(t)) return ['{sao}+' + m[1] + ' dấu', '#f5e4bc'];
+  if (t === 'Xả dấu') return ['{sao}Xả dấu', '#f5e4bc'];
+  if (t === 'Nối chuỗi') return ['{sang}Nối chuỗi', '#dcefd4'];
+  if (t === 'Có điều kiện') return ['{thi}Điều kiện', '#dcefd4'];
+  if (m = /^Rút (\d+) lượt chờ$/.exec(t)) return ['{luot}−' + m[1], '#d9ece8'];
+  return [t, '#e4d3ab'];
 }
 /* Hàng nhãn nhỏ, chật thì tự xuống dòng. ds: các câu của nhanKN(), hoặc [chữ, màu nền, biểu tượng]. Giữ tay lên nhãn thì đọc được cả câu. ve = 0: chỉ đo. Trả về chiều cao đã dùng */
 function hangNhan(x, y, w, ds, ve = 1) {
@@ -822,7 +890,7 @@ function doanKN(x, y, w, s, size = 14, o = {}) {
 }
 /* Nhãn rồi tới đoạn văn của một kỹ năng. i: ô thứ mấy, u: con đang xem { atk, mag, nt } để tính ra điểm. ve = 0: chỉ đo. Trả về chiều cao đã dùng.
    (dongKN và moTa trong skills.js là lối liệt kê cũ, giờ chỉ còn NOI_VAN dùng để vá kỹ năng chưa có lời kể) */
-function bangKN(x, y, w, k, el, i, u, size = 13.5, ve = 1) { const h = hangNhan(x, y, w, nhanKN(k, el, i, u && u.nt), ve) + 7; return h + doanKN(x, y + h, w, vanKN(k, u), Math.max(13, size), { co: fxCo(k), ve }); }
+function bangKN(x, y, w, k, el, i, u, size = 13.5, ve = 1) { const h = hangNhan(x, y, w, nhanKN(k, el, i, u && u.nt, u && u.dang), ve) + 7; return h + doanKN(x, y + h, w, vanKN(k, u), Math.max(13, size), { co: fxCo(k), ve }); }
 /* Hộp chữ cao tối đa h, ruột cao cao. Vừa thì vẽ thẳng. Dài thì cuộn được, mép dưới mờ dần; có mo thì thêm nhãn "Đọc hết", chạm là gọi mo(). o: nen (màu giấy phía sau), lh (cao một dòng, để cắt đúng khe giữa hai dòng), dau (phần đứng trên dòng đầu, như hàng nhãn). Trả về chiều cao đã dùng */
 const caoHop = (h, cao, lh, dau = 0) => cao <= h + 2 ? cao : lh ? dau + Math.max(1, Math.floor((h + 2 - dau) / lh)) * lh : h;
 function hopChu(id, sc, x, y, w, h, cao, ve, mo, o = {}) {
@@ -833,7 +901,7 @@ function hopChu(id, sc, x, y, w, h, cao, ve, mo, o = {}) {
 // đoạn văn bị động nằm trong khung cao tối đa h: hiện không hết thì chạm vào là mở tờ đọc đủ. Dòng không dài quá 75 chữ cái dù khung rộng
 function hopNet(id, sc, x, y, w, h, thu, evo, o = {}) { const n = netK(thu, evo), s = vanNet(n), z = o.z || 13, O = { co: fxCo(n), col: o.col || '#4b3a3c' }; w = Math.min(w, chuMin(z) * 40); return hopChu(id, sc, x, y, w, h, doanKN(x, y, w, s, z, { co: O.co, ve: 0 }), () => doanKN(x, y, w, s, z, O), () => moNet(thu, evo), { nen: o.nen, lh: chuMin(z) * 1.45 }); }
 // như bangKN mà nằm trong khung cao tối đa h
-const hopKN = (id, sc, x, y, w, h, k, el, i, u, size = 13.5, nen) => hopChu(id, sc, x, y, w, h, bangKN(x, y, w, k, el, i, u, size, 0), () => bangKN(x, y, w, k, el, i, u, size), () => moKN(k, el, i, u), { nen, lh: chuMin(Math.max(13, size)) * 1.45, dau: hangNhan(x, y, w, nhanKN(k, el, i, u && u.nt), 0) + 7 });
+const hopKN = (id, sc, x, y, w, h, k, el, i, u, size = 13.5, nen) => hopChu(id, sc, x, y, w, h, bangKN(x, y, w, k, el, i, u, size, 0), () => bangKN(x, y, w, k, el, i, u, size), () => moKN(k, el, i, u), { nen, lh: chuMin(Math.max(13, size)) * 1.45, dau: hangNhan(x, y, w, nhanKN(k, el, i, u && u.nt, u && u.dang), 0) + 7 });
 // tờ đọc một kỹ năng: dòng dài chừng 65 chữ cái cho dễ đọc, cao theo chữ, quá màn thì cuộn
 function moKN(k, el, i, u) {
   const sc = { y: 0 }, z = 14.5, wd = w => w - 122, cao = w => bangKN(0, 0, wd(w), k, el, i, u, z, 0); say(LOI.doc(k, u, i, el));

@@ -139,16 +139,93 @@ function ghepGear(S, g, them, rnd) { const c = ghepGia(g); if (g.q >= 4 || them.
 const wornBy = (S, gid) => Object.keys(S.own).find(id => Object.values(S.own[id].g || {}).includes(gid));
 function equip(S, id, g) { const w = wornBy(S, g.id); if (w) delete S.own[w].g[g.o]; S.own[id].g[g.o] = g.id; }
 function gearScore(id, g) { const s = SPECIES[id].st; return gearLines(g).reduce((a, [k, v]) => a + v * { cong: 1.35, mau: 1.1, thu: 0.75, toc: s[5] > 50 * DIEM_ST / 340 ? 0.8 : 0.6, chi: 0.6 }[k], 0); }
-// đeo món tốt nhất còn trống cho cả đội
-function autoEquip(S) {
-  let n = 0;
-  for (const id of S.team) for (const o of Object.keys(SLOT)) {
-    const cur = S.bag.find(g => g.id === S.own[id].g[o]);
-    const c = S.bag.filter(g => g.o === o && (!wornBy(S, g.id) || !S.team.includes(wornBy(S, g.id)))).sort((a, b) => gearScore(id, b) - gearScore(id, a))[0];
-    if (c && (!cur || gearScore(id, c) > gearScore(id, cur) + 0.01)) { equip(S, id, c); n++; }
+const lucThuDo = (S, id, gs) => { const o = S.own[id]; return o ? lucChien({ id, lv: o.lv, evo: o.evo, gears: gs }, sucCua(S, id).them, suuTong(S)) : 0; };
+// chọn bộ 3 món tốt nhất cho một con từ kho avail, chấm cả bộ bằng lucChien() (tính đủ thưởng bộ)
+function totBo(S, id, avail, cur) {
+  const o0 = S.own[id], th = sucCua(S, id).them, suu = suuTong(S), ks = Object.keys(SLOT);
+  const cands = ks.map((o, k) => {
+    const byBo = {};
+    for (const g of avail) {
+      if (g.o !== o) continue;
+      const sc = lucChien({ id, lv: o0.lv, evo: o0.evo, gears: [g] }, th, suu), p = byBo[g.bo];
+      if (!p || sc > p.sc || (sc === p.sc && (g.q > p.g.q || (g.q === p.g.q && g.lv > p.g.lv)))) byBo[g.bo] = { g, sc };
+    }
+    const l = Object.values(byBo).map(x => x.g);
+    if (cur[k] && avail.includes(cur[k]) && !l.includes(cur[k])) l.push(cur[k]);
+    return l.length ? l : [null];
+  });
+  let best = cur.map(g => g && avail.includes(g) ? g : null);
+  let bestLc = lucChien({ id, lv: o0.lv, evo: o0.evo, gears: best }, th, suu);
+  let bestSame = best.filter((g, k) => g === cur[k]).length;
+  for (const g0 of cands[0]) for (const g1 of cands[1]) for (const g2 of cands[2]) {
+    const gs = [g0, g1, g2], lc = lucChien({ id, lv: o0.lv, evo: o0.evo, gears: gs }, th, suu);
+    const same = (g0 === cur[0] ? 1 : 0) + (g1 === cur[1] ? 1 : 0) + (g2 === cur[2] ? 1 : 0);
+    if (lc > bestLc || (lc === bestLc && same > bestSame)) { best = gs; bestLc = lc; bestSame = same; }
   }
-  return n;
+  return { gs: best, lc: bestLc };
 }
+// tính phương án đeo đồ tốt nhất cho đội mà không đổi bản lưu; chỉ đổi khi tổng lực đội cao hơn
+function autoEquipPlan(S) {
+  const ids = S.team.slice(), cu = ids.map(id => gearOf(S, id));
+  const lc0 = ids.map((id, i) => lucThuDo(S, id, cu[i])), tong0 = lc0.reduce((a, b) => a + b, 0);
+  const scoreAll = plan => ids.reduce((a, id, i) => a + lucThuDo(S, id, plan[i]), 0);
+  const sameAll = plan => plan.reduce((a, gs, i) => a + gs.filter((g, k) => g === cu[i][k]).length, 0);
+  const refine = plan => {
+    plan = plan.map(gs => gs.slice());
+    for (let pass = 0; pass < 3; pass++) {
+      let chg = 0;
+      for (let i = 0; i < ids.length; i++) {
+        const used = new Set();
+        for (let j = 0; j < ids.length; j++) if (j !== i) for (const g of plan[j]) if (g) used.add(g.id);
+        const r = totBo(S, ids[i], S.bag.filter(g => !used.has(g.id)), plan[i]);
+        if (r.gs.some((g, k) => g !== plan[i][k])) { plan[i] = r.gs; chg = 1; }
+      }
+      if (!chg) break;
+    }
+    return plan;
+  };
+  let bestPlan = cu.map(gs => gs.slice()), bestTong = tong0, bestSame = sameAll(bestPlan);
+  const thu = p => {
+    const rp = refine(p), t = scoreAll(rp), sm = sameAll(rp);
+    if (t > bestTong || (t === bestTong && sm > bestSame)) { bestPlan = rp; bestTong = t; bestSame = sm; }
+  };
+  thu(cu);
+  const perms = ids.length === 3 ? [[0, 1, 2], [0, 2, 1], [1, 0, 2], [1, 2, 0], [2, 0, 1], [2, 1, 0]] : ids.length === 2 ? [[0, 1], [1, 0]] : ids.length === 1 ? [[0]] : [];
+  for (const ord of perms) {
+    const used = new Set(), plan = ids.map(() => [null, null, null]);
+    for (const i of ord) {
+      const r = totBo(S, ids[i], S.bag.filter(g => !used.has(g.id)), cu[i]);
+      plan[i] = r.gs;
+      for (const g of r.gs) if (g) used.add(g.id);
+    }
+    thu(plan);
+  }
+  if (bestTong <= tong0) bestPlan = cu.map(gs => gs.slice());
+  const rows = ids.map((id, i) => {
+    const l1 = lucThuDo(S, id, bestPlan[i]), khac = bestPlan[i].filter((g, k) => g !== cu[i][k]).length;
+    return { id, cu: cu[i], moi: bestPlan[i], lc0: lc0[i], lc1: l1, khac };
+  });
+  return { rows, tong0, tong1: rows.reduce((a, r) => a + r.lc1, 0), n: rows.reduce((a, r) => a + r.khac, 0) };
+}
+function applyAutoEquip(S, p) {
+  if (!p || !p.n) return 0;
+  const ks = Object.keys(SLOT);
+  for (const r of p.rows) for (const g of r.moi) if (g) { const w = wornBy(S, g.id); if (w) delete S.own[w].g[g.o]; }
+  for (const r of p.rows) ks.forEach((o, k) => { if (r.moi[k]) S.own[r.id].g[o] = r.moi[k].id; else delete S.own[r.id].g[o]; });
+  return p.n;
+}
+// đeo bộ đồ tốt nhất cho cả đội theo lucChien(), chỉ đổi khi tổng lực cao hơn
+function autoEquip(S) { return applyAutoEquip(S, autoEquipPlan(S)); }
+// so sánh tổng lực đội và duyên khi đưa newId vào vị trí i (không đổi bản lưu)
+function soDoi(S, i, newId, hs = 1) {
+  const cu = S.team[i], lc0 = lucChienDoi(teamUnits(S), sucDoi(S, hs));
+  if (!newId || !S.own[newId] || S.team.includes(newId)) return { cu, moi: newId, lc0, lc1: lc0, d: 0, them: [], mat: [] };
+  const t1 = S.team.slice(); t1[i] = newId;
+  const S1 = Object.assign({}, S, { team: t1 }), lc1 = lucChienDoi(teamUnits(S1), sucDoi(S1, hs));
+  const d0 = cu ? sucCua(S, cu, hs).ds : [], d1 = sucCua(S, newId, hs).ds;
+  return { cu, moi: newId, lc0, lc1, d: lc1 - lc0, them: d1.filter(x => !d0.some(y => y.k === x.k)), mat: d0.filter(x => !d1.some(y => y.k === x.k)) };
+}
+
 // ---- Đảo đêm ----
 const demMo = (S, i) => S.clear >= (STAGES[i].a + 1) * 4;
 // địch ban đêm cũng đeo đồ, món nào cũng cố định theo ải
@@ -173,11 +250,12 @@ const doiNhGia = (S, id) => S.own[id].dn ? 0 : evoCost(id);
 function doiNhanh(S, id) { const o = S.own[id], c = doiNhGia(S, id); if (!o.evo || SPECIES[id].mot || S.ho < c) return false; S.ho -= c; delete o.dn; o.evo = o.evo === 2 ? 1 : 2; return true; }
 // Mọi thứ cần biết về một trận. at: số ải, { canh: n } Cây Đa, { dem: i } ải đêm, { do: id } thú câu đố
 function tranOf(S, at) {
-  if (typeof at !== 'object') return { kieu: 'ngay', i: at, st: STAGES[at], sc: STAGES[at].sc || null, luat: STAGES[at].luat || null, noise: foeNoise(at), tran: LV_CAP, foes: () => foesFor(at) };
-  if (at.canh) { const st = canhOf(at.canh); return { kieu: 'da', i: 99, st, luat: st.luat, noise: daNoise(at.canh), tran: LV_CAP, foes: () => daFoes(at.canh) }; }
-  if (at.dem != null) { const d = DEM[at.dem]; return { kieu: 'dem', i: 99, st: STAGES[at.dem], luat: d.luat, noise: 0.05, tran: d.tran, foes: () => demFoes(at.dem) }; }
-  return { kieu: 'do', i: 99, st: { ten: SPECIES[at.do].ten[0], boss: 1 }, luat: null, noise: 0.05, tran: LV_CAP, foes: () => doFoes(S, at.do) };
+  if (typeof at !== 'object') return { kieu: 'ngay', i: at, st: STAGES[at], sc: STAGES[at].sc || null, luat: STAGES[at].luat || null, noise: foeNoise(at), tran: LV_CAP, haiDot: ![0, 3, 7, 11].includes(at) ? 1 : 0, foes: () => foesFor(at) };
+  if (at.canh) { const st = canhOf(at.canh); return { kieu: 'da', i: 99, st, luat: st.luat, noise: daNoise(at.canh), tran: LV_CAP, haiDot: 0, foes: () => daFoes(at.canh) }; }
+  if (at.dem != null) { const d = DEM[at.dem]; return { kieu: 'dem', i: 99, st: STAGES[at.dem], luat: d.luat, noise: 0.05, tran: d.tran, haiDot: ![0, 3, 7, 11].includes(at.dem) ? 1 : 0, foes: () => demFoes(at.dem) }; }
+  return { kieu: 'do', i: 99, st: { ten: SPECIES[at.do].ten[0], boss: 1 }, luat: null, noise: 0.05, tran: LV_CAP, haiDot: 0, foes: () => doFoes(S, at.do) };
 }
+const doiDot1 = (S, at, dich2) => dich2.filter(f => !f.boss).slice(0, 2).map(f => Object.assign({}, f, { lv: Math.max(1, f.lv - 1) }));
 const teamFor = (S, at) => { const t = tranOf(S, at).tran; return teamUnits(S).map(u => Object.assign(u, { lv: Math.min(u.lv, t), gears: at.dem != null ? u.gears.map(g => g && g.lv > DEM[at.dem].dlv ? Object.assign({}, g, { lv: DEM[at.dem].dlv }) : g) : u.gears })); };
 const stageLv = i => Math.round(STAGES[i].foe.reduce((a, f) => a + f[1], 0) / 3);
 // kết toán sau trận; at: số ải, hoặc { canh: n } nếu là Cây Đa

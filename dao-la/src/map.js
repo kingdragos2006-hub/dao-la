@@ -193,6 +193,26 @@ function dichSheet(u, ve, cho) { // cho: nó đứng chỗ nào, cùng số vớ
 }
 // tab nào đang khoá thì thêm ổ khoá nhỏ ở góc
 const bdKhoaTab = id => { const z = zones.find(k => k.id === id); if (z) ico(G, 'khoa', z.x + z.w - 19, z.y + 1, 18); };
+function dot1Sheet(at, foes, dem) {
+  const ds = doiDot1(S, at, foes), nen = dem ? '#e7e3f3' : '#f7eed7', vien = dem ? '#5b3f8c' : INK;
+  openModal(sheet(420, 214, 'Đợt 1 trên 2', (x, y, w) => {
+    tx('Đội mình thắng đợt 1 rồi gặp đội bên kia ở đợt 2 ngay.', x + w / 2, y + 54, chuMin(13.5), '#5d4a48', { al: 'center', max: w - 32 });
+    const cw = Math.min(176, (w - 44) / 2), ch = 112, x0 = x + (w - cw * ds.length - 12 * Math.max(0, ds.length - 1)) / 2, y0 = y + 76;
+    ds.forEach((f, k) => {
+      const cx = x0 + k * (cw + 12), z = 60;
+      rr(cx, y0, cw, ch, 14, nen, vien, 2.5);
+      mat(f.id, f.evo || 0, cx + (cw - z) / 2, y0 + 8, z);
+      tx(tenThu(f.id, f.evo || 0), cx + cw / 2, y0 + 82, chuMin(14.5), INK, { f: 'b', al: 'center', max: cw - 12 });
+      tx('Cấp ' + f.lv, cx + cw / 2, y0 + 100, chuMin(13), dem ? '#5b3f8c' : RED, { f: 'b', al: 'center', max: cw - 12 });
+    });
+  }));
+}
+function bdDot(at, foes, x, y, dem) {
+  if (!tranOf(S, at).haiDot) return;
+  rr(x, y, 32, 18, 9, dem ? '#37326b' : 'rgba(42,24,32,.86)', INK, 2);
+  for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(x + 10 + k * 12, y + 9, 3.5, 0, 7); G.fillStyle = k ? GOLD : 'rgba(255,216,74,.55)'; G.fill(); }
+  zone('dot1', x - 6, y - 6, 44, 30, () => dot1Sheet(at, foes, dem), { ten: 'Ải hai đợt', cau: 'Chạm để xem hai thú của đội bên kia ở đợt 1. Đội mình thắng cả hai đợt mới qua ải.' });
+}
 class MapScr {
   constructor(sel, dem) { this.name = 'map'; this.dem = dem ? 1 : 0; if (!S.tut.v8) { const cu = S.tut.v2 || S.wins, { v4, v6, v7 } = S.tut, moi = () => { for (const k of ['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8']) S.tut[k] = 1; if (!v4) S.opt.auto = 0; commit(); }; if (cu) setTimeout(() => { if (scr === this && !trans && !modals.length && S && !S.tut.v8) { moi(); coGiMoi(v4, v6, v7); } }, 650); else moi(); } const n = Math.min(S.clear, STAGES.length - 1); this.sel = sel == null ? n : sel; this.a = STAGES[this.sel].a; this.t = 0; this.yen = 0; }
   // tờ v9 chờ tới lúc màn đứng yên, không còn tờ nào khác, rồi mới hiện: người bỏ lâu đọc tờ v8 xong mới thấy nó. Người chơi mới cũng thấy một lần
@@ -215,7 +235,7 @@ class MapScr {
   info(K) {
     const { x, y, w, h } = K, i = this.sel, st = STAGES[i], foes = foesFor(i), P1 = lucDoiMinh(), P2 = lucChienDoi(foes), moi = i >= S.clear, mo = i <= S.clear, ve = () => new MapScr(i), X = x + 14, w2 = w - 28, by = y + h - 54; panel(x, y, w, h);
     const dauR = (!moi || !mo) ? 30 : 0, luR = st.luat ? 62 : 0; tx(st.ten, X, y + 20, 20, RED, { f: 'd', max: w2 - dauR - luR - 6 }); bdDau_(X + w2, y + 20, moi, mo); if (st.luat) veLuatHai('lt', X + w2 - dauR - 56, y + 7, st.luat, () => luatSheet({ luat: st.luat, at: i, tr: tranOf(S, i) }), { z: 26 }); if (st.boss) { const X1 = X + tw_(st.ten, 20, 'd') + 8; hinh('trum', X1, y + 7, 25); bh(bdTrum(foes), X1 + 32, y + 20, 13.5, '#5d4a48', { max: Math.max(40, X + w2 - dauR - luR - X1 - 36), cau: BTG.trum[2] }); }
-    const ra = bdRa(i), y0 = y + 41, cao = by - y0 > 230; let q = bdDau(foes, X, y0, w2, by - 4, 41, i, moi, ve); const zr = Math.min(cao ? 38 : 34, by - q - 5);
+    const ra = bdRa(i), y0 = y + 41, cao = by - y0 > 230; let q = bdDau(foes, X, y0, w2, by - 4, 41, i, moi, ve); bdDot(i, foes, X + w2 - 34, q - y0 > 130 ? q - 58 : y0 - 9, 0); const zr = Math.min(cao ? 38 : 34, by - q - 5);
     // con nào sẽ ra chơi trốn tìm nhờ ải này, rồi qua ải thì mở ra gì (chỉ mở mỗi ải kế thì khỏi nói), còn chỗ nữa thì bị động của địch
     if (ra.length) q = bdRaMat(ra, st.a, X, q, zr, w2, 'ra', ve, 'Tới ải này') + (cao ? 3 : 0); const them = moi && bdMo(i).some(d => !d[4]); if (them && !cao && ra.length) { const c = Math.min(27, zr * .8) * 2 + 24 + ra.length * (zr + 6), D = bdMo(i).filter(d => !d[4]); if (w2 - c >= 31 + tw_(D[0][1], 13.5) + 39 + (D.length > 1 ? 32 : 0)) bdMoRa(i, X + c, q - 7 - zr / 2 - 13.5, w2 - c, q - 7 - zr / 2 + 14, 1, 1); } else if (them) q = bdMoRa(i, X, q, w2, by - 3, 1, !cao); bangNet(foes, X, q + 2, w2, by - 4);
     bdNut(X, by, w2, i, st.boss ? 'Đánh trùm' : 'Vào trận', 'danh', RED); bdDai(K, mo ? i : null, ve, P1, P2, foes, null, null, { luat: st.luat, p1: powerOfT(teamUnits(S), sucDoi(S)), p2: powerOfT(foes) });
@@ -224,7 +244,7 @@ class MapScr {
     const { x, y, w, h } = K, i = this.sel, st = STAGES[i], d = DEM[i], at = { dem: i }, foes = demFoes(i), P1 = lucDoiMinh(), P1t = lucChienDoi(teamFor(S, at), sucDoi(S, .5)), P2 = lucChienDoi(foes), c0 = S.dem[i], ve = () => new MapScr(i, 1), X = x + 14, w2 = w - 28, by = y + h - 54, mo = demMo(S, i), nen = '#e7e3f3', biHa = S.team.some(id => S.own[id].lv > d.tran || gearOf(S, id).some(g => g && g.lv > d.dlv)); panel(x, y, w, h, { fill: nen });
     // ba ấn nằm cùng hàng tên ải: con dấu đỏ là đã lấy, cạnh nó là việc phải làm
     const A = ['{cup}', '{song}', '{vd}' + d.vong], lw = A.map(t => bhW(t, 14.5) + 23), tong = lw.reduce((a, b) => a + b + 9, -9); { let X1 = X + w2 - tong; tx(st.ten, X, y + 20, 20, '#5b3f8c', { f: 'd', max: w2 - tong - 8 }); A.forEach((t, k) => { const on = c0 >> k & 1; an(X1 + 10, y + 20, 19, on); bh(t, X1 + 22, y + 20, 14.5, on ? '#8e2320' : '#5d4a48', { goi: 0 }); goi(X1 - 3, y + 4, lw[k] + 6, 32, AN[k] + (k === 2 ? ' trong ' + d.vong + ' vòng' : ''), on ? 'Đã lấy ấn này' : 'Chưa lấy ấn này', hinhBT(['cup', 'song', 'vd'][k])); X1 += lw[k] + 9; }); }
-    const hl = 30; let q = bdDau(foes, X, y + 41, w2, by - 4, hl + 8, at, !c0, ve); veLuatHai('lt', X, q + 2, d.luat, () => luatSheet({ luat: d.luat, at, tr: tranOf(S, at) }), { z: 26, ten: 1, max: w2, col: '#3c3350' }); q += hl; bangNet(foes, X, q + 8, w2, by - 4);
+    const hl = 30; let q = bdDau(foes, X, y + 41, w2, by - 4, hl + 8, at, !c0, ve); bdDot(at, foes, X + w2 - 34, q - y > 171 ? q - 58 : y + 32, 1); veLuatHai('lt', X, q + 2, d.luat, () => luatSheet({ luat: d.luat, at, tr: tranOf(S, at) }), { z: 26, ten: 1, max: w2, col: '#3c3350' }); q += hl; bangNet(foes, X, q + 8, w2, by - 4);
     btn('meo', X, by, 58, 46, 'Mẹo', () => openModal(sheet(440, w3 => 70 + lines(d.meo, w3 - 40, 15).length * 20.7, d.luat.ten, (a, b, w3) => { hinh('meo', a + 26 + tw_(d.luat.ten, 21, 'd'), b + 13, 26); para(d.meo, a + 20, b + 48, w3 - 40, 15); })), { k: 'meo', c: '#7b6a9c', size: 13 }); bdNut(X + 66, by, w2 - 66, at, c0 === 7 ? 'Đánh lại' : 'Vào đêm', c0 === 7 ? 'lai' : 'danh', '#5b3f8c'); bdDai(K, mo ? at : null, ve, P1, P2, foes, null, nen, { eff: P1t, p1: powerOfT(teamFor(S, at), sucDoi(S, .5)), p2: powerOfT(foes), demHa: biHa ? { i, tran: d.tran, dlv: d.dlv } : null, luat: d.luat });
   }
 }

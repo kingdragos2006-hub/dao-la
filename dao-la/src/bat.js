@@ -143,6 +143,7 @@ class Tron {
   thoi() { if (this.pha !== 'tim' || S.la < 1 || this.la1) return; S.la--; commit(); const ds = this.cho.map((c, i) => [c, i]).filter(([c]) => c.id && !c.mo); this.la1 = { t: 0, ds: ds.map(([, i]) => i) }; sfx('thoila'); }
   // ---- chạy đua ----
   duaBatDau(id, i) {
+    if (!calm() && Tran3D.duoc() && Thu3D.hong <= 1 && Tran3D.TEP.ma && Tran3D.TEP['thu/' + id]) { Tran3D.tep('ma').catch(() => {}); Tran3D.tep('thu/' + id).catch(() => {}); }
     const n = tronBuoc(this.a), b = []; let p = Math.random() < .5 ? 0 : 1; for (let k = 0; k < n; k++) { b.push(p); p = Math.random() < .72 ? 1 - p : p; } if (b.every((v, k) => !k || v !== b[k - 1])) b[3] = 1 - b[3]; // lò cò: đôi lúc hai bước cùng một chân
     this.dua = { id, i, n, b, k: 0, vap: 0, tg: tronChay(S, id, this.a) * 1000, t: 0, cho: 900, mu: tungLa(this.a) ? .35 + Math.random() * .25 : 9, muT: 0 }; this.sang('dua');
   }
@@ -152,8 +153,47 @@ class Tron {
   }
   ketDua(thang) {
     const d = this.dua; if (d.xong) return; d.xong = 1; const id = d.id; this.cho[d.i].id = null; this.thay[id] = thang ? 1 : 2;
-    if (thang) { this.up.push(id); d.st = 0; sfx('up', { uu: 1 }); TG.keu(id, { tre: .42, v: .8 }); if (!calm()) shk = 7; tw(240, k => { d.st = k; }, 'in'); const [gx, gy] = this.goc(); burst(gx + 60, gy - 60, 30, { c: [RED, GOLD, PAPER], v: 240, k: 'card', s: 9 }); say('Úp được ' + tenThu(id, 0)); } else { this.thoat.push(id); sfx('thoat'); TG.keu(id, { tre: .2, v: .7, nhanh: 1.12 }); say(tenThu(id, 0) + ' chạy thoát'); }
+    if (thang) { this.up.push(id); d.st = 0; sfx('up', { uu: 1 }); if (!calm()) shk = 7; tw(240, k => { d.st = k; }, 'in'); const [gx, gy] = this.goc(); burst(gx + 60, gy - 60, 30, { c: [RED, GOLD, PAPER], v: 240, k: 'card', s: 9 }); say('Úp được ' + tenThu(id, 0)); } else { this.thoat.push(id); sfx('thoat'); TG.keu(id, { tre: .2, v: .7, nhanh: 1.12 }); say(tenThu(id, 0) + ' chạy thoát'); }
+    if (thang) return this.sauUp(id);
     wait(1500).then(() => { if (scr !== this) return; this.dua = null; this.dich = null; const con = this.cho.some(c => c.id); if (!con || this.luot < 1 || this.gio <= 0) this.ketThuc(); else this.sang('tim'); });
+  }
+  async sauUp(id) {
+    let daXong = 0;
+    const xong = () => { if (daXong) return; daXong = 1; Thu3D.tha(this); if (scr !== this) return; this.dienBat = null; this.dua = null; this.dich = null; const con = this.cho.some(c => c.id); if (!con || this.luot < 1 || this.gio <= 0) this.ketThuc(); else this.sang('tim'); };
+    const co3 = !calm() && Tran3D.duoc() && Thu3D.hong <= 1 && Tran3D.TEP.ma && Tran3D.TEP['thu/' + id];
+    if (!co3) { TG.keu(id, { tre: .42, v: .8 }); await wait(1500); return xong(); }
+    let resBo; const pBo = new Promise(r => { resBo = r; });
+    const db = this.dienBat = { id, hien: 0, bo: 0, yaw: 65, dy: 42, sc: .75, a: 0, dong: () => { if (!db.bo) { db.bo = 1; resBo(); } } };
+    const cho = p => Promise.race([p, pBo]), song = () => scr === this && this.dienBat === db, t0 = now;
+    try {
+      const tai = Promise.all([Tran3D.tep('ma'), Tran3D.tep('thu/' + id)]).then(() => 1, () => 0);
+      let ok = await cho(Promise.race([tai, wait(900).then(() => 0)]));
+      if (!song()) return; if (db.bo) return xong();
+      if (ok) { Thu3D.goi(this, id, 0); while (!(Thu3D.S && Thu3D.S.chu === this && Thu3D.S.k === id && Thu3D.S.o)) { if (!song()) return; if (db.bo) return xong(); if (now - t0 >= 900 || (Thu3D.S && Thu3D.S.hong)) { ok = 0; break; } await cho(wait(25)); } }
+      if (!song()) return; if (db.bo) return xong();
+      const s = Thu3D.S, c = ok && s && s.chu === this && s.k === id && s.o && s.o.c;
+      if (!c) { Thu3D.tha(this); this.dienBat = null; TG.keu(id, { v: .8 }); await wait(Math.max(400, 1500 - (now - t0))); return xong(); }
+      if (now - t0 < 240) { await cho(wait(240 - (now - t0))); if (!song()) return; if (db.bo) return xong(); }
+      db.hien = 1; c.nhay(.46, 400); burst(W / 2, H * .54, 22, { c: EC[SPECIES[id].el] || [GOLD, PAPER], v: 220, k: 'card', s: 8 });
+      await cho(tw(480, k => { if (db.bo || !song()) return; db.a = Math.min(1, k * 2.2); db.yaw = 65 + (-Thu3D.NHIN - 65) * k; db.dy = 42 * (1 - k); db.sc = .75 + .25 * k; }, 'back'));
+      if (!song()) return; if (db.bo) return xong();
+      TG.keu(id, { uu: 1 }); await cho(c.nhun(.84, 100)); if (!song()) return; if (db.bo) return xong();
+      await cho(c.dong({ goc: { s: [.93, 1.12, .93] }, dau: { r: [-12, 0, 0] }, tayT: { r: [0, 0, 22] }, tayP: { r: [0, 0, -22] }, duoi: { r: [14, 0, 0] } }, 220, 'back'));
+      if (!song()) return; if (db.bo) return xong(); await cho(wait(380)); if (!song()) return; if (db.bo) return xong();
+      await cho(c.ve(240, 'io')); if (!song()) return; if (db.bo) return xong(); await cho(wait(480));
+      if (song()) xong();
+    } finally { Thu3D.tha(this); if (this.dienBat === db && scr !== this) this.dienBat = null; }
+  }
+  veDienBat(dt) {
+    const db = this.dienBat, id = db.id, E = EL[SPECIES[id].el], as = Math.min(H * .54, 230), Lm = Math.min(W, Math.ceil(as * 2)), x0 = Math.max(0, Math.round(W / 2 - Lm / 2)), cy = H * .52;
+    nudge(120); G.fillStyle = `rgba(10,24,30,${.62 * db.a})`; G.fillRect(0, 40, W, H - 40);
+    const rg = G.createRadialGradient(W / 2, cy, as * .08, W / 2, cy, as * .72); rg.addColorStop(0, E.l || E.c); rg.addColorStop(.55, E.c); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    G.save(); G.globalAlpha = .42 * db.a; G.fillStyle = rg; G.beginPath(); G.arc(W / 2, cy, as * .72, 0, 7); G.fill(); G.restore();
+    if (!Thu3D.song(this, id, 0, dt, Lm, H, W / 2 - x0, cy + as * .05, as, x0, { yaw: db.yaw, dy: db.dy, sc: db.sc })) drawArt(G, id, 0, W / 2 - as / 2, cy - as / 2 + db.dy, as);
+    const ten = tenThu(id, 0), wP = Math.min(W - 40, Math.max(180, tw_(ten, 22, 'd') + 56)), yP = Math.min(H - 68, cy + as * .46);
+    G.save(); G.globalAlpha = db.a; rr(W / 2 - wP / 2, yP, wP, 38, 14, 'rgba(18,16,24,.88)', GOLD, 2.8); ico(G, SPECIES[id].el, W / 2 - wP / 2 + 9, yP + 7, 24); tx(ten, W / 2 + 12, yP + 19, 22, '#ffe9a3', { f: 'd', al: 'center', out: INK, max: wP - 50 });
+    tx('Chạm để bỏ qua', W / 2, H - 16, chuMin(12), 'rgba(248,236,210,.82)', { al: 'center', f: 'b', out: INK, ow: 3 }); G.restore();
+    zone('bskip', 0, 0, W, H, null, { snd: 0, cham: () => db.dong() });
   }
   ketThuc() { if (this.xong) return; this.sot = this.cho.map((c, i) => c.id && !c.mo ? i : -1).filter(i => i >= 0); for (const i of this.sot) this.thay[this.cho[i].id] = 3; this.xong = settleTron(S, this.a, this.up, this.thoat, Math.random); commit(); this.sang('xong'); }
   // ---- vẽ ----
@@ -169,9 +209,10 @@ class Tron {
     if (this.la1) { const L = this.la1; for (const i of L.ds) { const [x, y, z] = this.xy(i), k = clamp(L.t / LA_BAY, 0, 1), e = EASE.out(k), a = L.t * .006 + i; for (let j = 0; j < 3; j++) { const r = 8 + z * .5 * (k >= 1 ? 1 : k), X = W * .5 + (x - W * .5) * e + Math.cos(a + j * 2.1) * r * .7, Y = H * .1 + (y - z * .5 - H * .1) * e + Math.sin(a + j * 2.1) * r * .42; ico(G, 'co', X - 11, Y - 11, 22); } if (k >= 1) { G.globalAlpha = .5 + .4 * Math.sin(L.t * .012); rr(x - z * .56, y - z * 1.02, z * 1.12, z * 1.1, 14, null, GOLD, 4); G.globalAlpha = 1; } } }
     for (const b of this.bong) { const k = b.t / b.d, a = k < .12 ? k / .12 : k > .75 ? (1 - k) / .25 : 1, z = 15.5 * b.n, w = tw_(b.s, z) + 22, y = b.y - 12 * k; G.globalAlpha = clamp(a, 0, 1); G.beginPath(); G.moveTo(b.x - 6, y + 12); G.lineTo(b.x + 1, y + 23); G.lineTo(b.x + 8, y + 12); G.closePath(); G.fillStyle = PAPER; G.strokeStyle = INK; G.lineWidth = 2.5; G.stroke(); rr(b.x - w / 2, y - 14, w, 28, 13, PAPER, INK, 2.5); G.fillStyle = PAPER; G.fill(); G.beginPath(); G.moveTo(b.x - 5, y + 11); G.lineTo(b.x + 1, y + 20); G.lineTo(b.x + 7, y + 11); G.fill(); tx(b.s, b.x, y, z, '#4b2a30', { al: 'center' }); G.globalAlpha = 1; }
     if (this.pha === 'oa') { const [x, y, z] = this.xy(this.dich.i), k = clamp(this.pt / 260, 0, 1), s = tenThu(this.dich.id, 0) + '!', w = tw_(s, 22, 'd') + 34, X = clamp(x, w / 2 + 8, W - w / 2 - 8), Y = Math.max(74, y - z * 1.45); G.save(); G.translate(X, Y); G.scale(EASE.back(k), EASE.back(k)); rr(-w / 2, -21, w, 42, 14, RED, INK, 3); tx(s, 0, 0, 22, '#fff', { f: 'd', al: 'center' }); G.restore(); }
-    G.restore(); if (this.pha === 'mo' || this.pha === 'dem') this.veLa(); if (this.pha === 'dua') this.veDua(); this.veTren(); if (this.pha === 'xong') this.veXong();
+    G.restore(); if (this.pha === 'mo' || this.pha === 'dem') this.veLa(); if (this.pha === 'dua') this.veDua(); this.veTren(); if (this.pha === 'xong') this.veXong(); if (this.dienBat) { if (this.dienBat.hien) this.veDienBat(dt); else zone('bskip', 0, 0, W, H, null, { snd: 0, cham: () => this.dienBat.dong() }); }
   }
   tinh(dt) {
+    if (this.dienBat) { nudge(200); return; }
     this.pt += dt; this.bong = this.bong.filter(b => (b.t += dt) < b.d); if (this.la1 && (this.la1.t += dt) > LA_MS) this.la1 = 0; if (this.pha !== 'xong') nudge(300);
     if (this.pha === 'mo') { this.he = Math.max(0, this.he - dt / 260); if (this.pt > 1500) this.sang('dem'); }
     else if (this.pha === 'dem') {
@@ -198,7 +239,7 @@ class Tron {
   }
   // thanh trên cùng của ván
   veTren() {
-    G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('tq', 8, 4, 30, 'la-chay', () => { if (this.pha === 'xong') return go(new BatScr(this.a)); ask('Bỏ ván này?', 'Con nào đã úp được trong ván cũng không về theo.', 'Bỏ ván', () => go(new BatScr(this.a))); });
+    G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('tq', 8, 4, 30, 'la-chay', () => { if (this.pha === 'xong') return go(new BatScr(this.a)); ask('Bỏ ván này?', 'Con nào đã úp được trong ván cũng không về theo.', 'Bỏ ván', () => { if (this.dienBat) this.dienBat.dong(); Thu3D.tha(this); go(new BatScr(this.a)); }); });
     let x = 50; const mx = Math.min(130, (W - 286) / 3 - 47); this.ba.forEach((id, i) => { const r = this.thay[id], z = 30; rr(x, 5, z, z, 9, r === 1 ? '#ffe9a3' : EL[SPECIES[id].el].l, r === 1 ? '#57a84c' : r ? '#d8573f' : INK, 3); G.save(); G.beginPath(); G.roundRect(x + 1.5, 6.5, z - 3, z - 3, 7); G.clip(); drawArt(G, id, 0, x + 1, 6, z - 2); G.restore(); if (r) { hinh(['i_tich', 'i_thoat', 'i_chua'][r - 1], x + z + 4, 8, 24, ['Úp được', 'Chạy thoát', 'Chưa thấy'][r - 1]); x += z + 42; } else { const t = '“' + TIENG[id] + '”'; tx(t, x + z + 5, 20, 13, '#fff', { max: mx }); x += z + 5 + Math.min(mx, tw_(t, 13)) + 12; } goi(x - 60, 0, 60, 40, tenThu(id, 0), 'Kêu “' + TIENG[id] + '”'); zone('tb' + i, x - 60, 0, 60, 40, null); });
     if (this.pha === 'tim' || this.pha === 'oa' || this.pha === 'dua') {
       const w = 92; let X = W - 8 - w; rr(X, 5, w, 30, 10, 'rgba(255,255,255,.12)'); const p = this.gio / (GIO_TIM * 1000); bar(X + 40, 14, w - 46, 12, p, p > .3 ? '#57a84c' : '#dc4530'); tx(Math.ceil(this.gio / 1000) + 's', X + 8, 20, 14, '#fff'); X -= 8; for (let i = 0; i < VE_LUOT; i++) { G.save(); if (i >= this.luot) G.globalAlpha = .22; ico(G, 'i_lat', X - 27 * (VE_LUOT - i), 7.5, 25); G.restore(); } goi(X - 27 * VE_LUOT - 4, 0, 27 * VE_LUOT + 6, 40, 'Còn ' + this.luot + ' lần lật'); goi(X + 6, 0, w, 40, 'Còn ' + Math.ceil(this.gio / 1000) + ' giây');

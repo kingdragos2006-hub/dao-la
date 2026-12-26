@@ -71,16 +71,42 @@ function vuaRa(at, o) { if (typeof at === 'object' || !o.win || !o.first) return
 // đồ vừa nhặt: chạm để đọc
 const CHOKQ = { xu: 'Xu: mua quà ở Hành trang, nâng đồ ở lò rèn', la: 'Lá trắng: thổi lúc chơi trốn tìm, lá bay tới chỗ có con đang trốn', ho: 'Hổ phách: tiến hoá thú và ghép đồ lên bậc', mai: 'Đá mài: nâng đồ từ +' + (GEAR_DA + 1) + ' và đổi dòng phụ' };
 function doNhat(g) {
-  const s = SETS[g.bo], L = bhDo(g), Q = QUAL[g.q]; openModal(sheet(440, 60 + Math.max(104, L.length * 29 + 4) + 46 + 66, SLOT[g.o].ten + ' ' + s.ten, (x, y, w, h) => {
+  const s = SETS[g.bo], L = bhDo(g), Q = QUAL[g.q], haiL = L.length > 3, caoL = Math.max(104, (haiL ? Math.ceil(L.length / 2) : L.length) * 26 + 8); openModal(sheet(500, Math.min(H - 14, 54 + caoL + 42 + 62 + 60), SLOT[g.o].ten + ' ' + s.ten, (x, y, w, h) => {
     const q = y + 50;
     veKhungVat(x + 18, q, 104, 104, g.q, Q.c, { c2: s.c, bo: g.bo, noi: 1, r: 16, ren: g.lv || 0, seed: g.id * .7 }, (dy, sc) => {
       G.save(); G.translate(x + 70, q + 47 + dy); G.scale(sc, sc); ico(G, doIco(g.o, g.bo), -41, -41, 82, s.c); G.restore();
     });
     { const wt = g.q * 17 + 14; rr(x + 70 - wt / 2, q + 104 - 15, wt, 26, 10, PAPER, Q.c, 3); saoBac(g.q, x + 77 - wt / 2, q + 104 - 2, 17); }
-    L.forEach((t, i) => bh(t, x + 144, q + 15 + i * 29, 19, INK, { max: w - 164 }));
+    if (haiL) { const cwL = (w - 168) / 2; L.forEach((t, i) => bh(t, x + 144 + (i % 2) * (cwL + 6), q + 15 + (i / 2 | 0) * 26, 16, INK, { max: cwL })); } else L.forEach((t, i) => bh(t, x + 144, q + 15 + i * 26, 17.5, INK, { max: w - 164 }));
     // đủ hai món, ba món cùng bộ thì được thêm gì
-    const y2 = y + h - 66 - 42, cw = (w - 46) / 2; [2, 3].forEach((n, i) => { const X = x + 18 + i * (cw + 10); rr(X, y2, cw, 38, 11, '#ecdcb8', INK, 2); rr(X + 7, y2 + 6, 38, 26, 8, s.c, INK, 2); tx('×' + n, X + 26, y2 + 19, 14.5, '#fff', { al: 'center' }); bh(bhBo[g.bo][i], X + 54, y2 + 19, 15.5, INK, { max: cw - 62, goi: 0 }); goi(X, y2 - 2, cw, 42, n + ' món cùng bộ ' + s.ten, i ? s.h3 : s.h2, g.o); });
-    btn('sdo', x + 18, y + h - 56, w - 36, 44, 'Mở mục Đồ', () => { closeModal(); const d = new DoScr(); d.sel = g.id; go(d); }, { k: 'do_', c: '#3d8b57', size: 15.5 });
+    const y2 = y + h - 56 - 64 - 42, cw = (w - 46) / 2; [2, 3].forEach((n, i) => { const X = x + 18 + i * (cw + 10); rr(X, y2, cw, 38, 11, '#ecdcb8', INK, 2); rr(X + 7, y2 + 6, 38, 26, 8, s.c, INK, 2); tx('×' + n, X + 26, y2 + 19, 14.5, '#fff', { al: 'center' }); bh(bhBo[g.bo][i], X + 54, y2 + 19, 15.5, INK, { max: cw - 62, goi: 0 }); goi(X, y2 - 2, cw, 42, n + ' món cùng bộ ' + s.ten, i ? s.h3 : s.h2, g.o); });
+    const ks = Object.keys(SLOT), si = ks.indexOf(g.o), suu = suuTong(S), zMin = chuMin(12);
+    const dsB = S.team.map(id => {
+      const o = S.own[id], gs0 = gearOf(S, id), th = sucCua(S, id).them, gs1 = gs0.slice(); gs1[si] = g;
+      const lc0 = lucChien({ id, lv: o.lv, evo: o.evo, gears: gs0 }, th, suu), lc1 = lucChien({ id, lv: o.lv, evo: o.evo, gears: gs1 }, th, suu);
+      return { id, cur: gs0[si], lc0, lc1, d: lc1 - lc0 };
+    }).sort((a, b) => b.d - a.d);
+    const best = dsB[0], y3 = y + h - 116;
+    if (best) {
+      rr(x + 18, y3, w - 36, 54, 11, '#efe1c0', best.d > 0 ? '#57a84c' : '#c9b07c', 2);
+      mat(best.id, S.own[best.id].evo, x + 26, y3 + 9, 36, { lw: 2 });
+      const tenB = tenThu(best.id, S.own[best.id].evo);
+      tx(tenB, x + 70, y3 + 18, chuMin(13.2), RED, { max: 132 });
+      tx(best.cur ? 'Đang mặc: ' + SETS[best.cur.bo].ten + (best.cur.lv ? ' +' + best.cur.lv : '') : 'Ô ' + SLOT[g.o].ten.toLowerCase() + ' đang trống', x + 70, y3 + 38, zMin, '#5d4a48', { f: 'b', max: 146 });
+      const gx = x + 224, gz = 36;
+      if (best.cur) { oDo(best.cur, gx, y3 + 9, gz, 0, { mat: 0, sao: 0, r: 7 }); goi(gx, y3 + 9, gz, gz, 'Đang mặc: ' + tenLoai(best.cur.o, best.cur.bo) + (best.cur.lv ? ' +' + best.cur.lv : '')); }
+      else { rr(gx, y3 + 9, gz, gz, 7, 'rgba(236,220,184,.5)'); G.save(); G.setLineDash([4, 3]); rr(gx, y3 + 9, gz, gz, 7, null, '#8a7460', 1.6); G.restore(); G.save(); G.globalAlpha *= .45; ico(G, g.o, gx + 5, y3 + 14, gz - 10, '#7b6a5c'); G.restore(); }
+      muiSang(gx + gz + 14, y3 + 27, '#8a7460', .85);
+      const lx = gx + gz + 28, cD = best.d > 0 ? '#2d6b4f' : best.d < 0 ? '#a82f1c' : '#5d4a48';
+      bh('{luc}' + best.lc0 + ' > ' + best.lc1, lx, y3 + 18, zMin, INK, { max: x + w - 26 - lx, goi: 0 });
+      if (best.d !== 0) {
+        veMui(lx + 5, y3 + 38, best.d > 0, cD, 4);
+        tx((best.d > 0 ? '+' : '−') + Math.abs(best.d) + ' lực chiến', lx + 14, y3 + 38, zMin, cD, { max: x + w - 26 - lx - 14 });
+      } else tx('Lực chiến không đổi', lx, y3 + 38, zMin, '#5d4a48', { f: 'b', max: x + w - 26 - lx });
+    }
+    const bw = (w - 46) / 2, daDeo = best && wornBy(S, g.id) === best.id;
+    if (best) btn('sdeo', x + 18, y + h - 54, bw, 44, daDeo ? 'Đã đeo' : 'Đeo cho ' + tenThu(best.id, S.own[best.id].evo), () => { equip(S, best.id, g); commit(); sfx('deo'); closeModal(); toast(tenThu(best.id, S.own[best.id].evo) + ' đã đeo ' + SLOT[g.o].ten.toLowerCase() + ' ' + s.ten); }, { k: 'deo', c: '#3d8b57', size: 14, dis: daDeo, why: 'Con này đang đeo món này rồi', cau: 'Đeo ngay cho ' + tenThu(best.id, S.own[best.id].evo) });
+    btn('sdo', best ? x + 28 + bw : x + 18, y + h - 54, best ? bw : w - 36, 44, 'Mở mục Đồ', () => { closeModal(); const d = new DoScr(); d.sel = g.id; go(d); }, { k: 'do_', c: '#2b6a78', size: 14.5 });
   }));
 }
 

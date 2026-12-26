@@ -6,7 +6,7 @@
 const Thu3D = window.Thu3D = {
   // [số byte, mã] của ba gói ảnh, do test/chup3d.cjs ghi
   GOI: {'anh/0': [645599, 'f4712a59'], 'anh/1': [588511, 'ed8d530d'], 'anh/2': [581815, 'b551378c']},
-  MAN: { thu: 1, detail: 1, nhanh: 1, evo: 1, xemthu: 1 }, // màn nào dùng hình 3D
+  MAN: { thu: 1, detail: 1, nhanh: 1, evo: 1, xemthu: 1, tron: 1 }, // màn nào dùng hình 3D
   NHIN: 25, NGUOC: 13, NUA: 11, CO: 416, CHO: 900, // hướng mặt, độ ngước của máy, nửa góc mở (độ), cỡ ảnh gói sẵn (px), chờ bao lâu thì thôi chừa trống mà vẽ hình cũ (ms)
   kho: [], nho: new Map(), gan: {}, dem: 0, hong: 0, // kho[bước lớn]: { t, a: {id: base64 rồi Blob} } hoặc { t } khi đang tải
   R: null, S: null, K: {}, // R: máy vẽ, S: con đang sống, K: khung máy của từng con

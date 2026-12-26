@@ -78,7 +78,7 @@ const LOIH = {
   },
   // câu nhắc ở thanh tin. o: { mine đang chờ người chơi, i ô đang chọn (không chọn thì -1), tin dòng hình của hành động gần nhất, moi người mới chưa dùng kỹ năng lần nào (vẫn đọc bằng lời), auto }
   nhac(b, o) {
-    if (o.mine && !(o.i >= 0)) return o.moi ? 'Chạm kỹ năng để chọn đánh, giữ tay lên kỹ năng để xem mô tả' : o.tin; if (o.mine) { const k = b.cur.kn[o.i], vi = b.vi(b.cur, o.i); return vi ? `{k_${k}} ${vi}` : LOI.mot(k) ? `{cham}{sang}${KN[k].suc ? '{dich}' : '{ban}'}` : `{cham}{sang}{k_${k}}`; } return o.tin || (o.auto ? '{tu}' : '');
+    if (o.mine && !(o.i >= 0)) return o.moi ? 'Chạm kỹ năng để chọn đánh, giữ tay lên kỹ năng để xem mô tả' : o.tin; if (o.mine) { const k = b.cur.kn[o.i], vi = b.vi(b.cur, o.i); const dk = typeof knEff === 'function' ? knEff(k, b.cur.dang) : KN[k]; return vi ? `{k_${k}} ${vi}` : LOI.mot(k, b.cur.dang) ? `{cham}{sang}${dk.to === 'e' ? '{dich}' : '{ban}'}` : `{cham}{sang}{k_${k}}`; } return o.tin || (o.auto ? '{tu}' : '');
   },
   // câu nhắc lúc mở túi quà. i: ô quà đang chọn, không chọn thì -1
   nhacTui(b, i, mine) { const k = i >= 0 ? b.qua[i] : null, d = k && QUA[k]; return !mine ? 'Chờ tới lượt đội mình' : d ? `{cham}{sang}${{ a: '{ban}', e: '{dich}', g: '{guc}' }[d.to] || '{' + k + '}'}` : b.daAn === b.luotSo ? '{tui}{tich}  {sang} {kn_}' : nhanMoi('tui') ? 'Dùng một món không mất lượt' : '{tui}{luot}×0'; },

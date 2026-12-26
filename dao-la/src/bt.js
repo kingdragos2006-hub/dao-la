@@ -133,11 +133,22 @@ const bhSuc = b => Object.keys(HK).filter(k => b.them && b.them[k]).map(k => bhH
 const bhFx = (l, p) => l.map(m => { const [f, n] = m.length > 2 ? [m[0], m[2]] : m, c = m.length > 2 && m[1] < 100 ? m[1] + '%' : ''; return `{f_${f}}${c}${c ? ' ' : ''}{luot}${n}`; });
 const BH_AI = { e: 'dich', E: 'dich3', 2: 'dich2', a: 'ban', A: 'ban3', s: 'minh' }, bhAi = to => '{' + (BH_AI[to] || 'ngau') + '}';
 // các ý của một kỹ năng, mỗi ý một dòng
-function bhKN(k) {
-  const d = KN[k], L = [], ai = bhAi(d.to), nhat = d.lan ? '×' + d.lan : d.to[0] === 'r' ? '×' + d.to[1] : '';
+function bhKN(k, dang = 1) {
+  const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k], L = [], ai = bhAi(d.to), nhat = d.lan ? '×' + d.lan : d.to[0] === 'r' ? '×' + d.to[1] : '';
   if (d.suc) L.push(`{${d.k === 'c' ? 'cong' : 'phep'}}${d.suc}%${nhat} ${ai}`); if (d.hoi) L.push(`{hoi}${d.hoi}% ${ai}`); if (d.khien) L.push(`{khien}${d.khien}% ${d.suc ? '{minh}' : ai}`);
   L.push(...bhFx(d.gay || []).map(s => s), ...bhFx(d.cho || []).map(s => s + (d.suc ? '' : ' ' + ai)), ...bhFx(d.tu || []).map(s => s + ' {minh}'));
   if (d.cuop) L.push(`{no}−${d.cuop} {minh}{no}+${d.cuop}`); if (d.hut) L.push(`{hut}${d.hut}%`); if (d.neu) L.push(`{f_${d.neu[0]}}+${d.neu[1]}%`); if (d.ket) L.push(`{ket}+${d.ket}%`); if (d.xuyen) L.push(`{xuyen}${d.xuyen}%`); if (d.pha) L.push('{pha}'); if (d.tan) L.push('{sach}{dich}'); if (d.day) L.push('{cuoi}'); if (d.nhanh) L.push('{dau}'); if (d.sach) L.push('{sach}' + ai); if (d.chi) L.push(`{chi}+${d.chi}%`); if (d.hoiM) L.push(`{hoi}${d.hoiM}% {minh}`); if (d.hoiY) L.push(`{hoi}${d.hoiY}% {yeu}`); if (d.no) L.push(`{no}+${d.no} ${d.to === 'a' ? '{ban}' : '{ban3}'}`); if (d.noM) L.push(`{no}+${d.noM} {minh}`);
+  if (d.gia && d.gia.mau) L.push(`{mau}−${d.gia.mau}%`);
+  if (d.gia && d.gia.no) L.push(`{no}−${d.gia.no}`);
+  if (d.suat) L.push(`{luot}${d.suat.co}/${d.suat.nap}`);
+  if (d.tich) L.push(`{sao}+${d.tich[1]}`);
+  if (d.xa) L.push(`{sao}{sang}+${d.xa[1]}%`);
+  if (d.xa_luot && FX[d.xa_luot[0]]) L.push(`{f_${d.xa_luot[0]}}+{luot}${d.xa_luot[1]}`);
+  if (d.dang) L.push('{doi}Dáng');
+  if (d.bay) L.push(`{khien}Bẫy {luot}${d.bay.giu}`);
+  if (d.rut) L.push(`{luot}−${d.rut}`);
+  if (d.sau) L.push(`{sang}+${d.sau[1].suc ? d.sau[1].suc + '%' : d.sau[1].khien ? '{khien}' + d.sau[1].khien + '%' : d.sau[1].no ? '{no}' + d.sau[1].no : 'thêm'}`);
+  if (d.khi) L.push(`{thi}${d.khi[1].rut ? '{luot}−' + d.khi[1].rut : d.khi[1].suc ? '+' + d.khi[1].suc + '%' : d.khi[1].hoi ? '{hoi}+' + d.khi[1].hoi + '%' : 'thêm'}`);
   return L;
 }
 // tác dụng của quà quê, bảo vật

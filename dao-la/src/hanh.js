@@ -235,7 +235,7 @@ class HanhScr {
 
 // ===== Đổi thú từ kho ngay trong Hành trang (bên trái là 3 ô đội hình + vai trò, bên phải là kho thú lọc theo hệ & vai trò) =====
 function khoThuSheet(at, slot0 = 0) {
-  let slot = clamp(slot0, 0, Math.max(0, S.team.length - 1)), locEl = '', locVt = '', keo = null;
+  let slot = clamp(slot0, 0, Math.max(0, S.team.length - 1)), locEl = '', locVt = '', keo = null, xemId = null;
   const sc = { y: 0 }, dem = dem_(at), hs = dem ? .5 : 1;
   const tr = at != null ? tranOf(S, at) : null, foes = tr ? tr.foes() : null, lu = tr ? tr.luat : null;
   const loiHe = e => lu && (lu.el === e || lu.elM && lu.elM[e] > 0);
@@ -244,6 +244,7 @@ function khoThuSheet(at, slot0 = 0) {
   let oDoi = [], oKho = [];
   const dich = (ds, x, y, p = 8) => { for (let i = 0; i < ds.length; i++) { const o = ds[i]; if (o && x >= o[0] - p && x <= o[0] + o[2] + p && y >= o[1] - p && y <= o[1] + o[3] + p) return i; } return -1; };
   const thayVao = (id, j) => {
+    xemId = null;
     const cur = S.team.indexOf(id);
     if (cur === j) { slot = j; sfx('chon'); return; }
     if (cur >= 0) {
@@ -280,7 +281,7 @@ function khoThuSheet(at, slot0 = 0) {
 
     // cột trái: 3 ô đội hình hiện tại + vai trò của 3 con đang chọn (không chê, không bắt đủ vai) + thông tin ô đang chọn
     rr(lx, ly, lw, lh, 12, '#efe1c0', '#c2a97f', 2);
-    const tw0 = (lw - 22) / 3, th = Math.min(tw0 * 1.22, Math.max(66, lh - 104)), ty0 = ly + 11;
+    const tw0 = (lw - 22) / 3, th = Math.min(tw0 * 1.15, Math.max(66, lh - 146)), ty0 = ly + 11;
     S.team.forEach((id, i) => {
       const u = S.own[id], cx0 = lx + 6 + i * (tw0 + 5), mid = cx0 + tw0 / 2;
       oDoi[i] = [cx0, ty0, tw0, th + 20];
@@ -306,9 +307,30 @@ function khoThuSheet(at, slot0 = 0) {
       vaiPill('kt_vt' + i, cx0, vy0, vt, { h: 22, size: 12, max: tw0 });
     });
     // phần dưới cột trái: đang chọn thay ai + duyên của con đó
-    const sy = vy0 + 26, sh = ly + lh - sy - 6, sid = S.team[slot];
-    if (sid && sh >= 28) {
-      const sb = R[sid], hasB = sb && !rong_(sb), zc = chuMin(12.2);
+    if (xemId && (!S.own[xemId] || S.team.includes(xemId))) xemId = null;
+    const sy = vy0 + 26, sh = ly + lh - sy - 6, sid = S.team[slot], zc = chuMin(12);
+    if (sid && xemId && sh >= 40) {
+      const r = soDoi(S, slot, xemId), bwOk = Math.min(82, lw * .34);
+      rr(lx + 6, sy, lw - 12, sh, 9, '#fff6dd', GOLD, 2.4);
+      tx(tenCo(xemId) + ' thay ' + tenCo(sid), lx + 12, sy + 12, zc, RED, { max: lw - 24 });
+      const yLc = sy + 30, t0 = '{luc}' + r.lc0, w0 = bhW(t0, zc + .5);
+      bh(t0, lx + 12, yLc, zc + .5, INK, { goi: 0 });
+      muiSang(lx + 12 + w0 + 12, yLc, '#8a7460', .75);
+      const x1 = lx + 12 + w0 + 24, t1 = String(r.lc1), w1 = tw_(t1, zc + .5), cD = r.d > 0 ? TIN_XANH : r.d < 0 ? SAM_H : INK;
+      tx(t1, x1, yLc, zc + .5, cD);
+      if (r.d !== 0) {
+        veMui(x1 + w1 + 9, yLc, r.d > 0, cD, 3.8);
+        tx((r.d > 0 ? '+' : '−') + Math.abs(r.d), x1 + w1 + 16, yLc, zc, cD, { max: lx + lw - 12 - (x1 + w1 + 16) });
+      }
+      const wD = lw - 24 - bwOk - 6;
+      if (r.them.length || r.mat.length) {
+        let qy = sy + 49;
+        if (r.them.length) { tx('+' + r.them.map(d => d.ten).join(', '), lx + 12, qy, zc, TIN_XANH, { max: wD }); qy += 17; }
+        if (r.mat.length && qy <= sy + sh - 8) tx('−' + r.mat.map(d => d.ten).join(', '), lx + 12, qy, zc, SAM_H, { max: wD });
+      } else tx('Duyên không đổi', lx + 12, sy + 52, zc, NHAT_H, { f: 'b', max: wD });
+      btn('kt_ok', lx + lw - 10 - bwOk, sy + sh - 34, bwOk, 30, 'Đổi ngay', () => thayVao(xemId, slot), { c: '#3d8b57', size: zc });
+    } else if (sid && sh >= 28) {
+      const sb = R[sid], hasB = sb && !rong_(sb);
       rr(lx + 6, sy, lw - 12, sh, 9, '#fff6dd', '#c9b07c', 1.6);
       const tChon = 'Đang chọn: ' + tenCo(sid) + ' (' + lc(CHO_TEN[slot]) + ')';
       tx(tChon, lx + 13, sy + 13, zc, RED, { max: lw - 26 });
@@ -370,16 +392,24 @@ function khoThuSheet(at, slot0 = 0) {
           if (sy0 + ch > gy && sy0 < gy + gh) oKho.push([id, cx0, Math.max(sy0, gy), cw, Math.min(sy0 + ch, gy + gh) - Math.max(sy0, gy)]);
           const dim = keo && keo.tu < 0 && keo.id === id, hit = keo && keo.tu >= 0 && !inT && keo.x >= cx0 - 6 && keo.x <= cx0 + cw + 6 && keo.y >= sy0 - 6 && keo.y <= sy0 + ch + 6;
           G.save(); if (dim) G.globalAlpha *= .42; else if (inT) G.globalAlpha *= .74;
-          thuCard(cx0, cy0, cw, ch, { id, lv: u.lv, evo: u.evo }, { dong: 1, trongDoi: inT, glow: hit ? GOLD : null });
+          const isXem = !inT && xemId === id, rSw = !inT ? soDoi(S, slot, id) : null;
+          thuCard(cx0, cy0, cw, ch, { id, lv: u.lv, evo: u.evo }, { dong: 1, trongDoi: inT, glow: hit || isXem ? GOLD : null });
           G.restore();
           if (khacDich(id)) { rr(cx0 + cw - 22, cy0 + 23, 19, 19, 9.5, '#2d6b4f', '#fff', 1.6); ico(G, 'i_len', cx0 + cw - 20, cy0 + 25, 15); }
           if (inT) { const ch0 = S.team.indexOf(id); rr(cx0 + 2, cy0 + 24, 21, 21, 10.5, GOLD, INK, 1.8); ico(G, 'i_cho' + ch0, cx0 + 4, cy0 + 26, 17); }
+          else if (rSw && rSw.d !== 0) {
+            const up = rSw.d > 0, tD = (up ? '+' : '−') + Math.abs(rSw.d), zD = chuMin(12), wD = Math.min(cw - (khacDich(id) ? 28 : 8), tw_(tD, zD) + 18);
+            rr(cx0 + 2, cy0 + 23, wD >= 34 ? wD : 19, 19, 9.5, up ? '#2d7a47' : '#b83227', '#fff', 1.6);
+            veMui(cx0 + 11, cy0 + 32.5, up, '#fff', 3.8);
+            if (wD >= 34) tx(tD, cx0 + 17, cy0 + 32.5, zD, '#fff', { max: wD - 20 });
+          }
           if (hit) { rr(cx0 + cw / 2 - 15, cy0 + ch / 2 - 15, 30, 30, 15, '#2b7a6b', INK, 2.2); veDoi(cx0 + cw / 2, cy0 + ch / 2, 8.5, '#ffe9a3'); }
           zone('sw' + i, cx0, cy0, cw, ch, () => {
             if (inT) { slot = S.team.indexOf(id); sfx('chon'); toast('Đang chọn ' + tenCo(id) + ' (' + lc(CHO_TEN[slot]) + ')'); }
-            else thayVao(id, slot);
+            else if (xemId === id) thayVao(id, slot);
+            else { xemId = id; sfx('chon'); }
           }, {
-            keo: 1, ten: tenCo(id), cau: inT ? 'Đang trong đội. Chạm để chọn ô của nó' : 'Cấp ' + u.lv + '. Chạm để thay ' + tenCo(S.team[slot]) + ', hoặc kéo thả sang bên trái',
+            keo: 1, ten: tenCo(id), cau: inT ? 'Đang trong đội. Chạm để chọn ô của nó' : 'Cấp ' + u.lv + (rSw ? ', lực đội ' + (rSw.d > 0 ? '+' + rSw.d : rSw.d < 0 ? '−' + (-rSw.d) : 'không đổi') : '') + (isXem ? '. Chạm lần nữa để đổi vào đội' : '. Chạm để xem trước, chạm lần nữa hoặc kéo thả để đổi'),
             drag: (v, mx, my) => keoKT(v, id, inT ? S.team.indexOf(id) : -1, mx, my, cw, ch),
           });
         });

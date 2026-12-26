@@ -5,10 +5,10 @@
 const NOI = {
   // dựng một trận. at: số ải, { canh }, { dem }, { do }. Trả về phiếu trận T, mọi thứ màn đánh cần đều ở trong đó
   tao(at) {
-    const tr = tranOf(S, at), foes = tr.foes(Math.random), ht = hoTro(S, at), l = tr.luat, d = tr.kieu === 'do', b = new Battle([teamFor(S, at), foes], Math.random, l, ht);
+    const tr = tranOf(S, at), foes = tr.foes(Math.random), ht = hoTro(S, at), l = tr.luat, d = tr.kieu === 'do', hd = !!tr.haiDot, b = new Battle([teamFor(S, at), hd ? doiDot1(S, at, foes) : foes], Math.random, l, ht);
     // ten, mo, moMs: câu mở trận và để nó bao lâu; dong: đã có kết quả; quaDung: quà đã lấy ra dùng
     return { at, tr, kieu: tr.kieu, st: tr.st, ten: tr.st.ten + (tr.kieu === 'dem' ? ' ban đêm' : ''), mo: l ? `{${luatH(l)}}${l.ten}: ${lc(l.mo)}` : d ? '{vd}{luot}2  {cup}{sang}{vaodoi}' : tr.st.boss ? '{trum}{sang}{guc}' : '{dich3}{sang}{guc}', moMs: l || d ? 1500 : 900,
-      sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [] };
+      sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [], dot: 1, tongDot: hd ? 2 : 1, dich2: hd ? foes : null };
   },
   // người chơi vừa vào trận / đánh xong / bỏ trận. Gọi mấy lần cũng chỉ tính một lần
   vao(T) { if (T.vaoRoi) return; T.vaoRoi = 1; S.nk.vao++; commit(); },
@@ -16,7 +16,7 @@ const NOI = {
     if (T.dong) return; if (!T.b.over) return vuong(new Error('bao xong ma tran chua xong'), T.at);
     NOI.chia(T);
   },
-  chia(T) { T.dong = 1; TS = 1; const win = T.b.over === 1, out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
+  chia(T) { if (T.dong) return; T.dong = 1; const win = T.b.over === 1; if (win && T.dot === 1 && T.tongDot === 2) { const ht = Object.assign({}, T.ht, { qua: T.b.qua.slice(), mang: { doi: T.b.units.filter(u => !u.side), bauN: T.b.bau ? T.b.bau.n : 0, tk: Object.assign({}, T.b.tk, { vong: 0 }), an_: T.b.an_ } }), b = new Battle([teamFor(S, T.at), T.dich2], Math.random, T.luat, ht); return go(tranMoi(Object.assign({}, T, { ht, b, dot: 2, dong: 0, vaoRoi: 1, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
   bo(T) { if (T.dong) return; T.dong = 1; TS = 1; S.nk.roi++; commit(); go(veScr(T.at)); },
   // ---- việc trong trận có đụng tới bản lưu ----
   // người chơi dùng kỹ năng ô i lên v; máy tự chọn rồi đánh (cho địch, và cho đội mình lúc tự đánh)
@@ -64,6 +64,13 @@ const LOI = {
     if (t === 'no') return e.no >= b.canNo(e.u) && e.no - e.d < b.canNo(e.u) ? LOI.duNo : null;
     if (t === 'day') return { s: '{song}', c: '#ffe58a', z: 26 };
     if (t === 'round') return e.n === HOT_ROUND ? { s: 'Nắng gắt!', mo: '{vd}{sat}+20%', life: 900 } : null;
+    if (t === 'gia_mau') return { s: '−' + e.d, c: '#ff8a8a', z: 19, sub: '{mau}', sc: '#ffc0c0' };
+    if (t === 'suat') return e.nap ? { s: '+1 suất', c: '#b7f08c', z: 15, nho: 1, life: 800 } : null;
+    if (t === 'dau') return e.d > 0 ? { s: '{sao}+' + e.d, c: '#ffe58a', z: 17, nho: 1, life: 800 } : e.d < 0 ? { s: '{sao}Xả ' + (-e.d), c: '#ffd080', z: 18, nho: 1, life: 850 } : null;
+    if (t === 'dang') return { s: '{doi}Dáng ' + e.dang, c: '#c9ece0', z: 18, nho: 1, life: 900 };
+    if (t === 'bay') return e.no ? { s: 'Bẫy nổ!', c: '#ffd84a', z: 22, life: 950 } : e.on ? { s: 'Gài bẫy', c: '#e8c4ff', z: 18, nho: 1, life: 900 } : e.het ? { s: 'Hết bẫy', c: '#d7dde0', z: 16, nho: 1, life: 800 } : null;
+    if (t === 'rut') return { s: '{luot}−1', c: '#bfe9f7', z: 17, nho: 1, life: 800 };
+    if (t === 'nghi') return { s: 'Nghỉ', c: '#dfeeee', z: 20, sub: '{no}+' + NO_DUNG, sc: '#ffe58a', life: 850 };
     return null;
   },
   // dấu dưới con số sát thương: chí mạng, khắc hệ (×1,25 / ×2), bị kháng (×0,8 / ×0,5), vô hiệu (×0)
@@ -74,14 +81,14 @@ const LOI = {
   // thứ tự đi: [con, 0] của vòng này, rồi ['|'], rồi [con, 1] của vòng sau. q: hàng đang hiện (b.q chụp lúc có sự kiện turn, delay, keo)
   thuTu: (b, q) => [...q.filter(u => u.hp > 0).map(u => [u, 0]), ['|'], ...(b.over ? [] : b.sorted([...b.live(0), ...b.live(1)])).map(u => [u, 1])],
   // câu đọc cho người khiếm thị lúc chọn hay mở một kỹ năng: tên, mấy nhãn nhỏ, rồi đúng đoạn văn đang hiện trên màn. i: ô thứ mấy, el: hệ của con đó (có u thì khỏi đưa)
-  doc: (k, u, i, el) => KN[k].ten + '. ' + nhanKN(k, el || u && u.el, i, u && u.nt).join(', ') + '. ' + vanKN(k, u),
+  doc: (k, u, i, el) => KN[k].ten + '. ' + nhanKN(k, el || u && u.el, i, u && u.nt, u && u.dang).join(', ') + '. ' + vanKN(k, u),
   // kỹ năng hay món quà này phải chỉ vào một con không
-  mot: k => { const t = (KN[k] || QUA[k]).to; return t === 'e' || t === 'a' || t === 'g'; },
+  mot: (k, dang) => { const d = (typeof knEff === 'function' && KN[k] && dang === 2) ? knEff(k, 2) : (KN[k] || QUA[k]), t = d && d.to; return t === 'e' || t === 'a' || t === 'g'; },
   // kỹ năng này gặp địch đang đứng thì sao: 1 có con bị khắc, -2 toàn bộ địch vô hiệu, -1 không con nào bị khắc mà có con kháng/vô hiệu, 0 bình thường
-  khac(b, u, k) { const d = KN[k]; if (!d.suc || d.n) return 0; const l = b.targets(u, k).map(v => elMul(u.el, v.el, v.el2)); if (l.length && l.every(m => m === 0)) return -2; return l.some(m => m > 1) ? 1 : l.some(m => m < 1) ? -1 : 0; },
+  khac(b, u, k) { const d = typeof knEff === 'function' ? knEff(k, u.dang) : KN[k]; if (!d.suc || d.n) return 0; const l = b.targets(u, k).map(v => elMul(u.el, v.el, v.el2)); if (l.length && l.every(m => m === 0)) return -2; return l.some(m => m > 1) ? 1 : l.some(m => m < 1) ? -1 : 0; },
   // ước lượng con đang đi dùng k lên v: n sát thương, kill hạ được, m hệ số khắc hệ, ne địch đang Né, nhat tính cho mỗi nhát, s dòng hình, c màu viền
-  uoc(b, v, k) { const u = b.cur, d = KN[k], m = elMul(d.n ? null : u.el, v.el, v.el2), n = m === 0 ? 0 : Math.round(b.calc(u, v, k)) * (d.lan || 1), o = { n, m, kill: m > 0 && d.to[0] !== 'r' && d.to !== '2' && n >= v.hp + v.shield, ne: m > 0 && !!v.fx.ne, nhat: d.to[0] === 'r' }; o.s = LOIH.uoc(o); o.c = m === 0 ? '#d8573f' : o.ne ? '#8fa0a6' : o.kill ? GOLD : m > 1 ? '#ff9a6b' : '#8fa0a6'; return o; },
+  uoc(b, v, k) { const u = b.cur, d = b.effD ? b.effD(u, k, v) : KN[k], m = elMul(d.n ? null : u.el, v.el, v.el2), n = m === 0 ? 0 : Math.round(b.calc(u, v, k)) * (d.lan || 1), o = { n, m, kill: m > 0 && d.to[0] !== 'r' && d.to !== '2' && n >= v.hp + v.shield, ne: m > 0 && !!v.fx.ne, nhat: d.to[0] === 'r' }; o.s = LOIH.uoc(o); o.c = m === 0 ? '#d8573f' : o.ne ? '#8fa0a6' : o.kill ? GOLD : m > 1 ? '#ff9a6b' : '#8fa0a6'; return o; },
   // chạm v không được thì nói vì sao; chuỗi rỗng là không có gì để nói
   phi(k, v) { const d = QUA[k]; return d.to === 'a' && (d.hoi && v.hp >= v.max || d.no && v.no >= 100) ? v.ten + (d.hoi ? ' đang đầy máu' : ' đang đầy nộ') : ''; },
-  chan(k, v) { return v.side && LOI.mot(k) && v.hp > 0 && KN[k].suc ? 'Có con đang Chắn đòn, phải đánh nó trước' : ''; },
+  chan(k, v, dang) { const d = (typeof knEff === 'function' && KN[k] && dang === 2) ? knEff(k, 2) : KN[k]; return v.side && LOI.mot(k, dang) && v.hp > 0 && d && (d.suc || d.to === 'e') ? 'Có con đang Chắn đòn, phải đánh nó trước' : ''; },
 };

@@ -55,7 +55,7 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
   await e.tap('go'); await e.tick(1200, 32);
   e.daXem(); X.modals.length = 0;
 
-  T('CAP_NHAT[0] là v2.5 — Cả Đảo Thức Giấc', X._ev('CAP_NHAT[0].ten') === 'v2.5 — Cả Đảo Thức Giấc', X._ev('CAP_NHAT[0].ten'));
+  T('CAP_NHAT có mục v2.5 — Cả Đảo Thức Giấc', X._ev("CAP_NHAT.some(b => b.ten === 'v2.5 — Cả Đảo Thức Giấc')"));
   T('Mặc định chọn bộ nhạc Đông Ấm (dg)', X._ev('Nhac.boNhac()') === 'dg', X._ev('Nhac.boNhac()'));
 
   const BAI8 = ['nha_dg', 'suong_dg', 'suong_d_dg', 'nom_dg', 'nom_d_dg', 'sam_dg', 'sam_d_dg', 'trum_dg'];

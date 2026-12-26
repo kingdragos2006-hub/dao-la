@@ -257,6 +257,13 @@ function btn(id, x, y, w, h, label, fn, o = {}) {
 function shade(c, k) { const n = parseInt(c.slice(1), 16), f = v => clamp(Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k), 0, 255); return `rgb(${f(n >> 16)},${f(n >> 8 & 255)},${f(n & 255)})`; }
 function chip(x, y, s, c, o = {}) { const sz = o.size || 13, w = tw_(s, sz) + 16 + (o.ic ? sz + 6 : 0), h = sz + 11; rr(x, y, w, h, h / 2, c, INK, 2.5); if (o.ic) ico(G, o.ic, x + 6, y + h / 2 - sz * .65, sz * 1.3); tx(s, x + 8 + (o.ic ? sz + 6 : 0), y + h / 2, sz, o.col || '#fff'); return w; }
 
+function veMui(x, y, up, c, r = 4.5) {
+  G.save(); G.fillStyle = c; G.beginPath();
+  if (up) { G.moveTo(x, y - r); G.lineTo(x + r, y + r * .8); G.lineTo(x - r, y + r * .8); }
+  else { G.moveTo(x, y + r); G.lineTo(x + r, y - r * .8); G.lineTo(x - r, y - r * .8); }
+  G.closePath(); G.fill(); G.restore();
+}
+
 // ---- chuyển động ----
 let now = 0, TS = 1, anims = [], busyUntil = 0;
 const nudge = (ms = 500) => { busyUntil = Math.max(busyUntil, now + ms); };

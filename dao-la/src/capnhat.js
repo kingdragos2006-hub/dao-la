@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-5-1-dan-cu-vo-moi',
+    ngay: '26/12/2026',
+    ten: 'v2.5.1 — Đàn Cũ Võ Mới',
+    ic: 'i_luc',
+    muc: [
+      'Cả đàn học lại kỹ năng theo nhiều lối chơi: con không cần chờ, con đốt máu, con gài bẫy, con đổi dáng.',
+      'Nhiều ải có hai đợt địch. Thắng đợt 1, đội hồi lại 20% máu rồi gặp ngay đợt 2.',
+      'Chọn đồ là thấy ngay cả bộ đang mặc, mặc thử và so hơn kém trước khi đeo.',
+      'Tiến hoá, bắt thú và trùm ra sân đều có cảnh 3D riêng. Chạm để bỏ qua.',
+      'Hết chiêu dùng được thì có nút Nghỉ để lấy thêm nộ.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-5-ca-dao-thuc-giac',
     ngay: '26/12/2026',
     ten: 'v2.5 — Cả Đảo Thức Giấc',

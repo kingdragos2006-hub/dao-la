@@ -63,7 +63,9 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   T('trong kho có thú ở nhà để đổi vào đội', !!nutKho);
   if (nutKho) {
     await e.tap(nutKho.id); await e.tick(200);
-    T('chạm thú trong kho đổi ngay vào đội hình và lưu lại', X.S.team[0] !== doiTruoc[0], `${doiTruoc[0]} -> ${X.S.team[0]}`);
+    T('chạm một lần chỉ xem trước, đội hình chưa đổi', X.S.team.join() === doiTruoc.join());
+    await e.tap(nutKho.id); await e.tick(200);
+    T('chạm lần nữa thì đổi vào đội hình và lưu lại', X.S.team[0] !== doiTruoc[0], `${doiTruoc[0]} -> ${X.S.team[0]}`);
   }
   await e.tap('mx'); await e.tick(200);
 
