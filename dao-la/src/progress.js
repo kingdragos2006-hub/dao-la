@@ -15,7 +15,27 @@ const powerOfU = (u, them, suu = null) => { const s = statsOf(u.id, u.lv, u.evo,
 // rieng: { id: { them } } lấy từ sucDoi (gắn thêm _suu không liệt kê để powerOfT tự cộng Sưu tập)
 const powerOfT = (us, rieng, suu = null) => { const ks = us.map(u => netK(u.id, u.evo)), f = suu || (rieng && rieng._suu) || null; return us.reduce((a, u) => a + powerOfU(u, themOf(ks, rieng && rieng[u.id] && rieng[u.id].them), f), 0); };
 // lực đội mình: luôn là một con số duy nhất trên mọi bản đồ (ngày, đêm, Cây Đa, mục Thú, hành trang)
-const lucDoiMinh = s => { const x = s || (typeof S !== 'undefined' ? S : null); return x ? powerOfT(teamUnits(x), sucDoi(x)) : 0; };
+const BO_NGOAI = { rom: [2, 3], gom: [3], bac: [3], luavan: [3], suong: [2, 3], dong: [3] };
+const mocBoNgoai = set => { let n = 0; if (set) for (const k in BO_NGOAI) for (const m of BO_NGOAI[k]) if ((set[k] || 0) >= m) n++; return n; };
+// lực chiến: Máu/5 + Công + Phép + Giáp + Kháng + Tốc từ chỉ số cuối cùng, thưởng bộ đồ không cộng thẳng vào chỉ số tính thêm 3% mỗi mốc
+function lucChien(u, them, suu = null) {
+  const s = statsOf(u.id, u.lv, u.evo, u.gears || [], them, suu);
+  const hp = Math.round(s.hp * (u.hpm || 1)), atk = Math.round(s.atk * (u.manh || 1)), mag = Math.round(s.mag * (u.manh || 1));
+  return Math.round((hp / 5 + atk + mag + s.def + s.res + s.spd) * (1 + 0.03 * mocBoNgoai(s.set)));
+}
+const lucChienDoi = (us, rieng, suu = null) => { const f = suu || (rieng && rieng._suu) || null; return us.reduce((a, u) => a + lucChien(u, rieng && rieng[u.id] && rieng[u.id].them, f), 0); };
+function lucChienPhan(u, them, suu = null) {
+  const cap = lucChien({ id: u.id, lv: u.lv, evo: u.evo, gears: [], hpm: u.hpm, manh: u.manh }, null, null);
+  const coDo = lucChien(u, null, null), coSuu = lucChien(u, null, suu), tong = lucChien(u, them, suu);
+  return { cap, do: coDo - cap, suu: coSuu - coDo, duyen: tong - coSuu, tong };
+}
+function lucChienDoiPhan(us, rieng, suu = null) {
+  const f = suu || (rieng && rieng._suu) || null, o = { cap: 0, do: 0, suu: 0, duyen: 0, tong: 0 };
+  for (const u of us) { const p = lucChienPhan(u, rieng && rieng[u.id] && rieng[u.id].them, f); o.cap += p.cap; o.do += p.do; o.suu += p.suu; o.duyen += p.duyen; o.tong += p.tong; }
+  return o;
+}
+const lucChienThu = (s, id) => { const x = s || (typeof S !== 'undefined' ? S : null); return x && x.own && x.own[id] ? lucChien(unitOf(x, id), sucCua(x, id).them, suuTong(x)) : 0; };
+const lucDoiMinh = s => { const x = s || (typeof S !== 'undefined' ? S : null); return x ? lucChienDoi(teamUnits(x), sucDoi(x)) : 0; };
 // ---- Bộ sưu tập: thân mật, duyên, sưu tập ----
 const soTim = o => THAN_MOC.filter(m => (o.tm || 0) >= m).length;
 function addThan(S, id, n) { const o = S.own[id]; if (!o) return 0; const a = soTim(o); o.tm = Math.min(THAN_MOC[THAN_MOC.length - 1], (o.tm || 0) + n); return soTim(o) - a; }
@@ -64,7 +84,7 @@ function hoTro(S, at) {
 const themQua = (S, k, n = 1) => { S.qua[k] = Math.min(QUA_CAP, (S.qua[k] || 0) + n); };
 function roiQua(S, rnd, n) { const o = []; for (let i = 0; i < n; i++) { let r = rnd() * Q_IDS.reduce((a, k) => a + QUA[k].w, 0), k = Q_IDS[0]; for (const j of Q_IDS) if ((r -= QUA[j].w) < 0) { k = j; break; } themQua(S, k); o.push(k); } return o; }
 function choAn(S, id, k) { if (!(S.qua[k] > 0) || !S.own[id] || soTim(S.own[id]) >= THAN_MOC.length) return null; S.qua[k]--; const me = ME[id] === k, n = me ? THAN_DUOC.me : THAN_DUOC.an; return { me, n, tim: addThan(S, id, n) }; }
-const foesFor = i => STAGES[i].foe.map(([id, lv, evo, hpm]) => ({ id, lv, evo: evo || 0, hpm: hpm || 1, boss: hpm > 1, gears: [] }));
+const foesFor = i => STAGES[i].foe.map(([id, lv, evo, hpm]) => ({ id, lv, evo: evo || 0, hpm: (hpm || 1) * (STAGES[i].day || 1), boss: hpm > 1, gears: [] }));
 // độ ngẫu hứng của máy theo ải: ải đầu đánh hiền
 // ---- Cây Đa: cành n (từ 1) luôn ra đúng một đội, thua thì nghĩ cách rồi leo lại ----
 const DA_THU = SP_IDS.filter(i => !SPECIES[i].mot);
@@ -153,7 +173,7 @@ const doiNhGia = (S, id) => S.own[id].dn ? 0 : evoCost(id);
 function doiNhanh(S, id) { const o = S.own[id], c = doiNhGia(S, id); if (!o.evo || SPECIES[id].mot || S.ho < c) return false; S.ho -= c; delete o.dn; o.evo = o.evo === 2 ? 1 : 2; return true; }
 // Mọi thứ cần biết về một trận. at: số ải, { canh: n } Cây Đa, { dem: i } ải đêm, { do: id } thú câu đố
 function tranOf(S, at) {
-  if (typeof at !== 'object') return { kieu: 'ngay', i: at, st: STAGES[at], sc: STAGES[at].sc || null, luat: null, noise: foeNoise(at), tran: LV_CAP, foes: () => foesFor(at) };
+  if (typeof at !== 'object') return { kieu: 'ngay', i: at, st: STAGES[at], sc: STAGES[at].sc || null, luat: STAGES[at].luat || null, noise: foeNoise(at), tran: LV_CAP, foes: () => foesFor(at) };
   if (at.canh) { const st = canhOf(at.canh); return { kieu: 'da', i: 99, st, luat: st.luat, noise: daNoise(at.canh), tran: LV_CAP, foes: () => daFoes(at.canh) }; }
   if (at.dem != null) { const d = DEM[at.dem]; return { kieu: 'dem', i: 99, st: STAGES[at.dem], luat: d.luat, noise: 0.05, tran: d.tran, foes: () => demFoes(at.dem) }; }
   return { kieu: 'do', i: 99, st: { ten: SPECIES[at.do].ten[0], boss: 1 }, luat: null, noise: 0.05, tran: LV_CAP, foes: () => doFoes(S, at.do) };
@@ -165,7 +185,7 @@ function settle(S, at, win, foes, rnd, tk) {
   if (typeof at === 'object' && !at.canh) return settleDem(S, at, win, foes, rnd, tk);
   const cu = chupBo(S), da = typeof at === 'object' ? at.canh : 0, i = da ? -1 : at, st = da ? canhOf(da) : STAGES[i], first = win && (da ? da > S.tang : i >= S.clear), out = { da, mai: 0, win, first, exp: [], xu: 0, la: 0, ho: 0, gear: [], got: [], dup: [], full: win && S.bag.length >= BAG_CAP };
   const base = foes.reduce((a, f) => a + 6 + 7 * f.lv, 0) * (win ? 1 : 0.5), bench = Object.keys(S.own).filter(id => !S.team.includes(id));
-  for (const id of S.team) { const o = S.own[id], a = { id, lv0: o.lv, e0: o.exp }; a.up = gainExp(o, Math.round(base)); a.lv1 = o.lv; a.e1 = o.exp; a.gain = Math.round(base); out.exp.push(a); }
+  for (const id of S.team) { const o = S.own[id], a = { id, lv0: o.lv, e0: o.exp, lc0: lucChienThu(S, id) }; a.up = gainExp(o, Math.round(base)); a.lv1 = o.lv; a.e1 = o.exp; a.gain = Math.round(base); out.exp.push(a); }
   for (const id of bench) gainExp(S.own[id], Math.round(base * 0.5));
   if (win) {
     S.wins++;
@@ -190,6 +210,7 @@ function settle(S, at, win, foes, rnd, tk) {
 // sau trận: đội thân nhau hơn, nhặt quà, và xem có duyên, hội, vùng nào vừa lên bậc
 function thanTran(S, out, cu, rnd, quaN) {
   out.than = out.win ? THAN_DUOC.thang : THAN_DUOC.thua; for (const id of S.team) addThan(S, id, out.than);
+  for (const a of out.exp || []) a.lc1 = lucChienThu(S, a.id);
   out.qua = out.win ? roiQua(S, rnd, quaN) : []; out.len = moiBo(S, cu); return out;
 }
 // thắng rồi thì xem có giải được câu đố nào không
@@ -197,7 +218,7 @@ function xetDo(S, foes, tk) { if (!tk || Math.max(...foes.map(f => f.lv)) < DO_C
 function settleDem(S, at, win, foes, rnd, tk = {}) {
   const cu = chupBo(S), out = { da: 0, mai: 0, win, first: false, exp: [], xu: 0, la: 0, ho: 0, gear: [], got: [], dup: [], full: false, an: 0, anMoi: 0, moc: 0, cau: [] };
   const base = foes.reduce((a, f) => a + 6 + 7 * f.lv, 0) * (win ? 1.2 : 0.5) * (at.do ? 1.6 : 1);
-  for (const id of S.team) { const o = S.own[id], a = { id, lv0: o.lv, e0: o.exp }; a.up = gainExp(o, Math.round(base)); a.lv1 = o.lv; a.e1 = o.exp; a.gain = Math.round(base); out.exp.push(a); }
+  for (const id of S.team) { const o = S.own[id], a = { id, lv0: o.lv, e0: o.exp, lc0: lucChienThu(S, id) }; a.up = gainExp(o, Math.round(base)); a.lv1 = o.lv; a.e1 = o.exp; a.gain = Math.round(base); out.exp.push(a); }
   for (const id of Object.keys(S.own)) if (!S.team.includes(id)) gainExp(S.own[id], Math.round(base * 0.5));
   if (!win) out.xu = 6;
   else {

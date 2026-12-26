@@ -8,6 +8,9 @@ const CAP_NHAT = [
     ic: 'i_dep',
     muc: [
       'Mở menu thì cảnh phía sau vẫn sống. Nút nào cũng có tên, bớt nút trùng và chữ thừa.',
+      'Luật, thời tiết, bị động, quà và đồ đều ghi rõ áp dụng cho ai.',
+      'Ải nào cũng có một luật riêng, một mặt tốt một mặt xấu. Chạm vào hai hình nhỏ để đọc.',
+      'Lực chiến hiện trên từng con thú và cả đội, chạm vào số để xem từ đâu mà có.',
       'Chiêu thức diễn lại toàn bộ: mười hai hệ mười hai chất, chiêu cuối có đèn rọi. Nước, gió, mưa ăn khớp với cảnh.',
       'Chiêu nào ra chiêu nấy: gọi ba bò chín trâu là có đủ ba bò chín trâu chạy qua.',
       'Bộ nhạc mới Đông Ấm cho mùa đông. Vào Cài đặt chạm bông tuyết để đổi qua lại với nhạc cũ.',

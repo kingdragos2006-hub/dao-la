@@ -85,7 +85,7 @@ const LOIH = {
   // ước lượng: khoảng bao nhiêu, mỗi nhát, và khắc hệ hay hạ được. o: { n, m, kill, ne, nhat }
   uoc: o => o.m === 0 ? '{vohieu}×0' : `~${o.n}${o.nhat ? '{ngau}' : ''}${o.ne ? '{f_ne}' : o.kill ? '{guc}' : o.m >= 2 ? '{len}×2' : o.m > 1 ? '{len}' : o.m <= 0.5 ? '{xuong}×0,5' : o.m < 1 ? '{xuong}' : ''}`,
   // dòng nhỏ dưới tên trận: vòng mấy, luật gì
-  vong(T, n = T.b.round || 1) { return '{vd}' + n + (T.luat ? `  {${luatH(T.luat)}}${T.luat.ten}` : '') + (n >= HOT_ROUND ? '  {nang}+' + 20 * (n - HOT_ROUND + 1) + '%' : ''); },
+  vong(T, n = T.b.round || 1) { return '{vd}' + n + (T.luat && !T.luat.tot ? `  {${luatH(T.luat)}}${T.luat.ten}` : '') + (n >= HOT_ROUND ? '  {nang}+' + 20 * (n - HOT_ROUND + 1) + '%' : ''); },
   // tên hiệu ứng: ba lần đầu gặp thì còn kèm chữ
   fx: id => `{f_${id}}` + (nhanMoi('f_' + id) ? FX[id].ten : ''),
 };

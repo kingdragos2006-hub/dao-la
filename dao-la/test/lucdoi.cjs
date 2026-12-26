@@ -15,7 +15,7 @@ const sv = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json', 'utf8'));
   const doc = async () => { chu = []; X._ev('nudge(300)'); await e.tick(80, 40); return chu; };
 
   const goc = X.lucDoiMinh();
-  T('lucDoiMinh trả về số dương khớp powerOfT(teamUnits, sucDoi)', goc > 0 && goc === X._ev('powerOfT(teamUnits(S), sucDoi(S))'), goc);
+  T('lucDoiMinh trả về số dương khớp tổng lực chiến từng con', goc > 0 && goc === X._ev('S.team.reduce((a, id) => a + lucChienThu(S, id), 0)'), goc);
 
   // 1) Đi qua đủ 12 ải ngày
   for (let i = 0; i < 12; i++) {

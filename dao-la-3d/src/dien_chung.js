@@ -671,7 +671,7 @@ const { dienChung, kieuChung } = (() => {
     },
     async dung(c, v) {
       // vật trồi lên từ sân (đỉnh đá, trống đồng, bảng vàng, tháp, cột loa, bếp than, vỏ chuối...), xong lặn xuống
-      const { a, ds, H, S, cam, he, lon } = c, doi = !!v.doi, p0 = doi ? tam(ds) : (ds.length > 1 ? tam(ds) : ds[0].nha);
+      const { a, ds, H, S, cam, he, lon } = c, doi = !!v.doi, p0 = tam(ds);
       if (lon) { await moMan(c, 520); mayDich(c, ds, 380); }
       else { if (!doi) quayMat(c, p0); nhich(c, p0, .3, 1.12); a.dong({ goc: bep(.84), than: { r: [10, 0, 0] }, ...tay(60) }, 160); await wait(160); }
       const nhom = v.dan || [[v.id, v.n || 1]], msds = [], s0 = v.s || 1;

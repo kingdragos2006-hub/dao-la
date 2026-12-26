@@ -640,11 +640,13 @@ function thuCard(x, y, w, h, u, o = {}) {
 
   // nhãn cấp, vai trò và sưu tập vẽ không xoay để chữ luôn sắc nét và đo khung chuẩn
   if (u.lv) nhanCap(x - 4, Math.max(1, y0 - 5), u.lv, coNhan(w) + 1, { c: u.boss ? RED : INK, v: u.boss || bac ? GOLD : null, goi: 0 });
+  const lcVal = !o.max && o.lc !== 0 && w >= 58 ? (o.lc != null ? o.lc : (!o.bare && u.lv && typeof lucChien === 'function' ? (S && S.own && S.own[u.id] && S.own[u.id].lv === u.lv && S.own[u.id].evo === (+u.evo || 0) ? lucChienThu(S, u.id) : lucChien(u)) : 0)) : 0;
+  const lcSz = chuMin(12), lcTxt = lcVal ? '{luc}' + lcVal : '', lcPw = lcVal ? Math.min(w - m * 2 - 2, bhW(lcTxt, lcSz) + 8) : 0, lcPh = lcSz + 5;
   if (!o.max && o.vt !== 0 && w >= 54) {
-    const vt = vaiTroOf(u.id, u.evo), vz = clamp(w * .23, 18, 24), vx = x + m + 2, vy = y0 + wy + wh - vz - 2;
+    const vt = vaiTroOf(u.id, u.evo), vz = clamp(w * .23, 18, 24), vx = x + m + 2, chong = lcVal && x + w - m - 2 - lcPw < vx + vz + 4, vy = y0 + wy + wh - vz - 2 - (chong ? lcPh + 3 : 0);
     rr(vx - 1, vy - 1, vz + 2, vz + 2, vz * .38, 'rgba(18,30,36,.86)', VAI_TRO[vt].c, 1.8);
     ico(G, vtBT(vt), vx + 1, vy + 1, vz - 2);
-    if (nb && !o.bare && !u.boss && o.suu !== 0 && w >= 78) {
+    if (!lcVal && nb && !o.bare && !u.boss && o.suu !== 0 && w >= 78) {
       const su = suuCua(u.id), sz = chuMin(12), s1 = su.k === 'cong' ? '{cong}+1' : su.k === 'thu' ? '{giap}+1' : su.bh;
       const room = w - m * 2 - vz - 6, txt = bhW(su.bh, sz) + 10 <= room ? su.bh : s1, pw = bhW(txt, sz) + 8, ph = sz + 5;
       if (pw <= room + 2) {
@@ -653,6 +655,11 @@ function thuCard(x, y, w, h, u, o = {}) {
         bh(txt, sx + pw / 2, sy + ph / 2, sz, '#e7fad4', { al: 'center', goi: 0 });
       }
     }
+  }
+  if (lcVal) {
+    const sx = x + w - m - 2 - lcPw, sy = y0 + wy + wh - lcPh - 2;
+    rr(sx, sy, lcPw, lcPh, lcPh / 2, 'rgba(18,38,44,.9)', '#e5b94c', 1.6);
+    bh(lcTxt, sx + lcPw / 2, sy + lcPh / 2, lcSz, '#ffe9a3', { al: 'center', max: lcPw - 4, goi: 0 });
   }
   if (o.max) {
     const bh = w * .125, bx = x + w * .05, by = y + h - bh - w * .1, bw = w * .9, p = o.hp / o.max; bar(bx, by, bw, bh, p, p > .5 ? '#57a84c' : p > .22 ? '#eda42a' : '#dc4530', '#4b3a3c', (o.ghost || o.hp) / o.max);
@@ -834,12 +841,28 @@ function moKN(k, el, i, u) {
 }
 // tờ đọc bị động của một con, cho những chỗ chật chỉ hiện được một phần
 function moNet(id, evo) {
-  const n = netK(id, evo), sc = { y: 0 }, s = vanNet(n), nhan = ['Bị động, tự chạy'], wd = w => w - 122, cao = w => hangNhan(0, 0, wd(w), nhan, 0) + 7 + doanKN(0, 0, wd(w), s, 14.5, { co: fxCo(n), ve: 0 }); say('Bị động ' + NET[n].ten + '. ' + s);
+  const n = netK(id, evo), sc = { y: 0 }, s = vanNet(n), nhan = ['Bị động, tự chạy', ['Áp dụng: ' + apInfo(NET[n]).ten, apInfo(NET[n]).bg]], wd = w => w - 122, cao = w => hangNhan(0, 0, wd(w), nhan, 0) + 7 + doanKN(0, 0, wd(w), s, 14.5, { co: fxCo(n), ve: 0 }); say('Bị động ' + NET[n].ten + '. ' + s);
   openModal(sheet(Math.min(W - 40, 122 + chuMin(14.5) * 34), w => Math.max(144, 54 + cao(w) + 18), NET[n].ten, (x, y, w, h) => { ico(G, 'net', x + 20, y + 56, 66); hopChu('', sc, x + 104, y + 54, wd(w), h - 66, cao(w), () => { const q = y + 54 + hangNhan(x + 104, y + 54, wd(w), nhan) + 7; doanKN(x + 104, q, wd(w), s, 14.5, { co: fxCo(n) }); }); }));
 }
 
 /* Thẻ của một con CHƯA CÓ: hình thật, tên đọc rõ, chỉ nhạt màu và viền đứt như chỗ còn chừa trong sổ dán. Nhãn nằm đúng chỗ của nhãn cấp.
    Vẽ một lần rồi nhớ đệm như thẻ thường, nên cả lưới 30 thẻ mỗi khung hình chỉ là 30 lần dán ảnh. Dùng chung cho mọi danh sách */
+function lucSheet(ten, p, mo = '') {
+  const z = chuMin(13.5), zm = chuMin(12.5), rows = [['cap', 'Cấp và tiến hoá', p.cap, 0], ['do_', 'Trang bị và bộ đồ', p.do, 1], ['suu', 'Sưu tập', p.suu, 1], ['duyen', 'Duyên đôi', p.duyen, 1]];
+  const note = mo || 'Tính từ Máu chia 5 cộng Công, Phép, Giáp, Kháng, Tốc và 3% cho mỗi mốc bộ đồ ngoài chỉ số.';
+  openModal(sheet(440, w => 52 + rows.length * 39 + 10 + lines(note, w - 36, zm).length * (zm * 1.36) + 14, ten, (x, y, w) => {
+    bh('{luc}' + p.tong, x + w - 54, y + 25, 19, RED, { al: 'right', f: 'd', goi: 0 });
+    let q = y + 50;
+    rows.forEach(([k, t, v, dau], i) => {
+      rr(x + 16, q, w - 32, 34, 10, i % 2 ? '#f3e5c5' : '#fff6dd', '#cdb27c', 1.6);
+      ico(G, hinhBT(k), x + 24, q + 6, 22);
+      tx(t, x + 52, q + 17, z, INK, { max: w - 140 });
+      tx(dau && v > 0 ? '+' + v : String(v), x + w - 26, q + 17, 15.5, dau && v > 0 ? '#2d6b4f' : v ? INK : '#7b6a5c', { al: 'right' });
+      q += 39;
+    });
+    para(note, x + 18, q + 4, w - 36, zm, '#5d4a48', { lh: zm * 1.36 });
+  }));
+}
 const coNhan = w => clamp(w * .108, Math.max(12, Math.min(chuMin(12), w * .16)), 17); // cỡ chữ của nhãn ở góc thẻ
 function chuaBase(id, evo, w, h) {
   const q = RS(), px = w * 1.02 * q, k = ['chua', id, +evo || 0, Math.round(w * q), Math.round(h * q), anhSo(id, evo, px)].join(); let c = baseCache.get(k); if (c) return c;

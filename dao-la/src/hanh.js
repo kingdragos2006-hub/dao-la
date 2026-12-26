@@ -18,7 +18,7 @@ const AI_H = { a: 'Một con đội mình còn đứng', A: 'Mọi con đội m�
 const fxH = d => [...(d.cho || []), ...(d.gay || [])].map(([f]) => FX[f].ten + ': ' + lc(FX[f].mo) + '.').join(' ');
 // thử món này lên từng con trong đội trên một trận nháp để ra đúng số máu, số khiên của trận sắp vào
 function thuH(d, at) {
-  if (S.team.length < 3) return ''; const i = at == null ? 0 : at, tr = tranOf(S, i), lu = tr.luat, l = lu && (d.hoi && lu.hoi != null || d.no && lu.it != null) ? 'Luật ' + lu.ten + ' của trận này: ' + lc(lu.mo) + '.' : ''; if (!(d.hoi || d.khien || d.dung)) return l;
+  if (S.team.length < 3) return ''; const i = at == null ? 0 : at, tr = tranOf(S, i), lu = tr.luat, l = lu && (d.hoi && lu.hoi != null || d.khien && lu.khien != null || d.no && lu.it != null) ? 'Luật ' + lu.ten + ' của trận này: ' + lc(lu.mo) + '.' : ''; if (!(d.hoi || d.khien || d.dung)) return l;
   const b = new Battle([teamFor(S, i), tr.foes()], () => .5, lu, hoTro(S, i));
   return 'Với đội bây giờ: ' + b.units.filter(u => !u.side).map(u => { u.shield = 0; u.hp = d.dung ? 0 : 1; const c = u.hp; b.giup(d, [u]); return tenThu(u.id, u.evo) + ' ' + (d.khien ? u.shield : u.hp - c); }).join(', ') + (d.khien ? ' khiên.' : ' máu.') + (l ? ' ' + l : '');
 }
@@ -237,9 +237,10 @@ class HanhScr {
 function khoThuSheet(at, slot0 = 0) {
   let slot = clamp(slot0, 0, Math.max(0, S.team.length - 1)), locEl = '', locVt = '', keo = null;
   const sc = { y: 0 }, dem = dem_(at), hs = dem ? .5 : 1;
-  const foes = at != null ? tranOf(S, at).foes() : null;
-  const khacDich = id => foes && foes.some(f => elMul(SPECIES[id].el, SPECIES[f.id].el, SPECIES[f.id].el2) > 1);
-  const khacHe = e => foes && foes.some(f => elMul(e, SPECIES[f.id].el, SPECIES[f.id].el2) > 1);
+  const tr = at != null ? tranOf(S, at) : null, foes = tr ? tr.foes() : null, lu = tr ? tr.luat : null;
+  const loiHe = e => lu && (lu.el === e || lu.elM && lu.elM[e] > 0);
+  const khacDich = id => foes && foes.some(f => elMul(SPECIES[id].el, SPECIES[f.id].el, SPECIES[f.id].el2) > 1) || loiHe(SPECIES[id].el);
+  const khacHe = e => foes && foes.some(f => elMul(e, SPECIES[f.id].el, SPECIES[f.id].el2) > 1) || loiHe(e);
   let oDoi = [], oKho = [];
   const dich = (ds, x, y, p = 8) => { for (let i = 0; i < ds.length; i++) { const o = ds[i]; if (o && x >= o[0] - p && x <= o[0] + o[2] + p && y >= o[1] - p && y <= o[1] + o[3] + p) return i; } return -1; };
   const thayVao = (id, j) => {
@@ -271,7 +272,8 @@ function khoThuSheet(at, slot0 = 0) {
     oDoi = []; oKho = [];
     const B = sucBo(S), R = sucDoi(S, hs), suu = B.suu, pw = lucDoiMinh(), nd = B.ds.length;
     const txT = x + 28 + tw_('Đổi thú trong kho', 21, 'd');
-    bh('{luc}' + pw + '   {duyen}' + nd + '  {suu}' + suu.n + '/' + SP_IDS.length, txT, y + 26, 15.5, '#2d5b2f', { max: x + w - 58 - txT, cau: 'Lực đội ' + pw + ', đang có ' + nd + ' duyên và ' + suu.n + '/' + SP_IDS.length + ' loài sưu tập' });
+    bh('{luc}' + pw + '   {duyen}' + nd + '  {suu}' + suu.n + '/' + SP_IDS.length, txT, y + 26, 15.5, '#2d5b2f', { max: x + w - 58 - txT, cau: 'Lực chiến đội ' + pw + ', chạm vào số lực chiến để xem chi tiết' });
+    zone('kt_luc', txT - 4, y + 8, bhW('{luc}' + pw, 15.5) + 10, 34, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 con trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw, cau: 'Chạm để xem phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' });
 
     const lx = x + 14, ly = y + 48, lw = clamp((w - 36) * .37, 236, 286), lh = h - 58;
     const rx = lx + lw + 10, rw = x + w - 14 - rx;
@@ -324,7 +326,7 @@ function khoThuSheet(at, slot0 = 0) {
       ico(G, e ? hinhBT(heBT(e)) : 'i_ds', bx + (bw - iz) / 2, ly + dn + (fh - iz) / 2, iz);
       if (e && khacHe(e)) ico(G, 'i_len', bx + bw - 15, ly + dn + 2, 13);
       zone('kt_f' + i, bx - 1, ly - 3, bw + 2, fh + 6, () => { locEl = on ? '' : e; sc.y = 0; sfx('lat'); }, {
-        ten: e ? 'Hệ ' + EL[e].ten : 'Tất cả hệ', cau: e && khacHe(e) ? 'Khắc địch của trận này' : '', ic: e || 'i_ds',
+        ten: e ? 'Hệ ' + EL[e].ten : 'Tất cả hệ', cau: e && khacHe(e) ? (loiHe(e) ? (foes && foes.some(f => elMul(e, SPECIES[f.id].el, SPECIES[f.id].el2) > 1) ? 'Khắc địch và được lợi luật ' : 'Được lợi luật ') + lu.ten : 'Khắc địch của trận này') : '', ic: e || 'i_ds',
       });
     });
     const fy2 = ly + fh + 4, fh2 = 28, vbw = (rw - (VT_IDS.length - 1) * 5) / VT_IDS.length;

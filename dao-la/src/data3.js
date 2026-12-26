@@ -64,14 +64,14 @@ STAGES.forEach(st => [...st.foe.map(f => f[0]), ...(st.them || [])].forEach(id =
 // Quà quê: mang tối đa 3 món vào trận, mỗi lượt ăn được một món, ăn không mất lượt. gia: giá xu ở gánh hàng
 // to: a một con mình, A cả đội mình, e một con địch, E cả đám địch, g một con mình đã gục
 const QUA = {
-  q_khoai: { ten: 'Khoai Lùi Tro', to: 'a', hoi: 28, gia: 25, w: 10, ta: 'Bới từ bếp ra, vừa thổi vừa ăn.' },
-  q_che:   { ten: 'Chè Đậu Ván', to: 'a', khien: 22, gia: 25, w: 9, ta: 'Sánh tới mức cắm thìa đứng được.' },
-  q_omai:  { ten: 'Ô Mai Gừng', to: 'a', no: 35, gia: 30, w: 9, ta: 'Cay lên tới mũi, tỉnh cả buổi chiều.' },
-  q_ot:    { ten: 'Bánh Đa Ớt', to: 'a', cho: [['hang', 2]], gia: 30, w: 8, ta: 'Cắn một miếng cả xóm nghe thấy.' },
-  q_voi:   { ten: 'Nước Vối Đá', to: 'A', sach: 1, hoi: 6, gia: 30, w: 8, ta: 'Một ca to, chuyền tay nhau uống.' },
-  q_nha:   { ten: 'Kẹo Mạch Nha', to: 'e', gay: [['cham', 2], ['nut', 2]], day: 1, gia: 30, w: 8, ta: 'Dính răng, dính tay, dính luôn cả ý định.' },
-  q_bong:  { ten: 'Bỏng Gạo Nổ', to: 'E', mat: 7, gia: 35, w: 8, ta: 'Bịt tai lại rồi hẵng mở nắp.' },
-  q_chao:  { ten: 'Cháo Hành', to: 'g', dung: 25, gia: 70, w: 3, ta: 'Bát cháo làm người ta muốn đứng dậy sống tiếp.' },
+  q_khoai: { ten: 'Khoai Lùi Tro', ap: 'dong', to: 'a', hoi: 28, gia: 25, w: 10, ta: 'Bới từ bếp ra, vừa thổi vừa ăn.' },
+  q_che:   { ten: 'Chè Đậu Ván', ap: 'dong', to: 'a', khien: 22, gia: 25, w: 9, ta: 'Sánh tới mức cắm thìa đứng được.' },
+  q_omai:  { ten: 'Ô Mai Gừng', ap: 'dong', to: 'a', no: 35, gia: 30, w: 9, ta: 'Cay lên tới mũi, tỉnh cả buổi chiều.' },
+  q_ot:    { ten: 'Bánh Đa Ớt', ap: 'dong', to: 'a', cho: [['hang', 2]], gia: 30, w: 8, ta: 'Cắn một miếng cả xóm nghe thấy.' },
+  q_voi:   { ten: 'Nước Vối Đá', ap: 'minh', to: 'A', sach: 1, hoi: 6, gia: 30, w: 8, ta: 'Một ca to, chuyền tay nhau uống.' },
+  q_nha:   { ten: 'Kẹo Mạch Nha', ap: 'dich', to: 'e', gay: [['cham', 2], ['nut', 2]], day: 1, gia: 30, w: 8, ta: 'Dính răng, dính tay, dính luôn cả ý định.' },
+  q_bong:  { ten: 'Bỏng Gạo Nổ', ap: 'dich', to: 'E', mat: 7, gia: 35, w: 8, ta: 'Bịt tai lại rồi hẵng mở nắp.' },
+  q_chao:  { ten: 'Cháo Hành', ap: 'dong', to: 'g', dung: 25, gia: 70, w: 3, ta: 'Bát cháo làm người ta muốn đứng dậy sống tiếp.' },
 };
 const Q_IDS = Object.keys(QUA), SO_O = 3, QUA_CAP = 99;
 // món mê của từng con: cho ăn đúng món thì thân nhanh gấp đôi
@@ -79,17 +79,63 @@ const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich
 
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {
-  b_mo:    { ten: 'Mõ Cá Gỗ', nap: 'kn', du: 7, cach: 'Mỗi lần đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
-  b_am:    { ten: 'Ấm Chè Đầu Đình', nap: 'trung', du: 10, cach: 'Mỗi lần đồng đội bị địch đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
-  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', nap: 'khac', du: 5, cach: 'Mỗi lần đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
-  b_khanh: { ten: 'Khánh Đá', nap: 'vong', du: 3, cach: 'Cứ qua mỗi vòng đấu, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
-  b_kieu:  { ten: 'Kiệu Rước Làng', nap: 'guc', du: 2, cach: 'Mỗi khi có 1 con bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
+  b_mo:    { ten: 'Mõ Cá Gỗ', ap: 'minh', nap: 'kn', du: 7, cach: 'Mỗi lần một con đội mình dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
+  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 10, cach: 'Mỗi lần một con đội mình bị địch đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
+  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', ap: 'dich', nap: 'khac', du: 5, cach: 'Mỗi lần một con đội mình đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
+  b_khanh: { ten: 'Khánh Đá', ap: 'minh', nap: 'vong', du: 3, cach: 'Cứ qua mỗi vòng đấu, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
+  b_kieu:  { ten: 'Kiệu Rước Làng', ap: 'minh', nap: 'guc', du: 2, cach: 'Mỗi khi có 1 con bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
 };
 const B_IDS = Object.keys(BAU);
 // chữ mô tả sinh thẳng từ số liệu nên không lệch với luật được
 function moHT(d) {
-  const ai = { a: 'Một con đội mình', A: 'Cả đội', e: 'Một con địch', E: 'Cả đám địch', g: 'Một con đã gục' }[d.to], l = [];
+  const ai = { a: 'Một con đội mình', A: 'Cả đội mình', e: 'Một con phe địch', E: 'Cả phe địch', g: 'Một con đội mình đã gục' }[d.to], l = [];
   if (d.sach) l.push('được gỡ hết hiệu ứng xấu'); if (d.hoi) l.push('hồi ' + d.hoi + '% máu'); if (d.khien) l.push('nhận khiên ' + d.khien + '% máu'); if (d.no) l.push('+' + d.no + ' nộ'); if (d.mat) l.push('mất ' + d.mat + '% máu');
   for (const [f, n] of d.cho || []) l.push(FX[f].ten + ' ' + n + ' lượt'); for (const [f, n] of d.gay || []) l.push('bị ' + FX[f].ten + ' ' + n + ' lượt'); if (d.day) l.push('phải đi cuối vòng'); if (d.dung) l.push('đứng dậy với ' + d.dung + '% máu');
   return ai + ' ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' và ' + l[l.length - 1] : l[0]);
 }
+
+// ===== Luật ải: mỗi ải ngày, đêm và Cây Đa đều có một mặt tốt, một mặt xấu, cả hai bên cùng chịu =====
+const LUAT_AI = [
+  { ten: 'Cỏ đẫm sương', ic: 'co', icT: 'hoi', icX: 'he_lua', hoiV: 3, elM: { lua: -15 }, tot: 'Đầu mỗi vòng, mọi con ở cả hai bên hồi 3% máu tối đa', xau: 'Cả hai bên: đòn hệ Lửa yếu đi 15%' },
+  { ten: 'Nắng hanh', ic: 'lua', icT: 'he_lua', icX: 'hoi', elM: { lua: 20 }, hoi: 0.75, tot: 'Cả hai bên: đòn hệ Lửa đau thêm 20%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu yếu đi 25%' },
+  { ten: 'Gió lùa cổng', ic: 'gio', icT: 'he_gio', icX: 'khien', elM: { gio: 20 }, khien: 0.75, tot: 'Cả hai bên: đòn hệ Gió đau thêm 20%', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên yếu đi 25%' },
+  { ten: 'Nước dâng', ic: 'nuoc', icT: 'hoi', icX: 'he_dien', hoi: 1.2, elM: { dien: 30 }, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng thêm 20%', xau: 'Cả hai bên: mọi con nhận thêm 30% sát thương từ đòn hệ Điện' },
+  { ten: 'Bùn níu chân', ic: 'requan', icT: 'giap', icX: 'f_cham', giap: 15, lunU: 1, tot: 'Cả hai bên: Giáp của mọi con tăng thêm 15%', xau: 'Cả hai bên: dùng chiêu cuối xong sẽ tự bị Chậm 1 lượt' },
+  { ten: 'Hương sen', ic: 'no', icT: 'no', icX: 'khang', nang: 8, khang: -15, tot: 'Đầu mỗi vòng, mọi con ở cả hai bên nhận thêm 8 nộ', xau: 'Cả hai bên: Kháng của mọi con giảm 15%' },
+  { ten: 'Trống hội', ic: 'net', icT: 'sat', icX: 'kn_', nau: 1.25, o23: 0.9, tot: 'Cả hai bên: kỹ năng mở đầu (ô 1) đau thêm 25%', xau: 'Cả hai bên: kỹ năng ô 2 và ô 3 yếu đi 10%' },
+  { ten: 'Gió giật', ic: 'gio', icT: 'chi', icX: 'khien', chi: 10, khien: 0.7, tot: 'Cả hai bên: tỉ lệ chí mạng của mọi con tăng thêm 10%', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên yếu đi 30%' },
+  { ten: 'Đá lở', ic: 'dat', icT: 'he_dat', icX: 'mau', elM: { dat: 20 }, cuoiMat: 6, tot: 'Cả hai bên: đòn hệ Đất đau thêm 20%', xau: 'Cuối mỗi vòng, con nhiều máu nhất mỗi bên mất 6% máu tối đa, còn ít nhất 1 máu' },
+  { ten: 'Tàn lửa', ic: 'lua', icT: 'cong', icX: 'f_bong', cong: 10, chay: 2, tot: 'Cả hai bên: Công và Phép của mọi con tăng thêm 10%', xau: 'Đầu mỗi vòng chẵn, mọi con ở cả hai bên không thuộc hệ Lửa hoặc Nước bị Bỏng 1 lượt' },
+  { ten: 'Mây quẩn', ic: 'la', icT: 'luot', icX: 'luot', fxTot: 1, fxXau: 1, tot: 'Cả hai bên: mọi hiệu ứng tốt kéo dài thêm 1 lượt', xau: 'Cả hai bên: mọi hiệu ứng xấu cũng kéo dài thêm 1 lượt' },
+  { ten: 'Sấm khan', ic: 'dien', icT: 'he_dien', icX: 'no', elM: { dien: 20 }, setNo: 20, tot: 'Cả hai bên: đòn hệ Điện đau thêm 20%', xau: 'Đầu mỗi vòng, sét đánh con nhiều nộ nhất mỗi bên làm mất 20 nộ' },
+];
+const TOT_DEM = [
+  { ten: 'Hụt hơi', icT: 'kn_', icX: 'no', o23: 1.15, tot: 'Cả hai bên: kỹ năng ô 2 và ô 3 đau thêm 15%', xau: 'Cả hai bên: mọi lượng nộ nhận được trong trận bị giảm một nửa' },
+  { ten: 'Đất khát', icT: 'khien', icX: 'hoi', khien: 1.4, tot: 'Cả hai bên: mọi hiệu ứng tạo khiên tăng thêm 40%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu đều không có tác dụng' },
+  { ten: 'Cổng khoá', ap: 'loc', apT: 'Mặt tốt cho cả hai bên, mặt xấu chỉ phe địch được Chắn đòn', icT: 'dich3', icX: 'f_gong', nhieu: 1.25, tot: 'Cả hai bên: đòn trúng nhiều con đau thêm 25%', xau: 'Đầu mỗi vòng, một con phe địch luân phiên nhận Chắn đòn, hút mọi đòn đơn mục tiêu' },
+  { ten: 'Nước dâng', icT: 'hoi', icX: 'f_uot', hoi: 1.25, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng thêm 25%', xau: 'Đầu mỗi vòng, mọi con ở cả hai bên bị Ướt 2 lượt, nhận thêm 30% sát thương từ đòn hệ Điện' },
+  { ten: 'Lún chân', icT: 'giap', icX: 'f_cham', giap: 15, tot: 'Cả hai bên: Giáp của mọi con tăng thêm 15%', xau: 'Cả hai bên: dùng kỹ năng ô 2, ô 3 hoặc chiêu cuối xong sẽ tự bị Chậm 2 lượt' },
+  { ten: 'Trăng tròn', icT: 'phep', icX: 'cong', tot: 'Cả hai bên: kỹ năng dùng Phép đau thêm 35%', xau: 'Cả hai bên: kỹ năng dùng Công yếu đi 35%' },
+  { ten: 'Đêm hội', icT: 'no', icX: 'sat', nang: 10, tot: 'Đầu mỗi vòng, mọi con ở cả hai bên nhận thêm 10 nộ', xau: 'Cả hai bên: kỹ năng mở đầu (ô 1) chỉ còn 35% sát thương bình thường' },
+  { ten: 'Gió ngược', icT: 'chi', icX: 'toc', chi: 10, tot: 'Cả hai bên: tỉ lệ chí mạng của mọi con tăng thêm 10%', xau: 'Cả hai bên: thứ tự đi bị đảo ngược, con có Tốc thấp hơn sẽ đi trước' },
+  { ten: 'Trăng khuyết', icT: 'cong', icX: 'phep', tot: 'Cả hai bên: kỹ năng dùng Công đau thêm 35%', xau: 'Cả hai bên: kỹ năng dùng Phép yếu đi 35%' },
+  { ten: 'Cháy rừng', ap: 'ca2', icT: 'cong', icX: 'f_bong', cong: 10, tot: 'Cả hai bên: Công và Phép của mọi con tăng thêm 10%', xau: 'Đầu mỗi vòng, mọi con ở cả hai bên không thuộc hệ Lửa hoặc Nước bị Bỏng 1 lượt' },
+  { ten: 'Mây dày', icT: 'luot', icX: 'khoa', fxTot: 1, tot: 'Cả hai bên: mọi hiệu ứng tốt kéo dài thêm 1 lượt', xau: 'Cả hai bên: kỹ năng ô 2 và ô 3 phải chờ hồi lâu hơn bình thường 2 lượt' },
+  { ten: 'Sét tìm người', icT: 'he_dien', icX: 'set', elM: { dien: 20 }, tot: 'Cả hai bên: đòn hệ Điện đau thêm 20%', xau: 'Đầu mỗi vòng, sét giáng xuống con nhiều máu nhất mỗi bên làm mất 14% máu tối đa, còn ít nhất 1 máu' },
+];
+const THEM_DA = [
+  { ten: 'Trời hanh', icT: 'he_lua', icX: 'hoi', hoi: 0.75, tot: 'Cả hai bên: mọi đòn hệ Lửa đau thêm 25%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu yếu đi 25%' },
+  { ten: 'Mưa ngâu', icT: 'he_nuoc', icX: 'he_lua', elM: { lua: -25 }, tot: 'Cả hai bên: mọi đòn hệ Nước đau thêm 25%', xau: 'Cả hai bên: đòn hệ Lửa yếu đi 25%' },
+  { ten: 'Nắng to', icT: 'no', icX: 'mau', matV: 3, tot: 'Đầu mỗi vòng, mọi con ở cả hai bên nhận thêm 10 nộ', xau: 'Đầu mỗi vòng, mọi con ở cả hai bên mất 3% máu tối đa, còn ít nhất 1 máu' },
+  { ten: 'Gió lùa', icT: 'he_gio', icX: 'khien', khien: 0.7, tot: 'Cả hai bên: mọi đòn hệ Gió đau thêm 25%', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên yếu đi 30%' },
+  { ten: 'Đất nứt', icT: 'he_dat', icX: 'f_cham', lunU: 1, tot: 'Cả hai bên: mọi đòn hệ Đất đau thêm 25%', xau: 'Cả hai bên: dùng chiêu cuối xong sẽ tự bị Chậm 1 lượt' },
+  { ten: 'Trời nồm', icT: 'khien', icX: 'hoi', khien: 1.3, tot: 'Cả hai bên: mọi hiệu ứng tạo khiên tăng thêm 30%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu chỉ còn một nửa' },
+  { ten: 'Sấm rền', icT: 'he_dien', icX: 'no', setNo: 15, tot: 'Cả hai bên: mọi đòn hệ Điện đau thêm 25%', xau: 'Đầu mỗi vòng, con nhiều nộ nhất mỗi bên mất 15 nộ' },
+  { ten: 'Cây ra lá', icT: 'he_co', icX: 'khang', khang: -10, tot: 'Cả hai bên: mọi đòn hệ Cỏ đau thêm 25%', xau: 'Cả hai bên: Kháng của mọi con giảm 10%' },
+];
+LUAT_AI.forEach((l, i) => { Object.assign(STAGES[i], { luat: Object.assign({ mo: l.tot + '. ' + l.xau }, l) }); });
+TOT_DEM.forEach((l, i) => { const cu = DEM[i].luat.ten; Object.assign(DEM[i].luat, l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });
+THEM_DA.forEach((l, i) => { const cu = LUAT[i].ten; Object.assign(LUAT[i], l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });
+// hệ số máu địch bù cho mặt luật mới, để tỉ lệ thắng từng ải gần như trước khi có luật (đo bằng máy đánh thử)
+[1, .97, 1.04, 1.02, 1.04, 1, 1.02, .95, .97, .97, 1, 1.02].forEach((x, i) => { STAGES[i].day = x; });
+[.92, 1.04, .93, 1.05, 1.02, 1, 1.03, 1, 1, 1.03, 1, .88].forEach((x, i) => { DEM[i].day = Math.round((DEM[i].day || 1) * x * 1000) / 1000; });

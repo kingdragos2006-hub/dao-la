@@ -67,7 +67,9 @@ class ThuScr {
     const xBhe = Math.min(rxBar - wBhe, Math.max(xp + 14, 306)), xXc = xBhe - wXc - 7;
     nutBar('xc', xXc, 'xep', 'Đổi chỗ', () => choSheet(), '#2b7a6b', 'Đổi vị trí trái – giữa – phải của 3 con trong đội');
     nutBar('bhe', xBhe, 'len', 'Khắc hệ', () => bangHeSheet(), '#2b6a78', 'Xem khắc, bị khắc, kháng, vô hiệu của 12 hệ');
-    bh('{luc}' + pw, xXc - 10, 20, 17, '#fff', { al: 'right', max: Math.max(60, xXc - 104) });
+    const wLuc = Math.min(Math.max(60, xXc - 104), bhW('{luc}' + pw, 17));
+    bh('{luc}' + pw, xXc - 10, 20, 17, '#fff', { al: 'right', max: wLuc, goi: 0 });
+    zone('lucdoi', xXc - 14 - wLuc, 0, wLuc + 8, 40, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 con trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw, cau: 'Chạm để xem chi tiết phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' });
     let y = 58; const tw0 = (lw - 14) / 3, th = Math.min(tw0 * 1.24, H * .39, H - y - 170), K = this.keo;
     S.team.forEach((id, i) => {
       const u = S.own[id], x = x0 + 2 + i * (tw0 + 5), cx = x + tw0 / 2; this.oDoi[i] = [x, y, tw0, th + 23];
@@ -101,10 +103,10 @@ class ThuScr {
     if (!this.dangLoc()) { G.save(); G.globalAlpha *= .45; ico(G, 'i_loc', X + rong / 2 - 11, y + h / 2 - 11, 22); G.restore(); goi(X, y - 3, rong, h + 6, 'Lọc thú', 'Bấm vào các hình bên trái hoặc hàng vai trò bên dưới để lọc, bấm lại là thôi', 'i_loc'); }
     else {
       const d = isP('lx') ? 1.5 : 0; rr(X + 2, y + d, rong - 4, h, 11, RED, INK, 2.6); ico(G, 'i_loc', X + rong / 2 - 14, y + d + h / 2 - 13, 26); G.save(); G.lineCap = 'round'; for (const [m, c] of [[7, INK], [3.4, '#fff']]) { G.beginPath(); const a = X + rong / 2 + 9, b = y + d + h / 2 + 9; G.moveTo(a - 5, b - 5); G.lineTo(a + 5, b + 5); G.moveTo(a + 5, b - 5); G.lineTo(a - 5, b + 5); G.lineWidth = m; G.strokeStyle = c; G.stroke(); } G.restore();
-      zone('lx', X, y - 3, rong, h + 6, () => { ThuScr.loc = { el: [], que: [], co: '', vt: [] }; this.sc.y = 0; }, { ten: 'Bỏ lọc', cau: this.tenLoc(), ic: 'i_loc', snd: 'lui' });
+      zone('lx', X, y - 3, rong, h + 6, () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; this.sc.y = 0; }, { ten: 'Bỏ lọc', cau: this.tenLoc(), ic: 'i_loc', snd: 'lui' });
     }
     // hàng 2: 6 biểu tượng vai trò chủ đạo (chạm lại để bỏ lọc)
-    const y2 = y + h + 5, h2 = 30, vg = 5, vw = (w - vg * (VT_IDS.length - 1)) / VT_IDS.length, zv = chuMin(12), iz = 19;
+    const y2 = y + h + 5, h2 = 30, vg = 5, sw = Math.min(86, Math.max(40, w * .16)), zv = chuMin(12), iz = 19, vw = (w - sw - vg * VT_IDS.length) / VT_IDS.length;
     const showName = vw >= iz + 16 + Math.max(...VT_IDS.map(v => tw_(VAI_TRO[v].ten, zv)));
     VT_IDS.forEach((v, i) => {
       const vx = x + i * (vw + vg), V = VAI_TRO[v], on = L.vt.includes(v), nhat = L.vt.length && !on, d = isP('lv_' + v) ? 1.5 : 0;
@@ -118,6 +120,7 @@ class ThuScr {
       G.restore();
       zone('lv_' + v, vx - 1, y2 - 2, vw + 2, h2 + 4, doi(() => bat(L.vt, v)), { ten: V.ten, cau: V.mo + '. Bấm lại để bỏ lọc', ic: vtBT(v), snd: 'lat' });
     });
+    { const sx = x + w - sw, on = L.xep === 'lc', d = isP('xep_lc') ? 1.5 : 0; rr(sx, y2 + d, sw, h2, 9.5, on ? '#ffe9a3' : '#244b55', on ? GOLD : INK, on ? 3 : 2); const tS = 'Lực', coCh = sw >= iz + 14 + tw_(tS, zv); if (coCh) { const x0 = sx + (sw - iz - 4 - tw_(tS, zv)) / 2; ico(G, 'i_luc', x0, y2 + d + (h2 - iz) / 2, iz); tx(tS, x0 + iz + 4, y2 + d + h2 / 2, zv, on ? INK : '#ffe9a3'); } else ico(G, 'i_luc', sx + (sw - iz) / 2, y2 + d + (h2 - iz) / 2, iz); zone('xep_lc', sx - 1, y2 - 2, sw + 2, h2 + 4, () => { L.xep = on ? '' : 'lc'; this.sc.y = 0; }, { ten: on ? 'Đang sắp theo lực chiến' : 'Sắp theo lực chiến', cau: on ? 'Chạm để về thứ tự đội và cấp như cũ' : 'Xếp các thú đã có từ lực chiến cao tới thấp', ic: 'i_luc', snd: 'lat' }); }
     return y2 + h2 + 6;
   }
   dangLoc() { const L = ThuScr.loc; return L.el.length || L.que.length || L.co || L.vt.length; }
@@ -128,9 +131,9 @@ class ThuScr {
   }
   // xếp thứ tự và chỗ đặt, chỉ tính lại khi có gì đổi. Có: đội trước, rồi cấp cao. Chưa có: con gặp được ngay trước, rồi theo ải
   xep(gw) {
-    const L = ThuScr.loc, key = [gw, U, S.team.join(), S.clear, SP_IDS.map(id => S.own[id] ? S.own[id].lv + '_' + S.own[id].evo : doXong(id) ? 'x' : '').join(), L.el.join(), L.que.join(), L.co, L.vt.join()].join('|'); if (this.key === key) return this.o; this.key = key;
+    const L = ThuScr.loc, key = [gw, U, S.team.join(), S.clear, SP_IDS.map(id => S.own[id] ? S.own[id].lv + '_' + S.own[id].evo + '_' + lucChienThu(S, id) : doXong(id) ? 'x' : '').join(), L.el.join(), L.que.join(), L.co, L.vt.join(), L.xep].join('|'); if (this.key === key) return this.o; this.key = key;
     const pad = 6, gp = 8, cot = Math.max(3, Math.floor((gw - pad * 2 + gp) / (theMin() - 1 + gp))), cw = (gw - pad * 2 - (cot - 1) * gp) / cot, ch = cw * 1.16, sh = 30, hop = id => (!L.el.length || L.el.includes(SPECIES[id].el) || (SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) && (!L.que.length || L.que.includes(SPECIES[id].mot ? 3 : QUE[id])) && (!L.vt.length || L.vt.includes(vaiTroOf(id, S.own[id] ? S.own[id].evo : 0)));
-    const all = [...SP_XEP, ...DO_IDS].filter(hop), hang = id => { const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; }, gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0], xs = (l, f) => l.map((id, i) => [id, f(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
+    const all = [...SP_XEP, ...DO_IDS].filter(hop), hang = id => { if (L.xep === 'lc') return -lucChienThu(S, id); const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; }, gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0], xs = (l, f) => l.map((id, i) => [id, f(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
     const co = L.co === 'chua' ? [] : xs(all.filter(id => S.own[id]), hang), chua = L.co === 'co' ? [] : xs(all.filter(id => !S.own[id]), gan), o = { cw, ch, sh, the: [], dau: [], am: 0 }; let y = 4;
     for (const [l, t, them] of [[co, 0, 0], [chua, 1, sh]]) { if (!l.length) continue; o.dau.push([t, y, l.length]); y += 34; l.forEach((id, i) => { o.the.push({ id, x: pad + (i % cot) * (cw + gp), y: y + (i / cot | 0) * (ch + them + 16), h: ch + them, ng: them ? noiBH(id) : '' }); }); y += Math.ceil(l.length / cot) * (ch + them + 16); }
     const th = chua.filter(id => !SPECIES[id].mot); o.tron = th.length; o.nhac = !th.length ? 'Giải được câu đố thì nó ra gặp, đấu thắng nó thì nó về đội' : 'Rủ về ở mục Trốn Tìm' + (th.some(id => !raNay(id).length) ? ', qua thêm ải thì thêm con ra chơi' : ''); o.cao = y; o.sot = L.co && !o.the.length ? all : []; return this.o = o;
@@ -166,7 +169,7 @@ class ThuScr {
   }
   mo(id) { ThuScr.y = this.sc.y; go(new Detail(id, () => new ThuScr())); }
 }
-ThuScr.loc = { el: [], que: [], co: '', vt: [] };
+ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: '' };
 const L0 = co => co ? '{chua}0' : '{thu}0'; // đầu khung khi lọc không ra con nào
 /* Tờ câu đố: tên, câu đố và ý của nó đều để ngỏ, viết bằng lời. Phần còn lại bằng hình: đi tới bước nào (giải, đấu, về đội) ở góc trên, luật lệ là dãy nhãn, giữ tay thì đọc câu đủ */
 function doSheet(id) {
@@ -252,7 +255,14 @@ function choSheet(xong) {
         }
       });
     });
-    G.restore(); rr(fx, fy, fw, fh, 12, null, INK, 3); nutHinh('chom', fx + 7, fy + 5, 32, 'meo', () => toast(NOI), { ten: 'Chỗ đứng', cau: NOI }); ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
+    S.team.forEach((id, i) => {
+      const lc = lucChienThu(S, id), zc = chuMin(12.5), t = '{luc}' + lc, pw = bhW(t, zc) + 14, ph = 24, px = X(i) - pw / 2, py = ye + 22;
+      rr(px, py, pw, ph, ph / 2, 'rgba(18,38,44,.88)', GOLD, 2);
+      bh(t, X(i), py + ph / 2, zc, '#ffe9a3', { al: 'center', goi: 0 });
+      zone('cholc' + i, px - 2, py - 2, pw + 4, ph + 4, () => lucSheet('Lực chiến: ' + tenThu(id, S.own[id].evo), lucChienPhan(unitOf(S, id), sucCua(S, id).them, suuTong(S))), { ten: 'Lực chiến ' + tenThu(id, S.own[id].evo) + ': ' + lc, cau: 'Chạm để xem chi tiết phần cộng', ic: 'i_luc' });
+    });
+    G.restore(); rr(fx, fy, fw, fh, 12, null, INK, 3); nutHinh('chom', fx + 7, fy + 5, 32, 'meo', () => toast(NOI), { ten: 'Chỗ đứng', cau: NOI });
+    { const pw0 = lucDoiMinh(), t = '{luc}' + pw0, wl = bhW(t, 15) + 18; rr(fx + 46, fy + 6, wl, 30, 11, 'rgba(18,38,44,.9)', GOLD, 2.2); bh(t, fx + 46 + wl / 2, fy + 21, 15, '#ffe9a3', { al: 'center', goi: 0 }); zone('chot', fx + 44, fy + 3, wl + 4, 36, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 con trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw0, cau: 'Chạm để xem chi tiết phần cộng', ic: 'i_luc' }); } ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
   });
   openModal(m); say(doc()); if (xong) { const canh = () => { if (modals.includes(m)) setTimeout(canh, 60); else try { xong(); } catch (e) { vuong(e); } }; setTimeout(canh, 60); }
 }

@@ -53,18 +53,18 @@ const CAU_DO = {
 
 /* Đảo đêm: mỗi ải có một luật riêng, cấp đội bị ép về tran. foe: [thú, nhánh, hệ số máu]. vong: mốc của ấn thứ ba */
 const DEM = [
-  { luat: { ten: 'Hụt hơi', mo: 'Mọi lượng nộ nhận được trong trận bị giảm một nửa', it: 0.5, ic: 'no' }, day: 1.11, lv: 9, foe: [['mocau', 1], ['dieu', 1], ['loa', 2]] },
-  { luat: { ten: 'Đất khát', mo: 'Mọi hiệu ứng hồi máu đều không có tác dụng', hoi: 0, ic: 'tim' }, day: 1.08, lv: 10, foe: [['cualo', 1], ['co', 1], ['thoiloi', 2]] },
-  { luat: { ten: 'Cổng khoá', mo: 'Đầu mỗi vòng, một con địch luân phiên nhận Chắn đòn (hút đòn đơn mục tiêu)', khoa: 1, ic: 'khoa' }, day: 1.07, lv: 10, foe: [['nghe', 1], ['coi', 2], ['chuoi', 1]] },
-  { luat: { ten: 'Nước dâng', mo: 'Đầu mỗi vòng, mọi con hai bên đều bị Ướt 2 lượt (trúng đòn Điện đau thêm 30%)', uot: 1, ic: 'nuoc' }, lv: 11, foe: [['vere', 1], ['coc', 2, 1.3], ['thung', 1]] },
-  { luat: { ten: 'Lún chân', mo: 'Dùng kỹ năng 2, 3 hoặc chiêu cuối xong sẽ tự bị Chậm 2 lượt (Tốc −35%)', lun: 1, ic: 'requan' }, day: 0.9, lv: 13, foe: [['ngheo', 2], ['coi', 1], ['heo', 2]] },
-  { luat: { ten: 'Trăng tròn', mo: 'Kỹ năng dùng Phép đánh đau thêm 35%, còn kỹ năng dùng Công giảm 35%', k: 'p', ic: 'phep' }, day: 0.81, lv: 14, foe: [['trau', 1], ['muc', 1], ['culi', 2]] },
-  { luat: { ten: 'Đêm hội', mo: 'Kỹ năng mở đầu (ô 1) chỉ còn 35% sát thương bình thường', nau: 0.35, ic: 'net' }, day: 1.14, lv: 14, foe: [['nghe', 2], ['den', 2], ['lac', 1]] },
-  { luat: { ten: 'Gió ngược', mo: 'Thứ tự đi bị đảo: mỗi vòng, con nào Tốc thấp hơn sẽ đi trước', nguoc: 1, ic: 'gio' }, day: 0.79, lv: 15, foe: [['rua', 1], ['ngheo', 1, 1.12], ['chung', 1]] },
-  { luat: { ten: 'Trăng khuyết', mo: 'Kỹ năng dùng Công đánh đau thêm 35%, còn kỹ năng dùng Phép giảm 35%', k: 'c', ic: 'cong' }, day: 0.88, lv: 18, foe: [['de', 2], ['chung', 2], ['co', 1]] },
-  { luat: { ten: 'Cháy rừng', mo: 'Đầu mỗi vòng, con nào không thuộc hệ Lửa hoặc Nước đều bị Bỏng 1 lượt', chay: 1, ic: 'lua' }, day: 0.95, lv: 19, foe: [['culi', 1], ['den', 1], ['nieu', 2]] },
-  { luat: { ten: 'Mây dày', mo: 'Kỹ năng 2 và 3 phải chờ hồi lâu hơn bình thường 2 lượt', cham: 2, ic: 'la' }, day: 0.97, lv: 19, foe: [['lac', 2], ['dieu', 2], ['mocau', 1]] },
-  { luat: { ten: 'Sét tìm người', mo: 'Đầu mỗi vòng, sét giáng xuống con nhiều máu nhất mỗi bên, mất 14% máu tối đa', set: 14, ic: 'dien' }, day: 0.97, lv: 20, foe: [['loa', 1], ['coc', 1, 1.25], ['vere', 2]] },
+  { luat: { ten: 'Hụt hơi', ap: 'ca2', mo: 'Cả hai bên chỉ nhận một nửa lượng nộ', it: 0.5, ic: 'no' }, day: 1.11, lv: 9, foe: [['mocau', 1], ['dieu', 1], ['loa', 2]] },
+  { luat: { ten: 'Đất khát', ap: 'ca2', mo: 'Không con nào ở cả hai bên hồi máu được', hoi: 0, ic: 'tim' }, day: 1.08, lv: 10, foe: [['cualo', 1], ['co', 1], ['thoiloi', 2]] },
+  { luat: { ten: 'Cổng khoá', ap: 'dich', mo: 'Đầu mỗi vòng, lần lượt một con phe địch nhận Chắn đòn', khoa: 1, ic: 'khoa' }, day: 1.07, lv: 10, foe: [['nghe', 1], ['coi', 2], ['chuoi', 1]] },
+  { luat: { ten: 'Nước dâng', ap: 'ca2', mo: 'Đầu mỗi vòng, mọi con ở cả hai bên bị Ướt 2 lượt, trúng đòn Điện đau thêm 30%', uot: 1, ic: 'nuoc' }, lv: 11, foe: [['vere', 1], ['coc', 2, 1.3], ['thung', 1]] },
+  { luat: { ten: 'Lún chân', ap: 'ca2', mo: 'Con nào ở cả hai bên dùng kỹ năng 2, 3 hoặc chiêu cuối xong thì chính nó bị Chậm 2 lượt', lun: 1, ic: 'requan' }, day: 0.9, lv: 13, foe: [['ngheo', 2], ['coi', 1], ['heo', 2]] },
+  { luat: { ten: 'Trăng tròn', ap: 'ca2', mo: 'Cả hai bên: kỹ năng dùng Phép đau thêm 35%, kỹ năng dùng Công yếu đi 35%', k: 'p', ic: 'phep' }, day: 0.81, lv: 14, foe: [['trau', 1], ['muc', 1], ['culi', 2]] },
+  { luat: { ten: 'Đêm hội', ap: 'ca2', mo: 'Cả hai bên: kỹ năng ô 1 chỉ còn 35% sát thương', nau: 0.35, ic: 'net' }, day: 1.14, lv: 14, foe: [['nghe', 2], ['den', 2], ['lac', 1]] },
+  { luat: { ten: 'Gió ngược', ap: 'ca2', mo: 'Cả hai bên: con Tốc thấp hơn đi trước', nguoc: 1, ic: 'gio' }, day: 0.79, lv: 15, foe: [['rua', 1], ['ngheo', 1, 1.12], ['chung', 1]] },
+  { luat: { ten: 'Trăng khuyết', ap: 'ca2', mo: 'Cả hai bên: kỹ năng dùng Công đau thêm 35%, kỹ năng dùng Phép yếu đi 35%', k: 'c', ic: 'cong' }, day: 0.88, lv: 18, foe: [['de', 2], ['chung', 2], ['co', 1]] },
+  { luat: { ten: 'Cháy rừng', ap: 'loc', apT: 'Mọi con không thuộc hệ Lửa hay Nước, cả hai bên', mo: 'Đầu mỗi vòng, mọi con ở cả hai bên không thuộc hệ Lửa hay Nước bị Bỏng 1 lượt', chay: 1, ic: 'lua' }, day: 0.95, lv: 19, foe: [['culi', 1], ['den', 1], ['nieu', 2]] },
+  { luat: { ten: 'Mây dày', ap: 'ca2', mo: 'Cả hai bên: kỹ năng 2 và 3 phải chờ thêm 2 lượt', cham: 2, ic: 'la' }, day: 0.97, lv: 19, foe: [['lac', 2], ['dieu', 2], ['mocau', 1]] },
+  { luat: { ten: 'Sét tìm người', ap: 'ca2', mo: 'Đầu mỗi vòng, con nhiều máu nhất của mỗi bên mất 14% máu tối đa', set: 14, ic: 'dien' }, day: 0.97, lv: 20, foe: [['loa', 1], ['coc', 1, 1.25], ['vere', 2]] },
 ];
 const MEO_DEM = [
   'Nộ lên rất chậm nên hãy chọn thú có kỹ năng 2 và 3 mạnh. Địch có hai con Gió, đem hệ Điện khắc chế sẽ rất lợi.',

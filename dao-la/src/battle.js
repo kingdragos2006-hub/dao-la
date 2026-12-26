@@ -189,9 +189,9 @@ class Fight {
       const d = QUA[k], vi = !mine || b.viAn(i), z = Math.min(h - 16, w * .36, 76); if (on) { glowBox(X, Y, w, h, GOLD); rr(X - 3, Y - 3, w + 6, h + 6, 15, null, GOLD, 4); } rr(X + 2, Y + 4, w, h, 12, 'rgba(12,20,24,.4)');
       veKhungVat(X, Y, w, h, bacQua(k), mauQua(k), { c2: QUA_STYLE[k].c2, gon: 1, chu: 1, tat: vi, nen: vi ? '#b9b2a2' : null, r: 12, lw: 3, seed: i + 30 }, (dy) => {
         ico(G, k, X + 7, Y + (h - z) / 2 + dy, z);
-        const A = X + z + 13, wa = w - z - 19, ls = bhDong(bhHT(d), wa, 16).slice(0, 3), y0 = Y + h / 2 - (ls.length * 23 + 20) / 2; tx(d.ten, A, y0 + 9, 14, RED, { max: wa }); ls.forEach((l, j) => bh(l, A, y0 + 31.5 + j * 23, 16, INK, { max: wa }));
+        const A = X + z + 13, wa = w - z - 19, ls = bhDong(bhHT(d), wa, 16).slice(0, 3), y0 = Y + h / 2 - (ls.length * 23 + 20) / 2; tx(d.ten, A, y0 + 9, 14, RED, { max: wa - 18 }); veDauAp(X + w - 12, Y + 12, apInfo(d).phe, 4); ls.forEach((l, j) => bh(l, A, y0 + 31.5 + j * 23, 16, INK, { max: wa }));
       });
-      zone('q' + i, X - 4, y - 6, w + 8, h + 14, () => this.chonQua(i), { snd: 0, ten: d.ten, cau: moHT(d) + '.', ic: k });
+      zone('q' + i, X - 4, y - 6, w + 8, h + 14, () => this.chonQua(i), { snd: 0, ten: d.ten, cau: 'Áp dụng: ' + apInfo(d).ten + '. ' + moHT(d) + '.', ic: k });
     });
     btn('qd', 8 + 3 * (w + 8), y, w, h, 'Về kỹ năng', () => { this.tuiMo = false; this.qs = -1; }, { k: 'vekn', c: '#2b5560', size: 14 });
   }
@@ -201,7 +201,7 @@ class Fight {
   est(v, k, g) { const o = LOI.uoc(this.b, v, k), [x0, y0] = g.pos(v.side, v.cho), w = bhW(o.s, 16) + 18, h = 28, x = clamp(x0 + g.uw / 2, w / 2 + 4, W - w / 2 - 4), y = Math.max(g.top + 2, y0 + g.uh * .2); rr(x - w / 2, y, w, h, 10, INK, o.c, 2.5); bh(o.s, x, y + h / 2, 16, o.kill ? '#ffe58a' : '#fff', { al: 'center', goi: 0 }); }
   drawTop(g) {
     const b = this.b, n = b.round || 1; G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('bq', 8, 4, 30, 'la-chay', () => NOI.hoiBo(this.tran, () => this.quit()));
-    const w1 = 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); bh(LOIH.vong(this.tran), 48, 29.5, 12.5, n >= HOT_ROUND ? '#ffb36b' : '#dcebec', { f: 'b', max: w1 }); if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this));
+    const coL = this.luat && this.luat.tot, w1 = coL ? 94 : 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); bh(LOIH.vong(this.tran), 48, 29.5, chuMin(12.5), n >= HOT_ROUND ? '#ffb36b' : '#dcebec', { f: 'b', max: w1 }); if (coL) { zone('lt0', 44, 0, 98, 40, () => luatSheet(this)); veLuatHai('lt', 144, 7, this.luat, () => luatSheet(this), { z: 26 }); } else if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this));
     const x = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: S.opt.spd > 1 ? 'nhanh' : 'vua', ten: S.opt.spd > 1 ? 'Nhanh' : 'Vừa', on: S.opt.spd > 1, fn: () => NOI.tocDo() }], W - 8, 5, 30, W - 206 - 240) - 6;
     // thứ tự đi
     const z = 28, x0 = 206, room = x - x0 - 4, all = LOI.thuTu(b, this.qv); let X = x0; all.forEach(([u, nx], i) => { const w = u === '|' ? 12 : z + 4; if (X + w > x0 + room) return; if (u === '|') { rr(X + 1, 9, 4, 22, 2, 'rgba(255,255,255,.7)'); X += w; return; } if (!nx && !i) rr(X - 2.5, 3.5, z + 5, z + 5, 10, GOLD); rr(X, 6, z, z, 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7.5, z - 3, z - 3, 6); G.clip(); if (nx) G.globalAlpha = .6; drawArt(G, u.id, u.evo, X + 1, 7, z - 2, { anim: 0, noFx: 1 }); G.restore(); X += w; }); zone('td', x0 - 4, 0, Math.max(30, X - x0), 40, () => toast('Thứ tự đi: Tốc cao đi trước. Sau vạch là vòng kế tiếp.'), { ten: 'Thứ tự đi', cau: 'Tốc cao đi trước. Sau vạch là vòng kế tiếp.', ic: 'toc' });
@@ -326,7 +326,68 @@ function muiKhac(x, y, m) {
   }
   if (m < 0) G.scale(1, -1); G.beginPath(); G.moveTo(0, -10); G.lineTo(9, 0); G.lineTo(4, 0); G.lineTo(4, 9); G.lineTo(-4, 9); G.lineTo(-4, 0); G.lineTo(-9, 0); G.closePath(); G.lineJoin = 'round'; G.lineWidth = 5; G.strokeStyle = INK; G.stroke(); G.fillStyle = m > 0 ? '#7fd05a' : '#b9c2c6'; G.fill(); G.restore();
 }
-function luatSheet(f) { const l = f.luat, t = f.tr.tran < LV_CAP ? `{cap}≤${f.tr.tran}  {bua}≤+${DEM[f.at.dem].dlv}` : ''; openModal(sheet(440, t ? 178 : 150, l.ten, (x, y, w) => { ico(G, luatH(l), x + 20, y + 56, 54); const h = para(l.mo + '.', x + 90, y + 58, w - 110, 15); if (t) bh(t.replace(/≤/g, ' tới '), x + 88, y + 58 + h + 20, 15.5, '#7a4a08', { cau: 'Đội tối đa cấp ' + f.tr.tran + ', đồ tính tới +' + DEM[f.at.dem].dlv }); })); }
+function veDauAp(x, y, phe, r = 4.5) {
+  G.save();
+  if (phe === 'ca2') {
+    rr(x - r * 1.9, y - r - 2, r * 3.8, r * 2 + 4, r + 2, '#fff6dd', INK, 1.8);
+    for (const [dx, c] of [[-r * .78, '#3f8fd0'], [r * .78, '#d8573f']]) { G.beginPath(); G.arc(x + dx, y, r * .88, 0, 7); G.fillStyle = c; G.fill(); }
+  } else {
+    const c = phe === 'minh' ? '#3f8fd0' : phe === 'dich' ? '#d8573f' : '#c98412';
+    G.beginPath(); G.arc(x, y, r + 1.8, 0, 7); G.fillStyle = INK; G.fill();
+    G.beginPath(); G.arc(x, y, r, 0, 7); G.fillStyle = c; G.fill();
+  }
+  G.restore();
+}
+function veNhanAp(x, y, w, o, dich = 0, big = 0, ve = 1) {
+  const ai = apInfo(o, dich), z = chuMin(big ? 14 : 12), txt = 'Áp dụng: ' + ai.ten, padL = ai.phe === 'ca2' ? 28 : 22;
+  const ls = lines(txt, Math.max(80, w - padL - 10), z, 'x'), lh = Math.round(z * 1.32), h = Math.max(big ? 28 : 22, ls.length * lh + 8);
+  if (!ve) return h;
+  const pw = ls.length === 1 && !big ? Math.min(w, tw_(ls[0], z, 'x') + padL + 12) : w;
+  rr(x, y, pw, h, 9, ai.bg, ai.c, big ? 2.2 : 1.6);
+  veDauAp(x + (ai.phe === 'ca2' ? 14 : 11), y + h / 2, ai.phe, big ? 4.5 : 3.8);
+  ls.forEach((l, i) => tx(l, x + padL, y + h / 2 + (i - (ls.length - 1) / 2) * lh, z, ai.c, { max: pw - padL - 8 }));
+  return h;
+}
+function veHopNet(sc, x, y, w, hMax, id, evo, dich) {
+  const nt = netOf(id, evo), nk = netK(id, evo), s = netMo(id, evo, dich), cn = fxCo(nk), z = chuMin(13);
+  const hAp = veNhanAp(0, 0, w - 8, nt, dich, 0, 0), hVan = doanKN(0, 0, w - 8, s, z, { co: cn, ve: 0 }), full = hAp + 5 + hVan + 4, vh = clamp(full, 44, Math.max(44, hMax));
+  scrollBox(sc, x, y, w, vh, full, () => { const h1 = veNhanAp(x + 2, y + 1, w - 8, nt, dich, 0); doanKN(x + 2, y + h1 + 5, w - 8, s, z, { co: cn, col: '#4b3a3c' }); });
+  BTRO.thanh(sc); return vh;
+}
+function moNetDich(id, evo, dich) {
+  const nt = netOf(id, evo), nk = netK(id, evo), s = netMo(id, evo, dich), cn = fxCo(nk), z = chuMin(14);
+  const cao = w => 66 + veNhanAp(0, 0, w - 40, nt, dich, 1, 0) + 10 + doanKN(0, 0, w - 40, s, z, { co: cn, ve: 0 });
+  openModal(sheet(440, cao, nt.ten, (x, y, w) => { let q = y + 50; q += veNhanAp(x + 20, q, w - 40, nt, dich, 1) + 10; doanKN(x + 20, q, w - 40, s, z, { co: cn, col: INK }); }));
+}
+function veLuatHai(id, x, y, l, fn, o = {}) {
+  const z = o.z || 26, gp = 4, icT = hinhBT(l.icT || luatH(l)), icX = hinhBT(l.icX || luatH(l)), pad = Math.round(z * .14);
+  rr(x, y, z, z, 8, '#dcefd4', '#2f8f4e', 2.4); ico(G, icT, x + pad, y + pad, z - pad * 2);
+  rr(x + z + gp, y, z, z, 8, '#f8d8d2', '#c8362c', 2.4); ico(G, icX, x + z + gp + pad, y + pad, z - pad * 2);
+  let tw = z * 2 + gp;
+  if (o.ten) { const tx0 = x + tw + 8, zt = chuMin(13.5), max = Math.max(40, (o.max || 200) - tw - 10); tx(l.ten, tx0, y + z / 2, zt, o.col || INK, { max }); tw = Math.min(o.max || 200, tw + 10 + tw_(l.ten, zt)); }
+  zone(id, x - 3, y - 4, tw + 6, z + 8, fn, { ten: l.ten, cau: 'Chạm để xem mặt tốt và mặt xấu của luật ' + l.ten, ic: icT });
+  return tw;
+}
+function luatSheet(f) { const l = f.luat, t = f.tr && f.tr.tran < LV_CAP && f.at && f.at.dem != null ? `{cap}≤${f.tr.tran}  {bua}≤+${DEM[f.at.dem].dlv}` : '';
+  if (l.tot && l.xau) {
+    const icT = hinhBT(l.icT || luatH(l)), icX = hinhBT(l.icX || luatH(l)), zc = chuMin(14), zh = chuMin(13);
+    const hb = (s, w) => Math.max(58, 26 + lines(s + '.', w - 100, zc).length * (zc * 1.38) + 10);
+    return openModal(sheet(460, w => 52 + veNhanAp(0, 0, w - 32, l, 0, 1, 0) + 10 + hb(l.tot, w) + 10 + hb(l.xau, w) + (t ? 34 : 14), l.ten, (x, y, w) => {
+      let q = y + 48; q += veNhanAp(x + 16, q, w - 32, l, 0, 1) + 10;
+      const box = (ic, nhan, cau, bg, bd, fg) => {
+        const h = hb(cau, w), X = x + 16, W1 = w - 32, iz = 38;
+        rr(X, q, W1, h, 12, bg, bd, 2.2);
+        rr(X + 10, q + (h - iz) / 2, iz, iz, 10, '#fffdf5', bd, 2.4);
+        ico(G, ic, X + 15, q + (h - iz) / 2 + 5, iz - 10);
+        tx(nhan, X + 58, q + 15, zh, fg);
+        para(cau + '.', X + 58, q + 26, W1 - 68, zc, INK, { lh: zc * 1.38 });
+        q += h + 10;
+      };
+      box(icT, 'Mặt tốt', l.tot, '#e6f3dc', '#2f8f4e', '#246b3b');
+      box(icX, 'Mặt xấu', l.xau, '#fae4de', '#c8362c', '#9e2820');
+      if (t) bh(t.replace(/≤/g, ' tới '), x + 18, q + 8, 15, '#7a4a08', { cau: 'Đội tối đa cấp ' + f.tr.tran + ', đồ tính tới +' + DEM[f.at.dem].dlv });
+    }));
+  } openModal(sheet(440, t ? 178 : 150, l.ten, (x, y, w) => { ico(G, luatH(l), x + 20, y + 56, 54); const h = para(l.mo + '.', x + 90, y + 58, w - 110, 15); if (t) bh(t.replace(/≤/g, ' tới '), x + 88, y + 58 + h + 20, 15.5, '#7a4a08', { cau: 'Đội tối đa cấp ' + f.tr.tran + ', đồ tính tới +' + DEM[f.at.dem].dlv }); })); }
 // tờ thông tin một con trong trận. the: 0 bốn kỹ năng, 1 được giúp riêng
 function openUnit(f, u, the = 0) {
   const sp = SPECIES[u.id], nt = netOf(u.id, u.evo), b = f.b, sc = { y: 0 }, s2 = { y: 0 }, cua = !u.side, s3 = { y: 0 }; openModal(sheet(Math.min(840, W - 24), Math.min(H - 16, 396), '', (x, y, w, h) => {
@@ -341,10 +402,10 @@ function openUnit(f, u, the = 0) {
       const q0 = q; let X = x + 14, Y = q + 2;
       Y += veKhacThu('ukh', X, Y, w1 - 6, u.el, u.el2, { fill: '#f7ead0' }) + 6;
       if (them || dSuu) { const sT = [dSuu ? '{suu}' + bhSuu(b.ht.dichSuu) : '', them ? '{duyen} ' + bhSuc({ them: u.bo.them }) : ''].filter(Boolean).join('  '); Y += bhDoan(sT, X, Y, w1 - 6, 14, '#7a4a08', { cau: 'Soi bộ sưu tập đội mình nên được cộng, số trên đã tính' }) + 5; }
-      for (const k of fx) { const t = `{f_${k}}${FX[k].ten}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: FX[k].mo }); X += n + 6; } sc.full = (fx.length ? Y + 36 : Y + 4) - q0;
+      for (const k of fx) { const t = `{f_${k}}${FX[k].ten}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: 'Áp dụng: ' + apInfo(FX[k]).ten + '. ' + FX[k].mo + '.' }); X += n + 6; } sc.full = (fx.length ? Y + 36 : Y + 4) - q0;
     });
     // bị động: tên đứng cùng hàng với nút hồ sơ; đoạn văn được phần còn lại sau khi chừa đủ chỗ cho bốn ô kỹ năng
-    let r = y + 47; bh('{net}' + nt.ten, X2 - 2, y + 26, 15.5, RED, { max: W2 - 150, cau: 'Bị động: tự chạy, không phải bấm' }); r += hopNet('ubd', s3, X2, r, W2 - 6, y + h - 12 - r - 6 - (cua ? 41 : 6) - theCao(u.kn, (W2 - 8) / 2) * 2, u.id, u.evo) + 6;
+    let r = y + 47; bh('{net}' + nt.ten, X2 - 2, y + 26, 15.5, RED, { max: W2 - 150, cau: 'Bị động: tự chạy, không phải bấm' }); r += veHopNet(s3, X2, r, W2 - 6, y + h - 12 - r - 6 - (cua ? 41 : 6) - theCao(u.kn, (W2 - 8) / 2) * 2, u.id, u.evo, u.side) + 6;
     if (cua) {
       const l = BTRO.nguon(b, u), suu = b.ht.suu; hangTab(X2, r, [{ id: 'ut0', k: 'kn_', ten: 'Kỹ năng', on: !the, fn: () => { the = 0; } }, { id: 'ut1', k: 'duyen', ten: 'Duyên & Sưu tập', so: l.length + (suu && suu.n ? 1 : 0), on: !!the, fn: () => { the = 1; } }], { h: 32, max: W2 }); r += 41;
       if (the) { const vh = y + h - 12 - r; scrollBox(s2, X2, r, W2, vh, s2.full || vh, () => { let q = r + 1; if (suu && suu.n) { rr(X2, q, W2 - 8, 38, 10, '#dcebc4', '#57a84c', 1.8); bh('{suu}' + suu.n + '/' + SP_IDS.length + '  ' + bhSuu(suu), X2 + 9, q + 19, 14.5, '#23563f', { max: W2 - 26, cau: 'Sưu tập cộng thẳng cho cả đàn (ban đêm giữ nguyên): ' + moSuu(suu) }); q += 44; } if (f.ht.hs !== 1 && l.length) { bh('{dem}{duyen}50%', X2, q + 10, 14, '#7a4a08', { cau: 'Ban đêm duyên còn một nửa, sưu tập giữ nguyên' }); q += 24; } if (l.length) q += BTRO.ve(l, X2, q, W2 - 8); else q += para('Có đủ hai con của một duyên là cả hai được cộng, con kia ngồi nhà cũng tính.', X2, q, W2 - 8, 13, '#4b3a3c'); s2.full = q - r + 2; }); BTRO.thanh(s2); return; }
@@ -364,12 +425,12 @@ function hoSo(id, evo = 0) {
     scrollBox(sc, X, y0, W2, vh, sc.full || vh, () => {
       // mỗi nhánh một khối ngang hết khung, nhánh nó đang theo nằm trên: dòng chữ đủ dài thì đoạn văn mới dễ đọc
       let q = y0; const N = sp.mot ? [0] : evo === 2 ? [2, 1] : [1, 2], kw = Math.min(236, W2 * .47), kh = 76; for (const n of N) {
-        const nt = netOf(id, n), nk = netK(id, n), on = n === evo, ult = ultOf(id, n), s0 = statsOf(id, o ? o.lv : EVO_LV, n, []), w = W2 - 24, vn = vanNet(nk), cn = fxCo(nk), hv = doanKN(0, 0, w, vn, 13, { co: cn, ve: 0 }), ch = 8 + kh + 8 + 19 + hv + 8, X1 = X + 62, w1 = W2 - kw - 80; rr(X + 1, q + 1, W2 - 2, ch, 12, on ? '#fff6dd' : '#ecdcb8', on ? GOLD : INK, on ? 4 : 2); mat(id, n, X + 11, q + 12, 42, { lw: 2 });
+        const nt = netOf(id, n), nk = netK(id, n), on = n === evo, ult = ultOf(id, n), s0 = statsOf(id, o ? o.lv : EVO_LV, n, []), w = W2 - 24, vn = netChu(vanNet(nk), 0), cn = fxCo(nk), hAp = veNhanAp(0, 0, w, nt, 0, 0, 0), hv = doanKN(0, 0, w, vn, 13, { co: cn, ve: 0 }), ch = 8 + kh + 8 + 20 + hAp + 5 + hv + 8, X1 = X + 62, w1 = W2 - kw - 80; rr(X + 1, q + 1, W2 - 2, ch, 12, on ? '#fff6dd' : '#ecdcb8', on ? GOLD : INK, on ? 4 : 2); mat(id, n, X + 11, q + 12, 42, { lw: 2 });
         tx(tenThu(id, n), X1, q + 18, 15.5, RED, { max: w1 });
         vaiPill('hsvt' + n, X1, q + 28, vaiTroOf(id, n), { h: 21, size: 12, max: w1 });
         const vaiS = sp.mot ? sp.vai[0] : sp.vai[n - 1];
         lines(vaiS, w1, chuMin(12.2), 'x').slice(0, 2).forEach((t, i) => tx(t, X1, q + 58 + i * 15, chuMin(12.2), '#2d6b4f', { max: w1 }));
-        let r = q + kh + 16; ico(G, 'net', X + 10, r, 18); tx('Bị động: ' + nt.ten, X + 32, r + 9, 14, RED, { max: w - 20 }); r += 19; doanKN(X + 12, r, w, vn, 13, { co: cn, col: '#4b3a3c' }); const A = X + W2 - kw - 9, B = q + 9; theKN(A, B, kw, kh, ult, sp.el, 3, {}); zone('hsk' + n, A, B, kw, kh, () => moKN(ult, sp.el, 3, { atk: s0.atk, mag: s0.mag, nt: nk })); q += ch + 9;
+        let r = q + kh + 16; ico(G, 'net', X + 10, r, 18); tx('Bị động: ' + nt.ten, X + 32, r + 9, 14, RED, { max: w - 20 }); r += 20; r += veNhanAp(X + 12, r, w, nt, 0, 0) + 5; doanKN(X + 12, r, w, vn, 13, { co: cn, col: '#4b3a3c' }); const A = X + W2 - kw - 9, B = q + 9; theKN(A, B, kw, kh, ult, sp.el, 3, {}); zone('hsk' + n, A, B, kw, kh, () => moKN(ult, sp.el, 3, { atk: s0.atk, mag: s0.mag, nt: nk })); q += ch + 9;
       }
       const D = duyenCua(id); for (const k of D) { const Q = DUYEN[k], kia = Q.c.find(c => c !== id), b = bacDuyen(S, k), t = 'Duyên ' + Q.ten + ' với ' + tenThu(kia, S.own[kia] ? S.own[kia].evo : 0) + (b ? ', đang bậc ' + b : ''), m = 'Bậc 1: ' + lc(HK[Q.k](so(Q.h[0]))) + '. Bậc ' + Q.h.length + ': ' + lc(HK[Q.k](so(Q.h[Q.h.length - 1]))) + '. Chỉ hai con này được.'; mat(kia, S.own[kia] ? S.own[kia].evo : 0, X + 2, q + 1, 36, { lw: 2, toi: !S.own[kia] }); tx(t, X + 47, q + 8, 13.5, RED, { max: W2 - 50 }); q += 17; q = Math.max(q + 22, q + para(m, X + 47, q, W2 - 50, 13, '#4b3a3c')) + 7; } if (!D.length) { tx('Con này chưa có duyên với ai', X + 2, q + 8, 13, '#5d4a48', { f: 'b' }); q += 22; } sc.full = q - y0;
     }); BTRO.thanh(sc);
@@ -382,9 +443,9 @@ function seal(x, y, s, t) { G.save(); G.translate(x, y); G.rotate(-.12); rr(-s /
 function hanhSheet(f) {
   const b = f.b, sc = { y: 0 }, L = b.units.filter(u => !u.side); openModal(sheet(720, 400, 'Đang giúp đội', (x, y, w, h) => { scrollBox(sc, x + 12, y + 46, w - 24, h - 58, sc.full || 200, () => {
     const w1 = Math.round((w - 40) * .4), X2 = x + 14 + w1 + 14, W2 = x + w - 18 - X2; let q = y + 48;
-    const o = (ic, ten, so1, s, cau) => { rr(x + 14, q, w1, 52, 11, '#fff6dd', '#cdb27c', 1.8); ico(G, ic, x + 21, q + 9, 34); tx(ten, x + 63, q + 15, 13.5, RED, { max: w1 - 66 - tw_(so1, 13) }); if (so1) tx(so1, x + 6 + w1, q + 15, 13, '#7a4a08', { al: 'right' }); bh(s, x + 62, q + 36, 14.5, '#4b3a3c', { max: w1 - 56, goi: 0 }); goi(x + 14, q, w1, 52, ten, cau, ic); q += 58; };
-    if (b.bau) { const B = BAU[b.bau.k]; o(b.bau.k, B.ten, b.bau.n + '/' + B.du, bhNap(B) + ' {sang} ' + bhHT(B), B.cach + '. Đủ ' + B.du + ' ' + B.dv + ': ' + lc(moHT(B)) + '.'); }
-    const qu = b.qua.filter(Boolean); for (const k of new Set(qu)) { const n = qu.filter(c => c === k).length; o(k, QUA[k].ten, n > 1 ? '×' + n : '', bhHT(QUA[k]), moHT(QUA[k]) + '.'); } if (!qu.length) o('tui', 'Túi quà', '0', f.ht.qua.some(Boolean) ? 'Dùng hết rồi' : 'Không mang quà', 'Bỏ quà vào túi ở Hành trang');
+    const o = (ic, ten, so1, s, cau, ao) => { rr(x + 14, q, w1, 52, 11, '#fff6dd', '#cdb27c', 1.8); ico(G, ic, x + 21, q + 9, 34); if (ao) veDauAp(x + 49, q + 40, apInfo(ao).phe, 3.8); tx(ten, x + 63, q + 15, 13.5, RED, { max: w1 - 66 - tw_(so1, 13) }); if (so1) tx(so1, x + 6 + w1, q + 15, 13, '#7a4a08', { al: 'right' }); bh(s, x + 62, q + 36, 14.5, '#4b3a3c', { max: w1 - 56, goi: 0 }); goi(x + 14, q, w1, 52, ten, cau, ic); q += 58; };
+    if (b.bau) { const B = BAU[b.bau.k]; o(b.bau.k, B.ten, b.bau.n + '/' + B.du, bhNap(B) + ' {sang} ' + bhHT(B), 'Áp dụng: ' + apInfo(B).ten + '. ' + B.cach + '. Đủ ' + B.du + ' ' + B.dv + ': ' + lc(moHT(B)) + '.', B); }
+    const qu = b.qua.filter(Boolean); for (const k of new Set(qu)) { const n = qu.filter(c => c === k).length; o(k, QUA[k].ten, n > 1 ? '×' + n : '', bhHT(QUA[k]), 'Áp dụng: ' + apInfo(QUA[k]).ten + '. ' + moHT(QUA[k]) + '.', QUA[k]); } if (!qu.length) o('tui', 'Túi quà', '0', f.ht.qua.some(Boolean) ? 'Dùng hết rồi' : 'Không mang quà', 'Bỏ quà vào túi ở Hành trang');
     let r = y + 48; const suu = b.ht.suu; if (suu && suu.n) { rr(X2, r, W2, 36, 10, '#dcebc4', '#57a84c', 1.8); bh('{suu}' + suu.n + '/' + SP_IDS.length + '  ' + bhSuu(suu), X2 + 9, r + 18, 14.5, '#23563f', { max: W2 - 18, cau: 'Sưu tập cộng thẳng cho cả đàn (ban đêm giữ nguyên): ' + moSuu(suu) }); r += 42; }
     if (f.ht.hs !== 1) { bh('{dem}{duyen}50%', X2, r + 10, 14, '#7a4a08', { cau: 'Ban đêm duyên còn một nửa, sưu tập giữ nguyên' }); r += 25; }
     for (const u of L) { const l = BTRO.nguon(b, u), s = bhSuc({ them: u.bo.them }), hs = s ? bhDoan(s, 0, 0, W2 - 58, 14.5, INK, { ve: 0, goi: 0 }) : 20, hc = Math.max(52, 25 + hs + 6); rr(X2, r, W2, hc, 11, '#fff6dd', '#8bb77c', 1.8); mat(u.id, u.evo, X2 + 7, r + (hc - 38) / 2, 38, { toi: u.hp <= 0 }); tx(u.ten, X2 + 53, r + 14, 13.8, RED, { max: W2 - 70 - l.length * 21 }); l.forEach((n, i) => ico(G, n.ic, X2 + W2 - 26 - (l.length - 1 - i) * 21, r + 5, 18)); if (s) bhDoan(s, X2 + 52, r + 25, W2 - 58, 14.5, '#2d6b4f', { goi: 0 }); else tx('Chưa có duyên', X2 + 53, r + 36, 12.8, '#6d5a55', { f: 'b' }); zone('hc' + u.i, X2, r, W2, hc, () => openUnit(f, u, 1), { ten: u.ten, cau: 'Chạm để xem từng nguồn', ic: 'duyen' }); r += hc + 6; } sc.full = Math.max(q, r) - y - 44;
