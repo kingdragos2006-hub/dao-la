@@ -63,3 +63,38 @@ Tệp gốc lấy từ kho gương [zuujis-cc0](https://github.com/zuujis-cc0) t
 | [Waterflow Sound](https://opengameart.org/content/waterflow-sound) | TyberiusGames | không | `waterflow.mp3` (cuoi_nuoc) |
 | [Wind](https://opengameart.org/content/wind) | IgnasD | không | `Wind3.ogg` (cuoi_gio) |
 | [windy ambient noise](https://opengameart.org/content/windy-ambient-noise) | Some Weirdo | không | `windy_ambiance_0.ogg` (cuoi_gio) |
+
+## Gói `tieng/ky2.js` (28 tiếng kỹ năng bổ sung)
+
+28 tiếng `ky_*` trong `dao-la/tieng/ky2.js` cắt ghép từ các tệp thu bản quyền CC0 1.0 trong kho [free-sfx-library](https://github.com/Robj1925/free-sfx-library) (kèm tổng hợp sóng sáo diều cho `ky_sao` và nhịp ve sầu cho `ky_ve`, không lấy từ game, phim hay nhãn hàng nào):
+
+| Tiếng trong `ky2.js` | Tệp CC0 gốc trong `Robj1925/free-sfx-library` |
+| --- | --- |
+| `ky_kep` | `sfx-kit/everyday-props/props-scissors.wav`, `soundkit/sfx/camera-shutter-snap.wav`, `soundkit/sfx/crisp-block-click.wav` |
+| `ky_bun` | `lavender-cc0-sounds/25-CC0-mud-sfx/mud_03.ogg`, `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/slime_04.ogg`, `plinkfx/creature/slime-blob-2.wav` |
+| `ky_nhay` | `soundkit/sfx/fast-cloth-whoosh.wav`, `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_09.ogg`, `plinkfx/nature/dive-splash-1.wav` |
+| `ky_re` | `soundkit/sfx/bamboo-swing-transition.wav`, `lavender-cc0-sounds/kenney_rpgaudio/Audio/creak1.ogg`, `sfx-kit/interface/click-snap-firm.wav` |
+| `ky_mam` | `plinkfx/farm/plant-seed-1.wav`, `soundkit/sfx/cartoon-pop-up-appearance.wav`, `soundkit/sfx/cartoon-wink-sparkle.wav` |
+| `ky_ve` | `plinkfx/creature/bee-buzz-1.wav` (phối thêm nhịp ve sầu tổng hợp) |
+| `ky_vung` | `lavender-cc0-sounds/100-CC0-SFX/pot_01.ogg`, `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Ceramic Bowl 1.wav`, `stargate-sample-pack/fugue-state-audio/found-sounds/bowlhit.wav` |
+| `ky_ran` | `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_breaking_02.ogg`, `lavender-cc0-sounds/75-cc0-breaking-falling-hit-sfx/bfh1_glass_breaking_02.ogg`, `lavender-cc0-sounds/100-CC0-SFX/dishes_02.ogg` |
+| `ky_gam` | `plinkfx/hit/stomp-1.wav`, `sfx-kit/impacts/impact-heavy-hard.wav`, `plinkfx/creature/growl-small-1.wav` |
+| `ky_sao` | `soundkit/sfx/breath-whoosh.wav`, `plinkfx/nature/bird-chirp-1.wav` (phối giai điệu sáo diều ngũ cung tự soạn) |
+| `ky_butve` | `sfx-kit/swipes/swipe-fast-firm.wav`, `sfx-kit/writing-and-drawing/writing-chalk-write.wav` |
+| `ky_khoi` | `soundkit/sfx/compressed-air-whoosh.wav`, `soundkit/sfx/breath-whoosh.wav`, `plinkfx/explosion/firework-4.wav` |
+| `ky_huc` | `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Beefy Thud 1.wav`, `plinkfx/jump/land-heavy-1.wav`, `soundkit/sfx/cartoon-balloon-pop.wav` |
+| `ky_nap` | `plinkfx/powerup/charge-up-1.wav`, `soundkit/sfx/digital-zap.wav` |
+| `ky_mo` | `soundkit/sfx/crisp-block-click.wav`, `lavender-cc0-sounds/100-CC0-SFX/wooden_02.ogg` |
+| `ky_cat` | `lavender-cc0-sounds/kenney_rpgaudio/Audio/knifeSlice.ogg`, `lavender-cc0-sounds/80-CC0-RPG-SFX/blade_01.ogg`, `plinkfx/farm/axe-chop-1.wav` |
+| `ky_duc` | `plinkfx/farm/pickaxe-mine-1.wav`, `soundkit/sfx/metal-hammer-hit-1.wav` |
+| `ky_xoi` | `plinkfx/farm/harvest-1.wav`, `plinkfx/footstep/step-gravel-2.wav`, `soundkit/sfx/glockenspiel-chime.wav` |
+| `ky_ngua` | `plopsnd/NS/Drum/77_LowWoodblock.wav`, `lavender-cc0-sounds/kenney_impactsounds/Audio/footstep_wood_000.ogg` |
+| `ky_diem` | `soundkit/sfx/finger-snap.wav`, `lavender-cc0-sounds/80-CC0-RPG-SFX/spell_fire_01.ogg`, `soundkit/sfx/bright-bell-chime.wav` |
+| `ky_cheo` | `lavender-cc0-sounds/100-CC0-SFX/wooden_01.ogg`, `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/splash_02.ogg` |
+| `ky_tet` | `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/slime_10.ogg`, `lavender-cc0-sounds/40-cc0-water-splash-slime-sfx/slime_02.ogg`, `sfx-kit/everyday-props/props-splash.wav` |
+| `ky_truot` | `plinkfx/jump/fall-whistle-1.wav`, `plinkfx/jump/spring-1.wav`, `soundkit/sfx/cartoon-balloon-pop.wav` |
+| `ky_loa` | `soundkit/sfx/bright-bell-chime.wav`, `sfx-kit/interface/click-snap-firm.wav`, `soundkit/sfx/radio-static-transition.wav`, `plinkfx/alert/radar-ping-1.wav` |
+| `ky_rao` | `soundkit/sfx/bright-bell-chime.wav`, `sfx-kit/interface/click-snap-firm.wav`, `soundkit/sfx/radio-static-transition.wav`, `soundkit/sfx/pop-up-notification-chime.wav` |
+| `ky_luoi` | `soundkit/sfx/whoosh-for-whip-zoom.wav`, `sfx-kit/interface/click-clap-firm.wav`, `plinkfx/nature/frog-croak-1.wav` |
+| `ky_heo` | `lavender-cc0-sounds/80-CC0-creature-SFX/grunt_02.ogg`, `lavender-cc0-sounds/80-CC0-creature-SFX/grunt_04.ogg`, `soundkit/sfx/popping-squeak.wav`, `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Ceramic Bowl 2.wav` |
+| `ky_but` | `soundkit/sfx/champagne-cork-pop.wav`, `soundkit/sfx/magic-potion-cork-pop.wav`, `soundkit/sfx/party-popper-pop-with-air-rush.wav` |

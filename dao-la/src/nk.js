@@ -7,7 +7,7 @@ const FXT = Object.fromEntries(Object.keys(FX).map(k => [FX[k].ten, k])), FXR = 
 const fxMat = l => l.split(', ').map(t => FXT[t] ? `{f_${FXT[t]}}×` : t).join(' ');
 const nkTim = (o, ten) => Object.keys(o).find(k => o[k].ten === ten);
 // lý do đi kèm một con số: ', chí mạng', ', 9% máu tối đa', ', hút 20% của 100'
-const nkVi = s => s.split(', ').filter(Boolean).map(t => t === 'chí mạng' ? '{chi}' : t === 'vô hiệu' ? '{vohieu}Vô hiệu' : t === 'đã đầy' ? '' : t.replace(/^([\d,]+)% máu tối đa/, '$1%{mau}').replace(/^hút (\d+)% của \d+$/, '{hut}$1%').replace(/^nhờ duyên và hội$/, '{duyen}{hoi3}').replace(/^nhờ Hồi$/, '{f_hoi}').replace(/^bộ (.+)$/, '{do}$1').replace(/^lúc vào trận$/, '{danh}')).filter(Boolean).map(t => '  ' + t).join('');
+const nkVi = s => s.split(', ').filter(Boolean).map(t => t === 'chí mạng' ? '{chi}' : t === 'vô hiệu' ? '{vohieu}Vô hiệu' : t === 'đã đầy' ? '' : t.replace(/^([\d,]+)% máu tối đa/, '$1%{mau}').replace(/^hút (\d+)% của \d+$/, '{hut}$1%').replace(/^nhờ duyên$/, '{duyen}').replace(/^nhờ Hồi$/, '{f_hoi}').replace(/^bộ (.+)$/, '{do}$1').replace(/^lúc vào trận$/, '{danh}')).filter(Boolean).map(t => '  ' + t).join('');
 const luatH = l => l.ic || l.el || (l.nang ? 'no' : l.hoi != null ? 'hoi' : 'nang');
 const F_ = '(\\{m[01]_\\w+\\})', Q_ = '(\\d+)', NKQ = [
   [`^${F_} nhận ${Q_} sát thương(?:, khiên đỡ ${Q_})?, mất ${Q_} máu \\(${Q_} còn ${Q_}\\)(.*)$`, (m, f, d, sh, re, a, z, r) => `${f} ${sh ? `{sat}${d}  {khien}−${sh}  ` : ''}${+re ? `{mau}−${re}  ${a} {sang} ${z}` : ''}${nkVi(r)}`],
@@ -34,15 +34,15 @@ function nkHinh(b, e) {
   else if (m = /^Bảo vật (.+?)(?: đủ (\d+) [^:]+)?: /.exec(s)) { const k = nkTim(BAU, m[1]), B = BAU[k]; h = `{${k}}${B.ten}  ${m[2] ? '' : bhNap(B) + '  {sang} '}${bhHT(B)}`; }
   else if (/^Túi quà: /.test(s)) h = '{tui}  ' + s.slice(9).split(', ').map(t => `{${nkTim(QUA, t)}}`).join(' ');
   else if (m = /^Đội mình dùng (.+?)(?: (?:lên|cho) (\{m\w+\}))?: /.exec(s)) { const k = nkTim(QUA, m[1]); h = `{ban3} {${k}}${m[1]}${m[2] ? '  {sang} ' + m[2] : ''}  ${bhHT(QUA[k])}`; }
-  else if (m = /^Đồng hương .+?, ([^:]+)$/.exec(s)) { const i = VUNG.findIndex(v => v.ten === m[1]); h = `{v${i}}${m[1]}`; }
+  else if (m = /^Sưu tập \((\d+) loài\)/.exec(s)) h = `{suu}${m[1]}  ${bhSuu(b.ht.suu)}`;
   else if (m = /^Luật (.+)$/.exec(s)) h = `{${luatH(b.luat)}}${m[1]}`;
-  else if (/được cộng riêng: /.test(s)) h = `${matH(u)} ${bhSuc({ them: u.bo.them, vung: u.vung })}`;
-  else if (e.c && u && u.bo && (m = /^(?:Duyên )?(.+?) (?:bậc|mức) (\d)/.exec(s))) { const d = u.bo.ds.find(d => d.ten === m[1]); h = d ? `{${d.l === 'duyen' ? 'duyen' : 'hoi3'}}${d.ten}  ${bhHK[d.n](so(d.v))}` : u.vung && /^Đồng hương/.test(s) ? `{v${u.vung.i}}${VUNG[u.vung.i].ten}  ${bhVung[u.vung.i](so(u.vung.v))}` : null; }
-  else if (/^Vào trận/.test(s)) h = `{danh}Vào trận${b.luat ? `  {${luatH(b.luat)}}${b.luat.ten}: ${lc(b.luat.mo)}` : ''}`; else if (/^Ban đêm, duyên/.test(s)) h = '{dem}{duyen}{hoi3}50%'; else if (/soi được bộ sưu tập/.test(s)) h = `{dich3}{duyen}  ${bhSuc({ them: b.ht.dich })}`;
+  else if (/được cộng riêng: /.test(s)) h = `${matH(u)} ${bhSuc({ them: u.bo.them })}`;
+  else if (e.c && u && u.bo && (m = /^Duyên (.+?) bậc (\d)/.exec(s))) { const d = u.bo.ds.find(d => d.ten === m[1]); h = d ? `{duyen}${d.ten}  ${bhHK[d.n](so(d.v))}` : null; }
+  else if (/^Vào trận/.test(s)) h = `{danh}Vào trận${b.luat ? `  {${luatH(b.luat)}}${b.luat.ten}: ${lc(b.luat.mo)}` : ''}`; else if (/^Ban đêm, duyên/.test(s)) h = '{dem}{duyen}50%  {suu}100%'; else if (/soi được bộ sưu tập/.test(s)) h = `{dich3}{duyen}  ${[b.ht.dich && bhSuc({ them: b.ht.dich }), b.ht.dichSuu && b.ht.dichSuu.n && bhSuu(b.ht.dichSuu)].filter(Boolean).join('  ')}`;
   if (h == null) { h = s; for (const [r, f] of NKQ) if (r.test(s)) { h = s.replace(r, f); break; } } return e.h = h.replace(/ {3,}/g, '  ').trim();
 }
 // cách tính sát thương: mỗi hệ số một hình
-const HSO = { 'địch Ướt': '{f_uot}', 'Hăng': '{f_hang}', 'Cay mắt': '{f_cay}', 'địch dưới nửa máu': '{ket}', 'bộ Lửa Rơm': '{do}Lửa Rơm', 'Lửa Rơm vòng đầu': '{do}{vd}1-2', 'bộ Sương Muối': '{do}Sương Muối', 'duyên và hội đỡ bớt': '{duyen}{nhe}', 'nắng gắt': '{nang}', 'chí mạng': '{chi}', 'dao động': ' may rủi' }; HSO[VUNG[0].ten] = '{v0}';
+const HSO = { 'địch Ướt': '{f_uot}', 'Hăng': '{f_hang}', 'Cay mắt': '{f_cay}', 'địch dưới nửa máu': '{ket}', 'bộ Lửa Rơm': '{do}Lửa Rơm', 'Lửa Rơm vòng đầu': '{do}{vd}1-2', 'bộ Sương Muối': '{do}Sương Muối', 'duyên đỡ bớt': '{duyen}{nhe}', 'nắng gắt': '{nang}', 'chí mạng': '{chi}', 'dao động': ' may rủi' };
 const HET = Object.fromEntries(HE_IDS.map(k => [EL[k].ten, k]));
 const hetH = s => s.split('/').map(p => HET[p] ? `{${heBT(HET[p])}}` : p).join('');
 function hsoH(t, b) { let m; if (HSO[t]) return HSO[t]; if (m = /^(Giáp|Kháng) (\d+)( đã nứt)?$/.exec(t)) return `${m[1] === 'Giáp' ? '{giap}' : '{khang}'}${m[2]}${m[3] ? '{f_nut}' : ''}`; if (m = /^(\S+) (khắc|kháng|vô hiệu) (\S+)$/.exec(t)) if (m[1].split('/').every(p => HET[p]) && m[3].split('/').every(p => HET[p])) return `${hetH(m[1])}${m[2] === 'khắc' ? '{len}' : m[2] === 'kháng' ? '{xuong}' : '{vohieu}'}${hetH(m[3])}`; if ((m = /^địch (.+)$/.exec(t)) && FXT[m[1]]) return `{f_${FXT[m[1]]}}`; if (b.luat && b.luat.ten === t) return `{${luatH(b.luat)}}`; return '{net}' + t; }

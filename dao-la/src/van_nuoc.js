@@ -32,7 +32,7 @@ Object.assign(VAN, {
 });
 Object.assign(VAN_NET, {
   thoiloi: 'Lần đầu trong trận bị đánh xuống dưới 40% máu, Thòi Lòi lặn vào bùn nhận Né, tránh hẳn 1 đòn kế tiếp (giữ tối đa 2 lượt).',
-  thoiloi2: 'Cá đã mắc lưới thì khó thoát. Mọi đòn Thòi Lưới đánh vào địch đang bị Chậm (giảm 35% Tốc) đều đau thêm 30%.',
+  thoiloi2: 'Cá đã mắc lưới thì khó thoát. Mọi đòn Thòi Lưới đánh vào địch đang bị Chậm (giảm 35% Tốc) đều đau thêm 45%.',
   ngheo: 'Chân ngâm bùn mát nên vết thương mau lành. Cuối mỗi lượt của mình, Nghé Đầm tự hồi 4% máu tối đa.',
   ngheo2: 'Trâu hiền nhưng bị dồn đau thì nổi nóng. Khi máu còn dưới 50%, mọi đòn Trâu Cày đánh ra đều gây thêm 35% sát thương.',
   thung: 'Chở cả nhà đi cùng không bỏ sót ai. Ngay khi vào trận, mỗi con trong đội có sẵn lớp khiên bằng 8% máu tối đa của mình.',

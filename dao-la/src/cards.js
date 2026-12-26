@@ -638,12 +638,26 @@ function thuCard(x, y, w, h, u, o = {}) {
   const is = w * .23; if (o.el !== 0) { ico(G, sp.el, x + w - is * .92, y0 - is * .16, is); if (sp.el2) ico(G, sp.el2, x + w - is * .84, y0 + is * .74, is * .78); }
   G.restore();
 
-  // nhãn cấp vẽ không xoay để chữ luôn sắc nét và đo khung chuẩn
+  // nhãn cấp, vai trò và sưu tập vẽ không xoay để chữ luôn sắc nét và đo khung chuẩn
   if (u.lv) nhanCap(x - 4, Math.max(1, y0 - 5), u.lv, coNhan(w) + 1, { c: u.boss ? RED : INK, v: u.boss || bac ? GOLD : null, goi: 0 });
+  if (!o.max && o.vt !== 0 && w >= 54) {
+    const vt = vaiTroOf(u.id, u.evo), vz = clamp(w * .23, 18, 24), vx = x + m + 2, vy = y0 + wy + wh - vz - 2;
+    rr(vx - 1, vy - 1, vz + 2, vz + 2, vz * .38, 'rgba(18,30,36,.86)', VAI_TRO[vt].c, 1.8);
+    ico(G, vtBT(vt), vx + 1, vy + 1, vz - 2);
+    if (nb && !o.bare && !u.boss && o.suu !== 0 && w >= 78) {
+      const su = suuCua(u.id), sz = chuMin(12), s1 = su.k === 'cong' ? '{cong}+1' : su.k === 'thu' ? '{giap}+1' : su.bh;
+      const room = w - m * 2 - vz - 6, txt = bhW(su.bh, sz) + 10 <= room ? su.bh : s1, pw = bhW(txt, sz) + 8, ph = sz + 5;
+      if (pw <= room + 2) {
+        const sx = x + w - m - 2 - pw, sy = y0 + wy + wh - ph - 2;
+        rr(sx, sy, pw, ph, ph / 2, 'rgba(18,38,44,.88)', '#8fd886', 1.5);
+        bh(txt, sx + pw / 2, sy + ph / 2, sz, '#e7fad4', { al: 'center', goi: 0 });
+      }
+    }
+  }
   if (o.max) {
     const bh = w * .125, bx = x + w * .05, by = y + h - bh - w * .1, bw = w * .9, p = o.hp / o.max; bar(bx, by, bw, bh, p, p > .5 ? '#57a84c' : p > .22 ? '#eda42a' : '#dc4530', '#4b3a3c', (o.ghost || o.hp) / o.max);
     if (o.sh > 0.5) { const sw = Math.min(1, o.sh / o.max) * (bw - 4); rr(bx + 2, by + 2, Math.max(4, sw), bh - 4, 4, 'rgba(160,220,240,.92)', '#2c6a86', 1.5); }
-    tx(Math.ceil(o.hp) + (o.sh > .5 ? ' +' + Math.ceil(o.sh) : ''), x + w / 2, by + bh / 2, Math.max(bh * .84, Math.min(chuMin(12), bh * .95)), '#fff', { al: 'center', out: INK, ow: 3.5 });
+    tx(Math.ceil(o.hp) + (o.sh > .5 ? ' +' + Math.ceil(o.sh) : ''), x + w / 2, by + bh / 2, Math.max(bh * .84, Math.min(chuMin(12), bh * .95)), '#fff', { al: 'center', out: INK, ow: 3.5, max: bw - 6 });
     if (o.no != null) { const ny = by + bh + 1.5, nh = w * .062, pn = clamp(o.no / (o.noMax || 100), 0, 1); rr(bx, ny, bw, nh, nh / 2, INK); if (pn > 0) rr(bx + 1.5, ny + 1.5, Math.max(nh - 3, (bw - 3) * pn), nh - 3, nh / 2, pn >= 1 ? '#ffd84a' : '#e07b2f'); }
   }
   if (o.fx) { const ks = Object.keys(o.fx).filter(k => FX[k]), z = w * .19; ks.slice(0, 3).forEach((k, i) => { const fx = x + 3 + i * (z + 1), fy = y + h * .7 - z - 6; rr(fx, fy, z, z, z * .3, FX[k].xau ? '#7e2b33' : '#2d6b4f', '#fff', 1.8); ico(G, FXI[k], fx + z * .09, fy + z * .09, z * .82); }); const so = Math.max(chuMin(12), z * .5); if (ks.length > 3) { const fx = x + 3 + 3 * (z + 1), fy = y + h * .7 - z - 6; rr(fx, fy, z, z, z * .3, INK, '#fff', 1.8); tx('+' + (ks.length - 3), fx + z / 2, fy + z / 2, Math.max(chuMin(12), z * .52), '#fff', { al: 'center' }); } ks.slice(0, 3).forEach((k, i) => { if (o.fx[k] > 0 && o.fx[k] < 9) tx(o.fx[k], x + 3 + i * (z + 1) + z - so * .28, y + h * .7 - 6 - so * .2, so, '#fff', { al: 'center', out: INK, ow: 3 }); }); }
@@ -820,8 +834,35 @@ function chuaBase(id, evo, w, h) {
   rr(m, m, w - m * 2, wh, r * .6, null, vien, 1.8, g); const s = Math.min(w * 1.02, wh * 1.2); g.save(); g.globalAlpha = .74; drawArt(g, id, evo, (w - s) / 2, m + wh - s * .945, s, { px, anim: 0, noFx: 1 }); g.restore();
   T.ls.forEach((n, i) => tx(n, w / 2, h - foot * .5 - (T.ls.length > 1 ? 1 : 0) + (i - (T.ls.length - 1) / 2) * T.lh, T.z, chu, { g, al: 'center', max: w - 6 }));
   const is = w * .23; ico(g, sp.el, w - is * .92, -is * .16, is); ico(g, 'i_chua', -is * .16, -is * .2, is * 1.04);
+  if (w >= 54) {
+    const vt = vaiTroOf(id, evo), vz = clamp(w * .23, 18, 24), vx = m + 2, vy = m + wh - vz - 2;
+    rr(vx - 1, vy - 1, vz + 2, vz + 2, vz * .38, 'rgba(26,34,38,.82)', VAI_TRO[vt].c, 1.8, g);
+    ico(g, vtBT(vt), vx + 1, vy + 1, vz - 2);
+    if (w >= 78) {
+      const su = suuCua(id), sz = chuMin(12), s1 = su.k === 'cong' ? '{cong}+1' : su.k === 'thu' ? '{giap}+1' : su.bh;
+      const room = w - m * 2 - vz - 6, txt = bhW(su.bh, sz) + 10 <= room ? su.bh : s1, pw = bhW(txt, sz) + 8, ph = sz + 5;
+      if (pw <= room + 2) {
+        const sx = w - m - 2 - pw, sy = m + wh - ph - 2;
+        rr(sx, sy, pw, ph, ph / 2, 'rgba(26,38,44,.82)', '#b4c9a8', 1.4, g);
+        bh(txt, sx + pw / 2, sy + ph / 2, sz, '#e7f0de', { g, al: 'center', goi: 0 });
+      }
+    }
+  }
   baseCache.set(k, c); if (baseCache.size > 90) baseCache.delete(baseCache.keys().next().value); return c;
 }
 function thuChua(x, y, w, h, id, evo = 0) { const M = 16; G.drawImage(chuaBase(id, evo, w, h), x - M, y - M, w + M * 2, h + M * 2); }
+// nhãn vai trò chủ đạo: hiện biểu tượng kèm tên (only: 1 chỉ hiện biểu tượng), chạm vào hiện câu giải thích
+function vaiPill(idZ, x, y, vt, o = {}) {
+  const V = VAI_TRO[vt]; if (!V) return 0;
+  const h = o.h || 24, z = chuMin(o.size || 12.2), ic = Math.max(16, h - 6), only = !!o.only;
+  const w = only ? h : Math.min(o.max || 200, ic + 14 + tw_(V.ten, z));
+  rr(x, y, w, h, h / 2, o.bg || '#fff6dd', V.c, 2.2);
+  ico(G, vtBT(vt), x + (only ? (w - ic) / 2 : 4), y + (h - ic) / 2, ic);
+  if (!only) tx(V.ten, x + ic + 8, y + h / 2, z, o.fg || shade(V.c, -.22), { max: w - ic - 12 });
+  const sy = scrollNow ? y - scrollNow.y : y;
+  if (idZ) zone(idZ, x - 3, y - 4, w + 6, h + 8, () => hienBong({ x, y: sy, w, h, ten: V.ten, cau: V.mo, ic: vtBT(vt) }, 0), { snd: 'tap', ten: V.ten, cau: V.mo, ic: vtBT(vt) });
+  else goi(x - 3, y - 4, w + 6, h + 8, V.ten, V.mo, vtBT(vt));
+  return w;
+}
 // chỉ cái nhãn, tâm ở (cx, cy)
 function nhanChua(cx, cy, t = 'chưa có', z = chuMin(12), g = G, w = tw_(t, z) + 12) { rr(cx - w / 2, cy - z / 2 - 4.5, w, z + 9, 7, '#6b5a50', '#fff6dd', 1.8, g); tx(t, cx, cy, z, '#fff6dd', { g, al: 'center', max: w - 6 }); }

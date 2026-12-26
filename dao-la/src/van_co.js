@@ -32,8 +32,8 @@ Object.assign(VAN, {
 });
 Object.assign(VAN_NET, {
   mang: 'Tre măng gặp mưa lớn nhanh như thổi. Từ vòng 2, đầu mỗi vòng Phép tăng thêm 6%, cộng dồn tối đa 5 lần.',
-  mang2: 'Địch càng dính nhiều bất lợi càng dễ bị phạt nặng. Mỗi hiệu ứng xấu trên mục tiêu làm sát thương Cây Nêu đánh vào nó tăng thêm 12%.',
-  chung: 'Gói nhiều lớp lá bánh mới chắc tay. Mọi lớp khiên nó nhận được (tự tạo hay đồng đội cho) đều dày thêm 35%.',
+  mang2: 'Địch càng dính nhiều bất lợi càng dễ bị phạt nặng. Mỗi hiệu ứng xấu trên mục tiêu làm sát thương Cây Nêu đánh vào nó tăng thêm 16%.',
+  chung: 'Gói nhiều lớp lá bánh mới chắc tay. Mọi lớp khiên nó nhận được (tự tạo hay đồng đội cho) đều dày thêm 60%.',
   chung2: 'Tròn mình đang đà lăn thì khó dừng. Mỗi khi tự tay hạ gục một địch, Anh Tét được đi thêm ngay một lượt (tối đa 1 lần mỗi vòng).',
   chuoi: 'Chặt hôm trước, hôm sau gốc lại nhú. Lần đầu bị hạ gục trong trận, nó đứng dậy ngay với 20% máu tối đa và xoá sạch mọi hiệu ứng.',
   chuoi2: 'Hơi kem lạnh toả ra mỗi cú chạm. Mỗi nhát đánh trúng có 45% khả năng làm địch bị Chậm 2 lượt, giảm 35% Tốc.',

@@ -138,7 +138,74 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   await e.tap('xsk3'); await e.tick(200);
   T('xem trước chiêu cuối nhánh 2 trên màn Xem thú chạy đúng chiêu cuối nhánh 2', !!X.scr.chieu && X.scr.chieu.k === X.ultOf(petId, 2));
 
-  // 5) Không có lỗi chạy mã
+  // 5) Nhãn vai trò chủ đạo (Mục 11): đủ 54 dạng đã lớn & 24 dạng nhỏ khớp bảng, 6 biểu tượng riêng, bộ lọc ở mục Thú & xếp đội, hiện ở Detail/Nhanh/dichSheet
+  {
+    const BANG_VT = {
+      muinhon: ['cualo1','thoiloi2','mang2','vere1','nghe2','dieu2','de1','co1','chung2','nieu2','muc1','trau2','coi1','coi2','voi','phoi'],
+      quetsan: ['dieu1','culi1','ngheo2','de2','den1','muc2','chuoi1','coc2','heo1','heo2','mocau1','lac2','phich'],
+      phadam:  ['thoiloi1','vere2','culi2','chuoi2','coc1','tivi'],
+      lachan:  ['nghe1','ngheo1','rua2','thung1','mocau2','rom'],
+      chamdan: ['cualo2','mang1','co2','chung1','nieu1','trau1','loa2','gieng'],
+      tieplua: ['rua1','den2','thung2','loa1','lac1'],
+    };
+    const chuan = {};
+    for (const [vt, ds] of Object.entries(BANG_VT)) for (const m of ds) chuan[m] = vt;
+    let lonN = 0, nhoN = 0, saiVt = [];
+    for (const id of X.SP_IDS) {
+      const sp = X.SPECIES[id];
+      if (sp.mot) {
+        lonN++;
+        const k = X.vaiTroOf(id, 0);
+        if (!X.VAI_TRO[k] || k !== chuan[id]) saiVt.push(id + ':' + k + '!=' + chuan[id]);
+      } else {
+        nhoN++;
+        const k0 = X.vaiTroOf(id, 0), k1 = X.vaiTroOf(id, 1), k2 = X.vaiTroOf(id, 2);
+        lonN += 2;
+        if (!X.VAI_TRO[k1] || k1 !== chuan[id + '1']) saiVt.push(id + '1:' + k1 + '!=' + chuan[id + '1']);
+        if (!X.VAI_TRO[k2] || k2 !== chuan[id + '2']) saiVt.push(id + '2:' + k2 + '!=' + chuan[id + '2']);
+        if (k0 !== k1) saiVt.push(id + '0:' + k0 + '!=' + k1);
+      }
+    }
+    T('đủ 54 dạng đã lớn và 24 dạng nhỏ có đúng 1 nhãn vai trò khớp bảng', lonN === 54 && nhoN === 24 && saiVt.length === 0, JSON.stringify({ lonN, nhoN, saiVt }));
+
+    const ktIco = X._ev(`(() => {
+      const vts = VT_IDS.map(k => vtBT(k));
+      const els = HE_IDS.map(k => heBT(k));
+      const du = vts.every(ic => typeof ICON[ic] === 'function');
+      const rieng = new Set(vts).size === 6 && vts.every(ic => !els.includes(ic));
+      return { du, rieng, vts };
+    })()`);
+    T('đủ 6 biểu tượng vai trò riêng khác biểu tượng hệ', ktIco.du && ktIco.rieng, JSON.stringify(ktIco));
+
+    // Lọc vai trò ở mục Thú (bấm chọn -> lọc đúng, bấm lại -> bỏ lọc)
+    X.go(new X.ThuScr()); await e.tick(700);
+    T('mục Thú có đủ 6 nút lọc vai trò (lv_*)', X.VT_IDS.every(k => !!e.zone('lv_' + k)));
+    await e.tap('lv_lachan'); await e.tick(120);
+    const locThu = X.zones.filter(z => /^c/.test(z.id) && X.SP_IDS.includes(z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, ''))).map(z => z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, ''));
+    const dungLC = X.SP_IDS.filter(id => X.vaiTroOf(id, X.S.own[id] ? X.S.own[id].evo : 0) === 'lachan');
+    T('lọc vai trò Lá Chắn ở mục Thú ra đúng danh sách', locThu.sort().join() === dungLC.sort().join(), locThu.join() + ' vs ' + dungLC.join());
+    await e.tap('lv_lachan'); await e.tick(120);
+    const sauBo = X.zones.filter(z => /^c/.test(z.id) && X.SP_IDS.includes(z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, '')));
+    T('bấm lại nút vai trò đang lọc ở mục Thú thì bỏ lọc', sauBo.length === 30, 'hien=' + sauBo.length);
+
+    // Trang chi tiết, So 2 nhánh, Soi địch, Màn xếp đội (khoThuSheet) đều hiện vai trò
+    X.go(new X.Detail('cualo', () => new X.ThuScr())); await e.tick(700);
+    T('trang chi tiết thú có nút nhãn vai trò (vaitro)', !!e.zone('vaitro'));
+    X.go(new X.Nhanh('cualo')); await e.tick(700);
+    T('màn So 2 nhánh hiện nhãn vai trò cả hai nhánh (nvt1, nvt2)', !!e.zone('nvt1') && !!e.zone('nvt2'));
+    X.go(new X.MapScr()); await e.tick(700);
+    X.dichSheet({ id: 'nghe', lv: 12, evo: 1 }); await e.tick(260);
+    T('bảng soi địch có nhãn vai trò (dvt)', !!e.zone('dvt'));
+    await e.tap('mx'); await e.tick(200);
+    X.go(new X.HanhScr(() => new X.MapScr(), 0)); await e.tick(600);
+    await e.tap('khothu'); await e.tick(300);
+    T('màn xếp đội hiện vai trò 3 con trong đội và 6 nút lọc vai trò', !!e.zone('kt_vt0') && !!e.zone('kt_vt1') && !!e.zone('kt_vt2') && [0,1,2,3,4,5].every(i => !!e.zone('kt_v' + i)));
+    await e.tap('kt_v3'); await e.tick(120);
+    await e.tap('kt_v3'); await e.tick(120);
+    await e.tap('mx'); await e.tick(200);
+  }
+
+  // 6) Không có lỗi chạy mã
   T('không phát sinh lỗi chạy mã', !e.errs.length, e.errs[0] || '');
 
   console.log(`thẻ bài & đông ấm: ${ok} đạt, ${hong} hỏng`);

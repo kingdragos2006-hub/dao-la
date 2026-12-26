@@ -41,24 +41,24 @@ class Fight3 extends Fight {
   // ---- luồng trận ----
   async run() {
     H3.ky = H3.kyX = ''; H3.nong = 500; H3.hong = 0; SAN.doLai(); SAN.ngoai = e => this.ngoaiSan(e); SAN.canNo = u => this.b.canNo(u); const c = SAN.cam; c.nc.x = c.nc.z = 0; c.nc.gan = Math.min(c.nc.gan, 1.2); datCo3D();
-    const ra = this.ra = SAN.vao(this.b.units); ra.catch(() => {}); if (!calm()) { const a = c.goc0(); c.canh({ nhin: [a.x, a.y, a.z], xa: a.xa * 1.22, goc: a.goc - 24, cao: Math.min(58, a.cao + 9), tranh: 0 }, 1); wait(60).then(() => c.ve(1250)); } tw(420, k => { this.e3 = k; }); const q = this.b.units.filter(u => u.vung && !u.vung.i); if (q.length) wait(700).then(() => { if (scr === this && !this.dead) SAN.suong(q); });
+    const ra = this.ra = SAN.vao(this.b.units); ra.catch(() => {}); if (!calm()) { const a = c.goc0(); c.canh({ nhin: [a.x, a.y, a.z], xa: a.xa * 1.22, goc: a.goc - 24, cao: Math.min(58, a.cao + 9), tranh: 0 }, 1); wait(60).then(() => c.ve(1250)); } tw(420, k => { this.e3 = k; });
     return super.run();
   }
   async banner(a, s, d) { if (this.ra) { await this.ra; this.ra = null; if (this.dead) return; } return super.banner(a, s, d); }
-  // con được duyên, hội, quê nhà giúp: tấm báo nổi ra rồi thu về chấm vàng trên biển tên
+  // con được duyên giúp: tấm báo nổi ra rồi thu về chấm vàng trên biển tên
   async baoBo() { await super.baoBo(); if (this.dead || !(this instanceof Fight3)) return; for (const u of this.b.units) { const c = SAN.con(u); if (c) SAN.bien.dauVang(c, BTRO.dau(u)); } if (!S.tut.x3) { S.tut.x3 = 1; commit(); toast('Kéo để xoay sân, chụm hai ngón để phóng'); } }
   async play(evs) {
     if (this.dead) return; if (evs.length) await SAN.dien(evs); if (!(this instanceof Fight3)) { khop2D(this); this.actU = this.b.cur || this.actU; this.qv = this.b.q.slice(); return; } if (this.dead) return; this.bao(1); this.chup();
   }
-  // việc của lớp chữ giữa lúc sân diễn: sang lượt, sang vòng, quà, bảo vật, sức vùng. Để đúng phần đó của game làm
+  // việc của lớp chữ giữa lúc sân diễn: sang lượt, sang vòng, quà, bảo vật. Để đúng phần đó của game làm
   async ngoaiSan(e) {
-    if (e.t === 'round' && e.n > 2) SAN.suong(null); if (e.t === 'turn') { this.actU = e.u; this.qv = this.b.q.slice(); this.chup(); return; } await super.play([e]); this.chup();
+    if (e.t === 'turn') { this.actU = e.u; this.qv = this.b.q.slice(); this.chup(); return; } await super.play([e]); this.chup();
   }
   async htAnim(e) {
     const lon = !!BAU[e.k], s = SAN; if (lon) s.toi(.42, 180); await super.htAnim(e); shk = 0; if (this.dead || !(this instanceof Fight3)) return; const l = e.v ? [e.v] : lon ? this.b.live(BAU[e.k].to === 'E' ? 1 : 0) : []; for (const u of l) { const c = s.con(u); if (c) s.hieu.no(c.noi('tam'), 'la', { n: e.v ? 9 : 6, luc: .8, len: 1.4 }); } if (lon) { s.cam.rung(.1); s.toi(0, 520); }
   }
   finish() {
-    const go0 = go; let kq = null; go = x => { kq = x; }; try { super.finish(); } finally { go = go0; } if (!kq) return; this.het3 = 1; this.nk.mo = false; this.tuiMo = false; this.sel = this.soi = this.qs = -1; SAN.suong(null); tw(260, k => { this.e3 = 1 - k; });
+    const go0 = go; let kq = null; go = x => { kq = x; }; try { super.finish(); } finally { go = go0; } if (!kq) return; this.het3 = 1; this.nk.mo = false; this.tuiMo = false; this.sel = this.soi = this.qs = -1; tw(260, k => { this.e3 = 1 - k; });
     const di = this.di3 = () => { if (kq) { const k = kq; kq = null; go(k); } }; Promise.race([SAN.ket(this.b.over === 1).catch(e => console.error(e)), wait(2400)]).then(di); return wait(3200).then(di);
   }
   // dòng tin ngắn: lúc đang diễn chỉ nói con nào làm gì, diễn xong mới thêm kết quả

@@ -1,5 +1,5 @@
-// ===== Bộ sưu tập giúp gì cho trận đánh: thân mật, duyên đôi, hội, sức vùng; và hành trang mang vào trận: quà quê, bảo vật làng =====
-// Duyên, hội, vùng chỉ xét con nào ĐÃ CÓ (con ngồi nhà cũng tính), nhưng lợi ích chỉ rơi vào đúng con đó: duyên cho hai con của duyên, hội cho thành viên, sức vùng cho con quê ở vùng đó.
+// ===== Bộ sưu tập giúp gì cho trận đánh: thân mật, duyên đôi, sưu tập; và hành trang mang vào trận: quà quê, bảo vật làng =====
+// Duyên đôi giúp hai con của duyên (ngồi nhà cũng tính bậc). Sưu tập: mỗi loài đang có cộng thẳng cho mọi thú của người chơi, kể cả ban đêm, cộng sau phần trăm.
 
 // Thân mật: điểm tích từ chơi chung, đủ mốc thì thêm một trái tim
 const THAN_MOC = [6, 16, 32, 55, 85];
@@ -34,21 +34,32 @@ const DUYEN = {
 };
 const D_IDS = Object.keys(DUYEN), duyenCua = id => D_IDS.filter(k => DUYEN[k].c.includes(id));
 
-// Hội: đếm số con ĐÃ CÓ trong hội. Ba mức: 3 con, 5 con, đủ cả hội (hội nhỏ: 2, 3, đủ)
-for (const [k, h] of Object.entries({ bep: [4, 7, 11], ben: [6, 11, 16], dinh: [7, 13, 20], trua: [7, 12, 18], thi: [6, 10, 15], vuon: [2, 3, 4], amy: [2, 4, 6], leo: [7, 13, 20], ngoai: [3, 6, 9] })) HOI[k].h = h;
-const hoiMoc = k => { const n = HOI[k].tv.length; return n < 5 ? [2, 3, n] : [3, 5, n]; };
-const hoiMo = (k, m) => HK[HOI[k].k](so(HOI[k].h[m - 1]));
-
-// Sức vùng: mỗi vùng một sức, mạnh theo số thú quê ở vùng đó đã có, và chỉ giúp con quê ở vùng đó. Con nào vào trận thì tự có sức của quê nó
-const VUNG = [
-  { ten: 'Sương Che Lối', ic: 'v_suong', moc: [4, 8, 12], h: [14, 22, 30], mo: v => 'Trong 2 vòng đầu, ăn đòn nhẹ hơn ' + so(v) + '%', ngan: v => '2 vòng đầu nhẹ đòn ' + so(v) + '%' },
-  { ten: 'Hơi Nước Mát', ic: 'v_nuoc', moc: [3, 6, 10], h: [6, 10, 13], mo: v => 'Đầu các vòng 3, 6, 9 tự hồi ' + so(v) + '% máu tối đa', ngan: v => 'Vòng 3, 6, 9 hồi ' + so(v) + '% máu' },
-  { ten: 'Sấm Gọi Tên', ic: 'v_sam', moc: [2, 5, 8], h: [5, 9, 13], mo: v => 'Đầu các vòng 2, 5, 8 gọi sét đánh địch nhiều máu nhất, mất ' + so(v) + '% máu', ngan: v => 'Vòng 2, 5, 8 gọi sét ' + so(v) + '% máu' },
+// Sưu tập: mỗi loài cố định một loại thưởng phẳng, quay vòng theo thứ tự SP_IDS: Máu +5, Công và Phép +1, Giáp và Kháng +1, Tốc +1
+const SUU_LOAI = [
+  { k: 'mau',  v: 5, ten: 'Máu +5',           ngan: 'Máu +5',       bh: '{mau}+5' },
+  { k: 'cong', v: 1, ten: 'Công và Phép +1',  ngan: 'Công/Phép +1', bh: '{cong}{phep}+1' },
+  { k: 'thu',  v: 1, ten: 'Giáp và Kháng +1', ngan: 'Giáp/Kháng +1', bh: '{giap}{khang}+1' },
+  { k: 'toc',  v: 1, ten: 'Tốc +1',           ngan: 'Tốc +1',       bh: '{toc}+1' },
 ];
-// quê của từng con: vùng đầu tiên nó chịu ra chơi; thú câu đố có quê riêng
+const suuCua = id => { const i = SP_IDS.indexOf(id); return SUU_LOAI[(i < 0 ? 0 : i) % 4]; };
+function suuTong(S) {
+  const t = { n: 0, mau: 0, cong: 0, thu: 0, toc: 0 };
+  if (!S || !S.own) return t;
+  for (const id of SP_IDS) if (S.own[id]) { const s = suuCua(id); t.n++; t[s.k] += s.v; }
+  return t;
+}
+function moSuu(t) {
+  if (!t) return 'chưa có gì';
+  const l = [];
+  if (t.mau) l.push('Máu +' + t.mau);
+  if (t.cong) l.push('Công và Phép +' + t.cong);
+  if (t.thu) l.push('Giáp và Kháng +' + t.thu);
+  if (t.toc) l.push('Tốc +' + t.toc);
+  return l.join(', ') || 'chưa có gì';
+}
+// quê của từng con: vùng đầu tiên nó chịu ra chơi; thú câu đố có quê riêng (dùng để lọc và ghi nguồn gốc)
 const QUE = { gieng: 1, voi: 1, phoi: 1, rom: 2, phich: 2, tivi: 2 };
 STAGES.forEach(st => [...st.foe.map(f => f[0]), ...(st.them || [])].forEach(id => { if (QUE[id] == null) QUE[id] = st.a; }));
-const dongHuong = a => SP_IDS.filter(id => QUE[id] === a);
 
 // Quà quê: mang tối đa 3 món vào trận, mỗi lượt ăn được một món, ăn không mất lượt. gia: giá xu ở gánh hàng
 // to: a một con mình, A cả đội mình, e một con địch, E cả đám địch, g một con mình đã gục
@@ -58,7 +69,7 @@ const QUA = {
   q_omai:  { ten: 'Ô Mai Gừng', to: 'a', no: 35, gia: 30, w: 9, ta: 'Cay lên tới mũi, tỉnh cả buổi chiều.' },
   q_ot:    { ten: 'Bánh Đa Ớt', to: 'a', cho: [['hang', 2]], gia: 30, w: 8, ta: 'Cắn một miếng cả xóm nghe thấy.' },
   q_voi:   { ten: 'Nước Vối Đá', to: 'A', sach: 1, hoi: 6, gia: 30, w: 8, ta: 'Một ca to, chuyền tay nhau uống.' },
-  q_nha:   { ten: 'Kẹo Mạch Nha', to: 'e', gay: [['cham', 2]], day: 1, gia: 30, w: 8, ta: 'Dính răng, dính tay, dính luôn cả ý định.' },
+  q_nha:   { ten: 'Kẹo Mạch Nha', to: 'e', gay: [['cham', 2], ['nut', 2]], day: 1, gia: 30, w: 8, ta: 'Dính răng, dính tay, dính luôn cả ý định.' },
   q_bong:  { ten: 'Bỏng Gạo Nổ', to: 'E', mat: 7, gia: 35, w: 8, ta: 'Bịt tai lại rồi hẵng mở nắp.' },
   q_chao:  { ten: 'Cháo Hành', to: 'g', dung: 25, gia: 70, w: 3, ta: 'Bát cháo làm người ta muốn đứng dậy sống tiếp.' },
 };
@@ -68,7 +79,7 @@ const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich
 
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {
-  b_mo:    { ten: 'Mõ Cá Gỗ', nap: 'kn', du: 9, cach: 'Mỗi lần đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
+  b_mo:    { ten: 'Mõ Cá Gỗ', nap: 'kn', du: 7, cach: 'Mỗi lần đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
   b_am:    { ten: 'Ấm Chè Đầu Đình', nap: 'trung', du: 10, cach: 'Mỗi lần đồng đội bị địch đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
   b_duoc:  { ten: 'Bó Đuốc Rước Đêm', nap: 'khac', du: 5, cach: 'Mỗi lần đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
   b_khanh: { ten: 'Khánh Đá', nap: 'vong', du: 3, cach: 'Cứ qua mỗi vòng đấu, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },

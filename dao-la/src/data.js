@@ -85,77 +85,78 @@ const FX = {
 };
 const tenThu = (id, evo) => SPECIES[id].ten[+evo || 0];
 
+// Vai trò chủ đạo: mỗi dạng của mỗi con mang đúng một nhãn (chỉ để dễ hiểu và xếp đội, không đổi sức mạnh)
+const VAI_TRO = {
+  muinhon: { ten: 'Mũi Nhọn', c: '#c94331', mo: 'Dồn sát thương vào một con.' },
+  quetsan: { ten: 'Quét Sân', c: '#d17b1f', mo: 'Đánh trúng nhiều con.' },
+  phadam:  { ten: 'Phá Đám',  c: '#7b4aa8', mo: 'Làm địch chậm, yếu hoặc mất lượt.' },
+  lachan:  { ten: 'Lá Chắn',  c: '#3c7a9c', mo: 'Đỡ đòn, che cho đội.' },
+  chamdan: { ten: 'Chăm Đàn', c: '#3f8f4d', mo: 'Hồi máu cho đội.' },
+  tieplua: { ten: 'Tiếp Lửa', c: '#c99312', mo: 'Thêm nộ, tăng sức hoặc tốc cho đội.' },
+};
+const VT_IDS = Object.keys(VAI_TRO);
+const vtBT = k => 'vt_' + k;
+const vaiTroOf = (id, evo) => { const s = SPECIES[id]; return +evo === 2 && s.vt[1] ? s.vt[1] : s.vt[0]; };
+
 // Không con nào hơn con nào: mỗi con đúng DIEM_ST điểm chỉ số, máu tính 5 ăn 1, chỉ khác cách chia và cách đánh
-const DIEM_ST = 340, diemSt = v => v[0] / 5 + v[1] + v[2] + v[3] + v[4] + v[5];
+const DIEM_ST = 1000, diemSt = v => v[0] / 5 + v[1] + v[2] + v[3] + v[4] + v[5];
 const SPECIES = {
-  cualo:   { ten: ['Cua Lò', 'Cua Nung'], el: 'lua', st: [335, 70, 44, 63, 50, 46], bo: ['kepthan', 'cangdo', 'monaplo'], ult: 'nungchay', starter: 1,
+  cualo:   { ten: ['Cua Lò', 'Cua Nung'], el: 'lua', vt: ['muinhon', 'chamdan'], st: [985, 206, 130, 185, 147, 135], bo: ['kepthan', 'cangdo', 'monaplo'], ult: 'nungchay', starter: 1,
     ta: 'Cõng cái bếp than trên lưng đi khắp bãi. Trời lạnh ai cũng muốn làm bạn, trời nóng thì không.' },
-  thoiloi: { ten: ['Thòi Lòi', 'Thòi Buồm'], el: 'nuoc', st: [315, 66, 45, 53, 51, 62], bo: ['quaybun', 'phongvay', 'nhaytrieu'], ult: 'songbuom', starter: 1,
+  thoiloi: { ten: ['Thòi Lòi', 'Thòi Buồm'], el: 'nuoc', vt: ['phadam', 'muinhon'], st: [925, 194, 133, 156, 150, 182], bo: ['quaybun', 'phongvay', 'nhaytrieu'], ult: 'songbuom', starter: 1,
     ta: 'Cá mà thích đi bộ. Mắt thò lên trời để canh ai lại gần, thấy là lặn mất.' },
-  mang:    { ten: ['Măng', 'Tre Già'], el: 'co', st: [335, 39, 70, 56, 60, 48], bo: ['bemang', 'requan', 'nhumam'], ult: 'luytre', starter: 1,
+  mang:    { ten: ['Măng', 'Tre Già'], el: 'co', vt: ['chamdan', 'muinhon'], st: [985, 115, 206, 165, 176, 141], bo: ['bemang', 'requan', 'nhumam'], ult: 'luytre', starter: 1,
     ta: 'Mọc sau một đêm mưa. Tre già măng mọc, nên nó cứ chờ tới lượt mình.' },
-  vere:    { ten: ['Ve Rè', 'Ve Sấm'], el: 'dien', st: [285, 43, 71, 47, 53, 69], bo: ['rere', 'nhieusong', 'ranhe'], ult: 'samdau', starter: 1,
+  vere:    { ten: ['Ve Rè', 'Ve Sấm'], el: 'dien', vt: ['muinhon', 'phadam'], st: [840, 126, 209, 138, 156, 203], bo: ['rere', 'nhieusong', 'ranhe'], ult: 'samdau', starter: 1,
     ta: 'Kêu rè rè như loa hỏng. Hè tới là cả đảo khỏi ngủ trưa.' },
-  nghe:    { ten: ['Nghê Con', 'Nghê Đình'], el: 'dat', st: [345, 62, 42, 68, 59, 40], bo: ['cangom', 'trungmat', 'giamsan'], ult: 'giucua', starter: 1,
+  nghe:    { ten: ['Nghê Con', 'Nghê Đình'], el: 'dat', vt: ['lachan', 'muinhon'], st: [1015, 182, 123, 200, 174, 118], bo: ['cangom', 'trungmat', 'giamsan'], ult: 'giucua', starter: 1,
     ta: 'Tượng đất nung giữ cổng, chán đứng yên nên đi chơi. Tối vẫn về đúng giờ.' },
-  dieu:    { ten: ['Diều Sáo', 'Diều Bão'], el: 'gio', st: [295, 38, 74, 46, 52, 71], bo: ['quetduoi', 'thoidat', 'tiengsao'], ult: 'baove', starter: 1,
+  dieu:    { ten: ['Diều Sáo', 'Diều Bão'], el: 'gio', vt: ['quetsan', 'muinhon'], st: [865, 112, 218, 135, 153, 209], bo: ['quetduoi', 'thoidat', 'tiengsao'], ult: 'baove', starter: 1,
     ta: 'Đứt dây từ mùa hè năm nào, đậu lại đảo này. Gió lên là sáo tự kêu.' },
-  culi:    { ten: ['Culi Than', 'Culi Hoả'], el: 'lua', st: [290, 46, 76, 51, 58, 51], bo: ['nemtan', 'vongkhoi', 'omthan'], ult: 'demruc',
+  culi:    { ten: ['Culi Than', 'Culi Hoả'], el: 'lua', vt: ['quetsan', 'phadam'], st: [855, 135, 223, 150, 171, 150], bo: ['nemtan', 'vongkhoi', 'omthan'], ult: 'demruc',
     ta: 'Đi rất chậm, nhìn rất lâu. Ôm cục than cả ngày cho đỡ buồn tay.' },
-  ngheo:   { ten: ['Nghé Đầm', 'Trâu Đầm'], el: 'nuoc', st: [375, 57, 46, 64, 62, 36], bo: ['hucnhe', 'dambun', 'nuocmat'], ult: 'trauve',
+  ngheo:   { ten: ['Nghé Đầm', 'Trâu Đầm'], el: 'nuoc', vt: ['lachan', 'quetsan'], st: [1105, 168, 135, 188, 182, 106], bo: ['hucnhe', 'dambun', 'nuocmat'], ult: 'trauve',
     ta: 'Đằm một buổi là nước ao đầy lên một gang. Không ai biết vì sao.' },
-  de:      { ten: ['Dê Cuộn', 'Dê Sét'], el: 'dien', st: [290, 69, 47, 52, 50, 64], bo: ['huccuon', 'vachda', 'napsung'], ult: 'setsung',
+  de:      { ten: ['Dê Cuộn', 'Dê Sét'], el: 'dien', vt: ['muinhon', 'quetsan'], st: [855, 203, 138, 153, 147, 188], bo: ['huccuon', 'vachda', 'napsung'], ult: 'setsung',
     ta: 'Sừng quấn như cuộn dây đồng. Leo vách càng cao thì sừng càng nổ lách tách.' },
-  co:      { ten: ['Cò Nón', 'Cò Quai Thao'], el: 'gio', st: [270, 68, 46, 47, 52, 73], bo: ['mo', 'saicanh', 'nghiengnon'], ult: 'muathao',
+  co:      { ten: ['Cò Nón', 'Cò Quai Thao'], el: 'gio', vt: ['muinhon', 'chamdan'], st: [795, 200, 135, 138, 153, 215], bo: ['mo', 'saicanh', 'nghiengnon'], ult: 'muathao',
     ta: 'Đội nón đứng một chân giữa ruộng, tưởng bù nhìn. Tới gần mới biết nó đang nhìn mình.' },
-  chung:   { ten: ['Bé Chưng', 'Cụ Chưng'], el: 'co', st: [395, 66, 38, 62, 60, 35], bo: ['lanvuong', 'buoclat', 'goila'], ult: 'mobanh',
+  chung:   { ten: ['Bé Chưng', 'Cụ Chưng'], el: 'co', vt: ['chamdan', 'muinhon'], st: [1160, 194, 112, 182, 177, 103], bo: ['lanvuong', 'buoclat', 'goila'], ult: 'mobanh',
     ta: 'Vuông vức, buộc bốn dây, thơm mùi lá. Rất ghét bị rủ đi luộc.' },
-  rua:     { ten: ['Rùa Bia', 'Rùa Bảng Vàng'], el: 'dat', st: [360, 62, 47, 70, 58, 31], bo: ['dapmai', 'khacten', 'biado'], ult: 'bangvang',
+  rua:     { ten: ['Rùa Bia', 'Rùa Bảng Vàng'], el: 'dat', vt: ['tieplua', 'lachan'], st: [1060, 182, 138, 206, 171, 91], bo: ['dapmai', 'khacten', 'biado'], ult: 'bangvang',
     ta: 'Đội tấm bia ghi tên người đỗ. Mùa thi được xoa đầu nhiều tới mòn cả trán.' },
-  nieu:    { ten: ['Niêu Con', 'Niêu Đầy'], el: 'lua', st: [340, 42, 65, 58, 61, 46], bo: ['govung', 'phahoi', 'xoicom'], ult: 'daynieu',
+  nieu:    { ten: ['Niêu Con', 'Niêu Đầy'], el: 'lua', vt: ['chamdan', 'muinhon'], st: [1000, 124, 191, 171, 179, 135], bo: ['govung', 'phahoi', 'xoicom'], ult: 'daynieu',
     ta: 'Niêu cơm bằng nắm tay mà ăn mãi không hết. Lúc nào cũng hỏi đã ăn gì chưa.' },
-  den:     { ten: ['Đèn Xếp', 'Đèn Kéo Quân'], el: 'lua', st: [305, 38, 80, 47, 53, 61], bo: ['xepgiay', 'bongngua', 'thapnen'], ult: 'demram',
+  den:     { ten: ['Đèn Xếp', 'Đèn Kéo Quân'], el: 'lua', vt: ['quetsan', 'tieplua'], st: [900, 112, 235, 138, 156, 179], bo: ['xepgiay', 'bongngua', 'thapnen'], ult: 'demram',
     ta: 'Gấp lại thì mỏng dính, thắp lên là cả đoàn quân chạy vòng vòng trong bụng.' },
-  thung:   { ten: ['Thúng Chai', 'Thuyền Mắt'], el: 'nuoc', st: [365, 60, 41, 64, 58, 44], bo: ['maicheo', 'upthung', 'lacthung'], ult: 'matthuyen',
+  thung:   { ten: ['Thúng Chai', 'Thuyền Mắt'], el: 'nuoc', vt: ['lachan', 'tieplua'], st: [1075, 176, 121, 188, 171, 129], bo: ['maicheo', 'upthung', 'lacthung'], ult: 'matthuyen',
     ta: 'Thuyền tròn nên đi đâu cũng xoay vòng. Vẽ thêm đôi mắt vào thì biết đường về.' },
-  muc:     { ten: ['Mực Nghiên', 'Mực Ông Đồ'], el: 'nuoc', st: [300, 42, 75, 48, 61, 54], bo: ['chammuc', 'xinchu', 'vaymuc'], ult: 'muabut',
+  muc:     { ten: ['Mực Nghiên', 'Mực Ông Đồ'], el: 'nuoc', vt: ['muinhon', 'quetsan'], st: [880, 124, 221, 141, 179, 159], bo: ['chammuc', 'xinchu', 'vaymuc'], ult: 'muabut',
     ta: 'Mười cái tua cầm mười cây bút mà chữ vẫn xấu. Tết nào cũng ngồi vỉa hè cho chữ.' },
-  chuoi:   { ten: ['Bắp Chuối', 'Buồng Chuối'], el: 'co', st: [320, 63, 48, 55, 54, 56], bo: ['nemvo', 'votron', 'quatla'], ult: 'rungbuong',
+  chuoi:   { ten: ['Bắp Chuối', 'Buồng Chuối'], el: 'co', vt: ['quetsan', 'phadam'], st: [940, 185, 141, 162, 159, 165], bo: ['nemvo', 'votron', 'quatla'], ult: 'rungbuong',
     ta: 'Chúi đầu xuống đất từ lúc sinh ra. Chặt hôm trước, hôm sau lại nhú.' },
-  trau:    { ten: ['Trầu Têm', 'Trầu Phượng'], el: 'co', st: [330, 36, 74, 50, 57, 57], bo: ['quetvoi', 'caymoi', 'moitrau'], ult: 'canhphuong',
+  trau:    { ten: ['Trầu Têm', 'Trầu Phượng'], el: 'co', vt: ['chamdan', 'muinhon'], st: [970, 106, 217, 147, 168, 168], bo: ['quetvoi', 'caymoi', 'moitrau'], ult: 'canhphuong',
     ta: 'Mở lời hộ mọi câu chuyện. Môi lúc nào cũng đỏ mà nhất quyết không nhận là tô son.' },
-  loa:     { ten: ['Loa Con', 'Loa Phường'], el: 'dien', st: [300, 41, 70, 51, 55, 63], bo: ['aloalo', 'tiendien', 'namgio'], ult: 'caphuong',
+  loa:     { ten: ['Loa Con', 'Loa Phường'], el: 'dien', vt: ['tieplua', 'chamdan'], st: [880, 121, 206, 150, 162, 185], bo: ['aloalo', 'tiendien', 'namgio'], ult: 'caphuong',
     ta: 'Đúng 5 giờ sáng là cả xóm biết tên nó. Chưa ai tìm ra công tắc.' },
-  coc:     { ten: ['Cóc Tía', 'Cậu Ông Trời'], el: 'dien', st: [355, 65, 46, 60, 58, 40], bo: ['luoidai', 'nghienrang', 'trongtroi'], ult: 'kientroi',
+  coc:     { ten: ['Cóc Tía', 'Cậu Ông Trời'], el: 'dien', vt: ['phadam', 'quetsan'], st: [1045, 191, 135, 176, 171, 118], bo: ['luoidai', 'nghienrang', 'trongtroi'], ult: 'kientroi',
     ta: 'Nghiến răng một cái là trời mưa. Đừng đánh nó, người nhà nó ở trên cao.' },
-  heo:     { ten: ['Heo Đất', 'Heo Vàng'], el: 'dat', st: [370, 65, 40, 63, 58, 40], bo: ['uimom', 'boong', 'lanlongloc'], ult: 'dapheo',
+  heo:     { ten: ['Heo Đất', 'Heo Vàng'], el: 'dat', vt: ['quetsan', 'quetsan'], st: [1090, 191, 118, 185, 170, 118], bo: ['uimom', 'boong', 'lanlongloc'], ult: 'dapheo',
     ta: 'Bụng kêu leng keng. Ai cũng hứa cuối năm mới đập, chưa ai giữ lời.' },
-  coi:     { ten: ['Cối Đá', 'Cối Đại'], el: 'dat', st: [345, 68, 40, 72, 53, 38], bo: ['nghienhat', 'xayhai', 'dethot'], ult: 'xaytoiben',
+  coi:     { ten: ['Cối Đá', 'Cối Đại'], el: 'dat', vt: ['muinhon', 'muinhon'], st: [1015, 200, 117, 212, 156, 112], bo: ['nghienhat', 'xayhai', 'dethot'], ult: 'xaytoiben',
     ta: 'Nhai chậm, nhai kỹ, nhai cả ngày. Cho đậu vào là ra sữa đậu.' },
-  mocau:   { ten: ['Mo Cau', 'Quạt Mo'], el: 'gio', st: [310, 37, 72, 50, 53, 66], bo: ['phephay', 'quatnguoc', 'keomo'], ult: 'chintrau',
+  mocau:   { ten: ['Mo Cau', 'Quạt Mo'], el: 'gio', vt: ['quetsan', 'lachan'], st: [910, 109, 212, 147, 156, 194], bo: ['phephay', 'quatnguoc', 'keomo'], ult: 'chintrau',
     ta: 'Hồi bé làm xe kéo, lớn lên làm quạt. Phú ông xin đổi ba bò chín trâu, nó lắc.' },
-  lac:     { ten: ['Lạc Non', 'Chim Lạc'], el: 'gio', st: [285, 66, 48, 50, 52, 67], bo: ['modong', 'luonvong', 'trongdong'], ult: 'danchim',
+  lac:     { ten: ['Lạc Non', 'Chim Lạc'], el: 'gio', vt: ['tieplua', 'quetsan'], st: [840, 194, 141, 147, 153, 197], bo: ['modong', 'luonvong', 'trongdong'], ult: 'danchim',
     ta: 'Bay ra từ mặt trống đồng, quên đường về. Đi tới đâu đồng kêu tới đó.' },
 };
 const SP_IDS = Object.keys(SPECIES);
 const EVO_LV = 8, LV_CAP = 30, EVO_MUL = 1.2, GIA_LON = 3; // GIA_LON: hổ phách để tiến hoá, con nào cũng vậy
 // Bộ 6 thẻ: thẻ gốc x3 (x2 sau tiến hoá), hai thẻ còn lại, và thẻ lớn sau tiến hoá
 const ultOf = (id, evo) => evo === 2 && SPECIES[id].ult2 || SPECIES[id].ult;
-// Hội: nhóm thú chơi với nhau. Số con phải có và trị từng mức nằm ở data3.js
+// Câu mô tả các loại cộng thêm của Duyên (data3.js)
 const HK = { mau: v => 'Máu +' + v + '%', thu: v => 'Giáp và Kháng +' + v + '%', toc: v => 'Tốc +' + v + '%', cong: v => 'Công và Phép +' + v + '%', chi: v => 'Chí mạng +' + v + '%',
   khien: v => 'Vào trận có khiên ' + v + '% máu', nang: v => 'Vào trận có sẵn ' + v + ' nộ', hoi: v => 'Đầu mỗi vòng hồi ' + v + '% máu', giam: v => 'Ăn đòn nhẹ hơn ' + v + '%' };
-const HOI = {
-  bep:   { ten: 'Hội Nhà Bếp', tv: ['cualo', 'culi', 'nieu', 'chung', 'coi'], k: 'mau', ic: 'lua' },
-  ben:   { ten: 'Hội Bến Nước', tv: ['thoiloi', 'ngheo', 'thung', 'muc', 'coc', 'cualo'], k: 'khien', ic: 'nuoc' },
-  dinh:  { ten: 'Hội Sân Đình', tv: ['nghe', 'rua', 'den', 'loa', 'lac', 'trau'], k: 'thu', ic: 'khien' },
-  trua:  { ten: 'Hội Trốn Ngủ Trưa', tv: ['dieu', 'vere', 'mocau', 'heo', 'ngheo', 'nghe'], k: 'toc', ic: 'toc' },
-  thi:   { ten: 'Hội Mùa Thi', tv: ['rua', 'muc', 'vere', 'culi'], k: 'nang', ic: 'no' },
-  vuon:  { ten: 'Hội Vườn Sau', tv: ['mang', 'chuoi', 'trau', 'mocau', 'chung'], k: 'hoi', ic: 'co' },
-  amy:   { ten: 'Hội Ầm Ĩ', tv: ['vere', 'loa', 'coc', 'dieu', 'lac'], k: 'cong', ic: 'cong' },
-  leo:   { ten: 'Hội Leo Trèo', tv: ['de', 'culi', 'thoiloi', 'co', 'chuoi'], k: 'chi', ic: 'sao' },
-  ngoai: { ten: 'Hội Đồ Bà Ngoại', tv: ['den', 'coi', 'heo', 'nieu', 'thung'], k: 'giam', ic: 'ao' },
-};
-const hoiCua = id => Object.keys(HOI).filter(k => HOI[k].tv.includes(id));
 // Trang bị
 const SLOT = {
   vong: { ten: 'Vòng', mains: ['cong'] },
@@ -168,12 +169,12 @@ const LINE = {
 };
 // a: vùng bắt đầu rơi
 const SETS = {
-  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', h2: 'Sát thương đánh ra +8%', h3: 'Trong 2 vòng đầu, sát thương đánh ra +20%', a: 0 },
-  gom: { ten: 'Gốm Cổ', c: '#a86a3a', h2: 'Máu tối đa +10%', h3: 'Vào trận có sẵn khiên bằng 18% máu tối đa', a: 0 },
+  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', h2: 'Sát thương đánh ra +4%', h3: 'Trong 2 vòng đầu, sát thương đánh ra +10%', a: 0 },
+  gom: { ten: 'Gốm Cổ', c: '#a86a3a', h2: 'Máu tối đa +4%', h3: 'Vào trận có sẵn khiên bằng 8% máu tối đa', a: 0 },
   bac: { ten: 'Gió Bấc', c: '#4fa79b', h2: 'Tốc +8%', h3: 'Tỉ lệ chí mạng +15%', a: 0 },
-  luavan: { ten: 'Lụa Vân', c: '#c75f8f', h2: 'Giáp và Kháng +10%', h3: 'Cuối mỗi lượt tự hồi 4% máu tối đa', a: 1 },
+  luavan: { ten: 'Lụa Vân', c: '#c75f8f', h2: 'Giáp và Kháng +6%', h3: 'Cuối mỗi lượt tự hồi 3% máu tối đa', a: 1 },
   suong: { ten: 'Sương Muối', c: '#6f8fc4', h2: 'Tỉ lệ gây hiệu ứng xấu +15%', h3: 'Đánh địch đang dính hiệu ứng xấu đau thêm 18%', a: 1 },
-  dong: { ten: 'Đồng Đen', c: '#5c6b4a', h2: 'Công và Phép +6%', h3: 'Mỗi lần hạ gục một địch, hồi ngay 20% máu tối đa', a: 2 },
+  dong: { ten: 'Đồng Đen', c: '#5c6b4a', h2: 'Công và Phép +4%', h3: 'Mỗi lần hạ gục một địch, hồi ngay 12% máu tối đa', a: 2 },
 };
 const QUAL = { 1: { ten: 'Thường', c: '#7d8a8c' }, 2: { ten: 'Tốt', c: '#2f7fb8' }, 3: { ten: 'Xịn', c: '#d99a12' }, 4: { ten: 'Gia Truyền', c: '#c8362c' } };
 // GEAR_CAP: cấp cao nhất; từ GEAR_DA trở đi cần đá mài; mỗi GEAR_MOC cấp thì thêm hoặc tăng một dòng phụ
@@ -181,7 +182,7 @@ const GEAR_CAP = 12, GEAR_DA = 6, GEAR_MOC = 3, SUB_CAP = 4, BAG_CAP = 60;
 
 // Vùng và ải. foe: [thú, cấp, đã tiến hoá, hệ số máu; trên 1 là trùm]; them: [thú, ...] mấy con chịu ra chơi trốn tìm khi tới ải này, ngoài mấy con đứng trong ải
 const AREAS = [
-  { ten: 'Bãi Sương', tat: 'Bãi Sương', sc: 'suong' }, { ten: 'Vịnh Nồm', tat: 'Vịnh Nồm', sc: 'nom' }, { ten: 'Đỉnh Sấm Khan', tat: 'Sấm Khan', sc: 'sam' },
+  { ten: 'Bãi Sương', tat: 'Bãi Sương', sc: 'suong', ic: 'v_suong' }, { ten: 'Vịnh Nồm', tat: 'Vịnh Nồm', sc: 'nom', ic: 'v_nuoc' }, { ten: 'Đỉnh Sấm Khan', tat: 'Sấm Khan', sc: 'sam', ic: 'v_sam' },
 ];
 const STAGES = [
   { ten: 'Bờ Cỏ', a: 0, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },

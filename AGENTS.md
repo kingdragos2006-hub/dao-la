@@ -15,10 +15,10 @@ Ba AI cùng làm kho này, chủ kho chia vai lúc 22:26 ngày 25/12/2026. Lời
 ## Luật không được phá
 
 1. **Mọi thứ đều tự nghĩ.** Tên, thú, hình, nhạc, tiếng, kỹ năng, lời kể đều là của riêng game này, lấy cảm hứng từ đồ vật và chuyện quê Việt Nam. Không dùng, không nhái, không vẽ lại nhân vật của game, phim, hãng nào (kể cả Pokémon và các game nhái nó). Không tải hình, mô hình, phông chữ từ trên mạng về. Âm thanh thì chủ kho cho dùng tiếng thu thật bản quyền CC0, bên nào thêm cũng phải ghi nguồn từng tệp ở `dao-la/am-thu/NGUON.md`; không lấy tiếng từ game, phim, nhãn hàng nào. Vẽ xong mà thấy giống nhân vật có sẵn thì đổi cho khác hẳn.
-2. **Không có độ hiếm, mọi con mạnh ngang nhau.** Dạng nào cũng đúng 340 điểm chỉ số (máu tính 5 ăn 1), giá tiến hoá như nhau, tỉ lệ thắng quanh 50%.
+2. **Không có độ hiếm, mọi con mạnh ngang nhau.** Dạng nào cũng đúng 1000 điểm chỉ số (máu tính 5 ăn 1), giá tiến hoá như nhau, tỉ lệ thắng quanh 50%.
 3. **Mỗi con đúng 4 kỹ năng chủ động và 1 bị động.**
 4. **Lời kể kỹ năng là một đoạn văn liền mạch chừng hai câu**, rõ, đủ số, dễ hiểu, không gạch đầu dòng.
-5. **Duyên chỉ cộng cho đúng hai con của duyên đó.** Hội chỉ cộng cho thành viên, sức vùng chỉ cho con quê ở vùng đó.
+5. **Duyên chỉ cộng cho đúng hai con của duyên đó.** Sưu tập cộng thẳng cho mọi thú của người chơi (sau phần trăm, kể cả ban đêm).
 6. Không điểm danh, không thể lực, không nhiệm vụ ngày, không rút thăm.
 7. **Bản lưu cũ phải mở được.** Không đổi mã (`id`) của thú, kỹ năng, món đồ đã có, không xoá thú.
 8. Không đưa lên kho: khoá, mật khẩu, email, bản lưu thật của người chơi, tài liệu về game khác. Kho phải để riêng tư.
@@ -65,6 +65,17 @@ Mấy điều nữa cho khỏi đụng nhau:
 - Commit nhỏ, mỗi commit một ý, lời ghi bằng tiếng Việt: thêm gì, đã thử gì, chỗ nào chưa chắc.
 - Lần đẩy nào có thay đổi người chơi thấy hoặc nghe được thì thêm 1 mục mới lên đầu mảng `CAP_NHAT` trong `dao-la/src/capnhat.js` (mã `ma` không trùng, ngày, tiêu đề, vài dòng ngắn). Phép thử `capnhat` kiểm khuôn và popup.
 - Đổi kiểu bản lưu thì chỉ thêm khoá mới có sẵn giá trị mặc định. Bản lưu cũ phải mở được: `node thu.cjs luucu`.
+
+## Đặt tên phiên bản
+
+Theo lời chủ kho ngày 26/12/2026: từ v2.4, mỗi phiên bản phải có một cái tên thật hay.
+
+- Dài 3 tới 6 chữ, đọc lên thành nhịp, gợi một hình ảnh, hợp chất dân gian của đảo.
+- Nói được tinh thần của bản đó, không liệt kê tính năng, không dùng dấu "&" hay dấu hai chấm để ghép ý.
+- Không trùng tên bản cũ, không mượn tên phim, game, bài hát.
+- Mẫu đúng: "Góp Gió Thành Bão". Mẫu chưa đạt: "Sân Diễn Kỹ Năng & Bộ Đồ Thủ Công".
+- Lệnh có sẵn tên thì dùng tên đó. Không có thì ghi 3 tên vào commit, dùng tên hay nhất.
+- Dòng cập nhật cho người chơi: tối đa 5 dòng, mỗi dòng dưới 30 chữ, không dùng từ kỹ thuật.
 
 ## Ai đang làm gì
 

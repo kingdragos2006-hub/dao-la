@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-4-gop-gio-thanh-bao',
+    ngay: '26/12/2026',
+    ten: 'v2.4 — Góp Gió Thành Bão',
+    ic: 'i_suu',
+    muc: [
+      'Mỗi loài thú bạn có góp cho cả đàn Máu +5 hoặc một chỉ số khác +1, thay cho Hội và Đồng hương.',
+      'Xem trước kỹ năng ở mục Thú giờ diễn y như trong trận 3D: đủ hiệu ứng, có bóng, xoay góc nhìn thoải mái.',
+      'Mọi con thú cùng lên thang 1000 điểm. Con số to hơn, mạnh yếu giữa các con vẫn ngang nhau.',
+      'Mỗi con thú có nhãn vai trò: Mũi Nhọn, Quét Sân, Phá Đám, Lá Chắn, Chăm Đàn, Tiếp Lửa. Lọc và xếp đội nhanh hơn.',
+      'Trang bị bớt lấn át, đồ của bạn vẫn còn nguyên. 22 kỹ năng cùng vài món còn yếu được chỉnh lại.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-3-san-dien-ky-nang-bo-do',
     ngay: '26/12/2026',
     ten: 'v2.3 — Sân Diễn Kỹ Năng & Bộ Đồ Thủ Công',

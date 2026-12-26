@@ -39,5 +39,5 @@ Object.assign(VAN_NET, {
   mocau2: 'Áo tơi khâu nhiều lớp lá chịu gió mưa rất bền. Nhát đánh đầu tiên trúng nó trong mỗi vòng bị giảm 35% sát thương.',
   lac: 'Có chim đầu đàn dẫn đường thì cả đội thêm mạnh. Cả đội được tăng 7% Công và Phép suốt trận, dù Lạc có gục vẫn còn nguyên.',
   lac2: 'Lạc nứt vỏ ra mới thơm giòn. Lần đầu bị đánh xuống dưới 50% máu, nó tăng 25% cả Công lẫn Tốc cho tới hết trận.',
-  phoi: 'Gió vừa nổi lên là dây phơi bay ngay. Trong vòng 1 và vòng 2, nó luôn đi trước mọi con khác (trừ khi bị đẩy lượt hoặc có con được kéo lượt).',
+  phoi: 'Gió vừa nổi lên là dây phơi bay ngay. Trong 4 vòng đầu, nó luôn đi trước mọi con khác (trừ khi bị đẩy lượt hoặc có con được kéo lượt).',
 });

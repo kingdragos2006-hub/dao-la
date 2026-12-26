@@ -11,43 +11,41 @@ const CHO_TEN = ['Bên trái', 'Ở giữa', 'Bên phải'];
 function doiCho(S, i, j) { const t = S.team; [t[i], t[j]] = [t[j], t[i]]; } // hai con đổi chỗ cho nhau
 const teamUnits = S => S.team.map(id => unitOf(S, id));
 // lực: chỉ số, cộng phần quy đổi của khiên, hồi máu mỗi vòng, đỡ đòn và nộ sẵn để thưởng nào cũng thấy lực tăng
-const powerOfU = (u, them) => { const s = statsOf(u.id, u.lv, u.evo, u.gears || [], them), t = them || THEM0(), them2 = s.hp * 0.4 * ((1 + t.khien * 0.0075 + t.hoi * 0.04) / (1 - t.giam / 100) - 1) + t.nang * 0.4; return Math.round((powerOf(s) + them2) * (0.5 + 0.5 * (u.hpm || 1))); };
-// rieng: { id: { them } } lấy từ sucDoi
-const powerOfT = (us, rieng) => { const ks = us.map(u => netK(u.id, u.evo)); return us.reduce((a, u) => a + powerOfU(u, themOf(ks, rieng && rieng[u.id] && rieng[u.id].them)), 0); };
-// ---- Bộ sưu tập: thân mật, duyên, hội, vùng ----
+const powerOfU = (u, them, suu = null) => { const s = statsOf(u.id, u.lv, u.evo, u.gears || [], them, suu), t = them || THEM0(), them2 = s.hp * 0.4 * ((1 + t.khien * 0.0075 + t.hoi * 0.04) / (1 - t.giam / 100) - 1) + t.nang * 0.4; return Math.round((powerOf(s) + them2) * (0.5 + 0.5 * (u.hpm || 1))); };
+// rieng: { id: { them } } lấy từ sucDoi (gắn thêm _suu không liệt kê để powerOfT tự cộng Sưu tập)
+const powerOfT = (us, rieng, suu = null) => { const ks = us.map(u => netK(u.id, u.evo)), f = suu || (rieng && rieng._suu) || null; return us.reduce((a, u) => a + powerOfU(u, themOf(ks, rieng && rieng[u.id] && rieng[u.id].them), f), 0); };
+// ---- Bộ sưu tập: thân mật, duyên, sưu tập ----
 const soTim = o => THAN_MOC.filter(m => (o.tm || 0) >= m).length;
 function addThan(S, id, n) { const o = S.own[id]; if (!o) return 0; const a = soTim(o); o.tm = Math.min(THAN_MOC[THAN_MOC.length - 1], (o.tm || 0) + n); return soTim(o) - a; }
 const mucCua = (S, id, t) => { const o = S.own[id]; return !o ? -1 : t === 'cap' ? o.lv : t === 'than' ? soTim(o) : daLon(id, o.lv, o.evo) ? 1 : 0; };
 const mucDuyen = (S, k) => Math.min(...DUYEN[k].c.map(id => mucCua(S, id, DUYEN[k].t)));
 const bacDuyen = (S, k) => DK[DUYEN[k].t].moc.filter(m => mucDuyen(S, k) >= m).length; // 0: còn thiếu con
-const coHoi = (S, k) => HOI[k].tv.filter(id => S.own[id]).length;
-const mucHoi = (S, k) => hoiMoc(k).filter(m => coHoi(S, k) >= m).length;
-const coVung = (S, a) => dongHuong(a).filter(id => S.own[id]).length;
-const mucVung = (S, a) => VUNG[a].moc.filter(m => coVung(S, a) >= m).length;
 const moThem = t => Object.keys(HK).filter(k => t[k]).map((k, i) => i ? lc(HK[k](so(r2(t[k])))) : HK[k](so(r2(t[k])))).join(', ') || 'chưa có gì';
-// MỘT CON được gì: duyên có nó, hội có nó, sức của quê nó. hs: 0,5 lúc ban đêm (chỉ giảm duyên và hội)
-// trả về { them: tổng từng loại, ds: [{ l, k, b bậc, ten, ai, n loại, v trị, mo chữ }], vung: { i, m, v } hoặc null }
+// MỘT CON được gì từ duyên đôi có nó. hs: 0,5 lúc ban đêm
+// trả về { them: tổng từng loại, ds: [{ l, k, b bậc, ten, ai, n loại, v trị, mo chữ }] }
 function sucCua(S, id, hs = 1) {
-  const them = THEM0(), ds = []; if (!S.own[id]) return { them, ds, vung: null };
+  const them = THEM0(), ds = []; if (!S.own[id]) return { them, ds };
   const cong = (l, k, b, ten, ai, n, h) => { const v = n === 'nang' ? Math.ceil(h * hs) : r2(h * hs); them[n] = r2(them[n] + v); ds.push({ l, k, b, ten, ai, n, v, mo: HK[n](so(v)) }); };
   for (const k of duyenCua(id)) { const b = bacDuyen(S, k), D = DUYEN[k], kia = D.c.find(c => c !== id); if (b) cong('duyen', k, b, D.ten, tenThu(kia, S.own[kia].evo), D.k, D.h[b - 1]); }
-  for (const k of hoiCua(id)) { const b = mucHoi(S, k), A = HOI[k]; if (b) cong('hoi', k, b, A.ten, 'có ' + coHoi(S, k) + ' con', A.k, A.h[b - 1]); }
-  const i = QUE[id], m = mucVung(S, i); return { them, ds, vung: m ? { i, m, v: VUNG[i].h[m - 1] } : null };
+  return { them, ds };
 }
-const sucDoi = (S, hs = 1) => Object.fromEntries(S.team.map(id => [id, sucCua(S, id, hs)]));
-// câu ngắn nói một con đang được gì, tính cả sức vùng: dùng ở trang thú và lúc xếp đội
-const moCua = b => [b.ds.length ? moThem(b.them) : '', b.vung ? lcN(VUNG[b.vung.i].ngan(b.vung.v), b.ds.length) : ''].filter(Boolean).join(', ') || 'chưa có gì';
+function sucDoi(S, hs = 1) {
+  const o = Object.fromEntries(S.team.map(id => [id, sucCua(S, id, hs)]));
+  Object.defineProperty(o, '_suu', { value: suuTong(S) });
+  return o;
+}
+// câu ngắn nói một con đang được gì từ duyên
+const moCua = b => b.ds.length ? moThem(b.them) : 'chưa có gì';
 const lcN = (s, n) => n ? lc(s) : s;
-// mọi duyên và hội đang bật, bất kể con nào trong đội
+// mọi duyên đang bật và tổng Sưu tập
 function sucBo(S) {
   const ds = [];
   for (const k of D_IDS) { const b = bacDuyen(S, k), D = DUYEN[k]; if (b) ds.push({ l: 'duyen', k, b, ten: D.ten, ai: D.c.map(id => tenThu(id, S.own[id].evo)).join(' và '), mo: HK[D.k](so(D.h[b - 1])) }); }
-  for (const k in HOI) { const b = mucHoi(S, k), A = HOI[k]; if (b) ds.push({ l: 'hoi', k, b, ten: A.ten, ai: 'có ' + coHoi(S, k) + ' con', mo: hoiMo(k, b) }); }
-  return { ds };
+  return { ds, suu: suuTong(S) };
 }
-// chụp lại các bậc để biết vừa lên bậc nào
-const chupBo = S => { const o = {}; for (const k of D_IDS) o['d' + k] = bacDuyen(S, k); for (const k in HOI) o['h' + k] = mucHoi(S, k); VUNG.forEach((_, a) => { o['v' + a] = mucVung(S, a); }); return o; };
-const moiBo = (S, cu) => { const m = chupBo(S), l = []; for (const k in m) if (m[k] > cu[k]) l.push(k[0] === 'd' ? { ic: DK[DUYEN[k.slice(1)].t].ic, l: 'duyen', k: k.slice(1), b: m[k], s: 'Duyên ' + DUYEN[k.slice(1)].ten + (cu[k] ? ' lên bậc ' + m[k] : ' bậc ' + m[k]) + '. ' + DUYEN[k.slice(1)].c.map(id => tenThu(id, S.own[id].evo)).join(' và ') + ': ' + lc(HK[DUYEN[k.slice(1)].k](so(DUYEN[k.slice(1)].h[m[k] - 1]))) } : k[0] === 'h' ? { ic: 'hoi3', l: 'hoi', k: k.slice(1), b: m[k], s: HOI[k.slice(1)].ten + ' mức ' + m[k] + '. Mỗi thành viên: ' + lc(hoiMo(k.slice(1), m[k])) } : { ic: VUNG[k[1]].ic, l: 'vung', k: +k[1], b: m[k], s: 'Đồng hương ' + AREAS[k[1]].ten + ' mức ' + m[k] + '. Mỗi con quê ở đó: ' + lc(VUNG[k[1]].ngan(VUNG[k[1]].h[m[k] - 1])) }); return l; };
+// chụp lại các bậc duyên để biết vừa lên bậc nào
+const chupBo = S => { const o = {}; for (const k of D_IDS) o['d' + k] = bacDuyen(S, k); return o; };
+const moiBo = (S, cu) => { const m = chupBo(S), l = []; for (const k in m) if (m[k] > cu[k]) l.push({ ic: DK[DUYEN[k.slice(1)].t].ic, l: 'duyen', k: k.slice(1), b: m[k], s: 'Duyên ' + DUYEN[k.slice(1)].ten + (cu[k] ? ' lên bậc ' + m[k] : ' bậc ' + m[k]) + '. ' + DUYEN[k.slice(1)].c.map(id => tenThu(id, S.own[id].evo)).join(' và ') + ': ' + lc(HK[DUYEN[k.slice(1)].k](so(DUYEN[k.slice(1)].h[m[k] - 1]))) }); return l; };
 // ---- Hành trang ----
 const bauMo = (S, k) => BAU[k].canh ? S.tang >= BAU[k].canh : S.clear >= BAU[k].mo;
 const bauDk = k => BAU[k].canh ? 'Qua cành ' + BAU[k].canh + ' của Cây Đa' : 'Qua ải ' + STAGES[BAU[k].mo - 1].ten;
@@ -56,10 +54,10 @@ const bauDung = S => bauMo(S, S.ht.b || 'b_mo') ? S.ht.b || 'b_mo' : null; // ch
 const tuiQua = S => { const c = Object.assign({}, S.qua); return S.ht.q.map(k => k && c[k] > 0 ? (c[k]--, k) : null); };
 const demO = 1; // ban đêm túi quà chỉ mở được 1 ô
 function hoTro(S, at) {
-  const dem = at && at.dem != null, hs = dem ? 0.5 : 1, rieng = sucDoi(S, hs), l = Object.values(rieng); let q = tuiQua(S); if (dem) q = q.filter(Boolean).slice(0, demO);
-  // thú câu đố soi được: mỗi loại lấy trung bình cả đội
+  const dem = at && at.dem != null, hs = dem ? 0.5 : 1, rieng = sucDoi(S, hs), suu = suuTong(S), l = Object.values(rieng); let q = tuiQua(S); if (dem) q = q.filter(Boolean).slice(0, demO);
+  // thú câu đố soi được: mỗi loại duyên lấy trung bình cả đội, kèm phần cộng thẳng Sưu tập
   const dich = at && at.do ? Object.fromEntries(Object.keys(HK).map(k => { const v = l.reduce((a, x) => a + x.them[k], 0) / Math.max(1, l.length); return [k, k === 'nang' ? Math.round(v) : Math.round(v * 10) / 10]; })) : null;
-  return { rieng, hs, bau: bauDung(S), qua: q, dich };
+  return { rieng, suu, hs, bau: bauDung(S), qua: q, dich, dichSuu: at && at.do ? suu : null };
 }
 const themQua = (S, k, n = 1) => { S.qua[k] = Math.min(QUA_CAP, (S.qua[k] || 0) + n); };
 function roiQua(S, rnd, n) { const o = []; for (let i = 0; i < n; i++) { let r = rnd() * Q_IDS.reduce((a, k) => a + QUA[k].w, 0), k = Q_IDS[0]; for (const j of Q_IDS) if ((r -= QUA[j].w) < 0) { k = j; break; } themQua(S, k); o.push(k); } return o; }
@@ -118,7 +116,7 @@ const sumSub = g => g.sub.reduce((a, [k, v]) => a + v / LINE[k].b, 0);
 function ghepGear(S, g, them, rnd) { const c = ghepGia(g); if (g.q >= 4 || them.length !== 2 || S.xu < c.xu || S.ho < c.ho || them.some(k => k === g || k.q !== g.q)) return false; S.xu -= c.xu; S.ho -= c.ho; S.mai += them.reduce((a, k) => a + Math.floor(k.lv / 3), 0); S.bag = S.bag.filter(k => !them.includes(k)); g.q++; if (g.sub.length < SUB_CAP) g.sub.push(rollSub(g, rnd)); return true; }
 const wornBy = (S, gid) => Object.keys(S.own).find(id => Object.values(S.own[id].g || {}).includes(gid));
 function equip(S, id, g) { const w = wornBy(S, g.id); if (w) delete S.own[w].g[g.o]; S.own[id].g[g.o] = g.id; }
-function gearScore(id, g) { const s = SPECIES[id].st; return gearLines(g).reduce((a, [k, v]) => a + v * { cong: 1.35, mau: 1.1, thu: 0.75, toc: s[5] > 50 ? 0.8 : 0.6, chi: 0.6 }[k], 0); }
+function gearScore(id, g) { const s = SPECIES[id].st; return gearLines(g).reduce((a, [k, v]) => a + v * { cong: 1.35, mau: 1.1, thu: 0.75, toc: s[5] > 50 * DIEM_ST / 340 ? 0.8 : 0.6, chi: 0.6 }[k], 0); }
 // đeo món tốt nhất còn trống cho cả đội
 function autoEquip(S) {
   let n = 0;
@@ -262,7 +260,7 @@ function tronBa(S, a, rnd) { const w = tronAi(S, a), o = []; while (o.length < 3
 const TRON_VUNG = [{ buoc: 11, giay: 6.2, la: 0, nho: 0 }, { buoc: 13, giay: 5.9, la: 1, nho: 0 }, { buoc: 15, giay: 5.7, la: 1, nho: 1 }];
 const tronBuoc = a => TRON_VUNG[a].buoc;
 // con nào nhanh chân thì về sớm hơn, từng chạy thoát thì lần sau chậm hơn
-const tronChay = (S, id, a) => Math.round((TRON_VUNG[a].giay - (SPECIES[id].st[5] - 50) * 0.018 + Math.min(4, S.bat.h[id] || 0) * 0.5) * 10) / 10;
+const tronChay = (S, id, a) => Math.round((TRON_VUNG[a].giay - (SPECIES[id].st[5] * 340 / DIEM_ST - 50) * 0.018 + Math.min(4, S.bat.h[id] || 0) * 0.5) * 10) / 10;
 // kết một ván: up các con úp được, thoat các con chạy thoát
 function settleTron(S, a, up, thoat, rnd) {
   const out = { got: [], dup: [], xu: 4 * up.length, ho: 0, la: up.length === 3 ? 1 : 0 }, lv = tronLv(S, a), cu = chupBo(S); S.bat.v++; S.bat.n += up.length;

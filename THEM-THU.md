@@ -6,10 +6,9 @@ Mỗi lần chỉ thêm một loài. Copilot làm ở nhánh `copilot/<id>` rồ
 
 ## 1. Chỉ số và ba dạng
 
-- `src/data.js`, cuối bảng `SPECIES`: tên hai dạng đầu, hệ `el` (`nuoc lua co dat dien gio`), `st` là [Máu, Công, Phép, Giáp, Kháng, Tốc], ba kỹ năng `bo`, chiêu cuối `ult`, câu tả `ta`. **Máu / 5 + năm số còn lại phải bằng đúng 340.**
-- `src/data2.js`, cuối bảng `NHANH`: dạng ba, `st` riêng cũng đúng 340 điểm, chiêu cuối riêng, `vai` là vai trò của hai nhánh.
-- `src/data.js`, bảng `STAGES`: thêm `id` vào `them` của một ải để gặp được nó. Vùng của ải đầu tiên có nó sẽ là quê của nó.
-- `src/data.js`, bảng `HOI`: thêm vào ít nhất một hội.
+- `src/data.js`, cuối bảng `SPECIES`: tên hai dạng đầu, hệ `el` (`nuoc lua co dat dien gio`), `vt` là nhãn vai trò chủ đạo cho hai nhánh (chọn trong `VAI_TRO`: `muinhon`, `quetsan`, `phadam`, `lachan`, `chamdan`, `tieplua`; mảng 2 phần tử `[nhánh1, nhánh2]`, lúc nhỏ dùng nhãn nhánh 1; con không tiến hoá ghi 1 phần tử), `st` là [Máu, Công, Phép, Giáp, Kháng, Tốc], ba kỹ năng `bo`, chiêu cuối `ult`, câu tả `ta`. **Máu / 5 + năm số còn lại phải bằng đúng 1000** (Máu là bội số của 5).
+- `src/data2.js`, cuối bảng `NHANH`: dạng ba, `st` riêng cũng đúng 1000 điểm, chiêu cuối riêng, `vai` là câu giải thích lối đánh của hai nhánh (hiện ngay dưới nhãn vai trò).
+- `src/data.js`, bảng `STAGES`: thêm `id` vào `them` của một ải để gặp được nó. Vùng của ải đầu tiên có nó sẽ là quê của nó. Phần thưởng Sưu tập tự chia xoay vòng theo thứ tự `SP_IDS`.
 - `src/data3.js`, ngay dưới bảng `ME`: thêm một dòng `ME.noi = 'q_khoai';` (món nó mê, chọn trong bảng `QUA`). Muốn có duyên thì thêm một dòng vào `DUYEN`.
 
 ## 2. Kỹ năng và bị động
@@ -49,13 +48,13 @@ Chưa cần làm gì để đẩy lên. Con chưa có mô hình thì trong trậ
 
 1. `test/net.cjs`: thêm bài thử cho hai bị động mới (mỗi cái một mục, viết theo các mục đang có, đặt trên dòng riêng). Chưa có thì phép này báo "chưa có bài thử".
 2. `npm run thu` ở gốc kho: phải "Đạt hết".
-3. Cân sức, chạy trong `dao-la/`: `node test/cansuc.cjs 60000 1 14`. Mỗi dạng của con mới nên thắng 46 tới 54%. Lệch thì chỉnh số trong `KN`, giữ nguyên 340 điểm.
+3. Cân sức, chạy trong `dao-la/`: `node test/cansuc.cjs 60000 1 14`. Mỗi dạng của con mới nên thắng 46 tới 54%. Lệch thì chỉnh số trong `KN`, giữ nguyên 1000 điểm.
 4. `npm run choi`, tự chơi một trận có con mới, xem trang của nó đủ ba dạng, và bắt nó trong trốn tìm.
 
 ## Bảng kiểm trước khi đẩy lên
 
-- [ ] 340 điểm ở cả ba dạng, 5 kỹ năng, 2 bị động, 7 đoạn kể
+- [ ] 1000 điểm ở cả ba dạng, nhãn vai trò `vt` hợp lệ, 5 kỹ năng, 2 bị động, 7 đoạn kể
 - [ ] 3 hình, 5 biểu tượng, 1 tiếng kêu
-- [ ] có ải, có hội, có món mê
+- [ ] có ải, có món mê
 - [ ] chỉ thêm dòng mới ở tệp chung, không sửa dòng cũ
 - [ ] `npm run thu` đạt hết, cân sức trong 46 tới 54%

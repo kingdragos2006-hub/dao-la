@@ -207,10 +207,10 @@ class HanhScr {
       zone('bk' + k, X - 2, Y - 2, cw + 4, ch + 4, () => this.bat(k), opt); datTen(BAU[k].ten, m ? moHT(BAU[k]) + '. Kéo lên trên để mang nhanh' : bauDk(k) + ' thì có', k);
     });
   }
-  // từng con trong đội được gì từ duyên, hội và quê của nó + nút đổi thú ngay từ kho
+  // từng con trong đội được gì từ duyên và sưu tập + nút đổi thú ngay từ kho
   tung(x, y, w, h, at) {
-    const bt = at != null, dem = dem_(at), hs = dem ? .5 : 1, by = bt ? y + h - 60 : y + h - 5, xep = typeof choSheet === 'function', B = sucBo(S), nd = B.ds.filter(d => d.l === 'duyen').length, nh = B.ds.length - nd; panel(x, y, w, h, { r: 12 });
-    { const X = x + 10, wd = w - 20 - (xep ? 88 : 46), Y = y + 9, sp = wd < 165 ? '  ' : '   '; rr(X, Y, wd, 36, 11, dem ? '#e2dcf2' : '#dcebc4', dem ? '#5b3f8c' : '#57a84c', 2.2); bh('{duyen}' + nd + sp + '{hoi3}' + nh + (dem ? sp + '{dem}50%' : ''), X + 8, Y + 18, wd < 155 ? 14.5 : 16, dem ? '#46306e' : '#2d5b2f', { goi: 0, max: wd - 30 }); mui(X + wd - 20, Y + 6); zone('dvh', X - 2, Y - 5, wd + 2, 46, () => go(new DuyenScr(0, null, () => this))); datTen('Đang có ' + nd + ' duyên, ' + nh + ' hội', dem ? 'Ban đêm duyên và hội còn một nửa' : 'Chạm để xem duyên, hội và vùng', 'duyen');
+    const bt = at != null, dem = dem_(at), hs = dem ? .5 : 1, by = bt ? y + h - 60 : y + h - 5, xep = typeof choSheet === 'function', B = sucBo(S), nd = B.ds.length, suu = B.suu; panel(x, y, w, h, { r: 12 });
+    { const X = x + 10, wd = w - 20 - (xep ? 88 : 46), Y = y + 9, sp = wd < 165 ? ' ' : '  '; rr(X, Y, wd, 36, 11, dem ? '#e2dcf2' : '#dcebc4', dem ? '#5b3f8c' : '#57a84c', 2.2); bh('{duyen}' + nd + sp + '{suu}' + suu.n + '/' + SP_IDS.length + (dem ? sp + '{dem}50%' : ''), X + 8, Y + 18, wd < 155 ? 14 : 15.5, dem ? '#46306e' : '#2d5b2f', { goi: 0, max: wd - 30 }); mui(X + wd - 20, Y + 6); zone('dvh', X - 2, Y - 5, wd + 2, 46, () => go(new DuyenScr(0, null, () => this))); datTen('Đang có ' + nd + ' duyên, ' + suu.n + '/' + SP_IDS.length + ' loài sưu tập', dem ? 'Ban đêm duyên còn một nửa, sưu tập giữ nguyên' : 'Chạm để xem duyên và sưu tập', 'duyen');
       nutHinh('khothu', x + w - (xep ? 86 : 44), y + 9, 34, 'thu', () => khoThuSheet(at, 0), { c: '#3d8b57', ten: 'Đổi thú trong kho', cau: 'Thay thú trong đội từ kho thú đang có' });
       if (xep) nutHinh('xcho', x + w - 44, y + 9, 34, 'xep', () => choSheet(), { c: '#2b5560' }); }
     const y0 = y + 53, rh = (by - y0) / 3, z = clamp(rh - 18, 34, 62), X = x + 21 + z, T = S.team.map(id => sucCua(S, id, hs)), nho = chuMin(12), K = this.keo, kT = K && K.l === 't';
@@ -233,9 +233,9 @@ class HanhScr {
   }
 }
 
-// ===== Đổi thú từ kho ngay trong Hành trang (bên trái là 3 ô đội hình, bên phải là kho thú đang có, chạm hoặc kéo thả đổi nhanh) =====
+// ===== Đổi thú từ kho ngay trong Hành trang (bên trái là 3 ô đội hình + vai trò, bên phải là kho thú lọc theo hệ & vai trò) =====
 function khoThuSheet(at, slot0 = 0) {
-  let slot = clamp(slot0, 0, Math.max(0, S.team.length - 1)), locEl = '', keo = null;
+  let slot = clamp(slot0, 0, Math.max(0, S.team.length - 1)), locEl = '', locVt = '', keo = null;
   const sc = { y: 0 }, dem = dem_(at), hs = dem ? .5 : 1;
   const foes = at != null ? tranOf(S, at).foes() : null;
   const khacDich = id => foes && foes.some(f => elMul(SPECIES[id].el, SPECIES[f.id].el, SPECIES[f.id].el2) > 1);
@@ -269,16 +269,16 @@ function khoThuSheet(at, slot0 = 0) {
   };
   openModal(sheet(Math.min(W - 14, 790), Math.min(H - 12, 446), 'Đổi thú trong kho', (x, y, w, h) => {
     oDoi = []; oKho = [];
-    const B = sucBo(S), R = sucDoi(S, hs), pw = powerOfT(teamUnits(S), R), nd = B.ds.filter(d => d.l === 'duyen').length, nh = B.ds.length - nd;
+    const B = sucBo(S), R = sucDoi(S, hs), suu = B.suu, pw = powerOfT(teamUnits(S), R, suu), nd = B.ds.length;
     const txT = x + 28 + tw_('Đổi thú trong kho', 21, 'd');
-    bh('{luc}' + pw + '   {duyen}' + nd + '  {hoi3}' + nh, txT, y + 26, 15.5, '#2d5b2f', { max: x + w - 58 - txT, cau: 'Lực đội ' + pw + ', đang có ' + nd + ' duyên và ' + nh + ' hội' });
+    bh('{luc}' + pw + '   {duyen}' + nd + '  {suu}' + suu.n + '/' + SP_IDS.length, txT, y + 26, 15.5, '#2d5b2f', { max: x + w - 58 - txT, cau: 'Lực đội ' + pw + ', đang có ' + nd + ' duyên và ' + suu.n + '/' + SP_IDS.length + ' loài sưu tập' });
 
     const lx = x + 14, ly = y + 48, lw = clamp((w - 36) * .37, 236, 286), lh = h - 58;
     const rx = lx + lw + 10, rw = x + w - 14 - rx;
 
-    // cột trái: 3 ô đội hình hiện tại + xem trước phần được cộng của ô đang chọn
+    // cột trái: 3 ô đội hình hiện tại + vai trò của 3 con đang chọn (không chê, không bắt đủ vai) + thông tin ô đang chọn
     rr(lx, ly, lw, lh, 12, '#efe1c0', '#c2a97f', 2);
-    const tw0 = (lw - 22) / 3, th = Math.min(tw0 * 1.22, Math.max(70, lh - 78)), ty0 = ly + 13;
+    const tw0 = (lw - 22) / 3, th = Math.min(tw0 * 1.22, Math.max(66, lh - 104)), ty0 = ly + 11;
     S.team.forEach((id, i) => {
       const u = S.own[id], cx0 = lx + 6 + i * (tw0 + 5), mid = cx0 + tw0 / 2;
       oDoi[i] = [cx0, ty0, tw0, th + 20];
@@ -293,12 +293,18 @@ function khoThuSheet(at, slot0 = 0) {
       rr(mid - 20, ty0 + th - 1, 40, 19, 9.5, on ? GOLD : '#17363f', INK, 2);
       hinh('cho' + i, mid - 9.5, ty0 + th - 1, 19);
       zone('kt_t' + i, cx0 - 1, ty0 - 4, tw0 + 2, th + 24, () => { slot = i; sfx('chon'); }, {
-        ten: tenCo(id), cau: CHO_TEN[i] + '. Chọn ô này rồi chạm thú trong kho để thay, hoặc kéo thả để đổi',
+        ten: tenCo(id), cau: VAI_TRO[vaiTroOf(id, u.evo)].ten + ' · ' + CHO_TEN[i] + '. Chọn ô này rồi chạm thú trong kho để thay, hoặc kéo thả để đổi',
         drag: (v, mx, my) => keoKT(v, id, i, mx, my, tw0, th),
       });
     });
-    // phần dưới cột trái: đang chọn thay ai + duyên/hội của con đó
-    const sy = ty0 + th + 24, sh = ly + lh - sy - 6, sid = S.team[slot];
+    // vai trò của 3 con đang chọn trong đội
+    const vy0 = ty0 + th + 23;
+    S.team.forEach((id, i) => {
+      const vt = vaiTroOf(id, S.own[id].evo), cx0 = lx + 6 + i * (tw0 + 5);
+      vaiPill('kt_vt' + i, cx0, vy0, vt, { h: 22, size: 12, max: tw0 });
+    });
+    // phần dưới cột trái: đang chọn thay ai + duyên của con đó
+    const sy = vy0 + 26, sh = ly + lh - sy - 6, sid = S.team[slot];
     if (sid && sh >= 28) {
       const sb = R[sid], hasB = sb && !rong_(sb), zc = chuMin(12.2);
       rr(lx + 6, sy, lw - 12, sh, 9, '#fff6dd', '#c9b07c', 1.6);
@@ -312,21 +318,33 @@ function khoThuSheet(at, slot0 = 0) {
       }
     }
 
-    // cột phải: hàng lọc hệ + lưới kho thú đang có
-    const heL = heCo(), els = ['', ...heL], fh = 34, bw = (rw - (els.length - 1) * 5) / els.length;
+    // cột phải: hàng lọc hệ + hàng lọc 6 vai trò (bấm lại thì bỏ lọc) + lưới kho thú đang có
+    const heL = heCo(), els = ['', ...heL], fh = 32, bw = (rw - (els.length - 1) * 5) / els.length;
     els.forEach((e, i) => {
       const bx = rx + i * (bw + 5), on = locEl === e, dn = isP('kt_f' + i) ? 1.5 : 0;
       rr(bx, ly + dn, bw, fh, 10, on ? (e ? EL[e].l : '#ffe9a3') : '#2b5560', on ? GOLD : INK, on ? 3.5 : 2.2);
-      const iz = Math.min(24, bw - 10);
+      const iz = Math.min(22, bw - 10);
       ico(G, e ? hinhBT(heBT(e)) : 'i_ds', bx + (bw - iz) / 2, ly + dn + (fh - iz) / 2, iz);
       if (e && khacHe(e)) ico(G, 'i_len', bx + bw - 15, ly + dn + 2, 13);
-      zone('kt_f' + i, bx - 1, ly - 3, bw + 2, 40, () => { locEl = on ? '' : e; sc.y = 0; sfx('lat'); }, {
-        ten: e ? 'Hệ ' + EL[e].ten : 'Tất cả thú đang có', cau: e && khacHe(e) ? 'Khắc địch của trận này' : '', ic: e || 'i_ds',
+      zone('kt_f' + i, bx - 1, ly - 3, bw + 2, fh + 6, () => { locEl = on ? '' : e; sc.y = 0; sfx('lat'); }, {
+        ten: e ? 'Hệ ' + EL[e].ten : 'Tất cả hệ', cau: e && khacHe(e) ? 'Khắc địch của trận này' : '', ic: e || 'i_ds',
+      });
+    });
+    const fy2 = ly + fh + 4, fh2 = 28, vbw = (rw - (VT_IDS.length - 1) * 5) / VT_IDS.length;
+    VT_IDS.forEach((v, i) => {
+      const bx = rx + i * (vbw + 5), V = VAI_TRO[v], on = locVt === v, dn = isP('kt_v' + i) ? 1.5 : 0;
+      rr(bx, fy2 + dn, vbw, fh2, 9, on ? '#fff6dd' : locVt ? '#1c3e48' : '#2b5560', on ? V.c : INK, on ? 3 : 2);
+      G.save(); if (locVt && !on) G.globalAlpha *= .5;
+      const iz = Math.min(20, vbw - 10);
+      ico(G, vtBT(v), bx + (vbw - iz) / 2, fy2 + dn + (fh2 - iz) / 2, iz);
+      G.restore();
+      zone('kt_v' + i, bx - 1, fy2 - 2, vbw + 2, fh2 + 4, () => { locVt = on ? '' : v; sc.y = 0; sfx('lat'); }, {
+        ten: V.ten, cau: V.mo + '. Bấm lại để bỏ lọc', ic: vtBT(v),
       });
     });
 
-    const gy = ly + fh + 6, gh = ly + lh - gy;
-    const allOwn = Object.keys(S.own).filter(id => !locEl || SPECIES[id].el === locEl || SPECIES[id].el2 === locEl);
+    const gy = fy2 + fh2 + 5, gh = ly + lh - gy;
+    const allOwn = Object.keys(S.own).filter(id => (!locEl || SPECIES[id].el === locEl || SPECIES[id].el2 === locEl) && (!locVt || vaiTroOf(id, S.own[id].evo) === locVt));
     allOwn.sort((a, b) => {
       const ia = S.team.includes(a) ? 1 : 0, ib = S.team.includes(b) ? 1 : 0;
       if (ia !== ib) return ia - ib; // thú trong kho lên trước để đổi nhanh
@@ -337,7 +355,8 @@ function khoThuSheet(at, slot0 = 0) {
 
     rr(rx, gy, rw, gh, 12, 'rgba(18,52,62,.86)', INK, 2.2);
     if (!allOwn.length) {
-      tx('Chưa có thú hệ ' + EL[locEl].ten + ' trong kho', rx + rw / 2, gy + gh / 2, 15, '#ffe9a3', { al: 'center', max: rw - 24 });
+      const miss = [locEl ? 'hệ ' + EL[locEl].ten : '', locVt ? 'vai ' + VAI_TRO[locVt].ten : ''].filter(Boolean).join(', ');
+      tx('Chưa có thú ' + (miss || 'phù hợp') + ' trong kho', rx + rw / 2, gy + gh / 2, 15, '#ffe9a3', { al: 'center', max: rw - 24 });
     } else {
       const padX = 10, padTop = 14, gp = 10, cot = Math.max(3, Math.floor((rw - padX * 2 + gp) / 96));
       const cw = (rw - padX * 2 - (cot - 1) * gp) / cot, ch = cw * 1.16;
@@ -380,7 +399,7 @@ function khoThuSheet(at, slot0 = 0) {
   }));
 }
 const dem_ = at => at && at.dem != null, cao_ = rh => rh > 110 ? 18 : rh > 80 ? 16.5 : 15.5;
-// nút nhỏ cạnh nút vào trận: thấy ngay đang mang gì và mấy con trong đội đang được duyên, hội, vùng giúp; chạm để đổi
+// nút nhỏ cạnh nút vào trận: thấy ngay đang mang gì và mấy con trong đội đang được duyên giúp; chạm để đổi
 function nutHanh(x, y, h, at, ve) {
   const w = 78, H1 = hoTro(S, at), z = 21, q = S.ht.q.map((k, i) => tuiQua(S)[i]), dem = dem_(at), l = dem ? [H1.qua[0] || null] : q, nc = S.team.filter(id => H1.rieng[id] && !rong_(H1.rieng[id])).length; rr(x, y + 4, w, h, 13, shade('#b98a3a', -.4), INK, 3); rr(x, y + (isP('hanh') ? 2 : 0), w, h, 13, '#f3e2b8', INK, 3); const Y = y + (isP('hanh') ? 2 : 0) + h / 2 - z - 1;
   for (let i = 0; i < 3; i++) { const X = x + 6 + i * (z + 1.5); if (l[i]) ico(G, l[i], X, Y, z); else rr(X + 4, Y + 4, z - 8, z - 8, 5, 'rgba(42,24,32,.12)', 'rgba(42,24,32,.35)', 1.5); } if (H1.bau) ico(G, H1.bau, x + 6, Y + z + 1.5, z); else ico(G, 'khoa', x + 8, Y + z + 4, z - 5);
