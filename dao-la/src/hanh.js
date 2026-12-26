@@ -1,7 +1,7 @@
 // ===== Thân mật, hành trang, nút hành trang =====
 // ---- hình riêng của mấy tờ này ---- cách nạp bảo vật, và mấy việc làm cho thú thân hơn
 // bảo vật nạp bằng việc gì: { nap: khoá hình }
-const NAP_H = { kn: 'kn_', trung: 'trung', khac: 'len', vong: 'vd', guc: 'guc' }, bhNap = d => '{' + NAP_H[d.nap] + '}×' + d.du;
+const NAP_H = { kn: 'kn_', trung: 'trung', khac: 'len', luot: 'luot', guc: 'guc' }, bhNap = d => '{' + NAP_H[d.nap] + '}×' + d.du;
 const NAU_H = '#4b3a3c', SAM_H = '#8e2320', NHAT_H = '#6d6256';
 // một đoạn chữ không bẻ số khỏi đơn vị, trả về chiều cao
 const doanH = (s, x, y, w, size = 13, col = NAU_H, f = 'b') => { const lh = size * 1.32, l = dong(s.replace(/(\d) (?=lượt|ô|món|xu)/g, '$1\u00a0'), w, size, f); l.forEach((t, i) => tx(t, x, y + lh * (i + .5), size, col, { f })); return l.length * lh; };
