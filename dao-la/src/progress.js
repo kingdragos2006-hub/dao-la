@@ -14,6 +14,8 @@ const teamUnits = S => S.team.map(id => unitOf(S, id));
 const powerOfU = (u, them, suu = null) => { const s = statsOf(u.id, u.lv, u.evo, u.gears || [], them, suu), t = them || THEM0(), them2 = s.hp * 0.4 * ((1 + t.khien * 0.0075 + t.hoi * 0.04) / (1 - t.giam / 100) - 1) + t.nang * 0.4; return Math.round((powerOf(s) + them2) * (0.5 + 0.5 * (u.hpm || 1))); };
 // rieng: { id: { them } } lấy từ sucDoi (gắn thêm _suu không liệt kê để powerOfT tự cộng Sưu tập)
 const powerOfT = (us, rieng, suu = null) => { const ks = us.map(u => netK(u.id, u.evo)), f = suu || (rieng && rieng._suu) || null; return us.reduce((a, u) => a + powerOfU(u, themOf(ks, rieng && rieng[u.id] && rieng[u.id].them), f), 0); };
+// lực đội mình: luôn là một con số duy nhất trên mọi bản đồ (ngày, đêm, Cây Đa, mục Thú, hành trang)
+const lucDoiMinh = s => { const x = s || (typeof S !== 'undefined' ? S : null); return x ? powerOfT(teamUnits(x), sucDoi(x)) : 0; };
 // ---- Bộ sưu tập: thân mật, duyên, sưu tập ----
 const soTim = o => THAN_MOC.filter(m => (o.tm || 0) >= m).length;
 function addThan(S, id, n) { const o = S.own[id]; if (!o) return 0; const a = soTim(o); o.tm = Math.min(THAN_MOC[THAN_MOC.length - 1], (o.tm || 0) + n); return soTim(o) - a; }

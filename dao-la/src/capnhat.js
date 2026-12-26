@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-4-1-vung-suc-qua-dem',
+    ngay: '26/12/2026',
+    ten: 'v2.4.1 — Vững Sức Qua Đêm',
+    ic: 'i_luc',
+    muc: [
+      'Số lực đội của bạn giờ giữ nguyên một con số duy nhất khi chuyển giữa ngày, đêm và Cây Đa.',
+      'Khi đội vượt mức cấp của ải đêm, thanh lực hiện rõ mức tính của ải và chạm vào xem chi tiết.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-4-gop-gio-thanh-bao',
     ngay: '26/12/2026',
     ten: 'v2.4 — Góp Gió Thành Bão',

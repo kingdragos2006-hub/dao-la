@@ -53,7 +53,7 @@ class ThuScr {
   }
   // đội hình và những gì đội đang được. Lực đội với nút xếp chỗ nằm trên thanh đầu màn, nhường chỗ cho ba tấm thẻ
   doi(x0, lw) {
-    const B = sucBo(S), R = sucDoi(S), suu = B.suu, pw = powerOfT(teamUnits(S), R, suu), nd = B.ds.length, xp = x0 + lw;
+    const B = sucBo(S), R = sucDoi(S), suu = B.suu, pw = lucDoiMinh(), nd = B.ds.length, xp = x0 + lw;
     nutHinh('xc', xp - 34, 1.5, 34, 'xep', () => choSheet(), { c: '#2b7a6b' }); bh('{luc}' + pw, xp - 46, 20, 18.5, '#fff', { al: 'right' });
     nutHinh('bhe', xp + 10, 1.5, 34, 'len', () => bangHeSheet(), { ten: 'Bảng khắc hệ', cau: 'Xem khắc, bị khắc, kháng, vô hiệu của 12 hệ', c: '#2b6a78' });
     let y = 58; const tw0 = (lw - 14) / 3, th = Math.min(tw0 * 1.24, H * .39, H - y - 170), K = this.keo;

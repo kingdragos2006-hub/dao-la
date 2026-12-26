@@ -269,7 +269,7 @@ function khoThuSheet(at, slot0 = 0) {
   };
   openModal(sheet(Math.min(W - 14, 790), Math.min(H - 12, 446), 'Đổi thú trong kho', (x, y, w, h) => {
     oDoi = []; oKho = [];
-    const B = sucBo(S), R = sucDoi(S, hs), suu = B.suu, pw = powerOfT(teamUnits(S), R, suu), nd = B.ds.length;
+    const B = sucBo(S), R = sucDoi(S, hs), suu = B.suu, pw = lucDoiMinh(), nd = B.ds.length;
     const txT = x + 28 + tw_('Đổi thú trong kho', 21, 'd');
     bh('{luc}' + pw + '   {duyen}' + nd + '  {suu}' + suu.n + '/' + SP_IDS.length, txT, y + 26, 15.5, '#2d5b2f', { max: x + w - 58 - txT, cau: 'Lực đội ' + pw + ', đang có ' + nd + ' duyên và ' + suu.n + '/' + SP_IDS.length + ' loài sưu tập' });
 
