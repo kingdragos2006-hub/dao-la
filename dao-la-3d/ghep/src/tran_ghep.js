@@ -13,15 +13,20 @@ function datCo3D() { if (!SAN.mo_) return; const w = ROT ? PH : PW, h = ROT ? PW
 function datChe3() { const kh = clamp(Math.min(H * .215, (W - 140) / 4.6), 58, 86), y = H - kh - 18, h = ROT ? PW : PH; SAN.che(Math.round((OY + 36) * U), Math.round(h - (OY + y) * U)); }
 // chuẩn bị cho trận f: nặn lưới, dựng sân, dịch bộ đổ màu, rồi biến f thành trận 3D
 async function chuan([vung, dem], f, bao) {
-  while (scr instanceof Fight3) await new Promise(r => setTimeout(r, 30)); // trận trước còn đang hiện thì chờ nó đi hẳn
-  const L = f.b.units, hong = m => Object.assign(new Error(m), { gl: 1 }); let n = 0; for (const u of L) { if (daNan(u)) hinhLuoi(khoaDang(u)); bao(++n / 12); await nghi0(); }
-  if (!SAN.mo_) { SAN.canh = null; SAN.cons = []; const cv = taoSan(); SAN.cv = cv; let ok = false; try { ok = SAN.mo(cv, vung, dem); } catch (e) { console.error(e); } if (!ok) { cv.remove && cv.remove(); H3.cv = null; throw hong('không dựng được sân'); } if (S.opt.c3 === 'nhe') SAN.datChat('nhe'); H3.muc = SAN.haMuc || 0; } else { SAN.moLai(); SAN.doiSan(vung, dem); }
-  bao(.7); datCo3D(); nghe3(); await nghi0(); const cat = L.filter(u => !daNan(u)); if (cat.length) await CAT.chuan(cat); bao(.85); await nghi0(); SAN.ham(L); bao(1); H3.gac = 0; canhCua(); if (f.bo3 || H3.mat) return; Object.setPrototypeOf(f, Fight3.prototype); f.len3();
+  H3.chuan = 1;
+  try {
+    while (scr instanceof Fight3) await new Promise(r => setTimeout(r, 30)); // trận trước còn đang hiện thì chờ nó đi hẳn
+    const L = f.b.units, hong = m => Object.assign(new Error(m), { gl: 1 }); let n = 0; for (const u of L) { if (daNan(u)) hinhLuoi(khoaDang(u)); bao(++n / 12); await nghi0(); }
+    if (SAN.mo_ && SAN.xemThu) { SAN.xemThu = 0; SAN.xemOff = null; SAN.cam.xem = 0; SAN.cam.khoaNC = 0; SAN.cam.emVe = 0; SAN.nghi(); }
+    if (!SAN.mo_) { SAN.canh = null; SAN.cons = []; const cv = taoSan(); SAN.cv = cv; let ok = false; try { ok = SAN.mo(cv, vung, dem); } catch (e) { console.error(e); } if (!ok) { cv.remove && cv.remove(); H3.cv = null; throw hong('không dựng được sân'); } if (S.opt.c3 === 'nhe') SAN.datChat('nhe'); H3.muc = SAN.haMuc || 0; } else { SAN.moLai(); SAN.doiSan(vung, dem); }
+    SAN.xemThu = 0; SAN.xemOff = null; SAN.cam.xem = 0; SAN.cam.khoaNC = 0; SAN.cam.emVe = 0; SAN.cv.style.display = 'block';
+    bao(.7); datCo3D(); nghe3(); await nghi0(); const cat = L.filter(u => !daNan(u)); if (cat.length) await CAT.chuan(cat); bao(.85); await nghi0(); SAN.ham(L); bao(1); H3.gac = 0; canhCua(); if (f.bo3 || H3.mat) return; Object.setPrototypeOf(f, Fight3.prototype); f.len3();
+  } finally { H3.chuan = 0; }
 }
 // rời trận 3D: trả bộ nhớ hình, giấu khung
-function dongSan() { SAN.ngoai = null; if (SAN.mo_) SAN.cat(); H3.ky = ''; }
+function dongSan() { SAN.ngoai = null; SAN.xemThu = 0; SAN.xemOff = null; if (SAN.cam) { SAN.cam.xem = 0; SAN.cam.khoaNC = 0; SAN.cam.emVe = 0; } if (SAN.mo_) SAN.cat(); H3.ky = ''; }
 // phòng khi màn bị thay từ chỗ khác mà không ai báo
-function canhCua() { clearInterval(H3.canh); H3.canh = setInterval(() => { if (scr instanceof Fight3 || scr.f && scr.at != null && !scr.xg || trans) { H3.gac = 0; return; } if (++H3.gac < 3) return; clearInterval(H3.canh); if (SAN.mo_ && !SAN.dong_) dongSan(); }, 700); }
+function canhCua() { clearInterval(H3.canh); H3.canh = setInterval(() => { if (scr instanceof Fight3 || H3.chuan || SAN.xemThu && (scr.name === 'detail' || scr.name === 'xemthu') || scr.f && scr.at != null && !scr.xg || trans) { H3.gac = 0; return; } if (++H3.gac < 3) return; clearInterval(H3.canh); if (SAN.mo_ && !SAN.dong_) dongSan(); }, 700); }
 // mất 3D giữa chừng (máy thu bộ nhớ hình, hoặc vẽ hỏng liên tiếp): trận đang đánh chạy tiếp bằng 2D ở đúng chỗ đó
 function mat3D(loi) { const cv = H3.cv; H3.cv = null; if (scr instanceof Fight3) H3.matN++; SAN.mo_ = false; SAN.dong_ = false; if (cv && cv.remove) cv.remove(); if (H3.matN > 1) Tran3D.loi = 9; if (scr instanceof Fight3) rut2D(scr, loi); try { SAN.r.dispose(); } catch (e) {} H3.hong = 0; }
 function rut2D(f, loi) { Object.setPrototypeOf(f, Fight.prototype); SAN.ngoai = e => f.play([e]); f.the = null; f.dauM = 1; khop2D(f); if (loi) toast(loi); nudge(3000); }

@@ -41,7 +41,7 @@ dien=lambda k:[f'src/{x}_{k}.js' for x in ('dien','nghi') if (x,k)!=('dien','chu
 for k in THU:
     id=k if k in LU and not k[-1] in '12' else k[:-1]; con('thu/'+k,luoi(k)+'\n'.join(d(f) for f in dien(id)))
 for v,l in VUNG.items(): con('san/'+v,'\n'.join(luoi(k) for k in l)+('' if v=='da' else d(f'src/canh_{v}.js')))
-ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
+ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3','CU','taoSan','dongSan','canhCua','nutGoc'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
 
 # ---- ghi ----
 shutil.rmtree(RA+'/3d',ignore_errors=True);TEP={}

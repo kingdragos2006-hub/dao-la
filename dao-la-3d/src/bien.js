@@ -76,7 +76,7 @@ const Bien = (() => {
       try { document.fonts.addEventListener('loadingdone', () => this.veLai()); } catch (e) {} // chữ về trễ thì vẽ lại cho đúng phông
     }
     // cỡ trang và tỉ lệ điểm ảnh thật của khung vẽ: canvas nét đúng bằng khung vẽ thì chữ sắc nhất, to hơn cũng phí
-    co(w, h, d) { this.w = w; this.h = h; this.q = Math.min(3, d || 1); this.f0 = clamp(Math.min(w / 926, h / 418), CHU_MIN, 1.5); this.f = this.fv = this.coPhong(); const c = this.c; c.right = w; c.bottom = h; c.updateProjectionMatrix(); this.veLai(); } // miếng để dành trong kho thì lúc lấy ra mới đổi cỡ
+    co(w, h, d) { this.w = w; this.h = h; this.q = Math.min(3, d || 1); this.f0 = clamp(Math.min(w / 926, h / 418), this.S.xemThu ? .76 : CHU_MIN, 1.5); this.f = this.fv = this.coPhong(); const c = this.c; c.right = w; c.bottom = h; c.updateProjectionMatrix(); this.veLai(); } // miếng để dành trong kho thì lúc lấy ra mới đổi cỡ
     coPhong() { const n = this.S.cam && this.S.cam.nc, g = n ? n.gan : 1; return clamp(this.f0 * (g < 1 ? Math.pow(g, .6) : Math.min(1.5, Math.pow(g, .42))), CHU_MIN, 2); } // người chơi phóng gấp đôi thì biển to thêm một phần ba
     veLai() { for (const p of this.ds) { p.t.doCo(); p.ky = ''; this.vePlate(p); } for (const b of this.bay) { b.t.doCo(); b.t.ve(b.ve); } if (this.knT) { this.knT.doCo(); if (this.kn) this.knT.ve(this.kn.ve); } }
 
@@ -88,6 +88,7 @@ const Bien = (() => {
       for (const k in u.fx) if (FX[k]) p.fx.set(k, u.fx[k]); p.t.doCo(); p.t.u.vach.value = u.boss ? 4 : 0; p.t.u.cp.value.copy(this.cpM[u.side ? 1 : 0]); this.ds.push(p); this.vePlate(p); this.xT = 0; this.xepRoi = false;
     }
     xoa() { for (const p of this.ds) { p.t.mo(0); this.bKho.push(p.t); } this.ds = []; /* giữ lại để trận sau khỏi dịch lại bộ đổ màu */ for (const b of this.bay) this.cat(b.t); this.bay = []; this.dsChon = []; this.kn = null; if (this.knT) this.knT.mo(0); this.lon = null; this.anDi = false; this.aAn = 1; }
+    xoaBay() { for (const b of this.bay) this.cat(b.t); this.bay = []; this.kn = null; if (this.knT) this.knT.mo(0); this.lon = null; }
     // chữ và biểu tượng của một biển, chỉ vẽ khi nội dung khác lần trước
     vePlate(p) {
       const u = p.c.u, K = p.K, hp = Math.ceil(p.hp - .01), kh = Math.round(p.khD), fx = [...p.fx], day = p.noD >= p.can, e = p.est, ky = [u.ten, hp, kh, day ? 1 : 0, fx.join(), p.vang || '', e ? e.t + e.s + e.m : ''].join('|'); if (ky === p.ky) return; p.ky = ky; const q = p.t.k, X1 = K.x + K.W, gi = K.x + K.W / 2;
@@ -199,7 +200,7 @@ const Bien = (() => {
       gian(L, V, .5, 2, 40); // lượt chốt: đang trượt dở cũng không được đè lên nhau
       const pul = .5 + .5 * Math.sin(this.t * .009), u1 = this.t * .0011 % 2;
       for (const p of this.ds) {
-        const t = p.t, u = t.u, K = p.K; if (!p.co) { t.mo(0); p.x = -999; continue; } const o = p.o, M = p.c.u.max, tong = Math.max(M, p.hp + p.kh, p.khD ? p.hpD + p.khD : 0); p.x = o.x; p.y = o.y; const tr = p.truoc < 0 ? p.hp : Math.max(0, p.hp - Math.max(0, p.truoc - p.kh));
+        const t = p.t, u = t.u, K = p.K; if (S.xemThu || !p.co) { t.mo(0); p.x = -999; continue; } const o = p.o, M = p.c.u.max, tong = Math.max(M, p.hp + p.kh, p.khD ? p.hpD + p.khD : 0); p.x = o.x; p.y = o.y; const tr = p.truoc < 0 ? p.hp : Math.max(0, p.hp - Math.max(0, p.truoc - p.kh));
         u.hp.value.set(p.hp / tong, p.bong / tong, p.kh > .5 ? (p.hp + p.kh) / tong : 0, tr / tong); u.no.value.set(p.no / p.can, p.noD >= p.can && p.no > p.can * .98 ? 1 : 0, p.truoc >= 0 ? pul : u1); u.cm.value.copy(this.mauHp_(p.hp / M)); u.loe.value = p.loe * .75; u.vien.value = p.sang * (.6 + .4 * pul); u.cv.value.copy(p.c.side ? this.c1 : this.c2); u.hg.value.z = p.dd;
         const na = 1 + .1 * Math.sin(p.nay * Math.PI) * (p.nay > 0 ? 1 : 0), rx = p.rung > 0 ? Math.sin(p.rung * 19) * 4 * p.rung * f : 0, day = K.day + p.dd, x = o.x - K.bw / 2 * f, y = o.y + o.h - day * f;
         // đuôi: từ trong lòng biển chỉ ra đỉnh đầu, biển nằm bên nào thì đuôi thò ra bên đó. Khung vẽ chỉ nới vừa đủ tới mũi đuôi

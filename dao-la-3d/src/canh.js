@@ -97,5 +97,72 @@ void main() { vec3 d = normalize(vP); float a = atan(d.x, -d.z), h = d.y; if (de
     gach(x, z, luc = 1) { const s = U.song.value[bao = 1 - bao]; s.set(x, z, 0, luc); },
     huy() { scene.remove(nhom); nhom.clear(); for (const b of bo) b.dispose(); } };
 }
+// ===== Sân xem trước ở mục Thú: sân đất nặn sáng ấm nhận bóng thật của thú, hình nhân rơm và đạo cụ, nhẹ gọn, không cần tải thêm file =====
+function dungCanhXem(scene) {
+  const bo = [], nhom = new THREE.Group(); nhom.name = 'canh_xem';
+  const U = { gioC: { value: 0 }, toiC: { value: 0 }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) } };
+  scene.background = new THREE.Color('#dbe8e2'); scene.fog = null;
+
+  // bầu trời chuyển sắc ấm từ chân trời lên cao, tối mượt khi tung chiêu cuối giống trong trận
+  const mTroi = new THREE.ShaderMaterial({
+    side: THREE.BackSide, depthWrite: false, uniforms: { toiC: U.toiC, anhVan: CL.anh, dep: CL.dep },
+    vertexShader: 'varying vec3 vP; void main() { vP = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); gl_Position.z = gl_Position.w * .99999; }',
+    fragmentShader: `varying vec3 vP; uniform float toiC, dep; uniform sampler2D anhVan;
+void main() { vec3 d = normalize(vP); float h = d.y; if (dep > .5) h += (texture2D(anhVan, vec2(atan(d.x, -d.z) * .7, h * 2.8)).b - .65) * .025;
+  vec3 c = mix(vec3(.95, .88, .75), vec3(.78, .88, .85), smoothstep(-.02, .16, h));
+  c = mix(c, vec3(.44, .7, .76), smoothstep(.14, .58, h));
+  c = mix(c, vec3(.28, .54, .62), smoothstep(.52, .95, h));
+  c *= mix(vec3(1.), vec3(.16, .19, .34), toiC); gl_FragColor = vec4(c, 1.);
+#include <tonemapping_fragment>
+#include <colorspace_fragment>
+}`,
+  });
+
+  // mặt sân đất nặn hình tròn có vòng gạch sân đình, nhận bóng PCF thật và rung sóng khi dậm sân
+  const taoDat = () => {
+    const P = [], N = [], C = [], M = [], I = [], seg = 48;
+    const vong = [[0, [242, 224, 192]], [1.8, [238, 218, 184]], [3.85, [230, 206, 171]], [4.22, [208, 168, 128]], [4.62, [215, 184, 146]], [5.4, [202, 198, 152]], [9.5, [176, 194, 154]], [22, [196, 208, 184]]];
+    const dinh = (x, y, z, m, ao = 1) => { P.push(x, y, z); N.push(0, 127, 0, 0); C.push(m[0], m[1], m[2], 255); M.push(ao * 255, 24, 0, 255); return P.length / 3 - 1; };
+    const tam = dinh(0, 0, 0, vong[0][1]), ds = [];
+    for (let r = 1; r < vong.length; r++) {
+      const [bk, m0] = vong[r], hang = [];
+      for (let i = 0; i < seg; i++) {
+        const a = i / seg * Math.PI * 2, s = 1 + (r <= 4 ? .025 * Math.sin(a * 12 + r * 2) : .018 * Math.cos(a * 7 + r));
+        const y = r === 3 ? .012 : r === 4 ? .008 : 0;
+        hang.push(dinh(Math.cos(a) * bk, y, Math.sin(a) * bk, m0.map(v => clamp(Math.round(v * s), 0, 255))));
+      }
+      ds.push(hang);
+    }
+    for (let i = 0; i < seg; i++) { const j = (i + 1) % seg; I.push(tam, ds[0][j], ds[0][i]); }
+    for (let r = 0; r < ds.length - 1; r++) for (let i = 0; i < seg; i++) { const j = (i + 1) % seg, a = ds[r][i], b = ds[r][j], c = ds[r + 1][i], d = ds[r + 1][j]; I.push(a, b, d, a, d, c); }
+    const g = new THREE.BufferGeometry(), at = (k, a, z, nm) => g.setAttribute(k, new THREE.BufferAttribute(a, z, nm));
+    at('position', new Float32Array(P), 3); at('normal', new Int8Array(N), 4, true); at('mauDat', new Uint8Array(C), 4, true); at('chat', new Uint8Array(M), 4, true); g.setIndex(new THREE.BufferAttribute(new Uint16Array(I), 1));
+    return g;
+  };
+  const mDat = matDat({ vai: .55, luc: .36 }), goc = mDat.onBeforeCompile;
+  mDat.onBeforeCompile = s => {
+    goc(s); Object.assign(s.uniforms, U);
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+uniform vec4 song[2];
+float nhayX(vec4 s, vec2 p) { float d = length(p - s.xy), t = s.z - d * .055; if (s.w <= 0. || t < 0. || t > .36) return 0.; return sin(t / .36 * 3.1416) * s.w * smoothstep(.5, 1.8, d) * exp(-d * .32); }`)
+      .replace('#include <begin_vertex>', `#include <begin_vertex>
+for (int i = 0; i < 2; i++) transformed.y += nhayX(song[i], position.xz) * .12;`);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nuniform float toiC;')
+      .replace('#include <opaque_fragment>', `float xaX = smoothstep(8., 21., length(vP0.xz)); outgoingLight = mix(outgoingLight, vec3(.84, .82, .74) * .72, xaX * .65); outgoingLight *= mix(vec3(1.), mix(vec3(.6, .62, .78), vec3(.22, .25, .4), smoothstep(3., 9., length(vP0.xz))), toiC);
+#include <opaque_fragment>`);
+  };
+  mDat.customProgramCacheKey = () => 'canhxem';
+  const gDat = taoDat(), san = new THREE.Mesh(gDat, mDat); san.receiveShadow = true; san.castShadow = false; san.frustumCulled = false; san.renderOrder = 1; san.matrixAutoUpdate = false; nhom.add(san);
+  const gTroi = new THREE.SphereGeometry(85, 24, 14, 0, Math.PI * 2, 0, Math.PI * .62), troi = new THREE.Mesh(gTroi, mTroi); troi.frustumCulled = false; troi.renderOrder = 5; troi.matrixAutoUpdate = false; nhom.add(troi);
+  bo.push(gDat, mDat, gTroi, mTroi); scene.add(nhom); let bao = 0;
+  return {
+    nhom, vat: [], den: { troi: ['#d8ebff', '#c29666', 1.38], nang: ['#ffeed0', 2.9], lung: ['#a9c8ff', .75], phoi: 1.08 },
+    capNhat(t, dt) { U.gioC.value = t; for (const s of U.song.value) if (s.w > 0) { s.z += dt; if (s.z > 1.1) s.w = 0; } },
+    datChat() {},
+    toi(k) { U.toiC.value = k < 0 ? 0 : k > 1 ? 1 : k; },
+    gach(x, z, luc = 1) { const s = U.song.value[bao = 1 - bao]; s.set(x, z, 0, luc); },
+    huy() { scene.remove(nhom); nhom.clear(); for (const b of bo) b.dispose(); },
+  };
+}
 // mỗi vùng một sân: SAN_VUNG[vùng](scene, { dem }) trả về { nhom, vat, den, capNhat(t, dt), datChat(k), toi(k), gach(x, z, luc), huy() }, xem SAN.md
-const SAN_VUNG = { da: dungCanh };
+const SAN_VUNG = { da: dungCanh, xem: dungCanhXem };

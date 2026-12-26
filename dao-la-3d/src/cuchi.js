@@ -5,11 +5,11 @@
 const CU = {
   ds: new Map(), ngoai: new Map(), chu: null, kc: 0, m: null, v: 0, t: 0, tChum: -1e9, sz: '', on: false, // ds: nhiều nhất hai ngón đang lái. ngoai: ngón chạm mà không lái (trên nút, ngón thứ ba, chuột phải)
   NGUONG: 10, DO: 190, TROI: .2, // NGUONG: px tay run vẫn là chạm. DO: kéo hết bề ngang màn thì xoay bao nhiêu độ. TROI: độ mỗi ms lúc thả, nhiều nhất trôi thêm cỡ 30 độ
-  px(e) { return pxNgang(...ptr(e)); }, // px của khung ngang, đã tính tự xoay màn
-  sanSang() { return typeof SAN !== 'undefined' && SAN.mo_ && !modals.length && !!scr.xoayDuoc && !(scr.soi >= 0) && !(P && P.giu); },
+  px(e) { const q = pxNgang(...ptr(e)); if (typeof SAN !== 'undefined' && SAN.xemThu && SAN.xemOff) return [q[0] - SAN.xemOff[0], q[1] - SAN.xemOff[1]]; return q; }, // px của khung ngang, đã tính tự xoay màn (và độ lệch khung xem thú nếu đang ở mục Thú)
+  sanSang() { return typeof SAN !== 'undefined' && SAN.mo_ && !SAN.dong_ && !modals.length && !!scr.xoayDuoc && !(scr.soi >= 0) && !(P && P.giu); },
   duoc(e) { if (!this.sanSang()) return false; if (P && P.id === e.pointerId && P.z && P.z.id !== 'san') return false; const z = zoneAt(...ptr(e)); return !!z && z.id === 'san'; },
   laCham() { return !(this.chu && this.chu.da); },
-  giu(v) { if (typeof SAN !== 'undefined' && SAN.mo_) SAN.cam.giu = v ? 1 : 0; if (v) khungBan(); },
+  giu(v) { if (typeof SAN !== 'undefined' && SAN.mo_) SAN.cam.giu = v ? 1 : 0; if (v) { khungBan(); if (typeof nudge === 'function') nudge(500); } },
   dung() { if (typeof SAN !== 'undefined' && SAN.mo_) SAN.cam.troi = 0; },
   do2() { const [a, b] = [...this.ds.values()]; this.kc = Math.max(24, Math.hypot(a.x - b.x, a.y - b.y)); this.m = [(a.x + b.x) / 2, (a.y + b.y) / 2]; },
   xuong(e) {
@@ -24,20 +24,21 @@ const CU = {
     if (!this.sanSang()) return this.buong(); // hộp thoại hay màn khác hiện ra giữa chừng
     if (this.ds.size === 2) { const k0 = this.kc, m0 = this.m; this.do2(); this.phong(this.kc / k0, ...m0, ...this.m); return; }
     const t = performance.now(), dt = clamp(t - this.t, 4, 60); if (!p.lai) { if (!p.da) return; p.lai = true; this.v = 0; this.t = t; this.giu(1); return; } // qua ngưỡng mới bắt đầu xoay, tính từ chỗ này nên không khựng
-    const g = -dx / SAN.w * this.DO; SAN.cam.xoay(g, dy / SAN.w * this.DO * .8); this.v = this.v * .6 + g / dt * .4; this.t = t;
+    const g = -dx / SAN.w * this.DO; SAN.cam.xoay(g, dy / SAN.w * this.DO * .8); this.v = this.v * .6 + g / dt * .4; this.t = t; if (typeof nudge === 'function') nudge(400);
   },
   // nhấc một trong hai ngón: ngón còn lại xoay tiếp từ đúng chỗ nó đang đứng. Nhấc nốt ngay sau đó thì không trôi, vì đó là buông tay chứ không phải vuốt
   len(e) {
     const p = this.ds.get(e.pointerId), t = performance.now(); this.ngoai.delete(e.pointerId); if (!p) return; this.ds.delete(e.pointerId); if (this.ds.size) { this.v = 0; this.t = this.tChum = t; return; }
-    this.giu(0); if (p.lai && e.type === 'pointerup' && t - this.t < 80 && t - this.tChum > 150 && this.sanSang() && !calm()) { const v = clamp(this.v * .8, -this.TROI, this.TROI); SAN.cam.troi = Math.abs(v) < .03 ? 0 : v; }
+    this.giu(0); if (p.lai && e.type === 'pointerup' && t - this.t < 80 && t - this.tChum > 150 && this.sanSang() && !calm()) { const v = clamp(this.v * .8, -this.TROI, this.TROI); SAN.cam.troi = Math.abs(v) < .03 ? 0 : v; if (typeof nudge === 'function') nudge(600); }
   },
-  // phóng k lần, điểm sân dưới (x, y) đi theo tới (x1, y1). Đang diễn kỹ năng thì máy quay ở chỗ khác, nên tính trên góc của người chơi rồi trả máy về
+  // phóng k lần, điểm sân dưới (x, y) đi theo tới (x1, y1). Đang diễn kỹ năng thì máy quay ở chỗ khác, nên tính trên góc của người chơi rồi trả máy về (riêng chế độ xem trước tay kéo/phóng thắng máy quay của chiêu)
   phong(k, x, y, x1 = x, y1 = y) {
-    const c = SAN.cam, a = c.toanCanh ? null : Object.assign({}, c.a); if (a) { Object.assign(c.a, c.goc0()); c.toanCanh = true; } c.dat(); const g = c.a.goc * RAD; let d = 0;
+    const c = SAN.cam; if (c.xem) c.layCam();
+    const a = c.toanCanh ? null : Object.assign({}, c.a); if (a) { Object.assign(c.a, c.goc0()); c.toanCanh = true; } c.dat(); const g = c.a.goc * RAD; let d = 0;
     for (; d < SAN.h * .7; d += SAN.h * .05) { const p = c.matSan(x, y + d); if (p && (c.a.x - p.x) * Math.sin(g) + (c.a.z - p.z) * Math.cos(g) < 6) break; } // ngón tay chỉ lên gần chân trời: điểm đó xa cả trăm bước, nhích một chút là sân văng đi, nên lấy điểm thấp hơn
-    c.phong(k, x, y + d, x1, y1 + d); c.kepNc(); if (a) { c.toanCanh = false; Object.assign(c.a, a); c.dat(); }
+    c.phong(k, x, y + d, x1, y1 + d); c.kepNc(); if (a) { c.toanCanh = false; Object.assign(c.a, a); c.dat(); } if (typeof nudge === 'function') nudge(400);
   },
-  lan(e) { if (!this.duoc(e)) return; if (e.preventDefault) e.preventDefault(); this.dung(); for (const p of this.ds.values()) p.da = true; const [x, y] = this.px(e), n = e.deltaY * (e.deltaMode ? 24 : e.ctrlKey ? 6 : 1); this.phong(Math.exp(-clamp(n, -240, 240) * .0016), x, y); khungBan(); }, // ctrlKey: chụm trên bàn di của máy tính
+  lan(e) { if (!this.duoc(e)) return; if (e.preventDefault) e.preventDefault(); this.dung(); for (const p of this.ds.values()) p.da = true; const [x, y] = this.px(e), n = e.deltaY * (e.deltaMode ? 24 : e.ctrlKey ? 6 : 1); this.phong(Math.exp(-clamp(n, -240, 240) * .0016), x, y); khungBan(); if (typeof nudge === 'function') nudge(400); }, // ctrlKey: chụm trên bàn di của máy tính
   bo(id) { const p = this.ds.get(id) || this.ngoai.get(id); if (p) p.da = true; this.ngoai.delete(id); if (!this.ds.delete(id)) return; this.v = 0; if (!this.ds.size) this.giu(0); }, // mất một ngón
   buong() { for (const l of [this.ds, this.ngoai]) { for (const p of l.values()) p.da = true; l.clear(); } this.v = 0; if (this.on) this.giu(0); }, // bỏ hết ngón đang giữ, ngón nào còn trên màn thì phải nhấc ra đặt lại
   nghe() {

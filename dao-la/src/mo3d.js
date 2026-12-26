@@ -130,14 +130,158 @@ const Thu3D = window.Thu3D = {
     }
     catch (e) { console.warn('thú 3D', e); this.hong++; this.tha(chu); return 0; }
   },
-  // chỗ chạm để xoay; chạm một cái thì gọi onTap (thả chiêu xem trước) hoặc quay về góc đầu
+  // chỗ chạm để xoay; không tự kéo góc về mặc định khi chạm (giữ nguyên góc người chơi, chạm đôi mới đặt lại)
   vungXoay(chu, x, y, w, h, onTap) {
     const s = this.S; if (!s || s.chu !== chu || !s.o) return; let px = 0, py = 0, pt = 0;
-    zone('xoay', x, y, w, h, () => { if (onTap) { onTap(); const a = s.yaw, b = s.cao; s.vx = 0; if (Math.abs(a) + Math.abs(b) > 25) tw(calm() ? 1 : 300, k => { s.yaw = a * (1 - k); s.cao = b * (1 - k); }, 'io'); return; } TG.keu(s.id, { v: .85 }); const a = s.yaw, b = s.cao; s.vx = 0; if (Math.abs(a) + Math.abs(b) > .5) tw(calm() ? 1 : 360, k => { s.yaw = a * (1 - k); s.cao = b * (1 - k); }, 'io'); }, { snd: 0, ten: onTap ? 'Thả chiêu ngẫu nhiên · Kéo xoay 3D' : '', drag: (viec, X, Y) => {
+    zone('xoay', x, y, w, h, () => {
+      if (now - (s.tapT || 0) < 300) { s.tapT = 0; const a = s.yaw, b = s.cao; s.vx = 0; if (Math.abs(a) + Math.abs(b) > .5) tw(calm() ? 1 : 360, k => { s.yaw = a * (1 - k); s.cao = b * (1 - k); }, 'io'); return; }
+      s.tapT = now; if (onTap) return onTap(); TG.keu(s.id, { v: .85 });
+    }, { snd: 0, ten: onTap ? 'Thả chiêu ngẫu nhiên · Kéo xoay 3D' : '', drag: (viec, X, Y) => {
       const S = this.S; if (!S || S.chu !== chu) return; if (viec === 'start') { S.keo = 1; S.vx = 0; } else if (viec === 'move') { const dx = X - px, dy = Y - py; S.yaw += dx * .75; S.cao = clamp(S.cao + dy * .35, -9, 47); S.vx = S.vx * .5 + dx * .75 / Math.max(8, now - pt || 8) * .5; this.biet = 1; } else { S.keo = 0; if (viec === 'cancel' || now - pt > 90 || calm()) S.vx = 0; else S.vx = clamp(S.vx, -.6, .6); } px = X; py = Y; pt = now; nudge(200); } });
   },
   // rời trang: trả mô hình và khung vẽ, giữ lại máy vẽ đã dịch sẵn
   tha(chu) { const s = this.S; if (!s || chu && s.chu !== chu) return; this.S = null; if (s.o) this.boCon(s.o); const R = this.R; if (R) { R.r.renderLists.dispose(); if (R.w > 4) { R.w = R.h = 4; R.r.setSize(4, 4, false); } } },
+};
+
+// ===== Xem trước kỹ năng 3D thật ở mục Thú: dùng đúng Tran3D.M.SAN (dienKN, DIEN, dienChung, Hieu), Battle tạm cô lập hoàn toàn với S =====
+const Xem3D = window.Xem3D = {
+  S: null, hong: 0,
+  duoc() { return Tran3D.duoc() && Thu3D.hong <= 1 && this.hong <= 1; },
+  M() { return Tran3D.M; },
+  san() { const M = this.M(); return M && M.SAN && M.SAN.mo_ && !M.SAN.dong_ && M.SAN.xemThu ? M.SAN : null; },
+  dangDien() { const N = this.san(); return !!(N && N.dangDien > 0); },
+  daChinh() { const N = this.san(); return !!(N && N.cam && N.cam.daChinh); },
+  laCham() { const M = this.M(); return !(M && M.CU && !M.CU.laCham()); },
+  cuoi() { return this.S ? this.S.cuoi : -1; },
+  gocDau() { const N = this.san(); if (N) { N.cam.gocDau(); nudge(500); } },
+  nutGoc(x, y, z) { const M = this.M(); if (M && M.nutGoc) M.nutGoc(x, y, z); },
+  // dựng Battle tạm hoàn toàn tách biệt với S, kinh nghiệm, nhật ký và bản lưu
+  dungTran(id, evo, lv, idx) {
+    const sp = SPECIES[id], petEl = sp.el, dumEl = Object.keys(EL).find(e => elMul(petEl, e) === 1) || 'co';
+    const kn = knOf(id, evo), k = idx != null ? kn[idx] : null, d = k ? KN[k] : null, nt = netK(id, evo);
+    const canBan = !!d && (d.to === 'a' || d.to === 'A' || !!d.hoiY || nt === 'cualo2');
+    const can3Dich = !!d && (d.to === 'E' || d.to === '2' || /^r\d/.test(d.to || '') || nt === 'vere' || nt === 'de2');
+    const lvEff = Math.max(lv || 1, idx != null ? (KN_MO[idx] || 1) : 1);
+    const team0 = canBan ? [{ id: 'rom', lv: lvEff, evo: 0 }, { id, lv: lvEff, evo }, { id: 'rom', lv: lvEff, evo: 0 }] : [{ id, lv: lvEff, evo }];
+    const team1 = can3Dich ? [{ id: 'rom', lv: lvEff, evo: 0 }, { id: 'rom', lv: lvEff, evo: 0 }, { id: 'rom', lv: lvEff, evo: 0 }] : [{ id: 'rom', lv: lvEff, evo: 0 }];
+    const b = new Battle([team0, team1], Math.random);
+    const caster = b.units.find(u => !u.side && u.i === 1) || b.units[0];
+    for (const u of b.units) {
+      if (u === caster) continue;
+      u.rom = u.side ? 1 : 2;
+      u.ten = u.side ? 'Hình nhân rơm' : 'Đồng đội rơm';
+      u.el = dumEl; u.el2 = null; u.nt = 'rom'; u.nk = {};
+      u.max = u.hp = Math.max(2400, caster.max * 4);
+      u.shield = 0; u.fx = {}; u.no = 0;
+    }
+    return { b, caster, k, d };
+  },
+  // nạp mã sân và lưới của con đang xem, rồi bày sân ở trạng thái đứng chờ (giữ nguyên góc nếu chỉ đổi nhánh cùng trang)
+  mo(chu, id, evo, lv) {
+    evo = +evo || 0; const k = id + (evo || ''), cu = this.S;
+    if (cu && cu.chu === chu && cu.k === k) { cu.lv = lv; return cu; }
+    const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, choChieu: null, doi: (cu ? cu.doi : 0) + 1 };
+    const T = Tran3D, tep = ['ma']; if (T.TEP['thu/' + k]) tep.push('thu/' + k);
+    const bat = async () => {
+      if (this.S !== s || scr !== chu) return;
+      const M = T.M; if (!M || !M.SAN || M.H3 && M.H3.chuan) return;
+      const N = M.SAN;
+      try {
+        if (!N.mo_) {
+          N.canh = null; N.cons = [];
+          const cv = M.H3.cv || M.taoSan(); N.cv = cv;
+          if (!N.mo(cv, 'xem', 0)) { this.hong = 9; return; }
+          if (S.opt.c3 === 'nhe') N.datChat('nhe');
+        } else {
+          N.moLai(); N.doiSan('xem', 0);
+        }
+        N.cv.style.display = 'none';
+        N.xemThu = 1; N.cam.xem = 1; N.cam.khoaNC = 0; N.cam.emVe = 0; N.ngoai = null;
+        N.canNo = u => u.nt === 'muc2' ? 75 : 100;
+        if (!cungChu) { N.cam.nc = { goc: 0, cao: 0, gan: 1, x: 0, z: 0 }; N.cam.toanCanh = true; N.cam.vua_ = {}; }
+        if (typeof TG !== 'undefined' && TG.noi3d) TG.noi3d(N);
+        M.CU.nghe(); M.canhCua();
+        const { b, caster } = this.dungTran(id, evo, lv, null);
+        if (!M.LUOI[k] && M.CAT) await M.CAT.chuan([caster]);
+        if (this.S !== s || scr !== chu || M.H3 && M.H3.chuan) return;
+        await N.vao(b.units, { ngay: true });
+        if (this.S !== s || scr !== chu) return;
+        s.san = 1; nudge(400);
+        if (s.choChieu != null) { const idx = s.choChieu; s.choChieu = null; this.chieu(chu, id, evo, lv, idx); }
+      } catch (e) { console.warn('xem 3D', k, e); this.hong++; }
+    };
+    if (tep.every(t => T.da.has(t))) bat(); else Promise.all(tep.map(t => T.tep(t))).then(bat, e => { console.warn('tải 3D xem', k, e); if (this.S === s) s.hong = 1; });
+    return s;
+  },
+  // thả đúng một kỹ năng (0..3, bỏ trống là ngẫu nhiên khác lần trước) qua Battle tạm -> SAN.vao -> SAN.dien
+  async chieu(chu, id, evo, lv, idx = null) {
+    evo = +evo || 0;
+    const s = this.mo(chu, id, evo, lv);
+    if (idx == null) { const ds = [0, 1, 2, 3].filter(j => j !== s.cuoi); idx = ds[(Math.random() * ds.length) | 0]; }
+    s.cuoi = idx;
+    if (!s.san) { s.choChieu = idx; return; }
+    const N = this.san(); if (!N) return;
+    const doi = ++s.doi;
+    try {
+      const { b, caster, k, d } = this.dungTran(id, evo, lv, idx);
+      if (!d) return;
+      try { if (typeof TG !== 'undefined' && TG.sanTran) TG.sanTran([caster]); } catch (e) {}
+      b.next(); b.take();
+      const allies = b.units.filter(u => !u.side && u !== caster), foes = b.units.filter(u => u.side);
+      b.q = [caster, ...foes, ...allies]; b.cuaU = caster; caster.no = 100; caster.cd = [0, 0, 0, 0];
+      if (d.hoi || d.hoiM || d.hoiY || caster.nt === 'cualo2') for (const u of [caster, ...allies]) u.hp = Math.round(u.max * .55);
+      if (d.sach || caster.nt === 'trau' && (d.hoi || d.khien)) for (const u of [caster, ...allies]) u.fx.cham = 2;
+      if (d.pha) for (const u of foes) u.shield = Math.round(caster.max * .45);
+      if (d.cuop) for (const u of foes) u.no = 50;
+      if (d.tan) for (const u of foes) u.fx.hang = 2;
+      if (d.neu) for (const u of foes) u.fx[d.neu[0]] = 2;
+      const tgt = d.to === 'a' ? (allies[0] || caster) : d.to === 'e' ? (foes.find(u => u.i === 1) || foes[0]) : b.targets(caster, k)[0];
+      b.play(idx, tgt);
+      const evs = b.take();
+      await N.vao(b.units);
+      if (this.S !== s || s.doi !== doi || !N.xemThu) return;
+      nudge(2600);
+      await N.dien(evs);
+      if (this.S !== s || s.doi !== doi || !N.xemThu) return;
+      if (b.units.length > 2) {
+        await new Promise(r => setTimeout(r, 260));
+        if (this.S !== s || s.doi !== doi || !N.xemThu || N.dangDien > 0) return;
+        const idle = this.dungTran(id, evo, lv, null);
+        await N.vao(idle.b.units, { ngay: true });
+      }
+      nudge(300);
+    } catch (e) { console.error('xem chiêu 3D', id, evo, idx, e); }
+  },
+  // vẽ sân 3D xem trước vào khung (x0, 0, L, H) trên canvas 2D CV. Trả về 1 nếu đã vẽ, 0 thì rơi về tĩnh/2D
+  ve(chu, id, evo, lv, dt, L, H, x0 = 0, topH = 48, botH = 72) {
+    if (!this.duoc()) return 0;
+    const M = this.M(); if (M && M.H3 && M.H3.chuan) return 0;
+    const s = this.mo(chu, id, evo, lv); if (!s || !s.san) return 0;
+    const N = this.san(); if (!N) return 0;
+    try {
+      const pxW = Math.max(8, Math.round(L * U)), pxH = Math.max(8, Math.round(H * U));
+      N.xemOff = [(x0 + OX) * U, OY * U];
+      N.dprMay = Math.min(window.devicePixelRatio || 1, 2);
+      if (Math.abs(pxW - N.w) >= 2 || Math.abs(pxH - N.h) >= 2) N.co(pxW, pxH);
+      N.che(Math.round(topH * U), Math.round(botH * U));
+      N.cv.style.display = 'none';
+      const dung = modals.length > 0;
+      if (!dung) N.buoc(Math.min(dt, 50));
+      N.ve();
+      G.drawImage(N.cv, x0, 0, L, H);
+      if (!dung && N.ban) nudge(140);
+      return 1;
+    } catch (e) { console.warn('vẽ xem 3D', e); this.hong++; this.tha(chu); return 0; }
+  },
+  // rời trang: trả hết bộ nhớ hình của sân xem trước, để vào trận ngay sau đó vẫn chạy mượt
+  tha(chu) {
+    const s = this.S; if (!s || chu && s.chu !== chu) return;
+    this.S = null; s.doi++;
+    const M = this.M(), N = M && M.SAN;
+    if (N && N.mo_ && N.xemThu && !(M.H3 && M.H3.chuan) && !(scr instanceof M.Fight3)) {
+      M.dongSan ? M.dongSan() : N.cat();
+    }
+  },
 };
 Object.assign(Tran3D.TEP, Thu3D.GOI);
 { let n = 0; const h = setInterval(() => { try { if (S && S.team && S.team.length === 3 && !document.hidden && (scr.name === 'thu' || !['title', 'boot', 'battle'].includes(scr.name) && ++n >= 6)) { clearInterval(h); Thu3D.truoc(); } } catch (e) { clearInterval(h); } }, 1000); }

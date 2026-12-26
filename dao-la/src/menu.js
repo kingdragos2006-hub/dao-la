@@ -164,7 +164,7 @@ function settings() {
     const d3 = Tran3D.coGL();
     cong(0, 'st2', 'nhanh', 'Đánh nhanh', 'Gần gấp đôi tốc độ diễn', S.opt.spd > 1, () => { S.opt.spd = S.opt.spd > 1 ? 1 : 1.9; commit(); });
     cong(1, 'st3', 'tu', 'Tự đánh', 'Đội tự chọn kỹ năng', S.opt.auto, () => { S.opt.auto = S.opt.auto ? 0 : 1; commit(); });
-    cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = 0; commit(); }, d3 ? 0 : Tran3D.chu());
+    cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = 0; commit(); }, d3 ? 0 : Tran3D.chu());
     cong(3, 'st4', 'so', 'Nhật ký có cách tính', 'Mỗi dòng nhật ký kèm phép tính', S.opt.ct !== 0, () => { S.opt.ct = S.opt.ct === 0 ? 1 : 0; commit(); });
     cong(4, 'st5', 'xoay', 'Tự nằm ngang', 'Khi máy không tự xoay', XOAYV, () => datXoay(!XOAYV));
     cong(5, 'st7', 'chu', 'Hiện tên cạnh hình', 'Bật thì nút nào cũng kèm chữ', S.opt.ten, () => { S.opt.ten = S.opt.ten ? 0 : 1; quenL = {}; commit(); });

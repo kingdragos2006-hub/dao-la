@@ -902,9 +902,25 @@ class Detail {
     this.name = 'detail'; this.id = id; this.t = 0; this.ve = ve || null;
     this.f = xem.f == null ? null : xem.f; this.lv = xem.lv || 0;
     this.tab = xem.tab || 0; this.an = xem.an ? 1 : 0; this.anK = this.an;
-    this.chieu = null; this.lastK = -1; this.im = TG.con === id && now - TG.conT < 15000; TG.con = id; TG.conT = now;
+    this.chieu = null; this.lastK = -1; this.xoayDuoc = 0; this.tapT = 0; this.tapTimer = 0; this.im = TG.con === id && now - TG.conT < 15000; TG.con = id; TG.conT = now;
   }
-  thuChieu(idx = null) { const D = this.dang(); this.chieu = chieuMoi(this.id, D.f, idx, this.lastK); if (this.chieu) this.lastK = this.chieu.i; }
+  thuChieu(idx = null) {
+    const D = this.dang();
+    if (typeof Xem3D !== 'undefined' && Xem3D.duoc()) {
+      this.chieu = null;
+      Xem3D.chieu(this, this.id, D.f, D.lv, idx);
+      this.lastK = Xem3D.cuoi();
+      return;
+    }
+    this.chieu = chieuMoi(this.id, D.f, idx, this.lastK); if (this.chieu) this.lastK = this.chieu.i;
+  }
+  chamSan() {
+    if (typeof Xem3D === 'undefined' || !Xem3D.laCham()) return;
+    if (now - this.tapT < 300) { clearTimeout(this.tapTimer); this.tapT = 0; Xem3D.gocDau(); return; }
+    this.tapT = now;
+    if (Xem3D.daChinh()) { clearTimeout(this.tapTimer); this.tapTimer = setTimeout(() => { if (scr === this) this.thuChieu(); }, 240); }
+    else this.thuChieu();
+  }
   doiAn(v) {
     const dich = v == null ? (this.an ? 0 : 1) : (v ? 1 : 0);
     if (dich === this.an) return;
@@ -932,29 +948,43 @@ class Detail {
     // ---- NỬA TRÁI (hoặc TOÀN MÀN khi ẩn bảng phải): SÂN KHẤU XEM THÚ ----
     const bacD = bacThe(id, f, lv), pfD = petFxOf(id, f), [dc0, dc1, dc2, dc3] = pfD.c, tt = now * .001;
     G.save(); G.beginPath(); G.rect(0, 0, stageW, H); G.clip();
-    const rgD = G.createRadialGradient(cx0, cy, 18, cx0, cy + 14, Math.max(stageW, H) * .76);
-    rgD.addColorStop(0, '#fffef4'); rgD.addColorStop(.4, bacD ? dc3 : E.l); rgD.addColorStop(.82, bacD ? dc1 : dc3); rgD.addColorStop(1, bacD ? dc0 : E.d);
-    G.fillStyle = rgD; G.fillRect(0, 0, stageW, H);
-    G.fillStyle = bacD ? dc2 : E.c; G.globalAlpha = .32;
-    for (let i = 0; i < 16; i++) {
-      const a = i * Math.PI / 8 + this.t * (calm() ? 0 : bacD ? .00024 : .00009), b = a + Math.PI / 16;
-      G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); G.lineTo(cx0 + Math.cos(b) * 1400, cy + Math.sin(b) * 1400); G.fill();
-    }
-    G.globalAlpha = 1;
-    if (bacD && !calm()) {
-      G.save(); G.translate(cx0, cy); G.rotate(-tt * .36 + pfD.ph); G.strokeStyle = dc3; G.globalAlpha = .56; G.lineWidth = 2.8; G.setLineDash([12, 8]);
-      G.beginPath(); G.arc(0, 0, as * .5, 0, 7); G.stroke(); G.setLineDash([]); G.restore();
-    }
-    G.fillStyle = bacD ? dc0 : E.c; G.globalAlpha = .68; G.beginPath(); G.ellipse(cx0, cy + as * .47, Math.min(stageW * .44, as * .72), as * .14, 0, 0, 7); G.fill(); G.globalAlpha = 1;
-    if (!co) { G.fillStyle = 'rgba(255,250,240,.36)'; G.fillRect(0, 0, stageW, H); }
-    this.con(id, f, dt, 0, stageW, cy, as, day, bacD);
-    if (bacD && !calm()) {
-      for (let i = 0; i < (bacD >= 2 ? 8 : 5); i++) {
-        const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + pfD.ph + i * 1.4));
-        if (nh > .2) { const g0 = i * 1.15 + pfD.ph + tt * .14; sao4(cx0 + Math.cos(g0) * Math.min(stageW * .38, as * .62), cy + Math.sin(g0) * as * .42, 6 + nh * 5, i % 2 ? dc3 : dc1, nh * .88, tt + i); }
+    this.song3 = typeof Xem3D !== 'undefined' ? Xem3D.ve(this, id, f, lv, dt, stageW, H, 0, 48, H - day) : 0;
+    this.xoayDuoc = this.song3 ? 1 : 0;
+    if (this.song3) {
+      this.chieu = null;
+      if (!co) { G.fillStyle = 'rgba(255,250,240,.22)'; G.fillRect(0, 0, stageW, H); }
+      if (chopS) veChop(dt, 0, 0, stageW, H);
+      zone('san', 0, 46, stageW, Math.max(44, day - 46), () => this.chamSan(), { snd: 0, drag: k => { if (k === 'end' && Xem3D.laCham()) this.chamSan(); } });
+      if (Xem3D.daChinh()) Xem3D.nutGoc(stageW - 42, 48, 30);
+      if (!Xem3D.dangDien()) {
+        const z = chuMin(12), t = 'Chạm thả chiêu · Kéo xoay · Chạm đôi về góc đầu', maxW = stageW - 20, w = Math.min(maxW, tw_(t, z) + 18), X = cx0 - w / 2, Y = day - z - 10;
+        if (w >= 70) { rr(X, Y, w, z + 7, z / 2 + 4, 'rgba(26,18,26,.62)'); tx(t, X + w / 2, Y + z / 2 + 3.5, z, '#fff6dd', { al: 'center', max: w - 10 }); }
       }
+    } else {
+      const rgD = G.createRadialGradient(cx0, cy, 18, cx0, cy + 14, Math.max(stageW, H) * .76);
+      rgD.addColorStop(0, '#fffef4'); rgD.addColorStop(.4, bacD ? dc3 : E.l); rgD.addColorStop(.82, bacD ? dc1 : dc3); rgD.addColorStop(1, bacD ? dc0 : E.d);
+      G.fillStyle = rgD; G.fillRect(0, 0, stageW, H);
+      G.fillStyle = bacD ? dc2 : E.c; G.globalAlpha = .32;
+      for (let i = 0; i < 16; i++) {
+        const a = i * Math.PI / 8 + this.t * (calm() ? 0 : bacD ? .00024 : .00009), b = a + Math.PI / 16;
+        G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); G.lineTo(cx0 + Math.cos(b) * 1400, cy + Math.sin(b) * 1400); G.fill();
+      }
+      G.globalAlpha = 1;
+      if (bacD && !calm()) {
+        G.save(); G.translate(cx0, cy); G.rotate(-tt * .36 + pfD.ph); G.strokeStyle = dc3; G.globalAlpha = .56; G.lineWidth = 2.8; G.setLineDash([12, 8]);
+        G.beginPath(); G.arc(0, 0, as * .5, 0, 7); G.stroke(); G.setLineDash([]); G.restore();
+      }
+      G.fillStyle = bacD ? dc0 : E.c; G.globalAlpha = .68; G.beginPath(); G.ellipse(cx0, cy + as * .47, Math.min(stageW * .44, as * .72), as * .14, 0, 0, 7); G.fill(); G.globalAlpha = 1;
+      if (!co) { G.fillStyle = 'rgba(255,250,240,.36)'; G.fillRect(0, 0, stageW, H); }
+      this.con(id, f, dt, 0, stageW, cy, as, day, bacD);
+      if (bacD && !calm()) {
+        for (let i = 0; i < (bacD >= 2 ? 8 : 5); i++) {
+          const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + pfD.ph + i * 1.4));
+          if (nh > .2) { const g0 = i * 1.15 + pfD.ph + tt * .14; sao4(cx0 + Math.cos(g0) * Math.min(stageW * .38, as * .62), cy + Math.sin(g0) * as * .42, 6 + nh * 5, i % 2 ? dc3 : dc1, nh * .88, tt + i); }
+        }
+      }
+      if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 4, stageW - 8, 46, day - 46);
     }
-    if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 4, stageW - 8, 46, day - 46);
     G.restore();
 
     // thanh trên sân khấu: nút lùi, bộ chọn 3 dạng tiến hoá, Quê, Hệ (chạm mới hiện khắc/kháng/vô hiệu) và nút Ẩn/Hiện bảng phải
@@ -1024,7 +1054,7 @@ class Detail {
         const kn = knOf(id, f), sz = Math.min(46, dockH - 12), kg = 6, randW = clamp(W * .15, 96, 132);
         const randX = dx0 + dw - 8 - randW, sk0X = randX - 8 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;
         kn.forEach((k, i) => {
-          const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i;
+          const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i || this.song3 && Xem3D.dangDien() && Xem3D.cuoi() === i;
           if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.2);
           oKN(X, skY, sz, k, sp.el);
           zone('pk' + i, X - 2, skY - 3, sz + 4, sz + 6, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
@@ -1078,33 +1108,26 @@ class Detail {
       G.restore();
     }
   }
-  // con thú: mô hình 3D sống (chạy đúng xương 3D theo kỹ năng!) hoặc hình 2D động; chạm vào thú là thả chiêu ngẫu nhiên
+  // con thú (chỉ dùng cho chế độ 2D khi tắt hoặc không mở được 3D, hoặc khi sân 3D đang tải xong)
   con(id, f, dt, Cx, Cw, cy, as, day, bacD = 0) {
     const cx0 = Cx + Cw / 2, co3 = Thu3D.o(), pf = petFxOf(id, f), dong = chieuDong(this.chieu, as);
-    if (co3) { G.fillStyle = 'rgba(32,20,24,.2)'; G.beginPath(); G.ellipse(cx0 + (dong ? dong.dx * .5 : 0), cy + as * .455, as * .34, as * .06, 0, 0, 7); G.fill(); }
-    this.song3 = Thu3D.song(this, id, f, dt, Cw, H, Cw / 2, cy, as, Cx, dong);
-    if (!this.song3) {
-      G.save();
-      if (dong) {
-        G.translate(cx0 + dong.dx, cy + dong.dy);
-        G.rotate(dong.rot || 0);
-        G.scale((dong.sc || 1) * (dong.sx || 1), (dong.sc || 1) * (dong.sy || 1));
-        drawArt(G, id, f, -as / 2, -as * .5, as, { px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
-      } else {
-        drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
-      }
-      G.restore();
-      zone('xemthu', Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
+    G.save();
+    if (dong) {
+      G.translate(cx0 + dong.dx, cy + dong.dy);
+      G.rotate(dong.rot || 0);
+      G.scale((dong.sc || 1) * (dong.sx || 1), (dong.sc || 1) * (dong.sy || 1));
+      drawArt(G, id, f, -as / 2, -as * .5, as, { px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
     } else {
-      if (!calm()) vePetFX(G, pf, now * .001, cx0 - as / 2 + (dong ? dong.dx : 0), cy - as * .5 + (dong ? dong.dy : 0), as, 1, 1 + bacD * .35);
-      Thu3D.vungXoay(this, Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu());
+      drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
     }
+    G.restore();
+    zone('xemthu', Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
     if (!this.chieu) {
-      const z = chuMin(12), t = this.song3 ? 'Chạm thả chiêu · Kéo xoay 3D' : 'Chạm vào thú để xem thả chiêu', maxW = Cw - 20, w = Math.min(maxW, tw_(t, z) + 18), X = cx0 - w / 2, Y = day - z - 10;
+      const z = chuMin(12), t = 'Chạm vào thú để xem thả chiêu', maxW = Cw - 20, w = Math.min(maxW, tw_(t, z) + 18), X = cx0 - w / 2, Y = day - z - 10;
       if (w >= 70) { rr(X, Y, w, z + 7, z / 2 + 4, 'rgba(26,18,26,.62)'); tx(t, X + w / 2, Y + z / 2 + 3.5, z, '#fff6dd', { al: 'center', max: w - 10 }); }
     }
   }
-  huy() { this.song3 = 0; Thu3D.tha(this); }
+  huy() { clearTimeout(this.tapTimer); this.song3 = 0; this.xoayDuoc = 0; if (typeof Xem3D !== 'undefined') Xem3D.tha(this); Thu3D.tha(this); }
   // con chưa có: chọn cấp để tính thử (gọn ngay trong thanh chân sân khấu)
   nacCap(lv, f, Cx, Cw, mot, y) {
     const m = capThu(), N = [...new Set([...LV_THU, m, mot ? EVO_LV - 1 : m])].sort((a, b) => a - b), duoi = N.filter(n => n < lv).pop(), tren = N.find(n => n > lv), dat = n => () => { this.lv = n; };
@@ -1391,10 +1414,25 @@ class XemThu {
     const sp = SPECIES[id], o = S.own[id];
     this.f = sp.mot ? 0 : xem.f != null ? xem.f : (o ? o.evo : 0);
     this.lv = xem.lv || (o ? o.lv : capThu());
-    this.chieu = null; this.lastK = -1; this.song3 = 0;
+    this.chieu = null; this.lastK = -1; this.song3 = 0; this.xoayDuoc = 0; this.tapT = 0; this.tapTimer = 0;
   }
-  thuChieu(idx = null) { this.chieu = chieuMoi(this.id, this.f, idx, this.lastK); if (this.chieu) this.lastK = this.chieu.i; }
-  huy() { this.song3 = 0; Thu3D.tha(this); }
+  thuChieu(idx = null) {
+    if (typeof Xem3D !== 'undefined' && Xem3D.duoc()) {
+      this.chieu = null;
+      Xem3D.chieu(this, this.id, this.f, this.lv, idx);
+      this.lastK = Xem3D.cuoi();
+      return;
+    }
+    this.chieu = chieuMoi(this.id, this.f, idx, this.lastK); if (this.chieu) this.lastK = this.chieu.i;
+  }
+  chamSan() {
+    if (typeof Xem3D === 'undefined' || !Xem3D.laCham()) return;
+    if (now - this.tapT < 300) { clearTimeout(this.tapTimer); this.tapT = 0; Xem3D.gocDau(); return; }
+    this.tapT = now;
+    if (Xem3D.daChinh()) { clearTimeout(this.tapTimer); this.tapTimer = setTimeout(() => { if (scr === this) this.thuChieu(); }, 240); }
+    else this.thuChieu();
+  }
+  huy() { clearTimeout(this.tapTimer); this.song3 = 0; this.xoayDuoc = 0; if (typeof Xem3D !== 'undefined') Xem3D.tha(this); Thu3D.tha(this); }
   draw(dt) {
     this.t += dt;
     const id = this.id, sp = SPECIES[id], E = EL[sp.el], o = S.own[id], co = !!o, f = sp.mot ? 0 : this.f, lv = co ? o.lv : this.lv;
@@ -1403,27 +1441,31 @@ class XemThu {
     const dockH = H < 330 ? 60 : 70, dockY = H - dockH - 8, stTop = 50, stH = dockY - stTop - 4;
     const cx0 = W / 2, cy = stTop + stH * .51, as = Math.min(W * .56, stH * .94, 420);
 
-    // sân khấu rộng tràn màn hình mang sắc riêng của hình thái
-    const rg = G.createRadialGradient(cx0, cy, 24, cx0, cy + 16, Math.max(W, H) * .74);
-    rg.addColorStop(0, '#fffef4'); rg.addColorStop(.38, bacD ? c3 : E.l); rg.addColorStop(.78, bacD ? c1 : c3); rg.addColorStop(1, bacD ? c0 : E.d);
-    G.fillStyle = rg; G.fillRect(0, 0, W, H);
-    G.fillStyle = bacD ? c2 : E.c; G.globalAlpha = .32;
-    for (let i = 0; i < 16; i++) {
-      const a = i * Math.PI / 8 + this.t * (calm() ? 0 : bacD ? .00024 : .00009), b = a + Math.PI / 16;
-      G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); G.lineTo(cx0 + Math.cos(b) * 1400, cy + Math.sin(b) * 1400); G.fill();
-    }
-    G.globalAlpha = 1;
-    if (bacD && !calm()) {
-      G.save(); G.translate(cx0, cy); G.rotate(-tt * .35 + pf.ph); G.strokeStyle = c3; G.globalAlpha = .56; G.lineWidth = 3; G.setLineDash([14, 9]);
-      G.beginPath(); G.arc(0, 0, as * .52, 0, 7); G.stroke(); G.setLineDash([]); G.restore();
-    }
-    G.fillStyle = bacD ? c0 : E.c; G.globalAlpha = .68; G.beginPath(); G.ellipse(cx0, cy + as * .47, as * .74, as * .14, 0, 0, 7); G.fill(); G.globalAlpha = 1;
+    // sân khấu 3D thật (dùng đúng SAN như trong trận) hoặc 2D fallback khi tắt / không mở được 3D
+    this.song3 = typeof Xem3D !== 'undefined' ? Xem3D.ve(this, id, f, lv, dt, W, H, 0, stTop, H - dockY + 4) : 0;
+    this.xoayDuoc = this.song3 ? 1 : 0;
+    if (this.song3) {
+      this.chieu = null;
+      if (chopS) veChop(dt, 0, 0, W, H);
+      zone('san', 0, stTop, W, Math.max(44, stH), () => this.chamSan(), { snd: 0, drag: k => { if (k === 'end' && Xem3D.laCham()) this.chamSan(); } });
+      if (Xem3D.daChinh()) Xem3D.nutGoc(W - 44, stTop + 6, 32);
+    } else {
+      const rg = G.createRadialGradient(cx0, cy, 24, cx0, cy + 16, Math.max(W, H) * .74);
+      rg.addColorStop(0, '#fffef4'); rg.addColorStop(.38, bacD ? c3 : E.l); rg.addColorStop(.78, bacD ? c1 : c3); rg.addColorStop(1, bacD ? c0 : E.d);
+      G.fillStyle = rg; G.fillRect(0, 0, W, H);
+      G.fillStyle = bacD ? c2 : E.c; G.globalAlpha = .32;
+      for (let i = 0; i < 16; i++) {
+        const a = i * Math.PI / 8 + this.t * (calm() ? 0 : bacD ? .00024 : .00009), b = a + Math.PI / 16;
+        G.beginPath(); G.moveTo(cx0, cy); G.lineTo(cx0 + Math.cos(a) * 1400, cy + Math.sin(a) * 1400); G.lineTo(cx0 + Math.cos(b) * 1400, cy + Math.sin(b) * 1400); G.fill();
+      }
+      G.globalAlpha = 1;
+      if (bacD && !calm()) {
+        G.save(); G.translate(cx0, cy); G.rotate(-tt * .35 + pf.ph); G.strokeStyle = c3; G.globalAlpha = .56; G.lineWidth = 3; G.setLineDash([14, 9]);
+        G.beginPath(); G.arc(0, 0, as * .52, 0, 7); G.stroke(); G.setLineDash([]); G.restore();
+      }
+      G.fillStyle = bacD ? c0 : E.c; G.globalAlpha = .68; G.beginPath(); G.ellipse(cx0, cy + as * .47, as * .74, as * .14, 0, 0, 7); G.fill(); G.globalAlpha = 1;
 
-    // con thú lớn (3D xương động theo kỹ năng hoặc 2D động riêng + chuyển động thả chiêu)
-    const dong = chieuDong(this.chieu, as), co3 = Thu3D.o();
-    if (co3) { G.fillStyle = 'rgba(32,20,24,.22)'; G.beginPath(); G.ellipse(cx0 + (dong ? dong.dx * .5 : 0), cy + as * .455, as * .34, as * .058, 0, 0, 7); G.fill(); }
-    this.song3 = Thu3D.song(this, id, f, dt, W, H, cx0, cy, as, 0, dong);
-    if (!this.song3) {
+      const dong = chieuDong(this.chieu, as), co3 = Thu3D.o();
       G.save();
       if (dong) {
         G.translate(cx0 + dong.dx, cy + dong.dy);
@@ -1433,17 +1475,14 @@ class XemThu {
       } else drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null });
       G.restore();
       zone('xemthu', 12, stTop, W - 24, Math.max(44, stH), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
-    } else {
-      if (!calm()) vePetFX(G, pf, tt, cx0 - as / 2 + (dong ? dong.dx : 0), cy - as * .5 + (dong ? dong.dy : 0), as, 1, 1 + bacD * .4);
-      Thu3D.vungXoay(this, 12, stTop, W - 24, Math.max(44, stH), () => this.thuChieu());
-    }
-    if (bacD && !calm()) {
-      for (let i = 0; i < (bacD >= 2 ? 9 : 6); i++) {
-        const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + pf.ph + i * 1.3));
-        if (nh > .2) { const g0 = i * 1.05 + pf.ph + tt * .14; sao4(cx0 + Math.cos(g0) * as * .64, cy + Math.sin(g0) * as * .42, 7 + nh * 6, i % 2 ? c3 : c1, nh * .9, tt + i); }
+      if (bacD && !calm()) {
+        for (let i = 0; i < (bacD >= 2 ? 9 : 6); i++) {
+          const nh = Math.max(0, Math.sin(tt * (2 + (i % 3) * .5) + pf.ph + i * 1.3));
+          if (nh > .2) { const g0 = i * 1.05 + pf.ph + tt * .14; sao4(cx0 + Math.cos(g0) * as * .64, cy + Math.sin(g0) * as * .42, 7 + nh * 6, i % 2 ? c3 : c1, nh * .9, tt + i); }
+        }
       }
+      if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 10, W - 20, stTop, stH);
     }
-    if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 10, W - 20, stTop, stH);
 
     // thanh trên: lùi, chuyển sang chi tiết, đổi dạng lúc nhỏ / 2 nhánh tiến hoá, Quê & Hệ (chạm Hệ mở Bảng khắc hệ)
     ibtn('bk', 10, 9, 32, 'la-chay', () => go(this.ve ? this.ve() : new Detail(id, null, { f, lv })));
@@ -1480,14 +1519,14 @@ class XemThu {
     const kn = knOf(id, f), sz = Math.min(50, dockH - 12), kg = 6, randW = clamp(W * .16, 104, 138);
     const randX = W - 18 - randW, sk0X = randX - 10 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;
     kn.forEach((k, i) => {
-      const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i;
+      const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i || this.song3 && Xem3D.dangDien() && Xem3D.cuoi() === i;
       if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.5);
       oKN(X, skY, sz, k, sp.el);
       zone('xsk' + i, X - 2, skY - 4, sz + 4, sz + 8, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
     });
     btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14.5, c: '#c98412' });
     const infoW = Math.max(80, sk0X - 28), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
-    const vai = f ? sp.vai[f - 1] : (this.song3 ? 'Chạm thú thả chiêu · Kéo xoay 3D' : 'Chạm vào thú để xem thả chiêu');
+    const vai = f ? sp.vai[f - 1] : (this.song3 ? 'Chạm thả chiêu · Kéo xoay · Chạm đôi về góc đầu' : 'Chạm vào thú để xem thả chiêu');
     tx(tenThu(id, f), 22, dockY + dockH * .34, 20, '#fffdf4', { f: 'd', max: infoW });
     tx(dangTen + ' · ' + vai, 22, dockY + dockH * .72, chuMin(12.2), '#ffe9a3', { f: 'b', max: infoW });
   }
