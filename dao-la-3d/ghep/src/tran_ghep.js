@@ -1,7 +1,7 @@
 // ===== Trận 3D trong game: vẫn là Fight của game (luật, quà, bảo vật, kết toán, tự đánh, nhật ký), chỉ thay phần nhìn và phần chạm =====
 SAN.rieng = 1;
 // H3: nhịp vẽ. ban: có gì đổi, vẽ lại lớp chữ. nong: còn bao nhiêu ms phải vẽ liền tay. ky: dấu trạng thái lần vẽ trước. lam: máy làm tươi bao lâu một lần. ve: đã vẽ lớp chữ mấy lần
-const H3 = { ban: 1, nong: 0, ky: '', kyX: '', sz: '', cu: 0, ds: [], lam: 16.7, le: 0, tich: 0, mt: 0, ve: 0, hong: 0, mat: 0, matN: 0, gac: 0, muc: 0, nghe: 0, cv: null };
+const H3 = { ban: 1, nong: 0, ky: '', kyX: '', sz: '', cu: 0, ds: [], lam: 16.7, le: 0, tich: 0, mt: 0, ct: 0, ve: 0, hong: 0, mat: 0, matN: 0, gac: 0, muc: 0, nghe: 0, cv: null };
 const khungBan = () => { H3.ban = 1; }, nghi0 = () => new Promise(r => setTimeout(r, 0)), pxNgang = (x, y) => [(x + OX) * U, (y + OY) * U], khoMinh = k => 'aAs'.includes(KN[k].to);
 const datGoc3 = () => { const q = DPR * U; if (ROT) G.setTransform(0, q, -q, 0, CV.width, 0); else G.setTransform(q, 0, 0, q, 0, 0); G.translate(OX, OY); };
 // tô phần ngoài khung an toàn (tai thỏ, góc bo), nơi sân 3D vẫn ló ra
@@ -89,7 +89,7 @@ class Fight3 extends Fight {
     const N = H3, d = t - N.cu; N.cu = t; if (!(d > 0) || d > 1000) { N.tich = N.le = 0; last = lastDraw = t; if (d > 1000) N.nong = 300; return; } if (d < 40) { N.ds.push(d); if (N.ds.length > 40) { N.ds.sort((a, b) => a - b); N.lam = N.ds[20]; N.ds = []; } }
     // màn 120 Hz thì vẽ cách nhịp, 60 hình một giây là đủ. Đứng chờ hay có bảng mở vẫn giữ 30 hình để cảnh phía sau sống
     N.tich += d; N.le++; const co = SAN.mo_ && !DOC, dien = co && SAN.ban, can = trans || N.nong > 0 || P || this.hien || this.ban || this.the; if (N.le < Math.max(1, Math.round((dien || can ? 16.6 : 33) / N.lam))) return; const dt = N.tich, b = Math.min(dt, 50); N.tich = N.le = 0; last = lastDraw = t;
-    try { if (this.phaiVe(b)) { N.ve++; const cu = drawToast; drawToast = toast3; try { step(b); } finally { drawToast = cu; } } else { now += b; this.t += b; stepAnims(b); if (toastS && (toastS.t += b) > 2400) toastS = null; } } catch (e) { fail(e); }
+    try { if (this.phaiVe(b)) { N.ve++; N.ct = 0; const cu = drawToast; drawToast = toast3; try { step(b); } finally { drawToast = cu; } } else { now += b; this.t += b; stepAnims(b); if (toastS && (toastS.t += b) > 2400) toastS = null; if ((N.ct += b) >= 33) { N.ct = 0; this.veRiengConDi(); } } } catch (e) { fail(e); }
     if (scr !== this) return dongSan(); if (!(this instanceof Fight3)) return; // vừa sang màn khác, hoặc vừa rơi về 2D
     // canh chừng như bản 2D: không chờ ai, không có gì chạy mà trận chưa xong thì là đứng
     if (this.dead || this.input || anims.length || modals.length || trans) this.im3 = 0; else if ((this.im3 += b) > (SAN.dangDien ? 12000 : 6000)) { this.im3 = -1e9; vuong(new Error('dung tran 3d')); }
@@ -100,6 +100,21 @@ class Fight3 extends Fight {
     const ky = [this.sel, this.soi, this.qs, this.tuiMo, this.mine ? 1 : 0, this.auto, S.opt.spd, this.bn, this.t - (this.bnT || -9e9) < 300, this.xn, this.tin, this.nk.mo, this.nk.ct, this.dauM, this.e3, this.dead, SAN.cam && SAN.cam.daChinh, SAN.nac, SAN.haMuc, modals.length, toastS ? toastS.s : '', h ? [h.e, h.a, h.x, h.y, h.z] : '', n ? n.k : '', this.the ? this.the.t : '', this.mc ? this.mc.y : '', this.nk.mo ? this.nk.sc.y + '.' + this.b.log.length : '', SZ, ch ? pressed + P.moved : ''].join('|'); if (ky !== N.ky) { N.ky = ky; N.nong = Math.max(N.nong, 40); ve = 1; } return !!ve;
   }
 
+  // vẽ lại riêng ô con đang tới lượt 30 lần/giây, không vẽ lại cả lớp chữ và không đụng tới nút kỹ năng hay hộp thoại
+  veRiengConDi() {
+    const b = this.b, X0 = this.x, u = X0 && X0.u;
+    if (!u || calm() || DOC || trans || modals.length || this.tuiMo || this.nk.mo || this.ban || this.the || (b.over && !SAN.dangDien)) return;
+    const e = 1 - this.e3; if (e >= .98) return;
+    const K = this.khungKy(), dy = e * (K.z + 50), rx = 8, ry = K.y - 2, rw = K.aw + 6, rh = K.z + 8;
+    G.save();
+    datGoc3();
+    G.globalAlpha = 1;
+    G.translate(0, dy);
+    G.beginPath(); G.rect(rx, ry, rw, rh); G.clip();
+    G.clearRect(rx, ry, rw, rh);
+    this.veConDi(K, u, u.side === 0, 1);
+    G.restore();
+  }
   // ---- vẽ lớp chữ ---- trong suốt, sân 3D nằm dưới
   draw(dt) {
     G.setTransform(1, 0, 0, 1, 0, 0); G.globalAlpha = 1; G.clearRect(0, 0, CV.width, CV.height); datGoc3(); this.t += dt; if (shk > .2) { SAN.cam.rung(shk * .016); shk = 0; }
@@ -127,7 +142,7 @@ class Fight3 extends Fight {
     const nhe = SAN.chat === 'nhe', ha = !nhe && SAN.nac > 0 && (SAN.haMuc || 0) > H3.muc, nhanh = S.opt.spd > 1;
     const x = this.xTd = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: vao('nk') }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: vao('ba') }, { id: 'bs', k: nhanh ? 'nhanh' : 'vua', ten: nhanh ? 'Nhanh' : 'Vừa', on: nhanh, fn: vao('bs') }, { id: 'ch', k: nhe ? 'nhehinh' : 'dep', ten: nhe ? 'Hình nhẹ' : 'Hình đẹp', so: ha ? '−' + SAN.nac : '', c: ha ? '#9a5426' : null, cau: ha ? 'Máy vừa tự hạ nét cho mượt, chạm để lên lại' : 'Chạm để đổi', fn: () => this.doiMuc() }], W - 8, 4, 28, W - w1 - 63 - 190) - 5;
     // thứ tự đi
-    const z = 25, xa = 49 + w1 + 14, all = [...X0.qv.map(u => [u, 0]), ['|'], ...X0.sau.map(u => [u, 1])]; let X = xa; for (let i = 0; i < all.length; i++) { const [u, nx] = all[i], w = u === '|' ? 11 : z + 4; if (X + w > x) break; if (u === '|') { rr(X + 1, 8, 4, 20, 2, 'rgba(255,255,255,.75)'); X += w; continue; } if (!nx && !i) rr(X - 3, 2.5, z + 6, z + 6, 10, GOLD, INK, 1.5); rr(X, 5.5, z, z, 7.5, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7, z - 3, z - 3, 6); G.clip(); if (nx) G.globalAlpha = .55; drawArt(G, u.id, u.evo, X + 1, 6.5, z - 2); G.restore(); X += w; } zone('td', xa - 4, -4, Math.max(30, X - xa), 42, vao('td'), { ten: 'Thứ tự đi', cau: 'Tốc cao đi trước. Sau vạch là vòng kế tiếp.', ic: 'toc' }); G.restore();
+    const z = 25, xa = 49 + w1 + 14, all = [...X0.qv.map(u => [u, 0]), ['|'], ...X0.sau.map(u => [u, 1])]; let X = xa; for (let i = 0; i < all.length; i++) { const [u, nx] = all[i], w = u === '|' ? 11 : z + 4; if (X + w > x) break; if (u === '|') { rr(X + 1, 8, 4, 20, 2, 'rgba(255,255,255,.75)'); X += w; continue; } if (!nx && !i) rr(X - 3, 2.5, z + 6, z + 6, 10, GOLD, INK, 1.5); rr(X, 5.5, z, z, 7.5, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7, z - 3, z - 3, 6); G.clip(); if (nx) G.globalAlpha = .55; drawArt(G, u.id, u.evo, X + 1, 6.5, z - 2, { anim: 0, noFx: 1 }); G.restore(); X += w; } zone('td', xa - 4, -4, Math.max(30, X - xa), 42, vao('td'), { ten: 'Thứ tự đi', cau: 'Tốc cao đi trước. Sau vạch là vòng kế tiếp.', ic: 'toc' }); G.restore();
   }
   // mức hình: chạm là đổi, đang bị máy hạ nét thì chạm để lên lại. Nhớ cho các trận sau
   doiMuc() { const ha = SAN.chat !== 'nhe' && SAN.nac > 0; SAN.datChat(ha || SAN.chat === 'nhe' ? 'dep' : 'nhe'); H3.muc = SAN.haMuc || 0; S.opt.c3 = SAN.chat; commit(); H3.ban = 1; }

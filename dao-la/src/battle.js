@@ -204,9 +204,9 @@ class Fight {
     const w1 = 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); bh(LOIH.vong(this.tran), 48, 29.5, 12.5, n >= HOT_ROUND ? '#ffb36b' : '#dcebec', { f: 'b', max: w1 }); if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this));
     const x = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: S.opt.spd > 1 ? 'nhanh' : 'vua', ten: S.opt.spd > 1 ? 'Nhanh' : 'Vừa', on: S.opt.spd > 1, fn: () => NOI.tocDo() }], W - 8, 5, 30, W - 206 - 240) - 6;
     // thứ tự đi
-    const z = 28, x0 = 206, room = x - x0 - 4, all = LOI.thuTu(b, this.qv); let X = x0; all.forEach(([u, nx], i) => { const w = u === '|' ? 12 : z + 4; if (X + w > x0 + room) return; if (u === '|') { rr(X + 1, 9, 4, 22, 2, 'rgba(255,255,255,.7)'); X += w; return; } if (!nx && !i) rr(X - 2.5, 3.5, z + 5, z + 5, 10, GOLD); rr(X, 6, z, z, 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7.5, z - 3, z - 3, 6); G.clip(); if (nx) G.globalAlpha = .6; drawArt(G, u.id, u.evo, X + 1, 7, z - 2); G.restore(); X += w; }); zone('td', x0 - 4, 0, Math.max(30, X - x0), 40, () => toast('Thứ tự đi: Tốc cao đi trước. Sau vạch là vòng kế tiếp.'), { ten: 'Thứ tự đi', cau: 'Tốc cao đi trước. Sau vạch là vòng kế tiếp.', ic: 'toc' });
+    const z = 28, x0 = 206, room = x - x0 - 4, all = LOI.thuTu(b, this.qv); let X = x0; all.forEach(([u, nx], i) => { const w = u === '|' ? 12 : z + 4; if (X + w > x0 + room) return; if (u === '|') { rr(X + 1, 9, 4, 22, 2, 'rgba(255,255,255,.7)'); X += w; return; } if (!nx && !i) rr(X - 2.5, 3.5, z + 5, z + 5, 10, GOLD); rr(X, 6, z, z, 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7.5, z - 3, z - 3, 6); G.clip(); if (nx) G.globalAlpha = .6; drawArt(G, u.id, u.evo, X + 1, 7, z - 2, { anim: 0, noFx: 1 }); G.restore(); X += w; }); zone('td', x0 - 4, 0, Math.max(30, X - x0), 40, () => toast('Thứ tự đi: Tốc cao đi trước. Sau vạch là vòng kế tiếp.'), { ten: 'Thứ tự đi', cau: 'Tốc cao đi trước. Sau vạch là vòng kế tiếp.', ic: 'toc' });
   }
-  veConDi(K, u, own) {
+  veConDi(K, u, own, chiVe = 0) {
     const aw = K.aw, h = K.z, ax = 10, ay = K.y;
     rr(ax + 2, ay + 4, aw, h, 12, 'rgba(10,20,26,.45)');
     rr(ax, ay, aw, h, 12, own ? '#2b5560' : '#6b2f2a', INK, 2.8);
@@ -216,7 +216,7 @@ class Fight {
     G.fillStyle = own ? '#2b5560' : '#6b2f2a'; G.fillRect(ax, ay + h - 18, aw, 19); G.restore();
     rr(ax, ay, aw, h, 12, null, own ? GOLD : '#ff9a6b', 2.8);
     tx(u.ten, ax + aw / 2, ay + h - 10, chuMin(12), '#fff', { al: 'center', max: aw - 6 });
-    zone('au', ax - 4, ay - 4, aw + 8, h + 10, () => openUnit(this, u), { snd: 0 });
+    if (!chiVe) zone('au', ax - 4, ay - 4, aw + 8, h + 10, () => openUnit(this, u), { snd: 0 });
   }
   keoSoi(g, u, mx, my) {
     const K = this.khungKy(); if (my < K.y - 26 || my > H + 12) return;
