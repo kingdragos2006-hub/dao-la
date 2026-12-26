@@ -20,7 +20,7 @@ function resize() {
   const w = (ROT ? h0 : w0) - l - r, h = (ROT ? w0 : h0) - t - b; U = DOC ? Math.min(w / 390, h / 640) : Math.min(h / 330, w / 760, Math.max(1, Math.min(h / 520, w / 860)));
   W = w / U; H = h / U; OX = l / U; OY = t / U;
   DPR = Math.min(window.devicePixelRatio || 1, 3, Math.sqrt(5.2e6 / (w0 * h0)));
-  if (typeof NEN !== 'undefined') NEN.s = null; CV.width = Math.round(w0 * DPR); CV.height = Math.round(h0 * DPR); CV.style.width = w0 + 'px'; CV.style.height = h0 + 'px';
+  CV.width = Math.round(w0 * DPR); CV.height = Math.round(h0 * DPR); CV.style.width = w0 + 'px'; CV.style.height = h0 + 'px';
   artCache.clear(); if (typeof Thu3D !== 'undefined') Thu3D.bo(); icoCache.clear(); scCache.clear(); baseCache.clear(); nudge();
 }
 // đặt khung vẽ cho một hình: tô kín viền rồi dời gốc vào trong vùng an toàn
@@ -182,7 +182,7 @@ function onLost(e) { const p = P; if (p && p.id === e.pointerId) setTimeout(() =
 function onDown(e) {
   if (P) { if (e.isPrimary === false) { const z = zoneAt(...ptr(e)); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const [x, y] = ptr(e); const z = zoneAt(x, y);
   P = { id: e.pointerId, x, y, x0: x, y0: y, z, moved: false, sc: scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0), t: now };
-  { const p = P, ms = z && z.giuMs ? z.giuMs : 340; if (!(z && z.cham)) setTimeout(() => giuTay(p), ms); } pressed = z ? z.id : null; if (pressed !== 'fab' && pressed !== 'fabx') NEN.s = null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
+  { const p = P, ms = z && z.giuMs ? z.giuMs : 340; if (!(z && z.cham)) setTimeout(() => giuTay(p), ms); } pressed = z ? z.id : null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
   if (z && z.cham) try { z.cham(x, y); } catch (err) { vuong(err); }
   if (e.cancelable && e.preventDefault) e.preventDefault();
 }

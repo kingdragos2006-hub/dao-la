@@ -10,20 +10,24 @@ class Fight {
   }
   // chạy trận, lỡ có lỗi thì báo ra chứ không đứng im
   async run() { NOI.vao(this.tran); try { await this.chay(); } catch (e) { if (!this.dead) vuong(e); } }
+  // tạm chờ khi có bảng thông tin mở giữa trận: cảnh vẫn sống, lượt đánh không tự trôi
+  async choBang() { while (modals.length && !this.dead) await wait(60); }
   async chay() {
     TS = S.opt.spd; const b = this.b;
     await Promise.all(b.units.map((u, k) => wait(60 + (u.side ? u.i : 2 - u.i) * 90).then(() => tw(420, e => { this.v.get(u).dx = (1 - e) * (u.side ? 260 : -260); }, 'back'))));
     await this.banner(this.tran.ten, this.tran.mo, this.tran.moMs);
     if (this.dead) return; await this.baoBo(); if (this.dead) return;
     for (;;) {
+      await this.choBang(); if (this.dead) return;
       const u = b.next(); this.bao(); await this.play(b.take()); if (this.dead) return; if (!u) break;
       const mine = u.side === 0; if (mine) say(`Lượt của ${u.ten}`);
       // chờ người chơi; dùng quà thì chưa hết lượt, diễn xong lại chờ tiếp
-      if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
-      else { await wait(mine ? 380 : 320); if (this.dead) return; if (mine) { await this.tuAn(); if (this.dead) return; if (b.over) continue; } NOI.may(this.tran); }
+      if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); await this.choBang(); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
+      else { await wait(mine ? 380 : 320); await this.choBang(); if (this.dead) return; if (mine) { await this.tuAn(); await this.choBang(); if (this.dead) return; if (b.over) continue; } NOI.may(this.tran); }
       this.sel = -1; this.soi = -1; if (this.dead) return; this.bao(); await this.play(b.take()); if (this.dead) return; await wait(150);
     }
-    this.ket = this.b.over; await wait(520); if (!this.dead) this.finish();
+    await this.choBang(); if (this.dead) return;
+    this.ket = this.b.over; await wait(520); await this.choBang(); if (!this.dead) this.finish();
   }
   finish() { this.dead = true; NOI.xong(this.tran); }
   quit() { this.dead = true; const r = this.input; this.input = null; if (r) r(); NOI.bo(this.tran); }
@@ -49,6 +53,7 @@ class Fight {
   async banner(a, s, d = 800) { this.ban = { a, s, k: 0 }; await tw(200, e => { if (this.ban) this.ban.k = e; }, 'back'); await wait(d); await tw(150, e => { if (this.ban) this.ban.k = 1 - e; }); this.ban = null; }
   async play(evs) {
     for (let i = 0; i < evs.length; i++) {
+      if (modals.length) await this.choBang();
       const e = evs[i]; if (this.dead) return; if (TG.NGAY[e.t]) TG.kien(e); const E = u => this.v.get(u), c = LOI.kien(e, this.b);
       if (e.t === 'round' || e.t === 'turn' || e.t === 'skip' || e.t === 'card') this.htk = null;
       if (e.t === 'round') { this.dong(); this.multi = true; if (e.n > 1) await wait(180); if (c) await this.banner(c.s, c.mo, c.life); }

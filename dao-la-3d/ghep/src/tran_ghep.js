@@ -87,8 +87,8 @@ class Fight3 extends Fight {
   // ---- nhịp ---- game.js gọi mỗi khung hình thay cho vòng của nó
   nhip3d(t) {
     const N = H3, d = t - N.cu; N.cu = t; if (!(d > 0) || d > 1000) { N.tich = N.le = 0; last = lastDraw = t; if (d > 1000) N.nong = 300; return; } if (d < 40) { N.ds.push(d); if (N.ds.length > 40) { N.ds.sort((a, b) => a - b); N.lam = N.ds[20]; N.ds = []; } }
-    // màn 120 Hz thì vẽ cách nhịp, 60 hình một giây là đủ. Đứng chờ thì 30, đang đọc một tờ giấy thì 15 cho mát máy
-    N.tich += d; N.le++; const co = SAN.mo_ && !DOC, dien = co && SAN.ban, can = trans || N.nong > 0 || P || this.hien || this.ban || this.the; if (N.le < Math.max(1, Math.round((dien || can ? 16.6 : modals.length && !SAN.dangDien ? 66 : 33) / N.lam))) return; const dt = N.tich, b = Math.min(dt, 50); N.tich = N.le = 0; last = lastDraw = t;
+    // màn 120 Hz thì vẽ cách nhịp, 60 hình một giây là đủ. Đứng chờ hay có bảng mở vẫn giữ 30 hình để cảnh phía sau sống
+    N.tich += d; N.le++; const co = SAN.mo_ && !DOC, dien = co && SAN.ban, can = trans || N.nong > 0 || P || this.hien || this.ban || this.the; if (N.le < Math.max(1, Math.round((dien || can ? 16.6 : 33) / N.lam))) return; const dt = N.tich, b = Math.min(dt, 50); N.tich = N.le = 0; last = lastDraw = t;
     try { if (this.phaiVe(b)) { N.ve++; const cu = drawToast; drawToast = toast3; try { step(b); } finally { drawToast = cu; } } else { now += b; this.t += b; stepAnims(b); if (toastS && (toastS.t += b) > 2400) toastS = null; } } catch (e) { fail(e); }
     if (scr !== this) return dongSan(); if (!(this instanceof Fight3)) return; // vừa sang màn khác, hoặc vừa rơi về 2D
     // canh chừng như bản 2D: không chờ ai, không có gì chạy mà trận chưa xong thì là đứng
@@ -96,7 +96,7 @@ class Fight3 extends Fight {
     if (!co) return; if (N.sz !== SZ) datCo3D(); SAN.ghiKhung(dt, dien && !trans && !modals.length); try { this.theo3(); SAN.buoc(b); SAN.ve(); N.hong = 0; } catch (e) { console.error(e); if (++N.hong > 3) mat3D('3D gặp lỗi, trận này đánh tiếp bằng 2D'); }
   }
   phaiVe(dt) {
-    const N = H3, h = this.hien, n = this.ban, ch = P && P.z && P.z.id !== 'san'; let ve = trans || BONG || chopS || N.ban || N.nong > 0 || parts.length || floats.length || shk > .2; if (toastS && (toastS.t < 180 || toastS.t > 2180)) ve = 1; if (N.nong > 0) N.nong -= dt; if (trans) N.nong = Math.max(N.nong, 60); N.ban = 0; if (DOC || modals.length) { if ((N.mt += dt) > (DOC ? 30 : 140)) { N.mt = 0; ve = 1; } }
+    const N = H3, h = this.hien, n = this.ban, ch = P && P.z && P.z.id !== 'san'; let ve = trans || BONG || chopS || N.ban || N.nong > 0 || parts.length || floats.length || shk > .2; if (toastS && (toastS.t < 180 || toastS.t > 2180)) ve = 1; if (N.nong > 0) N.nong -= dt; if (trans) N.nong = Math.max(N.nong, 60); N.ban = 0; if (DOC || modals.length) { if ((N.mt += dt) > 33) { N.mt = 0; ve = 1; } }
     const ky = [this.sel, this.soi, this.qs, this.tuiMo, this.mine ? 1 : 0, this.auto, S.opt.spd, this.bn, this.t - (this.bnT || -9e9) < 300, this.xn, this.tin, this.nk.mo, this.nk.ct, this.dauM, this.e3, this.dead, SAN.cam && SAN.cam.daChinh, SAN.nac, SAN.haMuc, modals.length, toastS ? toastS.s : '', h ? [h.e, h.a, h.x, h.y, h.z] : '', n ? n.k : '', this.the ? this.the.t : '', this.mc ? this.mc.y : '', this.nk.mo ? this.nk.sc.y + '.' + this.b.log.length : '', SZ, ch ? pressed + P.moved : ''].join('|'); if (ky !== N.ky) { N.ky = ky; N.nong = Math.max(N.nong, 40); ve = 1; } return !!ve;
   }
 

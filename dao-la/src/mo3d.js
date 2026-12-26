@@ -109,9 +109,16 @@ const Thu3D = window.Thu3D = {
       c.un.chop.value = p3.loe || 0;
     }
   },
+  /* chỉ ngừng thú 3D khi bảng đang mở che kín hoàn toàn khung thú */
+  cheKin(x0, y0, w0, h0) {
+    if (!modals.length) return false;
+    const m = modals[modals.length - 1], b = m && m.box;
+    if (!b || (m.k != null && m.k < .99)) return false;
+    return b.x <= x0 + 1 && b.y <= y0 + 1 && b.x + b.w >= x0 + w0 - 1 && b.y + b.h >= y0 + h0 - 1;
+  },
   /* vẽ mô hình sống vào khung rộng L cao H đặt ở mép trái x0 của trang chu; ô vuông của con thú có tâm (cx, cy) trong khung, cạnh as. dong: tư thế 3D + độ dịch chuyển khi thả chiêu xem trước. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
   song(chu, id, evo, dt, L, H, cx, cy, as, x0 = 0, dong = null) {
-    if (!this.o() || this.hong > 1) return 0; const s = this.goi(chu, id, evo), o = s.o; if (!o) return 0; const dung = modals.length > 0, q = Math.min(RS(), 2.2, Math.sqrt(1.1e6 / (L * H)));
+    if (!this.o() || this.hong > 1) return 0; const s = this.goi(chu, id, evo), o = s.o; if (!o) return 0; const dung = this.cheKin(x0, 0, L, H), q = Math.min(RS(), 2.2, Math.sqrt(1.1e6 / (L * H)));
     if (!s.keo && s.vx) { s.yaw += s.vx * dt; s.vx *= Math.pow(.93, dt / 16); if (Math.abs(s.vx) < .01) s.vx = 0; nudge(60); } if (s.yaw > 180) s.yaw -= 360; else if (s.yaw < -180) s.yaw += 360;
     try {
       const p3 = dong && dong.p3 && !calm() ? dong.p3 : null;
@@ -265,7 +272,7 @@ const Xem3D = window.Xem3D = {
       if (Math.abs(pxW - N.w) >= 2 || Math.abs(pxH - N.h) >= 2) N.co(pxW, pxH);
       N.che(Math.round(topH * U), Math.round(botH * U));
       N.cv.style.display = 'none';
-      const dung = modals.length > 0;
+      const dung = Thu3D.cheKin(x0, 0, L, H);
       if (!dung) N.buoc(Math.min(dt, 50));
       N.ve();
       G.drawImage(N.cv, x0, 0, L, H);

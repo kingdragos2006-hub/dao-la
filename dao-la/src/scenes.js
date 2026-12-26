@@ -147,4 +147,48 @@ function sceneOf(kind, w, h) {
   c = mkCanvas(Math.ceil(w * q), Math.ceil(h * q)); const g = c.getContext('2d'); g.scale(q, q); if (kind.endsWith('_d')) canhDem(g, kind.slice(0, -2), w, h); else SCENE[kind](g, w, h);
   if (scCache.size > 5) scCache.delete(scCache.keys().next().value); scCache.set(k, c); return c;
 }
-const drawScene = (g, kind, x, y, w, h) => g.drawImage(sceneOf(kind, w, h), x, y, w, h);
+// lớp chuyển động nhẹ của phong cảnh (tuyết rơi, đom đóm, gợn nước, tàn lửa) chạy liên tục theo đồng hồ now
+function veKhongKhi(g, kind, x, y, w, h) {
+  const t = now * .001, dem = kind.endsWith('_d'), sam = kind.startsWith('sam'), nom = kind.startsWith('nom'), suong = kind.startsWith('suong');
+  g.save();
+  // gợn nước nhẹ ở Vịnh Nồm và ao Bãi Sương
+  if (nom || suong) {
+    g.strokeStyle = dem ? 'rgba(206,232,255,.26)' : 'rgba(255,252,235,.42)';
+    g.lineWidth = 2; g.lineCap = 'round';
+    const nW = nom ? 7 : 4;
+    for (let i = 0; i < nW; i++) {
+      const py = y + h * (nom ? .58 + (i * .055) : .69 + (i * .018));
+      const px = x + ((w * (.12 + i * .17) + Math.sin(t * .9 + i * 1.9) * 18) % w);
+      const len = (nom ? 24 : 18) + (i % 3) * 8;
+      g.beginPath(); g.moveTo(px, py); g.lineTo(px + len, py); g.stroke();
+    }
+  }
+  // tuyết rơi / tàn lửa / đom đóm nhẹ khắp khung nền
+  const nP = 18;
+  for (let i = 0; i < nP; i++) {
+    const s1 = (i * 0.6180339) % 1, s2 = (i * 0.381966 + 0.17) % 1;
+    if (sam && i % 3 === 0) {
+      const py = y + h - ((s2 * h + t * (22 + (i % 4) * 7)) % (h + 16)) + 8;
+      const px = x + ((s1 * w + Math.sin(t * 1.6 + i * 2.1) * 20) % w + w) % w;
+      const r = 1.8 + (i % 3) * .8;
+      g.globalAlpha = .48 + .35 * Math.sin(t * 4 + i);
+      g.fillStyle = i % 2 ? '#ffae42' : '#ffe58a';
+      g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+    } else if (dem && i % 2 === 0) {
+      const px = x + ((s1 * w + Math.sin(t * .7 + i * 1.7) * 28) % w + w) % w;
+      const py = y + h * (.25 + .68 * s2) + Math.cos(t * .9 + i * 2.3) * 14;
+      const a = .28 + .52 * (.5 + .5 * Math.sin(t * 2.4 + i * 1.9));
+      g.globalAlpha = a * .35; g.fillStyle = '#e8ffa6'; g.beginPath(); g.arc(px, py, 5.5, 0, 7); g.fill();
+      g.globalAlpha = a; g.fillStyle = '#f6ffcf'; g.beginPath(); g.arc(px, py, 2.1, 0, 7); g.fill();
+    } else {
+      const py = y + ((s2 * h + t * (18 + (i % 5) * 6)) % (h + 16)) - 8;
+      const px = x + ((s1 * w + Math.sin(t * .85 + i * 1.4) * 18 + t * (6 - (i % 3) * 4)) % w + w) % w;
+      const r = 2 + (i % 3) * .9;
+      g.globalAlpha = dem ? .52 : .68;
+      g.fillStyle = i % 5 === 0 ? '#ffd8e4' : '#ffffff';
+      g.beginPath(); g.arc(px, py, r, 0, 7); g.fill();
+    }
+  }
+  g.restore();
+}
+const drawScene = (g, kind, x, y, w, h) => { g.drawImage(sceneOf(kind, w, h), x, y, w, h); if (!calm() && g === G) veKhongKhi(g, kind, x, y, w, h); };
