@@ -334,48 +334,117 @@ function veKhungVat(x, y, w, h, bac, cChinh, o = {}, veRuot = null) {
     }
   }
 
-  // dải ánh bóng shiny quét chéo + hạt sáng bay bên trong
+  // dải ánh bóng shiny quét chéo + hiệu ứng động RIÊNG theo từng bộ đồ (Lửa Rơm, Gốm Cổ, Gió Bấc, Lụa Vân, Sương Muối, Đồng Đen)
+  const bo = o.bo || '';
   const veBong = () => {
     if (em) return;
     G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, h - 4, Math.max(2, r - 2)); G.clip();
-    const chu = b >= 4 ? 2.3 : b === 3 ? 2.8 : b === 2 ? 3.6 : 4.8;
+    // hiệu ứng riêng từng bộ trang bị ngay bên trong khung (đậm dần theo bậc & cấp rèn)
+    if (bo) {
+      const kBo = (o.chu ? .65 : 1) * (.55 + b * .15);
+      if (bo === 'rom') {
+        // Lửa Rơm: ánh lửa ấm nhấp nhô từ đáy + tàn lửa hồng bay lên
+        const fg = G.createLinearGradient(0, y + h, 0, y + h * .45);
+        fg.addColorStop(0, 'rgba(238,90,36,' + (.34 * kBo) + ')'); fg.addColorStop(1, 'rgba(251,209,92,0)');
+        G.fillStyle = fg; G.fillRect(x, y + h * .45, w, h * .55);
+        for (let i = 0; i < 3 + b; i++) {
+          const pr = (t * (.62 + (i % 3) * .16) + ph + i * .27) % 1;
+          const px = x + w * (.14 + ((i * 29 + 13) % 72) / 100) + Math.sin(t * 4.5 + i * 2) * 3.5;
+          const py = y + h * (.94 - pr * .86);
+          G.globalAlpha = Math.sin(pr * Math.PI) * .92 * kBo;
+          G.fillStyle = i % 2 ? '#fbd15c' : '#ee5224';
+          G.beginPath(); G.arc(px, py, (1.8 + b * .35) * (1 - pr * .4), 0, 7); G.fill();
+        }
+      } else if (bo === 'gom') {
+        // Gốm Cổ: ánh men ngọc lam xoay nhẹ + đốm ánh vàng đất nung
+        G.save(); G.translate(cx, cy); G.rotate(t * .5 + ph);
+        G.strokeStyle = '#7fb8a4'; G.lineWidth = 2; G.globalAlpha = .42 * kBo;
+        G.beginPath(); G.arc(0, 0, minS * .35, 0, 2.3); G.stroke();
+        G.strokeStyle = '#e8b654'; G.beginPath(); G.arc(0, 0, minS * .42, 3.1, 5.1); G.stroke();
+        G.restore();
+      } else if (bo === 'bac') {
+        // Gió Bấc: dải gió ngọc lam lướt ngang mềm mại + lông tơ bay
+        G.lineCap = 'round';
+        for (let i = 0; i < 2 + (b >= 3 ? 1 : 0); i++) {
+          const pr = (t * (.75 + i * .18) + ph + i * .4) % 1;
+          const sx = x - w * .3 + w * 1.6 * pr, yy = y + h * (.26 + i * .26) + Math.sin(t * 4 + i * 2) * 3;
+          G.strokeStyle = i % 2 ? '#eafcf8' : '#6ed6c8'; G.lineWidth = 2.2; G.globalAlpha = Math.sin(pr * Math.PI) * .78 * kBo;
+          G.beginPath(); G.moveTo(sx - w * .24, yy); G.quadraticCurveTo(sx - w * .1, yy - 5, sx, yy); G.stroke();
+        }
+      } else if (bo === 'luavan') {
+        // Lụa Vân: cánh hoa sen hồng & bụi vàng lững lờ rơi xoay
+        for (let i = 0; i < 3 + b; i++) {
+          const pr = (t * (.36 + (i % 3) * .09) + ph + i * .33) % 1;
+          const px = x + w * (.14 + ((i * 31 + 11) % 72) / 100) + Math.sin(t * 2.4 + i) * 5;
+          const py = y + h * (.08 + pr * .86);
+          G.save(); G.translate(px, py); G.rotate(t * 1.8 + i);
+          G.globalAlpha = Math.sin(pr * Math.PI) * .88 * kBo;
+          G.fillStyle = i % 3 === 0 ? '#f7cf52' : '#f7a6c8';
+          G.beginPath(); G.ellipse(0, 0, 3.4, 1.8, 0, 0, 7); G.fill();
+          G.restore();
+        }
+      } else if (bo === 'suong') {
+        // Sương Muối: sương lam nhẹ + tinh thể băng lấp lánh rơi
+        const sg0 = G.createRadialGradient(cx, cy, minS * .1, cx, cy, minS * .65);
+        sg0.addColorStop(0, 'rgba(220,246,255,0)'); sg0.addColorStop(1, 'rgba(130,196,245,' + (.28 * kBo) + ')');
+        G.fillStyle = sg0; G.fillRect(x, y, w, h);
+        for (let i = 0; i < 3 + b; i++) {
+          const pr = (t * (.32 + (i % 3) * .1) + ph + i * .29) % 1;
+          const px = x + w * (.15 + ((i * 37 + 7) % 70) / 100) + Math.cos(t * 2 + i) * 3;
+          const py = y + h * (.08 + pr * .86);
+          sao4(px, py, 3.2 + (b >= 3 ? 1.2 : 0), i % 2 ? '#ffffff' : '#a8e4ff', Math.sin(pr * Math.PI) * .9 * kBo, t + i);
+        }
+      } else if (bo === 'dong') {
+        // Đồng Đen: tia mặt trời trống đồng xoay chậm sau món đồ + ánh rêu vàng
+        G.save(); G.translate(cx, cy); G.rotate(t * .38 + ph);
+        G.globalAlpha = .3 * kBo;
+        for (let i = 0; i < 8; i++) {
+          const a0 = i * Math.PI / 4;
+          G.fillStyle = i % 2 ? '#e8b63a' : '#7cb094';
+          G.beginPath(); G.moveTo(0, 0); G.lineTo(Math.cos(a0) * minS * .54, Math.sin(a0) * minS * .54); G.lineTo(Math.cos(a0 + .16) * minS * .54, Math.sin(a0 + .16) * minS * .54); G.closePath(); G.fill();
+        }
+        G.restore();
+      }
+      G.globalAlpha = 1;
+    }
+    const chu = b >= 4 ? 2.1 : b === 3 ? 2.6 : b === 2 ? 3.4 : 4.5;
     const p = ((t + ph * 1.1) % chu) / chu;
     if (p < .5) {
-      const q = p / .5, sx = x - w * .55 + w * 2.1 * q, sw = w * (b >= 4 ? .3 : b === 3 ? .25 : .18);
+      const q = p / .5, sx = x - w * .55 + w * 2.1 * q, sw = w * (b >= 4 ? .32 : b === 3 ? .26 : .19);
       const sg = G.createLinearGradient(sx, y, sx + sw, y + h * .6);
       sg.addColorStop(0, 'rgba(255,255,255,0)');
       sg.addColorStop(.42, '#fffef4');
       sg.addColorStop(.64, b >= 3 ? (b >= 4 ? c2 : GOLD) : c1);
       sg.addColorStop(1, 'rgba(255,255,255,0)');
-      G.globalAlpha *= (o.chu ? .6 : 1) * (b >= 4 ? .4 : b === 3 ? .32 : b === 2 ? .24 : .14);
+      G.globalAlpha *= (o.chu ? .62 : 1) * (b >= 4 ? .44 : b === 3 ? .35 : b === 2 ? .26 : .16);
       G.fillStyle = sg;
       G.beginPath(); G.moveTo(sx, y - 4); G.lineTo(sx + sw, y - 4); G.lineTo(sx + sw - w * .42, y + h + 4); G.lineTo(sx - w * .42, y + h + 4); G.closePath(); G.fill();
     }
     if (b >= 4) {
       const p2 = ((t + ph * 1.1 + chu * .52) % chu) / chu;
-      if (p2 < .4) {
-        const q = p2 / .4, sx = x - w * .45 + w * 1.9 * q, sw = w * .15;
-        G.globalAlpha *= (o.chu ? .55 : 1) * .28; G.fillStyle = '#fff9d6';
+      if (p2 < .42) {
+        const q = p2 / .42, sx = x - w * .45 + w * 1.9 * q, sw = w * .16;
+        G.globalAlpha *= (o.chu ? .55 : 1) * .32; G.fillStyle = '#fff9d6';
         G.beginPath(); G.moveTo(sx, y - 4); G.lineTo(sx + sw, y - 4); G.lineTo(sx + sw - w * .38, y + h + 4); G.lineTo(sx - w * .38, y + h + 4); G.closePath(); G.fill();
       }
     }
     // hạt sáng bay lên bên trong khung (bậc 3–4 hoặc đồ rèn từ +6)
-    const soH = b >= 4 ? 5 : b === 3 ? 3 : ren >= 6 ? 2 : 0;
+    const soH = b >= 4 ? 6 : b === 3 ? 4 : ren >= 6 ? 3 : 0;
     for (let i = 0; i < soH; i++) {
-      const pr = ((t * (.45 + (i % 3) * .12) + ph + i * .31) % 1);
+      const pr = ((t * (.48 + (i % 3) * .12) + ph + i * .31) % 1);
       const px = x + w * (.16 + ((i * 37 + 19) % 68) / 100) + Math.sin(t * 2.5 + i * 2) * 3;
-      const py = y + h * (.9 - pr * .78), al = Math.sin(pr * Math.PI) * (o.chu ? .55 : .85);
+      const py = y + h * (.9 - pr * .78), al = Math.sin(pr * Math.PI) * (o.chu ? .55 : .88);
       G.globalAlpha = al; G.fillStyle = i % 2 ? '#fff9d6' : (ren >= 6 && b < 3 ? GOLD : c2);
-      G.beginPath(); G.arc(px, py, (b >= 4 ? 2.2 : 1.7) * (.5 + .5 * Math.sin(pr * Math.PI)), 0, 7); G.fill();
+      G.beginPath(); G.arc(px, py, (b >= 4 ? 2.4 : 1.8) * (.5 + .5 * Math.sin(pr * Math.PI)), 0, 7); G.fill();
     }
     G.restore();
   };
 
   if (o.chu) veBong();
-  // 2) nội dung bên trong (biểu tượng có nhịp thở / nhấp nhô nhẹ theo bậc)
+  // 2) nội dung bên trong (biểu tượng có nhịp thở / nhấp nhô mượt theo bậc & bộ đồ)
   if (veRuot) {
-    const dy = em || o.chu || b < 2 ? 0 : Math.sin(t * (1.9 + b * .32) + ph) * (b >= 4 ? 2.2 : b === 3 ? 1.5 : .85);
-    const sc = em || o.chu || b < 3 ? 1 : 1 + (b >= 4 ? .035 : .02) * Math.sin(t * 2.2 + ph);
+    const dy = em || o.chu ? 0 : Math.sin(t * (2.0 + b * .32) + ph) * (b >= 4 ? 2.6 : b === 3 ? 1.8 : b === 2 ? 1.1 : bo ? .7 : 0);
+    const sc = em || o.chu ? 1 : 1 + (b >= 4 ? .042 : b === 3 ? .026 : b === 2 ? .014 : 0) * Math.sin(t * 2.3 + ph);
     veRuot(dy, sc);
   }
   if (!o.chu) veBong();

@@ -80,11 +80,54 @@ const Thu3D = window.Thu3D = {
     const T = Tran3D, dung = () => { if (this.S !== s || !this.may()) return; const R = this.R; s.o = 0; const o = this.conMoi(id, evo); this.dung(o.c); R.s.add(o.g); const xong = () => { if (this.S !== s || this.R !== R) { this.boCon(o); return; } R.san = 1; o.c.nghiK = 1; o.c.chop = 1600; s.o = o; s.t = 0; nudge(400); }; if (R.san) xong(); else R.r.compileAsync(R.s, R.cam).then(xong, xong); }, hong = e => { console.warn('thú 3D', k, e); if (this.S === s) s.hong = 1; };
     if (T.da.has('ma') && T.da.has('thu/' + k)) try { dung(); } catch (e) { hong(e); } else Promise.all([T.tep('ma'), T.tep('thu/' + k)]).then(dung).catch(hong); return s;
   },
-  /* vẽ mô hình sống vào khung rộng L cao H đặt ở mép trái x0 của trang chu; ô vuông của con thú có tâm (cx, cy) trong khung, cạnh as. dong: độ nhún/lao khi thả chiêu xem trước. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
+  // áp tư thế xương 3D từng khung hình cho kỹ năng xem trước (đồng bộ tuyệt đối với hiệu ứng và tự trả về tư thế nghỉ khi hết chiêu)
+  apChieu(s, o, p3) {
+    const c = o.c, F = o.F;
+    if (!p3) {
+      if (!s.daDien) return;
+      s.daDien = 0;
+      const zero = {};
+      for (const t in c.k) zero[t] = {};
+      c.dat(zero);
+      c.ng[0] = c.ng[1] = c.ng[2] = 0;
+      c.g.position.set(-F.fx, 0, -F.fz);
+      c.nhamGiu = 0;
+      if (c.un) { c.un.nhuomK.value = 0; c.un.chop.value = 0; }
+      return;
+    }
+    s.daDien = 1;
+    const bones = {};
+    for (const t in c.k) bones[t] = p3.b && p3.b[t] ? p3.b[t] : {};
+    c.dat(bones);
+    const ng = p3.ng || [0, 0, 0], pos = p3.pos || [0, 0, 0];
+    c.ng[0] = ng[0] || 0; c.ng[1] = ng[1] || 0; c.ng[2] = ng[2] || 0;
+    c.g.position.set(-F.fx + (pos[0] || 0), pos[1] || 0, -F.fz + (pos[2] || 0));
+    c.nhamGiu = p3.nham ? 1 : 0;
+    if (c.un) {
+      if (p3.mau && p3.mk > 0) { c.un.nhuom.value.set(p3.mau).convertSRGBToLinear(); c.un.nhuomK.value = p3.mk; }
+      else c.un.nhuomK.value = 0;
+      c.un.chop.value = p3.loe || 0;
+    }
+  },
+  /* vẽ mô hình sống vào khung rộng L cao H đặt ở mép trái x0 của trang chu; ô vuông của con thú có tâm (cx, cy) trong khung, cạnh as. dong: tư thế 3D + độ dịch chuyển khi thả chiêu xem trước. Trả về 1 nếu đã vẽ, 0 thì nơi gọi tự vẽ ảnh tĩnh */
   song(chu, id, evo, dt, L, H, cx, cy, as, x0 = 0, dong = null) {
     if (!this.o() || this.hong > 1) return 0; const s = this.goi(chu, id, evo), o = s.o; if (!o) return 0; const dung = modals.length > 0, q = Math.min(RS(), 2.2, Math.sqrt(1.1e6 / (L * H)));
     if (!s.keo && s.vx) { s.yaw += s.vx * dt; s.vx *= Math.pow(.93, dt / 16); if (Math.abs(s.vx) < .01) s.vx = 0; nudge(60); } if (s.yaw > 180) s.yaw -= 360; else if (s.yaw < -180) s.yaw += 360;
-    try { if (!calm() && !dung) { s.t = Math.min(1, s.t + dt / 500); o.c.nghiK = s.t; o.c.buoc(dt); } const sc = dong && !calm() ? dong.sc || 1 : 1, as1 = as * sc, cx1 = cx + (dong && !calm() ? dong.dx || 0 : 0), cy1 = cy + (dong && !calm() ? dong.dy || 0 : 0), dyaw = dong && !calm() ? (dong.yaw || 0) : 0, dcao = dong && !calm() ? (dong.cao || 0) : 0, z = as1 * LE_K, lx = LE / 200 * as1; this.ve(o, Math.round(L * q), Math.round(H * q), (cx1 - as1 / 2 - lx) * q, (cy1 - as1 / 2 - lx) * q, z * q, s.yaw + dyaw, s.cao + dcao); G.drawImage(this.R.cv, x0, 0, L, H); return 1; }
+    try {
+      const p3 = dong && dong.p3 && !calm() ? dong.p3 : null;
+      if (!calm() && !dung) {
+        s.t = Math.min(1, s.t + dt / 500);
+        o.c.nghiK = p3 ? .18 : s.t;
+        this.apChieu(s, o, p3);
+        o.c.buoc(dt);
+      } else if (calm() && s.daDien) {
+        this.apChieu(s, o, null);
+        o.c.apTu();
+      }
+      const sc = dong && !calm() ? dong.sc || 1 : 1, as1 = as * sc, cx1 = cx + (dong && !calm() ? dong.dx || 0 : 0), cy1 = cy + (dong && !calm() ? dong.dy || 0 : 0), dyaw = dong && !calm() ? (dong.yaw || 0) : 0, dcao = dong && !calm() ? (dong.cao || 0) : 0, z = as1 * LE_K, lx = LE / 200 * as1;
+      this.ve(o, Math.round(L * q), Math.round(H * q), (cx1 - as1 / 2 - lx) * q, (cy1 - as1 / 2 - lx) * q, z * q, s.yaw + dyaw, s.cao + dcao);
+      G.drawImage(this.R.cv, x0, 0, L, H); return 1;
+    }
     catch (e) { console.warn('thú 3D', e); this.hong++; this.tha(chu); return 0; }
   },
   // chỗ chạm để xoay; chạm một cái thì gọi onTap (thả chiêu xem trước) hoặc quay về góc đầu

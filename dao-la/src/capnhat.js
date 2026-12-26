@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-3-san-dien-ky-nang-bo-do',
+    ngay: '26/12/2026',
+    ten: 'v2.3 — Sân Diễn Kỹ Năng & Bộ Đồ Thủ Công',
+    ic: 'i_bua',
+    muc: [
+      'Sửa triệt để lỗi xem trước kỹ năng ở mục Thú: thay thế hẳn 2 động tác chung chung bằng 19 nhóm diễn xuất xương 3D và chuyển động 2D riêng phủ kín toàn bộ 144 kỹ năng — kẹp càng, há hàm cắn, phóng lưỡi cóc, húc sừng, lăn tròn 360 độ, bật nhảy giáng trời, mở nắp lò phun lửa/hơi nóng, quăng sóng lưới, lốc xoáy, sải cánh bổ nhào, bắn loạt nhiều phát, múa bút thư pháp, gọi sấm sét, gõ trống phát loa, thổi sáo rước đèn, trói rễ, hồi máu, dựng luỹ khiên và tụ lực gồng gân.',
+      'Thêm hình nhân rơm mục tiêu bên phải sân khấu để nhìn rõ đường đạn bay, vệt chém, tia sét và nhịp trúng đòn ngay khi chạm vào thú hoặc từng ô kỹ năng.',
+      'Thiết kế lại toàn bộ trang chi tiết thú: đẩy sân khấu xem thú sang nửa trái màn hình, sắp xếp gọn nửa phải thành 3 tab riêng theo tính năng (Kỹ năng, Bồi dưỡng, Trang bị); bổ sung nút Ẩn/Hiện bảng phải để trượt ẩn bảng thông tin và đẩy thú ra chính giữa toàn màn hình kèm đủ 4 ô thử kỹ năng và đổi 3 dạng tiến hoá.',
+      'Vẽ lại hoàn toàn 18 hình trang bị riêng biệt cho đủ 6 bộ đồ (Lửa Rơm, Gốm Cổ, Gió Bấc, Lụa Vân, Sương Muối, Đồng Đen) theo đúng tên gọi và chất liệu dân gian của từng món Vòng, Áo, Guốc.',
+      'Nâng cấp hiệu ứng động cho từng bộ đồ và vật phẩm theo bậc: tàn lửa bay ở Lửa Rơm, ánh men ngọc ở Gốm Cổ, làn gió lướt ở Gió Bấc, cánh hoa sen rơi ở Lụa Vân, tinh thể băng lấp lánh ở Sương Muối và hào quang trống đồng xoay ở Đồng Đen.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-2-dong-am-dao-la',
     ngay: '26/12/2026',
     ten: 'v2.2 — Đông Ấm Đảo Lá: Hội Xuân, 12 Hệ & Thú Sống Động',

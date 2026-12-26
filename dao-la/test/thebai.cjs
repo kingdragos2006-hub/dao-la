@@ -67,44 +67,76 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   }
   await e.tap('mx'); await e.tick(200);
 
-  // 4) Trang chi tiết thú: ẩn bảng khắc hệ khỏi cột phải (chỉ hiện khi chạm ô hệ), chạm thú thả chiêu ngẫu nhiên, mở khung xem thú mở rộng & xem trước tiến hoá
-  const petId = X.SP_IDS.find(id => !X.SPECIES[id].mot && X.S.own[id]);
+  // 4) Trang chi tiết thú mới: thú nằm nửa trái, nửa phải chia 3 tab (Kỹ năng / Bồi dưỡng / Trang bị), ẩn bảng phải đẩy thú ra giữa, và 144 kỹ năng có động tác riêng
+  const petId = 'cualo';
   X.go(new X.Detail(petId, () => new X.ThuScr()));
   await e.tick(700);
   T('trang chi tiết thú không hiện khung khắc hệ sẵn ở cột phải', !e.zone('bhe'));
-  T('trang chi tiết thú có nút hệ (he) và nút mở rộng (phongto)', !!e.zone('he') && !!e.zone('phongto'));
+  T('trang chi tiết thú có nút hệ (he), nút ẩn bảng phải (anphai) và 3 tab (dt0/dt1/dt2)', !!e.zone('he') && !!e.zone('anphai') && !!e.zone('dt0') && !!e.zone('dt1') && !!e.zone('dt2'));
+  const zThuTrai = e.zone('xemthu') || e.zone('xoay');
+  T('ở chế độ chia đôi, sân khấu thú nằm ở nửa trái màn hình', !!zThuTrai && (zThuTrai.x + zThuTrai.w / 2) < X.W * .42, zThuTrai && JSON.stringify({ x: zThuTrai.x, w: zThuTrai.w }));
+
+  // chạm các tab nửa phải (Bồi dưỡng & Trang bị) hoạt động gọn gàng
+  await e.tap('dt1'); await e.tick(120);
+  T('tab Bồi dưỡng hiện đúng nút tổng điểm (diem) và thẻ Cho ăn (than2)', X.scr.tab === 1 && !!e.zone('diem') && !!e.zone('than2'));
+  await e.tap('dt2'); await e.tick(120);
+  T('tab Trang bị hiện đủ 3 ô Vòng/Áo/Guốc và nút mở Kho đồ', X.scr.tab === 2 && !!e.zone('gvong') && !!e.zone('gao') && !!e.zone('gguoc') && !!e.zone('modo'));
+  await e.tap('dt0'); await e.tick(120);
+  T('quay về tab Kỹ năng có đủ bị động và 4 kỹ năng', X.scr.tab === 0 && !!e.zone('kb') && !!e.zone('k0') && !!e.zone('k3'));
+
+  // bấm Ẩn bảng phải -> sân khấu thú mở rộng và đẩy thú ra chính giữa màn hình + hiện đủ 4 ô thử chiêu
+  await e.tap('anphai'); await e.tick(400);
+  const zThuGiua = e.zone('xemthu') || e.zone('xoay');
+  T('bấm Ẩn bảng phải đẩy sân khấu thú ra chính giữa màn hình', X.scr.an === 1 && !!zThuGiua && Math.abs((zThuGiua.x + zThuGiua.w / 2) - X.W / 2) <= 4, zThuGiua && JSON.stringify({ cx: zThuGiua.x + zThuGiua.w / 2, W2: X.W / 2 }));
+  T('khi ẩn bảng phải vẫn có đủ 4 ô thử kỹ năng (pk0..pk3) và nút Thả chiêu', !!e.zone('pk0') && !!e.zone('pk3') && !!e.zone('ngauchieu'));
+  await e.tap('pk3'); await e.tick(180);
+  T('bấm ô thử chiêu cuối chạy đúng kỹ năng cuối của hình thái đang xem', !!X.scr.chieu && X.scr.chieu.i === 3);
+  await e.tap('anphai'); await e.tick(400);
+  T('bấm Hiện bảng đưa lại bảng 3 tab bên phải', X.scr.an === 0 && !!e.zone('dt0') && !!e.zone('dt1') && !!e.zone('dt2'));
+
+  // chạm ô hệ mới mở Bảng khắc hệ (12 hệ)
   await e.tap('he'); await e.tick(260);
   T('chạm vào ô thuộc tính mới hiện Bảng khắc hệ (12 hệ)', X.modals.length === 1 && X.modals[0].title === 'Bảng khắc hệ (12 hệ)');
   await e.tap('mx'); await e.tick(200);
 
-  // chạm thú để thả chiêu ngẫu nhiên (cả lúc nhỏ lẫn nhánh tiến hoá)
-  const zThu = e.zone('xemthu') || e.zone('xoay');
-  T('có vùng chạm lên thú để thả chiêu', !!zThu);
-  await e.tap(zThu.id); await e.tick(200);
-  const c1 = X.scr.chieu;
-  T('chạm thú kích hoạt xem trước kỹ năng ngẫu nhiên', !!c1 && !!X.KN[c1.k], c1 && c1.k);
+  // kiểm tra đủ 144 kỹ năng đều có động tác riêng trong CHIEU_ACT và tạo dáng xương 3D/2D thực sự khác biệt nhau (không còn chỉ 2 động tác giống hệt)
+  const ktChieu = X._ev(`(() => {
+    const ks = Object.keys(KN), thieu = ks.filter(k => !CHIEU_ACT[k]);
+    const acts = new Set(ks.map(k => CHIEU_ACT[k]));
+    const poses = new Set();
+    for (const k of ['kepthan', 'monaplo', 'nungchay', 'luoidai', 'lanlongloc', 'baove', 'samdau', 'tiengsao', 'luytre', 'nhumam', 'xuban', 'muabut']) {
+      const c = { id: 'cualo', k, i: 0, f: 0, el: 'lua', d: KN[k], act: actCua(k), nhat: nhatCua(k), ult: !!KN[k].ult, t: 560, dur: 1200, seed: 1 };
+      const d = chieuDong(c, 200);
+      poses.add(JSON.stringify([Math.round(d.dx), Math.round(d.dy), Math.round((d.rot || 0) * 100), Object.keys(d.p3.b).sort().join(','), d.p3.ng.map(Math.round).join(',')]));
+    }
+    return { tong: ks.length, thieu: thieu.length, acts: acts.size, poses: poses.size };
+  })()`);
+  T('đủ 144 kỹ năng có phân loại động tác riêng', ktChieu.tong === 144 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
+  T('các kỹ năng khác nhau sinh ra chuyển động xương 3D & 2D khác biệt rõ rệt', ktChieu.poses >= 10, JSON.stringify(ktChieu));
+
+  // chạm thú để thả chiêu ngẫu nhiên & xem trước nhánh tiến hoá 2
   await e.tap('f2'); await e.tick(120);
   await e.tap((e.zone('xemthu') || e.zone('xoay')).id); await e.tick(200);
   const c2 = X.scr.chieu;
-  T('xem trước nhánh tiến hoá 2 vẫn thả được kỹ năng của nhánh đó', !!c2 && c2.f === 2 && X.knOf(petId, 2).includes(c2.k));
+  T('xem trước nhánh tiến hoá 2 thả được đúng kỹ năng của nhánh đó', !!c2 && c2.f === 2 && X.knOf(petId, 2).includes(c2.k));
 
-  // mở màn Xem thú mở rộng (XemThu) và chuyển qua lại 3 dạng + thả từng chiêu
-  await e.tap('phongto'); await e.tick(700);
-  T('bấm phóng to mở được màn Xem thú mở rộng', X.scr.name === 'xemthu');
-  T('màn Xem thú mở rộng có đủ 3 nút dạng tiến hoá, 4 ô kỹ năng và nút Thả chiêu', !!e.zone('xf0') && !!e.zone('xf1') && !!e.zone('xf2') && !!e.zone('xsk3') && !!e.zone('ngauchieu'));
-  await e.tap('xf1'); await e.tick(120);
-  await e.tap('xsk3'); await e.tick(200);
-  T('xem trước chiêu cuối nhánh 1 trên màn mở rộng chạy đúng chiêu cuối nhánh 1', !!X.scr.chieu && X.scr.chieu.k === X.ultOf(petId, 1));
-  await e.tap('xf2'); await e.tick(120);
-  await e.tap('xsk3'); await e.tick(200);
-  T('xem trước chiêu cuối nhánh 2 trên màn mở rộng chạy đúng chiêu cuối nhánh 2', !!X.scr.chieu && X.scr.chieu.k === X.ultOf(petId, 2));
-  await e.tap('ngauchieu'); await e.tick(200);
-  T('nút Thả chiêu trên màn mở rộng thả được chiêu ngẫu nhiên', !!X.scr.chieu && X.scr.chieu.f === 2);
+  // kiểm tra đủ 18 hình vẽ riêng cho 6 bộ trang bị × 3 ô (Vòng, Áo, Guốc)
+  const ktDo = X._ev(`(() => {
+    const thieu = [];
+    for (const b of Object.keys(SETS)) for (const o of Object.keys(SLOT)) {
+      const n = doIco(o, b);
+      if (n !== o + '_' + b || typeof ICON[n] !== 'function') thieu.push(o + '_' + b);
+    }
+    return { tong: Object.keys(SETS).length * Object.keys(SLOT).length, thieu };
+  })()`);
+  T('đủ 18 hình trang bị riêng đúng tên cho 6 bộ × 3 ô', ktDo.tong === 18 && ktDo.thieu.length === 0, JSON.stringify(ktDo));
 
   // từ màn So 2 nhánh chạm thẻ nhánh mở thẳng Xem thú mở rộng đúng nhánh
   X.go(new X.Nhanh(petId)); await e.tick(700);
   await e.tap('nx2'); await e.tick(700);
   T('từ màn So 2 nhánh chạm thẻ nhánh mở thẳng Xem thú mở rộng đúng nhánh đó', X.scr.name === 'xemthu' && X.scr.f === 2);
+  await e.tap('xsk3'); await e.tick(200);
+  T('xem trước chiêu cuối nhánh 2 trên màn Xem thú chạy đúng chiêu cuối nhánh 2', !!X.scr.chieu && X.scr.chieu.k === X.ultOf(petId, 2));
 
   // 5) Không có lỗi chạy mã
   T('không phát sinh lỗi chạy mã', !e.errs.length, e.errs[0] || '');
