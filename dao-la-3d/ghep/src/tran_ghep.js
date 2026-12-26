@@ -41,7 +41,7 @@ class Fight3 extends Fight {
   // ---- luồng trận ----
   async run() {
     H3.ky = H3.kyX = ''; H3.nong = 500; H3.hong = 0; SAN.doLai(); SAN.ngoai = e => this.ngoaiSan(e); SAN.canNo = u => this.b.canNo(u); const c = SAN.cam; c.nc.x = c.nc.z = 0; c.nc.gan = Math.min(c.nc.gan, 1.2); datCo3D();
-    const ra = this.ra = SAN.vao(this.b.units); ra.catch(() => {}); if (!calm()) { const a = c.goc0(); c.canh({ nhin: [a.x, a.y, a.z], xa: a.xa * 1.22, goc: a.goc - 24, cao: Math.min(58, a.cao + 9), tranh: 0 }, 1); wait(60).then(() => c.ve(1250)); } tw(420, k => { this.e3 = k; });
+    const ra = this.ra = SAN.vao(this.b.units); ra.catch(() => {}); if (SAN.luatN) SAN.luatN.bat(this.luat === 'nuoc' || this.luat === 'ao' || (this.b && this.b.luat === 'nuoc')); if (!calm()) { const a = c.goc0(); c.canh({ nhin: [a.x, a.y, a.z], xa: a.xa * 1.22, goc: a.goc - 24, cao: Math.min(58, a.cao + 9), tranh: 0 }, 1); wait(60).then(() => c.ve(1250)); } tw(420, k => { this.e3 = k; });
     return super.run();
   }
   async banner(a, s, d) { if (this.ra) { await this.ra; this.ra = null; if (this.dead) return; } return super.banner(a, s, d); }

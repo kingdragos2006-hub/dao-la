@@ -124,6 +124,7 @@ void main() { vec3 c = vC; if (dep > .5) { vec3 t = texture2D(anhVan, vec2(vP.x 
   dat(san(), vatLieu({ vai: .5, luc: .42, nen: 1 }), 1, 1); dat(hinhLuoi('san_nom_gan'), mGan, 2); const phu = LUOI.san_nom_phu ? dat(hinhLuoi('san_nom_phu'), mGan, 3) : { visible: false }; dat(hinhLuoi('san_nom_xa'), mXa, 4); dat(nuocTroi(), mNuoc, 5);
   scene.add(nhom); let bao = 0;
   return { nhom, vat: gan0.vat,
+    thoiTiet: { gio: [-.45, .75], sucGio: .56, nang: dem ? '#c6d4ff' : '#fff0dc', mua: .22, dem, nguonNuoc: [0, 0], kieuNuoc: 'be' },
     den: dem ? { troi: ['#92abe8', '#5c5470', 1.3], nang: ['#c6d4ff', 1.5], lung: ['#8fb4ff', .95], phoi: 1.05 } : { troi: ['#e2f0ee', '#c8a88a', 1.6], nang: ['#fff0dc', 2.45], lung: ['#a9e2e0', .85], phoi: 1.05 },
     capNhat(t, dt) { U.gioC.value = t; for (const s of U.song.value) if (s.w > 0) { s.z += dt; if (s.z > 1.2) s.w = 0; } },
     datChat(k) { const d = k !== 'nhe'; phu.visible = d; U.nheC.value = d ? 0 : 1; },

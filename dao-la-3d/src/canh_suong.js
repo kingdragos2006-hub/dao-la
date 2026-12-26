@@ -108,6 +108,7 @@ void main() { vec4 c;
   dat(hinhLuoi('san_suong_nen'), mNen, 1, 1); dat(hinhLuoi('san_suong_gan'), mGan, 2); const phu = dat(hinhLuoi('san_suong_phu'), mGan, 3); dat(xaTroi(), mXa, 4); const may = dat(suong(), mSuong, 5);
   scene.add(nhom); let bao = 0;
   return { nhom, vat: [[2.3, -5.95, 1.5, 3.2], [-9.4, -8.3, 1.4, 5], [6.7, -9.3, 1.9, 3.4], [-1.8, -9.8, 1.6, 3.2]],
+    thoiTiet: { gio: [.82, .24], sucGio: .45, nang: dem ? '#b4caff' : '#fff1d2', mua: .12, dem, nguonNuoc: [6.8, -5.2], kieuNuoc: 'ao' },
     den: dem ? { troi: ['#8fb0ea', '#3f5a66', 1.25], nang: ['#b4caff', 1.6], lung: ['#8fb8ff', 1.1], phoi: 1.06 } : { troi: ['#e2f3ec', '#c2bd8c', 1.7], nang: ['#fff1d2', 2.45], lung: ['#bfe3dc', .85], phoi: 1.05 },
     capNhat(t, dt) { U.gioC.value = t; for (const s of U.song.value) if (s.w > 0) { s.z += dt; if (s.z > 1.4) s.w = 0; } },
     datChat(k) { const d = k !== 'nhe'; phu.visible = d; U.roiC.value = d ? 1 : 0; may.geometry.setDrawRange(0, d ? Infinity : 26 * 4 * 3 * 3); },

@@ -91,6 +91,7 @@ void main() { vec3 d = normalize(vP); float a = atan(d.x, -d.z), h = d.y; if (de
     dom = new THREE.Points(g, m); dom.frustumCulled = false; dom.renderOrder = 6; nhom.add(dom); bo.push(g, m); }
   scene.add(nhom); let bao = 0;
   return { nhom, den: dem ? { troi: ['#8fa6e0', '#4c4a68', 1.5], nang: ['#c9d8ff', 1.9], lung: ['#8fb0ff', 1.0], phoi: 1.1 } : DEN_NGAY, vat: [[-5.7, -5.9, 2.2, 4]], // gốc đa: máy cận cảnh phải lách
+    thoiTiet: { gio: [.65, .18], sucGio: .36, nang: dem ? '#c9d8ff' : '#ffeccb', mua: 0, dem, nguonNuoc: [-5.8, -4.6], kieuNuoc: 'ao' },
     capNhat(t, dt) { U.gioC.value = t; for (const s of U.song.value) if (s.w > 0) { s.z += dt; if (s.z > 1.2) s.w = 0; } },
     datChat(k) { const d = k !== 'nhe'; phu.visible = d; if (dom) dom.visible = d; U.roiC.value = d ? 1 : 0; },
     toi(k) { U.toiC.value = k < 0 ? 0 : k > 1 ? 1 : k; },
@@ -157,6 +158,7 @@ for (int i = 0; i < 2; i++) transformed.y += nhayX(song[i], position.xz) * .12;`
   bo.push(gDat, mDat, gTroi, mTroi); scene.add(nhom); let bao = 0;
   return {
     nhom, vat: [], den: { troi: ['#d8ebff', '#c29666', 1.38], nang: ['#ffeed0', 2.9], lung: ['#a9c8ff', .75], phoi: 1.08 },
+    thoiTiet: { gio: [.35, .1], sucGio: .22, nang: '#ffeed0', mua: 0, dem: 0, nguonNuoc: [-4.4, -3.2], kieuNuoc: 'ao' },
     capNhat(t, dt) { U.gioC.value = t; for (const s of U.song.value) if (s.w > 0) { s.z += dt; if (s.z > 1.1) s.w = 0; } },
     datChat() {},
     toi(k) { U.toiC.value = k < 0 ? 0 : k > 1 ? 1 : k; },

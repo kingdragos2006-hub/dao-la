@@ -44,6 +44,8 @@ function taoDSP() {
   function quet(y, { f = 400, f1 = f, d = .2, a = 1, T = d, tu = 0, vao = .004, song = SIN, rung = 0, nr = 6, cong = 1 }) { const i0 = tu * SR | 0, n = min(y.length, i0 + d * SR | 0); let ph = 0, q = f / SR, A = 0; for (let i = i0; i < n; i++) { if ((i - i0) % 16 === 0) { const u = (i - i0) / SR, k = u / d; q = f * pow(f1 / f, pow(k, cong)) * (1 + rung * sin(TAU * nr * u)) / SR; A = a * min(1, u / vao) * exp(-u / T) * min(1, (d - u) / .012); } ph += q; y[i] += A * doc(song, ph); } return y; }
   // đàn t'rưng: ống tre
   function trung(f) { const y = moi(.9), T = kep(.36 - f / 5200, .12, .34); chum(y, [[f, 1, T], [f * 2.01, .1, T / 3], [f * 3.9, .22, .045]]); on(y, { f: 3000, q: .7, a: .6, T: .003, hat: f | 0 }); return chuan(em(y, .0008, .1)); }
+  // chuông nhỏ mùa đông: trong, sáng ấm, ngân chừng 1,5 giây
+  function chuong(f) { const y = moi(2.2), T = kep(1.65 - f / 4600, .9, 1.65); chum(y, [[f, 1, T], [f * 2.005, .44, T * .64], [f * 2.985, .22, T * .38], [f * 4.18, .12, T * .22], [f * 5.42, .06, T * .14]]); on(y, { f: min(7600, f * 3.1), q: 1.5, a: .24, T: .004, hat: f * 13 | 0 }); return chuan(em(bot(y, 180, 1), .001, .28)); }
   // cồng: các hoạ âm lệch nhau, chùm cao nở sau
   function cong(f) { return chuan(em(chum(moi(5), [[1, 1, 2.6, .006], [1.004, .5, 2.4, .006], [1.5, .55, 1.9, .006], [1.98, .5, 1.6, .02], [2.44, .3, 1.2, .05], [2.95, .24, .9, .05], [3.61, .16, .7, .06], [4.2, .1, .5, .06]].map(([k, a, T, n]) => [f * k, a, T, n]), 0, .012, .12), .002, .9)); }
   // tiếng nền ngân mãi: mọi tần số khít một vòng 4 giây nên lặp không vấp
@@ -73,17 +75,18 @@ function taoDSP() {
       return chuan(em(bot(y, 290, 1), .001, .32), .9);
     });
   }
-  return { SR, TAU, moi, xuc, bang, doc, SIN, Loc, dinh, bot, em, chuan, toVua, day, tranh, nguyet, tram, bau, sao, ken, trung, cong, nen, chum, on, quet, trongDa, goKho, xeng, xuyt, vong, vang, vangTieng, kep };
+  return { SR, TAU, moi, xuc, bang, doc, SIN, Loc, dinh, bot, em, chuan, toVua, day, tranh, nguyet, tram, bau, sao, ken, trung, chuong, cong, nen, chum, on, quet, trongDa, goKho, xeng, xuyt, vong, vang, vangTieng, kep };
 }
 // bộ nhạc cụ. lam: có cao độ, lấy mẫu cách nhau 3 nửa cung; go: bộ gõ; vong: tiếng nơi chốn lặp vòng. ngan: ngân thêm bao lâu sau khi hết nốt; hoi: giữ hơi tới hết nốt mới tắt
 function taoNhacCu(D) {
   const { trongDa, goKho, xeng, xuyt, vong, Loc, TAU } = D, { sin, pow, PI } = Math;
   return {
-    tranh: { lam: D.tranh, ngan: 1.1 }, nguyet: { lam: D.nguyet, ngan: .25 }, tram: { lam: D.tram, ngan: .12 }, bau: { lam: D.bau, ngan: .5 }, sao: { lam: D.sao, hoi: 1, ngan: .09 }, ken: { lam: D.ken, hoi: 1, ngan: .07 }, trung: { lam: D.trung, ngan: .6 }, cong: { lam: D.cong, ngan: 4 }, nen: { lam: D.nen, lap: 1, hoi: 1, ngan: .9, vao: .7 },
+    tranh: { lam: D.tranh, ngan: 1.1 }, nguyet: { lam: D.nguyet, ngan: .25 }, tram: { lam: D.tram, ngan: .12 }, bau: { lam: D.bau, ngan: .5 }, sao: { lam: D.sao, hoi: 1, ngan: .09 }, ken: { lam: D.ken, hoi: 1, ngan: .07 }, trung: { lam: D.trung, ngan: .6 }, chuong: { lam: D.chuong, ngan: 1.45 }, cong: { lam: D.cong, ngan: 4 }, nen: { lam: D.nen, lap: 1, hoi: 1, ngan: .9, vao: .7 },
     t_cai: { go: () => trongDa(200, 88, .24, .9, .9, 1100) }, t_de: { go: () => trongDa(290, 172, .11, .5, .8, 2200) }, t_com: { go: () => trongDa(210, 118, .19, .7, .45, 1300) }, mo: { go: () => goKho([[760, 1, .034], [1190, .5, .02]], .5, 1500, .2) }, phach: { go: () => goKho([[1850, .8, .014], [2700, .5, .009]], .9, 2600, .12) }, tang: { go: () => goKho([[520, .9, .02], [1330, .6, .012]], .8, 1900, .14) },
-    senh: { go: () => xeng(4, 4300, .05, .3, .05) }, chum: { go: () => xuyt(6200, .22, .8) }, lac: { go: () => xuyt(7000, .03, .14, .008) }, suot: { go: () => xuyt(4200, .4, 1.6, .25) },
+    senh: { go: () => xeng(4, 4300, .05, .3, .05) }, luclac: { go: () => D.chuan(D.em(D.on(xeng(5, 5800, .036, .2, .028), { f: 8200, q: .9, a: .18, T: .022, loai: 'hp', hat: 583 }), .0008, .04)) }, chum: { go: () => xuyt(6200, .22, .8) }, lac: { go: () => xuyt(7000, .03, .14, .008) }, suot: { go: () => xuyt(4200, .4, 1.6, .25) },
     song: { vong: () => vong(9, 11, R => { const L = new Loc(400, .6), M = new Loc(2600, .7); let a = 0, b = 0; return (t, i) => { if (i % 64 === 0) { a = pow(sin(PI * t / 9), 2); b = pow(sin(PI * (t / 9 + .42)), 2); L.dat(380 + 700 * a, .6); } const x = R() * 2 - 1; return L.buoc(x).lp * (.25 + a) + M.buoc(x).bp * b * b * .22; }; }) },
     gio: { vong: () => vong(9, 12, R => { const L = new Loc(500, 2.2); let v = 0; return (t, i) => { if (i % 64 === 0) { const a = .5 + .5 * sin(TAU * t / 9), b = .5 + .5 * sin(TAU * t / 4.5 + 1); L.dat(320 + 420 * a + 160 * b, 2.2); v = .35 + .65 * a * b; } return L.buoc(R() * 2 - 1).bp * v; }; }) },
+    lua: { vong: () => vong(8, 15, R => { const L = new Loc(210, .75), M = new Loc(2700, 1.6), P = new Loc(5400, 1.6); let p1 = 0, p2 = 0; return (t, i) => { if (i % 48 === 0) { const a = .55 + .45 * sin(TAU * t / 4 + .7 * sin(TAU * t / 8)); L.dat(165 + 130 * a, .75); if (R() < .024) { p1 = .4 + R() * .6; M.dat(2200 + R() * 2400, 1.8); } if (R() < .042) p2 = .25 + R() * .5; } p1 *= .992; p2 *= .984; const x = R() * 2 - 1; return L.buoc(x).lp * .42 + M.buoc(x).bp * p1 * .75 + P.buoc(x).hp * p2 * .42; }; }) },
     de: { vong: () => vong(6, 13, R => { let g1 = 0, g2 = 0; const g = (t, n, le) => { const u = (t * n + le) % 1; return u < .42 ? pow(sin(PI * (t * 28 % 1)), 2) * sin(PI * u / .42) : 0; }; return (t, i) => { if (i % 32 === 0) { g1 = g(t, 1.5, 0); g2 = .5 * g(t, 1, .4); } return g1 * D.doc(D.SIN, 4180 * t) + g2 * D.doc(D.SIN, 4620 * t) + (R() - .5) * .015; }; }) },
     ech: { vong: () => vong(8, 14, () => { const A = D.bang([1, .6, .1, .4]), K = [[.6, 210, 1], [.95, 210, .8], [3.1, 168, .7], [3.5, 168, .6], [5.2, 236, .5], [5.5, 236, .5], [5.8, 236, .4]]; return t => { let s = 0; for (const [t0, f, a] of K) { const u = t - t0; if (u > 0 && u < .2) s += a * sin(PI * u / .2) * (.5 + .5 * sin(TAU * 38 * u)) * D.doc(A, f * u); } return s; }; }) },
   };

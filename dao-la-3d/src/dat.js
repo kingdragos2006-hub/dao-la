@@ -46,7 +46,7 @@ function vanDat() {
    mat.userData.u có: chop (0..1 loé trắng khi trúng đòn), nhuom (màu phủ) + nhuomK, toi (0..1 xỉn đi khi gục), rung (biên độ lắc của phần tự sáng) */
 function matDat(o = {}) {
   vanDat(); const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0 });
-  const u = m.userData.u = { chop: { value: 0 }, nhuom: { value: new THREE.Color('#fff') }, nhuomK: { value: 0 }, toi: { value: 0 }, rung: { value: o.rung == null ? .05 : o.rung }, vai: { value: o.vai || .8 }, luc: { value: o.luc == null ? .55 : o.luc } };
+  const u = m.userData.u = { chop: { value: 0 }, nhuom: { value: new THREE.Color('#fff') }, nhuomK: { value: 0 }, vienMau: { value: new THREE.Color('#ffd84e') }, vienK: { value: 0 }, toi: { value: 0 }, rung: { value: o.rung == null ? .05 : o.rung }, vai: { value: o.vai || .8 }, luc: { value: o.luc == null ? .55 : o.luc } };
   m.onBeforeCompile = s => {
     Object.assign(s.uniforms, u, { dep: CL.dep, gio: CL.gio, anhVan: CL.anh, toiMau: { value: TOI } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
@@ -55,7 +55,7 @@ attribute vec4 mauDat; attribute vec4 chat; varying vec3 vMau; varying vec4 vCha
 vMau = mauDat.rgb; vChat = chat; vP0 = position; vN0 = normal;
 if (chat.b > .3) { float k = smoothstep(.0, .5, position.y - ${(o.goclua || 0).toFixed(3)}); transformed.x += sin(gio * 7. + position.y * 9.) * rung * k; transformed.z += cos(gio * 6.1 + position.y * 8.) * rung * .7 * k; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vMau; varying vec4 vChat; varying vec3 vP0; varying vec3 vN0; uniform float dep, chop, nhuomK, toi, vai, luc; uniform vec3 nhuom, toiMau; uniform sampler2D anhVan; vec3 van3; float caoV;`)
+varying vec3 vMau; varying vec4 vChat; varying vec3 vP0; varying vec3 vN0; uniform float dep, chop, nhuomK, vienK, toi, vai, luc; uniform vec3 nhuom, vienMau, toiMau; uniform sampler2D anhVan; vec3 van3; float caoV;`)
       .replace('#include <color_fragment>', `
 vec3 sm = pow(vMau, vec3(2.2)); caoV = .5; van3 = vec3(0.);
 if (dep > .5 && vChat.a > .5) { vec3 w = pow(abs(normalize(vN0)), vec3(4.)); w /= w.x + w.y + w.z; vec3 q = vP0 * vai; vec3 a = texture2D(anhVan, q.zy).rgb, b = texture2D(anhVan, q.xz + .37).rgb, c = texture2D(anhVan, q.xy + .71).rgb; caoV = dot(vec3(a.b, b.b, c.b), w); a.xy = a.xy * 2. - 1.; b.xy = b.xy * 2. - 1.; c.xy = c.xy * 2. - 1.; van3 = vec3(0., a.y, a.x) * w.x + vec3(b.x, 0., b.y) * w.y + vec3(c.x, c.y, 0.) * w.z; sm *= .86 + .28 * caoV; }
@@ -64,7 +64,7 @@ sm = mix(sm, nhuom, nhuomK); diffuseColor.rgb *= sm;`)
       .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(.92, .22, vChat.g) + (caoV - .5) * .18 * dep;')
       .replace('#include <normal_fragment_maps>', `if (dep > .5 && vChat.a > .5) { vec3 v1 = (viewMatrix * vec4(van3, 0.)).xyz; normal = normalize(normal - v1 * luc * .45); }`)
       .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += sm * vChat.b * 1.15 + chop * (sm * 1.1 + vec3(.26, .15, .07));
-float vien = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); totalEmissiveRadiance += sm * vien * .35 * ao;`)
+float vien = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); totalEmissiveRadiance += sm * vien * .35 * ao + vienMau * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.1) * vienK * 1.15;`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= mix(.35, 1., ao); reflectedLight.directDiffuse *= mix(.6, 1., ao); reflectedLight.directSpecular *= ao;');
   };
   m.customProgramCacheKey = () => 'dat' + (o.goclua || 0); return m;

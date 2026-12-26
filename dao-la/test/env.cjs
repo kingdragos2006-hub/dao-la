@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');const {createCanvas,Path2D,GlobalFonts}=require('@napi-rs/canvas');
 const S0=process.env.SRC?path.resolve(process.env.SRC)+'/':path.join(__dirname,'../src/'),F=path.join(__dirname,'../fonts/');
 GlobalFonts.registerFromPath(F+'DelaGothicOne-Regular.sub.ttf','Dela');GlobalFonts.registerFromPath(F+'BeVietnamPro-SemiBold.sub.ttf','Be Vi');GlobalFonts.registerFromPath(F+'BeVietnamPro-ExtraBold.sub.ttf','Be Vi');
-const FILES=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','icons6','art4','scenes','ui','bt','save','cards','nk','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','capnhat','game'];
+const FILES=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','icons6','art4','scenes','ui','bt','save','cards','nk','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','nhac_dg','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','capnhat','game'];
 // nhe: bút vẽ giả, chỉ giữ phép biến đổi và đo chữ (đo bằng bút thật, nhớ lại). Nhanh hơn cả chục lần, dùng cho các phép thử chỉ đọc chữ và bấm nút; không chụp ảnh được.
 // Chữ vẽ vào ảnh đệm được nhớ theo ảnh, lúc dán ảnh lên màn thì e.docAnh báo lại, nên nhãn vẽ sẵn trên thẻ cũng đọc được
 const THAT=createCanvas(4,4).getContext('2d'),DO=new Map();

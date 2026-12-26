@@ -114,7 +114,7 @@ const KIEU_DEM = {
   12: { cuon: [[0, 0, 2, 1], [2, 3, 2, .7], [4, 5, 2, .8], [6, 8, 2, .9], [8, 5, 2, .7], [10, 3, 2, .65]], thua: [[0, 0, 4, 1], [4, 3, 2, .7], [6, 5, 5, .85]], nhip: [[4, 3, 2, .8], [4, 5, 2, .7], [10, 3, 2, .8], [10, 5, 2, .7]], chay: [[0, 0, 1, 1], [2, 0, 1, .6], [4, 5, 1, .8], [6, 3, 1, .9], [8, 0, 1, .6], [10, 5, 1, .8]], tram: [[0, 0, 5, 1], [6, 'n', 4, .8], [10, 0, 2, .6]], dap: [[0, 0, 3, 1], [4, 0, 2, .7], [6, 'n', 3, .9], [10, 0, 2, .7]], mot: [[0, 0, 10, 1]], nen: [[0, 0, 12, 1], [0, 'n', 12, .8]] },
 };
 // độ to và chỗ ngồi của từng nhạc cụ: [to, trái phải, gửi sang vang]
-const CHO_NGOI = { tranh: [.72, -.28, .3], nguyet: [.68, .26, .18], tram: [.5, 0, .05], bau: [.3, .06, .4], sao: [.2, .18, .42], ken: [.24, -.12, .3], trung: [.42, -.2, .3], cong: [.42, .1, .5], nen: [.11, 0, .35], t_cai: [.46, 0, .18], t_de: [.34, .3, .2], t_com: [.42, -.16, .15], mo: [.34, .34, .25], phach: [.26, -.36, .2], tang: [.3, .22, .2], senh: [.17, -.4, .25], chum: [.2, .36, .25], lac: [.18, .4, .12], suot: [.2, 0, .4] };
+const CHO_NGOI = { tranh: [.72, -.28, .3], nguyet: [.68, .26, .18], tram: [.5, 0, .05], bau: [.3, .06, .4], sao: [.2, .18, .42], ken: [.24, -.12, .3], trung: [.42, -.2, .3], chuong: [.38, .22, .45], cong: [.42, .1, .5], nen: [.11, 0, .35], t_cai: [.46, 0, .18], t_de: [.34, .3, .2], t_com: [.42, -.16, .15], mo: [.34, .34, .25], phach: [.26, -.36, .2], tang: [.3, .22, .2], senh: [.17, -.4, .25], luclac: [.2, .38, .18], chum: [.2, .36, .25], lac: [.18, .4, .12], suot: [.2, 0, .4] };
 
 const Nhac = {
   dang: null, cu: [], ten: '', muon: '', lop: new Set(), may: 0, TRUOC: .55, tom: new Map(),
@@ -137,12 +137,14 @@ const Nhac = {
       buoc: 60 / B.nhip / 4 }; this.tom.set(ten, v); return v;
   },
   // ---- chọn bài theo màn ----
-  can() {
+  canGoc() {
     if (typeof S === 'undefined' || !S) return scr.name === 'start' || scr.name === 'title' ? 'nha' : ''; const n = scr.name; this.lop.clear();
     if (n === 'battle') { if (scr.ket) return scr.ket === 1 ? 'thang' : 'thua'; const a = scr.at, st = a == null ? null : a.canh || a.do ? null : STAGES[a.dem != null ? a.dem : a]; if (scr.b && scr.b.units && scr.dauM !== 0) { const p = [0, 1].map(s => { const l = scr.b.units.filter(u => u.side === s); return l.reduce((q, u) => q + Math.max(0, u.hp), 0) / l.reduce((q, u) => q + u.max, 0); }); if (Math.min(p[0], p[1]) < .34 || scr.b.round >= HOT_ROUND) this.lop.add('cang'); } if (a && a.canh) return a.canh % 5 ? 'da' : 'trum'; if (a && a.do) return 'cau'; if (st && st.boss) return 'trum'; return st ? AREAS[st.a].sc + (a.dem != null ? '_d' : '') : 'nha'; }
     if (n === 'tron') { if (scr.pha === 'xong') return scr.nhacX ? 'nha' : scr.up.length ? 'thang' : 'thua'; if (scr.pha === 'tim' || scr.pha === 'oa') this.lop.add('tim'); return scr.pha === 'dua' ? 'dua' : 'tron'; }
     if (n === 'result') return scr.nhacX ? 'nha' : scr.o.win ? 'thang' : 'thua'; if (n === 'evo') return scr.done ? 'nha' : ''; if (n === 'da') return 'da'; return n === 'boot' ? '' : 'nha';
   },
+  boNhac() { return typeof S !== 'undefined' && S && S.opt && S.opt.bn === 'goc' ? 'goc' : 'dg'; },
+  can() { const t = this.canGoc(); return t && this.boNhac() === 'dg' && BAI[t + '_dg'] ? t + '_dg' : t; },
   // những mẫu bài đang phát và bài sắp phát cần tới
   giu() { const s = new Set(); for (const b of [this.dang && this.dang.ten, this.muon]) if (b) for (const k of this.dich(b).mau) s.add(k); return s; },
   // ---- bắt đầu, kết thúc một bài ----

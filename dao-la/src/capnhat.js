@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-26-v2-5-ca-dao-thuc-giac',
+    ngay: '26/12/2026',
+    ten: 'v2.5 — Cả Đảo Thức Giấc',
+    ic: 'i_dep',
+    muc: [
+      'Mở menu thì cảnh phía sau vẫn sống. Nút nào cũng có tên, bớt nút trùng và chữ thừa.',
+      'Chiêu thức diễn lại toàn bộ: mười hai hệ mười hai chất, chiêu cuối có đèn rọi. Nước, gió, mưa ăn khớp với cảnh.',
+      'Chiêu nào ra chiêu nấy: gọi ba bò chín trâu là có đủ ba bò chín trâu chạy qua.',
+      'Bộ nhạc mới Đông Ấm cho mùa đông. Vào Cài đặt chạm bông tuyết để đổi qua lại với nhạc cũ.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-4-1-vung-suc-qua-dem',
     ngay: '26/12/2026',
     ten: 'v2.4.1 — Vững Sức Qua Đêm',

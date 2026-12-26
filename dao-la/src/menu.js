@@ -146,12 +146,37 @@ const NHO_AM = { nh: 6, tg: 8 }; // mức để bật lại khi chạm vào hìn
 function settings() {
   openModal(sheet(620, 300, 'Cài đặt', (x, y, w, h) => {
     const w2 = (w - 50) / 2, w3 = (w - 36 - 24) / 3, O = (i, n, ww, Y, hh) => [x + 18 + (i % n) * (ww + (n === 2 ? 14 : 12)), Y + (i / n | 0) * hh];
-    // thanh kéo to nhỏ: kéo hoặc chạm vào thanh để chỉnh, chạm vào hình để tắt hay bật lại
+    // thanh kéo to nhỏ: kéo hoặc chạm vào thanh để chỉnh, chạm vào hình để tắt hay bật lại; cuối hàng Nhạc là nút tròn đổi bộ nhạc Đông Ấm / Gió Đảo
     const keo = (i, k, bt, v) => {
-      const [X, q] = O(i, 2, w2, y + 48, 50), a = X + 58, b = X + w2 - 48, cy = q + 22, dat = X1 => { const n = clamp(Math.round((X1 - a) / (b - a) * 10), 0, 10); if (n === (k === 'nh' ? Am.mucNhac() : Am.mucTieng())) return; Am.dat(k, n); if (k === 'tg') sfx('chon'); };
-      rr(X, q, w2, 44, 12, '#ecdcb8', INK, 2); G.save(); if (!v) G.globalAlpha = .45; ico(G, hinhBT(bt), X + 9, cy - 15, 30); G.restore(); if (!v) { G.strokeStyle = '#c43d2b'; G.lineWidth = 4; G.lineCap = 'round'; G.beginPath(); G.moveTo(X + 11, cy + 13); G.lineTo(X + 37, cy - 13); G.stroke(); }
-      rr(a - 6, cy - 6, b - a + 12, 12, 6, '#a69a88', INK, 2.5); if (v) rr(a - 6, cy - 6, (b - a) * v / 10 + 12, 12, 6, '#57a84c', INK, 2.5); G.beginPath(); G.arc(a + (b - a) * v / 10, cy, 12, 0, 7); G.fillStyle = '#fff'; G.fill(); G.lineWidth = 2.5; G.strokeStyle = INK; G.stroke(); tx(v, X + w2 - 23, cy, 15, v ? INK : '#8e2320', { al: 'center' });
-      zone('am' + k, X, q, w2, 44, X1 => { if (X1 < a - 10) { if (v) NHO_AM[k] = v; Am.dat(k, v ? 0 : NHO_AM[k]); if (k === 'tg') sfx('chon'); } else dat(X1); commit(); }, { snd: k === 'nh' ? 'tap' : 0, ten: BTG[bt][1], cau: v ? 'Mức ' + v + ' trên 10' : 'Đang tắt', ic: hinhBT(bt), drag: (viec, X1) => { if (viec !== 'cancel') dat(X1); if (viec === 'end' || viec === 'cancel') commit(); } });
+      const [X, q] = O(i, 2, w2, y + 48, 50), coBn = k === 'nh', rw = coBn ? w2 - 50 : w2, a = X + 58, b = X + rw - 44, cy = q + 22, dat = X1 => { const n = clamp(Math.round((X1 - a) / (b - a) * 10), 0, 10); if (n === (k === 'nh' ? Am.mucNhac() : Am.mucTieng())) return; Am.dat(k, n); if (k === 'tg') sfx('chon'); };
+      rr(X, q, rw, 44, 12, '#ecdcb8', INK, 2); G.save(); if (!v) G.globalAlpha = .45; ico(G, hinhBT(bt), X + 9, cy - 15, 30); G.restore(); if (!v) { G.strokeStyle = '#c43d2b'; G.lineWidth = 4; G.lineCap = 'round'; G.beginPath(); G.moveTo(X + 11, cy + 13); G.lineTo(X + 37, cy - 13); G.stroke(); }
+      rr(a - 6, cy - 6, b - a + 12, 12, 6, '#a69a88', INK, 2.5); if (v) rr(a - 6, cy - 6, (b - a) * v / 10 + 12, 12, 6, '#57a84c', INK, 2.5); G.beginPath(); G.arc(a + (b - a) * v / 10, cy, 12, 0, 7); G.fillStyle = '#fff'; G.fill(); G.lineWidth = 2.5; G.strokeStyle = INK; G.stroke(); tx(v, X + rw - 21, cy, 15, v ? INK : '#8e2320', { al: 'center' });
+      zone('am' + k, X, q, rw, 44, X1 => { if (X1 < a - 10) { if (v) NHO_AM[k] = v; Am.dat(k, v ? 0 : NHO_AM[k]); if (k === 'tg') sfx('chon'); } else dat(X1); commit(); }, { snd: k === 'nh' ? 'tap' : 0, ten: BTG[bt][1], cau: v ? 'Mức ' + v + ' trên 10' : 'Đang tắt', ic: hinhBT(bt), drag: (viec, X1) => { if (viec !== 'cancel') dat(X1); if (viec === 'end' || viec === 'cancel') commit(); } });
+      if (coBn) {
+        const bx = X + w2 - 44, dg = !(S && S.opt && S.opt.bn === 'goc'), dn = isP('ambn') ? 1.5 : 0;
+        G.save(); if (!v) G.globalAlpha = .48;
+        rr(bx, q + dn, 44, 44, 22, dg ? '#2b5d7a' : '#3d8b57', INK, 2.5);
+        if (dg) {
+          // bông tuyết 6 cánh (Đông Ấm)
+          const cx0 = bx + 22, cy0 = q + 22 + dn;
+          G.strokeStyle = '#e8f7ff'; G.lineWidth = 2.4; G.lineCap = 'round';
+          for (let g = 0; g < 6; g++) {
+            const an = g * Math.PI / 3, dx = Math.cos(an), dy = Math.sin(an);
+            G.beginPath(); G.moveTo(cx0, cy0); G.lineTo(cx0 + dx * 12, cy0 + dy * 12);
+            const mx = cx0 + dx * 7.2, my = cy0 + dy * 7.2;
+            G.moveTo(mx, my); G.lineTo(mx + Math.cos(an + .65) * 4.4, my + Math.sin(an + .65) * 4.4);
+            G.moveTo(mx, my); G.lineTo(mx + Math.cos(an - .65) * 4.4, my + Math.sin(an - .65) * 4.4);
+            G.stroke();
+          }
+          G.fillStyle = '#fff'; G.beginPath(); G.arc(cx0, cy0, 2.3, 0, 7); G.fill();
+        } else ico(G, 'la', bx + 7, q + 7 + dn, 30);
+        G.restore();
+        zone('ambn', bx, q, 44, 44, () => {
+          S.opt.bn = dg ? 'goc' : 'dg'; commit();
+          if (typeof Nhac !== 'undefined' && Nhac.buoc) try { Nhac.buoc(); } catch (e) {}
+          toast(S.opt.bn === 'dg' ? 'Bộ nhạc: Đông Ấm' : 'Bộ nhạc: Gió Đảo');
+        }, { ten: dg ? 'Nhạc: Đông Ấm' : 'Nhạc: Gió Đảo', cau: dg ? 'Bộ nhạc mùa đông. Chạm để đổi sang Gió Đảo' : 'Bộ nhạc gốc. Chạm để đổi sang Đông Ấm', ic: dg ? 'i_nhac' : 'la' });
+      }
     };
     keo(0, 'nh', 'nhac', Am.mucNhac()); keo(1, 'tg', 'loa', Am.mucTieng());
     // công tắc. id giữ số cũ, bộ thử đang gọi theo

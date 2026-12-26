@@ -1,0 +1,456 @@
+// ===== Hieu2 (v2.5 mức 2): 12 hệ 12 chất riêng, không vòng tròn sàn, thời tiết chung, tương tác nước =====
+const MUC = [{ dat: 1, sang: .5, hat: .55 }, { dat: .82, sang: .95, hat: 1 }, { dat: 0, sang: 1.12, hat: 1.4 }];
+const HM = {
+  lua:   ['#ff5a1e', '#ffc93c'],
+  nuoc:  ['#2f9fe6', '#e8fbff'],
+  co:    ['#6fc24a', '#eaffb8'],
+  dat:   ['#b87a48', '#ffe2b0'],
+  dien:  ['#ffb000', '#fffbe0'],
+  dienX: ['#6d8bff', '#eaf2ff'],
+  gio:   ['#6fd8c6', '#f0fffb'],
+  bang:  ['#68d4f4', '#f2fdff'],
+  sat:   ['#a4b7c7', '#fff2cc'],
+  doc:   ['#9b44c9', '#b8ff6b'],
+  vo:    ['#e85a3a', '#ffe3a8'],
+  via:   ['#b8b0f0', '#f7f5ff'],
+  dem:   ['#2e2144', '#b88aff'],
+  trang: ['#ffe2b0', '#ffffff'],
+};
+const h2R = (a, b) => a + Math.random() * (b - a);
+const h2C = (at, r) => { const a = Math.random() * 6.283, q = r * Math.sqrt(Math.random()); return [at[0] + Math.cos(a) * q, at[1], at[2] + Math.sin(a) * q]; };
+
+class Hieu2 extends Hieu {
+  constructor(scene) {
+    super(scene);
+    this.L = new LopSang(scene);
+    this.V = new VoSang(scene, this.L.U);
+    this.D = new DenChieu(scene);
+    this.muc = 1; this.M = MUC[1]; this.ngoai = [];
+    this.L.mo(this.M.sang, 1);
+    this.muaT = 0; this.buiT = 0;
+  }
+  datMuc(i) { this.muc = i; this.M = MUC[i]; this.L.mo(this.M.sang, i); }
+  get ban() { return this.so > 0 || this.hat.length > 0 || this.nong > 0 || !!(this.L && this.L.ban) || !!(this.D && this.D.kr > 0); }
+  xoa() { super.xoa(); if (this.L) { this.L.xoa(); this.V.tat(); this.D.tat(); } }
+  n2(n) { return Math.max(1, Math.round(n * this.M.hat * (this.nhe ? .45 : 1))); }
+  capNhat(dt) {
+    if (typeof SAN !== 'undefined' && SAN.canh && SAN.canh.thoiTiet) {
+      const tt = SAN.canh.thoiTiet;
+      this.L.datGio(tt);
+      this.D.dem = tt.dem ? 1 : 0;
+      this._thoiTiet(dt, tt);
+    }
+    this.L.dau(); this.ghi_ = 1; this.vua = 1;
+    super.capNhat(dt);
+    this.ghi_ = 0;
+    for (const f of this.ngoai) f(this.L, dt);
+    this.L.buoc(dt);
+    this.L.cuoi();
+    this.D.buoc(dt * 1000, .55 + .45 * this.M.sang);
+  }
+  // thời tiết chung của sân: mưa bay theo gió, bụi hanh bay sát đất
+  _thoiTiet(dt, tt) {
+    if (calm() || this.nhe) return;
+    const L = this.L, gx = tt.gio[0] * tt.sucGio, gz = tt.gio[1] * tt.sucGio;
+    if (tt.mua > .18) {
+      this.muaT += dt * tt.mua * 28;
+      while (this.muaT >= 1) {
+        this.muaT -= 1;
+        const x = h2R(-7.5, 7.5), z = h2R(-5.5, 5.5);
+        L.h('tia', [x, h2R(4.2, 6.2), z], [gx * 2.4, -10.5, gz * 2.4], { w: .018, h: .34, keo: 1, g: 0, l: .48, mau: '#a8d6f0', mau2: '#eefaff', op: .42, cong: .25, gioK: .5 });
+      }
+    } else if (tt.sucGio > .55 && tt.mua < .05) {
+      this.buiT += dt * tt.sucGio * 5;
+      while (this.buiT >= 1) {
+        this.buiT -= 1;
+        L.h('khoi', [h2R(-6.5, 3), h2R(.12, .55), h2R(-4.2, 4.2)], [gx * 2.6, h2R(.05, .25), gz * 2.6], { w: h2R(.35, .65), lon: [.6, 1.4], l: 1.1, mau: '#caa97e', mau2: '#efe0c2', cong: 0, op: .22, gioK: 1.2 });
+      }
+    }
+  }
+  _ghi(k, x, y, z, qx, qy, qz, qw, a, b, c, m) {
+    const L = this.L;
+    if (!this.ghi_ || this.nong > 0) return super._ghi(k, x, y, z, qx, qy, qz, qw, a, b, c, m);
+    if (!(a * b * c)) return;
+    let giu = this.M.dat, S = this.M.sang;
+    const yx = 2 * (qx * qy - qw * qz), yy = 1 - 2 * (qx * qx + qz * qz), yz = 2 * (qy * qz + qw * qx);
+    const mx = m ? Math.max(m[0], m[1], m[2]) : 1, mn = m ? Math.min(m[0], m[1], m[2]) : 1;
+    const sac = m && mx > .8 && mn < .42, hs = v => Math.min(1, Math.pow(v, .4545));
+    if (k === 'lua') {
+      const s = (x * 3.1 + z * 1.7) % 1;
+      L.o(5, x + yx * b * .52, y + yy * b * .52, z + yz * b * .52, 1, yx, yy, yz, a * .62, b * .74, 0, s, sM('#ff4a14'), sM('#ffb52a'), Math.min(1, S * 1.05), .45);
+      L.o(0, x + yx * b * .4, y + yy * b * .4, z + yz * b * .4, 0, 0, 0, 0, a * .85, a * .85, 0, 0, sM('#ff6a1c'), sM('#ffb13a'), .2 * S, 1);
+    } else if (k === 'giot') {
+      L.o(10, x, y, z, 1, yx, yy, yz, a * .42, b * .62, 0, 0, sM('#3aa6ea'), sM('#ffffff'), Math.min(1, S), .25);
+    } else if (k === 'con' && sac && m[2] < m[0] * .6) {
+      const h = [hs(m[0]), hs(m[1]), hs(m[2])];
+      L.o(1, x, y, z, 1, yx, yy, yz, Math.max(a * .85, .05), b * .75, 0, 0, h, sM('#fffbe6'), .5 * S, 1);
+    } else if (k === 'vien' && sac && m[2] < m[0] * .6) {
+      const h = [hs(m[0]), hs(m[1]), hs(m[2])];
+      L.o(0, x, y, z, 0, 0, 0, 0, a * 1.25, a * 1.25, 0, 0, h, sM('#ffe9a0'), .45 * S, 1);
+    } else if (k !== 'sao' && k !== 'vet' && k !== 'set') giu = 1;
+    else if (k === 'sao') giu *= .8;
+    else if (k === 'set') giu *= .8;
+    if (!giu) return;
+    super._ghi(k, x, y, z, qx, qy, qz, qw, a * giu, b * giu, c * giu, m);
+  }
+  // ---- viên gạch hiệu ứng ----
+  tan(at, mau, n, o = {}) {
+    const L = this.L, r = o.r || .5, v = o.v || 1.2;
+    for (let i = 0; i < this.n2(n); i++) {
+      const a = h2R(0, 6.28), q = h2R(.2, 1) * r;
+      L.h('quang', [at[0] + Math.cos(a) * q, at[1] + h2R(-.1, .3), at[2] + Math.sin(a) * q], [Math.cos(a) * v * h2R(.2, 1), h2R(.6, 1.6) * (o.len || 1.4), Math.sin(a) * v * h2R(.2, 1)], { w: h2R(.05, .11) * (o.to || 1), g: o.g == null ? -.9 : o.g, can: 1.1, l: h2R(.5, 1.15), mau: mau[0], mau2: mau[1], tre: h2R(0, o.tre || .12), cuon: o.cuon, tam: at, op: 1 });
+    }
+  }
+  tia(at, mau, n, o = {}) {
+    const L = this.L, v = o.v || 6;
+    for (let i = 0; i < this.n2(n); i++) {
+      const a = h2R(0, 6.28), b = h2R(o.b0 == null ? -.25 : o.b0, 1), c = Math.sqrt(1 - b * b * .8), s = v * h2R(.45, 1.1);
+      L.h('tia', [at[0] + Math.cos(a) * .15, at[1], at[2] + Math.sin(a) * .15], [Math.cos(a) * c * s, b * s * .8, Math.sin(a) * c * s], { w: h2R(.035, .07) * (o.to || 1), h: h2R(.16, .3) * (o.to || 1), keo: 1, g: o.g == null ? 5 : o.g, can: o.can == null ? 3.5 : o.can, l: h2R(.22, .46) * (o.l || 1), mau: mau[0], mau2: mau[1] });
+    }
+  }
+  khoi2(at, n, o = {}) {
+    const L = this.L;
+    for (let i = 0; i < Math.max(1, Math.round(n * (this.nhe ? .5 : 1))); i++) {
+      const p = h2C(at, o.r || .4); p[1] += h2R(0, .25);
+      L.h('khoi', p, [h2R(-.4, .4), h2R(.5, 1.3) * (o.len || 1), h2R(-.4, .4)], { w: h2R(.42, .7) * (o.to || 1), lon: [.5, 1.55], l: h2R(.7, 1.15) * (o.l || 1), mau: o.mau || '#3b2b33', mau2: o.mau2 || '#a08a80', cong: 0, op: o.op || .62, xoay: h2R(-.5, .5), r: h2R(-.4, .4), tre: h2R(0, o.tre || .12), can: 1, giu: .15 });
+    }
+  }
+  luaLen(at, n, o = {}) {
+    const L = this.L;
+    for (let i = 0; i < this.n2(n); i++) {
+      const p = h2C(at, o.r || .5), s = h2R(.7, 1.25) * (o.to || 1);
+      L.h('lua', [p[0], at[1] + s * .42, p[2]], [0, h2R(.5, 1.4) * (o.len || 1), 0], { w: .3 * s, h: .55 * s, r: h2R(-.25, .25), lon: [.55, 1.1], l: h2R(.32, .55) * (o.l || 1), mau: o.mau || '#ff4a14', mau2: o.mau2 || '#ffb52a', cong: .45, tre: h2R(0, o.tre || .16), vao: .1, giu: .6 });
+    }
+  }
+  loa(at, mau, to = 1, ms = 260) {
+    const L = this.L, l = ms / 1000;
+    L.h('quang', at, [0, 0, 0], { w: 1.45 * to, lon: [.6, 1.25], l, mau: mau[0], mau2: mau[1], op: .92, vao: .04, giu: .1 });
+    L.h('sao', at, [0, 0, 0], { w: 1.2 * to, lon: [.7, 1.2], l: l * .8, mau: mau[0], mau2: '#ffffff', op: 1, vao: .04, giu: .2, r: h2R(-.3, .3) });
+  }
+  // ---- KHÔNG vẽ vòng tròn phẳng trên sàn: chỉ giữ vòng chấn động đứng trên không khi o.dung = 1; trên sàn thay bằng bụi/vết rạn hữu cơ ----
+  vong(at, mau, r = 1.2, o = {}) {
+    at = HI_V(at); const ms = o.ms || 380;
+    const c = new THREE.Color(mau), sac = [c.r, c.g, c.b].map(v => Math.min(1, Math.pow(v, .4545)));
+    if (o.dung) {
+      this.L.h('vong', at.map((v, i) => v + this._truc().g[i] * (o.gan || 0)), [0, 0, 0], { w: r * 1.05, lon: [.2, 1], l: ms * .0011, mau: sac, mau2: '#ffffff', op: .82, vao: .03, giu: .35, cong: .7 });
+      return this._cho(ms);
+    }
+    // trên sàn: bụi tỏa và vết hữu cơ mép rách, tuyệt đối không vẽ vòng tròn
+    this.L.s('vet', at, r * .88, { l: ms * .0016, mau: sac, mau2: '#fff6dd', cong: .22, lon: [.45, 1.05], vao: .06, giu: .45, op: .45 });
+    const n = this.nhe ? 5 : 9;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * 6.283 + h2R(-.2, .2), sp = r * 1.45;
+      this.L.h('khoi', [at[0] + Math.cos(a) * r * .25, .14, at[2] + Math.sin(a) * r * .25], [Math.cos(a) * sp, h2R(.25, .65), Math.sin(a) * sp], { w: .28 + r * .08, lon: [.5, 1.4], l: .48, mau: '#9f8364', mau2: '#ead8b8', cong: 0, op: .38, can: 2.8, giu: .15 });
+    }
+    return this._cho(ms);
+  }
+  _sao(at, mau, to = 1, n = 5, o = {}) {
+    const p = HI_V(at), h = mau[mau.length - 1], c = this._truc().g;
+    this.loa(p.map((v, i) => v + c[i] * .5), [h, '#ffffff'], .55 * to, 220);
+    return super._sao(at, mau, to, n, o);
+  }
+  vet(at, huong = [1, 0, 0], mau = '#f8ecd2', o = {}) {
+    at = HI_V(at); const T = this._truc(), to = o.to || 1;
+    let g;
+    if (typeof huong === 'number') g = huong * Math.PI / 180;
+    else { const h = HI_V(huong), d = v => h[0] * v[0] + h[1] * v[1] + h[2] * v[2]; g = Math.atan2(d(T.l), d(T.p)); }
+    const c = sM(mau.length === 7 ? mau : '#ffffff');
+    this.L.h('liem', at.map((v, i) => v + T.g[i] * .6), [0, 0, 0], { w: 1.25 * to, h: 1.25 * to, r: g, l: (o.ms || 260) * .0013, mau: c, mau2: '#ffffff', op: 1, vao: .02, giu: .95, cong: .55, lon: [.92, 1.08] });
+    return super.vet(at, huong, mau, o);
+  }
+  bui(at, n = 7) {
+    at = HI_V(at);
+    this.khoi2([at[0], .12, at[2]], n * .45, { mau: '#a98a62', mau2: '#f0dcb4', r: .7, op: .42, to: .8, l: .7, len: .5 });
+    return super.bui(at, n);
+  }
+  // ---- 12 hệ, 12 chất riêng ----
+  no(at, loai, o = {}) {
+    at = HI_V(at);
+    const cuLoai = { lua: 'lua', nuoc: 'nuoc', co: 'la', la: 'la', dat: 'dat', dien: 'dien', gio: 'gio', bang: 'nuoc', sat: 'manh', doc: 'la', vo: 'trang', via: 'gio', dem: 'manh' }[loai] || loai;
+    super.no(at, cuLoai, o);
+    const n = o.n || 16, K = Math.min(1.75, Math.min(1.7, n / 16) * (o.to || 1)), L = this.L, lon = n >= 10, g = [at[0], 0, at[2]];
+    if (loai === 'la') loai = 'co';
+    const mau = HM[loai] || HM.trang;
+    if (loai === 'lua') {
+      this.tan(at, HM.lua, 7 * K + 2, { r: .35, v: 1.8, len: 1.8 });
+      if (lon) {
+        this.loa(at, ['#ff7a22', '#fff0b8'], K);
+        this.luaLen([at[0], Math.max(.05, at[1] - .5), at[2]], 9 * K, { r: .6 * K, to: 1.1 * K, len: 1.6 });
+        this.tia(at, HM.lua, 9 * K, { v: 5.5, g: 2 });
+        this.khoi2([at[0], at[1] + .4, at[2]], 3 * K, { to: 1, tre: .2 });
+        if (at[1] < 2.0) L.s('nut', at, 1.35 * K, { l: 1.7, mau: '#ff4a12', mau2: '#ffe28a', cong: 3.2, vao: .04, giu: .9, lon: [.55, 1] });
+        this.D.chop(at, '#ff7a2c', 16 * K, 420);
+      }
+      // lửa gặp nước đang ngập -> xì hơi nước
+      if (typeof SAN !== 'undefined' && SAN.luatN && SAN.luatN.k > .2) this.khoi2([at[0], .4, at[2]], 5 * K, { mau: '#d4e2ea', mau2: '#ffffff', op: .55, len: 1.5, to: 1.1 });
+    } else if (loai === 'nuoc') {
+      this.nuocVo(at, K, lon);
+    } else if (loai === 'co') {
+      // Cỏ: rễ đội gạch, lá xoáy, mầm mọc
+      this.tan(at, HM.co, 7 * K, { r: .5, v: 1.5, len: 1.5, cuon: 4 });
+      if (lon) {
+        this.loa(at, HM.co, K * .72);
+        L.s('vet', g, 1.3 * K, { l: 1.6, mau: '#3f8a36', mau2: '#b8e878', cong: .08, op: .62, lon: [.5, 1.05] });
+        for (let i = 0; i < this.n2(7 * K); i++) {
+          const a = h2R(0, 6.28), r = h2R(.2, .85) * K;
+          L.h('tinh', [g[0] + Math.cos(a) * r, .15, g[2] + Math.sin(a) * r], [Math.cos(a) * .4, h2R(1.2, 2.4), Math.sin(a) * .4], { w: .12 * K, h: .28 * K, g: 3.5, l: .65, mau: '#4aa03e', mau2: '#d5f59c', cong: .15, xoay: h2R(-4, 4) });
+        }
+        this.D.chop(at, '#9be870', 11 * K, 260);
+      }
+    } else if (loai === 'dat') {
+      // Đất: đá trồi, bụi dày, sân rung
+      this.khoi2([g[0], .22, g[2]], 6 * K, { mau: '#8d6442', mau2: '#e2c499', r: .8 * K, to: 1.15 * K, op: .62, len: .75, l: 1.05 });
+      if (lon) {
+        L.s('nut', g, 1.45 * K, { l: 1.8, mau: '#5a3a22', mau2: '#c89b6e', cong: 2.6, vao: .04, giu: .85 });
+        for (let i = 0; i < this.n2(7 * K); i++) {
+          const a = h2R(0, 6.28), v = h2R(1.6, 3.8) * K;
+          L.h('tinh', [g[0] + Math.cos(a) * .3, .2, g[2] + Math.sin(a) * .3], [Math.cos(a) * v, h2R(2.2, 4.4), Math.sin(a) * v], { w: .14 * K, h: .24 * K, g: 13, l: .65, mau: '#8b5732', mau2: '#e2be8f', cong: 0, xoay: h2R(-7, 7) });
+        }
+        if (typeof SAN !== 'undefined' && SAN.canh && SAN.canh.gach) SAN.canh.gach(g[0], g[2], .7 * K);
+        this.D.chop(at, '#e0b078', 11 * K, 260);
+      }
+    } else if (loai === 'dien') {
+      // Điện: chớp gãy khúc, nháy trắng, tia lan theo khe gạch & vũng nước
+      this.tia(at, HM.dien, 8 * K, { v: 8.5, g: 0, can: 6, to: 1.1 });
+      if (lon) {
+        this.loa(at, ['#ffb81e', '#fff6cc'], K * .72);
+        if (at[1] < 2.0) this.luoiSan(at, 1.6 * K, .65);
+        this.D.chop(at, '#d8e6ff', 20 * K, 260);
+        const wet = typeof SAN !== 'undefined' && SAN.luatN && SAN.luatN.k > .2 ? 1.55 : 1;
+        for (let i = 0; i < this.n2(3 * wet); i++) {
+          const a = h2R(0, 6.28), rad = (1.1 + (wet > 1 ? .7 : 0)) * K;
+          this.set2(at, [at[0] + Math.cos(a) * rad, .08, at[2] + Math.sin(a) * rad], { ms: 200, day: .1, tre: i * 38 });
+        }
+      }
+    } else if (loai === 'gio') {
+      // Gió: luồng cuốn lá bụi theo hướng gió, cỏ rạp
+      const gx = L.gio.x, gz = L.gio.z;
+      for (let i = 0; i < this.n2(10 * K); i++) {
+        const a = h2R(0, 6.28), r = h2R(.2, .9) * K;
+        L.h('tia', [at[0] + Math.cos(a) * r, at[1] + h2R(-.3, .5), at[2] + Math.sin(a) * r], [gx * 3.5 - Math.sin(a) * 3.2, h2R(.4, 1.5), gz * 3.5 + Math.cos(a) * 3.2], { w: .06 * K, h: .48 * K, keo: 1, cuon: 6.5, tam: at, l: .52, mau: HM.gio[0], mau2: HM.gio[1], cong: .6 });
+      }
+      if (lon) {
+        this.khoi2([g[0], .18, g[2]], 4 * K, { mau: '#9cdcd0', mau2: '#f4fffb', r: .9 * K, op: .38, to: .95 * K, len: .6 });
+        L.s('vet', g, 1.3 * K, { l: .8, mau: '#a8e8dc', mau2: '#ffffff', cong: .3, op: .34, lon: [.6, 1.25] });
+        this.D.chop(at, '#baf6ea', 10 * K, 220);
+      }
+    } else if (loai === 'bang') {
+      // Băng: tinh thể mọc nhọn, hơi lạnh bò sát đất, vỡ vụn tinh thể
+      for (let i = 0; i < this.n2(10 * K); i++) {
+        const a = h2R(0, 6.28), v = h2R(1.6, 4.2) * K;
+        L.h('tinh', [at[0] + Math.cos(a) * .2, at[1], at[2] + Math.sin(a) * .2], [Math.cos(a) * v, h2R(1.4, 3.6), Math.sin(a) * v], { w: h2R(.09, .18) * K, h: h2R(.22, .42) * K, g: 10, l: h2R(.48, .85), mau: HM.bang[0], mau2: HM.bang[1], cong: .45, xoay: h2R(-9, 9) });
+      }
+      if (lon) {
+        this.loa(at, HM.bang, K * .85);
+        this.khoi2([g[0], .14, g[2]], 5 * K, { mau: '#82d0eb', mau2: '#f2fcff', r: .95 * K, op: .48, to: 1.05 * K, len: .22, l: 1.2 });
+        L.s('vet', g, 1.45 * K, { l: 2.0, mau: '#58bfe6', mau2: '#f0fdff', cong: .38, op: .72, lon: [.55, 1.08] });
+        this.D.chop(at, '#9be8ff', 14 * K, 300);
+      }
+    } else if (loai === 'sat') {
+      // Sắt: mảnh thép xoay, tia lửa mài sáng rực, vết cắt sắc trên sàn
+      this.tia(at, ['#ff9a2e', '#fff7cc'], 12 * K, { v: 9.5, g: 7.5, can: 2.5, to: 1.05 });
+      for (let i = 0; i < this.n2(7 * K); i++) {
+        const a = h2R(0, 6.28), v = h2R(1.8, 4.4) * K;
+        L.h('tinh', [at[0], at[1], at[2]], [Math.cos(a) * v, h2R(1.2, 3.2), Math.sin(a) * v], { w: .1 * K, h: .28 * K, g: 12, l: .58, mau: '#7e93a6', mau2: '#f2f7fa', cong: .25, xoay: h2R(-16, 16) });
+      }
+      if (lon) {
+        this.loa(at, ['#d2e0ec', '#ffffff'], K * .78, 210);
+        L.s('nut', g, 1.15 * K, { l: 1.5, mau: '#4a5a68', mau2: '#ffce6b', cong: 3.4, op: .78 });
+        this.D.chop(at, '#ffe6b8', 15 * K, 220);
+      }
+    } else if (loai === 'doc') {
+      // Độc: bong bóng sền sệt, khói xanh tím, vết cỏ héo trên đất
+      for (let i = 0; i < this.n2(9 * K); i++) {
+        const p = h2C(at, .65 * K);
+        L.h('bong', p, [h2R(-.8, .8), h2R(.9, 2.2), h2R(-.8, .8)], { w: h2R(.11, .22) * K, lon: [.5, 1.25], g: -.3, can: 1.6, l: h2R(.55, 1.05), mau: '#8d36bd', mau2: '#a6ff5a', cong: .28, op: .88 });
+      }
+      if (lon) {
+        this.khoi2([g[0], .26, g[2]], 6 * K, { mau: '#52226b', mau2: '#98e05a', r: .8 * K, op: .58, to: 1.05 * K, len: .7, l: 1.25 });
+        L.s('vung', g, 1.4 * K, { l: 2.0, mau: '#5a2475', mau2: '#a8f05c', cong: .1, op: .82 });
+        this.D.chop(at, '#a852e0', 12 * K, 300);
+      }
+    } else if (loai === 'vo') {
+      // Võ: vệt tay chân, sóng chấn động đứng trên không, gạch lún
+      this.loa(at, HM.vo, K * .95, 220);
+      this.tia(at, HM.vo, 10 * K, { v: 7.5, g: 2, can: 4, to: 1.15 });
+      if (lon) {
+        this.vong(at, '#ffd58a', 1.35 * K, { dung: 1, ms: 260, gan: .25 });
+        this.khoi2([g[0], .18, g[2]], 5 * K, { mau: '#a67b56', mau2: '#f4dcc0', r: .85 * K, op: .52, len: .45 });
+        L.s('nut', g, 1.35 * K, { l: 1.6, mau: '#7c4c2e', mau2: '#ffe2b0', cong: 3.0, op: .82 });
+        if (typeof SAN !== 'undefined' && SAN.canh && SAN.canh.gach) SAN.canh.gach(g[0], g[2], .95 * K);
+        this.D.chop(at, '#ff9c66', 15 * K, 240);
+      }
+    } else if (loai === 'via') {
+      // Vía: khói trắng mờ lệch nhịp, đốm hồn, mảnh đá tự nhấc bổng lên
+      this.khoi2([at[0], at[1] - .1, at[2]], 5 * K, { mau: '#6a62ad', mau2: '#f4f2ff', r: .75 * K, op: .52, to: 1.05 * K, len: 1.25, l: 1.15 });
+      this.tan(at, HM.via, 8 * K, { r: .65 * K, v: .9, len: 2.0, cuon: 3.5 });
+      if (lon) {
+        for (let i = 0; i < this.n2(6 * K); i++) {
+          const a = h2R(0, 6.28), r = h2R(.35, 1.05) * K;
+          L.h('tinh', [g[0] + Math.cos(a) * r, .12, g[2] + Math.sin(a) * r], [0, h2R(.7, 1.6), 0], { w: .11 * K, h: .14 * K, g: -.6, l: 1.05, mau: '#9d95dc', mau2: '#ffffff', cong: .35, xoay: h2R(-3, 3) });
+        }
+        L.s('vet', g, 1.35 * K, { l: 1.5, mau: '#5a5296', mau2: '#ebe8ff', cong: .28, op: .48 });
+        this.D.chop(at, '#c8c2ff', 13 * K, 340);
+      }
+    } else if (loai === 'dem') {
+      // Đêm: bóng đen trườn trên đất nuốt sáng, đốm mắt/sao lóe lên
+      this.khoi2([g[0], .22, g[2]], 6 * K, { mau: '#160f26', mau2: '#46336b', r: .85 * K, op: .76, to: 1.15 * K, len: .45, l: 1.2 });
+      for (let i = 0; i < this.n2(6 * K); i++) {
+        const p = h2C(at, .75 * K);
+        L.h('sao', [p[0], p[1] + h2R(-.1, .5), p[2]], [h2R(-.5, .5), h2R(.3, 1.1), h2R(-.5, .5)], { w: h2R(.14, .28) * K, l: .62, mau: '#c88aff', mau2: '#fff2a8', cong: 1, nhap: 1 });
+      }
+      if (lon) {
+        L.s('vet', g, 1.65 * K, { l: 1.9, mau: '#140c24', mau2: '#6b49a8', cong: 0, op: .82 });
+        this.D.chop(at, '#8858d8', 11 * K, 300);
+      }
+    } else {
+      this.tan(at, mau, 5 * K, { r: .3, v: 1.6 });
+      if (lon) { this.loa(at, mau, K * .8); this.tia(at, mau, 6 * K, { v: 4.5 }); this.D.chop(at, mau[1], 14 * K, 260); }
+    }
+  }
+  // nước 1.2: bắn theo cung rơi, vỡ thành giọt, để lại vũng loang mép hữu cơ không vòng tròn; tương tác lửa/đất/băng/điện
+  nuocVo(at, K = 1, lon = 1) {
+    const L = this.L, M = HM.nuoc, g = [at[0], 0, at[2]];
+    for (let i = 0; i < this.n2(9 * K); i++) {
+      const a = h2R(0, 6.28), v = h2R(.9, 2.6) * K;
+      L.h('giot', [at[0] + Math.cos(a) * .2, at[1], at[2] + Math.sin(a) * .2], [Math.cos(a) * v, h2R(1.8, 4.2), Math.sin(a) * v], { w: h2R(.06, .12), h: h2R(.12, .22), keo: 1, g: 11.5, l: h2R(.5, .85), mau: M[0], mau2: '#ffffff', cong: .25, giu: .8 });
+    }
+    if (!lon) return;
+    L.h('quang', at, [0, 0, 0], { w: 1.35 * K, l: .28, mau: M[0], mau2: M[1], op: .62, vao: .05 });
+    const n = this.nhe ? 6 : 12;
+    for (let i = 0; i < n; i++) {
+      const a = i / n * 6.283 + h2R(-.15, .15), r = .48 * K, h = h2R(.46, .82) * K, dx = Math.cos(a), dz = Math.sin(a);
+      L.h('lua', [g[0] + dx * r, h * .75, g[2] + dz * r], [dx * 1.25 * K, .95 * K, dz * 1.25 * K], { dat: [dx * .42, .9, dz * .42], w: .28 * K, h, lon: [.35, 1.12], g: 4.8, l: h2R(.34, .52), mau: '#1f86dc', mau2: '#7fd2ff', cong: .12, giu: .75, vao: .06 });
+    }
+    // vũng nước hữu cơ + bóng ướt đậm trên sàn (không vẽ vòng tròn đồng tâm)
+    this.vung(g, 1.5 * K, 1.6);
+    L.s('vet', g, 1.75 * K, { l: 2.3, mau: '#1a384c', mau2: '#3f84a8', cong: 0, op: .38, lon: [.7, 1.05] });
+    this.D.chop(at, '#7fd0ff', 14 * K, 300);
+    // tương tác nguyên tố với thú gần chỗ chạm
+    if (typeof SAN !== 'undefined' && SAN.cons) {
+      for (const c of SAN.cons) {
+        if (!c.song) continue;
+        const p = c.g.position;
+        if (Math.hypot(p.x - g[0], p.z - g[2]) > 2.2) continue;
+        if (c.u.fx && c.u.fx.bong || c.u.el === 'lua') {
+          this.khoi2([p.x, .65, p.z], 5, { mau: '#d4e2ea', mau2: '#ffffff', op: .58, len: 1.5, to: 1.05 });
+        } else if (c.u.el === 'dat') {
+          L.s('vung', [p.x, 0, p.z], 1.15, { l: 1.8, mau: '#6a482d', mau2: '#9a714c', cong: 0, op: .78 });
+        } else if (c.u.el === 'bang') {
+          L.s('vet', [p.x, 0, p.z], 1.25, { l: 2.1, mau: '#80d8f5', mau2: '#ffffff', cong: .35, op: .68 });
+        } else if (c.u.el === 'dien') {
+          this.luoiSan([p.x, 0, p.z], 1.4, .55);
+        }
+      }
+    }
+    this._hatNem('giot', [g[0], .3, g[2]], HI_MAU.nuoc, this._sl(7), 1.8 * K, 4.2, .26, { keo: 1, nay: 0, l: .7 });
+  }
+  vung(p, r, l = 1.4, o = {}) { return this.L.s('vung', p, r, { l, mau: '#1d7ac2', mau2: '#c8f0ff', cong: .12, lon: [.5, 1.04], vao: .06, giu: .72, op: .88, ...o }); }
+  luoiSan(p, r, l = .6, o = {}) { return this.L.s('luoi', p, r, { l, mau: '#ffb81e', mau2: '#fffce8', cong: .8, lon: [.55, 1], vao: .03, giu: .5, y: .015, ...o }); }
+  set2(a, b, { ms = 240, day = .16, tre = 0, khuc = 0, lech = .22, mau = HM.dien, nhanh = 0 } = {}) {
+    const L = this.L, P = v => HI_V(typeof v === 'function' ? v() : v);
+    let nh = -1, O = [], n = khuc;
+    const f = t => {
+      t -= tre; if (t < 0) return;
+      const A = P(a), B = P(b), d = [0, 1, 2].map(i => B[i] - A[i]), l = Math.hypot(...d) || 1;
+      if (!n) n = Math.max(4, Math.min(11, Math.round(l / .36)));
+      const e = t / 55 | 0;
+      if (e !== nh) { nh = e; O = [...Array(n + 1)].map((_, i) => i && i < n ? [0, 1, 2].map(() => h2R(-1, 1) * lech * Math.min(1, l * .5)) : [0, 0, 0]); }
+      const k = t / ms, op = (k < .65 ? 1 : 1 - (k - .65) / .35) * (e % 3 === 2 ? .62 : 1) * L.sang;
+      const w = day * (1 + (k < .2 ? 1 - k * 5 : 0));
+      let p = A;
+      for (let i = 1; i <= n; i++) {
+        const q = [0, 1, 2].map(j => A[j] + d[j] * i / n + O[i][j]);
+        const v = q.map((x, j) => x - p[j]), m = Math.hypot(...v) || 1e-3;
+        L.o(9, (p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2, 1, v[0] / m, v[1] / m, v[2] / m, w * 2.5, m * .56, i === n ? 1 : 0, 0, sM(mau[0]), sM(mau[1]), op, .45);
+        p = q;
+      }
+      if (nhanh && e % 2 === 0) {
+        const i = 1 + (e * 3) % (n - 1), q = [0, 1, 2].map(j => A[j] + d[j] * i / n + O[i][j]);
+        const r = [q[0] + O[i][0] * 4, q[1] - .5, q[2] + O[i][2] * 4], v = r.map((x, j) => x - q[j]), m = Math.hypot(...v) || 1e-3;
+        L.o(9, (r[0] + q[0]) / 2, (r[1] + q[1]) / 2, (r[2] + q[2]) / 2, 1, v[0] / m, v[1] / m, v[2] / m, w * 1.7, m * .55, 1, 0, sM(mau[0]), sM(mau[1]), op * .85, .45);
+      }
+    };
+    return this.keoDai(ms + tre, f);
+  }
+  keoDai(ms, f) {
+    let t = 0;
+    const g = (L, dt) => { t += dt * 1000; if (t < ms) f(t, t / ms); else { this.ngoai = this.ngoai.filter(x => x !== g); f(ms, 1, 1); } };
+    this.ngoai.push(g);
+    return this._cho(ms);
+  }
+  // 1.5 Kiện Trời: mây giông đậm tối hơn, tia sét dày và sáng lõi hơn để không lẫn vào mây; không vẽ vòng tròn sàn
+  set(at, o = {}) {
+    at = HI_V(at);
+    const lon = !!o.to, to = lon ? (o.to === true ? 1 : o.to) : 1, H = o.cao || (lon ? 4.0 : 3.6);
+    const cho = lon ? 610 : 130, L = this.L, g = [at[0], 0, at[2]], dinh = [at[0], H + .15, at[2]];
+    const cu = super.set(at, o);
+    if (lon) {
+      for (let i = 0; i < 5; i++) {
+        const a = h2R(0, 6.28);
+        this.set2([at[0] + Math.cos(a) * .7, H + h2R(-.1, .3), at[2] + Math.sin(a) * .7], [at[0] - Math.cos(a) * .6, H + h2R(-.2, .2), at[2] - Math.sin(a) * .6], { ms: 140, day: .08, tre: i * 100, lech: .2, mau: HM.dien });
+      }
+      // cụm mây giông tối đậm nổi rõ tia sét
+      this.khoi2([at[0], H, at[2]], 7, { mau: '#17152b', mau2: '#3c3962', r: 1.05, to: 1.55, len: .08, op: .88, l: 1.15 });
+      this.luoiSan(g, 1.15 * to, .62);
+    }
+    this._cho(cho).then(() => {
+      const d = lon ? .31 * to : .23;
+      // tia chính dày, lõi trắng rực nổi bật trên nền mây tối
+      this.set2(dinh, [at[0], .05, at[2]], { ms: lon ? 460 : 270, day: d * 1.25, nhanh: 1, lech: .34, mau: ['#ffd84e', '#ffffff'] });
+      this.set2([at[0] + .18, H, at[2]], [at[0], .05, at[2]], { ms: lon ? 350 : 200, day: d * .62, lech: .48, mau: HM.dienX });
+      if (lon) this.set2([at[0] - .85, H, at[2] + .18], [at[0] - .08, .28, at[2]], { ms: 290, day: d * .7, tre: 65, lech: .34, mau: ['#ffc42a', '#ffffff'] });
+    });
+    this._cho(cho + 60).then(() => {
+      const K = lon ? 1.75 * to : 1;
+      this.luoiSan(g, 1.85 * K, lon ? 1.0 : .65);
+      L.h('quang', [at[0], .55, at[2]], [0, 0, 0], { w: 1.9 * K, l: .26, mau: '#9bb4ff', mau2: '#ffffff', op: .68, vao: .03, giu: .12 });
+      this.tia([at[0], .3, at[2]], HM.dien, 15 * K, { v: 9.5, g: 3, can: 5, b0: 0, to: 1.3 });
+      this.D.chop([at[0], 1.6, at[2]], '#e8f0ff', lon ? 18 : 11, lon ? 380 : 240, .18);
+      L.s('nut', g, 1.05 * K, { l: 1.5, mau: '#ff9d1e', mau2: '#fff3b0', cong: 3.1, giu: .9, vao: .03 });
+    });
+    return cu;
+  }
+  cotLua(at, o = {}) {
+    at = HI_V(at); const to = o.to || 1, L = this.L, g = [at[0], 0, at[2]], T = 760, het = 330, V = this.V.cot;
+    const cu = super.cotLua(at, o);
+    L.s('nut', g, 2.5 * to, { l: 2.3, mau: '#ff3f0e', mau2: '#fff0a0', cong: 4.2, vao: .05, giu: .95, lon: [.45, 1] });
+    this.D.chop([at[0], 1.5, at[2]], '#ff6a1e', 26, T + het + 150, .7);
+    V.forEach((m, i) => {
+      m.visible = true; m.position.set(at[0], 0, at[2]);
+      const u = m.material.uniforms; u.kieu.value = 0; u.loe.value = 0;
+      u.ma.value.set(...sM(i ? '#ff7a16' : '#f5380e')); u.mb.value.set(...sM(i ? '#ffe27a' : '#ffa51f'));
+      m.rotation.y = i * 2;
+    });
+    this.keoDai(T + het, (t, k, xong) => {
+      const e = Math.max(.001, hiBat(t / 420)), r = Math.max(0, (t - T) / het);
+      V.forEach((m, i) => {
+        const w = (i ? .62 : 1) * to;
+        m.scale.set(w * (.55 + .45 * e), (i ? 2.7 : 3.5) * to * e, w * (.55 + .45 * e));
+        m.material.uniforms.k.value = r;
+        m.material.uniforms.op.value = Math.min(1, this.M.sang * 1.02) * .92;
+        if (xong) m.visible = false;
+      });
+    });
+    const lop = this.nhe ? 5 : 9;
+    for (let i = 0; i < lop; i++) this._cho(i * 75).then(() => {
+      this.tan([at[0], .2 + i * .2, at[2]], HM.lua, 4, { r: 1 * to, v: .6, len: 3.4, cuon: 5, to: 1.3 });
+      this.luaLen(g, 2, { r: 1.05 * to, to: 1.15 * to, len: 2.4 });
+      if (i > 2) this.khoi2([at[0], 2.3 * to, at[2]], 1, { r: .5, to: 1.35, len: 1.5 });
+    });
+    return cu;
+  }
+  khien(at, mau = '#7fd0c2', o = {}) {
+    const p = HI_V(at), h = (o.cao || 1.25) * .75, r = (o.beo || .9);
+    // chỉ vỏ bọc quanh mình + bụi cỏ rạp ra khi chạm đất (không vòng tròn sàn)
+    this.L.h('bong', [p[0], h, p[2]], [0, 0, 0], { w: r * 1.45, h: h * 1.35, l: .85, mau, mau2: '#ffffff', cong: .5, lon: [.7, 1.05], r: 0 });
+    this.khoi2([p[0], .12, p[2]], 5, { mau: '#9cc29a', mau2: '#e9f6e0', r: r * 1.1, op: .38, to: .65, len: .25 });
+    return super.khien(at, mau, o);
+  }
+  hoiMau(at, o = {}) {
+    const p = HI_V(at), r = (o.beo || .85);
+    this.tan([p[0], .15, p[2]], HM.co, 18, { r: r * 1.1, v: .12, len: 2.2, tre: .35 });
+    this.L.s('vet', p, r * 1.25, { l: 1.1, mau: '#4aa840', mau2: '#e8ffc0', cong: .12, op: .48 });
+    return super.hoiMau(at, o);
+  }
+}

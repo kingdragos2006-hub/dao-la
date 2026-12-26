@@ -4,15 +4,15 @@ import glob,hashlib,json,os,re,shutil,subprocess,sys
 Q=os.path.dirname(os.path.abspath(__file__));R=os.path.dirname(Q);RA=Q+'/ra';DEM=Q+'/.dem';d=lambda p:open(os.path.join(R,p),encoding='utf8').read()
 ten=lambda p:os.path.basename(p)[:-3]
 VUNG={'da':'san_gan san_phu san_nen san_xa'.split()} # sân gốc đa; ba vùng kia lấy theo luoi/san_<vùng>_*.js và src/canh_<vùng>.js
-LU=[ten(p) for p in sorted(glob.glob(R+'/luoi/*.js'))];DO=[k for k in LU if k.startswith('do_')]
+LU=[ten(p) for p in sorted(glob.glob(R+'/luoi/*.js'))];DO=[k for k in LU if k.startswith('do_')];DC=[k for k in LU if k.startswith('dc_')]
 for v in ('suong','nom','sam'):
     l=[k for k in LU if k.startswith('san_'+v+'_')]
     if l and os.path.exists(f'{R}/src/canh_{v}.js'): VUNG[v]=l
-THU=[k for k in LU if k!='thu' and not k.startswith(('do_','san_')) and re.fullmatch(r'[a-z_]+[12]?',k)]
+THU=[k for k in LU if k!='thu' and not k.startswith(('do_','dc_','san_')) and re.fullmatch(r'[a-z_]+[12]?',k)]
 if len(sys.argv)>1: THU=[k for k in THU if k in sys.argv[1].split(',')] # chỉ vài con, để thử cho nhanh
 
 # ---- lưới đã gói, nhớ lại theo giờ sửa file ----
-os.makedirs(DEM,exist_ok=True);goc=os.path.getmtime(Q+'/goi.cjs');can=[k for k in DO+THU+[x for v in VUNG.values() for x in v] if not os.path.exists(f'{DEM}/{k}.js') or os.path.getmtime(f'{DEM}/{k}.js')<max(goc,os.path.getmtime(f'{R}/luoi/{k}.js'))]
+os.makedirs(DEM,exist_ok=True);goc=os.path.getmtime(Q+'/goi.cjs');can=[k for k in DO+DC+THU+[x for v in VUNG.values() for x in v] if not os.path.exists(f'{DEM}/{k}.js') or os.path.getmtime(f'{DEM}/{k}.js')<max(goc,os.path.getmtime(f'{R}/luoi/{k}.js'))]
 for i in range(0,len(can),12): subprocess.run(['node',Q+'/goi.cjs',DEM]+can[i:i+12],check=True)
 luoi=lambda k:open(f'{DEM}/{k}.js',encoding='utf8').read()
 
@@ -22,7 +22,7 @@ def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì �
     return subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,encoding='utf8',check=True).stdout
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/cuchi.js','src/hud.js','ghep/src/tran_ghep.js']
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/chieu2.js','src/cuchi.js','src/hud.js','ghep/src/tran_ghep.js']
 than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
 # tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
 TEN={'THREE'}
@@ -40,6 +40,7 @@ def con(k,s):
 dien=lambda k:[f'src/{x}_{k}.js' for x in ('dien','nghi') if (x,k)!=('dien','chung') and os.path.exists(f'{R}/src/{x}_{k}.js')] # dien_chung.js là bộ động tác chung, không phải của Bánh Chưng
 for k in THU:
     id=k if k in LU and not k[-1] in '12' else k[:-1]; con('thu/'+k,luoi(k)+'\n'.join(d(f) for f in dien(id)))
+if DC: con('dc','\n'.join(luoi(k) for k in DC))
 for v,l in VUNG.items(): con('san/'+v,'\n'.join(luoi(k) for k in l)+('' if v=='da' else d(f'src/canh_{v}.js')))
 ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3','CU','taoSan','dongSan','canhCua','nutGoc'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
 

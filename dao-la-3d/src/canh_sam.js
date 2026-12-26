@@ -128,6 +128,7 @@ void main() { vec3 d = normalize(vP), c = mauTroi(d); if (demC > .5) { vec2 q = 
   let bao = 0, hen = null, tu = -9, nhe = 0; const ngau = n => { const v = Math.sin(n * 57.3 + 1.7) * 4375.5; return v - Math.floor(v); }; let lan = 0;
   const chopDo = x => x < 0 || x > 1.9 ? 0 : x < .16 ? x / .16 : Math.exp(-(x - .16) * 2.6) * Math.min(1, (1.9 - x) / .5) * (1 + .22 * Math.sin((x - .16) * 9) * Math.exp(-(x - .16) * 2));
   return { nhom, vat: [[.2, -6.7, 1.1, 4.6], [-1.6, -6.4, 1, 4.4], [5.7, -6.6, .5, 4.3], [-3.9, -5.95, .9, 1.7], [-4.6, -10, 2.8, 3.2], [-8.4, -10, 3.4, 5.6], [-12.6, -10.2, 3.4, 5], [-17, -8.8, 3.4, 3.4]],
+    thoiTiet: { gio: [1.3, .34], sucGio: .88, nang: D ? '#c6cfff' : '#ffe2bd', mua: .45, dem: D, nguonNuoc: [-4.6, -5.2], kieuNuoc: 'mua' },
     den: D ? { troi: ['#a4aaf0', '#565290', 1.4], nang: ['#c6cfff', 1.9], lung: ['#8f7cf0', 1.1], phoi: 1.1 } : { troi: ['#efd6ee', '#a87568', 1.6], nang: ['#ffe2bd', 2.45], lung: ['#ff9a5e', 1.3], phoi: 1.04 },
     capNhat(t, dt) { U.gioC.value = t; for (const s of U.song.value) if (s.w > 0) { s.z += dt; if (s.z > 1.2) s.w = 0; }
       if (calm()) { U.chopC.value = 0; return; } if (hen == null) hen = t + 3; if (t > hen || t < tu) { tu = t; lan++; let i = Math.floor(ngau(lan) * GIONG.length); if (i === U.chopI.value) i = (i + 1) % GIONG.length; const [a, y] = GIONG[i]; U.chopI.value = i; U.chopO.value.set(Math.sin(a * G) * 82, y - 1.5, -Math.cos(a * G) * 82); hen = t + 6 + 5 * ngau(lan + 40); } U.chopC.value = Math.max(0, Math.min(1, chopDo(t - tu))) * (nhe ? .7 : 1); },

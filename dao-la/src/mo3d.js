@@ -188,7 +188,7 @@ const Xem3D = window.Xem3D = {
     evo = +evo || 0; const k = id + (evo || ''), cu = this.S;
     if (cu && cu.chu === chu && cu.k === k) { cu.lv = lv; return cu; }
     const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, choChieu: null, doi: (cu ? cu.doi : 0) + 1 };
-    const T = Tran3D, tep = ['ma']; if (T.TEP['thu/' + k]) tep.push('thu/' + k);
+    const T = Tran3D, tep = ['ma']; if (T.TEP.dc) tep.push('dc'); if (T.TEP['thu/' + k]) tep.push('thu/' + k);
     const bat = async () => {
       if (this.S !== s || scr !== chu) return;
       const M = T.M; if (!M || !M.SAN || M.H3 && M.H3.chuan) return;
