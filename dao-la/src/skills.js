@@ -181,6 +181,42 @@ const KN = {
   tayao: { ten: 'Tay Áo Quất', k: 'c', suc: 115, to: 'e', lan: 2, cd: 2 },
   giatkep: { ten: 'Gió Giật Kẹp', to: 's', khien: 12, tu: [['ne', 2]], noM: 20, cd: 3 },
   bayday: { ten: 'Bay Cả Dây', k: 'c', suc: 160, to: 'r4', pha: 1 },
+  // Tàu Leng Keng (Sắt/Điện)
+  taudien_chuong: { ten: 'Gõ Chuông Leng Keng', k: 'p', suc: 135, to: 'e', no: 10 },
+  taudien_xetdien: { ten: 'Xẹt Dây Điện', k: 'p', suc: 145, to: '2', gay: [['te', 20, 1]], gia: { no: 35 } },
+  taudien_lenben: { ten: 'Đón Lên Toa', to: 'a', khien: 14, cho: [['hang', 2]], nhanh: 1, gia: { no: 25 } },
+  taudien_chayngang: { ten: 'Chạy Qua Phố Cổ', to: 'A', khien: 15, cho: [['nhanh', 2], ['hang', 2]], no: 15 },
+  taudien_luongdien: { ten: 'Toàn Tuyến Chập Điện', k: 'p', suc: 195, to: 'E', gay: [['te', 25, 1]] },
+  // Phỗng Đất (Võ/Đất)
+  phongdat_vovai: { ten: 'Vỗ Vai Đỡ Đòn', k: 'c', suc: 80, to: 'e', khien: 4 },
+  phongdat_dungtan: { ten: 'Đứng Tấn Vững', to: 'A', khien: 6, cd: 3 },
+  phongdat_daptay: { ten: 'Đắp Thêm Đất', to: 'A', hoi: 6, cho: [['gai', 2]], cd: 4 },
+  phongdat_tuongdat: { ten: 'Bức Tường Phỗng Đất', to: 'A', khien: 13, sach: 1 },
+  phongdat_quyenphap: { ten: 'Quyền Đất Nung', k: 'c', suc: 185, to: 'e', khien: 8, gay: [['nut', 50, 2]] },
+  // Rối Nước (Vía/Nước)
+  roinuoc_quatnuoc: { ten: 'Quạt Nước', k: 'p', suc: 105, to: 'e', gay: [['uot', 35, 2]] },
+  roinuoc_giatday: { ten: 'Giăng Dây Ngầm', to: 's', khien: 9, bay: { khi: 'dich_cuoi', giu: 2, lam: { cuop: 35, chan_cuoi: 1 }, hut_han: { noM: 15 } }, cd: 4 },
+  roinuoc_teucuoi: { ten: 'Chú Tễu Trêu', k: 'p', suc: 110, to: 'e', gay: [['cay', 50, 2]], day: 1, cd: 3 },
+  roinuoc_haoman: { ten: 'Hạ Màn Thuỷ Đình', k: 'p', suc: 305, to: 'e', cuop: 30, gay: [['nghen', 100, 2]] },
+  roinuoc_rongphun: { ten: 'Rồng Phun Nước', k: 'p', suc: 195, to: 'E', gay: [['uot', 100, 3]] },
+  // Siêu Thuốc (Độc/Đất)
+  sieuthuoc_rotnuoc: { ten: 'Rót Chén Đắng', k: 'p', suc: 135, to: 'e', gay: [['doc', 40, 2]], khi: ['dich_dinh_xau', { gay: [['doc', 100, 2]] }] },
+  sieuthuoc_hamthuoc: { ten: 'Hầm Thêm Lửa', to: 'a', hoi: 19, sach: 1, khi: ['ban_vua_hoi', { hoi: 12 }], cd: 2 },
+  sieuthuoc_xonghoi: { ten: 'Xông Hơi Thảo Mộc', to: 'A', hoi: 10, cho: [['hoi', 2]], khi: ['minh_duoi_nua', { hoi: 6, khien: 8 }], cd: 3 },
+  sieuthuoc_sacba: { ten: 'Sắc Ba Bát Còn Một', to: 'A', hoi: 39, cho: [['hoi', 2]] },
+  sieuthuoc_doba: { ten: 'Đổ Bã Thuốc', k: 'p', suc: 165, to: 'E', gay: [['doc', 100, 3]] },
+  // Thùng Kem Dạo (Băng/Gió)
+  kemdao_bopken: { ten: 'Bóp Kèn Te Te', k: 'p', suc: 125, to: 'e', gay: [['cham', 40, 2]] },
+  kemdao_phahoi: { ten: 'Mở Nắp Hơi Đá', k: 'p', suc: 155, to: 'e', gay: [['cham', 100, 2]], cd: 2 },
+  kemdao_giolanh: { ten: 'Gió Kem Lùa Ngõ', k: 'p', suc: 120, to: 'E', gay: [['cham', 65, 2]], cd: 3 },
+  kemdao_dongthung: { ten: 'Đổ Thùng Đá Bào', k: 'p', suc: 215, to: 'E', gay: [['cham', 100, 2]], day: 1 },
+  kemdao_kemong: { ten: 'Kem Ống Đập Đá', k: 'p', suc: 355, to: 'e', neu: ['cham', 25] },
+  // Mặt Nạ Giấy Bồi (Đêm/Vía)
+  matna_cuoimim: { ten: 'Cười Mỉm', k: 'p', suc: 135, to: 'e', no: 6, dang2: { k: 'p', suc: 155, to: 'e', gay: [['cay', 35, 2]] } },
+  matna_latmat: { ten: 'Lật Mặt', to: 's', dang: 1, tu: [['hang', 2]], noM: 10, cd: 1, dang2: { to: 's', dang: 1, tu: [['ne', 1]], noM: 10, cd: 1 } },
+  matna_muadem: { ten: 'Múa Đêm Rằm', to: 'A', cho: [['hang', 2]], no: 12, cd: 3, doi: 1, dang2: { k: 'p', suc: 150, to: 'E', gay: [['nghen', 45, 2]], cd: 3 } },
+  matna_hoadia: { ten: 'Ông Địa Mở Hội', to: 'A', hoi: 18, cho: [['hang', 2], ['nhanh', 2]], no: 15 },
+  matna_tuongco: { ten: 'Trợn Mắt Tuồng Cổ', k: 'p', suc: 355, to: 'e', gay: [['nghen', 100, 2]] },
 };
 for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; for (const k of [s.ult, s.ult2]) if (k) KN[k].ult = 1; }
 // bốn kỹ năng của một con, đúng thứ tự ô
@@ -242,6 +278,18 @@ const NET = {
   voi:      { ten: 'Già Hoá Keo', ap: 'con', mo: 'Kỹ năng mở đầu (ô 1) của con này gây thêm 35% sát thương.' },
   tivi:     { ten: 'Phim Dài Tập', ap: 'dich', mo: 'Khi con này còn sống, con bên {dich} mất lượt vì Tê hoặc Ngủ gật sẽ mất thêm 10% máu tối đa.' },
   phoi:     { ten: 'Gió Lên Là Bay', ap: 'con', mo: 'Vào trận, con này đi đầu tiên. Trong 4 lượt đầu của nó, lượt kế tiếp tới nhanh hơn 25%.' },
+  taudien:  { ten: 'Chung Một Chuyến', ap: 'minh', mo: 'Cả {ta} dùng chung một thanh nộ tối đa 100. Nộ cho cả {ta} chỉ cộng một lần vào thanh chung.' },
+  taudien2: { ten: 'Chuyến Cuối Tăng Ga', ap: 'minh', mo: 'Cả {ta} dùng chung một thanh nộ tối đa 150 (nộ cho cả {ta} cộng một lần). Thanh nộ chung trên 80 thì cả {ta} tăng 12% sát thương.' },
+  phongdat: { ten: 'Chia Ngọt Sẻ Bùi', ap: 'minh', mo: 'Đòn đơn của {dich} trúng bất kỳ con nào của {ta} được chia đều sát thương cho các con còn đứng bên {ta}.' },
+  phongdat2:{ ten: 'Đất Sành Chịu Nung', ap: 'minh', mo: 'Đòn đơn của {dich} trúng đồng đội được giảm 15% tổng sát thương rồi chia đều cho các con còn đứng bên {ta}.' },
+  roinuoc:  { ten: 'Giật Dây Ngầm', ap: 'dich', mo: 'Đòn đơn của {dich} có 20% bị giật dây trúng sang một con khác bên {dich}, tối đa 1 lần sau mỗi lượt của con này.' },
+  roinuoc2: { ten: 'Rối Loạn Mặt Ao', ap: 'dich', mo: 'Đòn đơn của {dich} có 20% bị giật dây trúng sang một con khác bên {dich} (tối đa 1 lần sau mỗi lượt của con này) và làm kẻ đó Ướt 2 lượt.' },
+  sieuthuoc:{ ten: 'Thuốc Đắng Giã Tật', ap: 'dich', mo: 'Hồi máu dư từ kỹ năng của con này hoá thành 1 lớp Độc 2 lượt lên một con ngẫu nhiên bên {dich}, mỗi lượt tối đa 1 lớp, không tính Hồi cuối lượt.' },
+  sieuthuoc2:{ ten: 'Sắc Cạn Còn Bã', ap: 'dich', mo: 'Hồi máu dư từ kỹ năng của cả {ta} hoá thành 1 lớp Độc 2 lượt lên một con bên {dich} (mỗi lượt tối đa 1 lớp, không tính Hồi cuối lượt) và mỗi lớp Độc khiến {dich} chịu thêm 5% sát thương.' },
+  kemdao:   { ten: 'Đông Cứng Nhịp Đánh', ap: 'dich', mo: 'Khi con này còn sống, con bên {dich} đang Chậm sẽ không được giảm lượt chờ kỹ năng và không nạp lại suất dùng.' },
+  kemdao2:  { ten: 'Đá Muối Lạnh Sâu', ap: 'dich', mo: 'Con bên {dich} đang Chậm bị khoá lượt chờ và suất nạp, đồng thời cuối mỗi lượt mất thêm 5% máu tối đa vì rét buốt.' },
+  matna:    { ten: 'Trống Lân Nửa Đêm', ap: 'minh', mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối tới lượt kế của nó giúp lượt của cả {ta} tới nhanh hơn 15%.' },
+  matna2:   { ten: 'Đèn Sân Khấu Tắt', ap: 'minh', mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối tới lượt kế giúp lượt cả {ta} nhanh hơn 15% và kỹ năng của con này đau thêm 25%.' },
 };
 const netK = (id, evo) => evo === 2 && NET[id + '2'] ? id + '2' : id;
 const netOf = (id, evo) => NET[netK(id, evo)];

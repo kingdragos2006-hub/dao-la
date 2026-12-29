@@ -29,7 +29,7 @@ function phai(S,id,hs){const l=[],nua=(k,h)=>k==='nang'?Math.ceil(h*hs):Math.rou
  for(const k in Y.DUYEN){const D=Y.DUYEN[k];if(!D.c.includes(id)||!D.c.every(i=>S.own[i]))continue;const b=dem1(Y.DK[D.t].moc,Math.min(...D.c.map(i=>muc(S,i,D.t))));if(b)l.push({l:'duyen',k,b,n:D.k,v:nua(D.k,D.h[b-1]),ai:Y.tenThu(D.c.find(i=>i!==id),S.own[D.c.find(i=>i!==id)].evo)})}
  return{l}}
 const DICH=['cualo','culi','nieu'].map(id=>({id,lv:20,evo:1})),K1='kepthan',gan=(a,b,e=.02)=>Math.abs(a-b)<=e;
-const sach=b=>{for(const u of b.units){u.nk={};u.fx={}}b.live(1).forEach((u,i)=>{u.hp=u.max-i*7})};
+const sach=b=>{for(const u of b.units){u.nt='khong';u.nk={};u.fx={}}b.live(1).forEach((u,i)=>{u.hp=u.max-i*7})};
 // đo trong trận thật: hai trận y hệt nhau, chỉ khác có phần cộng hay không
 function thu(S,ht,dich){const us=Y.teamUnits(S),A=new Y.Battle([us,dich],Y.rngFrom(5),null,ht),B=new Y.Battle([Y.teamUnits(S),dich],Y.rngFrom(5),null,{});return{A,B,us,chu:A.log.slice()}}
 function doCon(A,B,j,u0){const a=A.units[j],b=B.units[j],hp0=u0.hpm||1,g=Y.statsOf(u0.id,u0.lv,u0.evo,u0.gears||[],null),pc=(x,y,z)=>(x-y)/z*100,o={},mh=u0.manh||1;
@@ -41,7 +41,7 @@ let lan=0,conN=0,chuN=0;
 function soat(S,at,t){lan++;const hs=at&&at.dem!=null?.5:1,ht=Y.hoTro(S,at),R={};
  T(t+': hoTro đúng khuôn',!('them' in ht)&&!('ds' in ht)&&!('vung' in ht)&&Object.keys(ht.rieng).join()===S.team.join()&&ht.hs===hs&&ht.suu.n===Object.keys(S.own).length,Object.keys(ht).join());
  // đo phần trăm duyên (chưa tính sưu tập) và kiểm riêng phần cộng thẳng sưu tập ở trận A2
- const {A,B,us,chu}=thu(S,{rieng:ht.rieng,hs:ht.hs},DICH),ph=S.team.map(id=>phai(S,id,hs)),dem=hs!==1?' (đêm)':'';
+ const {A,B,us,chu}=thu(S,{rieng:ht.rieng,hs:ht.hs},DICH),ph=S.team.map(id=>phai(S,id,hs)),dem=hs!==1?' (đêm)':'',coTau=!!A.noChung(0),nangChung=coTau?S.team.reduce((a,id)=>a+cong(...ht.rieng[id].ds.map(d=>docMo(d.mo))).nang,0):0;
  const A2=new Y.Battle([Y.teamUnits(S),DICH],Y.rngFrom(5),null,{rieng:ht.rieng,suu:ht.suu,hs:ht.hs});
  S.team.forEach((id,j)=>{conN++;const s=ht.rieng[id],p=ph[j],K=l=>l.map(d=>d.l+d.k+d.b).sort().join(),ten=t+', '+id+dem;
   T(t+': đúng duyên, đúng bậc',K(s.ds)===K(p.l),id+' có '+K(s.ds)+' phải '+K(p.l));
@@ -51,7 +51,7 @@ function soat(S,at,t){lan++;const hs=at&&at.dem!=null?.5:1,ht=Y.hoTro(S,at),R={}
   // sưu tập cộng thẳng SAU phần trăm, cả ban đêm vẫn đủ 100%
   T(t+': sưu tập cộng thẳng đúng số sau phần trăm',u2.max-u.max===ht.suu.mau&&u2.atk-u.atk===ht.suu.cong&&u2.mag-u.mag===ht.suu.cong&&u2.def-u.def===ht.suu.thu&&u2.res-u.res===ht.suu.thu&&u2.spd-u.spd===ht.suu.toc,ten+' lệch '+JSON.stringify([u2.max-u.max,u2.atk-u.atk,u2.def-u.def,u2.spd-u.spd,ht.suu]));
   // chỉ số thật trong trận (duyên %)
-  const o=doCon(A,B,j,us[j]);for(const k of LOAI)if(!['hoi','giam'].includes(k)){const c=k==='khien'&&o.tran[0]||k==='nang'&&o.tran[1];T(t+': '+k+' vào trận đúng số',c?o[k]<=tong[k]+.02:gan(o[k],tong[k]),ten+' chữ '+tong[k]+' thật '+o[k])}T(t+': Giáp và Kháng, Công và Phép cùng được',gan(o.thu2,tong.thu)&&gan(o.cong2,tong.cong),ten+JSON.stringify(o));
+  const o=doCon(A,B,j,us[j]);for(const k of LOAI)if(!['hoi','giam'].includes(k)){const c=k==='khien'&&o.tran[0]||k==='nang'&&(o.tran[1]||coTau&&A.units[j].no>=A.noMaxOf(A.units[j])),muc=k==='nang'&&coTau?nangChung:tong[k];T(t+': '+k+' vào trận đúng số',c?o[k]<=muc+.02:gan(o[k],muc),ten+' chữ '+muc+' thật '+o[k])}T(t+': Giáp và Kháng, Công và Phép cùng được',gan(o.thu2,tong.thu)&&gan(o.cong2,tong.cong),ten+JSON.stringify(o));
   sach(A);sach(B);for(const r of [1,4]){const a=dongDon(A,A.units[3],u,r),b=dongDon(B,B.units[3],v,r),x=a.x/b.x,ng=1-tong.giam/100;T(t+': ăn đòn nhẹ đúng số',gan(x,ng,1e-6),ten+' vòng '+r+' thật ×'+x+' chữ ×'+ng)}
   R[id]=Object.assign({ds:s.ds.map(d=>d.k),giam:tong.giam},o)});
  // từng vòng: hồi đầu vòng nhờ duyên
@@ -63,7 +63,7 @@ T('con nào cũng có quê',Y.SP_IDS.length>=30&&Y.SP_IDS.every(id=>[0,1,2].incl
 {const thuTu=[['mau',5],['cong',1],['thu',1],['toc',1]];
  Y.SP_IDS.forEach((id,i)=>{const s=Y.suuCua(id),p=thuTu[i%4];T('sưu tập quay vòng đúng thứ tự SP_IDS',s.k===p[0]&&s.v===p[1],id+' '+JSON.stringify(s))});
  const S=moiS();Y.SP_IDS.forEach(id=>CON(S,id,10));S.team=Y.SP_IDS.slice(0,3);
- const st=Y.suuTong(S);T('đủ 30 loài: tổng sưu tập đúng',st.n===30&&st.mau===40&&st.cong===8&&st.thu===7&&st.toc===7,JSON.stringify(st));
+ const st=Y.suuTong(S);T('đủ 36 loài: tổng sưu tập đúng',st.n===36&&st.mau===45&&st.cong===9&&st.thu===9&&st.toc===9,JSON.stringify(st));
  T('sưu tập ban đêm giữ nguyên 100%',JSON.stringify(Y.hoTro(S,1).suu)===JSON.stringify(Y.hoTro(S,{dem:0}).suu),'');
  T('ô chọn vùng cũ không ảnh hưởng',[-1,0,1,2].every(v=>{S.ht.v=v;return JSON.stringify(Y.hoTro(S,1).rieng)===JSON.stringify(Y.hoTro(Object.assign({},S,{ht:{q:S.ht.q,b:S.ht.b,v:-1}}),1).rieng)}),'')}
 // 18 duyên, mọi bậc, con nào thấp hơn cũng thử, một con ở nhà cũng thử
@@ -71,7 +71,7 @@ let bacN=0;for(const k in Y.DUYEN){const D=Y.DUYEN[k],[a,b]=D.c,dk=Y.DK[D.t],kh=
  T('duyên có đủ số bậc, bậc sau mạnh hơn',D.h.length===dk.moc.length&&D.h.every((v,i)=>v>0&&(!i||v>D.h[i-1])),k+' '+D.h);T('hai con khác nhau và có thật',a!==b&&Y.SPECIES[a]&&Y.SPECIES[b],k);
  for(const at of [1,{dem:0}])[[a,b,0],[a,0,1],[0,b,2]].forEach(([p,q],kieu)=>{for(const thap of [a,b]){const cao=thap===a?b:a,o=(kieu*7+(thap===a?0:3))%(kh.length-3),C=kh.slice(o,o+3);let cu=null;
   dk.moc.forEach((m,j)=>{bacN++;const S=moiS();for(const i of [a,b,...C])CON(S,i);dat(S,thap,m);dat(S,cao,dinh);S.team=[p||C[1],C[0],q||C[2]];const R=soat(S,at,'duyên '+D.ten+(kieu?', một con ở nhà':''));const hai=S.team.filter(i=>D.c.includes(i)),la=S.team.filter(i=>!D.c.includes(i));T('duyên: bậc theo con thấp hơn',Y.bacDuyen(S,k)===j+1,k+' '+m);T('duyên: cả hai con đều được',hai.length&&hai.every(i=>R[i].ds.includes(k)),k);T('duyên: con thứ ba không được gì',la.every(i=>!R[i].ds.includes(k)),k);
-   if(cu)for(const i of la)T('duyên lên bậc, con thứ ba y nguyên',JSON.stringify(R[i])===JSON.stringify(cu[i]),k+' '+i);cu=R});
+   if(cu)for(const i of la){const boN=o=>S.team.includes('taudien')&&D.k==='nang'?Object.assign({},o,{nang:0}):o;T('duyên lên bậc, con thứ ba y nguyên',JSON.stringify(boN(R[i]))===JSON.stringify(boN(cu[i])),k+' '+i)}cu=R});
   // dưới mốc đúng một nấc thì vẫn bậc cũ
   if(D.t!=='lon')dk.moc.forEach((m,j)=>{if(!j)return;const S=moiS();for(const i of [a,b])CON(S,i);dat(S,thap,m-1);dat(S,cao,dinh);T('duyên: thiếu một nấc thì chưa lên bậc',Y.bacDuyen(S,k)===(dk.moc[j-1]<=m-1?j:j-1),k+' '+m)})}});
  // thiếu bạn thì không có gì

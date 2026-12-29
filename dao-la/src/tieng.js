@@ -73,7 +73,7 @@ function taoTieng(D) {
     nut: ['gom*.6+da*1.2:.8+gom*1.2:.5@.05+gom*1.7:.3@.11', .16, .6], xonghoa: ['no*.8:.5+chieng:.8@.02+chuong*.75:.5@.12+chuong:.5@.24+chuong*1.12:.5@.36+chuong*1.5:.6@.48+chuong*2:.5@.6+trong:.7', .2, 2.6],
   };
   // tiếng riêng của từng con, theo đúng chữ TIENG ở bat.js; sáu con câu đố và ba tiếng đánh lạc hướng cũng ở đây
-  const KEU = { cualo: 'go*1.9:.8+go*1.7:.8@.13+lua*1.4:.2@.05', thoiloi: 'giot*.6+nuoc*1.2:.4@.02+giot*.5@.25+nuoc:.4@.27', mang: 'ket*1.2:.9+la:.4@.05+ket*1.35:.9@.28', vere: 're+re*1.06@.38', nghe: 'gom*.45+da:.6+gom*.4@.17+da:.6@.17', dieu: 'sao*1.1+gio*1.2:.6', culi: 'kho', ngheo: 'tho*.9+tho*.6@.36+hum*.9:.4@.36', de: 'xet+xet*1.25@.24', co: 'nay+nay*1.25@.2', chung: 'la:.9+giay*.7:.6@.08+la*.8@.3', rua: 'nhao*.9+da:.5@.01+nhao*.75@.22+da*.9:.5@.23', nieu: 'boi+boi*.8:.7@.2', den: 'keng*.6:.6+keng*.8:.5@.12+keng*.5:.6@.26+lua*1.5:.25', thung: 'ket*.7+nuoc*.8:.3@.12+ket*.6@.32', muc: 'giot*.75+giot*.62@.2+nuoc*1.3:.2@.21', chuoi: 'bup*1.2+bup@.17+nhao*1.3:.3@.18', trau: 'nhao*1.4:.8+nhao*1.6:.8@.17', loa: 'alo+alo*1.02@.52+loa:.15', coc: 'ket*1.5+ket*1.8@.27', heo: 'xu+chuong*2.2:.3+xu*.9@.2+chuong*2:.3@.2', coi: 'ket*.6+da:.3+ket*.75@.28+da:.3@.28', mocau: 'vai*1.3+vai*1.1@.14+vai*1.25@.28', lac: 'gu', gieng: 'giot*.7+giot*.7:.5@.26+giot*.7:.25@.52+chieng*1.3:.12', phich: 'bong*.8+khi*1.1:.6@.05', rom: 'la*1.3+vai:.5@.1+la*1.1:.8@.26', voi: 'gom*.7:.7+hum@.1', tivi: 'loa+khi*.8:.4+loa*1.35@.2', phoi: 'vai*.9+vai*1.2:.8@.16+keng*.7:.2@.2', ga0: 'tac', ga1: 'meo', ga2: 'quac' };
+  const KEU = { cualo: 'go*1.9:.8+go*1.7:.8@.13+lua*1.4:.2@.05', thoiloi: 'giot*.6+nuoc*1.2:.4@.02+giot*.5@.25+nuoc:.4@.27', mang: 'ket*1.2:.9+la:.4@.05+ket*1.35:.9@.28', vere: 're+re*1.06@.38', nghe: 'gom*.45+da:.6+gom*.4@.17+da:.6@.17', dieu: 'sao*1.1+gio*1.2:.6', culi: 'kho', ngheo: 'tho*.9+tho*.6@.36+hum*.9:.4@.36', de: 'xet+xet*1.25@.24', co: 'nay+nay*1.25@.2', chung: 'la:.9+giay*.7:.6@.08+la*.8@.3', rua: 'nhao*.9+da:.5@.01+nhao*.75@.22+da*.9:.5@.23', nieu: 'boi+boi*.8:.7@.2', den: 'keng*.6:.6+keng*.8:.5@.12+keng*.5:.6@.26+lua*1.5:.25', thung: 'ket*.7+nuoc*.8:.3@.12+ket*.6@.32', muc: 'giot*.75+giot*.62@.2+nuoc*1.3:.2@.21', chuoi: 'bup*1.2+bup@.17+nhao*1.3:.3@.18', trau: 'nhao*1.4:.8+nhao*1.6:.8@.17', loa: 'alo+alo*1.02@.52+loa:.15', coc: 'ket*1.5+ket*1.8@.27', heo: 'xu+chuong*2.2:.3+xu*.9@.2+chuong*2:.3@.2', coi: 'ket*.6+da:.3+ket*.75@.28+da:.3@.28', mocau: 'vai*1.3+vai*1.1@.14+vai*1.25@.28', lac: 'gu', gieng: 'giot*.7+giot*.7:.5@.26+giot*.7:.25@.52+chieng*1.3:.12', phich: 'bong*.8+khi*1.1:.6@.05', rom: 'la*1.3+vai:.5@.1+la*1.1:.8@.26', voi: 'gom*.7:.7+hum@.1', tivi: 'loa+khi*.8:.4+loa*1.35@.2', phoi: 'vai*.9+vai*1.2:.8@.16+keng*.7:.2@.2', taudien: 'chuong*1.35:.7+chuong*1.35:.6@.22+xet*1.1:.3@.36', phongdat: 'hum*.85:.8+da*.8:.6@.08+trong*.7:.7@.22', roinuoc: 'trong*1.15:.7+trong*1.3:.7@.18+nuoc*1.2:.4@.28+go*1.5:.6@.36', sieuthuoc: 'boi*1.1:.8+boi*.9:.7@.22+khi*1.2:.5@.44', kemdao: 'loa*1.45:.6+loa*1.45:.6@.22+keng*1.6:.3@.42', matna: 'tac*1.15:.7+tac*1.25:.6@.18+hum*.9:.7@.42', ga0: 'tac', ga1: 'meo', ga2: 'quac' };
   // lúc tung từng kỹ năng: không phải thêm gì cho thú mới, tiếng chiêu thức tự chọn theo hệ và loại chiêu (TG ở dưới)
   function nau(ct, to, d = .5) {
     const y = moi(d + .35); hat = 1; for (let i = 0; i < ct.length; i++) hat = hat * 31 + ct.charCodeAt(i) & 65535; R = xuc(hat + 1); for (const k of ct.split('+')) { const m = /^([a-z]+)(?:\*([\d.]+))?(?::([\d.]+))?(?:@([\d.]+))?$/.exec(k); if (!m || !C[m[1]]) throw new Error('chất liệu lạ ' + k); C[m[1]](y, +(m[2] || 1), +(m[3] || 1), +(m[4] || 0)); }
@@ -92,37 +92,37 @@ const CHAM = Object.fromEntries('quetduoi:718 mo:701 modong:701 maicheo:518 kept
 const KY = {}; for (const [ten, l] of Object.entries({
   // --- 19 tiếng thật cũ (gói ky.js) ---
   lo: 'monaplo ralo nungchay demruc',
-  song: 'songbuom quangluoi.9 nuocmat.7 lacthung.85 matthuyen chonoi thagau.8 gautrong.85 vottrang',
+  song: 'songbuom quangluoi.9 nuocmat.7 lacthung.85 matthuyen chonoi thagau.8 gautrong.85 vottrang roinuoc_quatnuoc.9 roinuoc_rongphun',
   tre: 'luytre dungneu upthung.9',
-  sam: 'samdau setsung.95 muatrut',
-  da: 'giucua cayruong vachda.85 biado xayhai.85 xaytoiben',
-  loc: 'baove quatnguoc.85 chintrau giatkep.8 thoidat.9',
+  sam: 'samdau setsung.95 muatrut taudien_xetdien.95 taudien_luongdien',
+  da: 'giucua cayruong vachda.85 biado xayhai.85 xaytoiben phongdat_dungtan.9 phongdat_tuongdat',
+  loc: 'baove quatnguoc.85 chintrau giatkep.8 thoidat.9 kemdao_giolanh.9',
   giay: 'phonggiay xepgiay.85',
   canh: 'saicanh canhphuong luonvong.9 danchim',
-  vai: 'muathao chemua phephay.8 tayao.9 bayday',
+  vai: 'muathao chemua phephay.8 tayao.9 bayday matna_latmat.95',
   rom: 'goila.8 quatla.85 rungbuong keomo.8 rutrom.9 ramrom.9 trumrom ngarom mobanh',
-  chieng: 'bangvang congthap demram tiengvong.85',
-  chuong: 'lenden',
-  soi: 'phahoi.85 daynieu nuongmuc.9 rotnuoc.9 soiuc giunhiet.85',
+  chieng: 'bangvang congthap demram tiengvong.85 matna_tuongco',
+  chuong: 'lenden taudien_chuong taudien_lenben.85 taudien_chayngang',
+  soi: 'phahoi.85 daynieu nuongmuc.9 rotnuoc.9 soiuc giunhiet.85 sieuthuoc_rotnuoc.9 sieuthuoc_hamthuoc.9 sieuthuoc_sacba',
   nhai: 'gionrum caymoi.85 moitrau.8 nghienrang.9 rangno.9',
-  bang: 'tebuot',
+  bang: 'tebuot kemdao_phahoi.9 kemdao_dongthung kemdao_kemong',
   xu: 'tiendien boong dapheo xuban',
-  trong: 'trongtroi kientroi trongdong',
+  trong: 'trongtroi kientroi trongdong roinuoc_haoman matna_muadem.9 matna_hoadia',
   gia: 'nghienhat.85 giatoi',
   nhieu: 'nhieusong.9 votivi.9 nhieuhat dutsong anten.8',
   // --- 28 tiếng thật CC0 mới (gói ky2.js) phủ kín 100% kỹ năng và sửa chỗ lạc quẻ ---
   kep: 'kepthan.95 cangdo kepphoi.9',
-  bun: 'quaybun.95 dambun.9',
-  nhay: 'phongvay.95 nhaytrieu',
-  re: 'bemang.9 requan.95 buoclat.95',
+  bun: 'quaybun.95 dambun.9 phongdat_daptay.9',
+  nhay: 'phongvay.95 nhaytrieu roinuoc_teucuoi.95',
+  re: 'bemang.9 requan.95 buoclat.95 roinuoc_giatday.9',
   mam: 'nhumam',
   ve: 'rere.9 ranhe hatkhuya',
-  vung: 'govung.95 gonap.9 dapmai.95 mimmieng.9',
+  vung: 'govung.95 gonap.9 dapmai.95 mimmieng.9 phongdat_vovai.9',
   ran: 'cangom.95 menran',
-  gam: 'giamsan trungmat.95 dethot.95',
+  gam: 'giamsan trungmat.95 dethot.95 phongdat_quyenphap',
   sao: 'tiengsao',
   butve: 'quetduoi.9 chammuc.85 xinchu.9 muabut',
-  khoi: 'vongkhoi.95 khoimu nemtan.9 omthan.9',
+  khoi: 'vongkhoi.95 khoimu nemtan.9 omthan.9 sieuthuoc_xonghoi.95 sieuthuoc_doba',
   huc: 'hucnhe.9 huccuon.95 trauve batduoc lanvuong.9',
   nap: 'napsung',
   mo: 'mo.95 modong.95 nghiengnon.85',
@@ -134,14 +134,14 @@ const KY = {}; for (const [ten, l] of Object.entries({
   cheo: 'maicheo.95',
   tet: 'vaymuc.95 quetvoi.9 quettrau voianda.95 dovoi',
   truot: 'nemvo.9 votron',
-  loa: 'aloalo.95 caphuong',
-  rao: 'namgio banhkhuc',
+  loa: 'aloalo.95 caphuong kemdao_bopken.95',
+  rao: 'namgio banhkhuc matna_cuoimim.9',
   luoi: 'luoidai',
   heo: 'uimom.95 lanlongloc',
   but: 'batnut',
-})) for (const x of l.split(' ')) { const m = /^([a-z0-9]+?)(\.\d+)?$/.exec(x); KY[m[1]] = [ten, +(m[2] || 1)]; }
+})) for (const x of l.split(' ')) { const m = /^([a-z0-9_]+?)(\.\d+)?$/.exec(x); KY[m[1]] = [ten, +(m[2] || 1)]; }
 // những chiêu mà tiếng đặc trưng nên ngân rõ ngay từ nhịp ra chiêu / phát hiệu (sáo diều, nạp sừng, thắp nến, loa phường, ve kêu...)
-const KY_SOM = new Set('tiengsao napsung thapnen namgio banhkhuc aloalo caphuong rere ranhe hatkhuya trungmat nhumam dambun nghiengnon anten boong xoicom ganhgao ralo mobanh daynieu lenden chonoi vottrang moitrau canhphuong bangvang congthap giucua luytre upthung goila nuocmat gautrong keomo chemua trumrom giatkep trongdong nghienrang omthan giunhiet mimmieng'.split(' '));
+const KY_SOM = new Set('tiengsao napsung thapnen namgio banhkhuc aloalo caphuong rere ranhe hatkhuya trungmat nhumam dambun nghiengnon anten boong xoicom ganhgao ralo mobanh daynieu lenden chonoi vottrang moitrau canhphuong bangvang congthap giucua luytre upthung goila nuocmat gautrong keomo chemua trumrom giatkep trongdong nghienrang omthan giunhiet mimmieng taudien_chuong taudien_lenben taudien_chayngang phongdat_dungtan phongdat_tuongdat roinuoc_giatday sieuthuoc_hamthuoc sieuthuoc_xonghoi sieuthuoc_sacba kemdao_bopken matna_latmat matna_muadem matna_hoadia'.split(' '));
 const TG = {
   cuoi: {}, roi: new WeakSet(), L: null, luot: {}, hoc: {}, bien: { tap: .02, dongy: 0, thuong: 0, tim: 0, len: 0, ghep: 0, luot: 0, thay: 0, up: 0, hoi: 0, bau: 0, qua: 0, duyen: 0, tot: 0, khien: .015, day: 0, xonghoa: 0, tienhoa: 0, dayno: 0, chieucuoi: 0 }, // L: chiêu đang diễn; bien: đổi cao thấp ngẫu nhiên bao nhiêu phần, 0 là giữ đúng giọng
   // phân tầng độ to (TiengThu.dep đã chuẩn hoá mẫu gốc theo nhóm nên bảng này chia tầng rõ: nút gọn < đòn thường < chí mạng/khắc hệ/vỡ khiên < chiêu cuối & thưởng)
@@ -280,7 +280,7 @@ const TG = {
       case 'card': return this.ra(e);
       case 'hit': return this.trung(e);
       case 'miss': if (this.L) this.L.n++; f('ne', e.v, { den: 0 }); return this.dau(this.L, e.v);
-      case 'burn': return f('dot', e.v);
+      case 'burn': return f(e.doc ? 'xau' : 'dot', e.v);
       case 'heal': return e.h > 0 ? this.phu('hoi', e.v, 'hoi') : 0;
       case 'shield': return this.phu('khien', e.v, 'khien');
       case 'fx': return e.off ? 0 : this.phu(this.FXT[e.id] || (FX[e.id] && FX[e.id].xau ? 'xau' : 'tot'), e.v, 'fx ' + (this.FXT[e.id] || (FX[e.id] && FX[e.id].xau ? 'xau' : 'tot')));

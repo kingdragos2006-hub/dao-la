@@ -65,7 +65,7 @@ class Fight {
         const n = this.nh; wait(700).then(() => { if (this.nh === n) this.nh = null; }); if (this.toi) { const a = this.toi; wait(250).then(() => tw(200, k => { this.toi = a * (1 - k); })); }
       }
       else if (e.t === 'hit' || e.t === 'miss') await this.hitAnim(e);
-      else if (e.t === 'burn') { const [x, y] = this.pos(e.v); burst(x, y, 12, { c: EC.lua, up: 90, v: 80, g: -60 }); this.noi(c, x, y); this.hpTo(e.v, e.hp); await wait(260); }
+      else if (e.t === 'burn') { const [x, y] = this.pos(e.v); burst(x, y, 12, { c: e.doc ? ['#b468e0', '#e5baff'] : EC.lua, up: 90, v: 80, g: -60 }); this.noi(c, x, y); this.hpTo(e.v, e.hp); await wait(260); }
       else if (e.t === 'heal') { const [x, y] = this.pos(e.v); if (e.h > 0) { burst(x, y + 20, 10, { c: ['#9ee07a', '#e6f9c8'], up: 120, v: 50, g: -40, k: 'dot' }); E(e.v).hT = this.t; this.noi(c, x, y); this.hpTo(e.v, e.hp); } await wait(this.multi ? 80 : 220); }
       else if (e.t === 'shield') { const [x, y] = this.pos(e.v), v = E(e.v); ring(x, y, '#a9d8ea', 64, 9); if (this.t - (v.hT || -9999) < 600) this.chuNho(e.v, c.s, c.c, 17); else this.noi(c, x, y - 6); const a = v.sh; tw(260, k => { v.sh = a + (e.shield - a) * k; }); await wait(this.multi ? 80 : 200); }
       else if (e.t === 'fx') { const v = E(e.v); if (e.off) delete v.fx[e.id]; else { v.fx[e.id] = e.v.fx[e.id] || 1; this.nho(e.v, c); if (!this.multi) await wait(100); } }
@@ -414,7 +414,7 @@ function openUnit(f, u, the = 0) {
       const q0 = q; let X = x + 14, Y = q + 2;
       Y += veKhacThu('ukh', X, Y, w1 - 6, u.el, u.el2, { fill: '#f7ead0' }) + 6;
       if (them || dSuu) { const sT = [dSuu ? '{suu}' + bhSuu(b.ht.dichSuu) : '', them ? '{duyen} ' + bhSuc({ them: u.bo.them }) : ''].filter(Boolean).join('  '); Y += bhDoan(sT, X, Y, w1 - 6, 14, '#7a4a08', { cau: 'Soi bộ sưu tập đội mình nên được cộng, số trên đã tính' }) + 5; }
-      for (const k of fx) { const t = `{f_${k}}${FX[k].ten}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: 'Áp dụng: ' + apInfo(FX[k]).ten + '. ' + FX[k].mo + '.' }); X += n + 6; } const ttM = [];
+      for (const k of fx) { const lop = k === 'doc' && u.docLop > 1 ? ' ×' + u.docLop : '', t = `{f_${k}}${FX[k].ten}${lop}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: 'Áp dụng: ' + apInfo(FX[k]).ten + '. ' + FX[k].mo + '.' }); X += n + 6; } const ttM = [];
       if (u.dang === 2) ttM.push(['{doi}Dáng 2', '#4a2b6e', '#ffe9a3', 'Đang ở dáng 2, kỹ năng đổi tác dụng']);
       for (const [lo, n] of Object.entries(u.dau || {})) if (n > 0) ttM.push([`{sao}${dauTen(lo)} ${n}/5`, '#4a310e', '#ffe9a3', `Đang tích ${n} dấu ${dauTen(lo)} (tối đa 5)`]);
       if (u.bay) {

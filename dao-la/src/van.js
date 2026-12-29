@@ -6,7 +6,7 @@
    {chi} {neu} {ket} {xuyen} {hoi} {khien} {hut} {hoiM} {hoiY}: phần trăm, có sẵn dấu %    {no} {noM} {cuop}: số nộ, chưa có chữ "nộ" */
 const VAN = {}, VAN_NET = {};
 // con số nằm trong lời giải thích của từng hiệu ứng (khớp với FX[..].mo)
-const FXS = { bong: '6%', uot: '30%', te: '2 lượt', cham: '35%', nut: '30%', cay: '25%', hang: '30%', nhanh: '30%', hoi: '8%', gai: '30%' };
+const FXS = { bong: '6%', uot: '30%', te: '2 lượt', cham: '35%', nut: '30%', cay: '25%', hang: '30%', nhanh: '30%', hoi: '8%', gai: '30%', doc: '4%' };
 // x: con đang xem { atk, mag }
 function vanKN(k, x) {
   const d = KN[k], v = VAN[k]; if (!v) return NOI_VAN(k, x); const allGay = () => [...(d.gay || []), ...(d.dang2 && d.dang2.gay || []), ...(d.sau && d.sau[1] && d.sau[1].gay || []), ...(d.khi && d.khi[1] && d.khi[1].gay || []), ...(d.bay && d.bay.lam && d.bay.lam.gay || [])];

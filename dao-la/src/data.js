@@ -112,6 +112,7 @@ const FX = {
   ne:    { ten: 'Né',       ap: 'con', mo: 'Con đang có Né tránh hoàn toàn 1 nhát đánh kế tiếp vào nó' },
   hoi:   { ten: 'Hồi',      ap: 'con', mo: 'Con đang có Hồi tự hồi 8% máu tối đa cuối mỗi lượt của nó' },
   gai:   { ten: 'Dội đòn',  ap: 'con', mo: 'Con đang Dội đòn phản lại 30% sát thương cho con vừa đánh trúng nó' },
+  doc:   { ten: 'Độc',      xau: 1, ap: 'con', mo: 'Con đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp, tối đa 3 lớp' },
 };
 const tenThu = (id, evo) => SPECIES[id].ten[+evo || 0];
 
@@ -218,15 +219,15 @@ const STAGES = [
   { ten: 'Bờ Cỏ', a: 0, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },
   { ten: 'Ruộng Cạn', a: 0, foe: [['thoiloi', 2, 0, 0.85], ['nghe', 2, 0, 0.85], ['cualo', 2, 0, 0.85]], them: ['chuoi'] },
   { ten: 'Cổng Gạch', a: 0, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
-  { ten: 'Ao Làng', a: 0, boss: 1, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]] },
-  { ten: 'Bãi Lầy', a: 1, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc'] },
+  { ten: 'Ao Làng', a: 0, boss: 1, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
+  { ten: 'Bãi Lầy', a: 1, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
   { ten: 'Đầm Sen', a: 1, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
-  { ten: 'Sân Đình', a: 1, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den'] },
-  { ten: 'Cầu Gió', a: 1, boss: 1, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]] },
+  { ten: 'Sân Đình', a: 1, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
+  { ten: 'Cầu Gió', a: 1, boss: 1, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
   { ten: 'Vách Dê', a: 2, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
   { ten: 'Rừng Than', a: 2, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
-  { ten: 'Đường Mây', a: 2, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den'] },
-  { ten: 'Đỉnh Sấm', a: 2, boss: 1, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]] },
+  { ten: 'Đường Mây', a: 2, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
+  { ten: 'Đỉnh Sấm', a: 2, boss: 1, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
 ];
 const expNeed = lv => Math.round(16 * Math.pow(lv, 1.35) / 2) * 2;
 const LA_GIA = 40; // giá một lá trắng

@@ -13,6 +13,7 @@ Object.assign(ICON, {
 const TIENG = { // tiếng mỗi con lỡ phát ra lúc trốn, nghe là đoán được con nào
   cualo: 'tách tách', thoiloi: 'bì bõm', mang: 'cựa cựa', vere: 'rè rè', nghe: 'cộp cộp', dieu: 'vi vu', culi: 'khò khò', ngheo: 'phì phò', de: 'xẹt xẹt', co: 'lò cò', chung: 'sột soạt', rua: 'lạch bạch',
   nieu: 'ùng ục', den: 'lập loè', thung: 'lắc lư', muc: 'tõm tõm', chuoi: 'bụp bụp', trau: 'chẹp chẹp', loa: 'a lô a lô', coc: 'kèn kẹt', heo: 'leng keng', coi: 'ken két', mocau: 'phành phạch', lac: 'cúc cù',
+  taudien: 'leng keng', phongdat: 'hự hự', roinuoc: 'tùng tếu', sieuthuoc: 'lục bục', kemdao: 'te te', matna: 'hì hì',
 };
 const CHO_TRON = ['tr_bui', 'tr_chum', 'tr_non', 'tr_thung', 'tr_rom', 'tr_go', 'tr_da', 'tr_la'];
 const GA = ['cục tác', 'meo', 'quác quác']; // tiếng của mấy con không chơi, chỉ để đánh lạc hướng

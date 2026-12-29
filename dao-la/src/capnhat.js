@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-3-sau-khach-la-len-dao',
+    ngay: '29/12/2026',
+    ten: 'v2.5.3 — Sáu Khách Lạ Lên Đảo',
+    ic: 'i_thu',
+    muc: [
+      'Sáu bạn mới lên đảo, mỗi con bẻ một luật của trận đấu.',
+      'Tàu Leng Keng gom chung thanh nộ, Phỗng Đất chia đòn đơn cho cả đội.',
+      'Rối Nước giật dây làm địch đánh nhầm bạn, Siêu Thuốc biến máu hồi dư thành Độc.',
+      'Thùng Kem Dạo đóng băng lượt chờ của địch Chậm, Mặt Nạ gọi đêm tới đi nhanh hơn.',
+      'Đủ 12 hệ cùng bộ lọc hai hàng gọn gàng trên màn điện thoại.',
+    ],
+  },
+  {
     ma: '2026-12-26-v2-5-2-ai-nhanh-chan-hon',
     ngay: '26/12/2026',
     ten: 'v2.5.2 — Ai Nhanh Chân Hơn',

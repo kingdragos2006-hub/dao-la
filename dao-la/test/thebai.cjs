@@ -45,8 +45,8 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
       }
       return { tong, thieu, mau: mau.size, mv: mv.size, fx: fx.size, all: all.size, lechNhanh };
     })()`);
-    T('đủ 78 hình thái trong PET_FX', kt78.tong === 78 && kt78.thieu === 0, JSON.stringify(kt78));
-    T('78 hình thái có bảng màu, chuyển động và hiệu ứng không trùng lặp', kt78.mau === 78 && kt78.mv === 78 && kt78.fx === 78 && kt78.all === 78, JSON.stringify(kt78));
+    T('đủ 96 hình thái trong PET_FX', kt78.tong === 96 && kt78.thieu === 0, JSON.stringify(kt78));
+    T('96 hình thái có bảng màu, chuyển động và hiệu ứng không trùng lặp', kt78.mau === 96 && kt78.mv === 96 && kt78.fx === 96 && kt78.all === 96, JSON.stringify(kt78));
     T('hai nhánh tiến hoá trái và phải luôn ngang bậc nhau', kt78.lechNhanh === 0, 'lech=' + kt78.lechNhanh);
   }
 
@@ -113,7 +113,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     }
     return { tong: ks.length, thieu: thieu.length, acts: acts.size, poses: poses.size };
   })()`);
-  T('đủ 144 kỹ năng có phân loại động tác riêng', ktChieu.tong === 144 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
+  T('đủ 174 kỹ năng có phân loại động tác riêng', ktChieu.tong === 174 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
   T('các kỹ năng khác nhau sinh ra chuyển động xương 3D & 2D khác biệt rõ rệt', ktChieu.poses >= 10, JSON.stringify(ktChieu));
 
   // chạm thú để thả chiêu ngẫu nhiên & xem trước nhánh tiến hoá 2
@@ -143,12 +143,12 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   // 5) Nhãn vai trò chủ đạo (Mục 11): đủ 54 dạng đã lớn & 24 dạng nhỏ khớp bảng, 6 biểu tượng riêng, bộ lọc ở mục Thú & xếp đội, hiện ở Detail/Nhanh/dichSheet
   {
     const BANG_VT = {
-      muinhon: ['cualo1','thoiloi2','mang2','vere1','nghe2','dieu2','de1','co1','chung2','nieu2','muc1','trau2','coi1','coi2','voi','phoi'],
-      quetsan: ['dieu1','culi1','ngheo2','de2','den1','muc2','chuoi1','coc2','heo1','heo2','mocau1','lac2','phich'],
-      phadam:  ['thoiloi1','vere2','culi2','chuoi2','coc1','tivi'],
-      lachan:  ['nghe1','ngheo1','rua2','thung1','mocau2','rom'],
-      chamdan: ['cualo2','mang1','co2','chung1','nieu1','trau1','loa2','gieng'],
-      tieplua: ['rua1','den2','thung2','loa1','lac1'],
+      muinhon: ['cualo1','thoiloi2','mang2','vere1','nghe2','dieu2','de1','co1','chung2','nieu2','muc1','trau2','coi1','coi2','voi','phoi','kemdao2','matna2'],
+      quetsan: ['dieu1','culi1','ngheo2','de2','den1','muc2','chuoi1','coc2','heo1','heo2','mocau1','lac2','phich','taudien2','roinuoc2','sieuthuoc2'],
+      phadam:  ['thoiloi1','vere2','culi2','chuoi2','coc1','tivi','roinuoc1','kemdao1'],
+      lachan:  ['nghe1','ngheo1','rua2','thung1','mocau2','rom','phongdat1','phongdat2'],
+      chamdan: ['cualo2','mang1','co2','chung1','nieu1','trau1','loa2','gieng','sieuthuoc1'],
+      tieplua: ['rua1','den2','thung2','loa1','lac1','taudien1','matna1'],
     };
     const chuan = {};
     for (const [vt, ds] of Object.entries(BANG_VT)) for (const m of ds) chuan[m] = vt;
@@ -168,7 +168,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
         if (k0 !== k1) saiVt.push(id + '0:' + k0 + '!=' + k1);
       }
     }
-    T('đủ 54 dạng đã lớn và 24 dạng nhỏ có đúng 1 nhãn vai trò khớp bảng', lonN === 54 && nhoN === 24 && saiVt.length === 0, JSON.stringify({ lonN, nhoN, saiVt }));
+    T('đủ 66 dạng đã lớn và 30 dạng nhỏ có đúng 1 nhãn vai trò khớp bảng', lonN === 66 && nhoN === 30 && saiVt.length === 0, JSON.stringify({ lonN, nhoN, saiVt }));
 
     const ktIco = X._ev(`(() => {
       const vts = VT_IDS.map(k => vtBT(k));
@@ -188,7 +188,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     T('lọc vai trò Lá Chắn ở mục Thú ra đúng danh sách', locThu.sort().join() === dungLC.sort().join(), locThu.join() + ' vs ' + dungLC.join());
     await e.tap('lv_lachan'); await e.tick(120);
     const sauBo = X.zones.filter(z => /^c/.test(z.id) && X.SP_IDS.includes(z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, '')));
-    T('bấm lại nút vai trò đang lọc ở mục Thú thì bỏ lọc', sauBo.length === 30, 'hien=' + sauBo.length);
+    T('bấm lại nút vai trò đang lọc ở mục Thú thì bỏ lọc', sauBo.length === 36, 'hien=' + sauBo.length);
 
     // Trang chi tiết, So 2 nhánh, Soi địch, Màn xếp đội (khoThuSheet) đều hiện vai trò
     X.go(new X.Detail('cualo', () => new X.ThuScr())); await e.tick(700);

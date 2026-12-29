@@ -39,6 +39,58 @@ Object.assign(SPECIES, {
   phoi:  { ten: ['Dây Phơi', 'Dây Phơi', 'Dây Phơi'], el: 'gio', vt: ['muinhon'], mot: 1, st: [865, 218, 106, 135, 147, 221], bo: ['kepphoi', 'tayao', 'giatkep'], ult: 'bayday', vai: ['Ra tay trước, đánh nhiều nhát'], ta: 'Cái áo kẻ sọc bỏ quên trên dây từ hè trước. Gió lên là múa, gió tắt là ngủ.' },
 });
 SP_IDS.push('gieng', 'phich', 'rom', 'voi', 'tivi', 'phoi');
+// Sáu thú song hệ mới (v2.5 mục 3.2): mỗi con ba dạng, hai hệ, đúng một vô hiệu, 1000 điểm chỉ số
+Object.assign(SPECIES, {
+  taudien: {
+    ten: ['Tàu Leng Keng', 'Tàu Sắt Bờ Hồ', 'Tàu Đêm Sáng Đèn'], el: 'sat', el2: 'dien', vt: ['tieplua', 'quetsan'],
+    st: [1050, 115, 185, 195, 165, 130], st2: [930, 134, 195, 170, 159, 156],
+    bo: ['taudien_chuong', 'taudien_xetdien', 'taudien_lenben'], ult: 'taudien_chayngang', ult2: 'taudien_luongdien',
+    vai: ['Tiếp lửa, xoay nộ chung và kéo lượt cho đội.', 'Tích thanh nộ chung dài hơn để đánh điện mạnh và nhanh.'],
+    ta: 'Chiếc toa tàu điện cổ chạy dọc phố xưa, tiếng chuông leng keng gọi cả đội gom chung một bầu khí thế.',
+    ta2: 'Chuyến tàu đêm cuối ngày bật sáng đèn pha vàng rực, gom đầy điện trên đường ray để phóng nhanh xé gió.',
+  },
+  phongdat: {
+    ten: ['Phỗng Đất', 'Phỗng Đất Làng Hồ', 'Phỗng Sành Đứng Thế'], el: 'vo', el2: 'dat', vt: ['lachan', 'lachan'],
+    st: [1040, 126, 165, 192, 194, 115], st2: [990, 132, 174, 194, 190, 112],
+    bo: ['phongdat_vovai', 'phongdat_dungtan', 'phongdat_daptay'], ult: 'phongdat_tuongdat', ult2: 'phongdat_quyenphap',
+    vai: ['Lá chắn, chia đều sát thương đơn và bọc khiên cả đội.', 'Chia sát thương có giảm trừ, phản đòn và tung quyền đất nung.'],
+    ta: 'Bức tượng phỗng đất nặn tay bụng tròn thế đứng vững, sẵn sàng dang tay san sẻ từng cú đòn cho đồng đội.',
+    ta2: 'Phỗng đất qua lửa nung hoá lớp da sành đanh cứng, đứng tấn ngay ngắn giữa trận mà đòn địch đánh vào chẳng ăn thua.',
+  },
+  roinuoc: {
+    ten: ['Rối Nước', 'Chú Tễu Thuỷ Đình', 'Rối Rồng Phun Nước'], el: 'via', el2: 'nuoc', vt: ['phadam', 'quetsan'],
+    st: [860, 144, 181, 140, 175, 188], st2: [890, 138, 192, 146, 168, 178],
+    bo: ['roinuoc_quatnuoc', 'roinuoc_giatday', 'roinuoc_teucuoi'], ult: 'roinuoc_haoman', ult2: 'roinuoc_rongphun',
+    vai: ['Phá đám, giật dây phá chiêu cuối và đẩy lùi nhịp địch.', 'Tạt ướt cả đám kết hợp giật dây gây rối loạn đội hình địch.'],
+    ta: 'Con rối gỗ sung sơn mài nổi nửa thân trên mặt nước, lúc nào cũng giấu sợi dây ngầm chọc phá đối thủ.',
+    ta2: 'Đầu rối rồng sơn son thếp vàng lượn sóng trên mặt ao, phun nước xối xả làm rối tung cả thuỷ đình.',
+  },
+  sieuthuoc: {
+    ten: ['Siêu Thuốc', 'Siêu Sắc Thuốc Bắc', 'Siêu Bã Đắng'], el: 'doc', el2: 'dat', vt: ['chamdan', 'quetsan'],
+    st: [1020, 106, 195, 175, 190, 130], st2: [940, 134, 192, 162, 182, 142],
+    bo: ['sieuthuoc_rotnuoc', 'sieuthuoc_hamthuoc', 'sieuthuoc_xonghoi'], ult: 'sieuthuoc_sacba', ult2: 'sieuthuoc_doba',
+    vai: ['Chăm đàn, phối hợp hồi máu dư để hoá Độc bào địch.', 'Khuếch đại hồi dư cả đội thành Độc và bào mòn địch dính xấu.'],
+    ta: 'Chiếc siêu đất nung lúc nào cũng sôi lục bục trên bếp than, thuốc bổ cho nhà mà hơi đắng lại hoá độc cho địch.',
+    ta2: 'Siêu thuốc sắc cạn đặc quánh mùi thảo mộc nồng gắt, chỉ một giọt bã rơi ra cũng làm đối thủ bủn rủn.',
+  },
+  kemdao: {
+    ten: ['Thùng Kem Dạo', 'Thùng Kem Mút Chiều', 'Xe Kem Ống Đá Muối'], el: 'bang', el2: 'gio', vt: ['phadam', 'muinhon'],
+    st: [885, 130, 192, 150, 165, 186], st2: [855, 128, 206, 145, 162, 188],
+    bo: ['kemdao_bopken', 'kemdao_phahoi', 'kemdao_giolanh'], ult: 'kemdao_dongthung', ult2: 'kemdao_kemong',
+    vai: ['Phá đám, giữ Chậm để khoá chặt lượt chờ kỹ năng địch.', 'Đóng băng nhịp địch và dồn sát thương lạnh lên kẻ đang Chậm.'],
+    ta: 'Chiếc thùng xốp trắng bọc băng dính chạy khắp ngõ quê, tiếng kèn bóp te te vừa vang là hơi lạnh làm địch khựng lại.',
+    ta2: 'Thùng kem ống bọc tôn đựng đầy đá muối rét buốt, hễ ai dính chậm là vừa kẹt chiêu vừa lạnh thấu xương.',
+  },
+  matna: {
+    ten: ['Mặt Nạ Giấy Bồi', 'Mặt Nạ Ông Địa', 'Mặt Nạ Tuồng Đêm'], el: 'dem', el2: 'via', vt: ['tieplua', 'muinhon'],
+    st: [920, 106, 205, 145, 185, 175], st2: [860, 143, 195, 138, 172, 180],
+    vai: ['Tiếp lửa, lật mặt giữa hỗ trợ nộ và quấy phép theo nhịp đêm.', 'Tận dụng lúc trời tối đi trước để lật Mặt Dữ dồn phép chí tử.'],
+    bo: ['matna_cuoimim', 'matna_latmat', 'matna_muadem'], ult: 'matna_hoadia', ult2: 'matna_tuongco',
+    ta: 'Chiếc mặt nạ bồi từ nhiều lớp giấy báo phết hồ nếp, cứ đêm xuống lại bay lơ lửng dẫn hội đi trước.',
+    ta2: 'Mặt nạ vẽ nét tuồng cổ sắc lẹm, hễ đèn tắt trời tối là lộ đôi mắt trợn đầy uy lực trên sân khấu.',
+  },
+});
+SP_IDS.push('taudien', 'phongdat', 'roinuoc', 'sieuthuoc', 'kemdao', 'matna');
 const DO_IDS = SP_IDS.filter(i => SPECIES[i].mot);
 const HE_CO = heCo();
 // Câu đố tự đặt. xet: xem nhật ký một trận thắng (tk) để biết đã giải chưa

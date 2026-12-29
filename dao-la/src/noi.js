@@ -54,7 +54,7 @@ const LOI = {
     }
     if (t === 'miss') return { s: 'Né!', c: '#e9fbf5', z: 24 };
     if (t === 'dmg') return { s: tru(), c: '#ffd0b5', z: 20 };
-    if (t === 'burn') return { s: '−' + e.d, c: '#ffb36b', z: 21, sub: '{f_bong}', sc: '#ffcf9a' };
+    if (t === 'burn') return e.doc ? { s: '−' + e.d, c: '#d088f2', z: 21, sub: '{f_doc}', sc: '#e5baff' } : { s: '−' + e.d, c: '#ffb36b', z: 21, sub: '{f_bong}', sc: '#ffcf9a' };
     if (t === 'heal') return e.h > 0 ? { s: '+' + e.h, c: '#b7f08c', z: 23 } : null;
     if (t === 'shield') return { s: '{khien}+' + e.s, c: '#bfe9f7', z: 19 };
     if (t === 'pha') return { s: '{pha}', c: '#bfe9f7', z: 25 };

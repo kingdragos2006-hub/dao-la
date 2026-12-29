@@ -403,6 +403,25 @@ const PET_FX = {
   lac_1:     { c: ['#d49b26', '#2e7d6c', '#ffe162', '#fff7cc'], m: ['soar', 2.35, 1.16, .52],   fx: ['sun', 8, 1.25, 2],     tv: ['bronze', 1] },
   lac_2:     { c: ['#d48636', '#e84c2e', '#f7e8c4', '#ffe294'], m: ['simmer', 4.3, 1.15, .86],  fx: ['sizzle', 8, 1.3, 1],   tv: ['peanut', 0] },
   phoi_0:    { c: ['#4a98d4', '#f7f4eb', '#e85a4a', '#9ce8dc'], m: ['pendulum', 2.55, 1.15, .14], fx: ['breeze', 8, 1.18, 2], tv: ['clothes', 0] },
+  // 6 loài song hệ mới (Sắt/Điện, Võ/Đất, Vía/Nước, Độc/Đất, Băng/Gió, Đêm/Vía)
+  taudien_0:   { c: ['#b53b2d', '#f2e4c4', '#38a6e8', '#f5cb54'], m: ['scuttle', 2.62, 1.02, .88], fx: ['bolt', 6, 1.05, 5],    tv: ['coil', 1] },
+  taudien_1:   { c: ['#8f2920', '#d9a43e', '#52b8f0', '#fff2c2'], m: ['drum', 2.42, 1.12, .88],    fx: ['sonic', 7, 1.12, 5],   tv: ['speaker', 2] },
+  taudien_2:   { c: ['#2e466e', '#ffd448', '#38d4ff', '#d6f7ff'], m: ['surge', 3.25, 1.16, .84],   fx: ['bolt', 9, 1.38, 6],    tv: ['bolt', 2] },
+  phongdat_0:  { c: ['#b97648', '#f5efe0', '#cf4834', '#ffe5c4'], m: ['wiggle', 1.82, .96, .9],    fx: ['stone', 5, .92, 5],    tv: ['temple', 2] },
+  phongdat_1:  { c: ['#a8382b', '#e8aa54', '#f7f0d6', '#ffd28a'], m: ['stomp', 1.72, 1.14, .92],   fx: ['stone', 7, 1.12, 6],   tv: ['stele', 2] },
+  phongdat_2:  { c: ['#6e3c28', '#d97634', '#f2be48', '#ffe4b0'], m: ['pump', 2.22, 1.16, .9],     fx: ['ember', 7, 1.18, 5],   tv: ['mill', 2] },
+  roinuoc_0:   { c: ['#c87c4a', '#3aa8b8', '#d93e2e', '#d6f7f2'], m: ['billow', 2.38, 1.04, .84],  fx: ['splash', 6, 1.02, 5],  tv: ['lotus', 1] },
+  roinuoc_1:   { c: ['#d94232', '#f2c43c', '#2fa4b5', '#fff4cc'], m: ['hop', 2.58, 1.12, .84],     fx: ['lotus', 7, 1.14, 5],   tv: ['fan', 2] },
+  roinuoc_2:   { c: ['#b82820', '#ffd038', '#228eb8', '#b8f5ff'], m: ['soar', 2.48, 1.16, .66],    fx: ['wave', 8, 1.24, 5],    tv: ['prow', 1] },
+  sieuthuoc_0: { c: ['#a65a34', '#6ab852', '#a85cc8', '#e6f5c4'], m: ['simmer', 3.58, .96, .88],   fx: ['steam', 5, 1.02, 5],   tv: ['pot', 1] },
+  sieuthuoc_1: { c: ['#9c4628', '#e05832', '#5ea844', '#ffe8b4'], m: ['simmer', 3.92, 1.14, .88],  fx: ['steam', 7, 1.14, 6],   tv: ['kiln', 2] },
+  sieuthuoc_2: { c: ['#4e3848', '#9c4cc8', '#52b86e', '#e8c4ff'], m: ['drift', 1.62, 1.08, .78],   fx: ['smoke', 8, 1.18, 5],   tv: ['smoke', 1] },
+  kemdao_0:    { c: ['#eef6fa', '#64c6e8', '#e24438', '#ffffff'], m: ['roll', 2.28, 1.02, .86],    fx: ['frost', 6, 1.04, 5],   tv: ['frost', 1] },
+  kemdao_1:    { c: ['#dff4fc', '#4eb2dc', '#74c85a', '#ff7888'], m: ['hop', 2.78, 1.14, .86],     fx: ['frost', 8, 1.16, 6],   tv: ['frost', 2] },
+  kemdao_2:    { c: ['#8fb4c8', '#78e2ff', '#d6f5ff', '#f7fbff'], m: ['buzz', 3.68, 1.12, .86],    fx: ['frost', 9, 1.28, 7],   tv: ['porcelain', 1] },
+  matna_0:     { c: ['#f5ecdc', '#d43c2e', '#383044', '#f7c848'], m: ['drift', 2.08, 1.04, .56],   fx: ['night', 6, 1.02, 5],   tv: ['moon', 1] },
+  matna_1:     { c: ['#f7e6c4', '#2d8c68', '#d93e2e', '#ffe066'], m: ['swing', 2.28, 1.14, .64],   fx: ['festive', 8, 1.18, 5], tv: ['garland', 1] },
+  matna_2:     { c: ['#241e36', '#e0362a', '#f7cc42', '#c8a8ff'], m: ['soar', 2.72, 1.18, .54],    fx: ['night', 9, 1.26, 6],   tv: ['moon', 2] },
 };
 const _pfCache = {};
 function petFxOf(id, evo) {

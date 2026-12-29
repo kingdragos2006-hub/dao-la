@@ -31,6 +31,12 @@ const DUYEN = {
   miengg: { ten: 'Cóc Ngồi Miệng Giếng', c: ['coc', 'gieng'], t: 'than', k: 'hoi', h: [2, 3, 4, 6], ta: 'Họ hàng nó ngồi dưới đáy. Nó ngồi trên miệng cho biết trời rộng cỡ nào.' },
   nhairom: { ten: 'Trâu Rút Trộm Rơm', c: ['ngheo', 'rom'], t: 'than', k: 'giam', h: [3, 5, 7, 10], ta: 'Rút mỗi ngày một cọng. Cây rơm biết, chỉ đếm cho vui.' },
   dedanh: { ten: 'Để Dành Mua Tivi', c: ['heo', 'tivi'], t: 'cap', k: 'chi', h: [6, 11, 17, 24], ta: 'Để dành ba năm mới đủ. Mua về rồi heo vẫn ngồi canh, sợ tivi đi mất.' },
+  phoco:  { ten: 'Tiếng Phố Cổ', c: ['taudien', 'loa'], t: 'cap', k: 'nang', h: [10, 16, 22, 28], ta: 'Một đứa leng keng trên đường ray, một đứa ra rả trên cột điện, đi cùng nhau là cả góc phố rộn ràng.' },
+  hophap: { ten: 'Đôi Hộ Pháp Làng', c: ['phongdat', 'nghe'], t: 'lon', k: 'thu', h: [7, 17], ta: 'Nghê đá gác cổng đình còn phỗng đất giữ chân bàn thờ, hai đứa đứng chung là tường thành khó lay.' },
+  benao:  { ten: 'Trên Bến Dưới Ao', c: ['roinuoc', 'thung'], t: 'than', k: 'mau', h: [5, 9, 14, 19], ta: 'Một đứa chèo thúng giữa sông, một đứa múa rối trong thuỷ đình, cứ có nước là bày trò ngay.' },
+  beplua: { ten: 'Góc Bếp Lửa Hồng', c: ['sieuthuoc', 'nieu'], t: 'than', k: 'hoi', h: [2, 3, 4, 6], ta: 'Niêu đất nấu cơm còn siêu đất sắc thuốc, đứng chung bếp là cả nhà vừa no bụng vừa khỏi ốm.' },
+  quavat: { ten: 'Quà Vặt Trưa Hè', c: ['kemdao', 'chuoi'], t: 'cap', k: 'toc', h: [4, 7, 11, 15], ta: 'Bắp chuối hoá kem chuối gặp thùng kem dạo bấm kèn te te, cả xóm trẻ con chạy ùa ra ngõ.' },
+  hoidem: { ten: 'Hội Đêm Trung Thu', c: ['matna', 'den'], t: 'lon', k: 'cong', h: [4, 12], ta: 'Đèn lồng thắp sáng lối đi còn mặt nạ giấy bồi dẫn đầu đoàn múa, gặp nhau là rước hội thâu đêm.' },
 };
 const D_IDS = Object.keys(DUYEN), duyenCua = id => D_IDS.filter(k => DUYEN[k].c.includes(id));
 
@@ -75,7 +81,7 @@ const QUA = {
 };
 const Q_IDS = Object.keys(QUA), SO_O = 3, QUA_CAP = 99;
 // món mê của từng con: cho ăn đúng món thì thân nhanh gấp đôi
-const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich: 'q_omai', thoiloi: 'q_bong', ngheo: 'q_voi', thung: 'q_bong', muc: 'q_omai', gieng: 'q_voi', mang: 'q_voi', chung: 'q_nha', chuoi: 'q_che', trau: 'q_voi', rom: 'q_bong', vere: 'q_nha', de: 'q_ot', loa: 'q_nha', coc: 'q_che', tivi: 'q_bong', nghe: 'q_khoai', rua: 'q_che', heo: 'q_khoai', coi: 'q_khoai', voi: 'q_nha', dieu: 'q_ot', co: 'q_voi', mocau: 'q_omai', lac: 'q_bong', phoi: 'q_ot' };
+const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich: 'q_omai', thoiloi: 'q_bong', ngheo: 'q_voi', thung: 'q_bong', muc: 'q_omai', gieng: 'q_voi', mang: 'q_voi', chung: 'q_nha', chuoi: 'q_che', trau: 'q_voi', rom: 'q_bong', vere: 'q_nha', de: 'q_ot', loa: 'q_nha', coc: 'q_che', tivi: 'q_bong', nghe: 'q_khoai', rua: 'q_che', heo: 'q_khoai', coi: 'q_khoai', voi: 'q_nha', dieu: 'q_ot', co: 'q_voi', mocau: 'q_omai', lac: 'q_bong', phoi: 'q_ot', taudien: 'q_omai', phongdat: 'q_khoai', roinuoc: 'q_che', sieuthuoc: 'q_voi', kemdao: 'q_nha', matna: 'q_bong' };
 
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {

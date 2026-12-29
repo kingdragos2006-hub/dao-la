@@ -6,7 +6,7 @@ const fs = require('fs'), vm = require('vm'), path = require('path'), W = requir
 // nhanh: bỏ phần ghi nhật ký và sự kiện vẽ (không ảnh hưởng tới luật), kỹ năng cùng một khuôn cho máy chạy lẹ. Có soát lại với bản đủ ở dưới
 function mo(nhanh) {
   const c = { console, Math }; let e = fs.readFileSync(SRC + 'engine.js', 'utf8'); if (nhanh) e = e.replace(/\b(this|b)\.(ghi|push)\(/g, '0&&$1.$2(');
-  vm.createContext(c); vm.runInContext('(function(){' + ['data', 'data2', 'data3', 'skills'].map(f => fs.readFileSync(SRC + f + '.js', 'utf8')).join('\n') + e + ';this.X={SPECIES,SP_IDS,KN,Battle,rngFrom,elMul,diemSt,DIEM_ST}}).call(this)', c); const X = c.X;
+  vm.createContext(c); vm.runInContext('(function(){' + ['data', 'data2', 'data3', 'skills', 'van', 'van_lua', 'van_nuoc', 'van_co', 'van_dien', 'van_dat', 'van_gio', 'kit'].map(f => fs.readFileSync(SRC + f + '.js', 'utf8')).join('\n') + e + ';this.X={SPECIES,SP_IDS,KN,Battle,rngFrom,elMul,diemSt,DIEM_ST}}).call(this)', c); const X = c.X;
   if (nhanh) { const K = {}; for (const k in X.KN) for (const f in X.KN[k]) K[f] = undefined; for (const k in X.KN) X.KN[k] = Object.assign({}, K, X.KN[k]); }
   return X;
 }

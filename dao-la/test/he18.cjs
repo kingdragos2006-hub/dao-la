@@ -179,7 +179,7 @@ const CHUAN = {
     T('không còn RING trên window', Y._ev('typeof RING') === 'undefined');
     T('không còn beats trên window', Y._ev('typeof beats') === 'undefined');
     const heCo = Y._ev('heCo()');
-    T('chỉ 6 hệ có thú hiện trong heCo', heCo.length === 6 && ['nuoc', 'lua', 'co', 'dat', 'dien', 'gio'].every(k => heCo.includes(k)), heCo.join(','));
+    T('đủ 12 hệ có thú hiện trong heCo', heCo.length === 12 && ks.every(k => heCo.includes(k)), heCo.join(','));
     for (const k of ks) {
       const c = Y._ev(`icoOf('${k}', 48)`);
       T('biểu tượng hệ ' + k + ' vẽ được', !!c && c.width >= 48);
@@ -187,7 +187,7 @@ const CHUAN = {
     Y.go(new Y.ThuScr());
     await e.tick(500, 40);
     const locHe = Y.zones.filter(z => /^le[a-z]+$/.test(z.id)).map(z => z.id.slice(2));
-    T('bộ lọc mục Thú ẩn 6 hệ trống', locHe.length === 6 && locHe.every(k => heCo.includes(k)), locHe.join(','));
+    T('bộ lọc mục Thú hiện đủ 12 hệ', locHe.length === 12 && locHe.every(k => heCo.includes(k)), locHe.join(','));
     T('mục Thú có nút mở Bảng khắc hệ', !!e.zone('bhe'));
 
     let chu = '';

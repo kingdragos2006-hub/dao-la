@@ -91,22 +91,46 @@ class ThuScr {
     const cao = D.map(d => Math.max(zm, (kieu ? 20 : 0) + (kieu > 1 ? lines(d.n.mo, wd, 12.8).length * 16.5 + 2 : 0) + dong(d, z, wd))), du = Math.max(0, cho - cao.reduce((a, b) => a + b, 0)) / 3; let q = q0 + Math.min(du, 14) / 2;
     D.forEach((d, i) => { const h = cao[i]; mat(d.id, d.evo, x0 + 10, kieu > 1 ? q + 1 : q + (h - zm) / 2, zm, { lw: 2 }); ico(G, vtBT(d.vt), x0 + 10 + zm - 13, (kieu > 1 ? q + 1 : q + (h - zm) / 2) + zm - 13, 16); let Y = q; if (kieu) { hinh('net', X - 2, Y, 18); tx(d.n.ten, X + 19, Y + 9, 14, RED, { max: wd - 20 }); Y += 20; } else Y += (h - dong(d, z, wd)) / 2; if (kieu > 1) { const l = lines(d.n.mo, wd, 12.8); l.forEach((s, j) => tx(s, X, Y + 8 + j * 16.5, 12.8, '#4b3a3c', { f: 'b' })); Y += l.length * 16.5 + 2; } G.save(); if (!d.co) G.globalAlpha *= .5; bhDoan(d.b, X, Y, wd, z, '#23563f', { lh: z * 1.4 }); G.restore(); q += h + Math.min(du, 14); });
   }
-  // hàng lọc: hàng 1 là hệ, quê, câu đố, có/chưa và nút bỏ lọc; hàng 2 là 6 biểu tượng vai trò chủ đạo (chạm lại để bỏ lọc). Trả về chỗ danh sách bắt đầu
+  // hàng lọc: khi có trên 6 hệ thì tách hàng 1 riêng cho các hệ (đủ rộng >= 40px) và hàng 2 cho quê/đố/có-chưa/bỏ lọc; hàng cuối là 6 vai trò + sắp xếp lực
   loc(x, y, w) {
-    const L = ThuScr.loc, heL = heCo(), nh = heL.length, tong = nh + 7, h = 40, bat = (l, k) => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); }, doi = f => () => { f(); if (L.el.length === nh) L.el = []; if (L.que.length === 4) L.que = []; if (L.vt.length === VT_IDS.length) L.vt = []; this.sc.y = 0; }, cach = clamp((w - tong * 44) / 3, 2, 9), rong = (w - cach * 3) / tong;
-    const B = [...heL.map(e => ({ id: 'le' + e, k: heBT(e), t: EL[e].ten, on: L.el.includes(e), mo: L.el.length, c: EL[e].l, fn: () => bat(L.el, e) })), ...[0, 1, 2].map(i => ({ id: 'l' + i, k: 'v' + i, t: QUE_NGAN[i], on: L.que.includes(i), mo: L.que.length, fn: () => bat(L.que, i) })), { id: 'l4', k: 'cau', t: 'Đố', on: L.que.includes(3), mo: L.que.length, fn: () => bat(L.que, 3) }, ...[['co', 'tich', 'Có'], ['chua', 'chua', 'Chưa']].map(([v, k, t]) => ({ id: 'l' + v, k, t, on: L.co === v, mo: L.co, fn: () => { L.co = L.co === v ? '' : v; } }))];
-    const fs = Math.min(12.5, 12 * (rong - 7) / Math.max(...B.map(b => tw_(b.t, 12)))), ten = nhanMoi('locthu') && fs * U >= 12; let X = x;
-    B.forEach((b, i) => {
-      if (i === nh || i === nh + 4) X += cach; const nhat = b.mo && !b.on, d = isP(b.id) ? 1.5 : 0; rr(X + 2, y + d, rong - 4, h, 11, b.on ? b.c || '#ffe9a3' : nhat ? '#1d434e' : '#2b5560', b.on ? GOLD : INK, b.on ? 4 : 2.4); G.save(); if (nhat) G.globalAlpha *= .5; const z = ten ? 22 : Math.min(28, rong - 12); ico(G, hinhBT(b.k), X + (rong - z) / 2, y + d + (ten ? 2.5 : (h - z) / 2), z); if (ten) tx(b.t, X + rong / 2, y + d + h - 8.5, fs, b.on ? INK : '#fff', { al: 'center' }); G.restore();
-      zone(b.id, X, y - 3, rong, h + 6, doi(b.fn), { ten: b.id === 'l4' ? 'Thú câu đố' : /^l\d/.test(b.id) ? 'Quê ' + AREAS[+b.id[1]].ten : tenBT(b.k), cau: b.id === 'l4' ? 'Giải được câu đố thì nó ra gặp' : '', ic: hinhBT(b.k), snd: 'lat' }); X += rong;
-    }); X += cach;
-    if (!this.dangLoc()) { G.save(); G.globalAlpha *= .45; ico(G, 'i_loc', X + rong / 2 - 11, y + h / 2 - 11, 22); G.restore(); goi(X, y - 3, rong, h + 6, 'Lọc thú', 'Bấm vào các hình bên trái hoặc hàng vai trò bên dưới để lọc, bấm lại là thôi', 'i_loc'); }
-    else {
-      const d = isP('lx') ? 1.5 : 0; rr(X + 2, y + d, rong - 4, h, 11, RED, INK, 2.6); ico(G, 'i_loc', X + rong / 2 - 14, y + d + h / 2 - 13, 26); G.save(); G.lineCap = 'round'; for (const [m, c] of [[7, INK], [3.4, '#fff']]) { G.beginPath(); const a = X + rong / 2 + 9, b = y + d + h / 2 + 9; G.moveTo(a - 5, b - 5); G.lineTo(a + 5, b + 5); G.moveTo(a + 5, b - 5); G.lineTo(a - 5, b + 5); G.lineWidth = m; G.strokeStyle = c; G.stroke(); } G.restore();
-      zone('lx', X, y - 3, rong, h + 6, () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; this.sc.y = 0; }, { ten: 'Bỏ lọc', cau: this.tenLoc(), ic: 'i_loc', snd: 'lui' });
+    const L = ThuScr.loc, heL = heCo(), nh = heL.length, tach = nh > 6, h = tach ? 34 : 40;
+    const bat = (l, k) => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); };
+    const doi = f => () => { f(); if (L.el.length === nh) L.el = []; if (L.que.length === 4) L.que = []; if (L.vt.length === VT_IDS.length) L.vt = []; this.sc.y = 0; };
+    const Bhe = heL.map(e => ({ id: 'le' + e, k: heBT(e), t: EL[e].ten, on: L.el.includes(e), mo: L.el.length, c: EL[e].l, fn: () => bat(L.el, e) }));
+    const Bkh = [...[0, 1, 2].map(i => ({ id: 'l' + i, k: 'v' + i, t: QUE_NGAN[i], on: L.que.includes(i), mo: L.que.length, fn: () => bat(L.que, i) })), { id: 'l4', k: 'cau', t: 'Đố', on: L.que.includes(3), mo: L.que.length, fn: () => bat(L.que, 3) }, ...[['co', 'tich', 'Có'], ['chua', 'chua', 'Chưa']].map(([v, k, t]) => ({ id: 'l' + v, k, t, on: L.co === v, mo: L.co, fn: () => { L.co = L.co === v ? '' : v; } }))];
+    const veNut = (b, X, Y, rong, ten, fs) => {
+      const nhat = b.mo && !b.on, d = isP(b.id) ? 1.5 : 0;
+      rr(X + 2, Y + d, rong - 4, h, 10, b.on ? b.c || '#ffe9a3' : nhat ? '#1d434e' : '#2b5560', b.on ? GOLD : INK, b.on ? 3.6 : 2.2);
+      G.save(); if (nhat) G.globalAlpha *= .5;
+      const z = ten ? Math.min(20, h - 14) : Math.min(26, rong - 10, h - 8);
+      ico(G, hinhBT(b.k), X + (rong - z) / 2, Y + d + (ten ? 2 : (h - z) / 2), z);
+      if (ten) tx(b.t, X + rong / 2, Y + d + h - 7.5, fs, b.on ? INK : '#fff', { al: 'center' });
+      G.restore();
+      zone(b.id, X, Y - 3, rong, h + 6, doi(b.fn), { ten: b.id === 'l4' ? 'Thú câu đố' : /^l\d/.test(b.id) ? 'Quê ' + AREAS[+b.id[1]].ten : tenBT(b.k), cau: b.id === 'l4' ? 'Giải được câu đố thì nó ra gặp' : '', ic: hinhBT(b.k), snd: 'lat' });
+    };
+    const veXoa = (X, Y, rong) => {
+      if (!this.dangLoc()) { G.save(); G.globalAlpha *= .45; ico(G, 'i_loc', X + rong / 2 - 11, Y + h / 2 - 11, 22); G.restore(); goi(X, Y - 3, rong, h + 6, 'Lọc thú', 'Bấm vào các hình bên trái hoặc hàng vai trò bên dưới để lọc, bấm lại là thôi', 'i_loc'); return; }
+      const d = isP('lx') ? 1.5 : 0; rr(X + 2, Y + d, rong - 4, h, 10, RED, INK, 2.4); ico(G, 'i_loc', X + rong / 2 - 13, Y + d + h / 2 - 12, 24);
+      G.save(); G.lineCap = 'round'; for (const [m, c] of [[6.5, INK], [3.2, '#fff']]) { G.beginPath(); const a = X + rong / 2 + 8, b = Y + d + h / 2 + 8; G.moveTo(a - 4.5, b - 4.5); G.lineTo(a + 4.5, b + 4.5); G.moveTo(a + 4.5, b - 4.5); G.lineTo(a - 4.5, b + 4.5); G.lineWidth = m; G.strokeStyle = c; G.stroke(); } G.restore();
+      zone('lx', X, Y - 3, rong, h + 6, () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; this.sc.y = 0; }, { ten: 'Bỏ lọc', cau: this.tenLoc(), ic: 'i_loc', snd: 'lui' });
+    };
+    let ySau = y + h + 5;
+    if (!tach) {
+      const tong = nh + 7, cach = clamp((w - tong * 44) / 3, 2, 9), rong = (w - cach * 3) / tong, B = [...Bhe, ...Bkh];
+      const fs = Math.min(12.5, 12 * (rong - 7) / Math.max(...B.map(b => tw_(b.t, 12)))), ten = nhanMoi('locthu') && fs * U >= 12;
+      let X = x; B.forEach((b, i) => { if (i === nh || i === nh + 4) X += cach; veNut(b, X, y, rong, ten, fs); X += rong; });
+      veXoa(X + cach, y, rong);
+    } else {
+      const r1 = w / nh, fs1 = Math.min(12, 12 * (r1 - 7) / Math.max(...Bhe.map(b => tw_(b.t, 12)))), ten1 = nhanMoi('locthu') && fs1 * U >= 12 && h >= 38;
+      let X = x; Bhe.forEach(b => { veNut(b, X, y, r1, ten1, fs1); X += r1; });
+      const y1b = y + h + 7, cach = clamp((w - 7 * 52) / 2, 4, 10), r2 = (w - cach * 2) / 7;
+      const fs2 = Math.min(12, 12 * (r2 - 7) / Math.max(...Bkh.map(b => tw_(b.t, 12)))), ten2 = nhanMoi('locthu') && fs2 * U >= 12 && h >= 38;
+      X = x; Bkh.forEach((b, i) => { if (i === 4) X += cach; veNut(b, X, y1b, r2, ten2, fs2); X += r2; });
+      veXoa(X + cach, y1b, r2);
+      ySau = y1b + h + 5;
     }
-    // hàng 2: 6 biểu tượng vai trò chủ đạo (chạm lại để bỏ lọc)
-    const y2 = y + h + 5, h2 = 30, vg = 5, sw = Math.min(86, Math.max(40, w * .16)), zv = chuMin(12), iz = 19, vw = (w - sw - vg * VT_IDS.length) / VT_IDS.length;
+    // hàng cuối: 6 biểu tượng vai trò chủ đạo (chạm lại để bỏ lọc) + nút sắp theo lực chiến
+    const y2 = ySau, h2 = tach ? 28 : 30, vg = 5, sw = Math.min(86, Math.max(40, w * .16)), zv = chuMin(12), iz = 18, vw = (w - sw - vg * VT_IDS.length) / VT_IDS.length;
     const showName = vw >= iz + 16 + Math.max(...VT_IDS.map(v => tw_(VAI_TRO[v].ten, zv)));
     VT_IDS.forEach((v, i) => {
       const vx = x + i * (vw + vg), V = VAI_TRO[v], on = L.vt.includes(v), nhat = L.vt.length && !on, d = isP('lv_' + v) ? 1.5 : 0;
