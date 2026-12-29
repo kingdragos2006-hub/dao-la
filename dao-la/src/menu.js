@@ -191,7 +191,7 @@ function settings(f) {
     const d3 = Tran3D.coGL();
     cong(0, 'st2', tocNay()[2], 'Tốc độ: ' + tocNay()[1], 'Chạm để đổi Chậm, Vừa, Nhanh', S.opt.spd !== 1, f ? () => NOI.tocDo() : tocKe);
     cong(1, 'st3', 'tu', 'Tự đánh', 'Đội tự chọn kỹ năng', f ? f.auto : S.opt.auto, f ? () => f.toggleAuto() : () => { S.opt.auto = S.opt.auto ? 0 : 1; commit(); });
-    cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = 0; commit(); }, !d3 ? Tran3D.chu() : f ? 'Đang đánh dở, ra khỏi trận rồi mới đổi được' : 0);
+    cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Bản đồ đảo, trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = Dao3D.hong = 0; if (S.opt.b3 === 0) Dao3D.dong(); commit(); }, !d3 ? Tran3D.chu() : f ? 'Đang đánh dở, ra khỏi trận rồi mới đổi được' : 0);
     cong(3, 'st4', 'so', 'Nhật ký có cách tính', 'Mỗi dòng nhật ký kèm phép tính', S.opt.ct !== 0, () => { S.opt.ct = S.opt.ct === 0 ? 1 : 0; commit(); });
     cong(4, 'st5', 'xoay', 'Tự nằm ngang', 'Khi máy không tự xoay', XOAYV, () => datXoay(!XOAYV));
     const am = Am.hong > 2, coLog = !f && typeof moCapNhat === 'function'; ico(G, am ? 'i_loa' : 'i_luu', x + 20, y + 210, 18); tx(am ? 'Máy này không mở được tiếng, thử tải lại trang.' : saveNote(), x + 43, y + 219, 12.5, am ? '#8e2320' : '#5d4a48', { f: 'b', max: w - (coLog ? 196 : 66) });

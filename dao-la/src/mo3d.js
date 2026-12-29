@@ -290,5 +290,79 @@ const Xem3D = window.Xem3D = {
     }
   },
 };
+// ===== Bản đồ sống 3D (4.2): hòn đảo đất nặn nhìn từ trên chéo xuống, kéo & phóng to, thú đi lại quanh quê, rời màn trả sạch GPU =====
+const Dao3D = window.Dao3D = {
+  B: null, chu: null, hong: 0, tai: 0, gio: null,
+  duoc() { return Tran3D.duoc() && this.hong <= 1; },
+  gioMay() { return typeof this.gio === 'number' ? this.gio : new Date().getHours(); },
+  // chọn tối đa 8 con thú đang có, ưu tiên đội đang đánh rồi rải đều ba vùng quê
+  chonThu(save) {
+    if (!save || !save.own) return [];
+    const out = [], da = new Set();
+    const them = id => {
+      if (!save.own[id] || da.has(id) || out.length >= 8) return;
+      da.add(id);
+      out.push({ id, evo: save.own[id].evo || 0, que: QUE[id] != null ? QUE[id] : 0 });
+    };
+    for (const id of (save.team || [])) them(id);
+    const theo = [[], [], []];
+    for (const id of Object.keys(save.own)) if (!da.has(id)) theo[QUE[id] != null ? QUE[id] : 0].push(id);
+    for (let k = 0; out.length < 8 && k < 12; k++) {
+      let them1 = 0;
+      for (let v = 0; v < 3; v++) if (theo[v][k]) { them(theo[v][k]); them1 = 1; }
+      if (!them1) break;
+    }
+    return out;
+  },
+  mo(chu, sel) {
+    if (!this.duoc()) return null;
+    if (this.B && this.B.mo_) { this.chu = chu; return this.B; }
+    const T = Tran3D;
+    if (T.M && T.M.Bando3D) {
+      try {
+        const b = new T.M.Bando3D();
+        if (!b.mo(420, 320, S && S.opt && S.opt.c3 || 'thuong')) { this.hong = 9; return null; }
+        const m = T.M.DAO_AI && T.M.DAO_AI[sel] || T.M.DAO_AI && T.M.DAO_AI[0];
+        if (m) b.ngay(m.x, m.z, 15.5);
+        this.B = b; this.chu = chu;
+        nudge(400);
+        return b;
+      } catch (e) { console.warn('đảo 3D', e); this.hong++; return null; }
+    }
+    if (!this.tai) {
+      this.tai = 1;
+      T.tep('ma').then(() => { this.tai = 0; nudge(400); }, e => { console.warn('tải đảo 3D', e); this.tai = 0; this.hong++; });
+    }
+    return null;
+  },
+  ve(chu, dt, x0, y0, w, h, st) {
+    if (!this.duoc()) return null;
+    const b = this.mo(chu, st.sel);
+    if (!b || !b.mo_) return null;
+    try {
+      const q = Math.min(RS(), S && S.opt && S.opt.c3 === 'nhe' ? 1.15 : 1.75, Math.sqrt(7.5e5 / Math.max(1, w * h)));
+      b.co(Math.round(w * q), Math.round(h * q));
+      b.dongBoThu(this.chonThu(S), (id, evo) => artOf(id, evo, 96));
+      const dung = Thu3D.cheKin(x0, y0, w, h);
+      if (!dung) {
+        b.buoc(dt, Object.assign({ gio: this.gioMay() }, st));
+        b.ve();
+      }
+      G.drawImage(b.cv, x0, y0, w, h);
+      return b.diem(w, h);
+    } catch (e) { console.warn('vẽ đảo 3D', e); this.hong++; this.dong(chu); return null; }
+  },
+  keo(dx, dy, w, h) { if (this.B && this.B.mo_) { this.B.c.keo = 1; this.B.keo(dx, dy, w, h); nudge(200); } },
+  thaKeo() { if (this.B && this.B.mo_) { this.B.thaKeo(); nudge(300); } },
+  phong(he) { if (this.B && this.B.mo_) { this.B.phong(he); nudge(300); } },
+  toiAi(i) { const M = Tran3D.M; if (this.B && this.B.mo_ && M && M.DAO_AI && M.DAO_AI[i]) { const m = M.DAO_AI[i]; this.B.toi(m.x, m.z); nudge(400); } },
+  toiVung(a) { const M = Tran3D.M; if (this.B && this.B.mo_ && M && M.DAO_VUNG && M.DAO_VUNG[a]) { const v = M.DAO_VUNG[a]; this.B.toi(v.x, v.z, v.dist); nudge(400); } },
+  nhay(id) { if (this.B && this.B.mo_) { this.B.nhayThu(id); nudge(600); } },
+  dong(chu) {
+    if (chu && this.chu && this.chu !== chu) return;
+    if (this.B) { try { this.B.dong(); } catch (e) { console.warn(e); } this.B = null; }
+    this.chu = null;
+  },
+};
 Object.assign(Tran3D.TEP, Thu3D.GOI);
 { let n = 0; const h = setInterval(() => { try { if (S && S.team && S.team.length === 3 && !document.hidden && (scr.name === 'thu' || !['title', 'boot', 'battle'].includes(scr.name) && ++n >= 6)) { clearInterval(h); Thu3D.truoc(); } } catch (e) { clearInterval(h); } }, 1000); }

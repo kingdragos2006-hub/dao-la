@@ -177,16 +177,37 @@ function scrollBox(sc, x, y, w, vh, full, draw) {
 }
 function ptr(e) { const b = CV.getBoundingClientRect(), x = e.clientX - b.left, y = e.clientY - b.top; return ROT ? [y / U - OX, (PW - x) / U - OY] : [x / U - OX, y / U - OY]; }
 // bỏ ngón đang giữ: máy nuốt mất lúc nhấc tay thì game không được kẹt theo
-function buong() { const p = P; P = null; pressed = null; if (p && p.giu && p.z && p.z.tha) try { p.z.tha(); } catch (e) { vuong(e); } if (p && p.dragging && p.z) try { p.z.drag('cancel', p.x, p.y); } catch (e) { vuong(e); } }
-function onLost(e) { const p = P; if (p && p.id === e.pointerId) setTimeout(() => { if (P === p) buong(); }, 80); }
+const PTS = new Map();
+function buong() { const p = P; P = null; pressed = null; if (PTS.size >= 2 && scr && scr.onPinch) try { scr.onPinch('end', 0, 0, 0); } catch (e) {} PTS.clear(); if (p && p.giu && p.z && p.z.tha) try { p.z.tha(); } catch (e) { vuong(e); } if (p && p.dragging && p.z) try { p.z.drag('cancel', p.x, p.y); } catch (e) { vuong(e); } }
+function onLost(e) { PTS.delete(e.pointerId); const p = P; if (p && p.id === e.pointerId) setTimeout(() => { if (P === p) buong(); }, 80); }
 function onDown(e) {
-  if (P) { if (e.isPrimary === false) { const z = zoneAt(...ptr(e)); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const [x, y] = ptr(e); const z = zoneAt(x, y);
+  const [x, y] = ptr(e);
+  if (scr && scr.onPinch && !modals.length && !(fab && fab.mo)) {
+    PTS.set(e.pointerId, [x, y]);
+    if (PTS.size === 2) {
+      if (P && P.dragging && P.z && P.z.drag) try { P.z.drag('cancel', P.x, P.y); } catch (_) {}
+      P = null; pressed = null;
+      const [a, b] = [...PTS.values()];
+      try { scr.onPinch('start', Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } catch (err) { vuong(err); }
+      if (e.cancelable && e.preventDefault) e.preventDefault();
+      return;
+    }
+  }
+  if (P) { if (e.isPrimary === false) { const z = zoneAt(x, y); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const z = zoneAt(x, y);
   P = { id: e.pointerId, x, y, x0: x, y0: y, z, moved: false, sc: scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0), t: now };
   { const p = P, ms = z && z.giuMs ? z.giuMs : 340; if (!(z && z.cham)) setTimeout(() => giuTay(p), ms); } pressed = z ? z.id : null; try { CV.setPointerCapture(e.pointerId); } catch (_) {} if (Am.ac || e.pointerType === 'mouse') audioWake(); nudge(700);
   if (z && z.cham) try { z.cham(x, y); } catch (err) { vuong(err); }
   if (e.cancelable && e.preventDefault) e.preventDefault();
 }
 function onMove(e) {
+  if (PTS.has(e.pointerId)) {
+    const [x0, y0] = ptr(e); PTS.set(e.pointerId, [x0, y0]);
+    if (PTS.size >= 2 && scr && scr.onPinch) {
+      const [a, b] = [...PTS.values()];
+      try { scr.onPinch('move', Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } catch (err) { vuong(err); }
+      nudge(300); return;
+    }
+  }
   if (!P || e.pointerId !== P.id) return; const [x, y] = ptr(e), dy = y - P.y; P.x = x; P.y = y;
   if (P.giu) { if (P.z && P.z.giuKeo) try { P.z.giuKeo(x, y); } catch (err) { vuong(err); } nudge(300); return; }
   const tol = P.z && P.z.giu ? 14 : 9;
@@ -202,12 +223,22 @@ const NUT_KEU = { bk: 'lui', bq: 'lui', no: 'lui', ven: 'lui', mp: 'lui', mx: 'd
 function onWheel(e) {
   const [x, y] = ptr(e);
   const sc = scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0);
-  if (!sc) return;
-  sc.y = clamp((sc.y || 0) + (e.deltaY || 0) * .75, 0, sc.max);
-  nudge(300);
-  if (e.cancelable && e.preventDefault) e.preventDefault();
+  if (sc) {
+    sc.y = clamp((sc.y || 0) + (e.deltaY || 0) * .75, 0, sc.max);
+    nudge(300);
+    if (e.cancelable && e.preventDefault) e.preventDefault();
+    return;
+  }
+  if (!modals.length && !(fab && fab.mo) && scr && scr.onWheel && scr.onWheel(x, y, e.deltaY || 0)) {
+    nudge(300);
+    if (e.cancelable && e.preventDefault) e.preventDefault();
+  }
 }
 function onUp(e) {
+  if (PTS.has(e.pointerId)) {
+    const was2 = PTS.size >= 2; PTS.delete(e.pointerId);
+    if (was2 && PTS.size < 2 && scr && scr.onPinch) try { scr.onPinch('end', 0, 0, 0); } catch (err) { vuong(err); }
+  }
   if (!P || e.pointerId !== P.id) return; const p = P, [x, y] = ptr(e); P = null; pressed = null; nudge(300); audioWake();
   if (p.giu && p.z && p.z.tha) try { p.z.tha(); } catch (err) { vuong(err); }
   if (p.da) return; if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);

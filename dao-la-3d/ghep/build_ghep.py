@@ -22,7 +22,7 @@ def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì �
     return subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,encoding='utf8',check=True).stdout
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/chieu2.js','src/cuchi.js','src/hud.js','ghep/src/tran_ghep.js']
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
 than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
 # tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
 TEN={'THREE'}
@@ -42,7 +42,7 @@ for k in THU:
     id=k if k in LU and not k[-1] in '12' else k[:-1]; con('thu/'+k,luoi(k)+'\n'.join(d(f) for f in dien(id)))
 if DC: con('dc','\n'.join(luoi(k) for k in DC))
 for v,l in VUNG.items(): con('san/'+v,'\n'.join(luoi(k) for k in l)+('' if v=='da' else d(f'src/canh_{v}.js')))
-ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3','CU','taoSan','dongSan','canhCua','nutGoc'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
+ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3','CU','taoSan','dongSan','canhCua','nutGoc','Bando3D','DAO_AI','DAO_DAC','DAO_VUNG','DAO_BAI','daoCao','daoTroi'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
 
 # ---- ghi ----
 shutil.rmtree(RA+'/3d',ignore_errors=True);TEP={}

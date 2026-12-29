@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-4-dao-noi-giua-bien-troi',
+    ngay: '29/12/2026',
+    ten: 'v2.5.4 — Đảo Nổi Giữa Biển Trời',
+    ic: 'i_dat',
+    muc: [
+      'Bản đồ giờ là hòn đảo sống: thú của bạn đi lại trên đó, trời đổi sáng tối.',
+      'Kéo và phóng to để ngắm đủ mười hai ải, Cây Đa cùng bãi Trốn Tìm ngay trên đảo.',
+      'Ải chưa mở có sương phủ, ải nên đánh tiếp hiện mốc vàng nảy lên dễ thấy.',
+      'Chạm vào thú đang dạo quanh quê để nghe tiếng kêu, chạm nút trăng để đổi sang đêm.',
+      'Tắt Hình 3D trong Cài đặt sẽ quay về bản đồ phẳng như trước.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-3-sau-khach-la-len-dao',
     ngay: '29/12/2026',
     ten: 'v2.5.3 — Sáu Khách Lạ Lên Đảo',
