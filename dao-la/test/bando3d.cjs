@@ -213,8 +213,8 @@ function taoFakeCanvas() {
   await e.tap('moc_bat'); await e.tick(650, 40);
   T('chạm Trốn Tìm trên đảo mở BatScr và giải phóng GPU của đảo 3D', X.scr.name === 'bat' && X._ev('Dao3D.B === null') && X._ev('window.__dongCount()') > dong1);
 
-  // Kiểm tra CAP_NHAT v2.5.4
-  T('CAP_NHAT có bản v2.5.4 — Đảo Nổi Giữa Biển Trời kèm dòng bản đồ đảo sống', X._ev("CAP_NHAT[0].ten === 'v2.5.4 — Đảo Nổi Giữa Biển Trời' && CAP_NHAT[0].muc[0].includes('hòn đảo sống')"));
+  // Kiểm tra CAP_NHAT vẫn giữ bản v2.5.4 (dù có bản mới hơn thêm lên đầu)
+  T('CAP_NHAT có bản v2.5.4 — Đảo Nổi Giữa Biển Trời kèm dòng bản đồ đảo sống', X._ev("CAP_NHAT.some(x => x.ten === 'v2.5.4 — Đảo Nổi Giữa Biển Trời' && x.muc[0].includes('hòn đảo sống'))"));
   T('không phát sinh lỗi chạy mã', !e.errs.length, e.errs[0] || '');
 
   console.log(`bản đồ sống 3D (4.2): ${ok} đạt, ${hong} hỏng`);

@@ -321,9 +321,9 @@ const ring = (x, y, c, r = 60, lw = 8) => { parts.push({ x, y, vx: 0, vy: 0, g: 
 const coH = s => String(s).includes('{'); // chữ có hình trong ngoặc nhọn, xem bt.js
 function float(x, y, s, c, size = 26, o = {}) { const rg = (t, z, f) => coH(t) ? bhW(t, z, f) : tw_(t, z, f), hw = Math.max(rg(s, size, 'd'), o.sub ? rg(o.sub, 16, 'x') : 0) / 2 + 7; floats.push({ x: clamp(x, hw, W - hw), y, s, c, size, t: 0, life: o.life || 950, sub: o.sub, sc: o.sc, dx: o.dx || 0 }); nudge(1100); }
 const EC = {
-  lua: ['#ee5a2c', '#fbd15c', '#f2992b'], nuoc: ['#5fb4dc', '#d9f1f6', '#2f7fb8'], dien: ['#f7c52e', '#fff7cf', '#e3a512'], co: ['#6db04c', '#c4e09a', '#3f7d36'],
-  bang: ['#78d8f0', '#eefcff', '#3d9dc0'], vo: ['#e25a48', '#ffd2c2', '#a32f24'], doc: ['#a65cc4', '#d9f574', '#6b2c88'], dat: ['#b87a48', '#e6c497', '#7d4a28'],
-  gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], via: ['#7c6ec4', '#d8d0ff', '#473a8a'], dem: ['#5d5472', '#c8b8eb', '#2a243a'], sat: ['#93a9ba', '#eef5fa', '#556a7a'],
+  lua: ['#f7661e', '#ffd94a', '#d62e14'], nuoc: ['#248ae0', '#d8f6ff', '#135ba6'], dien: ['#ffca18', '#fff9c4', '#e38c00'], co: ['#5eb83e', '#d2f58a', '#2d7826'],
+  bang: ['#4ad4fa', '#f2feff', '#1d8eb8'], vo: ['#d62839', '#ffb8b0', '#821220'], doc: ['#9634cc', '#b8ff5e', '#521875'], dat: ['#b8763e', '#f0c98e', '#73421e'],
+  gio: ['#4cccb5', '#e8fff9', '#248f7e'], via: ['#7c6ee6', '#f3f0ff', '#433699'], dem: ['#3c2668', '#bc8aff', '#160e29'], sat: ['#7d99b0', '#eef6fc', '#43596b'],
   x: ['#f8ecd2', '#d9cdb8', '#fff'],
 };
 function drawParts(dt) {

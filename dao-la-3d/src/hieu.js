@@ -1,7 +1,21 @@
 // ===== Hiệu ứng trận đánh: miếng đất nặn nhỏ bật ra, nảy một cái rồi teo đi. Không hào quang, không tấm trong suốt =====
 // Mỗi hình đất (luoi/do_*.js, nướng từ models/do.mjs) là một InstancedMesh; mọi hạt và mọi đạo cụ đều là một ô trong đó.
 // hạt: tự bay theo trọng lực. miếng: do từng chiêu điều khiển theo thời gian. Lúc rảnh không tốn lần vẽ nào.
-const HI_MAU = { lua: ['#f0561f', '#f7992a', '#ffd84e', '#dd3a1a'], la: ['#6db04c', '#c4e09a', '#3f8a36', '#8fca5c'], dat: ['#b87a48', '#e0b987', '#8a5530', '#a0623a'], nuoc: ['#5fb4dc', '#d9f1f6', '#2f86c4', '#8fd0ea'], dien: ['#f7c52e', '#fff3b8', '#ffd84e', '#eba50f'], gio: ['#7fd0c2', '#e9fbf5', '#4fa79b'], com: ['#fffaf0', '#f6ead0'], khoi: ['#efe3cb', '#d9cdb8', '#c2b5a0'], bui: ['#dcc296', '#cbb083', '#e8d5ae'], tro: ['#a89f9a', '#8c8484', '#c4bbb0'], trang: ['#ffffff', '#f8ecd2', '#eadfc8'], manh: ['#c9683c', '#b5542e', '#dd8a58'], xu: ['#ffffff'] };
+const HI_MAU = {
+  lua: ['#f7661e', '#ffd94a', '#d62e14', '#ff9b26'],
+  la: ['#5eb83e', '#d2f58a', '#2d7826', '#88d458'],
+  dat: ['#b8763e', '#f0c98e', '#73421e', '#9c5c2c'],
+  nuoc: ['#248ae0', '#d8f6ff', '#135ba6', '#6bc0f2'],
+  dien: ['#ffca18', '#fff9c4', '#e38c00', '#5896ff'],
+  gio: ['#4cccb5', '#e8fff9', '#248f7e', '#8ce8d8'],
+  bang: ['#4ad4fa', '#f2feff', '#1d8eb8', '#8ae8ff'],
+  sat: ['#7d99b0', '#eef6fc', '#43596b', '#b8cddc'],
+  doc: ['#9634cc', '#b8ff5e', '#521875', '#c870f0'],
+  vo: ['#d62839', '#ffb8b0', '#821220', '#ffd56b'],
+  via: ['#7c6ee6', '#f3f0ff', '#433699', '#b8b0ff'],
+  dem: ['#3c2668', '#bc8aff', '#160e29', '#7048b8'],
+  com: ['#fffaf0', '#f6ead0'], khoi: ['#efe3cb', '#d9cdb8', '#c2b5a0'], bui: ['#dcc296', '#cbb083', '#e8d5ae'], tro: ['#a89f9a', '#8c8484', '#c4bbb0'], trang: ['#ffffff', '#f8ecd2', '#eadfc8'], manh: ['#c9683c', '#b5542e', '#dd8a58'], xu: ['#ffffff'],
+};
 HI_MAU.co = HI_MAU.la;
 const HI_HINH = [['vien', 260], ['khoi', 90], ['con', 320], ['lua', 110], ['la', 130], ['hat', 150], ['giot', 140], ['manh', 60], ['com', 24, 1], ['xu', 60, 1], ['vet', 10], ['sao', 24], ['set', 4, 1], ['be', 4, 1], ['sen', 60, 1], ['gai', 60, 1], ['mam', 60, 1], ['re', 80, 1], ['tre', 20, 1], ['tru', 2, 1], ['mai', 1, 1], ['canh', 2, 1]]; // tên, sức chứa, có đổ bóng
 const HI_V = v => v && v.isVector3 ? [v.x, v.y, v.z] : v, hiR = (a, b) => a + Math.random() * (b - a), hiK = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, hiL = (a, b, t) => a + (b - a) * t;
@@ -93,9 +107,15 @@ class Hieu {
     if (loai === 'lua') { sao(['#ffd84e', '#f7992a', '#f0561f'], s); N('vien', .7, .17); for (let i = 0; i < n * .45; i++) { const a = hiR(0, 6.28), r = v * hiR(.2, .7), y = this._nhin(at[0], at[2]); this._h('lua', at[0] + Math.cos(a) * .2, at[1] - .15, at[2] + Math.sin(a) * .2, Math.cos(a) * r, l * hiR(.3, .75), Math.sin(a) * r, .42 * s * hiR(.7, 1.25), null, { g: 2.5, l: .55 * hiR(.8, 1.2), nay: 0, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, y + hiR(-.3, .3), -Math.cos(a - y) * .5, 'YXZ')) }); } }
     else if (loai === 'la' || loai === 'co') { sao(['#c4e09a', '#8fca5c'], s * .9); N('la', .75, .4, { g: 5.5, can: 1.6, l: 1 }); N('vien', .45, .12); }
     else if (loai === 'dat') { N('vien', .8, .2); N('khoi', .3, .42, { mau: HI_MAU.bui, g: .3, can: 3.5, lon: 1.3, l: .6 }); sao(['#e0b987', '#b87a48'], s * .85); }
-    else if (loai === 'nuoc') { sao(['#d9f1f6', '#8fd0ea'], s * .85); N('giot', .8, .26, { keo: 1, nay: 0, l: .7 }); N('vien', .4, .11); }
-    else if (loai === 'dien') { sao(['#fff3b8', '#ffd84e'], s * 1.1); N('vien', .45, .14); N('con', .6, .36, { d: [.28, 1, .28], g: 7, l: .55 }); }
-    else if (loai === 'gio') { sao(['#e9fbf5', '#7fd0c2'], s * .9); N('khoi', .45, .4, { g: -.4, can: 3, lon: 1.2, l: .6 }); N('vien', .5, .13); }
+    else if (loai === 'nuoc') { sao(['#d8f6ff', '#248ae0'], s * .88); N('giot', .8, .26, { keo: 1, nay: 0, l: .7 }); N('vien', .4, .11); }
+    else if (loai === 'dien') { sao(['#fff9c4', '#ffca18'], s * 1.1); N('vien', .45, .14); N('con', .6, .36, { d: [.28, 1, .28], g: 7, l: .55, sang: 1.3 }); }
+    else if (loai === 'gio') { sao(['#e8fff9', '#4cccb5'], s * .9); N('khoi', .45, .4, { g: -.4, can: 3, lon: 1.2, l: .6 }); N('vien', .5, .13); }
+    else if (loai === 'bang') { sao(['#f2feff', '#4ad4fa'], s * .95); N('gai', .55, .3, { g: 8, l: .75, sang: 1.2 }); N('giot', .5, .2, { keo: 1, nay: 0, l: .65, sang: 1.15 }); }
+    else if (loai === 'sat') { sao(['#eef6fc', '#7d99b0'], s * .92); N('manh', .7, .34, { l: .85, sang: 1.15 }); N('con', .45, .28, { d: [.25, 1, .25], g: 8, l: .5, mau: ['#eef6fc', '#7d99b0', '#ffd066'], sang: 1.25 }); }
+    else if (loai === 'doc') { sao(['#b8ff5e', '#9634cc'], s * .92); N('vien', .65, .18, { g: 2, l: .75, sang: 1.18 }); N('khoi', .4, .4, { g: -.6, can: 2.2, lon: 1.25, l: .7, mau: ['#9634cc', '#521875', '#b8ff5e'] }); }
+    else if (loai === 'vo') { sao(['#ffd56b', '#d62839'], s * 1.05); N('con', .55, .36, { d: [.3, 1.1, .3], g: 4, l: .48, sang: 1.25 }); N('vien', .6, .16, { sang: 1.2 }); }
+    else if (loai === 'via') { sao(['#f3f0ff', '#7c6ee6'], s * .92); N('khoi', .5, .44, { g: -.9, can: 2, lon: 1.25, l: .75, mau: ['#7c6ee6', '#f3f0ff', '#433699'] }); N('vien', .5, .14, { g: -1, l: .7, sang: 1.25 }); }
+    else if (loai === 'dem') { sao(['#bc8aff', '#3c2668'], s * .95); N('khoi', .55, .46, { g: -.4, can: 2.4, lon: 1.25, l: .75, mau: ['#160e29', '#3c2668', '#7048b8'] }); N('sao', .4, .22, { g: -.6, l: .6, mau: ['#bc8aff', '#fff2a8'], sang: 1.35 }); }
     else if (loai === 'com') { N('hat', 1.1, .24, { l: .85 }); N('vien', .25, .16); sao(['#fffaf0', '#f6e3b0'], s * .8); }
     else if (loai === 'xu') { N('xu', .8, .36, { l: 1 }); sao(['#fff3b8', '#ffd84e'], s * .85); }
     else if (loai === 'khoi') this.khoi(at, n * .7);
@@ -131,8 +151,9 @@ class Hieu {
   }
   // ---- hồi máu, khiên, mầm, gai ----
   hoiMau(at, o = {}) {
-    at = HI_V(at); const n = this._sl(11), r = o.beo || .85, M = []; for (let i = 0; i < n; i++) M.push([this._m('mam'), i / n * 6.283 + hiR(-.2, .2), (i * 4 % n) * 38 * (11 / n), hiR(.5, .78)]); this.vong([at[0], 0, at[2]], '#8fca5c', r * 1.35, { ms: 420 });
-    for (let i = 0; i < this._sl(26); i++) { const a = hiR(0, 6.28), q = r * hiR(.7, 1.2); this._h('vien', at[0] + Math.cos(a) * q, .05, at[2] + Math.sin(a) * q, 0, hiR(1.5, 2.5), 0, hiR(.12, .2), ['#c4e09a', '#8fca5c', '#fffaf0', '#f3d56a'][i % 4], { g: -.3, can: .5, l: hiR(.6, .95), tre: hiR(0, .4), xoay: 3 }); }
+    at = HI_V(at); const n = this._sl(11), r = o.beo || .85, M = [], mChinh = o.mau || '#5eb83e'; for (let i = 0; i < n; i++) M.push([this._m('mam', o.mau && i % 2 === 0 ? o.mau : null, o.mau ? 1.12 : 1), i / n * 6.283 + hiR(-.2, .2), (i * 4 % n) * 38 * (11 / n), hiR(.5, .78)]); this.vong([at[0], 0, at[2]], mChinh, r * 1.35, { ms: 420 });
+    const hatM = o.mau ? [o.mau, '#8fca5c', o.mau, '#fffaf0', '#c4e09a'] : ['#c4e09a', '#8fca5c', '#fffaf0', '#f3d56a'];
+    for (let i = 0; i < this._sl(26); i++) { const a = hiR(0, 6.28), q = r * hiR(.7, 1.2); this._h('vien', at[0] + Math.cos(a) * q, .05, at[2] + Math.sin(a) * q, 0, hiR(1.5, 2.5), 0, hiR(.12, .2), hatM[i % hatM.length], { g: -.3, can: .5, l: hiR(.6, .95), tre: hiR(0, .4), xoay: 3, sang: 1.15 }); }
     return this._chay(960, t => { for (const [m, g, tre, s] of M) { const k = (t - tre) / 580; if (k <= 0 || k >= 1) { m.a = 0; continue; } const a = g + k * 1.7, e = 1 - Math.pow(1 - k, 1.7); m.x = at[0] + Math.cos(a) * r; m.z = at[2] + Math.sin(a) * r; m.y = .05 + e * 1.45; const z = s * hiBat(k / .4) * (k > .7 ? hiTeo((k - .7) / .3) : 1), mo = hiL(.35, 1, hiK((k - .15) / .3)); this._goc(m, this._nhin(m.x, m.z) + .3 * Math.sin(t * .012 + g), 0, .25 * Math.sin(t * .014 + g * 3)); m.a = z * mo; m.b = z * (1.25 - .25 * mo); m.c = z * mo; } }).then(() => this._bo(M.map(x => x[0])));
   }
   khien(at, mau = '#7fd0c2', o = {}) { // cánh sen đất: nở quanh chân, khép lại thành búp rồi lặn vào người

@@ -110,7 +110,7 @@ function chieuMoi(id, f, idx = null, lastK = -1) {
   let i = idx;
   if (i == null) { const ds = [0, 1, 2, 3].filter(j => j !== lastK); i = ds[(Math.random() * ds.length) | 0]; }
   const k = kn[i], d = KN[k]; if (!d) return null;
-  const el = d.n ? 'x' : sp.el, elAm = TiengThu.TEP[sp.el] ? sp.el : 'dat';
+  const el = (d.el && EC[d.el]) ? d.el : (EC[sp.el] ? sp.el : 'x'), elAm = TiengThu.TEP[sp.el] ? sp.el : 'dat';
   const act = actCua(k), nhat = nhatCua(k);
   const loai = typeof loaiKN === 'function' ? loaiKN(k) : [];
   try {
@@ -131,7 +131,7 @@ function chieuMoi(id, f, idx = null, lastK = -1) {
 // tính chuyển động 2D lẫn bộ xương 3D (p3) riêng biệt cho từng loại kỹ năng
 function chieuDong(c, as) {
   if (!c || calm()) return null;
-  const p = clamp(c.t / c.dur, 0, 1), act = c.act, nhat = c.nhat, col = EC[c.el] || GOLD, k = c.k;
+  const p = clamp(c.t / c.dur, 0, 1), act = c.act, nhat = c.nhat, cols = Array.isArray(EC[c.el]) ? EC[c.el] : [EC[c.el] || GOLD, '#fff6dd', GOLD], col = cols[0], k = c.k;
   const tail = p > .82 ? Math.max(0, 1 - (p - .82) / .18) : 1; // trả êm về 0 ở cuối chiêu
   let dx = 0, dy = 0, sc = 1, sx = 1, sy = 1, rot = 0, yaw = 0, cao = 0;
   const b = {}, pos = [0, 0, 0], ng = [0, 0, 0];
@@ -474,7 +474,8 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
   if (!c) return null;
   c.t += dt; if (c.t >= c.dur) return null;
   const p = clamp(c.t / c.dur, 0, 1), d = c.d, act = c.act, nhat = c.nhat, k = c.k;
-  const col = EC[c.el] || GOLD, pf = petFxOf(c.id, c.f), c2 = pf.c[2] || GOLD;
+  const cols = Array.isArray(EC[c.el]) ? EC[c.el] : [EC[c.el] || GOLD, '#fff6dd', GOLD], col = cols[0], colS = cols[1] || '#fff6dd', colD = cols[2] || col;
+  const pf = petFxOf(c.id, c.f), c2 = pf.c[2] || GOLD;
   const fade = p < .1 ? p / .1 : p > .84 ? (1 - p) / .16 : 1;
   const tx0 = Math.min(X0 + W0 - as * .22, cx0 + Math.max(as * .56, W0 * .28)), ty0 = cy + as * .04;
   const coDich = !!d.suc;
@@ -648,13 +649,13 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
       const x1 = cx0 + as * .14, y1 = cy - as * .04;
       G.save(); G.globalAlpha = .88 * al;
       const gr = G.createLinearGradient(x1, y1, tx0 + as * .18, ty0);
-      if (steam) { gr.addColorStop(0, '#fffef8'); gr.addColorStop(.5, '#cceeff'); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
-      else { gr.addColorStop(0, '#fff7a8'); gr.addColorStop(.45, '#f06224'); gr.addColorStop(1, 'rgba(180,30,18,0)'); }
+      if (steam) { gr.addColorStop(0, colS); gr.addColorStop(.5, col); gr.addColorStop(1, 'rgba(255,255,255,0)'); }
+      else { gr.addColorStop(0, colS); gr.addColorStop(.45, col); gr.addColorStop(1, 'rgba(180,30,18,0)'); }
       G.fillStyle = gr;
       G.beginPath(); G.moveTo(x1, y1 - 8); G.lineTo(tx0 + as * .15, ty0 - as * (.16 + q * .16)); G.lineTo(tx0 + as * .15, ty0 + as * (.18 + q * .14)); G.lineTo(x1, y1 + 10); G.closePath(); G.fill();
       for (let i = 0; i < 9; i++) {
         const pr = (q * 1.5 + i * .13) % 1, px = x1 + (tx0 - x1) * pr, py = y1 + (ty0 - y1) * pr + Math.sin(i * 2.1 + q * 12) * as * .13 * pr;
-        G.fillStyle = steam ? (i % 2 ? '#ffffff' : '#8ed6f0') : (i % 2 ? '#fbd15c' : '#ee5a2c');
+        G.fillStyle = i % 3 === 0 ? colS : i % 3 === 1 ? col : colD;
         G.beginPath(); G.arc(px, py, (steam ? 9 : 6.5) * (.5 + .7 * pr), 0, 7); G.fill();
       }
       G.restore();
@@ -677,26 +678,26 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
         for (let i = -2; i <= 2; i++) { G.beginPath(); G.moveTo(-nr * .85, i * nr * .34); G.lineTo(nr * .85, i * nr * .34); G.moveTo(i * nr * .34, -nr * .85); G.lineTo(i * nr * .34, nr * .85); G.stroke(); }
         G.restore();
       } else {
-        // con sóng xanh cuộn (hoặc bùn nâu cho quaybun) lao từ thú tới mục tiêu
-        const wx = cx0 + (tx0 - cx0) * q, wy = ty0 + as * .14, wcol = k === 'quaybun' ? '#8a6540' : '#3296c8';
+        // con sóng mang màu chủ đạo đúng hệ lao từ thú tới mục tiêu
+        const wx = cx0 + (tx0 - cx0) * q, wy = ty0 + as * .14, wcol = k === 'quaybun' ? '#8a6540' : col;
         G.fillStyle = wcol; G.strokeStyle = INK; G.lineWidth = 3;
         G.beginPath(); G.moveTo(wx - as * .28, wy + as * .14); G.quadraticCurveTo(wx - as * .08, wy - as * .34, wx + as * .22, wy - as * .18);
         G.quadraticCurveTo(wx + as * .05, wy - as * .05, wx + as * .26, wy + as * .14); G.closePath(); G.fill(); G.stroke();
-        G.strokeStyle = '#e2f8ff'; G.lineWidth = 3.5; G.beginPath(); G.arc(wx + as * .08, wy - as * .14, as * .12, 3.4, 5.8); G.stroke();
+        G.strokeStyle = colS; G.lineWidth = 3.5; G.beginPath(); G.arc(wx + as * .08, wy - as * .14, as * .12, 3.4, 5.8); G.stroke();
       }
       G.restore();
     } else if (act === 'xoay') {
-      // lốc xoáy gió xanh cuồn cuộn hoặc gió quạt đẩy lá bay
+      // lốc xoáy mang màu chủ đạo đúng hệ cuồn cuộn
       const mx = coDich ? cx0 + (tx0 - cx0) * Math.min(1, q * 1.15) : cx0;
       G.save(); G.translate(mx, cy); G.globalAlpha = .88 * al;
       for (let i = 0; i < 6; i++) {
         const yy = as * .36 - i * as * .14, rx = as * (.14 + i * .055 + .04 * Math.sin(q * 16 + i));
-        G.strokeStyle = i % 2 ? '#e4fff8' : '#4fa79b'; G.lineWidth = 4 - i * .3;
+        G.strokeStyle = i % 2 ? colS : col; G.lineWidth = 4 - i * .3;
         G.beginPath(); G.ellipse(Math.sin(q * 14 + i) * 7, yy, rx, rx * .28, 0, 0, Math.PI * 1.6); G.stroke();
       }
       for (let i = 0; i < 6; i++) {
         const a = q * 9 + i * 1.05, r0 = as * (.2 + (i % 3) * .12);
-        G.fillStyle = i % 2 ? '#6db04c' : '#c9ece0'; G.beginPath(); G.ellipse(Math.cos(a) * r0, Math.sin(a) * r0 * .55, 7, 3.5, a, 0, 7); G.fill();
+        G.fillStyle = i % 2 ? col : colS; G.beginPath(); G.ellipse(Math.cos(a) * r0, Math.sin(a) * r0 * .55, 7, 3.5, a, 0, 7); G.fill();
       }
       G.restore();
     } else if (act === 'canh') {
@@ -815,19 +816,19 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
       }
       G.restore();
     } else if (act === 'hoi') {
-      // vòng hoa sen xanh ngọc + dấu cộng hồi máu + ánh sáng ấm áp bay lên quanh thú
+      // vòng ánh sáng chủ đạo đúng hệ + dấu cộng hồi máu xanh ấm bay lên quanh thú
       G.save(); G.translate(cx0, cy); G.globalAlpha = .9 * al;
-      G.strokeStyle = '#5ee084'; G.lineWidth = 3.8;
+      G.strokeStyle = col; G.lineWidth = 4.2;
       G.beginPath(); G.ellipse(0, as * (.35 - q * .18), as * (.48 + q * .1), as * .14, 0, 0, 7); G.stroke();
       for (let i = 0; i < 8; i++) {
         const px = Math.sin(i * 1.9 + c.seed) * as * .46, py = as * .3 - ((q * 1.25 + i * .14) % 1) * as * .78;
-        G.fillStyle = i % 2 ? '#8ef5aa' : '#ffe9a3';
+        G.fillStyle = i % 3 === 0 ? col : i % 3 === 1 ? '#8ef5aa' : colS;
         G.fillRect(px - 2.2, py - 6.5, 4.4, 13); G.fillRect(px - 6.5, py - 2.2, 13, 4.4);
       }
       if (k === 'vottrang') { G.fillStyle = '#fff3ad'; G.beginPath(); G.arc(0, -as * .42, as * .14, 0, 7); G.fill(); }
       G.restore();
     } else if (act === 'khien') {
-      // dựng luỹ tre / cửa đình / vòm khiên tinh thể bọc quanh thú
+      // dựng luỹ tre / cửa đình / vòm khiên tinh thể bọc quanh thú theo màu hệ
       G.save(); G.translate(cx0, cy); G.globalAlpha = .92 * al;
       if (k === 'luytre') {
         const grow = Math.min(1, q * 1.55);
@@ -849,9 +850,10 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
           }
         }
       } else {
-        G.fillStyle = 'rgba(130,224,244,' + (.24 * al) + ')'; G.strokeStyle = '#ecfcff'; G.lineWidth = 4;
-        G.beginPath(); G.arc(0, 0, as * (.48 + q * .08), 0, 7); G.fill(); G.stroke();
-        G.strokeStyle = GOLD; G.lineWidth = 2.6; G.setLineDash([12, 8]);
+        G.save(); G.globalAlpha = .24 * al; G.fillStyle = col; G.beginPath(); G.arc(0, 0, as * (.48 + q * .08), 0, 7); G.fill(); G.restore();
+        G.strokeStyle = col; G.lineWidth = 4.4;
+        G.beginPath(); G.arc(0, 0, as * (.48 + q * .08), 0, 7); G.stroke();
+        G.strokeStyle = colS; G.lineWidth = 2.6; G.setLineDash([12, 8]);
         G.beginPath(); G.arc(0, 0, as * (.42 + q * .05), q * 3, q * 3 + 5.2); G.stroke(); G.setLineDash([]);
       }
       G.restore();

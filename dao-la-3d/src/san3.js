@@ -14,8 +14,9 @@ const CHU3 = typeof LOIH === 'object' ? { do_: '{khien}', khien: '{khien}+', fx:
 const VA = { lua: 'lua', co: 'co', dat: 'dat', dien: 'dien', nuoc: 'nuoc', gio: 'gio', bang: 'bang', sat: 'sat', doc: 'doc', vo: 'vo', via: 'via', dem: 'dem' }; // 12 hệ, 12 chất riêng
 const AN_SAN = { luoi: 0, nham: 1 }; // khớp mặc định thu về 0 ở lớp diễn (lưỡi cóc)
 const coS = (ten, s) => s == null ? (AN_SAN[ten] === 0 ? [0, 0, 0] : [1, 1, 1]) : typeof s === 'number' ? [s, s, s] : s;
-const KHIEN = { lua: '#ffc58a', co: '#cdeb9c', dat: '#ffdf8c', dien: '#ffe98a', nuoc: '#a9d8ea', gio: '#c9ece0', bang: '#b8ecff', sat: '#d2dee6', doc: '#d5a8f0', vo: '#f5b8a4', via: '#cfc8f8', dem: '#a89ac8' }; // màu khiên theo 12 hệ
-const MAU_ROI = { lua: '#ffdcae', nuoc: '#cfeeff', co: '#dcffbe', dat: '#ffe3b8', dien: '#e8eaff', gio: '#d4fff5', bang: '#d8f6ff', sat: '#e6eff6', doc: '#e8c4ff', vo: '#ffd2b8', via: '#e2dcff', dem: '#c4b0ff' };
+const MAU_CHINH = { lua: '#f7661e', nuoc: '#248ae0', co: '#5eb83e', dat: '#b8763e', dien: '#ffca18', gio: '#4cccb5', bang: '#4ad4fa', sat: '#7d99b0', doc: '#9634cc', vo: '#d62839', via: '#7c6ee6', dem: '#3c2668' };
+const KHIEN = { lua: '#ff8a48', co: '#7ed454', dat: '#d49a56', dien: '#ffd84a', nuoc: '#48b2f0', gio: '#66dec8', bang: '#68e2ff', sat: '#9cb8cc', doc: '#b85ee6', vo: '#eb4d5a', via: '#9b8ef5', dem: '#6c50a8' }; // màu khiên chủ đạo theo 12 hệ
+const MAU_ROI = { lua: '#ffbd80', nuoc: '#98dcff', co: '#b8f596', dat: '#f2cb94', dien: '#fff098', gio: '#a2f5e6', bang: '#a8ecff', sat: '#d2e2f0', doc: '#dca2ff', vo: '#ff9ca4', via: '#c8beff', dem: '#9e80f2' };
 const TAY0 = x => ({ r: [0, 0, 0], p: [0, 0, 0], s: coS(x && x[0]).slice() });
 
 /* Một con thú trên sân. Tư thế = lớp nghỉ (I) cộng lớp diễn (A); lớp diễn do các hàm đánh điều khiển.
@@ -419,7 +420,7 @@ const SAN = {
     const c = { a, ds, q: ds[0], d, k: e.c, S: this, H: this.hieu, cam: this.cam, lon: !!d.ult, nhieu: d.to === 'E' || d.to === 'A', nhat: kh.map(l => { const x = l.find(y => y.t === 'hit' || y.t === 'miss'); return x ? this.con(x.v) : null; }), chet: ds.filter(x => giua.some(y => y.t === 'ko' && y.v === x.u)), va: true,
       // chạm: trung() diễn mọi kết quả còn lại; trung(n) chỉ diễn tới hết nhát thứ n (0, 1, 2)
       trung: async n => { const den = n == null ? kh.length : Math.min(n + 1, kh.length); while (het < den) await chay(kh[het++], { ctx: c, nhanh: c.nhieu || kh.length > 1 }); } };
-    this.conDanh = a; this.mauRoi = MAU_ROI[a.u.el] || '#fff0cf';
+    this.conDanh = a; this.mauRoi = MAU_ROI[(d && d.el) || a.u.el] || '#fff0cf';
     this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const f = (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][e.c]) || (DIEN[a.id] && DIEN[a.id][e.c]) || dienChung;
     try { await f.call(this, c); } catch (er) { console.error('dien', a.id, e.c, er); a.ve(150); a.veNha(200, 0); }
     finally { if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
@@ -431,14 +432,14 @@ const SAN = {
   async mot(e, { ctx, nhanh } = {}) {
     const B = this.bien, H = this.hieu, C = u => this.con(u);
     if (e.t === 'hit') {
-      const v = C(e.v), a = C(e.u), va = !ctx || ctx.va, lon = e.big ? 1.6 : 1; this.am(e.big ? 'big' : 'hit'); if (va) { const p = v.noi('tam'); p.lerp(this.cam.c.position, .06); H.no(p, VA[e.el] || 'trang', { n: e.big ? 22 : 12, luc: lon, len: 1 }); if (KN[ctx ? ctx.k : ''] && KN[ctx.k].k === 'c') H.vet(p, a.s, e.crit ? '#ffd84a' : '#fff6e0'); }
+      const v = C(e.v), a = C(e.u), va = !ctx || ctx.va, lon = e.big ? 1.6 : 1, elH = e.el || (ctx && ctx.d && ctx.d.el) || (a && a.u && a.u.el); this.am(e.big ? 'big' : 'hit'); if (va) { const p = v.noi('tam'); p.lerp(this.cam.c.position, .06); H.no(p, VA[elH] || 'trang', { n: e.big ? 22 : 12, luc: lon, len: 1 }); if (KN[ctx ? ctx.k : ''] && KN[ctx.k].k === 'c') H.vet(p, a.s, MAU_CHINH[elH] || (e.crit ? '#ffd84a' : '#fff6e0')); }
       // lực của đòn: rung, chớp, khựng theo mức (lucDon, LUC ở ui.js của game); trang thử chưa có thì như cũ
-      if (typeof lucDon === 'function') { const n = lucDon(e, ctx && ctx.k), L = LUC[n]; if (L.rung3) this.cam.rung(L.rung3); chop(L.chop, e.el && typeof EL === 'object' ? EL[e.el].l : null); dungHinh(L.khung); v.trungDon([.75, 1, 1.5, 1.8][n], a); } else { if (e.big || e.mul > 1) this.cam.rung(e.big ? .16 : .08); if (e.big && !nhanh) this.chamLai(.25, 90); v.trungDon(e.big ? 1.5 : 1, a); } B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : CHU3.do_, { kieu: 'danh', to: clamp(e.d / v.u.max, 0, .6), chi: e.crit, khac: e.mul }); B.khien(v, e.shield); if (e.real) B.hp(v, e.hp); await wait(nhanh ? 90 : e.big ? 300 : 210);
+      if (typeof lucDon === 'function') { const n = lucDon(e, ctx && ctx.k), L = LUC[n]; if (L.rung3) this.cam.rung(L.rung3); chop(L.chop, elH && typeof EL === 'object' && EL[elH] ? EL[elH].l : null); dungHinh(L.khung); v.trungDon([.75, 1, 1.5, 1.8][n], a); } else { if (e.big || e.mul > 1) this.cam.rung(e.big ? .16 : .08); if (e.big && !nhanh) this.chamLai(.25, 90); v.trungDon(e.big ? 1.5 : 1, a); } B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : CHU3.do_, { kieu: 'danh', to: clamp(e.d / v.u.max, 0, .6), chi: e.crit, khac: e.mul }); B.khien(v, e.shield); if (e.real) B.hp(v, e.hp); await wait(nhanh ? 90 : e.big ? 300 : 210);
     }
     else if (e.t === 'miss') { const v = C(e.v); this.am('leaf'); B.so(v, 'Né!', { kieu: 'ne' }); v.neDon(); await wait(nhanh ? 110 : 260); }
-    else if (e.t === 'burn') { const v = C(e.v); H.no(v.noi('tam'), 'lua', { n: 9, len: 1.3, luc: .7 }); B.so(v, '−' + e.d, { kieu: 'bong', sub: CHU3.fx('bong') }); B.hp(v, e.hp); v.loe(.2); this.am('hit'); await wait(260); }
-    else if (e.t === 'heal') { const v = C(e.v); if (e.h > 0) { this.am('heal'); H.hoiMau(v.noi('chan'), { beo: v.diem.beo * v.to }); B.so(v, '+' + e.h, { kieu: 'hoi' }); B.hp(v, e.hp); } await wait(nhanh ? 70 : 220); }
-    else if (e.t === 'shield') { const v = C(e.v); this.am('shield'); H.khien(v.noi('chan'), KHIEN[v.u.el], { beo: v.diem.beo * .82 * v.to, cao: Math.min(1.7, v.diem.cao) * .74 * v.to }); B.so(v, CHU3.khien + e.s, { kieu: 'khien' }); B.khien(v, e.shield); if (this.tt) this.tt.bat(v, 'khien', e.shield > 0); await wait(nhanh ? 70 : 220); }
+    else if (e.t === 'burn') { const v = C(e.v); H.no(v.noi('tam'), e.doc ? 'doc' : 'lua', { n: 9, len: 1.3, luc: .7 }); B.so(v, '−' + e.d, { kieu: e.doc ? 'xau' : 'bong', sub: CHU3.fx(e.doc ? 'doc' : 'bong') }); B.hp(v, e.hp); v.loe(.2); this.am('hit'); await wait(260); }
+    else if (e.t === 'heal') { const v = C(e.v); if (e.h > 0) { const elH = (this.conDanh && this.conDanh.u && this.conDanh.u.el) || v.u.el; this.am('heal'); H.hoiMau(v.noi('chan'), { beo: v.diem.beo * v.to, mau: MAU_CHINH[elH] }); B.so(v, '+' + e.h, { kieu: 'hoi' }); B.hp(v, e.hp); } await wait(nhanh ? 70 : 220); }
+    else if (e.t === 'shield') { const v = C(e.v), elS = (this.conDanh && this.conDanh.u && this.conDanh.u.el) || v.u.el; this.am('shield'); H.khien(v.noi('chan'), KHIEN[elS] || KHIEN[v.u.el], { beo: v.diem.beo * .82 * v.to, cao: Math.min(1.7, v.diem.cao) * .74 * v.to }); B.so(v, CHU3.khien + e.s, { kieu: 'khien' }); B.khien(v, e.shield); if (this.tt) this.tt.bat(v, 'khien', e.shield > 0); await wait(nhanh ? 70 : 220); }
     else if (e.t === 'fx') { const v = C(e.v); B.fx(v, e.id, e.off ? 0 : v.u.fx[e.id] || 1); if (this.tt) this.tt.bat(v, e.id, !e.off); if (!e.off) { B.so(v, CHU3.fx(e.id, 1), { kieu: FX[e.id].xau ? 'xau' : 'tot' }); if (!nhanh) await wait(100); } }
     else if (e.t === 'delay') { B.so(C(e.v), CHU3.cuoi, { kieu: 'tot' }); await wait(110); }
     else if (e.t === 'keo') { B.so(C(e.v), CHU3.dau, { kieu: 'tot' }); await wait(130); }

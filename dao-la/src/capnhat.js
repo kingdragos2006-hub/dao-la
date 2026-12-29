@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-5-nan-hinh-du-dang-duom-mau',
+    ngay: '29/12/2026',
+    ten: 'v2.5.5 — Nặn Hình Đủ Dáng Đượm Màu',
+    ic: 'i_thu',
+    muc: [
+      'Sáu bạn mới cùng cả hai nhánh tiến hoá đều đã có tượng đất nặn xoay đủ góc.',
+      'Thẻ thú, mục Thú và trận đánh đều hiện tượng nổi sống động thay cho tranh phẳng.',
+      'Màu sắc từng chiêu thức của đủ mười hai hệ rõ ràng, nổi bật đúng chất riêng.',
+      'Từng cú đánh, đòn hồi máu và lớp khiên đều rạng lên sắc màu đặc trưng của hệ.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-4-dao-noi-giua-bien-troi',
     ngay: '29/12/2026',
     ten: 'v2.5.4 — Đảo Nổi Giữa Biển Trời',

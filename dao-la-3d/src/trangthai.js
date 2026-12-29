@@ -89,15 +89,15 @@ class TrangThai {
     const M = this.mieng(H, x, 6, i => { const m = H._m('vien', ['#5b4a78', '#7a689c', '#4a3a5e'][i % 3]); return m; });
     M.forEach((m, i) => { const a = i * 1.08 + c.ph, q = r * (.68 + .18 * (i % 2)); m.x = p.x + Math.cos(a) * q; m.z = p.z + Math.sin(a) * q; m.y = .09; m.a = m.c = .34 * x.k; m.b = .24 * x.k; });
   }
-  // Khiên: vỏ bọc quang quanh mình, chạm đất thì bụi/cỏ rạp nhẹ, KHÔNG vòng tròn sàn
+  // Khiên: vỏ bọc quang quanh mình mang đúng màu chủ đạo của hệ, KHÔNG vòng tròn sàn
   khien(L, H, c, x, p, r, cao, t, dt, S) {
-    const mau = '#46d6c0', R = Math.max(r * 1.25, cao * .6);
-    L.o(SK.bong, p.x, cao * .5 + p.y, p.z, 0, 0, 0, 0, R, cao * .66, 0, .37, sM(mau), sM('#f4fffb'), .88 * S, .55);
+    const mau = (typeof KHIEN === 'object' && KHIEN[c.u.el]) || '#46d6c0', R = Math.max(r * 1.25, cao * .6);
+    L.o(SK.bong, p.x, cao * .5 + p.y, p.z, 0, 0, 0, 0, R, cao * .66, 0, .37, sM(mau), sM('#ffffff'), .88 * S, .55);
     x.n = (x.n || 0) + dt;
     if (x.n > .55) {
       x.n = 0;
       const a = h2R(0, 6.28);
-      L.h('sao', [p.x + Math.cos(a) * R * .72, cao * h2R(.3, .95), p.z + Math.sin(a) * R * .72], [0, .12, 0], { w: .18, l: .48, r: 0, mau: '#9ff5e6', mau2: '#ffffff', lon: [.3, 1] });
+      L.h('sao', [p.x + Math.cos(a) * R * .72, cao * h2R(.3, .95), p.z + Math.sin(a) * R * .72], [0, .12, 0], { w: .18, l: .48, r: 0, mau, mau2: '#ffffff', lon: [.3, 1] });
     }
   }
   // Hăng: hơi nóng bốc từ vai, gạch dưới chân nứt nhẹ, bụi rung (không vòng tròn)
@@ -125,14 +125,28 @@ class TrangThai {
       L.h('giot', [p.x + Math.cos(a) * q, cao * h2R(.45, .88), p.z + Math.sin(a) * q], [0, -.2, 0], { w: .065, h: .14, r: 0, g: 7.5, l: .48, mau: '#3aa6ea', mau2: '#ffffff', cong: .2, giu: .85 });
     }
   }
-  // Tê: tia điện nhỏ chạy quanh thân và khe gạch dưới chân
+  // Tê: tia điện nhỏ chạy quanh thân và khe gạch dưới chân (tự vẽ trực tiếp vào L, không tạo keoDai _tam sót lại)
   te(L, H, c, x, p, r, cao, t, dt, S) {
-    L.o(SK.luoi, p.x, .048, p.z, 2, c.ph, 0, 0, r * 1.4, r * 1.3, .2, .77, sM('#ffb81e'), sM('#fffbe8'), S * .8, .8);
+    L.o(SK.luoi, p.x, .048, p.z, 2, c.ph, 0, 0, r * 1.4, r * 1.3, .2, .77, sM('#ffca18'), sM('#fffbe8'), S * .8, .8);
     x.n = (x.n || 0) + dt;
     if (x.n > .26) {
       x.n = 0;
       const a = h2R(0, 6.28), b = a + h2R(.9, 2.2);
-      H.set2([p.x + Math.cos(a) * r * .75, cao * h2R(.25, .85), p.z + Math.sin(a) * r * .75], [p.x + Math.cos(b) * r * .75, cao * h2R(.25, .85), p.z + Math.sin(b) * r * .75], { ms: 130, day: .055, lech: .12 });
+      x.sp = { t: 0, a: [Math.cos(a) * r * .75, cao * h2R(.25, .85), Math.sin(a) * r * .75], b: [Math.cos(b) * r * .75, cao * h2R(.25, .85), Math.sin(b) * r * .75], o: [...Array(4)].map(() => [h2R(-.12, .12), h2R(-.12, .12), h2R(-.12, .12)]) };
+    }
+    if (x.sp) {
+      x.sp.t += dt;
+      if (x.sp.t >= .13) { x.sp = null; return; }
+      const k = x.sp.t / .13, op = (k < .65 ? 1 : 1 - (k - .65) / .35) * S, w = .055 * (1 + (k < .2 ? 1 - k * 5 : 0)) * 2.5;
+      const A = [p.x + x.sp.a[0], p.y + x.sp.a[1], p.z + x.sp.a[2]], B = [p.x + x.sp.b[0], p.y + x.sp.b[1], p.z + x.sp.b[2]];
+      let prev = A;
+      for (let i = 1; i <= 4; i++) {
+        const off = i < 4 ? x.sp.o[i] : [0, 0, 0];
+        const cur = [A[0] + (B[0] - A[0]) * i / 4 + off[0], A[1] + (B[1] - A[1]) * i / 4 + off[1], A[2] + (B[2] - A[2]) * i / 4 + off[2]];
+        const vx = cur[0] - prev[0], vy = cur[1] - prev[1], vz = cur[2] - prev[2], m = Math.hypot(vx, vy, vz) || 1e-3;
+        L.o(9, (prev[0] + cur[0]) / 2, (prev[1] + cur[1]) / 2, (prev[2] + cur[2]) / 2, 1, vx / m, vy / m, vz / m, w, m * .56, i === 4 ? 1 : 0, 0, sM(HM.dien[0]), sM(HM.dien[1]), op, .45);
+        prev = cur;
+      }
     }
   }
   // Ngủ: hơi ngủ tím nhạt bồng bềnh quanh đầu, vết cỏ êm dưới chân
