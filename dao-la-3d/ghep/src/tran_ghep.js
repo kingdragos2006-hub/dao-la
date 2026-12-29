@@ -165,9 +165,9 @@ class Fight3 extends Fight {
     const k3 = u.kn && u.kn[3], kh3 = KN_MO[3] > u.lv;
     if (k3 && !kh3 && X0.can > 0 && X0.no >= X0.can && !X0.vi[3] && this.soi < 0) {
       const own = u.side === 0, mine = this.mine, kw = K.w || K.z, ix3 = K.ix(3), on3 = mine && this.sel === 3, iy3 = K.y - (on3 ? 5 : 0);
-      const padX = Math.min(7.5, Math.max(4.5, K.gp - 1)), padTop = on3 ? 6.2 : 16;
-      const ml = Math.min(K.gp - .5, padX + .8), mt = on3 ? 6.4 : padTop + 1;
-      const ux = ix3 - ml, uy = Math.max(0, iy3 - mt), uw = kw + ml + 10, uh = K.z + mt + 10;
+      const padX = Math.min(8.5, Math.max(5.5, K.gp - .2)), padTop = on3 ? 8.5 : 19;
+      const ml = Math.min(K.gp - .2, padX + .8), mt = on3 ? 8.5 : padTop + 1;
+      const ux = ix3 - ml, uy = Math.max(0, iy3 - mt), uw = kw + ml + 12, uh = K.z + mt + 11.5;
       G.save();
       datGoc3();
       G.globalAlpha = 1;

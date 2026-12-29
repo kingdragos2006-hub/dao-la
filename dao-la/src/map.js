@@ -86,7 +86,7 @@ function bdThuong(at) {
   else { const f = m => bdChay(at, T => { T.clear = da ? STAGES.length : m ? at : STAGES.length; T.tang = da ? da - m : 0; }); luoi('dau', () => f(1)); luoi('lai', () => f(0)); } bdNho.set(k, r); return r;
 }
 // các dòng của một bảng thưởng: [khoá hình, chắc có mấy, thêm mấy, mấy phần trăm, câu đầy đủ, bậc đồ thấp nhất]
-const bdDong = t => { const D = [['exp', t.chac.exp, 0, 0, t.chac.exp + ' kinh nghiệm mỗi con, con ngồi nhà nhận nửa']]; for (const [k, , ten] of BD_THUONG) { const n = t.chac[k], m = t.may[k], q = k === 'ao' ? n ? t.chac.q : m ? m.q : 1 : 1, tn = q > 1 ? 'đồ ' + QUAL[q].ten + ' trở lên' : ten, kh = k === 'qua' ? 'tui' : k === 'ao' ? 'do' : k; if (n || m) D.push([kh, n, m ? m.n : 0, m ? m.p : 0, n ? n + ' ' + tn + (m ? ', ' + m.p + '% thêm ' + m.n : '') : m.p + '% có ' + m.n + ' ' + tn, q]); } return D; };
+const bdDong = t => { const D = [['exp', t.chac.exp, 0, 0, t.chac.exp + ' kinh nghiệm mỗi đồng đội, thú ngồi nhà nhận nửa']]; for (const [k, , ten] of BD_THUONG) { const n = t.chac[k], m = t.may[k], q = k === 'ao' ? n ? t.chac.q : m ? m.q : 1 : 1, tn = q > 1 ? 'đồ ' + QUAL[q].ten + ' trở lên' : ten, kh = k === 'qua' ? 'tui' : k === 'ao' ? 'do' : k; if (n || m) D.push([kh, n, m ? m.n : 0, m ? m.p : 0, n ? n + ' ' + tn + (m ? ', ' + m.p + '% thêm ' + m.n : '') : m.p + '% có ' + m.n + ' ' + tn, q]); } return D; };
 // ô thưởng nhỏ ngay trong bảng: chạm thì mở tờ đủ. moi: chưa qua lần nào. Hình ở mép trên: hộp quà là thưởng lần đầu, mũi tên vòng là đánh lại
 function bdOThuong(x, y, w, h, at, moi) {
   const t = bdThuong(at)[moi ? 'dau' : 'lai'], l = BD_THUONG.filter(([k]) => t.chac[k] || t.may[k]), rong = w > 200, k0 = moi ? 'qua' : 'lai', xem = () => thuongSheet(at); rr(x, y, w, h, 11, isP('tg') ? '#e0cb9c' : moi ? '#ffe9b0' : '#ecdcb8', moi ? '#c98412' : INK, 2.5);
@@ -116,7 +116,7 @@ function bdMoRa(at, x, y, w, het, bot, gon) {
 }
 // hàng mặt mấy con ra chơi trốn tìm: hình trốn tìm, hình vùng, rồi từng khuôn mặt, chưa có thì nhạt. z: cạnh khuôn mặt
 function bdRaMat(ds, a, x, y, z, w, ma, ve, luc) {
-  const h = Math.min(27, z * .8), cau = luc + ' thì mấy con này ra chơi trốn tìm ở ' + AREAS[a].ten; hinh('tron', x - 1, y + (z - h) / 2, h, cau); hinh('v' + a, x + h + 2, y + (z - h) / 2, h, cau); const X = x + h * 2 + 12, q = Math.min(z, (w - h * 2 - 6) / ds.length - 6);
+  const h = Math.min(27, z * .8), cau = luc + ' thì các thú này ra chơi trốn tìm ở ' + AREAS[a].ten; hinh('tron', x - 1, y + (z - h) / 2, h, cau); hinh('v' + a, x + h + 2, y + (z - h) / 2, h, cau); const X = x + h * 2 + 12, q = Math.min(z, (w - h * 2 - 6) / ds.length - 6);
   ds.forEach((id, k) => { const A = X + k * (q + 6), B = y + (z - q) / 2; mat(id, 0, A, B, q, { toi: !S.own[id], v: S.own[id] ? '#57a84c' : INK }); zone(ma + id, A - 3, B - 4, q + 6, q + 8, () => go(new Detail(id, ve)), { ten: tenThu(id, 0), cau: S.own[id] ? 'Đã có' : 'Chưa có' }); }); return y + z + 7;
 }
 // ý ngắn về trùm, đứng cạnh tên ải

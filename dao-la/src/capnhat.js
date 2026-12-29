@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-10-chieu-cuoi-rang-vien-rong',
+    ngay: '29/12/2026',
+    ten: 'v2.5.10 — Chiêu Cuối Rạng Viền Rồng',
+    ic: 'no',
+    muc: [
+      'Chuẩn hoá toàn bộ câu từ sang bản thân, đồng đội, đối phương, rõ nghĩa và gọn gàng hơn.',
+      'Chiêu cuối tỏa sáng rực rỡ với viền động vân mây, ngọc đỉnh, sao băng và chớp sáng.',
+      'Hiệu ứng chiêu cuối rực rỡ hiển thị cả ở màn xem trước kỹ năng và khi so nhánh tiến hoá.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-9-dung-nhip-chieu-moi-no',
     ngay: '29/12/2026',
     ten: 'v2.5.9 — Đúng Nhịp Chiêu Mới Nở',

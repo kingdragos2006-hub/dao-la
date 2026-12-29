@@ -12,9 +12,9 @@ const gach = h => so(h[0]) + (h.length > 1 ? '–' + so(h[h.length - 1]) : ''); 
 // Điểm gốc: con nào, dạng nào cũng DIEM_ST điểm, máu tính 5 ăn 1. Tờ này bày điểm của từng dạng ra cho thấy chỉ khác cách chia
 const DIEM_CHIA = [['mau', 0, '#f4b5a8'], ['cong', 1, '#f1cf8c'], ['phep', 2, '#d3c3ee'], ['giap', 3, '#c5d5da'], ['khang', 4, '#b9caee'], ['toc', 5, '#b0dfd4']];
 function diemSheet(id, ds, co) {
-  const sp = SPECIES[id], z = chuMin(14.5), hd = 54, noi = 'Cùng cấp và cùng bậc tiến hoá thì con nào cũng ngang sức, chỉ khác cách chia điểm chỉ số và lối đánh.';
+  const sp = SPECIES[id], z = chuMin(14.5), hd = 54, noi = 'Cùng cấp và cùng bậc tiến hoá thì thú nào cũng ngang sức, chỉ khác cách chia điểm chỉ số và lối đánh.';
   openModal(sheet(500, w => 58 + ds.length * hd + 6 + 40 + lines(noi, w - 40, z).length * z * 1.38 + 16, '', (x, y, w) => {
-    bh('{can}' + DIEM_ST, x + 18, y + 28, 25, RED, { f: 'd', cau: 'Con nào, dạng nào cũng đúng ' + DIEM_ST + ' điểm chỉ số' }); bh('{mau}5 = {can}1', x + w - 62, y + 28, 16, '#5d4a48', { al: 'right', cau: 'Máu tính 5 ăn 1' });
+    bh('{can}' + DIEM_ST, x + 18, y + 28, 25, RED, { f: 'd', cau: 'Thú nào, dạng nào cũng đúng ' + DIEM_ST + ' điểm chỉ số' }); bh('{mau}5 = {can}1', x + w - 62, y + 28, 16, '#5d4a48', { al: 'right', cau: 'Máu tính 5 ăn 1' });
     let q = y + 56; const X = x + 20, X1 = X + 50, bw = w - 40 - 50; for (const n of ds) {
       const st = n === 2 && sp.st2 ? sp.st2 : sp.st, d = DIEM_CHIA.map(c => c[1] ? st[c[1]] : st[0] / 5), t = d.reduce((a, v) => a + v, 0); mat(id, n, X, q, 42, { lw: 2.4 }); goi(X, q, 42, 42, tenThu(id, n), 'Điểm gốc chia ra như bên cạnh'); let A = X1;
       G.save(); G.beginPath(); G.roundRect(X1, q, bw, 42, 11); G.clip(); DIEM_CHIA.forEach((c, i) => { const k = bw * d[i] / t; G.fillStyle = c[2]; G.fillRect(A, q, k + 1, 42); if (i) { G.fillStyle = INK; G.fillRect(A - 1, q, 2, 42); } A += k; }); G.restore(); rr(X1, q, bw, 42, 11, null, INK, 3); A = X1;
@@ -61,8 +61,19 @@ function khungDoc(id, sc, x, y, w, h, o) {
 function tenDoc(t, w, z) { const k = t.split(' '); if (k.length < 2 || tw_(t, z) <= w) return [t]; let b, m = 1e9; for (let i = 1; i < k.length; i++) { const L = [k.slice(0, i).join(' '), k.slice(i).join(' ')], r = Math.max(tw_(L[0], z), tw_(L[1], z)); if (r < m) { m = r; b = L; } } return b; }
 // ô chọn đoạn để đọc: chỉ có tranh, tên nằm ở khung đọc ngay dưới. k: khoá kỹ năng, bỏ trống là bị động. o: khoa (mở ở cấp mấy), khac (câu nói nó khác dáng hiện tại)
 function oDoc(id, x, y, w, h, k, el, ten, on, fn, o = {}) {
-  const c = Math.min(h - 12, w - 12), cx = x + (w - c) / 2, cy = y + (h - c) / 2 + (isP(id) ? 1.5 : 0); rr(x, y, w, h, 12, on ? PAPER : '#24525f', on ? GOLD : 'rgba(248,236,210,.42)', on ? 3.5 : 2);
-  if (k) oKN(cx, cy, c, k, el, { toi: o.khoa }); else { rr(cx, cy, c, c, c * .2, '#fff6dd', INK, 2.5); ico(G, 'net', cx + c * .08, cy + c * .08, c * .84); }
+  const isUlt = !!(k && KN[k] && KN[k].ult && !o.khoa);
+  const c = Math.min(h - 12, w - 12), cx = x + (w - c) / 2, cy = y + (h - c) / 2 + (isP(id) ? 1.5 : 0);
+  if (isUlt) {
+    veHaoQuangUlt(x, y, w, h, 12, on, 6.5, 11, 7, { gon: w < 54 });
+    rr(x, y, w, h, 12, on ? '#fff9e0' : '#4a2a0a', GOLD, on ? 3.5 : 2.8);
+    G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, h - 4, 10); G.clip();
+    veNenUlt(x, y, w, h, k, el, { iz: Math.max(24, c * .94), iyOff: isP(id) ? 1.5 : 0 });
+    G.restore();
+    veVienUlt(x, y, w, h, h, 12, { padX: 6.5, padTop: 11, gon: w < 54, noCrest: h < 50 });
+  } else {
+    rr(x, y, w, h, 12, on ? PAPER : '#24525f', on ? GOLD : 'rgba(248,236,210,.42)', on ? 3.5 : 2);
+    if (k) oKN(cx, cy, c, k, el, { toi: o.khoa, ultFx: 0 }); else { rr(cx, cy, c, c, c * .2, '#fff6dd', INK, 2.5); ico(G, 'net', cx + c * .08, cy + c * .08, c * .84); }
+  }
   if (o.khoa) { ico(G, 'khoa', cx + c * .27, cy - 1, c * .46); const z = chuMin(12), wl = bhW('{cap}' + o.khoa, z) + 8; rr(cx + (c - wl) / 2, cy + c - z - 9, wl, z + 6, 7, INK); bh('{cap}' + o.khoa, cx + c / 2, cy + c - z / 2 - 6, z, '#ffe9a3', { al: 'center', goi: 0 }); } if (o.khac) ico(G, 'i_khac', x + w - 14, y - 7, 20);
   zone(id, x - 2, y - 2, w + 4, h + 4, fn, { ten, cau: [k ? '' : 'Bị động, tự chạy, không phải bấm', o.khoa ? 'Mở ở cấp ' + o.khoa : '', o.khac || ''].filter(Boolean).join('. ') });
 }
@@ -938,7 +949,7 @@ class Detail {
     return { o, co, goc, f, thu, vua, lv, gs, Sx, B, suu, s, s0, lc, lcPhan, u: { atk: s.atk, mag: s.mag, nt: netK(id, f) } };
   }
   draw(dt) {
-    this.t += dt; if (!this.im && this.t > 200) { this.im = 1; TG.keu(this.id, { v: .85 }); }
+    this.t += dt; if (!calm()) nudge(80); if (!this.im && this.t > 200) { this.im = 1; TG.keu(this.id, { v: .85 }); }
     const id = this.id, sp = SPECIES[id], E = EL[sp.el], D = this.dang(), { o, co, goc, f, thu, lv, B } = D;
     if (this.chieu && this.chieu.f !== f) this.chieu = null;
     // Bố cục mới: nửa trái là sân khấu thú (có thể ẩn bảng phải để đẩy thú ra chính giữa toàn màn), nửa phải là bảng thông tin & bồi dưỡng chia 3 tab gọn mắt
@@ -1069,7 +1080,7 @@ class Detail {
         kn.forEach((k, i) => {
           const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i || this.song3 && Xem3D.dangDien() && Xem3D.cuoi() === i;
           if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.2);
-          oKN(X, skY, sz, k, sp.el);
+          oKN(X, skY, sz, k, sp.el, { sel: on });
           zone('pk' + i, X - 2, skY - 3, sz + 4, sz + 6, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
         });
         if (wThan) {
@@ -1273,14 +1284,14 @@ class Detail {
     });
     y += ch * 2 + 7;
     canNho(Rx + Rw * .28, y + 9, 13.5);
-    zone('diem', Rx, y - 2, Rw * .54, 24, () => diemSheet(id, [f], co), { ten: 'Tổng điểm chỉ số ' + DIEM_ST, cau: 'Con nào cũng bằng nhau, chỉ khác cách chia. Chạm để xem', ic: 'i_can' });
+    zone('diem', Rx, y - 2, Rw * .54, 24, () => diemSheet(id, [f], co), { ten: 'Tổng điểm chỉ số ' + DIEM_ST, cau: 'Thú nào cũng bằng nhau, chỉ khác cách chia. Chạm để xem', ic: 'i_can' });
     { const tL = '{luc}' + D.lc, zL = chuMin(13.5), wL = Math.min(Rw * .42, bhW(tL, zL) + 16), xL = Rx + Rw - wL; rr(xL, y - 2, wL, 22, 11, 'rgba(18,38,44,.86)', GOLD, 1.8); bh(tL, xL + wL / 2, y + 9, zL, '#ffe9a3', { al: 'center', max: wL - 8, goi: 0 }); zone('dluc2', xL - 2, y - 4, wL + 4, 26, () => lucSheet('Lực chiến: ' + tenThu(id, f), D.lcPhan, co ? (thu ? 'Tính thử ở dạng ' + tenThu(id, f) + '.' : '') : 'Tính thử ở cấp ' + lv + ', chưa có đồ và duyên.'), { ten: 'Lực chiến ' + D.lc, cau: 'Chạm để xem phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' }); }
     y += 23;
 
     // phần dưới cuộn mượt: Thân mật/Cho ăn (hoặc Chỗ tìm) + một dòng tổng Sưu tập & Duyên bấm vào được + từng Duyên đôi
     const vh = Math.max(60, y0 + H0 - y), R = [], su = suuCua(id), suu = D.suu;
     const them = (ic, ten, dong, on, fn, cau, x = {}) => R.push(Object.assign({ ic, ten, dong, on, fn, cau }, x));
-    for (const k of duyenCua(id)) { const Q = DUYEN[k], b = bacDuyen(Sx, k), kia = Q.c.find(c => c !== id), ok = S.own[kia], T = tenThu(kia, ok ? ok.evo : 0); them('duyen', Q.ten, bhHK[Q.k](co ? so(Q.h[Math.max(0, b - 1)]) : gach(Q.h)), b, () => go(new DuyenScr(0, k, veD)), co ? b ? Q.ten + ' bậc ' + b + ', với ' + T + ': ' + lc(HK[Q.k](so(Q.h[b - 1]))) : Q.ten + ': thiếu ' + T + ', đủ đôi thì ' + lc(HK[Q.k](so(Q.h[0]))) : 'Duyên ' + Q.ten + ' với ' + T + (ok ? ' (đã có): có con này là đủ đôi, mỗi con được ' : ' (cũng chưa có): đủ đôi thì mỗi con được ') + lc(HK[Q.k](tuToi(Q.h))), { kia, bac: co ? Q.h.length : 0 }); }
+    for (const k of duyenCua(id)) { const Q = DUYEN[k], b = bacDuyen(Sx, k), kia = Q.c.find(c => c !== id), ok = S.own[kia], T = tenThu(kia, ok ? ok.evo : 0); them('duyen', Q.ten, bhHK[Q.k](co ? so(Q.h[Math.max(0, b - 1)]) : gach(Q.h)), b, () => go(new DuyenScr(0, k, veD)), co ? b ? Q.ten + ' bậc ' + b + ', với ' + T + ': ' + lc(HK[Q.k](so(Q.h[b - 1]))) : Q.ten + ': thiếu ' + T + ', đủ đôi thì ' + lc(HK[Q.k](so(Q.h[0]))) : 'Duyên ' + Q.ten + ' với ' + T + (ok ? ' (đã có): có thú này là đủ đôi, mỗi thú được ' : ' (cũng chưa có): đủ đôi thì mỗi thú được ') + lc(HK[Q.k](tuToi(Q.h))), { kia, bac: co ? Q.h.length : 0 }); }
     if (!this.sr) this.sr = { y: 0 };
     scrollBox(this.sr, Rx, y, Rw, vh, this.rh || 120, () => {
       let q = y + 1;
@@ -1405,7 +1416,7 @@ class Detail {
   // thứ tự S.team là chỗ đứng: con mới vào đúng chỗ con cũ
   swap() {
     const cw = 96, ch = Math.round(cw * 1.18), u0 = S.own[this.id], N = [['{do_}{nha}', 'Đồ của con cũ vẫn giữ, muốn dùng thì đeo lại'], ['{xep}', 'Nó đứng vào đúng chỗ của con cũ. Chỗ đứng chưa ảnh hưởng gì tới trận, sau này mới thêm']];
-    openModal(sheet(Math.min(W - 18, 620), Math.min(H - 14, 66 + ch + 128), 'Thay con nào?', (x, y, w) => {
+    openModal(sheet(Math.min(W - 18, 620), Math.min(H - 14, 66 + ch + 128), 'Thay đồng đội nào?', (x, y, w) => {
       const Y = y + 62, X0 = x + (w - cw * 4 - 58 - 28) / 2; thuCard(X0, Y, cw, ch, { id: this.id, lv: u0.lv, evo: u0.evo }, { glow: GOLD, dong: 1 }); rr(X0 + cw + 11, Y + ch / 2 - 18, 36, 36, 18, '#2b7a6b', INK, 2.5); veDoi(X0 + cw + 29, Y + ch / 2, 11, '#ffe9a3');
       S.team.forEach((t, i) => { const X = X0 + cw + 58 + i * (cw + 14), u = S.own[t]; thuCard(X, Y, cw, ch, { id: t, lv: u.lv, evo: u.evo }, { dong: 1 });
         rr(X + cw / 2 - 22, Y + ch + 4, 44, 21, 10.5, '#17363f', INK, 2); ico(G, 'i_cho' + i, X + cw / 2 - 10, Y + ch + 4.5, 20);
@@ -1454,7 +1465,7 @@ class XemThu {
   }
   huy() { clearTimeout(this.tapTimer); this.song3 = 0; this.xoayDuoc = 0; if (typeof Xem3D !== 'undefined') Xem3D.tha(this); Thu3D.tha(this); }
   draw(dt) {
-    this.t += dt;
+    this.t += dt; if (!calm()) nudge(80);
     const id = this.id, sp = SPECIES[id], E = EL[sp.el], o = S.own[id], co = !!o, f = sp.mot ? 0 : this.f, lv = co ? o.lv : this.lv;
     if (this.chieu && this.chieu.f !== f) this.chieu = null;
     const bacD = bacThe(id, f, lv), pf = petFxOf(id, f), [c0, c1, c2, c3] = pf.c, tt = now * .001;
@@ -1550,7 +1561,7 @@ class XemThu {
     kn.forEach((k, i) => {
       const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i || this.song3 && Xem3D.dangDien() && Xem3D.cuoi() === i;
       if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.5);
-      oKN(X, skY, sz, k, sp.el);
+      oKN(X, skY, sz, k, sp.el, { sel: on });
       zone('xsk' + i, X - 2, skY - 4, sz + 4, sz + 8, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
     });
     btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14.5, c: '#c98412' });
@@ -1566,7 +1577,7 @@ class Nhanh {
   // tr: trang của con này để quay lại đúng chỗ đang xem. Con chưa có thì chỉ so hai nhánh, không có nút chọn
   constructor(id, tr) { this.name = 'nhanh'; this.id = id; this.t = 0; this.tr = tr || null; }
   draw(dt) {
-    this.t += dt; const id = this.id, that = S.own[id], sp = SPECIES[id], o = that || { lv: this.tr && this.tr.lv || capThu(), evo: 0 }, gs = that ? gearOf(S, id) : [], lv = Math.max(o.lv, EVO_LV), them = that ? sucCua(nhuCo(id, lv, o.evo || 1), id).them : null, suu = that ? suuTong(S) : null, st = [1, 2].map(n => statsOf(id, lv, n, gs, them, suu)); drawScene(G, 'nom', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.8)'; G.fillRect(0, 0, W, H); const tt = tenThu(id, 0), rx = thanh(tt, () => go(this.tr || new Detail(id)), ['ho']);
+    this.t += dt; if (!calm()) nudge(80); const id = this.id, that = S.own[id], sp = SPECIES[id], o = that || { lv: this.tr && this.tr.lv || capThu(), evo: 0 }, gs = that ? gearOf(S, id) : [], lv = Math.max(o.lv, EVO_LV), them = that ? sucCua(nhuCo(id, lv, o.evo || 1), id).them : null, suu = that ? suuTong(S) : null, st = [1, 2].map(n => statsOf(id, lv, n, gs, them, suu)); drawScene(G, 'nom', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.8)'; G.fillRect(0, 0, W, H); const tt = tenThu(id, 0), rx = thanh(tt, () => go(this.tr || new Detail(id)), ['ho']);
     nhanCap(48 + tw_(tt, 18, 'd') + 12, 9, lv, 14); canNho(rx - 48, 20, 15); zone('diem', rx - 94, 0, 90, 44, () => diemSheet(id, [1, 2], !!that), { ten: 'Tổng điểm chỉ số ' + DIEM_ST, cau: 'Hai nhánh bằng nhau, chỉ khác cách chia. Chạm để xem', ic: 'i_can' });
     // mỗi nhánh một cột: bên trái là thẻ và chỉ số (xanh là hơn nhánh kia, đỏ là kém), bên phải là nhãn vai trò + lối đánh, hai ô chọn và khung đọc. Hai cột cùng mở một thứ (xem: 3 chiêu cuối, -1 bị động) nên đọc đoạn nào là so được ngay với đoạn bên kia
     const cong = KN[sp.bo[0]].k === 'c', cw = (W - 30) / 2, y0 = 46, h = H - y0 - 8, by = y0 + h - 52, rong = H > 480, tz = rong ? 52 : W < 860 ? 42 : 46, S2 = [['mau', 'hp'], cong ? ['cong', 'atk'] : ['phep', 'mag'], ['giap', 'def'], ['khang', 'res'], ['toc', 'spd']];
@@ -1585,7 +1596,7 @@ class Nhanh {
       if (!that) bang('#ecdcb8', '{khoa}  {cap}' + EVO_LV + '  {ho}' + g0, 17, 'Chưa có, lớn ở cấp ' + EVO_LV + ' với ' + g0 + ' hổ phách');
       else if (on) bang('#e9d08a', '{tich}', 22, 'Đang theo nhánh này');
       else if (!o.evo) btn('nh' + n, X, by, w, 46, 'Chọn ' + ten, () => ask('Thành ' + ten + '?', 'Tốn ' + g0 + ' hổ phách, đang có ' + S.ho + '. Sau này đổi sang nhánh kia được, nhưng lại tốn ' + g0 + ' hổ phách nữa.', 'Tiến hoá', () => { const c = chupBo(S); if (!evolve(S, id, n)) return; commit(); go(new Evo(id, 0, n, moiBo(S, c), this.tr && this.tr.ve)); }, { c: '#c98412' }), { k: 'lon', so: (o.lv < EVO_LV ? '{cap}' + EVO_LV + '  ' : '') + '{ho}' + g0, c: '#c98412', size: 16, f: 'd', dis: !canEvo(S, id), why: o.lv < EVO_LV ? 'Cần cấp ' + EVO_LV + ', giờ mới cấp ' + o.lv : 'Cần ' + g0 + ' hổ phách, đang có ' + S.ho + '. Qua ải mới, hạ trùm hoặc úp trùng thì có.' });
-      else btn('nh' + n, X, by, w, 46, 'Đổi sang ' + ten, () => ask('Đổi thành ' + ten + '?', (g1 ? 'Tốn ' + g1 + ' hổ phách, đang có ' + S.ho + '.' : 'Lần này miễn phí, vì con này lớn từ trước khi có nhánh.') + ' Cấp và đồ giữ nguyên.', 'Đổi', () => { const cu = o.evo; if (!doiNhanh(S, id)) return; commit(); go(new Evo(id, cu, n, null, this.tr && this.tr.ve)); }, { c: '#c98412' }), { k: 're', so: '{ho}' + g1, cau: g1 ? 'Tốn ' + g1 + ' hổ phách' : 'Lần này miễn phí', c: '#c98412', size: 16, f: 'd', dis: S.ho < g1, why: 'Cần ' + g1 + ' hổ phách, đang có ' + S.ho });
+      else btn('nh' + n, X, by, w, 46, 'Đổi sang ' + ten, () => ask('Đổi thành ' + ten + '?', (g1 ? 'Tốn ' + g1 + ' hổ phách, đang có ' + S.ho + '.' : 'Lần này miễn phí, vì thú này lớn từ trước khi có nhánh.') + ' Cấp và đồ giữ nguyên.', 'Đổi', () => { const cu = o.evo; if (!doiNhanh(S, id)) return; commit(); go(new Evo(id, cu, n, null, this.tr && this.tr.ve)); }, { c: '#c98412' }), { k: 're', so: '{ho}' + g1, cau: g1 ? 'Tốn ' + g1 + ' hổ phách' : 'Lần này miễn phí', c: '#c98412', size: 16, f: 'd', dis: S.ho < g1, why: 'Cần ' + g1 + ' hổ phách, đang có ' + S.ho });
     });
   }
 }

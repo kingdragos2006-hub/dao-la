@@ -738,7 +738,19 @@ function backCard(x, y, w, h, c = DEEP) { rr(x + 2, y + 4, w, h, w * .1, 'rgba(1
 
 // ô vuông có tranh của một kỹ năng
 function oKN(x, y, z, k, el, o = {}) {
-  const d = KN[k], E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el]; rr(x, y, z, z, z * .2, o.toi ? '#5b6a6d' : E.l, d.ult ? GOLD : INK, d.ult ? 3.5 : 2.5);
+  const d = KN[k], E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el];
+  const r = z * .2, ultOn = !!(d && d.ult && !o.toi && o.ultFx !== 0 && (o.ultFx === 1 || z >= 34));
+  if (ultOn) {
+    const padX = Math.min(8, Math.max(4.5, z * .13)), padTop = Math.min(13, Math.max(6.5, z * .2)), padBot = Math.min(7, Math.max(4, z * .11));
+    veHaoQuangUlt(x, y, z, z, r, !!o.sel, padX, padTop, padBot, { gon: z < 44 });
+    rr(x, y, z, z, r, E.l, GOLD, 3.2);
+    G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, Math.max(2, z * .16)); G.clip();
+    veNenUlt(x, y, z, z, k, el, { iz: z * .86 });
+    G.restore();
+    veVienUlt(x, y, z, z, z, r, { padX, padTop, gon: z < 44, noCrest: z < 40 });
+    return;
+  }
+  rr(x, y, z, z, r, o.toi ? '#5b6a6d' : E.l, d.ult ? GOLD : INK, d.ult ? 3.5 : 2.5);
   G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, z * .16); G.clip(); G.fillStyle = E.c; G.globalAlpha = .3; for (let i = -1; i < 5; i++) { G.beginPath(); G.moveTo(x + i * z * .34, y); G.lineTo(x + i * z * .34 + z * .17, y); G.lineTo(x + i * z * .34 - z * .4 + z * .17, y + z); G.lineTo(x + i * z * .34 - z * .4, y + z); G.fill(); } G.globalAlpha = o.toi ? .45 : 1; ico(G, k, x + z * .06, y + z * .06, z * .88); G.restore();
 }
 // loại kỹ năng chính: mảng [nhãn, màu nền, màu chữ], tối đa 3 nhãn ngắn rõ
@@ -774,133 +786,303 @@ function diemVienRR(x, y, w, h, r, u) {
   if (d < sh) return [x, y + h - r - d]; d -= sh;
   const a = Math.PI + Math.min(d, arc) / r; return [x + r + Math.cos(a) * r, y + r + Math.sin(a) * r];
 }
-// vẽ ngôi sao 4 cánh tia sắc lấp lánh (lõi trắng + ánh vàng rực)
-function saoRuc(px, py, r, a, ang = 0, g = G) {
+// vẽ ngôi sao 4 cánh hoặc 8 cánh tia sắc lấp lánh (lõi trắng + ánh vàng rực)
+function saoRuc(px, py, r, a, ang = 0, g = G, k8 = 0) {
   if (a <= .04 || r <= .8) return;
   g.save(); g.translate(px, py); g.rotate(ang); g.globalAlpha *= a;
   // quầng tròn vàng dịu ở tâm sao
-  const rg = g.createRadialGradient(0, 0, 0, 0, 0, r * .92);
-  rg.addColorStop(0, 'rgba(255,254,230,.92)');
-  rg.addColorStop(.45, 'rgba(255,214,64,.55)');
+  const rg = g.createRadialGradient(0, 0, 0, 0, 0, r * (k8 ? 1.12 : .94));
+  rg.addColorStop(0, 'rgba(255,255,240,.98)');
+  rg.addColorStop(.4, 'rgba(255,214,64,.62)');
+  rg.addColorStop(.75, 'rgba(255,146,24,.22)');
   rg.addColorStop(1, 'rgba(255,180,20,0)');
-  g.fillStyle = rg; g.beginPath(); g.arc(0, 0, r * .92, 0, 7); g.fill();
-  // 4 tia nhọn mảnh (lớp vàng + lõi trắng chói)
-  const ve4 = (R, w0, col) => {
+  g.fillStyle = rg; g.beginPath(); g.arc(0, 0, r * (k8 ? 1.12 : .94), 0, 7); g.fill();
+  const ve4 = (R, w0, col, rot0 = 0) => {
+    g.save(); if (rot0) g.rotate(rot0);
     g.fillStyle = col; g.beginPath();
     for (let i = 0; i < 8; i++) { const d = i % 2 ? R * w0 : R, g0 = i * Math.PI / 4; if (i) g.lineTo(Math.cos(g0) * d, Math.sin(g0) * d); else g.moveTo(Math.cos(g0) * d, Math.sin(g0) * d); }
     g.closePath(); g.fill();
+    g.restore();
   };
-  ve4(r * 1.15, .17, '#ffcf38');
-  ve4(r * .82, .14, '#ffffff');
+  if (k8) ve4(r * .88, .15, '#ff9c1e', Math.PI / 4);
+  ve4(r * (k8 ? 1.32 : 1.18), .16, '#ffd238');
+  ve4(r * (k8 ? .92 : .84), .13, '#ffffff');
   g.restore();
 }
-// quầng hào quang vàng rực tỏa phía sau ô chiêu cuối khi đủ nộ (tỏa rộng lên trên, gọn bên trái để không đè ô bên cạnh)
-function veHaoQuangUlt(x, y, w, h, r, sel, padX = 7.5, padTop = 16, padBot = 9) {
+// nhịp chớp sáng rực của chiêu cuối (0..1)
+const ultBlink = t => Math.pow(Math.max(0, Math.sin(t * 5.2)), 6) * .9 + Math.pow(Math.max(0, Math.sin(t * 2.6 + 1.4)), 8) * .5;
+// quầng hào quang vàng rực tỏa phía sau ô chiêu cuối khi đủ nộ hoặc xem trước kỹ năng
+function veHaoQuangUlt(x, y, w, h, r, sel, padX = 8.5, padTop = 18, padBot = 10, o = {}) {
   const em = calm(), t = em ? .6 : now * .001;
-  const pul = em ? .86 : .56 + .44 * Math.sin(t * 4.8), boost = sel ? 1.18 : 1;
-  const cx = x + w / 2, cy = y + h / 2 - (padTop - padBot) * .28;
+  const pul = em ? .88 : .54 + .46 * Math.sin(t * 5.0), bl = em ? .15 : ultBlink(t);
+  const boost = (sel ? 1.18 : 1) * (1 + bl * .22);
+  const cx = x + w / 2, cy = y + h / 2 - (padTop - padBot) * .26;
   const rx = w / 2 + padX, ry = h / 2 + (padTop + padBot) * .5;
   G.save();
-  // 1) quầng hào quang bầu dục vàng cam -> vàng chói, tan mượt về alpha 0 đúng trong biên padX/padTop/padBot
+  // 1) quầng hào quang bầu dục vàng cam -> trắng rực, tan mượt về alpha 0 đúng trong biên padX/padTop/padBot
   G.save();
   G.globalCompositeOperation = 'lighter';
   G.translate(cx, cy); G.scale(1, ry / rx);
-  const rg = G.createRadialGradient(0, 0, Math.min(w, h) * .22, 0, 0, rx);
-  rg.addColorStop(0, `rgba(255,250,200,${Math.min(1, .86 * boost)})`);
-  rg.addColorStop(.52, `rgba(255,208,52,${Math.min(1, (.58 + .26 * pul) * boost)})`);
-  rg.addColorStop(.78, `rgba(255,146,18,${Math.min(1, (.32 + .22 * pul) * boost)})`);
-  rg.addColorStop(1, 'rgba(255,140,12,0)');
+  const rg = G.createRadialGradient(0, 0, Math.min(w, h) * .18, 0, 0, rx);
+  rg.addColorStop(0, `rgba(255,254,225,${Math.min(1, .92 * boost)})`);
+  rg.addColorStop(.46, `rgba(255,212,56,${Math.min(1, (.62 + .28 * pul) * boost)})`);
+  rg.addColorStop(.72, `rgba(255,134,18,${Math.min(1, (.36 + .24 * pul) * boost)})`);
+  rg.addColorStop(.88, `rgba(235,68,24,${Math.min(.42, (.18 + .14 * pul) * boost)})`);
+  rg.addColorStop(1, 'rgba(255,120,10,0)');
   G.fillStyle = rg; G.beginPath(); G.arc(0, 0, rx, 0, 7); G.fill();
   G.restore();
-  // 2) ba lớp hào quang ôm dáng bo góc bừng sáng
-  const p3 = Math.min(padX - .7, 4.6 + pul * 2.2), p2 = Math.min(padX - 1.5, 2.9 + pul * 1.4), p1 = Math.min(padX - 2.3, 1.4 + pul * .8);
-  rr(x - p3, y - Math.min(padTop - 1, p3 + 2.4), w + p3 * 2, h + Math.min(padTop - 1, p3 + 2.4) + Math.min(padBot - 1, p3), r + p3, `rgba(255,168,22,${Math.min(.65, (.24 + .18 * pul) * boost)})`);
-  rr(x - p2, y - Math.min(padTop - 1.5, p2 + 1.2), w + p2 * 2, h + Math.min(padTop - 1.5, p2 + 1.2) + Math.min(padBot - 1.5, p2), r + p2, `rgba(255,222,74,${Math.min(.82, (.42 + .24 * pul) * boost)})`);
-  rr(x - p1, y - p1, w + p1 * 2, h + p1 * 2, r + p1, `rgba(255,253,214,${Math.min(.94, (.62 + .28 * pul) * boost)})`);
-  // 3) 16 tia hào quang sắc nét phóng ra quanh viền (vươn cao lên trên đầy uy lực khi không bị nút Dùng che)
-  const nRay = 16, rot = em ? .18 : t * .52, cy0 = y + h / 2;
+  // 2) vòng sóng sáng lan nhẹ quanh ô chiêu cuối
+  if (!em && !o.gon) {
+    const wp = (t * .72) % 1, wa = (1 - wp) * (1 - wp) * .52;
+    const ex = Math.min(padX - .8, 1.5 + wp * (padX - 1.2)), et = Math.min(padTop - 1.2, 2 + wp * (padTop - 2)), eb = Math.min(padBot - 1, 1.5 + wp * (padBot - 1.2));
+    G.save(); G.globalCompositeOperation = 'lighter';
+    rr(x - ex, y - et, w + ex * 2, h + et + eb, r + ex, null, `rgba(255,232,102,${wa})`, 1.4 + (1 - wp) * 1.8);
+    G.restore();
+  }
+  // 3) ba lớp hào quang ôm dáng bo góc bừng sáng
+  const p3 = Math.min(padX - .6, 5.0 + pul * 2.4), p2 = Math.min(padX - 1.4, 3.1 + pul * 1.5), p1 = Math.min(padX - 2.2, 1.5 + pul * .9);
+  rr(x - p3, y - Math.min(padTop - 1, p3 + 2.6), w + p3 * 2, h + Math.min(padTop - 1, p3 + 2.6) + Math.min(padBot - 1, p3), r + p3, `rgba(255,152,22,${Math.min(.72, (.28 + .2 * pul) * boost)})`);
+  rr(x - p2, y - Math.min(padTop - 1.4, p2 + 1.3), w + p2 * 2, h + Math.min(padTop - 1.4, p2 + 1.3) + Math.min(padBot - 1.4, p2), r + p2, `rgba(255,222,74,${Math.min(.88, (.46 + .26 * pul) * boost)})`);
+  rr(x - p1, y - p1, w + p1 * 2, h + p1 * 2, r + p1, `rgba(255,254,224,${Math.min(.98, (.68 + .3 * pul) * boost)})`);
+  // 4) 20 tia hào quang sắc nét phóng ra quanh viền (nhịp chớp sáng lấp lánh xen kẽ vàng trắng - hổ phách)
+  const nRay = o.gon ? 12 : 20, rot = em ? .18 : t * .56, cy0 = y + h / 2;
   G.save();
   G.globalCompositeOperation = 'lighter';
   for (let j = 0; j < nRay; j++) {
     const u = (j / nRay + rot / 6.283) % 1;
     const [bx, by] = diemVienRR(x, y, w, h, r, u);
     const ang = Math.atan2(by - cy0, bx - cx), ca = Math.cos(ang), sa = Math.sin(ang);
-    const nh = em ? .86 : .44 + .56 * Math.sin(t * 5.6 + j * 1.9);
+    const nh = em ? .88 : .42 + .58 * Math.sin(t * 6.0 + j * 1.75) + bl * .25;
     const up = sa < -.25 ? (-sa) : 0;
-    const len = (j % 2 ? 6.8 + up * (padTop - 7.5) : 4.8 + up * (padTop - 9.5)) * (.72 + .28 * nh);
+    const len = (j % 2 ? 7.6 + up * Math.max(0, padTop - 7.5) : 5.2 + up * Math.max(0, padTop - 9.5)) * (.72 + .28 * Math.min(1.2, nh));
     const tx1 = clamp(bx + ca * len, x - padX + .6, x + w + padX - .6);
     const ty1 = clamp(by + sa * len, y - padTop + .8, y + h + padBot - .8);
-    const hw = j % 2 ? 2.5 : 1.7, px = -sa * hw, py = ca * hw;
+    const hw = j % 2 ? 2.6 : 1.7, px = -sa * hw, py = ca * hw;
     const lg = G.createLinearGradient(bx, by, tx1, ty1);
-    lg.addColorStop(0, j % 2 ? `rgba(255,254,228,${Math.min(1, (.72 + .26 * nh) * boost)})` : `rgba(255,220,76,${Math.min(1, (.58 + .32 * nh) * boost)})`);
-    lg.addColorStop(1, 'rgba(255,180,24,0)');
+    const al0 = Math.min(1, (j % 2 ? .76 + .24 * nh : .6 + .32 * nh) * boost);
+    lg.addColorStop(0, j % 2 ? `rgba(255,255,234,${al0})` : `rgba(255,214,68,${al0})`);
+    lg.addColorStop(.55, j % 2 ? `rgba(255,220,96,${al0 * .48})` : `rgba(255,134,24,${al0 * .35})`);
+    lg.addColorStop(1, 'rgba(255,160,20,0)');
     G.beginPath(); G.moveTo(bx + px, by + py); G.lineTo(tx1, ty1); G.lineTo(bx - px, by - py); G.closePath();
     G.fillStyle = lg; G.fill();
   }
   G.restore();
-  if (sel) rr(x - 3.4, y - 3.4, w + 6.8, h + 6.8, r + 3, null, '#fff9d6', 3.6);
+  if (sel) rr(x - 3.6, y - 3.6, w + 7.2, h + 7.2, r + 3.2, null, '#fffbe0', 3.8);
   G.restore();
 }
-// viền vàng cháy sáng, hai vệt sao băng chạy dọc mép và cụm sao 4 cánh tỏa sáng cho ô chiêu cuối đủ nộ
+// vẽ phần lõi rực rỡ bên trong ô chiêu cuối (dùng chung cho trận đấu & preview kỹ năng)
+function veNenUlt(x, y, w, ih, k, el, o = {}) {
+  const E = (KN[k] && KN[k].n) ? { c: '#7b6a5c', l: '#ddcfb4' } : (EL[el] || { c: '#c98412', l: '#f5e2ad' });
+  const cx = x + w / 2, cy = y + ih / 2, em = calm(), t = em ? .6 : now * .001;
+  const bl = em ? .1 : ultBlink(t);
+  // nền vàng hổ phách đậm dần ra sắc hệ ở mép để tia hào quang trắng-vàng nổi bật rực rỡ mà vẫn nhận rõ hệ
+  const bg = G.createRadialGradient(cx, cy, Math.min(w, ih) * .05, cx, cy, Math.hypot(w, ih) * .68);
+  bg.addColorStop(0, '#fffef0');
+  bg.addColorStop(.34, '#ffda4c');
+  bg.addColorStop(.72, '#e67e16');
+  bg.addColorStop(1, E.c);
+  G.fillStyle = bg; G.fillRect(x, y, w, ih + 2);
+  // sọc chéo ánh sắc hệ dịu ở góc
+  G.fillStyle = E.c; G.globalAlpha = .16;
+  for (let j = -1; j < 6; j++) { G.beginPath(); G.moveTo(x + j * w * .28, y); G.lineTo(x + j * w * .28 + w * .14, y); G.lineTo(x + j * w * .28 - w * .34 + w * .14, y + ih); G.lineTo(x + j * w * .28 - w * .34, y + ih); G.fill(); }
+  // hai tầng tia hào quang tương phản cao xoay ngược chiều nhau
+  const rrRay = Math.hypot(w, ih) * .78, a1 = em ? .22 : t * 1.05, a2 = em ? -.15 : -t * .62;
+  G.save(); G.translate(cx, cy);
+  G.globalAlpha = 1;
+  for (let j = 0; j < 12; j++) {
+    const g0 = a1 + j * Math.PI / 6, dw = j % 2 ? .13 : .08;
+    G.beginPath(); G.moveTo(0, 0); G.arc(0, 0, rrRay, g0 - dw, g0 + dw); G.closePath();
+    G.fillStyle = j % 2 ? 'rgba(255,255,236,.78)' : 'rgba(255,222,94,.42)'; G.fill();
+  }
+  G.globalCompositeOperation = 'lighter';
+  for (let j = 0; j < 8; j++) {
+    const g0 = a2 + j * Math.PI / 4, dw = .062;
+    G.beginPath(); G.moveTo(0, 0); G.arc(0, 0, rrRay, g0 - dw, g0 + dw); G.closePath();
+    G.fillStyle = j % 2 ? 'rgba(255,252,216,.42)' : 'rgba(255,190,64,.26)'; G.fill();
+  }
+  // hai vòng sóng hào quang lan tròn từ tâm
+  if (!em) {
+    for (let q = 0; q < 2; q++) {
+      const rp = (t * .88 + q * .5) % 1, al = (1 - rp) * (1 - rp) * .74;
+      G.beginPath(); G.arc(0, 0, Math.min(w, ih) * .1 + rp * Math.max(w, ih) * .62, 0, 7);
+      G.lineWidth = 2.6 * (1 - rp) + .7; G.strokeStyle = `rgba(255,254,220,${al})`; G.stroke();
+    }
+  }
+  // lõi sáng êm sau biểu tượng giúp nét chiêu nổi bật tuyệt đối
+  const core = G.createRadialGradient(0, 0, 2, 0, 0, Math.min(w, ih) * .56);
+  core.addColorStop(0, 'rgba(255,255,244,.9)'); core.addColorStop(.52, 'rgba(255,236,132,.38)'); core.addColorStop(1, 'rgba(255,210,70,0)');
+  G.fillStyle = core; G.beginPath(); G.arc(0, 0, Math.min(w, ih) * .56, 0, 7); G.fill();
+  G.restore();
+  G.globalAlpha = 1;
+  // biểu tượng chiêu đập nhịp nhẹ đầy sức sống
+  const iz = o.iz || Math.min(w - 10, ih - 2), sc = em ? 1 : 1 + .042 * Math.sin(t * 5.0) + bl * .025;
+  G.save(); G.translate(cx, cy + (o.iyOff || 0)); G.scale(sc, sc);
+  ico(G, k, -iz / 2, -iz / 2 + (o.icDy || 0), iz);
+  G.restore();
+  // nhịp blink chớp sáng lăng kính rực rỡ lướt qua mặt ô chiêu
+  if (!em && bl > .08) {
+    G.save(); G.globalCompositeOperation = 'lighter';
+    G.fillStyle = `rgba(255,252,218,${Math.min(.42, bl * .34)})`;
+    G.fillRect(x, y, w, ih + 2);
+    G.restore();
+  }
+  // ba vệt sáng lướt chéo óng ánh trên mặt ô chiêu
+  if (em) {
+    G.fillStyle = 'rgba(255,253,225,.28)';
+    G.beginPath(); G.moveTo(x + w * .08, y); G.lineTo(x + w * .34, y); G.lineTo(x + w * .06, y + ih); G.lineTo(x - w * .18, y + ih); G.closePath(); G.fill();
+  } else {
+    const sp = (t * .72) % 1;
+    if (sp < .62) {
+      const sx = x - w * .6 + (sp / .62) * (w * 2.25), bw1 = w * .2, bw2 = w * .075, bw3 = w * .04;
+      G.save(); G.globalCompositeOperation = 'lighter';
+      G.fillStyle = 'rgba(255,255,238,.66)';
+      G.beginPath(); G.moveTo(sx, y); G.lineTo(sx + bw1, y); G.lineTo(sx + bw1 - ih * .48, y + ih); G.lineTo(sx - ih * .48, y + ih); G.closePath(); G.fill();
+      G.fillStyle = 'rgba(255,232,120,.5)';
+      G.beginPath(); G.moveTo(sx + bw1 + 3.5, y); G.lineTo(sx + bw1 + 3.5 + bw2, y); G.lineTo(sx + bw1 + 3.5 + bw2 - ih * .48, y + ih); G.lineTo(sx + bw1 + 3.5 - ih * .48, y + ih); G.closePath(); G.fill();
+      G.fillStyle = 'rgba(255,255,255,.72)';
+      G.beginPath(); G.moveTo(sx - bw3 - 3, y); G.lineTo(sx - 3, y); G.lineTo(sx - 3 - ih * .48, y + ih); G.lineTo(sx - bw3 - 3 - ih * .48, y + ih); G.closePath(); G.fill();
+      G.restore();
+    }
+  }
+}
+// vẽ họa tiết góc vân mây dân gian nhỏ cho khung chiêu cuối
+function veHoaTietGocUlt(gx, gy, sx, sy, s, col1, col2) {
+  G.save(); G.translate(gx, gy); G.scale(sx * s, sy * s);
+  G.lineCap = 'round'; G.lineJoin = 'round';
+  // cánh góc vàng đồng viền nâu đậm
+  G.beginPath();
+  G.moveTo(-2.5, 11.5);
+  G.quadraticCurveTo(-3.8, -2.5, 1.5, -2.8);
+  G.quadraticCurveTo(5.8, -3.5, 11.8, -1.6);
+  G.lineTo(9.4, 1.8);
+  G.quadraticCurveTo(2.4, .8, 1.6, 9.2);
+  G.closePath();
+  G.fillStyle = col1; G.fill(); G.lineWidth = 1.6; G.strokeStyle = '#6e2404'; G.stroke();
+  // đường cuộn vân mây sáng bên trong góc
+  G.beginPath(); G.moveTo(1.2, 6.2); G.quadraticCurveTo(1.0, 1.0, 6.4, 1.0);
+  G.strokeStyle = '#fff8c6'; G.lineWidth = 1.3; G.stroke();
+  // viên ngọc góc đỏ son / vàng trắng
+  G.beginPath(); G.arc(.6, .6, 2.3, 0, 7); G.fillStyle = col2; G.fill(); G.lineWidth = 1.1; G.strokeStyle = '#6e2404'; G.stroke();
+  G.beginPath(); G.arc(.1, .1, .8, 0, 7); G.fillStyle = '#fffef0'; G.fill();
+  G.restore();
+}
+// vẽ viên ngọc hình thoi phát sáng trên cạnh viền
+function veNgocCanh(px, py, s, col, bl) {
+  G.save(); G.translate(px, py); G.scale(s, s);
+  G.beginPath(); G.moveTo(0, -3.8); G.lineTo(3.2, 0); G.lineTo(0, 3.8); G.lineTo(-3.2, 0); G.closePath();
+  G.fillStyle = col; G.fill(); G.lineWidth = 1.2; G.strokeStyle = '#6e2404'; G.stroke();
+  G.beginPath(); G.moveTo(0, -1.8); G.lineTo(1.4, 0); G.lineTo(0, 1.8); G.lineTo(-1.4, 0); G.closePath();
+  G.fillStyle = `rgba(255,255,240,${.65 + .35 * bl})`; G.fill();
+  G.restore();
+}
+// viền vàng cháy sáng động, hoa văn dân gian 4 góc + vương miện ngọc đỉnh, 3 vệt sao băng, 8 sao 4/8 cánh và hạt ánh sáng bay
 function veVienUlt(x, y, w, z, ih, r, o = {}) {
-  const em = calm(), t = em ? .6 : now * .001, pul = em ? .86 : .52 + .48 * Math.sin(t * 4.8);
-  const padX = o.padX != null ? o.padX : 7.5, padTop = o.padTop != null ? o.padTop : 16;
+  const em = calm(), t = em ? .6 : now * .001, pul = em ? .88 : .52 + .48 * Math.sin(t * 5.0), bl = em ? .1 : ultBlink(t);
+  const padX = o.padX != null ? o.padX : 8.5, padTop = o.padTop != null ? o.padTop : 18;
+  const sc = clamp(Math.min(w, z) / 68, .55, 1.12);
   G.save();
-  // viền vàng ròng 3 tầng có độ bóng kim loại nổi bật
-  rr(x, y, w, z, r, null, '#8f4604', 5.4);
-  rr(x, y, w, z, r, null, '#ffd238', 3.5);
-  rr(x + .6, y + .6, w - 1.2, z - 1.2, Math.max(2, r - .6), null, `rgba(255,254,226,${.58 + .42 * pul})`, 1.6);
-  // hai vệt sáng sao băng mảnh mượt rượt nhau dọc viền khung
+  // 1) viền vàng ròng 4 tầng có độ bóng kim loại nổi bật + ánh đỏ son
+  rr(x, y, w, z, r, null, '#5a1d04', 5.8);
+  rr(x, y, w, z, r, null, '#d9760c', 4.1);
+  rr(x, y, w, z, r, null, '#ffd83d', 2.8);
+  rr(x + .6, y + .6, w - 1.2, z - 1.2, Math.max(2, r - .6), null, `rgba(255,254,230,${.62 + .38 * pul})`, 1.4);
+  // 2) dải chỉ ánh kim đứt đoạn chạy quanh viền
   if (!em) {
     G.save();
     G.globalCompositeOperation = 'lighter';
-    for (let c = 0; c < 2; c++) {
-      const u0 = (t * .44 + c * .5) % 1;
-      for (let s = 10; s >= 1; s--) {
-        const [p1x, p1y] = diemVienRR(x, y, w, z, r, u0 - s * .011);
-        const [p2x, p2y] = diemVienRR(x, y, w, z, r, u0 - (s - 1) * .011);
-        const k = 1 - s / 11;
+    G.setLineDash([Math.max(5, 8 * sc), Math.max(7, 11 * sc)]);
+    G.lineDashOffset = -t * 36;
+    rr(x - .4, y - .4, w + .8, z + .8, r + .4, null, `rgba(255,248,180,${.45 + .35 * pul})`, 1.7);
+    G.setLineDash([]);
+    G.restore();
+  }
+  // 3) ba vệt sáng sao băng mượt rượt nhau dọc viền khung
+  if (!em) {
+    G.save();
+    G.globalCompositeOperation = 'lighter';
+    const nComet = o.gon ? 2 : 3;
+    for (let c = 0; c < nComet; c++) {
+      const u0 = (t * .48 + c / nComet) % 1;
+      for (let s = 11; s >= 1; s--) {
+        const [p1x, p1y] = diemVienRR(x, y, w, z, r, u0 - s * .01);
+        const [p2x, p2y] = diemVienRR(x, y, w, z, r, u0 - (s - 1) * .01);
+        const k = 1 - s / 12;
         G.beginPath(); G.moveTo(p1x, p1y); G.lineTo(p2x, p2y);
-        G.lineCap = 'round'; G.lineWidth = 1.2 + k * 2.8;
-        G.strokeStyle = `rgba(255,244,158,${k * .82})`; G.stroke();
+        G.lineCap = 'round'; G.lineWidth = (1.1 + k * 2.9) * Math.max(.75, sc);
+        G.strokeStyle = c === 1 ? `rgba(255,214,108,${k * .82})` : `rgba(255,250,180,${k * .9})`; G.stroke();
       }
       const [hx, hy] = diemVienRR(x, y, w, z, r, u0);
-      saoRuc(hx, hy, 7.6, .98, t * 2.4);
+      saoRuc(hx, hy, (7.8 + bl * 1.4) * Math.max(.72, sc), .98, t * 2.8 + c, G, 1);
     }
     G.restore();
   }
-  // 5 ngôi sao 4 cánh tia sắc lấp lánh rực rỡ quanh góc và mép trên (né mũi tên khắc hệ ở góc phải trên)
-  const topY = y - Math.min(4.8, padTop - 6);
-  const stars = [
-    [x + 2, y + 1, 9.6, .0],
-    [o.mui ? x + w - 24 : x + w - 1.5, o.mui ? topY : y + 1, 9.2, 1.3],
-    [x + w + Math.min(2.6, padX - 4), y + ih * .54, 7.4, 2.5],
-    [x - Math.min(2.4, padX - 4), y + ih - 2, 7.8, 3.7],
-    [x + w * .38, topY, 8.2, 4.8],
-  ];
-  for (const [sx, sy, sr, ph] of stars) {
-    const nh = em ? .86 : .2 + .8 * Math.pow(Math.max(0, Math.sin(t * 4.6 + ph)), 2);
-    if (nh > .24) saoRuc(sx, sy, sr * nh, nh, em ? .15 : t * .75 + ph);
+  // 4) họa tiết vân mây dân gian ở 4 góc + vương miện hoa sen ngọc đỉnh + ngọc hình thoi trên các cạnh
+  const cCorner = bl > .45 ? '#fff2a6' : '#e03c24';
+  veHoaTietGocUlt(x + 1, y + 1, 1, 1, sc * .92, '#ffd83d', cCorner);
+  if (!o.mui) veHoaTietGocUlt(x + w - 1, y + 1, -1, 1, sc * .92, '#ffd83d', cCorner);
+  veHoaTietGocUlt(x + 1, y + z - 1, 1, -1, sc * .86, '#ffbb28', '#ff6d2e');
+  veHoaTietGocUlt(x + w - 1, y + z - 1, -1, -1, sc * .86, '#ffbb28', '#ff6d2e');
+  // viên ngọc hoa sen trên đỉnh giữa (chỉ vẽ khi có đủ chỗ trên padTop)
+  if (padTop >= 9 && !o.noCrest) {
+    const cx0 = x + w / 2, cy0 = y - 1.5;
+    G.save(); G.translate(cx0, cy0); G.scale(sc * .95, sc * .95);
+    // hai cánh mây ôm hai bên ngọc đỉnh
+    for (const s of [-1, 1]) {
+      G.beginPath(); G.moveTo(s * 2, 1.5); G.quadraticCurveTo(s * 8, -4.5, s * 13, 0); G.quadraticCurveTo(s * 8, 2.5, s * 2, 1.5);
+      G.fillStyle = '#ffcf38'; G.fill(); G.lineWidth = 1.4; G.strokeStyle = '#6e2404'; G.stroke();
+    }
+    // búp ngọc giữa đỉnh
+    G.beginPath(); G.moveTo(0, -8.5); G.quadraticCurveTo(5.2, -2, 3.2, 2.5); G.lineTo(0, 4.2); G.lineTo(-3.2, 2.5); G.quadraticCurveTo(-5.2, -2, 0, -8.5);
+    G.closePath(); G.fillStyle = '#e6361f'; G.fill(); G.lineWidth = 1.5; G.strokeStyle = '#6e2404'; G.stroke();
+    G.beginPath(); G.moveTo(0, -5.2); G.lineTo(1.8, -1); G.lineTo(0, 1.4); G.lineTo(-1.8, -1); G.closePath();
+    G.fillStyle = `rgba(255,252,210,${.7 + .3 * Math.max(pul, bl)})`; G.fill();
+    G.restore();
   }
-  // 6 hạt ánh sáng vàng bay bổng lên quanh mép trên và hai bên
-  if (!em) {
+  // ngọc hình thoi hai bên cạnh (và đáy)
+  if (!o.gon) {
+    veNgocCanh(x, y + ih * .52, sc * .88, '#e6361f', pul);
+    veNgocCanh(x + w, y + ih * .52, sc * .88, '#e6361f', pul);
+    if (z >= 46) veNgocCanh(x + w / 2, y + z, sc * .82, '#ffd83d', bl);
+  }
+  // 5) cụm sao 4 & 8 cánh tia sắc lấp lánh rực rỡ quanh góc và mép trên (né mũi tên khắc hệ ở góc phải trên)
+  const topY = y - Math.min(5.6, Math.max(2.5, padTop - 6.5));
+  const stars = [
+    [x + 2, y + 1, 10.2 * sc, .0, 1],
+    [o.mui ? x + w - 25 : x + w - 1.5, o.mui ? topY : y + 1, 9.6 * sc, 1.2, 1],
+    [x + w + Math.min(3.2, padX - 4), y + ih * .48, 7.6 * sc, 2.3, 0],
+    [x - Math.min(2.8, padX - 4), y + ih - 2, 8.2 * sc, 3.4, 0],
+    [x + w * .32, topY, 8.8 * sc, 4.5, 1],
+    [x + w * .68, topY - 1, 7.2 * sc, 5.4, 0],
+    [x + w + Math.min(2.4, padX - 4.2), y + z - 4, 6.8 * sc, .9, 0],
+    [x - Math.min(2.2, padX - 4.2), y + ih * .28, 6.6 * sc, 2.9, 0],
+  ];
+  for (const [sx, sy, sr, ph, k8] of stars) {
+    const nh = em ? .86 : .18 + .82 * Math.pow(Math.max(0, Math.sin(t * 4.8 + ph)), 2);
+    if (nh > .22) saoRuc(sx, sy, sr * (nh + bl * .12), Math.min(1, nh + bl * .15), em ? .15 : t * .85 + ph, G, k8);
+  }
+  // 6) 10 hạt ánh sáng vàng trắng bay bổng lên quanh mép trên và hai bên
+  if (!em && !o.gon) {
     const sparks = [
-      [x - Math.min(3.0, padX - 2.6), y + ih * .82, .0, 1],
-      [x + w + Math.min(3.0, padX - 2.6), y + ih * .86, .24, 1],
-      [x + w * .18, y + 1, .45, 0],
-      [x + w * .48, y + 1, .68, 0],
-      [x + w * .76, y + 1, .86, 0],
-      [x + w * .32, y + ih * .25, .14, 0],
+      [x - Math.min(3.6, padX - 2.4), y + ih * .82, .0, 1],
+      [x + w + Math.min(3.6, padX - 2.4), y + ih * .86, .2, 1],
+      [x - Math.min(2.4, padX - 3.2), y + ih * .46, .52, 1],
+      [x + w + Math.min(2.4, padX - 3.2), y + ih * .5, .74, 1],
+      [x + w * .15, y + 1, .35, 0],
+      [x + w * .38, y + 1, .58, 0],
+      [x + w * .62, y + 1, .8, 0],
+      [x + w * .84, y + 1, .1, 0],
+      [x + w * .28, y + ih * .28, .42, 0],
+      [x + w * .72, y + ih * .3, .92, 0],
     ];
     G.save();
     G.globalCompositeOperation = 'lighter';
     for (const [ex, ey, ph, side] of sparks) {
-      const p = (t * .85 + ph) % 1, a = Math.sin(p * Math.PI);
-      const rise = side ? 22 : Math.min(13.5, padTop - 2);
-      const py = Math.max(y - padTop + 2, ey - p * rise);
-      const px = ex + Math.sin(p * 6.283 + ph * 9) * 1.8;
-      G.beginPath(); G.arc(px, py, 1.3 + a * 1.4, 0, 7);
-      G.fillStyle = `rgba(255,250,196,${a * .96})`; G.fill();
+      const p = (t * .92 + ph) % 1, a = Math.sin(p * Math.PI);
+      const rise = side ? 24 * sc : Math.min(15.5, padTop - 1.5);
+      const py = Math.max(y - padTop + 1.8, ey - p * rise);
+      const px = ex + Math.sin(p * 6.283 + ph * 9) * 2.1;
+      G.beginPath(); G.arc(px, py, (1.2 + a * 1.55) * Math.max(.75, sc), 0, 7);
+      G.fillStyle = `rgba(255,252,208,${a * .96})`; G.fill();
     }
     G.restore();
   }
@@ -911,7 +1093,7 @@ function theIcon(x, y, z, k, el, i, o = {}) {
   const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], on = !o.cho, nho = chuMin(12), w = o.w || z, r = Math.min(z, w) * .2, th = 19, ih = z - th;
   const E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el];
   const ultFull = !!(d.ult && on && o.noMax && (o.no || 0) >= o.noMax);
-  const padX = Math.min(7.5, Math.max(4.5, (o.gp || 8) - 1)), padTop = o.sel ? 6.2 : 16, padBot = 9;
+  const padX = Math.min(8.5, Math.max(5.5, (o.gp || 8) - .2)), padTop = o.sel ? 8 : 18.5, padBot = 10;
   if (ultFull) {
     veHaoQuangUlt(x, y, w, z, r, !!(o.sel || o.soi), padX, padTop, padBot);
   } else if (o.sel || o.soi) { glowBox(x, y, w, z, o.soi ? '#fff3c4' : GOLD, o.soi ? .95 : 1); rr(x - 3.5, y - 3.5, w + 7, z + 7, r + 3, null, o.soi ? '#fff3c4' : GOLD, 4); }
@@ -921,67 +1103,7 @@ function theIcon(x, y, z, k, el, i, o = {}) {
   const cx = x + w / 2, cy = y + ih / 2;
   G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, z - 4, Math.max(2, r - 2)); G.clip();
   if (ultFull) {
-    const em = calm(), t = em ? .6 : now * .001;
-    // nền vàng hổ phách đậm dần ra viền để các tia hào quang trắng-vàng nổi bật rực rỡ
-    const bg = G.createRadialGradient(cx, cy, 3, cx, cy, Math.hypot(w, ih) * .66);
-    bg.addColorStop(0, '#fffce6');
-    bg.addColorStop(.38, '#ffd448');
-    bg.addColorStop(.76, '#e68c1a');
-    bg.addColorStop(1, E.c);
-    G.fillStyle = bg; G.fillRect(x, y, w, ih + 2);
-    // giữ ánh sắc hệ dịu ở góc để vẫn nhận ra màu hệ
-    G.fillStyle = E.c; G.globalAlpha = .16;
-    for (let j = -1; j < 6; j++) { G.beginPath(); G.moveTo(x + j * w * .28, y); G.lineTo(x + j * w * .28 + w * .14, y); G.lineTo(x + j * w * .28 - w * .34 + w * .14, y + ih); G.lineTo(x + j * w * .28 - w * .34, y + ih); G.fill(); }
-    // hai tầng tia hào quang tương phản cao xoay ngược chiều nhau
-    const rrRay = Math.hypot(w, ih) * .76, a1 = em ? .22 : t * .92, a2 = em ? -.15 : -t * .52;
-    G.save(); G.translate(cx, cy);
-    G.globalAlpha = 1;
-    for (let j = 0; j < 12; j++) {
-      const g0 = a1 + j * Math.PI / 6, dw = j % 2 ? .125 : .085;
-      G.beginPath(); G.moveTo(0, 0); G.arc(0, 0, rrRay, g0 - dw, g0 + dw); G.closePath();
-      G.fillStyle = j % 2 ? 'rgba(255,254,232,.72)' : 'rgba(255,228,108,.36)'; G.fill();
-    }
-    G.globalCompositeOperation = 'lighter';
-    for (let j = 0; j < 6; j++) {
-      const g0 = a2 + j * Math.PI / 3, dw = .065;
-      G.beginPath(); G.moveTo(0, 0); G.arc(0, 0, rrRay, g0 - dw, g0 + dw); G.closePath();
-      G.fillStyle = 'rgba(255,250,210,.34)'; G.fill();
-    }
-    // hai vòng sóng hào quang lan tròn từ tâm
-    if (!em) {
-      for (let q = 0; q < 2; q++) {
-        const rp = (t * .82 + q * .5) % 1, al = (1 - rp) * (1 - rp) * .68;
-        G.beginPath(); G.arc(0, 0, 6 + rp * Math.max(w, ih) * .64, 0, 7);
-        G.lineWidth = 2.6 * (1 - rp) + .7; G.strokeStyle = `rgba(255,252,216,${al})`; G.stroke();
-      }
-    }
-    // lõi sáng êm sau biểu tượng giúp nét chiêu nổi bật tuyệt đối
-    const core = G.createRadialGradient(0, 0, 2, 0, 0, Math.min(w, ih) * .56);
-    core.addColorStop(0, 'rgba(255,255,242,.86)'); core.addColorStop(.55, 'rgba(255,236,132,.34)'); core.addColorStop(1, 'rgba(255,210,70,0)');
-    G.fillStyle = core; G.beginPath(); G.arc(0, 0, Math.min(w, ih) * .56, 0, 7); G.fill();
-    G.restore();
-    G.globalAlpha = 1;
-    // biểu tượng chiêu đập nhịp nhẹ đầy sức sống
-    const iz = Math.min(w - 10, ih - 2), sc = em ? 1 : 1 + .038 * Math.sin(t * 4.8);
-    G.save(); G.translate(cx, cy); G.scale(sc, sc);
-    ico(G, k, -iz / 2, -iz / 2 + 1, iz);
-    G.restore();
-    // vệt sáng lướt chéo óng ánh trên mặt ô chiêu
-    if (em) {
-      G.fillStyle = 'rgba(255,253,225,.26)';
-      G.beginPath(); G.moveTo(x + w * .08, y); G.lineTo(x + w * .34, y); G.lineTo(x + w * .06, y + ih); G.lineTo(x - w * .18, y + ih); G.closePath(); G.fill();
-    } else {
-      const sp = (t * .64) % 1;
-      if (sp < .58) {
-        const sx = x - w * .55 + (sp / .58) * (w * 2.15), bw1 = w * .22, bw2 = w * .07;
-        G.save(); G.globalCompositeOperation = 'lighter';
-        G.fillStyle = 'rgba(255,255,232,.58)';
-        G.beginPath(); G.moveTo(sx, y); G.lineTo(sx + bw1, y); G.lineTo(sx + bw1 - ih * .46, y + ih); G.lineTo(sx - ih * .46, y + ih); G.closePath(); G.fill();
-        G.fillStyle = 'rgba(255,238,140,.42)';
-        G.beginPath(); G.moveTo(sx + bw1 + 4, y); G.lineTo(sx + bw1 + 4 + bw2, y); G.lineTo(sx + bw1 + 4 + bw2 - ih * .46, y + ih); G.lineTo(sx + bw1 + 4 - ih * .46, y + ih); G.closePath(); G.fill();
-        G.restore();
-      }
-    }
+    veNenUlt(x, y, w, ih, k, el, { iz: Math.min(w - 10, ih - 2), icDy: 1 });
   } else {
     G.fillStyle = E.c; G.globalAlpha = .3;
     for (let j = -1; j < 6; j++) { G.beginPath(); G.moveTo(x + j * w * .28, y); G.lineTo(x + j * w * .28 + w * .14, y); G.lineTo(x + j * w * .28 - w * .34 + w * .14, y + z); G.lineTo(x + j * w * .28 - w * .34, y + z); G.fill(); }
@@ -1021,7 +1143,7 @@ function theIcon(x, y, z, k, el, i, o = {}) {
   if (tw_(ten, nho, 'x') > w - 8) { while (ten.length > 3 && tw_(ten + '…', nho, 'x') > w - 8) ten = ten.slice(0, -1).trimEnd(); ten += '…'; }
   tx(ten, x + w / 2, y + ih + th / 2, nho, ultFull ? '#fff8cc' : d.ult && on ? '#ffe9a3' : on ? '#fff' : '#d2d8da', ultFull ? { al: 'center', out: '#4a100c', ow: 2.5 } : { al: 'center' });
   G.restore();
-  if (ultFull) veVienUlt(x, y, w, z, ih, r, { mui: o.mui, padX, padTop });
+  if (ultFull) veVienUlt(x, y, w, z, ih, r, { mui: o.mui, padX, padTop, noCrest: !!o.sel });
   else rr(x, y, w, z, r, null, d.ult ? (on ? GOLD : '#b89444') : INK, d.ult ? (on ? 3.8 : 2.8) : 2.5);
   if (!on) {
     if (o.so) { tx(o.so, cx, cy + 1, Math.max(nho + 4, ih * .52), '#fff', { f: 'd', al: 'center', out: INK, ow: 5 }); }
@@ -1079,7 +1201,7 @@ const theCao = (ks, w, a = 56, b = 84) => { let h = a; while (h < b && ks.some(k
 function theKN(x, y, w, h, k, el, i, o = {}) {
   const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], E = d.n ? { c: '#7b6a5c', d: '#4d4038' } : EL[el], on = !o.cho, { z, fs, lh, th, ds } = xepThe(k, w, h, o.dang), nho = chuMin(12);
   const ultFull = !!(d.ult && on && o.noMax && (o.no || 0) >= o.noMax);
-  if (ultFull) veHaoQuangUlt(x, y, w, h, 12, !!o.sel, 6, 7, 6);
+  if (ultFull) veHaoQuangUlt(x, y, w, h, 12, !!o.sel, 8, 10, 8, { gon: 1 });
   else if (o.sel) { glowBox(x, y, w, h, GOLD); rr(x - 3, y - 3, w + 6, h + 6, 15, null, GOLD, 4); }
   rr(x + 2, y + 4, w, h, 12, 'rgba(12,20,24,.4)'); rr(x, y, w, h, 12, on ? PAPER : '#b9b2a2', d.ult && on ? GOLD : INK, d.ult && on ? 4 : 3);
   if (d.ult && o.noMax) {
@@ -1093,14 +1215,7 @@ function theKN(x, y, w, h, k, el, i, o = {}) {
   }
   const tx0 = x + 8, ty0 = y + th + (h - th - 6 - z) / 2, X = tx0 + z + 7, y1 = y + th + (h - th - 5 - ds.length * lh) / 2;
   tx(d.ten, x + 10, y + th / 2 + 2, 14.5, on ? E.d : '#4a4540', { max: w - (o.mui ? 38 : 18) }); oKN(tx0, ty0, z, k, el, { toi: !on });
-  if (ultFull) {
-    const em = calm(), t = em ? .6 : now * .001;
-    rr(x, y, w, h, 12, null, '#ffd84a', 3.4);
-    for (const [sx, sy, ph] of [[x + 3, y + 2, 0], [x + w - 4, y + 3, 1.8], [x + w - 5, y + h - 3, 3.4]]) {
-      const nh = em ? .85 : .25 + .75 * Math.pow(Math.max(0, Math.sin(t * 4.4 + ph)), 2);
-      if (nh > .25) { sao4(sx, sy, 5.8 * nh, '#ffd642', nh, t + ph); sao4(sx, sy, 3.5 * nh, '#ffffff', nh, t + ph); }
-    }
-  }
+  if (ultFull) veVienUlt(x, y, w, h, h, 12, { padX: 8, padTop: 10, gon: 1, noCrest: 1 });
   ds.forEach((t, j) => bh(t, X, y1 + lh * (j + .5), fs, INK, { max: x + w - 6 - X })); if (on) return;
   // chưa dùng được: còn mấy lượt, mở ở cấp mấy, hay còn thiếu nộ
   const cx = tx0 + z / 2, cy = ty0 + z / 2, s = Math.max(nho, z * .42); rr(tx0, ty0, z, z, z * .2, 'rgba(20,18,24,.62)');

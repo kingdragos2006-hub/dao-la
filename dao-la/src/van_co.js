@@ -8,16 +8,16 @@ Object.assign(VAN, {
   dungneu: 'Bổ cây nêu ngày Tết xuống một địch, gây sát thương {suc}. Tiếng khánh có {gay.te} khả năng làm địch Tê {luot.te} (mất lượt tới), sau đó miễn Tê và Ngủ gật {fx.te}.',
   // Bé Chưng, Cụ Chưng, Anh Tét
   lanvuong: 'Lăn cả thân bánh vuông húc vào một địch, gây sát thương {suc}. Sau cú húc tự gói thêm lớp khiên bằng {khien} máu tối đa đỡ đòn.',
-  buoclat: 'Quăng sợi lạt thít chặt một con địch với sát thương {suc}. Kẻ trúng đòn có {gay.te} khả năng bị Tê {luot.te} (mất lượt tới), rồi miễn Tê và Ngủ gật {fx.te}.',
+  buoclat: 'Quăng sợi lạt thít chặt một địch với sát thương {suc}. Kẻ trúng đòn có {gay.te} khả năng bị Tê {luot.te} (mất lượt tới), rồi miễn Tê và Ngủ gật {fx.te}.',
   goila: 'Gói gọn một đồng đội (hoặc chính mình) trong lớp lá, gỡ sạch mọi hiệu ứng xấu. Con đó còn nhận lớp khiên bằng {khien} máu tối đa.',
-  mobanh: 'Cởi lạt chia bánh cho cả đội, mỗi con hồi {hoi} máu tối đa. Cả đội còn nhận Hăng {luot.hang}, mọi đòn đánh ra đau thêm {fx.hang}.',
+  mobanh: 'Cởi lạt chia bánh cho cả đội, mỗi đồng đội hồi {hoi} máu tối đa. Cả đội còn nhận Hăng {luot.hang}, mọi đòn đánh ra đau thêm {fx.hang}.',
   catkhoanh: 'Cắt bánh ném liên tiếp {lan} khoanh dẻo vào một địch, mỗi khoanh gây sát thương {suc}. Mỗi khoanh có {gay.nghen} khả năng gây Nghẹn {luot.nghen}, khoá kỹ năng hai và ba.',
   // Bắp Chuối, Buồng Chuối, Kem Chuối
-  nemvo: 'Ném vỏ chuối thẳng vào một con địch, gây {suc} sát thương. Địch có {gay.cham} tỉ lệ trượt chân bị Chậm {luot.cham}, Tốc giảm mất {fx.cham}.',
+  nemvo: 'Ném vỏ chuối thẳng vào một địch, gây {suc} sát thương. Đối phương có {gay.cham} tỉ lệ trượt chân bị Chậm {luot.cham}, Tốc giảm mất {fx.cham}.',
   votron: 'Rải vỏ chuối dưới chân làm một địch ngã nhào, gây sát thương {suc}. Con đó có {gay.cham} khả năng dính Chậm {luot.cham}, giảm {fx.cham} Tốc.',
-  quatla: 'Quật ngang tàu lá chuối dài quét qua cả ba địch. Cả ba con đều trúng đòn, mỗi con chịu sát thương {suc}.',
-  rungbuong: 'Rung rơi {lan} quả chuối trúng địch ngẫu nhiên (có thể trùng một con), mỗi quả gây sát thương {suc}. Nó hút lại {hut} số máu địch mất để tự hồi cho mình.',
-  tebuot: 'Phả hơi lạnh nước cốt dừa lên cả ba con địch, gây {suc} mỗi con. Từng địch có {gay.cham} khả năng bị Chậm {luot.cham}, giảm {fx.cham} Tốc.',
+  quatla: 'Quật ngang tàu lá chuối dài quét qua cả ba đối phương. Cả phe địch đều trúng đòn, từng mục tiêu chịu sát thương {suc}.',
+  rungbuong: 'Rung rơi {lan} quả chuối trúng địch ngẫu nhiên (có thể trùng mục tiêu), mỗi quả gây sát thương {suc}. Bản thân hút lại {hut} số máu địch mất để tự hồi.',
+  tebuot: 'Phả hơi lạnh nước cốt dừa lên cả ba địch, toàn phe địch hứng {suc}. Từng địch có {gay.cham} khả năng bị Chậm {luot.cham}, giảm {fx.cham} Tốc.',
   // Trầu Têm, Trầu Phượng, Cụ Trầu
   quetvoi: 'Quệt vệt vôi cay lên một địch, gây sát thương {suc}. Đồng thời hút {hut} lượng máu địch vừa mất để hồi cho bản thân.',
   caymoi: 'Dúi miếng trầu cay vào một địch, gây sát thương {suc}. Bản thân hút lại {hut} số máu địch vừa mất để hồi sức.',
@@ -27,17 +27,17 @@ Object.assign(VAN, {
   // Cây Rơm
   rutrom: 'Rút nắm rơm phang tung bụi vào một địch, gây sát thương {suc}. Bụi rơm có {gay.cay} khả năng gây Cay mắt {luot.cay}, làm địch đánh yếu đi {fx.cay}.',
   ramrom: 'Chà cả ôm rơm rặm lên một địch, gây sát thương {suc}. Ngứa rát có {gay.cay} khả năng làm địch Cay mắt {luot.cay}, giảm {fx.cay} sát thương gây ra.',
-  trumrom: 'Trùm lớp rơm dày làm khiên bằng {khien} máu tối đa và nhận {noM} nộ. Nó còn Chắn đòn {luot.gong}, buộc đòn đơn mục tiêu của địch phải đánh vào mình.',
-  ngarom: 'Đổ ụp cả cây rơm vùi lên ba con địch, gây {suc} mỗi con. Mỗi địch có {gay.ngu} khả năng Ngủ gật {luot.ngu} và mất lượt, nhưng bị đánh trúng sẽ tỉnh ngay.',
+  trumrom: 'Trùm lớp rơm dày làm khiên bằng {khien} máu tối đa và nhận {noM} nộ. Bản thân còn Chắn đòn {luot.gong}, buộc đòn đơn mục tiêu của địch phải đánh vào mình.',
+  ngarom: 'Đổ ụp cả cây rơm vùi lên cả ba đối phương, gây {suc} mỗi mục tiêu. Mỗi địch có {gay.ngu} khả năng Ngủ gật {luot.ngu} và mất lượt, nhưng bị đánh trúng sẽ tỉnh ngay.',
 });
 Object.assign(VAN_NET, {
   mang: 'Tre măng gặp mưa lớn nhanh như thổi. Từ lượt thứ 2 của mình, đầu mỗi lượt Phép tăng thêm 6%, cộng dồn tối đa 5 lần.',
   mang2: 'Địch càng dính nhiều bất lợi càng dễ bị phạt nặng. Mỗi hiệu ứng xấu trên mục tiêu làm sát thương Cây Nêu đánh vào nó tăng thêm 16%.',
-  chung: 'Gói nhiều lớp lá bánh mới chắc tay. Mọi lớp khiên nó nhận được (tự tạo hay đồng đội cho) đều dày thêm 60%.',
+  chung: 'Gói nhiều lớp lá bánh mới chắc tay. Mọi lớp khiên bản thân nhận được (tự tạo hay đồng đội cho) đều dày thêm 60%.',
   chung2: 'Tròn mình đang đà lăn thì khó dừng. Mỗi khi tự tay hạ gục một địch, Anh Tét được đi thêm ngay một lượt, lượt thêm đó không cho thêm nữa.',
   chuoi: 'Chặt hôm trước, hôm sau gốc lại nhú. Lần đầu bị hạ gục trong trận, nó đứng dậy ngay với 20% máu tối đa và xoá sạch mọi hiệu ứng.',
   chuoi2: 'Hơi kem lạnh toả ra mỗi cú chạm. Mỗi nhát đánh trúng có 45% khả năng làm địch bị Chậm 2 lượt, giảm 35% Tốc.',
-  trau: 'Miếng trầu mở đầu cho mọi chuyện êm đẹp. Đồng đội nào được nó hồi máu hoặc bọc khiên sẽ được gỡ sạch hiệu ứng xấu.',
+  trau: 'Miếng trầu mở đầu cho mọi chuyện êm đẹp. Đồng đội nào được bản thân hồi máu hoặc bọc khiên sẽ được gỡ sạch hiệu ứng xấu.',
   trau2: 'Hơi trầu nồng cay phả theo từng đòn. Mỗi nhát đánh trúng có 35% khả năng làm địch Cay mắt 2 lượt, giảm 25% sát thương đánh ra.',
   rom: 'Rơm được phơi nắng càng lâu càng giòn. Từ lượt thứ 4 của mình tới hết trận, mọi đòn Cây Rơm đánh ra đều tăng 25% sát thương.',
 });

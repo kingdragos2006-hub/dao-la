@@ -85,11 +85,11 @@ const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich
 
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {
-  b_mo:    { ten: 'Mõ Cá Gỗ', ap: 'minh', nap: 'kn', du: 7, cach: 'Mỗi lần một con đội mình dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
-  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 10, cach: 'Mỗi lần một con đội mình bị địch đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
-  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', ap: 'dich', nap: 'khac', du: 5, cach: 'Mỗi lần một con đội mình đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
+  b_mo:    { ten: 'Mõ Cá Gỗ', ap: 'minh', nap: 'kn', du: 7, cach: 'Mỗi lần một đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
+  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 10, cach: 'Mỗi lần một đồng đội bị đối phương đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
+  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', ap: 'dich', nap: 'khac', du: 5, cach: 'Mỗi lần một đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
   b_khanh: { ten: 'Khánh Đá', ap: 'minh', nap: 'luot', du: 3, cach: 'Vào trận và cứ sau 6 lượt đi của cả trận, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
-  b_kieu:  { ten: 'Kiệu Rước Làng', ap: 'minh', nap: 'guc', du: 2, cach: 'Mỗi khi có 1 con bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
+  b_kieu:  { ten: 'Kiệu Rước Làng', ap: 'minh', nap: 'guc', du: 2, cach: 'Mỗi khi có 1 thú bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
 };
 const B_IDS = Object.keys(BAU);
 // chữ mô tả sinh thẳng từ số liệu nên không lệch với luật được
@@ -103,7 +103,7 @@ const FX_NGAN = {
   doc: 'cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp',
 };
 function moHT(d) {
-  const ai = { a: 'Một con đội mình', A: 'Cả đội mình', e: 'Một con phe địch', E: 'Cả phe địch', g: 'Một con đội mình đã gục' }[d.to], l = [];
+  const ai = { a: 'Một đồng đội', A: 'Cả đội mình', e: 'Một đối phương', E: 'Cả phe địch', g: 'Một đồng đội đã gục' }[d.to], l = [];
   if (d.sach) l.push('được gỡ hết hiệu ứng xấu'); if (d.hoi) l.push('hồi ' + d.hoi + '% máu tối đa'); if (d.khien) l.push('nhận khiên ' + d.khien + '% máu tối đa'); if (d.no) l.push('nhận +' + d.no + ' nộ'); if (d.mat) l.push('mất ' + d.mat + '% máu tối đa');
   for (const [f, n] of d.cho || []) l.push('nhận ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f] + ')' : ''));
   for (const [f, n] of d.gay || []) l.push('bị ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f] + ')' : ''));
@@ -113,42 +113,42 @@ function moHT(d) {
 
 // ===== Luật ải: mỗi ải ngày, đêm và Cây Đa đều có một mặt tốt, một mặt xấu, cả hai bên cùng chịu =====
 const LUAT_AI = [
-  { ten: 'Cỏ đẫm sương', ic: 'co', icT: 'hoi', icX: 'he_lua', hoiV: 3, elM: { lua: -15 }, tot: 'Đầu lượt của mình, mỗi con ở cả hai bên hồi 3% máu tối đa', xau: 'Cả hai bên: đòn hệ Lửa giảm 15% sát thương' },
+  { ten: 'Cỏ đẫm sương', ic: 'co', icT: 'hoi', icX: 'he_lua', hoiV: 3, elM: { lua: -15 }, tot: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên hồi 3% máu tối đa', xau: 'Cả hai bên: đòn hệ Lửa giảm 15% sát thương' },
   { ten: 'Nắng hanh', ic: 'lua', icT: 'he_lua', icX: 'hoi', elM: { lua: 20 }, hoi: 0.75, tot: 'Cả hai bên: đòn hệ Lửa tăng 20% sát thương', xau: 'Cả hai bên: mọi hiệu ứng hồi máu giảm 25%' },
   { ten: 'Gió lùa cổng', ic: 'gio', icT: 'he_gio', icX: 'khien', elM: { gio: 20 }, khien: 0.75, tot: 'Cả hai bên: đòn hệ Gió tăng 20% sát thương', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên giảm 25%' },
-  { ten: 'Nước dâng', ic: 'nuoc', icT: 'hoi', icX: 'he_dien', hoi: 1.2, elM: { dien: 30 }, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng 20%', xau: 'Cả hai bên: mọi con chịu thêm 30% sát thương từ đòn hệ Điện' },
-  { ten: 'Bùn níu chân', ic: 'requan', icT: 'giap', icX: 'f_cham', giap: 15, lunU: 1, tot: 'Cả hai bên: Giáp của mọi con tăng 15%', xau: 'Cả hai bên: dùng chiêu cuối xong sẽ tự bị Chậm 1 lượt (giảm 35% Tốc)' },
-  { ten: 'Hương sen', ic: 'no', icT: 'no', icX: 'khang', nang: 8, khang: -15, tot: 'Đầu lượt của mình, mỗi con ở cả hai bên nhận thêm 8 nộ', xau: 'Cả hai bên: Kháng của mọi con giảm 15%' },
+  { ten: 'Nước dâng', ic: 'nuoc', icT: 'hoi', icX: 'he_dien', hoi: 1.2, elM: { dien: 30 }, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng 20%', xau: 'Cả hai bên: mọi thú chịu thêm 30% sát thương từ đòn hệ Điện' },
+  { ten: 'Bùn níu chân', ic: 'requan', icT: 'giap', icX: 'f_cham', giap: 15, lunU: 1, tot: 'Cả hai bên: Giáp của mọi thú tăng 15%', xau: 'Cả hai bên: dùng chiêu cuối xong sẽ tự bị Chậm 1 lượt (giảm 35% Tốc)' },
+  { ten: 'Hương sen', ic: 'no', icT: 'no', icX: 'khang', nang: 8, khang: -15, tot: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên nhận thêm 8 nộ', xau: 'Cả hai bên: Kháng của mọi thú giảm 15%' },
   { ten: 'Trống hội', ic: 'net', icT: 'sat', icX: 'kn_', nau: 1.25, o23: 0.9, tot: 'Cả hai bên: kỹ năng mở đầu (ô 1) tăng 25% sát thương', xau: 'Cả hai bên: kỹ năng ô 2 và ô 3 giảm 10% sát thương' },
-  { ten: 'Gió giật', ic: 'gio', icT: 'chi', icX: 'khien', chi: 10, khien: 0.7, tot: 'Cả hai bên: tỉ lệ chí mạng của mọi con tăng 10%', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên giảm 30%' },
-  { ten: 'Đá lở', ic: 'dat', icT: 'he_dat', icX: 'mau', elM: { dat: 20 }, cuoiMat: 6, tot: 'Cả hai bên: đòn hệ Đất tăng 20% sát thương', xau: 'Cứ sau 6 lượt đi của cả trận, con nhiều máu nhất mỗi bên mất 6% máu tối đa (không thể bị hạ gục bởi luật này)' },
-  { ten: 'Tàn lửa', ic: 'lua', icT: 'cong', icX: 'f_bong', cong: 10, chay: 2, tot: 'Cả hai bên: Công và Phép của mọi con tăng 10%', xau: 'Cứ 2 lượt của mình, con nào không thuộc hệ Lửa hoặc Nước ở cả hai bên bị Bỏng 1 lượt (cuối lượt mất 6% máu tối đa)' },
+  { ten: 'Gió giật', ic: 'gio', icT: 'chi', icX: 'khien', chi: 10, khien: 0.7, tot: 'Cả hai bên: tỉ lệ chí mạng của mọi thú tăng 10%', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên giảm 30%' },
+  { ten: 'Đá lở', ic: 'dat', icT: 'he_dat', icX: 'mau', elM: { dat: 20 }, cuoiMat: 6, tot: 'Cả hai bên: đòn hệ Đất tăng 20% sát thương', xau: 'Cứ sau 6 lượt đi của cả trận, thú nhiều máu nhất mỗi bên mất 6% máu tối đa (không thể bị hạ gục bởi luật này)' },
+  { ten: 'Tàn lửa', ic: 'lua', icT: 'cong', icX: 'f_bong', cong: 10, chay: 2, tot: 'Cả hai bên: Công và Phép của mọi thú tăng 10%', xau: 'Cứ 2 lượt của bản thân, mọi thú không thuộc hệ Lửa hoặc Nước ở cả hai bên bị Bỏng 1 lượt (cuối lượt mất 6% máu tối đa)' },
   { ten: 'Mây quẩn', ic: 'la', icT: 'luot', icX: 'luot', fxTot: 1, fxXau: 1, tot: 'Cả hai bên: mọi hiệu ứng tốt kéo dài thêm 1 lượt', xau: 'Cả hai bên: mọi hiệu ứng xấu cũng kéo dài thêm 1 lượt' },
-  { ten: 'Sấm khan', ic: 'dien', icT: 'he_dien', icX: 'no', elM: { dien: 20 }, setNo: 20, tot: 'Cả hai bên: đòn hệ Điện tăng 20% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, sét đánh con nhiều nộ nhất mỗi bên làm mất 20 nộ' },
+  { ten: 'Sấm khan', ic: 'dien', icT: 'he_dien', icX: 'no', elM: { dien: 20 }, setNo: 20, tot: 'Cả hai bên: đòn hệ Điện tăng 20% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, sét đánh thú nhiều nộ nhất mỗi bên làm mất 20 nộ' },
 ];
 const TOT_DEM = [
   { ten: 'Hụt hơi', icT: 'kn_', icX: 'no', o23: 1.15, tot: 'Cả hai bên: kỹ năng ô 2 và ô 3 tăng 15% sát thương', xau: 'Cả hai bên: mọi lượng nộ nhận được trong trận bị giảm một nửa' },
   { ten: 'Đất khát', icT: 'khien', icX: 'hoi', khien: 1.4, tot: 'Cả hai bên: mọi hiệu ứng tạo khiên tăng 40%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu đều không có tác dụng' },
-  { ten: 'Cổng khoá', ap: 'loc', apT: 'Mặt tốt cho cả hai bên, mặt xấu chỉ phe địch được Chắn đòn', icT: 'dich3', icX: 'f_gong', nhieu: 1.25, tot: 'Cả hai bên: đòn trúng nhiều mục tiêu tăng 25% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, một con phe địch luân phiên nhận Chắn đòn (hút mọi đòn đơn mục tiêu về mình)' },
-  { ten: 'Nước dâng', icT: 'hoi', icX: 'f_uot', hoi: 1.25, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng 25%', xau: 'Đầu lượt của mình, mỗi con ở cả hai bên bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện)' },
-  { ten: 'Lún chân', icT: 'giap', icX: 'f_cham', giap: 15, tot: 'Cả hai bên: Giáp của mọi con tăng 15%', xau: 'Cả hai bên: dùng kỹ năng ô 2, ô 3 hoặc chiêu cuối xong sẽ tự bị Chậm 2 lượt (giảm 35% Tốc)' },
+  { ten: 'Cổng khoá', ap: 'loc', apT: 'Mặt tốt cho cả hai bên, mặt xấu chỉ phe địch được Chắn đòn', icT: 'dich3', icX: 'f_gong', nhieu: 1.25, tot: 'Cả hai bên: đòn trúng nhiều mục tiêu tăng 25% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, một đối phương luân phiên nhận Chắn đòn (hút mọi đòn đơn mục tiêu về bản thân)' },
+  { ten: 'Nước dâng', icT: 'hoi', icX: 'f_uot', hoi: 1.25, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng 25%', xau: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện)' },
+  { ten: 'Lún chân', icT: 'giap', icX: 'f_cham', giap: 15, tot: 'Cả hai bên: Giáp của mọi thú tăng 15%', xau: 'Cả hai bên: dùng kỹ năng ô 2, ô 3 hoặc chiêu cuối xong sẽ tự bị Chậm 2 lượt (giảm 35% Tốc)' },
   { ten: 'Trăng tròn', icT: 'phep', icX: 'cong', tot: 'Cả hai bên: kỹ năng dùng Phép tăng 35% sát thương', xau: 'Cả hai bên: kỹ năng dùng Công giảm 35% sát thương' },
-  { ten: 'Đêm hội', icT: 'no', icX: 'sat', nang: 10, tot: 'Đầu lượt của mình, mỗi con ở cả hai bên nhận thêm 10 nộ', xau: 'Cả hai bên: kỹ năng mở đầu (ô 1) chỉ còn 35% sát thương bình thường' },
-  { ten: 'Gió ngược', icT: 'chi', icX: 'toc', chi: 10, tot: 'Cả hai bên: tỉ lệ chí mạng của mọi con tăng 10%', xau: 'Cả hai bên: thứ tự đi bị đảo ngược, con có Tốc thấp hơn sẽ đi trước và đi nhiều lượt hơn' },
+  { ten: 'Đêm hội', icT: 'no', icX: 'sat', nang: 10, tot: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên nhận thêm 10 nộ', xau: 'Cả hai bên: kỹ năng mở đầu (ô 1) chỉ còn 35% sát thương bình thường' },
+  { ten: 'Gió ngược', icT: 'chi', icX: 'toc', chi: 10, tot: 'Cả hai bên: tỉ lệ chí mạng của mọi thú tăng 10%', xau: 'Cả hai bên: thứ tự đi bị đảo ngược, thú có Tốc thấp hơn sẽ đi trước và đi nhiều lượt hơn' },
   { ten: 'Trăng khuyết', icT: 'cong', icX: 'phep', tot: 'Cả hai bên: kỹ năng dùng Công tăng 35% sát thương', xau: 'Cả hai bên: kỹ năng dùng Phép giảm 35% sát thương' },
-  { ten: 'Cháy rừng', ap: 'ca2', icT: 'cong', icX: 'f_bong', cong: 10, tot: 'Cả hai bên: Công và Phép của mọi con tăng 10%', xau: 'Đầu mỗi lượt của mình, con nào không thuộc hệ Lửa hoặc Nước ở cả hai bên bị Bỏng 1 lượt (cuối lượt mất 6% máu tối đa)' },
+  { ten: 'Cháy rừng', ap: 'ca2', icT: 'cong', icX: 'f_bong', cong: 10, tot: 'Cả hai bên: Công và Phép của mọi thú tăng 10%', xau: 'Đầu mỗi lượt của bản thân, mọi thú không thuộc hệ Lửa hoặc Nước ở cả hai bên bị Bỏng 1 lượt (cuối lượt mất 6% máu tối đa)' },
   { ten: 'Mây dày', icT: 'luot', icX: 'khoa', fxTot: 1, tot: 'Cả hai bên: mọi hiệu ứng tốt kéo dài thêm 1 lượt', xau: 'Cả hai bên: kỹ năng ô 2 và ô 3 phải chờ hồi lâu hơn bình thường 2 lượt' },
-  { ten: 'Sét tìm người', icT: 'he_dien', icX: 'set', elM: { dien: 20 }, tot: 'Cả hai bên: đòn hệ Điện tăng 20% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, sét giáng xuống con nhiều máu nhất mỗi bên làm mất 14% máu tối đa (không thể bị hạ gục bởi luật này)' },
+  { ten: 'Sét tìm người', icT: 'he_dien', icX: 'set', elM: { dien: 20 }, tot: 'Cả hai bên: đòn hệ Điện tăng 20% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, sét giáng xuống thú nhiều máu nhất mỗi bên làm mất 14% máu tối đa (không thể bị hạ gục bởi luật này)' },
 ];
 const THEM_DA = [
   { ten: 'Trời hanh', icT: 'he_lua', icX: 'hoi', hoi: 0.75, tot: 'Cả hai bên: mọi đòn hệ Lửa tăng 25% sát thương', xau: 'Cả hai bên: mọi hiệu ứng hồi máu giảm 25%' },
   { ten: 'Mưa ngâu', icT: 'he_nuoc', icX: 'he_lua', elM: { lua: -25 }, tot: 'Cả hai bên: mọi đòn hệ Nước tăng 25% sát thương', xau: 'Cả hai bên: đòn hệ Lửa giảm 25% sát thương' },
-  { ten: 'Nắng to', icT: 'no', icX: 'mau', matV: 3, tot: 'Đầu lượt của mình, mỗi con ở cả hai bên nhận thêm 10 nộ', xau: 'Đầu lượt của mình, mỗi con ở cả hai bên mất 3% máu tối đa (không thể bị hạ gục bởi luật này)' },
+  { ten: 'Nắng to', icT: 'no', icX: 'mau', matV: 3, tot: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên nhận thêm 10 nộ', xau: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên mất 3% máu tối đa (không thể bị hạ gục bởi luật này)' },
   { ten: 'Gió lùa', icT: 'he_gio', icX: 'khien', khien: 0.7, tot: 'Cả hai bên: mọi đòn hệ Gió tăng 25% sát thương', xau: 'Cả hai bên: mọi hiệu ứng tạo khiên giảm 30%' },
   { ten: 'Đất nứt', icT: 'he_dat', icX: 'f_cham', lunU: 1, tot: 'Cả hai bên: mọi đòn hệ Đất tăng 25% sát thương', xau: 'Cả hai bên: dùng chiêu cuối xong sẽ tự bị Chậm 1 lượt (giảm 35% Tốc)' },
   { ten: 'Trời nồm', icT: 'khien', icX: 'hoi', khien: 1.3, tot: 'Cả hai bên: mọi hiệu ứng tạo khiên tăng 30%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu chỉ còn một nửa' },
-  { ten: 'Sấm rền', icT: 'he_dien', icX: 'no', setNo: 15, tot: 'Cả hai bên: mọi đòn hệ Điện tăng 25% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, con nhiều nộ nhất mỗi bên mất 15 nộ' },
-  { ten: 'Cây ra lá', icT: 'he_co', icX: 'khang', khang: -10, tot: 'Cả hai bên: mọi đòn hệ Cỏ tăng 25% sát thương', xau: 'Cả hai bên: Kháng của mọi con giảm 10%' },
+  { ten: 'Sấm rền', icT: 'he_dien', icX: 'no', setNo: 15, tot: 'Cả hai bên: mọi đòn hệ Điện tăng 25% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, thú nhiều nộ nhất mỗi bên mất 15 nộ' },
+  { ten: 'Cây ra lá', icT: 'he_co', icX: 'khang', khang: -10, tot: 'Cả hai bên: mọi đòn hệ Cỏ tăng 25% sát thương', xau: 'Cả hai bên: Kháng của mọi thú giảm 10%' },
 ];
 LUAT_AI.forEach((l, i) => { Object.assign(STAGES[i], { luat: Object.assign({ mo: l.tot + '. ' + l.xau }, l) }); });
 TOT_DEM.forEach((l, i) => { const cu = DEM[i].luat.ten; Object.assign(DEM[i].luat, l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });

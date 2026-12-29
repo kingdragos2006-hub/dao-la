@@ -263,7 +263,7 @@ class Fight {
     rr(x, y, w, h, 14, PAPER, d.ult ? GOLD : INK, d.ult ? 3.5 : 3);
     G.fillStyle = PAPER; G.beginPath(); G.moveTo(mx - 9, y + h - 3); G.lineTo(mx, y + h + 7); G.lineTo(mx + 9, y + h - 3); G.closePath(); G.fill();
     let q = y + 9;
-    oKN(x + 11, q, 28, k, u.el);
+    oKN(x + 11, q, 28, k, u.el, { ultFx: 0 });
     const uw = d.ult ? tw_('Chiêu cuối', zL, 'x') + 14 : 0;
     tx(d.ten, x + 46, q + 14, 16.5, RED, { f: 'd', max: iw - 38 - (uw ? uw + 6 : 0) });
     if (d.ult) { rr(x + w - 12 - uw, q + 4, uw, hL, hL / 2, GOLD, INK, 1.8); tx('Chiêu cuối', x + w - 12 - uw / 2, q + 4 + hL / 2, zL, INK, { al: 'center' }); }
@@ -435,7 +435,7 @@ function openUnit(f, u, the = 0) {
     let r = y + 47; bh('{net}' + nt.ten, X2 - 2, y + 26, 15.5, RED, { max: W2 - 150, cau: 'Bị động: tự chạy, không phải bấm' }); r += veHopNet(s3, X2, r, W2 - 6, y + h - 12 - r - 6 - (cua ? 41 : 6) - theCao(u.kn, (W2 - 8) / 2) * 2, u.id, u.evo, u.side) + 6;
     if (cua) {
       const l = BTRO.nguon(b, u), suu = b.ht.suu; hangTab(X2, r, [{ id: 'ut0', k: 'kn_', ten: 'Kỹ năng', on: !the, fn: () => { the = 0; } }, { id: 'ut1', k: 'duyen', ten: 'Duyên & Sưu tập', so: l.length + (suu && suu.n ? 1 : 0), on: !!the, fn: () => { the = 1; } }], { h: 32, max: W2 }); r += 41;
-      if (the) { const vh = y + h - 12 - r; scrollBox(s2, X2, r, W2, vh, s2.full || vh, () => { let q = r + 1; if (suu && suu.n) { rr(X2, q, W2 - 8, 38, 10, '#dcebc4', '#57a84c', 1.8); bh('{suu}' + suu.n + '/' + SP_IDS.length + '  ' + bhSuu(suu), X2 + 9, q + 19, 14.5, '#23563f', { max: W2 - 26, cau: 'Sưu tập cộng thẳng cho cả đàn (ban đêm giữ nguyên): ' + moSuu(suu) }); q += 44; } if (f.ht.hs !== 1 && l.length) { bh('{dem}{duyen}50%', X2, q + 10, 14, '#7a4a08', { cau: 'Ban đêm duyên còn một nửa, sưu tập giữ nguyên' }); q += 24; } if (l.length) q += BTRO.ve(l, X2, q, W2 - 8); else q += para('Có đủ hai con của một duyên là cả hai được cộng, con kia ngồi nhà cũng tính.', X2, q, W2 - 8, 13, '#4b3a3c'); s2.full = q - r + 2; }); BTRO.thanh(s2); return; }
+      if (the) { const vh = y + h - 12 - r; scrollBox(s2, X2, r, W2, vh, s2.full || vh, () => { let q = r + 1; if (suu && suu.n) { rr(X2, q, W2 - 8, 38, 10, '#dcebc4', '#57a84c', 1.8); bh('{suu}' + suu.n + '/' + SP_IDS.length + '  ' + bhSuu(suu), X2 + 9, q + 19, 14.5, '#23563f', { max: W2 - 26, cau: 'Sưu tập cộng thẳng cho cả đàn (ban đêm giữ nguyên): ' + moSuu(suu) }); q += 44; } if (f.ht.hs !== 1 && l.length) { bh('{dem}{duyen}50%', X2, q + 10, 14, '#7a4a08', { cau: 'Ban đêm duyên còn một nửa, sưu tập giữ nguyên' }); q += 24; } if (l.length) q += BTRO.ve(l, X2, q, W2 - 8); else q += para('Có đủ cặp hai thú của một duyên là cả hai được cộng, đồng đội ngồi nhà cũng tính.', X2, q, W2 - 8, 13, '#4b3a3c'); s2.full = q - r + 2; }); BTRO.thanh(s2); return; }
     }
     const kh = clamp((y + h - 12 - r - 8) / 2, 56, 92), kw = (W2 - 8) / 2;
     u.kn.forEach((k, i) => { const X = X2 + (i % 2) * (kw + 8), Y = r + (i / 2 | 0) * (kh + 8), mo = KN_MO[i] > u.lv; theKN(X, Y, kw, kh, k, u.el, i, { cho: b.vi(u, i), so: !mo && i < 3 ? u.cd[i] : 0, khoa: mo ? KN_MO[i] : 0, no: u.no, noMax: i === 3 ? b.canNo(u) : 0, dang: u.dang }); zone('uk' + i, X, Y, kw, kh, () => moKN(k, u.el, i, u)); });
@@ -460,7 +460,7 @@ function hoSo(id, evo = 0) {
         lines(vaiS, w1, chuMin(12.2), 'x').slice(0, 2).forEach((t, i) => tx(t, X1, q + 58 + i * 15, chuMin(12.2), '#2d6b4f', { max: w1 }));
         let r = q + kh + 16; ico(G, 'net', X + 10, r, 18); tx('Bị động: ' + nt.ten, X + 32, r + 9, 14, RED, { max: w - 20 }); r += 20; r += veNhanAp(X + 12, r, w, nt, 0, 0) + 5; doanKN(X + 12, r, w, vn, 13, { co: cn, col: '#4b3a3c' }); const A = X + W2 - kw - 9, B = q + 9; theKN(A, B, kw, kh, ult, sp.el, 3, {}); zone('hsk' + n, A, B, kw, kh, () => moKN(ult, sp.el, 3, { atk: s0.atk, mag: s0.mag, nt: nk })); q += ch + 9;
       }
-      const D = duyenCua(id); for (const k of D) { const Q = DUYEN[k], kia = Q.c.find(c => c !== id), b = bacDuyen(S, k), t = 'Duyên ' + Q.ten + ' với ' + tenThu(kia, S.own[kia] ? S.own[kia].evo : 0) + (b ? ', đang bậc ' + b : ''), m = 'Bậc 1: ' + lc(HK[Q.k](so(Q.h[0]))) + '. Bậc ' + Q.h.length + ': ' + lc(HK[Q.k](so(Q.h[Q.h.length - 1]))) + '. Chỉ hai con này được.'; mat(kia, S.own[kia] ? S.own[kia].evo : 0, X + 2, q + 1, 36, { lw: 2, toi: !S.own[kia] }); tx(t, X + 47, q + 8, 13.5, RED, { max: W2 - 50 }); q += 17; q = Math.max(q + 22, q + para(m, X + 47, q, W2 - 50, 13, '#4b3a3c')) + 7; } if (!D.length) { tx('Con này chưa có duyên với ai', X + 2, q + 8, 13, '#5d4a48', { f: 'b' }); q += 22; } sc.full = q - y0;
+      const D = duyenCua(id); for (const k of D) { const Q = DUYEN[k], kia = Q.c.find(c => c !== id), b = bacDuyen(S, k), t = 'Duyên ' + Q.ten + ' với ' + tenThu(kia, S.own[kia] ? S.own[kia].evo : 0) + (b ? ', đang bậc ' + b : ''), m = 'Bậc 1: ' + lc(HK[Q.k](so(Q.h[0]))) + '. Bậc ' + Q.h.length + ': ' + lc(HK[Q.k](so(Q.h[Q.h.length - 1]))) + '. Chỉ hai thú trong cặp được cộng.'; mat(kia, S.own[kia] ? S.own[kia].evo : 0, X + 2, q + 1, 36, { lw: 2, toi: !S.own[kia] }); tx(t, X + 47, q + 8, 13.5, RED, { max: W2 - 50 }); q += 17; q = Math.max(q + 22, q + para(m, X + 47, q, W2 - 50, 13, '#4b3a3c')) + 7; } if (!D.length) { tx('Thú này chưa có duyên với ai', X + 2, q + 8, 13, '#5d4a48', { f: 'b' }); q += 22; } sc.full = q - y0;
     }); BTRO.thanh(sc);
   }));
 }

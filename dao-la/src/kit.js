@@ -578,7 +578,7 @@ KIT.taudien = {
   },
   bidong: {
     ten: 'Chung Một Chuyến', ap: 'minh',
-    mo: 'Cả {ta} dùng chung một thanh nộ tối đa 100. Lượng nộ cộng cho cả {ta} chỉ tính một lần vào thanh chung; con nào cũng có thể rút từ đó để dùng chiêu.'
+    mo: 'Cả {ta} dùng chung một thanh nộ tối đa 100. Lượng nộ cộng cho cả {ta} chỉ tính một lần vào thanh chung; đồng đội nào cũng có thể rút từ đó để dùng chiêu.'
   },
   bidong2: {
     ten: 'Chuyến Cuối Tăng Ga', ap: 'minh',
@@ -666,11 +666,11 @@ KIT.matna = {
   },
   bidong: {
     ten: 'Trống Lân Nửa Đêm', ap: 'minh',
-    mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối cho đến lượt tiếp theo của nó: lượt của cả {ta} tới nhanh hơn 15%. Nếu hai bên cùng có thì xét Tốc như bình thường.'
+    mo: 'Cứ mỗi 2 lượt của bản thân, trời đổ tối cho đến lượt tiếp theo của mình: lượt của cả {ta} tới nhanh hơn 15%. Nếu hai bên cùng có thì xét Tốc như bình thường.'
   },
   bidong2: {
     ten: 'Đèn Sân Khấu Tắt', ap: 'minh',
-    mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối cho đến lượt tiếp theo của nó: lượt của cả {ta} tới nhanh hơn 15%, còn kỹ năng của Mặt Nạ gây thêm 25% sát thương.'
+    mo: 'Cứ mỗi 2 lượt của bản thân, trời đổ tối cho đến lượt tiếp theo của mình: lượt của cả {ta} tới nhanh hơn 15%, còn kỹ năng của Mặt Nạ gây thêm 25% sát thương.'
   },
   ke: {
     matna_cuoimim: 'Ở dáng Mặt Cười, Mặt Nạ trêu một địch gây {suc} và cộng {no} nộ cho cả đội. Ở dáng Mặt Dữ, gây 155% Phép và có 35% khả năng gây Cay mắt 2 lượt (giảm {fx.cay} sát thương đánh ra).',
@@ -716,11 +716,11 @@ KIT.roinuoc = {
   },
   bidong: {
     ten: 'Giật Dây Ngầm', ap: 'dich',
-    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị Rối Nước giật dây chệch hướng trúng sang một con khác bên {dich}, tối đa 1 lần sau mỗi lượt của Rối.'
+    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị Rối Nước giật dây chệch hướng trúng sang một đối phương khác bên {dich}, tối đa 1 lần sau mỗi lượt của bản thân.'
   },
   bidong2: {
     ten: 'Rối Loạn Mặt Ao', ap: 'dich',
-    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị giật dây chệch trúng sang một con khác bên {dich} (tối đa 1 lần sau mỗi lượt của Rối), đồng thời kẻ vừa đánh bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện).'
+    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị giật dây chệch trúng sang một đối phương khác bên {dich} (tối đa 1 lần sau mỗi lượt của bản thân), đồng thời kẻ vừa đánh bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện).'
   },
   ke: {
     roinuoc_quatnuoc: 'Rối Nước quạt làn nước ao vào một địch, gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
@@ -785,11 +785,11 @@ KIT.sieuthuoc = {
   },
   bidong: {
     ten: 'Thuốc Đắng Giã Tật', ap: 'dich',
-    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của Siêu Thuốc hoá thành 1 lớp Độc 2 lượt lên một con ngẫu nhiên bên {dich} (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp). Mỗi lượt tối đa 1 lớp, không tính hiệu ứng Hồi cuối lượt.'
+    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của Siêu Thuốc hoá thành 1 lớp Độc 2 lượt lên một đối phương ngẫu nhiên bên {dich} (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp). Mỗi lượt tối đa 1 lớp, không tính hiệu ứng Hồi cuối lượt.'
   },
   bidong2: {
     ten: 'Sắc Cạn Còn Bã', ap: 'dich',
-    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của cả {ta} hoá thành 1 lớp Độc 2 lượt lên một con bên {dich} (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp; mỗi lượt tối đa 1 lớp, không tính Hồi cuối lượt), và mỗi lớp Độc khiến {dich} chịu thêm 5% sát thương.'
+    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của cả {ta} hoá thành 1 lớp Độc 2 lượt lên một đối phương bên {dich} (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp; mỗi lượt tối đa 1 lớp, không tính Hồi cuối lượt), và mỗi lớp Độc khiến {dich} chịu thêm 5% sát thương.'
   },
   ke: {
     sieuthuoc_rotnuoc: 'Siêu Thuốc nghiêng vòi rót chén nước đắng vào một địch, gây {suc} và có {gay.doc} khả năng gây Độc {luot.doc} (cuối mỗi lượt mất {fx.doc} máu tối đa mỗi lớp, tối đa 3 lớp). Nếu mục tiêu đang dính hiệu ứng xấu, chắc chắn gây Độc 2 lượt.',
@@ -854,11 +854,11 @@ KIT.phongdat = {
   },
   bidong: {
     ten: 'Chia Ngọt Sẻ Bùi', ap: 'minh',
-    mo: 'Mọi đòn đánh đơn của {dich} trúng vào bất kỳ đồng đội nào đều được chia đều sát thương cho tất cả các con còn đứng bên {ta}.'
+    mo: 'Mọi đòn đánh đơn của {dich} trúng vào bất kỳ đồng đội nào đều được chia đều sát thương cho toàn bộ thành viên còn đứng bên {ta}.'
   },
   bidong2: {
     ten: 'Đất Sành Chịu Nung', ap: 'minh',
-    mo: 'Đòn đánh đơn của {dich} trúng đồng đội được giảm 15% tổng sát thương rồi chia đều cho các con còn đứng bên {ta}.'
+    mo: 'Đòn đánh đơn của {dich} trúng đồng đội được giảm 15% tổng sát thương rồi chia đều cho toàn bộ thành viên còn đứng bên {ta}.'
   },
   ke: {
     phongdat_vovai: 'Phỗng Đất vỗ bàn tay đất vào một địch gây {suc}, đồng thời tự dựng khiên {khien} máu tối đa.',
@@ -904,11 +904,11 @@ KIT.kemdao = {
   },
   bidong: {
     ten: 'Đông Cứng Nhịp Đánh', ap: 'dich',
-    mo: 'Khi còn Thùng Kem Dạo trên sân, con bên {dich} đang bị Chậm (giảm 35% Tốc) sẽ không được giảm lượt chờ hồi kỹ năng và không nạp lại suất dùng.'
+    mo: 'Khi bản thân còn đứng trên sân, đối phương bên {dich} đang bị Chậm (giảm 35% Tốc) sẽ không được giảm lượt chờ hồi kỹ năng và không nạp lại suất dùng.'
   },
   bidong2: {
     ten: 'Đá Muối Lạnh Sâu', ap: 'dich',
-    mo: 'Con bên {dich} đang bị Chậm (giảm 35% Tốc) bị đóng băng lượt chờ hồi lẫn suất nạp, đồng thời cuối mỗi lượt còn mất thêm 5% máu tối đa vì rét buốt.'
+    mo: 'Đối phương bên {dich} đang bị Chậm (giảm 35% Tốc) bị đóng băng lượt chờ hồi lẫn suất nạp, đồng thời cuối mỗi lượt còn mất thêm 5% máu tối đa vì rét buốt.'
   },
   ke: {
     kemdao_bopken: 'Thùng Kem Dạo bóp kèn phóng luồng gió lạnh vào một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',

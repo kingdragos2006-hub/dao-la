@@ -2,9 +2,9 @@
 Object.assign(VAN, {
   // Diều Sáo
   quetduoi: 'Vung chiếc đuôi dài quệt vào một địch, gây sát thương {suc}. Đòn này cộng thêm {chi} tỉ lệ chí mạng, trúng chí mạng sẽ đau gấp rưỡi.',
-  thoidat: 'Lấy hơi thổi mạnh vào một địch, gây sát thương {suc} và đẩy nó xuống cuối hàng chờ. Con vừa bị đẩy phải đi xong một lượt mới đẩy được nữa.',
+  thoidat: 'Lấy hơi thổi mạnh vào một địch, gây sát thương {suc} và đẩy mục tiêu xuống cuối hàng chờ. Đối phương vừa bị đẩy phải đi xong một lượt mới đẩy được nữa.',
   tiengsao: 'Cất tiếng sáo vi vu hồi {hoi} máu tối đa và cộng {no} nộ cho cả đội. Tất cả còn được Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
-  baove: 'Kéo cơn bão quật qua ba con địch, đánh mỗi con {suc}. Cả ba đều bị đẩy xuống cuối hàng chờ.',
+  baove: 'Kéo cơn bão quật qua cả ba địch, toàn phe địch chịu {suc}. Cả ba đều bị đẩy xuống cuối hàng chờ.',
   phonggiay: 'Vuốt nhọn mũi giấy phóng thẳng vào một địch, gây sát thương {suc}. Mũi nhọn bỏ qua {xuyen} Kháng của địch, giúp đòn đánh thấm sâu hơn.',
   // Cò Nón
   mo: 'Nhanh mắt mổ xuống một địch như gắp tép, gây sát thương {suc}. Tỉ lệ chí mạng được cộng thêm {chi}, đòn chí mạng gây sát thương gấp rưỡi.',
@@ -16,7 +16,7 @@ Object.assign(VAN, {
   phephay: 'Quạt gió phe phẩy tưởng êm dịu nhưng vẫn gây sát thương {suc} lên một địch. Có {gay.ngu} khả năng làm địch Ngủ gật {luot.ngu} (mất lượt, bị đánh sẽ tỉnh ngay).',
   quatnguoc: 'Lật quạt tạt gió phá sạch khiên và xoá hết hiệu ứng tốt của một địch, rồi mới gây sát thương {suc}. Chỉ địch đang có Né mới tránh được đòn này.',
   keomo: 'Kéo một đồng đội trên tàu mo, hồi {hoi} máu tối đa và bọc khiên bằng {khien} máu tối đa. Đồng đội đó được đi ngay sau lượt này (không áp dụng khi tự kéo mình).',
-  chintrau: 'Quạt gọi đàn ba bò chín trâu giẫm qua cả ba con địch, gây {suc} mỗi con. Dùng chiêu cuối xong, nó vẫn giữ lại {noM} nộ cho lần sau.',
+  chintrau: 'Quạt gọi đàn ba bò chín trâu giẫm qua cả ba địch, từng đối phương hứng {suc}. Dùng chiêu cuối xong, bản thân vẫn giữ lại {noM} nộ cho lần sau.',
   chemua: 'Xoè áo tơi che cho cả đội, gỡ sạch mọi hiệu ứng xấu và bọc khiên bằng {khien} máu tối đa. Riêng nó Chắn đòn {luot.gong}, hút mọi đòn đánh lẻ của địch.',
   // Lạc Non
   modong: 'Gõ chiếc mỏ đồng vào đầu một địch, gây sát thương {suc}. Nhờ mỏ cứng, đòn này cộng thêm {chi} tỉ lệ chí mạng (trúng chí mạng đau gấp rưỡi).',
@@ -27,7 +27,7 @@ Object.assign(VAN, {
   // Dây Phơi
   kepphoi: 'Bập chiếc kẹp gỗ vào mũi một địch, gây sát thương {suc}. Đòn này cộng thêm {chi} tỉ lệ chí mạng, nếu ra chí mạng sẽ đau gấp rưỡi.',
   tayao: 'Quất tay áo hai bên đánh liền {lan} nhát vào một địch, mỗi nhát gây sát thương {suc}. Địch có Né cũng chỉ né được một nhát, nhát còn lại vẫn trúng.',
-  giatkep: 'Bung kẹp cuộn áo tạo khiên bằng {khien} máu tối đa và cộng {noM} nộ. Nó còn nhận Né {luot.ne}, khiến nhát đánh đầu tiên nhắm vào nó trượt hẳn.',
+  giatkep: 'Bung kẹp cuộn áo tạo khiên bằng {khien} máu tối đa và cộng {noM} nộ. Bản thân còn nhận Né {luot.ne}, khiến nhát đánh đầu tiên nhắm vào mình trượt hẳn.',
   bayday: 'Dây phơi bật đứt quất loạn xạ {lan} nhát vào địch ngẫu nhiên, mỗi nhát gây sát thương {suc}. Mỗi nhát trúng sẽ phá sạch khiên của mục tiêu trước khi trừ máu.',
 });
 Object.assign(VAN_NET, {
@@ -39,5 +39,5 @@ Object.assign(VAN_NET, {
   mocau2: 'Áo tơi khâu nhiều lớp lá chịu gió mưa rất bền. Nhát đánh đầu tiên trúng nó sau mỗi lượt của nó bị giảm 35% sát thương.',
   lac: 'Có chim đầu đàn dẫn đường thì cả đội thêm mạnh. Cả đội được tăng 7% Công và Phép suốt trận, dù Lạc có gục vẫn còn nguyên.',
   lac2: 'Lạc nứt vỏ ra mới thơm giòn. Lần đầu bị đánh xuống dưới 50% máu, nó tăng 25% cả Công lẫn Tốc cho tới hết trận.',
-  phoi: 'Gió vừa nổi lên là dây phơi bay ngay. Vào trận nó đi đầu tiên, và trong 4 lượt đầu của nó, lượt kế tiếp tới nhanh hơn 25%.',
+  phoi: 'Gió vừa nổi lên là dây phơi bay ngay. Vào trận bản thân đi đầu tiên, và trong 4 lượt đầu của mình, lượt kế tiếp tới nhanh hơn 25%.',
 });

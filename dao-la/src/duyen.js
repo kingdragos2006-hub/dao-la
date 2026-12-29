@@ -10,7 +10,7 @@ const coMot = k => DUYEN[k].t === 'lon' && DUYEN[k].c.some(id => SPECIES[id].mot
 const tenDK = k => coMot(k) ? 'Cùng lớn' : DK[DUYEN[k].t].ten;
 // một câu nói duyên này còn thiếu gì
 function duyenThieu(S, k) {
-  const D = DUYEN[k], b = bacDuyen(S, k), T = DK[D.t]; if (!b) { const t = D.c.filter(id => !S.own[id]); return t.length > 1 ? 'Chưa có con nào' : 'Thiếu ' + tenThu(t[0], 0); }
+  const D = DUYEN[k], b = bacDuyen(S, k), T = DK[D.t]; if (!b) { const t = D.c.filter(id => !S.own[id]); return t.length > 1 ? 'Chưa có thú nào' : 'Thiếu ' + tenThu(t[0], 0); }
   if (b >= D.h.length) return 'Đã tới bậc cao nhất'; const m = T.moc[b], l = D.c.filter(id => mucCua(S, id, D.t) < m); const v = l.map(id => docCua(id, D.t, m)), n = l.map(id => tenThu(id, S.own[id].evo)); return 'Bậc ' + (b + 1) + ': ' + (v.every(t => t === v[0]) ? n.join(' và ') + ' ' + v[0] : n.map((t, i) => t + ' ' + v[i]).join(', '));
 }
 
@@ -107,12 +107,12 @@ class DuyenScr {
   // chia nhóm duyên: đang giúp con trong đội, đã có mà nằm nhà, rồi tới cái còn thiếu
   xep() {
     const nhom = (l, loai, diem, ten) => { const o = l.map(k => [loai(k), diem(k), k]).sort((a, b) => b[1] - a[1]); return ten.map(([t, c], i) => [t, c, o.filter(a => a[0] === i).map(a => a[2])]).filter(t => t[2].length); }, doi = l => l.filter(trongDoi).length;
-    this.nd = nhom(D_IDS, k => { const b = bacDuyen(S, k), c = DUYEN[k].c; return b ? doi(c) ? 0 : 1 : c.some(id => S.own[id]) ? 2 : 3; }, k => doi(DUYEN[k].c) * 10 + bacDuyen(S, k), [['{i_co}', 'Đang giúp con trong đội'], ['{nha}', 'Đã có, nhưng cả hai con đang ở nhà'], ['{chua}1', 'Còn thiếu một con'], ['{chua}2', 'Chưa có con nào']]);
+    this.nd = nhom(D_IDS, k => { const b = bacDuyen(S, k), c = DUYEN[k].c; return b ? doi(c) ? 0 : 1 : c.some(id => S.own[id]) ? 2 : 3; }, k => doi(DUYEN[k].c) * 10 + bacDuyen(S, k), [['{i_co}', 'Đang giúp đồng đội'], ['{nha}', 'Đã có, nhưng cả hai thú đang ở nhà'], ['{chua}1', 'Còn thiếu một thú'], ['{chua}2', 'Chưa có thú nào']]);
     if (!this.tab) { if (DUYEN[this.sel]) this.nhin = this.sel; else this.sel = this.nd[0][2][0]; }
   }
   draw() {
     drawScene(G, 'suong', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.76)'; G.fillRect(0, 0, W, H); const mn = !this.ve, xt = mn ? 13 : 50; if (mn) khung('duyen', '', []); else thanh('', () => go(this.ve()), []); const B = sucBo(S), dem = B.ds.length, suu = B.suu;
-    hangTab(xt, 3, [['duyen', 'Duyên', dem + '/' + D_IDS.length, 'Ở nhà cũng tính, nhưng chỉ hai con có duyên được cộng'], ['suu', 'Sưu tập', suu.n + '/' + SP_IDS.length, 'Mỗi loài đã có cộng thẳng cho mọi thú của bạn, kể cả ban đêm']].map(([k, ten, so, cau], i) => ({ id: 'dt' + i, k, ten, so, cau, on: this.tab === i, fn: () => { if (this.tab === i) return; this.tab = i; this.sel = null; this.sc = { y: 0 }; this.s2 = { y: 0 }; this.xep(); } })), { h: 34, max: W - xt - 12 });
+    hangTab(xt, 3, [['duyen', 'Duyên', dem + '/' + D_IDS.length, 'Ở nhà cũng tính, nhưng chỉ hai thú có duyên được cộng'], ['suu', 'Sưu tập', suu.n + '/' + SP_IDS.length, 'Mỗi loài đã có cộng thẳng cho mọi thú của bạn, kể cả ban đêm']].map(([k, ten, so, cau], i) => ({ id: 'dt' + i, k, ten, so, cau, on: this.tab === i, fn: () => { if (this.tab === i) return; this.tab = i; this.sel = null; this.sc = { y: 0 }; this.s2 = { y: 0 }; this.xep(); } })), { h: 34, max: W - xt - 12 });
     const y = 48, h = H - y - this.day() - 14; if (this.tab === 0) this.duyen(10, y, h); else this.suuTap(10, y, h);
   }
   // thanh dưới: ba con trong đội, mỗi con đang được gì (duyên + sưu tập). Mở từ menu thì chừa ô nút tròn bên phải. Trả về chiều cao
@@ -129,7 +129,7 @@ class DuyenScr {
     this.mot(this.sel, W - pw - 10, y, pw, h);
   }
   mot(k, x, y, w, h) {
-    const D = DUYEN[k], T = DK[D.t], b = bacDuyen(S, k), ke = b > 0 && b < D.h.length, m = T.moc[b]; panel(x, y, w, h, { r: 12 }); tx(D.ten, x + 13, y + 20, 17, RED, { f: 'd', max: w - 60 }); hinh(D.t, x + w - 38, y + 6, 28, 'Duyên theo: ' + lc(tenDK(k)), 'Cả hai con cùng nâng, bậc tính theo con thấp hơn. Chỉ hai con này được cộng');
+    const D = DUYEN[k], T = DK[D.t], b = bacDuyen(S, k), ke = b > 0 && b < D.h.length, m = T.moc[b]; panel(x, y, w, h, { r: 12 }); tx(D.ten, x + 13, y + 20, 17, RED, { f: 'd', max: w - 60 }); hinh(D.t, x + w - 38, y + 6, 28, 'Duyên theo: ' + lc(tenDK(k)), 'Cả hai thú cùng nâng, bậc tính theo thú thấp hơn. Chỉ hai thú trong cặp được cộng');
     // chỗ cao thì mặt thú to, chữ nằm dưới; chỗ thấp thì mặt và chữ nằm ngang để thấy đủ mọi bậc mà khỏi cuộn
     const cw = (w - 32) / 2, dung = h - 44 - 60 - 16 - 62, doc = dung >= 128, du_ = doc ? 0 : clamp((dung - 40) / 70, 0, 1), hT = doc ? 62 : 50 + du_ * 13, z = doc ? Math.min(cw - 22, dung - 54, 124) : clamp(cw * .32, 34, 48) + du_ * 8, hh = doc ? z + 65 : 60 + du_ * 15, zt = doc ? 14 : 13 + du_ * 1.5;
     scrollBox(this.s2, x + 8, y + 37, w - 16, h - 42, this.full || 100, () => {
@@ -139,7 +139,7 @@ class DuyenScr {
         else if (hai && !mt) veCho(id, A, y2 + 3, wa, 14.5, noiRu(id)[1] === 'k' ? '' : ' {keu}'); else { veCho(id, A, y2, wa, 14.5); const t = TIENG[id]; if (!mt && bhW('{keu}' + t, 12.1, 'b') <= wa) bh('{keu}' + t, A, y2 + 17, 12.5, '#7a3a1c', { max: wa, goi: 0, f: 'b' }); else if (!mt) tx(t, A, y2 + 17, 12.3, '#7a3a1c', { max: wa, f: 'b' }); }
         goi(X, q, cw, hh, tenCo(id), o ? T.so(v) + (ke ? du ? ', đủ cho bậc ' + (b + 1) : ', cần ' + docCua(id, D.t, m) : '') + (trongDoi(id) ? '. Trong đội' : '. Đang ở nhà') : where(id)); zone('dc' + j, X, q, cw, hh, () => this.trang(id));
       }); q += hh + 9;
-      thang(x + 12, q, w - 24, hT, hinhHK(D.k), [TEN_HK[D.k] || D.ten], D.h.map((v, i) => ({ mats: i ? null : D.c, dk: i ? dkDuyen(k, i) : '', kq: soHK(D.k, v), m: i < b ? 2 : i === b ? 1 : 0, ten: (i ? coMot(k) ? 'Cả hai đã lớn' : (D.t === 'lon' ? 'Cả hai ' : 'Cùng ') + T.doc(T.moc[i]) : 'Đủ hai con') + ': ' + lc(HK[D.k](so(v))) }))); q += hT + 8;
+      thang(x + 12, q, w - 24, hT, hinhHK(D.k), [TEN_HK[D.k] || D.ten], D.h.map((v, i) => ({ mats: i ? null : D.c, dk: i ? dkDuyen(k, i) : '', kq: soHK(D.k, v), m: i < b ? 2 : i === b ? 1 : 0, ten: (i ? coMot(k) ? 'Cả hai đã lớn' : (D.t === 'lon' ? 'Cả hai ' : 'Cùng ') + T.doc(T.moc[i]) : 'Đủ hai thú') + ': ' + lc(HK[D.k](so(v))) }))); q += hT + 8;
       q += para(D.ta, x + 14, q, w - 28, zt, CHU_MO, { lh: zt * 1.4 }) + 5; this.full = q - y - 37;
     });
   }
@@ -214,7 +214,7 @@ function sucSheet(id, hs = 1) {
 function tongSheet() {
   const R = sucDoi(S), suu = suuTong(S), sc = { y: 0 }, rong = w => (w - 48) / S.team.length, dH = (id, cw) => bhDong(rong_(R[id]) ? viecGan(id)[2] : bhSuc(R[id]), cw - 22, 15.5), ng = id => R[id].ds.map(d => { const D = DUYEN[d.k]; return { ic: 'duyen', ten: d.ten, b: d.b, n: D.h.length, kq: bhHK[d.n](so(d.v)), kia: D.c.find(c => c !== id), cau: 'Với ' + d.ai + ': ' + lc(d.mo) }; });
   const N = S.team.map(ng), suuH = suu.n ? 44 : 0, cao = w => suuH + Math.max(...S.team.map((id, i) => 62 + dH(id, rong(w)).length * 24 + (N[i].length ? 11 + N[i].length * 44 : 4))), full = w => cao(w) + 4;
-  openModal(sheet(820, w => 54 + full(w) + 4, 'Cả đội', (x, y, w, h) => { bh(DEM_NUA, x + 34 + tw_('Cả đội', 21, 'd'), y + 27, 14, '#5b3f8c', { cau: DEM_CAU + '. Duyên chỉ giúp hai con trong cặp, Sưu tập cộng thẳng cho cả đàn' }); const cw = rong(w), ch = cao(w) - suuH; scrollBox(sc, x + 12, y + 44, w - 24, h - 50, full(w), () => {
+  openModal(sheet(820, w => 54 + full(w) + 4, 'Cả đội', (x, y, w, h) => { bh(DEM_NUA, x + 34 + tw_('Cả đội', 21, 'd'), y + 27, 14, '#5b3f8c', { cau: DEM_CAU + '. Duyên chỉ giúp hai thú trong cặp, Sưu tập cộng thẳng cho cả đàn' }); const cw = rong(w), ch = cao(w) - suuH; scrollBox(sc, x + 12, y + 44, w - 24, h - 50, full(w), () => {
     let Y0 = y + 47;
     if (suu.n) {
       rr(x + 16, Y0, w - 32, 36, 10, '#dcebc4', '#57a84c', 2);

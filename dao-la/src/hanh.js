@@ -14,7 +14,7 @@ function cuonH(sc, x, y, w, h, ve) {
 }
 
 // ===== Tờ đọc kỹ một món quà hay một bảo vật: có hay chưa đều đọc được, mọi số lấy từ dữ liệu =====
-const AI_H = { a: 'Một con đội mình còn đứng', A: 'Mọi con đội mình còn đứng', e: 'Một con địch còn đứng', E: 'Mọi con địch còn đứng', g: 'Một con đội mình đã gục, chưa có con nào gục thì chưa dùng được' };
+const AI_H = { a: 'Một đồng đội còn đứng', A: 'Mọi đồng đội còn đứng', e: 'Một đối phương còn đứng', E: 'Mọi đối phương còn đứng', g: 'Một đồng đội đã gục, chưa có đồng đội nào gục thì chưa dùng được' };
 const fxH = d => [...(d.cho || []), ...(d.gay || [])].map(([f]) => FX[f].ten + ': ' + lc(FX[f].mo) + '.').join(' ');
 // thử món này lên từng con trong đội trên một trận nháp để ra đúng số máu, số khiên của trận sắp vào
 function thuH(d, at) {
@@ -60,7 +60,7 @@ function monSheet(k0, ht) {
       a += dau(la ? 'Tác dụng' : 'Khi kích hoạt', X, a); a += doanH(moHT(d) + '.', X, a, wa, 14.5, INK, 'x') + 2; if (so_) a += doanH(so_, X, a, wa, 13, TIN_XANH); a += 9;
       if (la) {
         a += dau('Dùng cho ai', X, a); a += doanH(AI_H[d.to] + '.', X, a, wa) + 9;
-        const l = truocH(Object.keys(ME).filter(id => ME[id] === k), id => S.own[id]); a += dau('Con mê món này', X, a); a += doanH(l.length ? 'Cho ăn +' + THAN_DUOC.me + ' thân mật, con khác +' + THAN_DUOC.an + '.' : 'Chưa con nào mê, cho con nào ăn cũng +' + THAN_DUOC.an + ' thân mật.', X, a, wa) + 5; const n = Math.max(1, Math.min(Math.max(4, l.length), Math.floor(wa / 56))), cw = wa / n, z = 38;
+        const l = truocH(Object.keys(ME).filter(id => ME[id] === k), id => S.own[id]); a += dau('Thú mê món này', X, a); a += doanH(l.length ? 'Cho ăn +' + THAN_DUOC.me + ' thân mật, thú khác +' + THAN_DUOC.an + '.' : 'Chưa thú nào mê, cho thú nào ăn cũng +' + THAN_DUOC.an + ' thân mật.', X, a, wa) + 5; const n = Math.max(1, Math.min(Math.max(4, l.length), Math.floor(wa / 56))), cw = wa / n, z = 38;
         l.forEach((id, i) => { const cx = X + (i % n + .5) * cw, Y = a + (i / n | 0) * 72, o = S.own[id]; mat(id, o ? o.evo : 0, cx - z / 2, Y, z, { toi: !o, lw: 2 }); if (!o) nhanChua(cx, Y + z - 2); lines(tenCo(id), cw - 3, 12, 'x').slice(0, 2).forEach((t, j) => tx(t, cx, Y + z + (o ? 9 : 14) + j * 13.5, 12, o ? INK : NHAT_H, { al: 'center' })); zone('mc' + i, cx - cw / 2, Y - 2, cw, 70, () => go(new Detail(id, () => man))); }); a += Math.ceil(l.length / n) * 72;
         b += dau('Kiếm ở đâu', xb, b); b += doanH('Mua ' + d.gia + ' xu một món, hoặc rơi khi thắng:', xb, b, wb) + 2; roiH().forEach(([t, v], i) => { if (i % 2 === 0) rr(xb - 4, b, wb + 6, 17.5, 5, 'rgba(168,106,58,.13)'); tx(t, xb, b + 8.7, 12.8, NAU_H, { f: 'b' }); tx(v, xb + wb - 3, b + 8.7, 12.8, INK, { al: 'right' }); b += 17.5; }); b += 3; b += doanH(roiDeH(k), xb, b, wb) + 9;
         b += dau('Mang và dùng', xb, b); b += doanH('Túi có ' + SO_O + ' ô. Mỗi lượt dùng một món, không mất lượt. Ban đêm chỉ mở ' + demO + ' ô.', xb, b, wb);
@@ -95,7 +95,7 @@ function thanSheet(id) {
     const zt = cao ? 42 : 36, y1 = y + 74, xa = X + 16, buoc = (we - 16 - zt / 2 - 2) / max, nx = i => xa + buoc * i, i0 = n >= max ? max : n + (tm - (n ? THAN_MOC[n - 1] : 0)) / (THAN_MOC[n] - (n ? THAN_MOC[n - 1] : 0)); rr(xa - 8, y1 - 7, nx(max) - xa + 8, 14, 7, '#cdbb93', INK, 2.4); if (o) rr(xa - 6, y1 - 5, Math.max(10, nx(i0) - xa + 6), 10, 5, '#e4574c');
     for (let i = 0; i <= max; i++) { const cx = nx(i), du = o && n >= i, ke = o && n === i - 1, b = kD ? M.indexOf(i) : -1; if (i) { G.beginPath(); G.arc(cx, y1, zt * .62, 0, 7); G.fillStyle = du ? '#ffe1da' : ke ? '#fff0c4' : '#efe3c6'; G.fill(); G.lineWidth = 2.6; G.strokeStyle = ke ? '#c98412' : INK; G.stroke(); G.save(); if (!du) G.globalAlpha *= .3; ico(G, 'tim', cx - zt * .42, y1 - zt * .4, zt * .84); G.restore(); tx(ke ? tm + '/' + THAN_MOC[i - 1] : THAN_MOC[i - 1], cx, y1 + zt * .62 + 11, ke ? 14.5 : 13, ke ? SAM_H : du ? '#8a7460' : NAU_H, { al: 'center' }); goi(cx - buoc * .45, y1 - zt * .7, buoc * .9, zt * 1.4 + 18, i + ' tim: ' + THAN_TEN[i], du ? 'Đã tới' : ke ? 'Còn ' + (THAN_MOC[i - 1] - tm) + ' điểm' : THAN_MOC[i - 1] + ' điểm', 'tim'); }
       if (b >= 0) { const t = bhHK[DD.k](so(DD.h[b])), on = bac > b, fs = cao ? 15 : 13.5, wc = Math.min(bhW(t, fs) + 14, buoc * 2 - 6), xc = clamp(cx - wc / 2, X - 2, x + w - 14 - wc), Y = y1 + zt * .62 + 23; rr(xc, Y, wc, fs + 12, 9, on ? '#dcebc4' : '#efe3c6', on ? '#57a84c' : '#b9aa88', on ? 2.4 : 1.6); G.save(); if (!on) G.globalAlpha *= .85; bh(t, xc + 7, Y + fs / 2 + 6, fs, on ? TIN_XANH : NAU_H, { max: wc - 13, cau: 'Duyên bậc ' + (b + 1) + ': ' + lc(HK[DD.k](so(DD.h[b]))) + (on ? ', đang có' : i <= n && o ? S.own[kia] ? ', chờ ' + tenCo(kia) : ', thiếu ' + tenCo(kia) : '') }); G.restore(); } }
-    if (!kD) tx('Con này chưa có duyên tính theo tim thân mật.', X, y1 + zt * .62 + 36, 13.5, CHU_MO, { f: 'b', max: we });
+    if (!kD) tx('Thú này chưa có duyên tính theo tim thân mật.', X, y1 + zt * .62 + 36, 13.5, CHU_MO, { f: 'b', max: we });
     // các cách khác để thân hơn
     const hk = n >= max && o ? 0 : 34, yk = y + h - 12 - hk + 4, q = y1 + zt * .62 + (cao ? 62 : 56), C = [['{cup}', D.thang, 'Thắng trận'], ['{thua}', D.thua, 'Thua trận'], ['{tui}', D.qua, 'Ăn quà trong trận'], ['{tron}{tich}', D.up, 'Úp được nó khi trốn tìm'], ['{tron}{thoat}', D.thoat, 'Để nó chạy thoát khi trốn tìm']];
     if (hk) { rr(X, yk, we, hk - 4, 11, '#efe1c0'); ico(G, 'i_than', X + 7, yk + 4, 22); goi(X, yk, 36, hk - 4, 'Cách khác để thân hơn'); const ws = C.map(k => bhW(k[0] + '+' + k[1], 14.5)), khe = (we - 44 - ws.reduce((a, b) => a + b, 0)) / C.length; let A = X + 38 + khe / 2; C.forEach(([k, v, t], i) => { bh(k + '+' + v, A, yk + (hk - 4) / 2, 14.5, INK, { cau: t + ' +' + v }); A += ws[i] + khe; }); }
@@ -274,7 +274,7 @@ function khoThuSheet(at, slot0 = 0) {
     const B = sucBo(S), R = sucDoi(S, hs), suu = B.suu, pw = lucDoiMinh(), nd = B.ds.length;
     const txT = x + 28 + tw_('Đổi thú trong kho', 21, 'd');
     bh('{luc}' + pw + '   {duyen}' + nd + '  {suu}' + suu.n + '/' + SP_IDS.length, txT, y + 26, 15.5, '#2d5b2f', { max: x + w - 58 - txT, cau: 'Lực chiến đội ' + pw + ', chạm vào số lực chiến để xem chi tiết' });
-    zone('kt_luc', txT - 4, y + 8, bhW('{luc}' + pw, 15.5) + 10, 34, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 con trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw, cau: 'Chạm để xem phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' });
+    zone('kt_luc', txT - 4, y + 8, bhW('{luc}' + pw, 15.5) + 10, 34, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 đồng đội trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw, cau: 'Chạm để xem phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' });
 
     const lx = x + 14, ly = y + 48, lw = clamp((w - 36) * .37, 236, 286), lh = h - 58;
     const rx = lx + lw + 10, rw = x + w - 14 - rx;
@@ -437,5 +437,5 @@ function nutHanh(x, y, h, at, ve) {
   if (H1.bau) ico(G, H1.bau, x + w - z - 5, Y, z); else ico(G, 'khoa', x + w - z - 3, Y + 2, z - 4);
   tx('Hành trang', x + w / 2, y + d + h - 10, chuMin(12), INK, { al: 'center', max: w - 8 });
   if (!S.tut.ht) { G.beginPath(); G.arc(x + w - 3, y + 2, 7, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); }
-  zone('hanh', x - 2, y - 3, w + 4, h + 8, () => go(new HanhScr(ve, at))); datTen('Hành trang', [q.filter(Boolean).map(k => QUA[k].ten).join(', ') || 'Chưa mang quà', H1.bau && BAU[H1.bau].ten, nc + '/' + S.team.length + ' con đang được cộng'].filter(Boolean).join('. '), 'tui'); return w + 6;
+  zone('hanh', x - 2, y - 3, w + 4, h + 8, () => go(new HanhScr(ve, at))); datTen('Hành trang', [q.filter(Boolean).map(k => QUA[k].ten).join(', ') || 'Chưa mang quà', H1.bau && BAU[H1.bau].ten, nc + '/' + S.team.length + ' đồng đội đang được cộng'].filter(Boolean).join('. '), 'tui'); return w + 6;
 }

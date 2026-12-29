@@ -11,7 +11,7 @@ const doXong = id => S.cd[id] === 1 && !S.own[id]; // đã giải, đang chờ g
 const noiVa = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' và ' + l[l.length - 1];
 // câu đủ (không có dấu chấm cuối), để đọc khi giữ tay
 function where(id) {
-  if (SPECIES[id].mot) return S.own[id] ? 'Thú câu đố, đã giải và đã về đội' : doXong(id) ? 'Đã giải câu đố, nó đang chờ ở mục Thú, đấu thắng thì nó về đội' : 'Thú câu đố. ' + doDk(id) + ' (có địch từ cấp ' + DO_CAP + ') thì nó ra gặp, đấu thắng nó thì nó về đội';
+  if (SPECIES[id].mot) return S.own[id] ? 'Thú câu đố, đã giải và đã về đội' : doXong(id) ? 'Đã giải câu đố, thú đang chờ ở mục Thú, đấu thắng thì sẽ về đội' : 'Thú câu đố. ' + doDk(id) + ' (có địch từ cấp ' + DO_CAP + ') thì sẽ ra gặp, đấu thắng sẽ về đội';
   const co = raNay(id), t = 'kêu “' + TIENG[id] + '”'; if (co.length) return 'Đang chơi trốn tìm ở ' + noiVa(co.map(a => AREAS[a].ten)) + ', nghe ' + t + ' là nó';
   const i = RA_AI[id][0]; return 'Qua ải ' + STAGES[i - 1].ten + ' (còn ' + (i - S.clear) + ' ải nữa) thì nó ra chơi trốn tìm ở ' + AREAS[STAGES[i].a].ten + ', nghe ' + t + ' là nó';
 }
@@ -65,11 +65,11 @@ class ThuScr {
     };
     const wBhe = wNut('Khắc hệ'), wXc = wNut('Đổi chỗ');
     const xBhe = Math.min(rxBar - wBhe, Math.max(xp + 14, 306)), xXc = xBhe - wXc - 7;
-    nutBar('xc', xXc, 'xep', 'Đổi chỗ', () => choSheet(), '#2b7a6b', 'Đổi vị trí trái – giữa – phải của 3 con trong đội');
+    nutBar('xc', xXc, 'xep', 'Đổi chỗ', () => choSheet(), '#2b7a6b', 'Đổi vị trí trái – giữa – phải của 3 đồng đội trong đội');
     nutBar('bhe', xBhe, 'len', 'Khắc hệ', () => bangHeSheet(), '#2b6a78', 'Xem khắc, bị khắc, kháng, vô hiệu của 12 hệ');
     const wLuc = Math.min(Math.max(60, xXc - 104), bhW('{luc}' + pw, 17));
     bh('{luc}' + pw, xXc - 10, 20, 17, '#fff', { al: 'right', max: wLuc, goi: 0 });
-    zone('lucdoi', xXc - 14 - wLuc, 0, wLuc + 8, 40, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 con trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw, cau: 'Chạm để xem chi tiết phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' });
+    zone('lucdoi', xXc - 14 - wLuc, 0, wLuc + 8, 40, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 đồng đội trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw, cau: 'Chạm để xem chi tiết phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' });
     let y = 58; const tw0 = (lw - 14) / 3, th = Math.min(tw0 * 1.24, H * .39, H - y - 170), K = this.keo;
     S.team.forEach((id, i) => {
       const u = S.own[id], x = x0 + 2 + i * (tw0 + 5), cx = x + tw0 / 2; this.oDoi[i] = [x, y, tw0, th + 23];
@@ -81,7 +81,7 @@ class ThuScr {
       rr(cx - 22, y + th - 1, 44, 21, 10.5, '#17363f', INK, 2.2); zone('t' + i, x, y - 2, tw0, th + 23, () => this.mo(id), { ten: tenThu(id, u.evo), cau: VAI_TRO[vaiTroOf(id, u.evo)].ten + ' · Hệ ' + EL[SPECIES[id].el].ten + ' · Sưu tập ' + suuCua(id).ten + ', cấp ' + u.lv + '. Kéo thả để đổi đội nhanh', drag: (v, mx, my) => this.keoThu(v, id, i, mx, my, tw0, th) }); hinh('cho' + i, cx - 10.5, y + th - 1, 21);
     }); y += th + 25;
     // từng con đang được gì: duyên + sưu tập. Chật thì chỉ có dòng cộng thêm, rộng dần thì thêm tên bị động, rồi thêm cả lời bị động
-    const h0 = H - y - 10, het = y + h0 - 5, trong = !S.team.some(id => bhSuc(R[id])); panel(x0, y, lw, h0, { r: 12 }); zone('hoi', x0, y, lw, h0, () => { ThuScr.y = this.sc.y; go(new DuyenScr()); }, { ten: 'Duyên và Sưu tập', cau: (suu.n ? 'Sưu tập ' + suu.n + '/' + SP_IDS.length + ' loài: ' + moSuu(suu) + '. ' : '') + (trong ? 'Có đủ hai con của một duyên là hai con đó được cộng ngay, con kia ngồi nhà vẫn tính' : '') });
+    const h0 = H - y - 10, het = y + h0 - 5, trong = !S.team.some(id => bhSuc(R[id])); panel(x0, y, lw, h0, { r: 12 }); zone('hoi', x0, y, lw, h0, () => { ThuScr.y = this.sc.y; go(new DuyenScr()); }, { ten: 'Duyên và Sưu tập', cau: (suu.n ? 'Sưu tập ' + suu.n + '/' + SP_IDS.length + ' loài: ' + moSuu(suu) + '. ' : '') + (trong ? 'Có đủ cặp hai thú của một duyên là cả hai được cộng ngay, đồng đội ngồi nhà vẫn tính' : '') });
     const c2 = (lw - 38) / 2; [['duyen', nd + '/' + D_IDS.length], ['suu', suu.n + '/' + SP_IDS.length]].forEach(([k, n], i) => bh('{' + k + '}' + n, x0 + 10 + c2 * (i + .5), y + 18, 16, '#8e2320', { al: 'center', max: c2 - 6 })); mui(xp - 29, y + 6); G.fillStyle = 'rgba(42,24,32,.16)'; G.fillRect(x0 + 12, y + 33, lw - 24, 2);
     const sLine = bhSuu(suu), suuH = sLine && h0 > 130 ? 22 : 0;
     if (suuH) bh('{suu} ' + sLine, x0 + 12, y + 45, 13.5, '#23563f', { max: lw - 24, cau: 'Sưu tập cộng thẳng cho cả đàn: ' + moSuu(suu) });
@@ -160,12 +160,12 @@ class ThuScr {
     const all = [...SP_XEP, ...DO_IDS].filter(hop), hang = id => { if (L.xep === 'lc') return -lucChienThu(S, id); const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; }, gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0], xs = (l, f) => l.map((id, i) => [id, f(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
     const co = L.co === 'chua' ? [] : xs(all.filter(id => S.own[id]), hang), chua = L.co === 'co' ? [] : xs(all.filter(id => !S.own[id]), gan), o = { cw, ch, sh, the: [], dau: [], am: 0 }; let y = 4;
     for (const [l, t, them] of [[co, 0, 0], [chua, 1, sh]]) { if (!l.length) continue; o.dau.push([t, y, l.length]); y += 34; l.forEach((id, i) => { o.the.push({ id, x: pad + (i % cot) * (cw + gp), y: y + (i / cot | 0) * (ch + them + 16), h: ch + them, ng: them ? noiBH(id) : '' }); }); y += Math.ceil(l.length / cot) * (ch + them + 16); }
-    const th = chua.filter(id => !SPECIES[id].mot); o.tron = th.length; o.nhac = !th.length ? 'Giải được câu đố thì nó ra gặp, đấu thắng nó thì nó về đội' : 'Rủ về ở mục Trốn Tìm' + (th.some(id => !raNay(id).length) ? ', qua thêm ải thì thêm con ra chơi' : ''); o.cao = y; o.sot = L.co && !o.the.length ? all : []; return this.o = o;
+    const th = chua.filter(id => !SPECIES[id].mot); o.tron = th.length; o.nhac = !th.length ? 'Giải được câu đố thì thú ra gặp, đấu thắng sẽ về đội' : 'Rủ về ở mục Trốn Tìm' + (th.some(id => !raNay(id).length) ? ', qua thêm ải thì thêm thú ra chơi' : ''); o.cao = y; o.sot = L.co && !o.the.length ? all : []; return this.o = o;
   }
   luoi(gx, y1, gw, vh) {
     const o = this.xep(gw), { cw, ch } = o;
     // không có con nào như vậy: bày mặt những con hợp mà đang ở bên kia (đã có hay chưa có)
-    if (!o.the.length) { const co = ThuScr.loc.co === 'co', z = 48, fs = chuMin(12.5), cw1 = theMin() + 10, ch1 = z + fs + 15, cot = Math.max(1, Math.floor((gw - 24) / cw1)), hg = Math.ceil(o.sot.length / cot), h = 46 + hg * ch1 + (hg ? 2 : 0), cau = !o.sot.length ? 'Không có con nào như vậy. Bỏ bớt một điều xem sao' : co ? 'Trong mấy con đã có thì không con nào như vậy. Dưới đây là con hợp mà chưa có' : 'Con như vậy thì có đủ cả rồi, là mấy con dưới đây'; rr(gx, y1 + 4, gw, h, 12, 'rgba(10,28,34,.7)', 'rgba(248,236,210,.35)', 2); bh((co ? '{tich}0' : L0(ThuScr.loc.co)) + (o.sot.length ? (co ? '  {chua}' : '  {tich}') + o.sot.length : ''), gx + 14, y1 + 27, 18, '#ffe9a3', { cau });
+    if (!o.the.length) { const co = ThuScr.loc.co === 'co', z = 48, fs = chuMin(12.5), cw1 = theMin() + 10, ch1 = z + fs + 15, cot = Math.max(1, Math.floor((gw - 24) / cw1)), hg = Math.ceil(o.sot.length / cot), h = 46 + hg * ch1 + (hg ? 2 : 0), cau = !o.sot.length ? 'Không có thú nào như vậy. Bỏ bớt một điều xem sao' : co ? 'Trong số thú đã có thì không thú nào như vậy. Dưới đây là thú hợp mà chưa có' : 'Thú như vậy thì có đủ cả rồi, là các thú dưới đây'; rr(gx, y1 + 4, gw, h, 12, 'rgba(10,28,34,.7)', 'rgba(248,236,210,.35)', 2); bh((co ? '{tich}0' : L0(ThuScr.loc.co)) + (o.sot.length ? (co ? '  {chua}' : '  {tich}') + o.sot.length : ''), gx + 14, y1 + 27, 18, '#ffe9a3', { cau });
       o.sot.forEach((id, i) => { const X = gx + 12 + (i % cot) * cw1, Y = y1 + 48 + (i / cot | 0) * ch1, u = S.own[id], t = tenThu(id, u ? u.evo : 0); mat(id, u ? u.evo : 0, X + (cw1 - z) / 2, Y, z, { toi: !u }); tx(t, X + cw1 / 2, Y + z + 4 + fs * .6, fs, '#f3e2b8', { al: 'center', max: cw1 - 4 }); zone('s' + id, X, Y - 3, cw1, ch1, () => this.mo(id), { ten: t, cau: u ? '' : 'Chưa có. ' + where(id) }); }); this.sc.y = 0; return; }
     scrollBox(this.sc, gx, y1, gw, vh, o.cao + 66, () => {
       const a = this.sc.y - 12, b = this.sc.y + vh + 12;
@@ -198,7 +198,7 @@ const L0 = co => co ? '{chua}0' : '{thu}0'; // đầu khung khi lọc không ra 
 /* Tờ câu đố: tên, câu đố và ý của nó đều để ngỏ, viết bằng lời. Phần còn lại bằng hình: đi tới bước nào (giải, đấu, về đội) ở góc trên, luật lệ là dãy nhãn, giữ tay thì đọc câu đủ */
 function doSheet(id) {
   const c = CAU_DO[id], sp = SPECIES[id], E = EL[sp.el], v = S.own[id] ? 2 : S.cd[id] === 1 ? 1 : 0, gy = c.goi;
-  const N = v === 1 ? [['{dich}{danh}{ban3}', 'Một mình nó đấu cả 3 con đội bạn'], ['{toc}×2', 'Lượt đi của nó tới nhanh gấp đôi'], ['{cap}' + doLv(S) + ' {do_}', 'Nó ở cấp ' + doLv(S) + ', đeo trang bị tương đương một con trong đội bạn'], ['{duyen}{suu}', 'Nó cũng nhận thưởng Sưu tập và Duyên bằng mức trung bình của 3 con đội bạn'], ['{lai}', 'Thua không mất gì, có thể đấu lại bất cứ lúc nào']]
+  const N = v === 1 ? [['{dich}{danh}{ban3}', 'Một mình đối phương đấu cả 3 đồng đội bên bạn'], ['{toc}×2', 'Lượt đi của đối phương tới nhanh gấp đôi'], ['{cap}' + doLv(S) + ' {do_}', 'Đối phương ở cấp ' + doLv(S) + ', đeo trang bị tương đương một đồng đội bên bạn'], ['{duyen}{suu}', 'Đối phương cũng nhận thưởng Sưu tập và Duyên bằng mức trung bình của 3 đồng đội bên bạn'], ['{lai}', 'Thua không mất gì, có thể đấu lại bất cứ lúc nào']]
     : v ? [['{lon}{cap}' + EVO_LV, 'Thú câu đố chỉ có một dạng, tới cấp ' + EVO_LV + ' sẽ tự tiến hoá mà không cần hổ phách']] : [['{dat_}{dem}{da}', 'Trận nào cũng tính: ải ngày, Đảo Đêm và Cây Đa'], ['{dich}{cap}' + DO_CAP + '+', 'Chỉ tính trận có địch từ cấp ' + DO_CAP + ' trở lên']];
   const f1 = 18.5, l1 = 26, f2 = Math.max(15, chuMin(12)), l2 = f2 * 1.4, anh = w => clamp(w * .27, 130, 190), cot = w => w - anh(w) - 54, cao = w => { const k = cot(w); return Math.max(224, 54 + lines(c.do, k, f1, 'x').length * l1 + 12 + Math.max(30, lines(gy, k - 38, f2).length * l2) + 12 + dayNhan(0, 0, k, N, 14.5, 0) + (v === 1 ? 70 : 16)); };
   openModal(sheet(720, cao, sp.ten[0], (x, y, w, h) => {
@@ -286,7 +286,7 @@ function choSheet(xong) {
       zone('cholc' + i, px - 2, py - 2, pw + 4, ph + 4, () => lucSheet('Lực chiến: ' + tenThu(id, S.own[id].evo), lucChienPhan(unitOf(S, id), sucCua(S, id).them, suuTong(S))), { ten: 'Lực chiến ' + tenThu(id, S.own[id].evo) + ': ' + lc, cau: 'Chạm để xem chi tiết phần cộng', ic: 'i_luc' });
     });
     G.restore(); rr(fx, fy, fw, fh, 12, null, INK, 3); nutHinh('chom', fx + 7, fy + 5, 32, 'meo', () => toast(NOI), { ten: 'Chỗ đứng', cau: NOI });
-    { const pw0 = lucDoiMinh(), t = '{luc}' + pw0, wl = bhW(t, 15) + 18; rr(fx + 46, fy + 6, wl, 30, 11, 'rgba(18,38,44,.9)', GOLD, 2.2); bh(t, fx + 46 + wl / 2, fy + 21, 15, '#ffe9a3', { al: 'center', goi: 0 }); zone('chot', fx + 44, fy + 3, wl + 4, 36, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 con trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw0, cau: 'Chạm để xem chi tiết phần cộng', ic: 'i_luc' }); } ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
+    { const pw0 = lucDoiMinh(), t = '{luc}' + pw0, wl = bhW(t, 15) + 18; rr(fx + 46, fy + 6, wl, 30, 11, 'rgba(18,38,44,.9)', GOLD, 2.2); bh(t, fx + 46 + wl / 2, fy + 21, 15, '#ffe9a3', { al: 'center', goi: 0 }); zone('chot', fx + 44, fy + 3, wl + 4, 36, () => lucSheet('Lực chiến đội', lucChienDoiPhan(teamUnits(S), sucDoi(S)), 'Tổng lực chiến của 3 đồng đội trong đội hình hiện tại.'), { ten: 'Lực chiến đội ' + pw0, cau: 'Chạm để xem chi tiết phần cộng', ic: 'i_luc' }); } ibtn('mx', x + w - 42, y + 9, 32, 'x', closeModal, '#7b6a5c');
   });
   openModal(m); say(doc()); if (xong) { const canh = () => { if (modals.includes(m)) setTimeout(canh, 60); else try { xong(); } catch (e) { vuong(e); } }; setTimeout(canh, 60); }
 }

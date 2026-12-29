@@ -305,7 +305,7 @@ class Battle {
     this.xep(); this.ghi('fx', v, `${this.goi(v)} bị đẩy xuống cuối hàng chờ.`); this.push('delay', { v });
   }
   // ---- quà quê ---- i: ô trong túi. Ăn không mất lượt, mỗi lượt một món
-  viAn(i) { const k = this.qua[i], u = this.cur; if (!k) return 'Ô này trống'; if (!u || u.side) return 'Chờ tới lượt đội mình'; if (this.daAn === this.luotSo) return 'Mỗi lượt chỉ dùng một món'; if (!this.anAi(i).length) return 'Chưa có con nào gục'; return ''; }
+  viAn(i) { const k = this.qua[i], u = this.cur; if (!k) return 'Ô này trống'; if (!u || u.side) return 'Chờ tới lượt đội mình'; if (this.daAn === this.luotSo) return 'Mỗi lượt chỉ dùng một món'; if (!this.anAi(i).length) return 'Chưa có đồng đội nào gục'; return ''; }
   anAi(i) { const d = QUA[this.qua[i]]; return d.to === 'g' ? this.units.filter(u => !u.side && u.hp <= 0) : d.to === 'e' || d.to === 'E' ? this.live(1) : this.live(0); }
   an(i, v) {
     if (this.viAn(i)) return false; const k = this.qua[i], d = QUA[k], l = this.anAi(i), mot = d.to === 'a' || d.to === 'e' || d.to === 'g'; if (mot && !l.includes(v)) v = l[0];
