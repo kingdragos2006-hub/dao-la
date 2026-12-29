@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-12-lung-tua-nui-mat-trong-vinh',
+    ngay: '29/12/2026',
+    ten: 'v2.5.12 — Lưng Tựa Núi Mặt Trông Vịnh',
+    ic: 'i_dat',
+    muc: [
+      'Dáng đảo mở rộng tự nhiên với vũng vịnh, bán đảo, bãi bồi cửa sông và dãy núi đá ôm lưng.',
+      'Phân khu rõ giữa làng quê, bờ vịnh sân đình chợ quê, chùa trên gò cao và không gian thoáng mắt.',
+      'Đường làng và đường núi uốn mềm nối thẳng sân trước công trình, tinh gọn biển hiệu vừa mắt.',
+      'Sửa triệt để ranh giới đất nước, chống chồng lấn công trình cây cối và giãn cách linh thú 3D.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-11-rop-bong-da-cong-mai-dinh',
     ngay: '29/12/2026',
     ten: 'v2.5.11 — Rợp Bóng Đa Cong Mái Đình',
