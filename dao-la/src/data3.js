@@ -42,10 +42,10 @@ const D_IDS = Object.keys(DUYEN), duyenCua = id => D_IDS.filter(k => DUYEN[k].c.
 
 // Sưu tập: mỗi loài cố định một loại thưởng phẳng, quay vòng theo thứ tự SP_IDS: Máu +5, Công và Phép +1, Giáp và Kháng +1, Tốc +1
 const SUU_LOAI = [
-  { k: 'mau',  v: 5, ten: 'Máu +5',           ngan: 'Máu +5',       bh: '{mau}+5' },
-  { k: 'cong', v: 1, ten: 'Công và Phép +1',  ngan: 'Công/Phép +1', bh: '{cong}{phep}+1' },
-  { k: 'thu',  v: 1, ten: 'Giáp và Kháng +1', ngan: 'Giáp/Kháng +1', bh: '{giap}{khang}+1' },
-  { k: 'toc',  v: 1, ten: 'Tốc +1',           ngan: 'Tốc +1',       bh: '{toc}+1' },
+  { k: 'mau',  v: 5, ten: 'Máu +5',           ngan: 'Máu +5',       bh: 'Máu +5' },
+  { k: 'cong', v: 1, ten: 'Công và Phép +1',  ngan: 'Công/Phép +1', bh: 'Công/Phép +1' },
+  { k: 'thu',  v: 1, ten: 'Giáp và Kháng +1', ngan: 'Giáp/Kháng +1', bh: 'Giáp/Kháng +1' },
+  { k: 'toc',  v: 1, ten: 'Tốc +1',           ngan: 'Tốc +1',       bh: 'Tốc +1' },
 ];
 const suuCua = id => { const i = SP_IDS.indexOf(id); return SUU_LOAI[(i < 0 ? 0 : i) % 4]; };
 function suuTong(S) {

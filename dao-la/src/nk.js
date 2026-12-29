@@ -21,10 +21,10 @@ const F_ = '(\\{m[01]_\\w+\\})', Q_ = '(\\d+)', NKQ = [
   [`^Tốn ${Q_} nộ(?: chung)?, còn ${Q_}$`, '{no}−$1  {sang} $2'],
   [`^${F_} (?:bị|nhận) (${FXR}) (?:${Q_} lượt|tới lần đổi sau): .*$`, (m, f, t, n) => `${f} {f_${FXT[t]}}${t}${n ? `  {luot}${n}` : ''}`], [`^${F_} không dính (${FXR}) \\(tỉ lệ (\\d+)%\\)$`, (m, f, t, p) => `${f} {f_${FXT[t]}}×  ${p}%`], [`^${F_} không bị (${FXR}) nhờ (.+)$`, (m, f, t, n) => `${f} {f_${FXT[t]}}×  {net}${n}`],
   [`^${F_} vừa mất lượt nên không dính (${FXR})$`, (m, f, t) => `${f} {f_${FXT[t]}}×  vừa mất lượt`], [`^${F_} là trùm, cưỡng lại được (${FXR}) \\(50%\\)$`, (m, f, t) => `${f} {trum}{f_${FXT[t]}}×  50%`],
-  [`^${F_} hết Bỏng vì bị Ướt$`, '$1 {f_uot} {f_bong}×'], [`^${F_} đang Ướt nên không Bỏng, nhưng hết Ướt$`, '$1 {f_bong}× {f_uot}×'], [`^${F_} bị đánh nên tỉnh ngủ$`, '$1 {trung} {f_ngu}×'],
-  [`^${F_} được gỡ (.+)$`, (m, f, l) => `${f} {sach}${fxMat(l)}`], [`^${F_} (?:hết|mất) (.+)$`, (m, f, l) => `${f} ${fxMat(l)}`],
-  [`^${F_} bị đẩy xuống cuối hàng chờ$`, '$1 {cuoi}'], [`^${F_} vừa bị đẩy rồi, chưa đẩy thêm được$`, '$1 {cuoi}×'], [`^${F_} được đi ngay sau lượt này$`, '$1 {dau}'],
-  [`^${F_} Né được, không mất máu$`, '$1 {f_ne}Né'], [`^${F_} gục$`, '$1 {guc}'], [`^${F_} (?:bị|đang) (Tê|Ngủ gật) nên mất lượt$`, (m, f, t) => `${f} {f_${FXT[t]}}{luot}−1`], [`^${F_} gọi sét đánh ${F_}$`, '$1 {set}{sang} $2'],
+  [`^${F_} hết Bỏng vì bị Ướt$`, '$1 hết Bỏng vì bị Ướt'], [`^${F_} đang Ướt nên không Bỏng, nhưng hết Ướt$`, '$1 hết Ướt, không bị Bỏng'], [`^${F_} bị đánh nên tỉnh ngủ$`, '$1 bị đánh, tỉnh ngủ'],
+  [`^${F_} được gỡ (.+)$`, '$1 gỡ $2'], [`^${F_} (?:hết|mất) (.+)$`, '$1 hết $2'],
+  [`^${F_} bị đẩy xuống cuối hàng chờ$`, '$1 bị đẩy xuống cuối'], [`^${F_} vừa bị đẩy rồi, chưa đẩy thêm được$`, '$1 chưa đẩy thêm được'], [`^${F_} được đi ngay sau lượt này$`, '$1 đi ngay lượt kế'],
+  [`^${F_} Né được, không mất máu$`, '$1 Né được'], [`^${F_} gục$`, '$1 gục'], [`^${F_} (?:bị|đang) (Tê|Ngủ gật) nên mất lượt$`, (m, f, t) => `${f} mất lượt (${t})`], [`^${F_} gọi sét đánh ${F_}$`, '$1 giật sét → $2'],
   [`^Bị động (.+?) của ${F_}(?:: (.*))?$`, (m, t, f, r) => `${f} {net}${t}${r ? '  ' + r.replace(/Phép (\d+) lên (\d+)/, '{phep}$1 {sang} $2').replace(/Công (\d+) lên (\d+)/, '{cong}$1 {sang} $2').replace(/Tốc (\d+) lên (\d+)/, '{toc}$1 {sang} $2').replace(' (', '  (').replace(/, /g, '  ') : ''}`],
   ['^Thứ tự mở màn: (.*)$', (m, l) => '{toc}  ' + l.replace(/ \(Tốc (\d+)\)/g, '$1').replace(/, /g, '  ')], ['^Nắng gắt: .*×([\\d,]+)$', '{nang}{sat}×$1'], ['^(Đội mình (?:thắng|thua))$', (m, t) => (t.endsWith('ng') ? '{cup}' : '{thua}') + t],
 ].map(([r, f]) => [new RegExp(r), f]);
@@ -32,22 +32,18 @@ const F_ = '(\\{m[01]_\\w+\\})', Q_ = '(\\d+)', NKQ = [
 function nkHinh(b, e) {
   if (e.h != null && e.hs === e.s) return e.h; if (!b.nkM) b.nkM = new Map(b.units.map(u => [b.goi(u), matH(u)])); const s = e.s.replace(/\[[01][^\]]*\]/g, m => b.nkM.get(m) || m.slice(2, -1)).replace(/[.:]$/, ''), u = e.u; let h = null, m; e.hs = e.s;
   if (e.t === 'kn') { const d = KN[e.k], n = /vào (\d+) chỗ/.exec(s); h = `${matH(u)} {k_${e.k}}${d.ten}` + (d.to === 's' ? '' : d.to === 'e' || d.to === 'a' ? `  {sang} ${e.v === u ? '{minh}' : matH(e.v)}` : d.to === 'A' ? `  {sang} ${u.side ? '{dich3}' : '{ban3}'}` : d.to === 'E' ? `  {sang} ${u.side ? '{ban3}' : '{dich3}'}` : `  {sang} {ngau}×${n ? n[1] : 1}`); }
-  else if (m = /^Bảo vật (.+?)(?: đủ (\d+) [^:]+)?: /.exec(s)) { const k = nkTim(BAU, m[1]), B = BAU[k]; h = `{${k}}${B.ten}  ${m[2] ? '' : bhNap(B) + '  {sang} '}${bhHT(B)}`; }
+  else if (m = /^Bảo vật (.+?)(?: đủ (\d+) [^:]+)?: /.exec(s)) { const k = nkTim(BAU, m[1]), B = BAU[k]; h = `{${k}}${B.ten}: ${m[2] ? '' : bhNap(B) + ' → '}${bhHT(B)}`; }
   else if (/^Túi quà: /.test(s)) h = '{tui}  ' + s.slice(9).split(', ').map(t => `{${nkTim(QUA, t)}}`).join(' ');
-  else if (m = /^Đội mình dùng (.+?)(?: (?:lên|cho) (\{m\w+\}))?: /.exec(s)) { const k = nkTim(QUA, m[1]); h = `{ban3} {${k}}${m[1]}${m[2] ? '  {sang} ' + m[2] : ''}  ${bhHT(QUA[k])}`; }
-  else if (m = /^Sưu tập \((\d+) loài\)/.exec(s)) h = `{suu}${m[1]}  ${bhSuu(b.ht.suu)}`;
+  else if (m = /^Đội mình dùng (.+?)(?: (?:lên|cho) (\{m\w+\}))?: /.exec(s)) { const k = nkTim(QUA, m[1]); h = `{${k}}${m[1]}${m[2] ? ' → ' + m[2] : ''} · ${bhHT(QUA[k])}`; }
+  else if (m = /^Sưu tập \((\d+) loài\)/.exec(s)) h = `Sưu tập (${m[1]} loài): ${bhSuu(b.ht.suu)}`;
   else if (m = /^Luật (.+)$/.exec(s)) h = `{${luatH(b.luat)}}${m[1]}`;
   else if (/được cộng riêng: /.test(s)) h = `${matH(u)} ${bhSuc({ them: u.bo.them })}`;
-  else if (e.c && u && u.bo && (m = /^Duyên (.+?) bậc (\d)/.exec(s))) { const d = u.bo.ds.find(d => d.ten === m[1]); h = d ? `{duyen}${d.ten}  ${bhHK[d.n](so(d.v))}` : null; }
-  else if (/^Vào trận/.test(s)) h = `{danh}Vào trận${b.luat ? `  {${luatH(b.luat)}}${b.luat.ten}: ${lc(b.luat.mo)}` : ''}`; else if (/^Ban đêm, duyên/.test(s)) h = '{dem}{duyen}50%  {suu}100%'; else if (/soi được bộ sưu tập/.test(s)) h = `{dich3}{duyen}  ${[b.ht.dich && bhSuc({ them: b.ht.dich }), b.ht.dichSuu && b.ht.dichSuu.n && bhSuu(b.ht.dichSuu)].filter(Boolean).join('  ')}`;
+  else if (e.c && u && u.bo && (m = /^Duyên (.+?) bậc (\d)/.exec(s))) { const d = u.bo.ds.find(d => d.ten === m[1]); h = d ? `Duyên ${d.ten}: ${bhHK[d.n](so(d.v))}` : null; }
+  else if (/^Vào trận/.test(s)) h = `{danh}Vào trận${b.luat ? `  {${luatH(b.luat)}}${b.luat.ten}: ${lc(b.luat.mo)}` : ''}`; else if (/^Ban đêm, duyên/.test(s)) h = 'Ban đêm: Duyên 50% · Sưu tập 100%'; else if (/soi được bộ sưu tập/.test(s)) h = `Địch sao chép: ${[b.ht.dich && bhSuc({ them: b.ht.dich }), b.ht.dichSuu && b.ht.dichSuu.n && bhSuu(b.ht.dichSuu)].filter(Boolean).join(' · ')}`;
   if (h == null) { h = s; for (const [r, f] of NKQ) if (r.test(s)) { h = s.replace(r, f); break; } } return e.h = h.replace(/ {3,}/g, '  ').trim();
 }
-// cách tính sát thương: mỗi hệ số một hình
-const HSO = { 'địch Ướt': '{f_uot}', 'Hăng': '{f_hang}', 'Cay mắt': '{f_cay}', 'địch dưới nửa máu': '{ket}', 'bộ Lửa Rơm': '{do}Lửa Rơm', 'Lửa Rơm hai lượt đầu': '{do}{luot}1-2', 'bộ Sương Muối': '{do}Sương Muối', 'duyên đỡ bớt': '{duyen}{nhe}', 'nắng gắt': '{nang}', 'chí mạng': '{chi}', 'dao động': ' may rủi' };
-const HET = Object.fromEntries(HE_IDS.map(k => [EL[k].ten, k]));
-const hetH = s => s.split('/').map(p => HET[p] ? `{${heBT(HET[p])}}` : p).join('');
-function hsoH(t, b) { let m; if (HSO[t]) return HSO[t]; if (m = /^(Giáp|Kháng) (\d+)( đã nứt)?$/.exec(t)) return `${m[1] === 'Giáp' ? '{giap}' : '{khang}'}${m[2]}${m[3] ? '{f_nut}' : ''}`; if (m = /^(\S+) (khắc|kháng|vô hiệu) (\S+)$/.exec(t)) if (m[1].split('/').every(p => HET[p]) && m[3].split('/').every(p => HET[p])) return `${hetH(m[1])}${m[2] === 'khắc' ? '{len}' : m[2] === 'kháng' ? '{xuong}' : '{vohieu}'}${hetH(m[3])}`; if ((m = /^địch (.+)$/.exec(t)) && FXT[m[1]]) return `{f_${FXT[m[1]]}}`; if (b.luat && b.luat.ten === t) return `{${luatH(b.luat)}}`; return '{net}' + t; }
-const nkTinh = (b, e) => e.cth || (e.cth = e.ct.replace(/^Công /, '{cong}').replace(/^Phép /, '{phep}').replace(/ × ([\d,]+) \(([^()]+)\)/g, (m, x, t) => `  ×${x}${hsoH(t, b)}`).replace(/ = (\d+)$/, '  = $1'));
+// cách tính sát thương: viết gọn bằng chữ dễ đọc, không ghép chuỗi nhiều biểu tượng
+const nkTinh = (b, e) => e.cth || (e.cth = e.ct.replace(/ × ([\d,]+) \(([^()]+)\)/g, '  ×$1 ($2)').replace(/ = (\d+)$/, '  = $1'));
 const nkCau = e => (e.s + (e.ct ? ' Cách tính: ' + e.ct + '.' : '')).replace(/\[[01]([^\]]*)\]/g, '$1');
 
 /* Tấm nhật ký trượt ra từ bên phải, màn nào cũng gọi được: K là trạng thái của tấm (nkMoi()), b là trận. K.mo: đang mở; K.day = 1: kéo xuống dòng mới nhất; K.ct: có hiện cách tính */
@@ -78,10 +74,12 @@ const LOIH = {
   },
   // câu nhắc ở thanh tin. o: { mine đang chờ người chơi, i ô đang chọn (không chọn thì -1), tin dòng hình của hành động gần nhất, moi người mới chưa dùng kỹ năng lần nào (vẫn đọc bằng lời), auto }
   nhac(b, o) {
-    if (o.mine && !(o.i >= 0)) return o.moi ? 'Chạm kỹ năng để chọn đánh, giữ tay lên kỹ năng để xem mô tả' : o.tin; if (o.mine) { const k = b.cur.kn[o.i], vi = b.vi(b.cur, o.i); const dk = typeof knEff === 'function' ? knEff(k, b.cur.dang) : KN[k]; return vi ? `{k_${k}} ${vi}` : LOI.mot(k, b.cur.dang) ? `{cham}{sang}${dk.to === 'e' ? '{dich}' : '{ban}'}` : `{cham}{sang}{k_${k}}`; } return o.tin || (o.auto ? '{tu}' : '');
+    if (o.mine && !(o.i >= 0)) return o.moi ? 'Chạm kỹ năng để chọn đánh, giữ tay lên kỹ năng để xem mô tả' : o.tin;
+    if (o.mine) { const k = b.cur.kn[o.i], vi = b.vi(b.cur, o.i); const dk = typeof knEff === 'function' ? knEff(k, b.cur.dang) : KN[k]; return vi ? `${KN[k].ten}: ${vi}` : LOI.mot(k, b.cur.dang) ? (dk.to === 'e' ? 'Chạm vào 1 địch để ra đòn' : 'Chạm vào 1 đồng đội') : 'Chạm lại kỹ năng để dùng'; }
+    return o.tin || (o.auto ? 'Đang tự đánh' : '');
   },
   // câu nhắc lúc mở túi quà. i: ô quà đang chọn, không chọn thì -1
-  nhacTui(b, i, mine) { const k = i >= 0 ? b.qua[i] : null, d = k && QUA[k]; return !mine ? 'Chờ tới lượt đội mình' : d ? `{cham}{sang}${{ a: '{ban}', e: '{dich}', g: '{guc}' }[d.to] || '{' + k + '}'}` : b.daAn === b.luotSo ? '{tui}{tich}  {sang} {kn_}' : nhanMoi('tui') ? 'Dùng một món không mất lượt' : '{tui}{luot}×0'; },
+  nhacTui(b, i, mine) { const k = i >= 0 ? b.qua[i] : null, d = k && QUA[k]; return !mine ? 'Chờ tới lượt đội mình' : d ? ({ a: 'Chạm vào 1 đồng đội', e: 'Chạm vào 1 địch', g: 'Chạm vào đồng đội đã gục' }[d.to] || 'Chạm lại món quà để dùng') : b.daAn === b.luotSo ? 'Đã dùng quà lượt này — chọn kỹ năng để đánh' : 'Dùng 1 món quà (không mất lượt)'; },
   // ước lượng: khoảng bao nhiêu, mỗi nhát, và khắc hệ hay hạ được. o: { n, m, kill, ne, nhat }
   uoc: o => o.m === 0 ? '{vohieu}×0' : `~${o.n}${o.nhat ? '{ngau}' : ''}${o.ne ? '{f_ne}' : o.kill ? '{guc}' : o.m >= 2 ? '{len}×2' : o.m > 1 ? '{len}' : o.m <= 0.5 ? '{xuong}×0,5' : o.m < 1 ? '{xuong}' : ''}`,
   // dòng nhỏ dưới tên trận: luật gì, nắng gắt tới đâu

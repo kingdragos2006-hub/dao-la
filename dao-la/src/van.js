@@ -30,7 +30,14 @@ const NOI_VAN = (k, x) => dongKN(k, 'lua', 0, x).slice(0, -1).map(l => l[1]).joi
 // mấy nhãn nhỏ cạnh tên: hệ, chờ hồi, nộ, cấp mở. Đoạn văn khỏi phải nhắc lại
 function nhanKN(k, el, o = 0, nt, dang = 1) {
   const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k];
-  return [d.n ? 'Không tính hệ' : d.suc ? 'Hệ ' + EL[el].ten : '', d.ult ? 'Cần ' + (nt === 'muc2' ? 75 : NO_MAX) + ' nộ' : d.suat ? 'Có ' + d.suat.co + ' suất, nạp ' + d.suat.nap + ' lượt' : d.cd ? 'Hồi ' + d.cd + ' lượt' : d.gia ? '' : 'Lượt nào cũng dùng được', d.gia && d.gia.mau ? 'Trả ' + d.gia.mau + '% máu' : '', d.gia && d.gia.no ? 'Tốn ' + d.gia.no + ' nộ' : '', d.dang ? 'Đổi dáng' : '', d.bay ? 'Gài bẫy ' + d.bay.giu + ' lượt' : '', d.tich ? 'Tích ' + d.tich[1] + ' dấu' : '', d.xa ? 'Xả dấu' : '', d.sau ? 'Nối chuỗi' : '', d.khi ? 'Có điều kiện' : '', d.rut ? 'Rút ' + d.rut + ' lượt chờ' : '', d.ult ? '' : 'Dùng được +' + NO_DUNG + ' nộ', !d.ult && o && KN_MO[o] > 1 ? 'Mở ở cấp ' + KN_MO[o] : ''].filter(Boolean);
+  return [
+    d.n ? 'Không tính hệ' : d.suc ? 'Hệ ' + EL[el].ten : '',
+    d.ult ? 'Cần ' + (nt === 'muc2' ? 75 : NO_MAX) + ' nộ' : d.suat ? 'Có ' + d.suat.co + ' suất, nạp ' + d.suat.nap + ' lượt' : d.cd ? 'Hồi ' + d.cd + ' lượt' : d.gia ? '' : 'Lượt nào cũng dùng được',
+    d.gia && d.gia.mau ? 'Trả ' + d.gia.mau + '% máu' : '',
+    d.gia && d.gia.no ? 'Tốn ' + d.gia.no + ' nộ' : '',
+    d.ult ? '' : 'Dùng được +' + NO_DUNG + ' nộ',
+    !d.ult && o && KN_MO[o] > 1 ? 'Mở ở cấp ' + KN_MO[o] : ''
+  ].filter(Boolean);
 }
 // bị động: k là khoá trong NET ('cualo', 'cualo2'...). Nơi chật thì vẫn dùng câu ngắn NET[k].mo
 const vanNet = k => VAN_NET[k] || NET[k].mo;

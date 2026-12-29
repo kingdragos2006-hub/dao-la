@@ -47,8 +47,11 @@ const rong_ = b => !b.ds.length;
 // chữ thưởng rút ngắn cho chỗ hẹp
 const HKN = { mau: v => 'Máu +' + v + '%', thu: v => 'Giáp, Kháng +' + v + '%', toc: v => 'Tốc +' + v + '%', cong: v => 'Công, Phép +' + v + '%', chi: v => 'Chí mạng +' + v + '%', khien: v => 'Khiên ' + v + '% máu', nang: v => 'Sẵn ' + v + ' nộ', hoi: v => 'Hồi ' + v + '% máu mỗi lượt', giam: v => 'Nhẹ đòn ' + v + '%' };
 const haiCau = (k, v) => [HK[k](so(v)), HKN[k](so(v))];
-// tách một thưởng thành phần hình và phần số, để hình chỉ phải vẽ một lần cho cả dãy bậc
-const hinhHK = k => bhHK[k]('').match(/\{\w+\}/g), soHK = (k, v) => bhHK[k](so(v)).replace(/\{\w+\}/g, '');
+// tách một thưởng thành phần tiêu đề gọn và phần số
+const HINH_HK = { mau: ['{mau}'], thu: ['Giáp/Kháng'], toc: ['{toc}'], cong: ['Công/Phép'], chi: ['{chi}'], khien: ['{khien}'], nang: ['{no}'], hoi: ['Hồi/lượt'], giam: ['Giảm ST'] };
+const TEN_HK = { mau: 'Máu', thu: 'Giáp và Kháng', toc: 'Tốc', cong: 'Công và Phép', chi: 'Chí mạng', khien: 'Khiên đầu trận', nang: 'Nộ đầu trận', hoi: 'Hồi máu mỗi lượt', giam: 'Giảm sát thương nhận' };
+const hinhHK = k => HINH_HK[k] || ['{duyen}'];
+const soHK = (k, v) => ({ mau: '+' + v + '%', thu: '+' + v + '%', toc: '+' + v + '%', cong: '+' + v + '%', chi: '+' + v + '%', khien: v + '%', nang: '+' + v, hoi: v + '%', giam: v + '%' }[k] || String(v));
 // điều kiện của bậc i trong một duyên
 const dkDuyen = (k, i) => { const t = DUYEN[k].t; return t === 'lon' ? '{lon}×2' : `{${t}}${DK[t].moc[i]}`; };
 // bậc sau của duyên, đủ câu
@@ -78,8 +81,9 @@ function theBac(X, Y, w, h, o) {
 /* Thang bậc: mỗi bậc một ô, trên là điều kiện, dưới là được bao nhiêu; ô đầu là hình của thứ được cộng.
    dau: các dòng hình ở ô đầu, ds: [{ dk (dòng hình) hay mats (mặt thú), kq, m: 2 đã đạt, 1 bậc kế, 0 còn xa, ten: câu đủ chữ }] */
 function thang(x, y, w, h, dau, cauDau, ds) {
-  const g = 6, s0 = dau.length > 1 ? Math.min(16, h * .31) : 23, w0 = Math.max(30, ...dau.map(t => bhW(t, s0))) + (dau.some(t => /\}./.test(t)) ? 18 : 8), n = ds.length, X0 = x + w0, cw = (x + w - X0 - g * (n - 1)) / n, vua_ = (l, z) => { while (z > 12 && l.some(t => t && bhW(t, z) > cw - 10)) z -= .5; return z; }, s1 = vua_(ds.map(d => d.dk), 14.5), s2 = vua_(ds.map(d => d.kq), h > 56 ? 18 : 17);
-  dau.forEach((t, i) => bh(t, x + (w0 - (w0 > 44 ? 14 : 6)) / 2, y + h * (i + .5) / dau.length, s0, INK, { al: 'center', goi: 0 })); goi(x - 2, y, w0, h, cauDau[0], cauDau[1]);
+  const laChu = dau.some(t => !/^\{\w+\}$/.test(t));
+  const g = 6, s0 = laChu ? chuMin(12.2) : (dau.length > 1 ? Math.min(16, h * .31) : 23), w0 = Math.min(w * .3, Math.max(30, ...dau.map(t => bhW(t, s0))) + (laChu ? 12 : dau.some(t => /\}./.test(t)) ? 18 : 8)), n = ds.length, X0 = x + w0, cw = (x + w - X0 - g * (n - 1)) / n, vua_ = (l, z) => { while (z > 12 && l.some(t => t && bhW(t, z) > cw - 10)) z -= .5; return z; }, s1 = vua_(ds.map(d => d.dk), 14.5), s2 = vua_(ds.map(d => d.kq), h > 56 ? 18 : 17);
+  dau.forEach((t, i) => bh(t, x + (w0 - (laChu ? 4 : w0 > 44 ? 14 : 6)) / 2, y + h * (i + .5) / dau.length, s0, INK, { al: 'center', goi: 0, max: w0 - 6 })); goi(x - 2, y, w0, h, cauDau[0], cauDau[1]);
   ds.forEach((d, i) => { const X = X0 + i * (cw + g), M = [['#efe3c6', '#b9aa88'], ['#fff0c4', GOLD], ['#dcebc4', '#57a84c']][d.m], c = X + cw / 2; rr(X, y, cw, h, 9, M[0], M[1], d.m === 1 ? 3 : 2); if (d.mats) d.mats.forEach((id, j) => mat(id, S.own[id] ? S.own[id].evo : 0, c - 21 + j * 22, y + h * .3 - 10, 20, { lw: 1.6, toi: !S.own[id] })); else bh(d.dk, c, y + h * .3, s1, d.m ? INK : CHU_MO, { al: 'center', goi: 0 }); tx(d.kq, c, y + h * .72, s2, d.m === 2 ? '#2d5b2f' : d.m ? INK : CHU_MO, { al: 'center' }); if (d.m === 2) tick(X - 4, y - 5, 16); goi(X - g / 2, y, cw + g, h, d.ten); });
 }
 // các con của một hội hay một vùng: đã có trước, chưa có sau và mờ đi kèm chỗ tìm. Trả về chiều cao; do_ = 1 thì chỉ đo
@@ -135,7 +139,7 @@ class DuyenScr {
         else if (hai && !mt) veCho(id, A, y2 + 3, wa, 14.5, noiRu(id)[1] === 'k' ? '' : ' {keu}'); else { veCho(id, A, y2, wa, 14.5); const t = TIENG[id]; if (!mt && bhW('{keu}' + t, 12.1, 'b') <= wa) bh('{keu}' + t, A, y2 + 17, 12.5, '#7a3a1c', { max: wa, goi: 0, f: 'b' }); else if (!mt) tx(t, A, y2 + 17, 12.3, '#7a3a1c', { max: wa, f: 'b' }); }
         goi(X, q, cw, hh, tenCo(id), o ? T.so(v) + (ke ? du ? ', đủ cho bậc ' + (b + 1) : ', cần ' + docCua(id, D.t, m) : '') + (trongDoi(id) ? '. Trong đội' : '. Đang ở nhà') : where(id)); zone('dc' + j, X, q, cw, hh, () => this.trang(id));
       }); q += hh + 9;
-      thang(x + 12, q, w - 24, hT, hinhHK(D.k), [hinhHK(D.k).map(t => tenBT(t.slice(1, -1))).join(', ')], D.h.map((v, i) => ({ mats: i ? null : D.c, dk: i ? dkDuyen(k, i) : '', kq: soHK(D.k, v), m: i < b ? 2 : i === b ? 1 : 0, ten: (i ? coMot(k) ? 'Cả hai đã lớn' : (D.t === 'lon' ? 'Cả hai ' : 'Cùng ') + T.doc(T.moc[i]) : 'Đủ hai con') + ': ' + lc(HK[D.k](so(v))) }))); q += hT + 8;
+      thang(x + 12, q, w - 24, hT, hinhHK(D.k), [TEN_HK[D.k] || D.ten], D.h.map((v, i) => ({ mats: i ? null : D.c, dk: i ? dkDuyen(k, i) : '', kq: soHK(D.k, v), m: i < b ? 2 : i === b ? 1 : 0, ten: (i ? coMot(k) ? 'Cả hai đã lớn' : (D.t === 'lon' ? 'Cả hai ' : 'Cùng ') + T.doc(T.moc[i]) : 'Đủ hai con') + ': ' + lc(HK[D.k](so(v))) }))); q += hT + 8;
       q += para(D.ta, x + 14, q, w - 28, zt, CHU_MO, { lh: zt * 1.4 }) + 5; this.full = q - y - 37;
     });
   }
@@ -152,10 +156,10 @@ class DuyenScr {
     const maxS = { mau: 0, cong: 0, thu: 0, toc: 0 };
     for (const id of SP_IDS) { const s = suuCua(id); maxS[s.k] += s.v; }
     const rows = [
-      ['mau', 'Máu', suu.mau, maxS.mau, '{mau}+' + suu.mau],
-      ['cong', 'Công và Phép', suu.cong, maxS.cong, '{cong}{phep}+' + suu.cong],
-      ['thu', 'Giáp và Kháng', suu.thu, maxS.thu, '{giap}{khang}+' + suu.thu],
-      ['toc', 'Tốc', suu.toc, maxS.toc, '{toc}+' + suu.toc],
+      ['mau', 'Máu', suu.mau, maxS.mau, 'Máu +' + suu.mau],
+      ['cong', 'Công và Phép', suu.cong, maxS.cong, 'Công/Phép +' + suu.cong],
+      ['thu', 'Giáp và Kháng', suu.thu, maxS.thu, 'Giáp/Kháng +' + suu.thu],
+      ['toc', 'Tốc', suu.toc, maxS.toc, 'Tốc +' + suu.toc],
     ];
     const gap = h < 270 ? 4 : 6, rh = clamp((y + h - 10 - q - gap * 3) / 4, 26, 52);
     rows.forEach(([k, ten, v, mx, s], i) => {

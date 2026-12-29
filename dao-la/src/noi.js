@@ -10,7 +10,7 @@ const NOI = {
   tao(at) {
     const tr = tranOf(S, at), foes = tr.foes(Math.random), ht = hoTro(S, at), l = tr.luat, d = tr.kieu === 'do', hd = !!tr.haiDot, b = new Battle([teamFor(S, at), hd ? doiDot1(S, at, foes) : foes], Math.random, l, ht);
     // ten, mo, moMs: câu mở trận và để nó bao lâu; dong: đã có kết quả; quaDung: quà đã lấy ra dùng
-    return { at, tr, kieu: tr.kieu, st: tr.st, ten: tr.st.ten + (tr.kieu === 'dem' ? ' ban đêm' : ''), mo: l ? `{${luatH(l)}}${l.ten}: ${lc(l.mo)}` : d ? '{toc}×2  {cup}{sang}{vaodoi}' : tr.st.boss ? '{trum}{sang}{guc}' : '{dich3}{sang}{guc}', moMs: l || d ? 1500 : 900,
+    return { at, tr, kieu: tr.kieu, st: tr.st, ten: tr.st.ten + (tr.kieu === 'dem' ? ' ban đêm' : ''), mo: l ? `{${luatH(l)}}${l.ten}: ${lc(l.mo)}` : d ? 'Lượt nhanh ×2 · Thắng để rủ về đội' : tr.st.boss ? 'Hạ gục Trùm để qua ải' : 'Hạ gục cả 3 địch', moMs: l || d ? 1500 : 900,
       sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [], dot: 1, tongDot: hd ? 2 : 1, dich2: hd ? foes : null };
   },
   // người chơi vừa vào trận / đánh xong / bỏ trận. Gọi mấy lần cũng chỉ tính một lần
