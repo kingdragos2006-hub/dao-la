@@ -72,27 +72,25 @@
         a.nhun(.78, 120); await wait(120); if (S.lanDien !== lan) return;
         a.di({ x: a.nha.x, z: a.nha.z, y: 0 }, 420, { cao: 1.25, ease: 'io' });
         let daLat = 0;
-        const trP = [];
         await H._chay(420, (t, k) => {
           if (S.lanDien !== lan) return;
-          // cú lộn vòng rõ nét trước khi đóng bộ dáng mới!
+          // cú lộn vòng rõ nét rồi lật hình thái ngay giữa đỉnh nhảy, khiên/hiệu ứng chỉ bật lúc đáp xuống mặt sân
           a.ng[2] = k < .5 ? k * 360 : (1 - k) * 360;
           if (!daLat && k >= .5) {
             daLat = 1;
-            trP.push(c.trung()); // kích hoạt e.t === 'dang' -> lật thân sang Dáng Úp (hoặc Dáng Ngửa)!
+            a.datDang(sangUp ? 2 : 1);
           }
         });
         a.ng[2] = 0;
         if (S.lanDien !== lan) return;
-        // Rơi ầm xuống sóng: tung vương miện nước + hiệu ứng đội!
+        // Rơi ầm xuống sóng: tung vương miện nước rồi mới kích hoạt khiên / tăng tốc đúng nhịp chạm sân!
         H.nuocVo(a.noi('chan').toArray(), 1.6, 1);
         cam.rung(.14);
-        for (const q of ds) {
-          if (sangUp) H.khien(q.noi('chan'), '#48b2f0', { beo: q.diem.beo * .95, cao: q.diem.cao * .85 });
-          else H.tan([q.nha.x, .3, q.nha.z], HM.gio, 12, { r: .9, v: .5, len: 2.2, cuon: 6 });
+        if (!sangUp) {
+          for (const q of ds) H.tan([q.nha.x, .3, q.nha.z], HM.gio, 12, { r: .9, v: .5, len: 2.2, cuon: 6 });
         }
-        await Promise.all(trP);
-        await wait(160);
+        const tr = c.trung();
+        await Promise.all([tr, wait(160)]);
       } finally { don(S, ms); await ve(c, lan); }
     },
 
@@ -134,10 +132,7 @@
             m.scale.setScalar(Math.max(.001, 1.55 * e));
           });
           if (S.lanDien !== lan) return;
-          for (const q of ds) {
-            H.hoiMau(q.noi('chan'), { beo: q.diem.beo, mau: '#248ae0' });
-            H.khien(q.noi('chan'), '#48b2f0', { beo: q.diem.beo * .95, cao: q.diem.cao * .85 });
-          }
+          for (const q of ds) H.tan([q.nha.x, 1.4, q.nha.z], HM.nuoc, 10, { r: .85, v: .3, len: -.8 });
           const tr = c.trung();
           await H._chay(200, (t, k) => { if (m) m.scale.setScalar(Math.max(.001, 1.55 * (1 - k))); });
           await tr;

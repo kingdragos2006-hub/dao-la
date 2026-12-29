@@ -66,7 +66,6 @@
           S.canh.gach && S.canh.gach(g[0], g[2], 1.2);
         } else {
           H.nuocVo(g, 1.5, 1);
-          H.khien(g, '#48b2f0', { beo: a.diem.beo * .95, cao: a.diem.cao * .85 });
         }
         cam.rung(.14);
         const tr = c.trung();
@@ -88,7 +87,6 @@
           for (const q of ds) {
             const p = q.noi('dinh').toArray();
             for (let i = 0; i < 8; i++) H.L.h('giot', [p[0] + h2R(-.5, .5), p[1] + h2R(.4, 1.0), p[2] + h2R(-.5, .5)], [0, -1.8, 0], { w: .09, h: .18, g: 8, l: .52, mau: '#38b4f0', mau2: '#ffffff' });
-            H.hoiMau(q.noi('chan'), { beo: q.diem.beo, mau: '#248ae0' });
             if (q !== a) q.nhay(.32, 280);
           }
           const tr = c.trung();

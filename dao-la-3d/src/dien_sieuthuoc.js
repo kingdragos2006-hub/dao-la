@@ -71,7 +71,6 @@
         // Hơi thuốc ấm bốc từ chén sang bao bọc đồng đội
         H.luaLen([bx, .55, bz], 6, { r: .3, to: .65, len: 1.2 });
         H.khoi2([pT[0], .6, pT[2]], 7, { mau: '#9634cc', mau2: '#c8ff8c', r: .8, op: .55, len: 1.3 });
-        H.hoiMau(pT, { beo: tgt.diem.beo, mau: '#9634cc' });
         if (tgt !== a) tgt.nhay(.32, 280);
         const tr = c.trung();
         await wait(340);
@@ -105,7 +104,6 @@
         });
         if (S.lanDien !== lan) return;
         for (const q of ds) {
-          H.hoiMau(q.noi('chan'), { beo: q.diem.beo, mau: '#9634cc' });
           H.tan([q.nha.x, .35, q.nha.z], HM.doc, 10, { r: .85, v: .25, len: 1.8 });
         }
         const tr = c.trung();
@@ -147,7 +145,6 @@
         H.loa([g.x, 1.4, g.z], ['#b8ff5e', '#ffffff'], 1.4, 340);
         H.vong([g.x, 1.2, g.z], '#9634cc', 2.4, { dung: 1, ms: 420, gan: .2 });
         for (const q of ds) {
-          H.hoiMau(q.noi('chan'), { beo: q.diem.beo * 1.1, mau: '#9634cc' });
           H.tan([q.nha.x, .3, q.nha.z], ['#b8ff5e', '#ffffff'], 12, { r: .9, v: .3, len: 2.4 });
           if (q !== a) q.nhay(.38, 320);
         }

@@ -79,7 +79,6 @@
           H.set2([pA[0], pA[1] + .9, pA[2]], dst, { ms: 380, day: .08, lech: .08, mau: HM.via });
         }
         H.vung(a.noi('chan').toArray(), 1.65, 1.6);
-        H.khien(a.noi('chan'), '#9b8ef5', { beo: a.diem.beo * .95, cao: a.diem.cao * .85 });
         H.tan([a.nha.x, .3, a.nha.z], HM.via, 16, { r: 1.1, v: .4, len: 2.0, cuon: 5 });
         const tr = c.trung();
         await wait(320);

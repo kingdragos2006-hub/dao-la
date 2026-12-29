@@ -238,6 +238,7 @@ const Xem3D = window.Xem3D = {
       if (!d) return;
       try { if (typeof TG !== 'undefined' && TG.sanTran) TG.sanTran([caster]); } catch (e) {}
       b.next(); b.take();
+      for (const u of b.units) { u.shield = 0; u.fx = {}; } // xóa khiên/bổ trợ đầu trận của bị động hay bộ đồ để xem chiêu luôn bắt đầu sạch
       const allies = b.units.filter(u => !u.side && u !== caster), foes = b.units.filter(u => u.side);
       b.q = [caster, ...foes, ...allies]; b.cuaU = b.dang = caster; caster.no = 100; caster.cd = [0, 0, 0, 0]; caster.dang = dang0;
       if (d.hoi || d.hoiM || d.hoiY || caster.nt === 'cualo2') for (const u of [caster, ...allies]) u.hp = Math.round(u.max * .55);
@@ -247,12 +248,27 @@ const Xem3D = window.Xem3D = {
       if (d.tan) for (const u of foes) u.fx.hang = 2;
       if (d.neu) for (const u of foes) u.fx[d.neu[0]] = 2;
       const tgt = d.to === 'a' ? (allies[0] || caster) : d.to === 'e' ? (foes.find(u => u.i === 1) || foes[0]) : b.targets(caster, k)[0];
+      const chupTT = () => b.units.map(u => ({
+        u, hp: u.hp, shield: u.shield, no: u.no, dang: u.dang || 1,
+        fx: Object.assign({}, u.fx), dau: Object.assign({}, u.dau),
+        bay: u.bay ? Object.assign({}, u.bay) : null,
+      }));
+      const traTT = ds => {
+        for (const t of ds) {
+          t.u.hp = t.hp; t.u.shield = t.shield; t.u.no = t.no; t.u.dang = t.dang;
+          t.u.fx = Object.assign({}, t.fx); t.u.dau = Object.assign({}, t.dau);
+          t.u.bay = t.bay ? Object.assign({}, t.bay) : null;
+        }
+      };
+      const truoc = chupTT();
       b.play(idx, tgt);
       const evs = b.take();
+      const sau = chupTT();
       const dangMoi = caster.dang || 1;
-      caster.dang = dang0; // để SAN.vao bắt đầu từ dáng cũ trước khi chiêu lật sang dáng mới trong evs
+      traTT(truoc); // trả về đúng trạng thái trước khi ra chiêu để SAN.vao không bật sẵn khiên/hiệu ứng sớm
       await N.vao(b.units, { em: 1 });
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
+      traTT(sau); // khôi phục số liệu cuối để mot('fx') và finally đồng bộ chuẩn sau khi diễn
       nudge(2600);
       await N.dien(evs);
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;

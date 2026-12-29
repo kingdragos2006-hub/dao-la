@@ -805,6 +805,7 @@ const { dienChung, kieuChung } = (() => {
       if (S.lanDien !== c.lan) return;
       const msds = [], s0 = v.s || 1;
       try {
+        const thu = [];
         await Promise.all(ds.map((q, i) => wait(i * 110).then(async () => {
           if (S.lanDien !== c.lan) return;
           const m = dcTao(S, v.id); msds.push(m);
@@ -819,11 +820,11 @@ const { dienChung, kieuChung } = (() => {
           H.no(B, HE[he].va, { n: 10, luc: 2, len: 2, to: .75 });
           if (q !== a) mung(q);
           phuc(c, q);
-          await H._chay(160, (t, k) => m.scale.setScalar(max(.001, s0 * (1 - k))));
+          thu.push(H._chay(160, (t, k) => m.scale.setScalar(max(.001, s0 * (1 - k)))));
         })));
         if (S.lanDien !== c.lan) return;
         const tr = c.trung();
-        await Promise.race([tr, wait(320)]);
+        await Promise.all([Promise.race([tr, wait(320)]), Promise.all(thu)]);
       } finally { dcBo(S, msds); }
       if (S.lanDien !== c.lan) return;
       if (lon) await hetXa(c, Promise.resolve()); else await ketDoi(c, Promise.resolve());

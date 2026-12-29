@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-9-dung-nhip-chieu-moi-no',
+    ngay: '29/12/2026',
+    ten: 'v2.5.9 — Đúng Nhịp Chiêu Mới Nở',
+    ic: 'khien',
+    muc: [
+      'Sửa lỗi bật khiên và hào quang trạng thái sớm khi thú chưa tung xong chiêu ở cả xem trước lẫn trong trận.',
+      'Đòn vừa đánh vừa tự bọc khiên hoặc hồi máu giờ kích hoạt gọn sau khi thú đánh xong và về thế.',
+      'Đồng bộ nhịp nở khiên, hồi máu, đổi dáng và vỡ khiên trên toàn bộ kỹ năng 3D và 2D, bỏ hiệu ứng lặp đôi.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-8-dao-rang-nang-dem-len-den',
     ngay: '29/12/2026',
     ten: 'v2.5.8 — Đảo Rạng Nắng Đêm Lên Đèn',

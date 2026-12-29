@@ -18,9 +18,6 @@
     const k = (t % 5.4) / .62, nh = k < 1 && !c.banDien ? q : 0; if (nh) { const u = k < .28 ? -Math.sin(k / .28 * Math.PI) * .08 : k < .74 ? .06 * Math.sin((k - .28) / .46 * Math.PI) : -Math.sin((k - .74) / .26 * Math.PI) * .06, y = k > .28 && k < .74 ? Math.sin((k - .28) / .46 * Math.PI) * .15 : 0; c.set('goc', null, [0, y, 0], [1 - u * .6, 1 + u, 1 - u * .6]); if (y) { c.set('tayT', [0, 0, 6 + y * 260]); c.set('tayP', [0, 0, -6 - y * 260]); } } else c.set('goc', null, [0, 0, 0]);
   };
 
-  // đợi tới lúc khiên của trận thật sự nở ra (đòn có thể kéo theo phản đòn, gục...) để khép áo đúng nhịp
-  const doiKhien = async (H, xong) => { let het = 0; xong.then(() => { het = 1; }); for (let t = 0; t < 2400 && !het && !H.mi.some(m => m.k === 'sen'); t += 20) await wait(20); };
-
   const RE = '#cda98c'; // nâu rễ, sậm hơn gạch sân cho dễ thấy từ xa
   // một sợi rễ trồi lên khỏi mặt gạch, uốn éo chạy từ chân Măng tới sát chân địch. cach: dừng trước tâm địch bao xa
   const reChay = (H, p, q, ms, lech, cach = .5) => {
@@ -38,7 +35,7 @@
 
   DIEN.mang = {
     // Bẹ Măng: xoay tít tại chỗ, một vạt áo bật mở, thanh bẹ văng ra; xong khép áo lại, cánh khiên ôm lấy người
-    bemang: chay(async ({ a, q, H, cam, trung }) => {
+    bemang: chay(async ({ a, q, H, cam, trung, hau }) => {
       const s = a.s, y = gan(a, a.huongToi(q)), D = toi(a, q); cam.nhich({ ve: giua(a, q), k: .4, gan: 1.16, goc: 5, cao: -2 }, 380);
       a.nhun(.8, 130); a.dong({ than: { r: [5, 0, 0] }, dau: { r: [6, 0, 0] }, ...T_(-14, 30), ...AO(-3) }, 130); await xoay(a, 0, -48 * s, 130, 'out');
       a.di({ x: a.nha.x, z: a.nha.z, yaw: y }, 330, { cao: .38, ease: 'lin' }); a.nhun(1.14, 110); a.dong({ than: { r: [-3, 0, 0] }, dau: {}, ...T_(54, 0), ...AO(20) }, 130); const quay = xoay(a, -48 * s, 360 * s, 340, 'lin'); await wait(205);
@@ -46,8 +43,8 @@
       const vat = (m, n) => s > 0 ? { beP: { r: [0, 0, m] }, beT: { r: [0, 0, -n] } } : { beT: { r: [0, 0, -m] }, beP: { r: [0, 0, n] } }; a.dong(vat(62, 26), 70); await wait(65);
       const den = q.noi('tam'), r = q.diem.beo * .5, tu = [a.nha.x + D.x * .55, .95, a.nha.z + D.z * .55]; den.x -= D.x * r; den.z -= D.z * r; const bay = H.dan('be', tu, den, { cao: .3 + D.l * .05, ms: 250 + D.l * 14, to: 1.35 });
       await quay; a.ng[1] = 0; a.nhun(.84, 70); a.dong(vat(26, 10), 240, 'back'); a.dong({ than: { r: [13, -16 * s, 0] }, dau: { r: [-6, 0, 0] }, tayT: { r: [0, s > 0 ? 40 : -60, s > 0 ? 20 : 34] }, tayP: { r: [0, s > 0 ? 60 : -40, s > 0 ? -34 : -20] } }, 90); H.bui(a.noi('chan'), 5); await wait(70); a.nhun(1.03, 150); await bay;
-      const tr = trung(); await wait(110); a.dong({ than: { r: [2, -4 * s, 0] }, dau: {}, ...T_(16, 14), ...AO(8) }, 180, 'back'); await doiKhien(H, tr); if (!a.song) { a.veNha(200, 0); await tr; return; } // khiên nở: tay và áo ôm vào
-      a.nhun(.86, 110); a.dong({ than: { r: [7, 0, 0] }, dau: { r: [8, 0, 0] }, ...T_(8, 68), ...AO(-4) }, 130, 'back'); a.nham(1); await wait(150); a.nham(0); a.nhun(1.09, 100); a.dong({ than: { r: [-4, 0, 0] }, dau: { r: [-5, 0, 0] }, ...T_(40), ...AO(16) }, 100); await wait(95); cam.ve(330); a.ve(250, 'back'); await Promise.all([tr, a.veNha(250, .14), wait(335)]);
+      const tr = trung(); await wait(110); a.dong({ than: { r: [2, -4 * s, 0] }, dau: {}, ...T_(16, 14), ...AO(8) }, 180, 'back'); await tr; if (!a.song) { a.veNha(200, 0); return; } // khiên nở đúng nhịp tay và áo khép ôm vào mình
+      a.nhun(.86, 110); a.dong({ than: { r: [7, 0, 0] }, dau: { r: [8, 0, 0] }, ...T_(8, 68), ...AO(-4) }, 130, 'back'); a.nham(1); const hauP = hau ? hau() : Promise.resolve(); await wait(150); a.nham(0); a.nhun(1.09, 100); a.dong({ than: { r: [-4, 0, 0] }, dau: { r: [-5, 0, 0] }, ...T_(40), ...AO(16) }, 100); await wait(95); cam.ve(330); a.ve(250, 'back'); await Promise.all([hauP, a.veNha(250, .14), wait(335)]);
     }),
     // Rễ Quấn: cắm chân, dậm lún xuống sân, rễ chạy ngầm tới quấn lấy địch rồi siết
     requan: chay(async ({ a, q, H, S, cam, trung }) => {

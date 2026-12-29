@@ -41,8 +41,9 @@
         await wait(160); if (S.lanDien !== lan) return;
         await a.veNha(260, .28);
         if (S.lanDien !== lan) return;
-        H.khien(a.noi('chan'), '#eb4d5a', { beo: a.diem.beo * .9, cao: a.diem.cao * .8 });
+        a.dong({ goc: { s: [1.14, .88, 1.14] }, tayT: { r: [20, -40, 26] }, tayP: { r: [20, 40, -26] } }, 90);
         await tr;
+        if (c.hau) await c.hau();
       } finally { don(S, ms); await ve(c, lan); }
     },
 
@@ -74,7 +75,6 @@
           }
         });
         if (S.lanDien !== lan) return;
-        for (const q of ds) H.khien(q.noi('chan'), '#eb4d5a', { beo: q.diem.beo * .92, cao: q.diem.cao * .8 });
         const tr = c.trung();
         await wait(280);
         if (S.lanDien !== lan) return;
@@ -107,7 +107,6 @@
           if (S.lanDien !== lan) return;
           H.no(B, 'dat', { n: 12, luc: 2.0, len: 2.0 });
           H.gai(q.noi('chan'), '#f2d0a0', { beo: q.diem.beo + .15 });
-          H.hoiMau(q.noi('chan'), { beo: q.diem.beo, mau: '#d62839' });
           await H._chay(140, (t, k) => { if (m) m.scale.setScalar(Math.max(.001, .88 * (1 - k))); });
         })));
         if (S.lanDien !== lan) return;
@@ -146,10 +145,7 @@
         if (S.lanDien !== lan) return;
         // luồng võ khí đỏ-vàng quét sạch hiệu ứng xấu & dựng khiên cho cả đội
         H.vong([wx, .95, g.z], '#d62839', 2.4, { dung: 1, ms: 420, gan: .2 });
-        for (const q of ds) {
-          H.no(q.noi('tam'), 'vo', { n: 12, luc: 2.2, len: 2.2 });
-          H.khien(q.noi('chan'), '#eb4d5a', { beo: q.diem.beo * 1.05, cao: q.diem.cao * .9 });
-        }
+        for (const q of ds) H.no(q.noi('tam'), 'vo', { n: 12, luc: 2.2, len: 2.2 });
         const tr = c.trung();
         await wait(440);
         if (S.lanDien !== lan) return;

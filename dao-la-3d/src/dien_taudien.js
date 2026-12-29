@@ -179,6 +179,8 @@
           }
         });
         if (S.lanDien !== lan) return;
+        await a.veNha(220, .14);
+        if (S.lanDien !== lan) return;
         const tr = c.trung();
         await wait(240);
         await H._chay(200, (t, k) => {

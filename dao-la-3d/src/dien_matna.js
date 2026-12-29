@@ -171,7 +171,6 @@
         H.loa([g.x, 1.6, g.z], ['#ffe678', '#ffffff'], 1.4, 340);
         H.vong([g.x, 1.2, g.z], '#bc8aff', 2.5, { dung: 1, ms: 420, gan: .2 });
         for (const q of ds) {
-          H.hoiMau(q.noi('chan'), { beo: q.diem.beo * 1.05, mau: '#bc8aff' });
           H.no(q.noi('tam'), 'via', { n: 12, luc: 2.2, len: 2.2 });
           if (q !== a) q.nhay(.45, 340);
         }
