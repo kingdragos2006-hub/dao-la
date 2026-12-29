@@ -14,11 +14,11 @@ KIT.cualo = {
   bidong: null,
   bidong2: null,
   ke: {
-    kepthan: 'Cua Lò vung càng nung đỏ kẹp một địch, gây {suc} Công và {gay.bong} làm Bỏng trong {luot.bong} lượt. Nếu mục tiêu đang Bỏng sẵn, rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
-    cangdo: 'Đôi càng rực lửa siết chặt một địch gây {suc} Công và {gay.bong} làm Bỏng trong {luot.bong} lượt. Đánh trúng mục tiêu đang Bỏng sẽ rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
-    monaplo: 'Cua Lò bật nắp lò phả hơi nóng khắp sân địch, gây {suc} Công lên mọi địch và {gay.bong} làm Bỏng trong {luot.bong} lượt.',
-    nungchay: 'Cua Lò dồn sức nóng kẹp nghiến một địch, gây {suc} Công và chắc chắn làm Nứt giáp trong {luot.nut} lượt.',
-    ralo: 'Nắp lò bật mở toả mùi bánh nướng, hồi {hoi} máu tối đa và ban Hăng trong 2 lượt cho cả đội.'
+    kepthan: 'Cua Lò vung càng nung đỏ kẹp một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Nếu mục tiêu đang bị Bỏng, rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
+    cangdo: 'Đôi càng rực lửa siết chặt một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Nếu mục tiêu đang bị Bỏng, rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
+    monaplo: 'Cua Lò bật nắp lò phả hơi nóng lên mọi địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    nungchay: 'Cua Lò dồn sức nóng kẹp nghiến một địch, gây {suc} và chắc chắn gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).',
+    ralo: 'Nắp lò bật mở toả mùi bánh nướng, hồi {hoi} máu tối đa và cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).'
   }
 };
 
@@ -35,11 +35,11 @@ KIT.thoiloi = {
   bidong: null,
   bidong2: null,
   ke: {
-    quaybun: 'Thòi Lòi đập đuôi hất bùn non vào một địch, gây {suc} Công và {gay.cay} làm Cay mắt trong {luot.cay} lượt.',
-    phongvay: 'Thòi Lòi bật vây vẩy nước trúng một địch, gây {suc} Công và chắc chắn làm Ướt trong {luot.uot} lượt. Nếu dùng ngay sau Quẫy Bùn, mạnh thêm 35% Công và 70% làm Chậm 2 lượt.',
-    nhaytrieu: 'Thòi Lòi nhảy vọt theo con nước lao bổ vào một địch, gây {suc} Công. Nếu nối ngay sau Phóng Vây ở lượt trước, tăng thêm 110% Công.',
-    songbuom: 'Thòi Lòi dựng vây lưng cuốn sóng lớn tạt qua mọi địch, gây {suc} Công và chắc chắn làm Ướt trong {luot.uot} lượt.',
-    quangluoi: 'Thòi Lòi tung tấm lưới quét qua mọi địch, gây {suc} Công và chắc chắn làm Chậm trong {luot.cham} lượt.'
+    quaybun: 'Thòi Lòi đập đuôi hất bùn non vào một địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).',
+    phongvay: 'Thòi Lòi bật vây vẩy nước trúng một địch, gây {suc} và chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện). Nếu dùng ngay sau Quẫy Bùn, sát thương tăng lên 190% Công và có 70% khả năng gây Chậm 2 lượt (giảm {fx.cham} Tốc).',
+    nhaytrieu: 'Thòi Lòi nhảy vọt theo con nước lao bổ vào một địch, gây {suc}. Nếu dùng ngay sau Phóng Vây ở lượt trước, sát thương tăng lên 320% Công.',
+    songbuom: 'Thòi Lòi dựng vây lưng cuốn sóng lớn tạt qua mọi địch, gây {suc} và chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
+    quangluoi: 'Thòi Lòi tung tấm lưới quét qua mọi địch, gây {suc} và chắc chắn gây Chậm {luot.cham} (giảm {fx.cham} Tốc).'
   }
 };
 
@@ -56,11 +56,11 @@ KIT.mang = {
   bidong: null,
   bidong2: null,
   ke: {
-    bemang: 'Măng hất chiếc bẹ cứng đập vào một địch gây {suc} Phép, đồng thời tự bọc lớp khiên bằng {khien} máu tối đa.',
-    requan: 'Những sợi rễ non trồi lên quấn chân một địch, gây {suc} Phép và {gay.cham} làm Chậm trong {luot.cham} lượt.',
+    bemang: 'Măng hất chiếc bẹ cứng đập vào một địch gây {suc}, đồng thời tự dựng khiên {khien} máu tối đa.',
+    requan: 'Những sợi rễ non trồi lên quấn chân một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
     nhumam: 'Măng truyền nhựa sống giúp một đồng đội hồi {hoi} máu tối đa.',
     luytre: 'Cả bụi tre đan thành luỹ làng che chở cả đội, hồi {hoi} máu tối đa và dựng khiên {khien} máu tối đa cho mọi đồng đội.',
-    dungneu: 'Cây nêu giáng thẳng xuống một địch, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.'
+    dungneu: 'Cây nêu giáng thẳng xuống một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).'
   }
 };
 
@@ -77,11 +77,11 @@ KIT.vere = {
   bidong: null,
   bidong2: null,
   ke: {
-    rere: 'Ve Rè rung cánh phát tiếng rè xoáy vào một địch, gây {suc} Phép và {gay.cham} làm Chậm trong {luot.cham} lượt.',
-    nhieusong: 'Ve Rè tốn 30 nộ phóng xung âm chói tai vào một địch không cần chờ lượt, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.',
-    ranhe: 'Ve Rè tiêu 40 nộ kéo giọng kêu ran khắp trưa hè không cần chờ lượt, gây {suc} Phép lên mọi địch.',
-    samdau: 'Một tia sét đầu mùa giáng từ đôi cánh ve xuống một địch, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.',
-    hatkhuya: 'Ve Rè ngân bài hát suốt đêm quấy nhiễu mọi địch, gây {suc} Phép và {gay.cay} làm Cay mắt trong {luot.cay} lượt.'
+    rere: 'Ve Rè rung cánh phát tiếng rè xoáy vào một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    nhieusong: 'Ve Rè tốn 30 nộ phóng xung âm chói tai vào một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    ranhe: 'Ve Rè tốn 40 nộ kéo giọng kêu ran khắp trưa hè, gây {suc} lên mọi địch.',
+    samdau: 'Một tia sét đầu mùa giáng từ đôi cánh ve xuống một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    hatkhuya: 'Ve Rè ngân bài hát suốt đêm quấy nhiễu mọi địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).'
   }
 };
 
@@ -98,11 +98,11 @@ KIT.nghe = {
   bidong: null,
   bidong2: null,
   ke: {
-    cangom: 'Nghê Con ngoạm hàm gốm cứng vào một địch, gây {suc} Công và {gay.nut} làm Nứt giáp trong {luot.nut} lượt.',
-    trungmat: 'Nghê tự dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt và gài bẫy lườm giữ 2 lượt. Kẻ nào đánh vào Nghê liền bị húc trả 110% Công và chắc chắn Nứt giáp 2 lượt; hết hạn chưa ai đánh thì Nghê nhận 15 nộ.',
-    giamsan: 'Nghê giậm bốn chân rung chuyển sân đình, gây {suc} Công lên mọi địch và {gay.nut} làm Nứt giáp trong {luot.nut} lượt.',
-    giucua: 'Nghê đứng trấn cổng đình dựng khiên {khien} máu tối đa cho cả đội và tự bật Chắn đòn 2 lượt.',
-    menran: 'Nghê húc nứt lớp men xanh vào một địch, gây {suc} Công và chắc chắn làm Nứt giáp trong {luot.nut} lượt.'
+    cangom: 'Nghê Con ngoạm hàm gốm cứng vào một địch, gây {suc} và có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).',
+    trungmat: 'Nghê tự dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt (hút mọi đòn đơn của địch về mình) và gài bẫy lườm giữ 2 lượt. Kẻ nào đánh vào Nghê sẽ bị húc trả 110% Công và chắc chắn chịu Nứt giáp 2 lượt (giảm {fx.nut} Giáp và Kháng); hết hạn chưa ai đánh thì Nghê nhận 15 nộ.',
+    giamsan: 'Nghê giậm bốn chân rung chuyển sân đình, gây {suc} lên mọi địch và có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).',
+    giucua: 'Nghê đứng trấn cổng đình dựng khiên {khien} máu tối đa cho cả đội và tự bật Chắn đòn 2 lượt (hút mọi đòn đơn của địch về mình).',
+    menran: 'Nghê húc nứt lớp men xanh vào một địch, gây {suc} và chắc chắn gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).'
   }
 };
 
@@ -119,11 +119,11 @@ KIT.dieu = {
   bidong: null,
   bidong2: null,
   ke: {
-    quetduoi: 'Diều Sáo liệng thấp quệt đuôi qua một địch, gây {suc} Phép với thêm 15% tỉ lệ chí mạng. Nếu đồng đội vừa đánh trúng cùng mục tiêu đó, mạnh thêm 30% Phép.',
-    thoidat: 'Diều giật cánh tạo gió xoáy thổi dạt một địch, gây {suc} Phép và đẩy lùi lượt đi của nó. Nếu mục tiêu đang dính hiệu ứng xấu, đau thêm 45% Phép.',
-    tiengsao: 'Tiếng sáo diều vi vu hồi {hoi} máu tối đa, ban Lộng gió trong 2 lượt và tiếp {no} nộ cho cả đội.',
-    baove: 'Diều gọi cơn gió bão cuốn qua mọi địch, gây {suc} Phép và đẩy lùi lượt đi của cả đội địch.',
-    phonggiay: 'Diều gấp thân giấy thành mũi tên nhọn phóng vào một địch, gây {suc} Phép và bỏ qua 40% Kháng của mục tiêu.'
+    quetduoi: 'Diều Sáo liệng thấp quệt đuôi qua một địch, gây {suc} với thêm 15% tỉ lệ chí mạng. Nếu đồng đội vừa đánh trúng cùng mục tiêu đó, sát thương tăng lên 110% Phép.',
+    thoidat: 'Diều giật cánh tạo gió xoáy thổi dạt một địch, gây {suc} và đẩy nó xuống cuối hàng chờ. Nếu mục tiêu đang dính hiệu ứng xấu, sát thương tăng lên 140% Phép.',
+    tiengsao: 'Tiếng sáo diều vi vu hồi {hoi} máu tối đa, cho cả đội Lộng gió 2 lượt (tăng {fx.nhanh} Tốc) và cộng {no} nộ.',
+    baove: 'Diều gọi cơn gió bão cuốn qua mọi địch, gây {suc} và đẩy cả đội địch xuống cuối hàng chờ.',
+    phonggiay: 'Diều gấp thân giấy thành mũi tên nhọn phóng vào một địch, gây {suc} và bỏ qua 40% Kháng của mục tiêu.'
   }
 };
 
@@ -140,11 +140,11 @@ KIT.culi = {
   bidong: null,
   bidong2: null,
   ke: {
-    nemtan: 'Culi Than vẩy nắm tàn đỏ vào một địch, gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt.',
-    vongkhoi: 'Culi tự mất 8% máu tối đa (không tự gục, không kích bị động) để thổi vòng khói đặc vào một địch không cần chờ lượt, gây {suc} Phép và {gay.cay} làm Cay mắt trong {luot.cay} lượt.',
-    omthan: 'Culi ôm cục than nóng, tự mất 10% máu tối đa (không tự gục, không kích bị động) không cần chờ lượt, nhận Hăng trong 2 lượt và {noM} nộ.',
-    demruc: 'Culi thổi bùng màn lửa đỏ rực trùm lên mọi địch, gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt.',
-    khoimu: 'Culi xả làn khói đen phủ khắp mọi địch, gây {suc} Phép và {gay.cay} làm Cay mắt trong {luot.cay} lượt.'
+    nemtan: 'Culi Than vẩy nắm tàn đỏ vào một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    vongkhoi: 'Culi tự mất 8% máu tối đa (không tự gục, không kích bị động) để thổi vòng khói đặc vào một địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).',
+    omthan: 'Culi ôm cục than nóng, tự mất 10% máu tối đa (không tự gục, không kích bị động) để nhận Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và {noM} nộ.',
+    demruc: 'Culi thổi bùng màn lửa đỏ rực trùm lên mọi địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    khoimu: 'Culi xả làn khói đen phủ khắp mọi địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).'
   }
 };
 
@@ -161,11 +161,11 @@ KIT.ngheo = {
   bidong: null,
   bidong2: null,
   ke: {
-    hucnhe: 'Ở dáng Đằm, Nghé húc một địch gây {suc} Công và tự hồi 5% máu tối đa. Ở dáng Cày, cú húc gây 150% Công và 30% làm Nứt giáp trong 2 lượt.',
-    dambun: 'Ở dáng Đằm, Nghé chuyển sang dáng Cày, nhận Hăng 2 lượt và {noM} nộ. Ở dáng Cày, Nghé về dáng Đằm, dựng khiên 15% máu tối đa, bật Chắn đòn 1 lượt và nhận {noM} nộ.',
-    nuocmat: 'Ở dáng Đằm, Nghé té nước mát hồi {hoi} máu tối đa và gỡ sạch hiệu ứng xấu cho cả đội. Ở dáng Cày, càn bùn nước gây 145% Công lên mọi địch và 50% làm Nứt giáp 2 lượt.',
-    trauve: 'Trâu cúi sừng húc văng một địch gây {suc} Công, đồng thời tự dựng khiên {khien} máu tối đa.',
-    cayruong: 'Trâu cày tung thửa ruộng quét qua mọi địch, gây {suc} Công và {gay.nut} làm Nứt giáp trong {luot.nut} lượt.'
+    hucnhe: 'Ở dáng Đằm, Nghé húc một địch gây {suc} và tự hồi 5% máu tối đa. Ở dáng Cày, cú húc gây 150% Công và có 30% khả năng gây Nứt giáp 2 lượt (giảm {fx.nut} Giáp và Kháng).',
+    dambun: 'Ở dáng Đằm, Nghé chuyển sang dáng Cày, nhận Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và {noM} nộ. Ở dáng Cày, Nghé về dáng Đằm, tự dựng khiên 15% máu tối đa, bật Chắn đòn 1 lượt (hút mọi đòn đơn của địch về mình) và nhận {noM} nộ.',
+    nuocmat: 'Ở dáng Đằm, Nghé té nước mát hồi {hoi} máu tối đa và gỡ sạch hiệu ứng xấu cho cả đội. Ở dáng Cày, càn bùn nước gây 145% Công lên mọi địch và có 50% khả năng gây Nứt giáp 2 lượt (giảm {fx.nut} Giáp và Kháng).',
+    trauve: 'Trâu cúi sừng húc văng một địch gây {suc}, đồng thời tự dựng khiên {khien} máu tối đa.',
+    cayruong: 'Trâu cày tung thửa ruộng quét qua mọi địch, gây {suc} và có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).'
   }
 };
 
@@ -182,11 +182,11 @@ KIT.de = {
   bidong: null,
   bidong2: null,
   ke: {
-    huccuon: 'Dê Cuộn húc xoáy vào một địch gây {suc} Công, cộng thêm 15% tỉ lệ chí mạng và tích 1 dấu Điện (tối đa 5 lớp).',
-    vachda: 'Dê phóng từ vách đá húc bổ một địch gây {suc} Công với 35% tỉ lệ chí mạng, xả sạch mọi dấu Điện đang giữ để cộng thêm 35% Công cho mỗi dấu.',
-    napsung: 'Dê cọ hai sừng tóe lửa điện, tự bọc khiên {khien} máu tối đa, nhận Hăng 2 lượt, {noM} nộ và tích 2 dấu Điện.',
-    setsung: 'Hai nhánh sét phóng từ cặp sừng giật trúng 2 địch, gây {suc} Công và {gay.te} làm Tê trong {luot.te} lượt.',
-    batduoc: 'Dê bịt mắt húc bừa liên tiếp 4 cú ngẫu nhiên vào phe địch, mỗi cú gây {suc} Công.'
+    huccuon: 'Dê Cuộn húc xoáy vào một địch gây {suc}, cộng thêm 15% tỉ lệ chí mạng và tích 1 dấu Điện (tối đa 5 dấu).',
+    vachda: 'Dê phóng từ vách đá húc bổ một địch gây {suc} với thêm 35% tỉ lệ chí mạng, xả toàn bộ dấu Điện đang giữ để tăng thêm 35% Công cho mỗi dấu.',
+    napsung: 'Dê cọ hai sừng tóe lửa điện, tự dựng khiên {khien} máu tối đa, nhận Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra), nhận {noM} nộ và tích 2 dấu Điện.',
+    setsung: 'Hai nhánh sét phóng từ cặp sừng giật trúng 2 địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    batduoc: 'Dê bịt mắt húc bừa liên tiếp 4 cú ngẫu nhiên vào phe địch, mỗi cú gây {suc}.'
   }
 };
 
@@ -203,10 +203,10 @@ KIT.co = {
   bidong: null,
   bidong2: null,
   ke: {
-    mo: 'Cò Nón thò mỏ mổ nhanh vào một địch, gây {suc} Công và cộng thêm 20% tỉ lệ chí mạng.',
-    saicanh: 'Cò tung cánh lao xẹt qua một địch, gây {suc} Công với 30% tỉ lệ chí mạng.',
-    nghiengnon: 'Cò nghiêng vành nón nhận Né 2 lượt và đặt bẫy rình giữ 2 lượt. Kẻ nào đánh vào Cò sẽ đánh hụt rồi ăn cú mổ phản 180% Công với 35% chí mạng; hết hạn chưa nổ thì Cò nhận 15 nộ.',
-    muathao: 'Cò xoay nón quai thao tung 3 đòn ngẫu nhiên vào phe địch, mỗi đòn gây {suc} Công và cộng thêm 15% tỉ lệ chí mạng.',
+    mo: 'Cò Nón thò mỏ mổ nhanh vào một địch, gây {suc} với thêm 20% tỉ lệ chí mạng.',
+    saicanh: 'Cò tung cánh lao xẹt qua một địch, gây {suc} với thêm 30% tỉ lệ chí mạng.',
+    nghiengnon: 'Cò nghiêng vành nón nhận Né 2 lượt (tránh hoàn toàn 1 đòn đánh kế tiếp) và gài bẫy rình giữ 2 lượt. Kẻ nào đánh vào Cò sẽ bị mổ phản 180% Công với thêm 35% tỉ lệ chí mạng; hết hạn chưa nổ thì Cò nhận 15 nộ.',
+    muathao: 'Cò xoay nón quai thao tung 3 đòn ngẫu nhiên vào phe địch, mỗi đòn gây {suc} với thêm 15% tỉ lệ chí mạng.',
     ganhgao: 'Cò gánh đôi thúng gạo về cho cả đội, hồi {hoi} máu tối đa và dựng khiên {khien} máu tối đa cho mọi đồng đội.'
   }
 };
@@ -224,11 +224,11 @@ KIT.chung = {
   bidong: null,
   bidong2: null,
   ke: {
-    lanvuong: 'Bé Chưng lăn húc cạnh bánh vào một địch gây {suc} Công, đồng thời tự bọc lớp khiên {khien} máu tối đa.',
-    buoclat: 'Bé Chưng quăng sợi lạt giang siết một địch, gây {suc} Công và {gay.te} làm Tê trong {luot.te} lượt.',
+    lanvuong: 'Bé Chưng lăn húc cạnh bánh vào một địch gây {suc}, đồng thời tự dựng khiên {khien} máu tối đa.',
+    buoclat: 'Bé Chưng quăng sợi lạt giang siết một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
     goila: 'Bé Chưng gói lớp lá dong cho một đồng đội, dựng khiên {khien} máu tối đa và gỡ sạch mọi hiệu ứng xấu.',
-    mobanh: 'Lạt giang bật mở chia bánh cho cả đội, hồi {hoi} máu tối đa và ban Hăng 2 lượt cho mọi đồng đội.',
-    catkhoanh: 'Anh Tét dùng dây lạt cắt liên tiếp 3 khoanh vào một địch, mỗi nhát gây {suc} Công và {gay.nghen} làm Nghẹn trong {luot.nghen} lượt.'
+    mobanh: 'Lạt giang bật mở chia bánh cho cả đội, hồi {hoi} máu tối đa và cho mọi đồng đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).',
+    catkhoanh: 'Anh Tét dùng dây lạt cắt liên tiếp 3 khoanh vào một địch, mỗi nhát gây {suc} và có {gay.nghen} khả năng gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -245,11 +245,11 @@ KIT.rua = {
   bidong: null,
   bidong2: null,
   ke: {
-    dapmai: 'Rùa Bia đập tấm mai đá vào một địch, gây {suc} Công và {gay.nut} làm Nứt giáp trong {luot.nut} lượt.',
-    khacten: 'Rùa khắc chữ dựng thân làm bia chắn, nhận khiên {khien} máu tối đa, bật Chắn đòn 1 lượt và rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
-    biado: 'Tấm bia đá đổ ập xuống một địch, gây {suc} Công và {gay.cham} làm Chậm trong {luot.cham} lượt.',
-    bangvang: 'Tấm bảng vàng toả sáng che cả đội bằng khiên {khien} máu tối đa, ban Hăng 2 lượt và bơm {no} nộ cho mọi đồng đội.',
-    congthap: 'Rùa cõng ngọn tháp cổ bảo vệ cả đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa cho mọi đồng đội và tự bật Chắn đòn 2 lượt.'
+    dapmai: 'Rùa Bia đập tấm mai đá vào một địch, gây {suc} và có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).',
+    khacten: 'Rùa khắc chữ dựng thân làm bia chắn, tự dựng khiên {khien} máu tối đa, bật Chắn đòn 1 lượt (hút mọi đòn đơn của địch về mình) và rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
+    biado: 'Tấm bia đá đổ ập xuống một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    bangvang: 'Tấm bảng vàng toả sáng dựng khiên {khien} máu tối đa, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và cộng {no} nộ.',
+    congthap: 'Rùa cõng ngọn tháp cổ bảo vệ cả đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa cho mọi đồng đội và tự bật Chắn đòn 2 lượt (hút mọi đòn đơn của địch về mình).'
   }
 };
 
@@ -266,11 +266,11 @@ KIT.nieu = {
   bidong: null,
   bidong2: null,
   ke: {
-    govung: 'Niêu Con gõ chiếc vung đất dội vào một địch gây {suc} Phép, đồng thời giúp đồng đội yếu máu nhất hồi 5% máu tối đa.',
-    phahoi: 'Niêu hé vung phà hơi cơm nóng vào một địch, gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt.',
-    xoicom: 'Niêu xới bát cơm nóng cho một đồng đội, hồi {hoi} máu tối đa, gỡ sạch hiệu ứng xấu và tiếp {no} nộ cho cả đội. Có sẵn 2 suất dùng liên tiếp, cứ mỗi 2 lượt nạp thêm 1 suất.',
-    daynieu: 'Cơm trong niêu chia đều cho cả đội, hồi {hoi} máu tối đa và ban Hồi trong 2 lượt cho mọi đồng đội.',
-    gionrum: 'Lớp cơm cháy giòn hất mạnh vào một địch, gây {suc} Phép và chắc chắn làm Nghẹn trong {luot.nghen} lượt.'
+    govung: 'Niêu Con gõ chiếc vung đất dội vào một địch gây {suc}, đồng thời giúp đồng đội yếu máu nhất hồi 5% máu tối đa.',
+    phahoi: 'Niêu hé vung phà hơi cơm nóng vào một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    xoicom: 'Niêu xới bát cơm nóng cho một đồng đội, hồi {hoi} máu tối đa, gỡ sạch hiệu ứng xấu và cộng {no} nộ cho người đó. Có sẵn 2 suất dùng liên tiếp, mỗi 2 lượt nạp lại 1 suất.',
+    daynieu: 'Cơm trong niêu chia đều cho cả đội, hồi {hoi} máu tối đa và cho mọi đồng đội Hồi 2 lượt (cuối mỗi lượt hồi {fx.hoi} máu tối đa).',
+    gionrum: 'Lớp cơm cháy giòn hất mạnh vào một địch, gây {suc} và chắc chắn gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -287,11 +287,11 @@ KIT.den = {
   bidong: null,
   bidong2: null,
   ke: {
-    xepgiay: 'Đèn Xếp quất góc giấy tẩm dầu lửa vào một địch, gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt. Nếu lượt trước dùng kỹ năng khác ô này, mạnh thêm 25% Phép và thưởng 5 nộ cho bản thân.',
-    bongngua: 'Bóng ngựa giấy vung lửa táp trúng 2 địch, gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt. Dùng nối sau kỹ năng khác ô này sẽ mạnh thêm 20% Phép và cộng 5 nộ cho cả đội.',
-    thapnen: 'Đèn châm nến dựng khiên {khien} máu tối đa, ban Hăng 2 lượt cho một đồng đội và bơm {no} nộ cho cả đội. Nếu nối sau kỹ năng khác ô này, khiên dày thêm 5% máu tối đa và cả đội nhận thêm 5 nộ.',
-    demram: 'Ánh đèn rằm bắn 3 tia lửa ngẫu nhiên vào phe địch, mỗi tia gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt.',
-    lenden: 'Cả dãy đèn lồng bừng sáng hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa, ban Hăng 2 lượt và tiếp {no} nộ cho cả đội.'
+    xepgiay: 'Đèn Xếp quất góc giấy tẩm dầu lửa vào một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Nếu lượt trước dùng kỹ năng khác ô này, sát thương tăng lên 155% Phép và tự nhận 5 nộ.',
+    bongngua: 'Bóng ngựa giấy vung lửa táp trúng 2 địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Nếu lượt trước dùng kỹ năng khác ô này, sát thương tăng lên 135% Phép và cộng 5 nộ cho cả đội.',
+    thapnen: 'Đèn châm nến dựng khiên {khien} máu tối đa, cho Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và cộng {no} nộ cho một đồng đội. Nếu lượt trước dùng kỹ năng khác ô này, khiên tăng lên 19% máu tối đa và lượng nộ cộng tăng lên 15 nộ.',
+    demram: 'Ánh đèn rằm bắn 3 tia lửa ngẫu nhiên vào phe địch, mỗi tia gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    lenden: 'Cả dãy đèn lồng bừng sáng hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và cộng {no} nộ.'
   }
 };
 
@@ -308,11 +308,11 @@ KIT.thung = {
   bidong: null,
   bidong2: null,
   ke: {
-    maicheo: 'Ở dáng Ngửa, Thúng Chai vung mái chèo đập một địch gây {suc} Công và {gay.uot} làm Ướt trong {luot.uot} lượt. Ở dáng Úp, đòn gõ gây 120% Công và tự bọc khiên 7% máu tối đa.',
-    upthung: 'Ở dáng Ngửa, Thúng lật úp dựng khiên {khien} máu tối đa cho cả đội rồi sang dáng Úp. Ở dáng Úp, lật ngửa thúng lại, ban Lộng gió 2 lượt và tiếp 6 nộ cho cả đội.',
-    lacthung: 'Ở dáng Ngửa, Thúng hất nước sông gây {suc} Công lên mọi địch và chắc chắn làm Ướt trong {luot.uot} lượt. Ở dáng Úp, dựng khiên 12% máu tối đa và gỡ sạch hiệu ứng xấu cho cả đội.',
-    matthuyen: 'Đôi mắt mũi thuyền húc thẳng vào một địch gây {suc} Công, chắc chắn làm Ướt trong {luot.uot} lượt và tự bọc khiên {khien} máu tối đa.',
-    chonoi: 'Chiếc ghe họp chợ chia cho cả đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và tiếp {no} nộ cho mọi đồng đội.'
+    maicheo: 'Ở dáng Ngửa, Thúng Chai vung mái chèo đập một địch gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện). Ở dáng Úp, đòn gõ gây 120% Công và tự dựng khiên 7% máu tối đa.',
+    upthung: 'Ở dáng Ngửa, Thúng lật sang dáng Úp và dựng khiên {khien} máu tối đa cho cả đội. Ở dáng Úp, lật về dáng Ngửa, cho cả đội Lộng gió 2 lượt (tăng {fx.nhanh} Tốc) và cộng 6 nộ.',
+    lacthung: 'Ở dáng Ngửa, Thúng hất nước sông gây {suc} lên mọi địch và chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện). Ở dáng Úp, dựng khiên 12% máu tối đa và gỡ sạch hiệu ứng xấu cho cả đội.',
+    matthuyen: 'Đôi mắt mũi thuyền húc thẳng vào một địch gây {suc}, chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện) và tự dựng khiên {khien} máu tối đa.',
+    chonoi: 'Chiếc ghe họp chợ chia cho cả đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và cộng {no} nộ cho mọi đồng đội.'
   }
 };
 
@@ -329,11 +329,11 @@ KIT.muc = {
   bidong: null,
   bidong2: null,
   ke: {
-    chammuc: 'Mực Nghiên quẹt ngòi bút vào một địch gây {suc} Phép, đồng thời hút 10 nộ của nó về cho mình.',
-    xinchu: 'Mực tiêu 25 nộ vung nét chữ lên một địch không cần chờ lượt, gây {suc} Phép. Nếu mục tiêu còn dưới nửa máu, đau thêm 25%.',
-    vaymuc: 'Mực tốn 35 nộ vẩy nghiên mực khắp sân địch không cần chờ lượt, gây {suc} Phép lên mọi địch và {gay.cay} làm Cay mắt trong {luot.cay} lượt.',
-    muabut: 'Ngòi bút lông múa tít phóng nét mực vào một địch gây {suc} Phép. Mục tiêu còn dưới nửa máu chịu thêm 35% sát thương.',
-    nuongmuc: 'Mực toả khói nướng thiêu đốt mọi địch gây {suc} Phép, đồng thời tự nạp {noM} nộ.'
+    chammuc: 'Mực Nghiên quẹt ngòi bút vào một địch gây {suc}, đồng thời cướp 10 nộ của mục tiêu.',
+    xinchu: 'Mực tốn 25 nộ vung nét chữ lên một địch, gây {suc}. Nếu mục tiêu còn dưới nửa máu, gây thêm 25% sát thương.',
+    vaymuc: 'Mực tốn 35 nộ vẩy nghiên mực lên mọi địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).',
+    muabut: 'Ngòi bút lông múa tít phóng nét mực vào một địch gây {suc}. Nếu mục tiêu còn dưới nửa máu, gây thêm 35% sát thương.',
+    nuongmuc: 'Mực toả khói nướng thiêu đốt mọi địch gây {suc}, đồng thời tự nhận {noM} nộ.'
   }
 };
 
@@ -350,11 +350,11 @@ KIT.chuoi = {
   bidong: null,
   bidong2: null,
   ke: {
-    nemvo: 'Bắp Chuối ném mảnh vỏ vào chân một địch gây {suc} Công và {gay.cham} làm Chậm trong {luot.cham} lượt.',
-    votron: 'Bắp Chuối tự mất 8% máu tối đa (không tự gục, không kích bị động) để trải bẫy vỏ trơn dưới chân một địch không cần chờ lượt, gây {suc} Công và {gay.cham} làm Chậm trong {luot.cham} lượt.',
-    quatla: 'Bắp Chuối tự mất 16% máu tối đa (không tự gục, không kích bị động) xé tàu lá quật khắp sân địch không cần chờ lượt, gây {suc} Công lên mọi địch.',
-    rungbuong: 'Cả buồng chuối trút 3 cú đập ngẫu nhiên vào phe địch, mỗi cú gây {suc} Công và hút lại 35% sát thương thành máu cho bản thân.',
-    tebuot: 'Hơi lạnh kem chuối phủ khắp sân địch, gây {suc} Công lên mọi địch và {gay.cham} làm Chậm trong {luot.cham} lượt.'
+    nemvo: 'Bắp Chuối ném mảnh vỏ vào chân một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    votron: 'Bắp Chuối tự mất 8% máu tối đa (không tự gục, không kích bị động) để trải bẫy vỏ trơn dưới chân một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    quatla: 'Bắp Chuối tự mất 16% máu tối đa (không tự gục, không kích bị động) xé tàu lá quật khắp sân địch, gây {suc} lên mọi địch.',
+    rungbuong: 'Cả buồng chuối trút 3 cú đập ngẫu nhiên vào phe địch, mỗi cú gây {suc} và hút 35% sát thương thành máu cho bản thân.',
+    tebuot: 'Hơi lạnh kem chuối phủ khắp sân địch, gây {suc} lên mọi địch và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).'
   }
 };
 
@@ -371,11 +371,11 @@ KIT.trau = {
   bidong: null,
   bidong2: null,
   ke: {
-    quetvoi: 'Trầu Têm quệt vệt vôi lên một địch gây {suc} Phép và hút 25% sát thương thành máu. Nếu mục tiêu đang dính hiệu ứng xấu, mạnh thêm 25% Phép.',
-    caymoi: 'Vị trầu cay đánh vào một địch gây {suc} Phép và hút 45% sát thương thành máu. Khi địch đang dính hiệu ứng xấu, mạnh thêm 40% Phép và 60% làm Cay mắt trong 2 lượt.',
-    moitrau: 'Trầu mời một đồng đội miếng trầu têm, hồi {hoi} máu tối đa và ban Hăng 2 lượt. Nếu đồng đội vừa hồi máu trước đó, hồi thêm 8% máu tối đa và tiếp 10 nộ cho cả đội.',
-    canhphuong: 'Lá trầu cánh phượng chăm sóc cả đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và ban Lộng gió 2 lượt cho mọi đồng đội.',
-    quettrau: 'Cụ Trầu giáng cú quết trầu đỏ vào một địch, gây {suc} Phép và hút lại 45% sát thương thành máu.'
+    quetvoi: 'Trầu Têm quệt vệt vôi lên một địch gây {suc} và hút 25% sát thương thành máu. Nếu mục tiêu đang dính hiệu ứng xấu, sát thương tăng lên 140% Phép.',
+    caymoi: 'Vị trầu cay đánh vào một địch gây {suc} và hút 45% sát thương thành máu. Nếu mục tiêu đang dính hiệu ứng xấu, sát thương tăng lên 200% Phép và có 60% khả năng gây Cay mắt 2 lượt (giảm {fx.cay} sát thương đánh ra).',
+    moitrau: 'Trầu mời một đồng đội miếng trầu têm, hồi {hoi} máu tối đa và cho Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra). Nếu đồng đội đó vừa được hồi máu trước đó, lượng hồi tăng lên 27% máu tối đa và cộng thêm 10 nộ cho người đó.',
+    canhphuong: 'Lá trầu cánh phượng chăm sóc cả đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và cho mọi đồng đội Lộng gió 2 lượt (tăng {fx.nhanh} Tốc).',
+    quettrau: 'Cụ Trầu giáng cú quết trầu đỏ vào một địch, gây {suc} và hút 45% sát thương thành máu.'
   }
 };
 
@@ -392,11 +392,11 @@ KIT.loa = {
   bidong: null,
   bidong2: null,
   ke: {
-    aloalo: 'Loa Con thử tiếng vang vào một địch gây {suc} Phép, đồng thời tiếp {no} nộ cho cả đội.',
-    tiendien: 'Loa réo tên thu tiền, cướp 35 nộ của một địch về cho mình và đẩy lùi lượt đi của nó.',
-    namgio: 'Tiếng loa buổi sớm vang khắp xóm ban Lộng gió trong 2 lượt, gỡ sạch hiệu ứng xấu và bơm {no} nộ cho cả đội.',
-    caphuong: 'Loa vặn hết cỡ quét âm thanh lên mọi địch, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.',
-    banhkhuc: 'Tiếng rao bánh khúc nóng vang lên, hồi {hoi} máu tối đa và bơm {no} nộ cho cả đội.'
+    aloalo: 'Loa Con thử tiếng vang vào một địch gây {suc}, đồng thời cộng {no} nộ cho cả đội.',
+    tiendien: 'Loa réo tên thu tiền, cướp 35 nộ của một địch và đẩy nó xuống cuối hàng chờ.',
+    namgio: 'Tiếng loa buổi sớm vang khắp xóm, cho cả đội Lộng gió 2 lượt (tăng {fx.nhanh} Tốc), gỡ sạch hiệu ứng xấu và cộng {no} nộ.',
+    caphuong: 'Loa vặn hết cỡ quét âm thanh lên mọi địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    banhkhuc: 'Tiếng rao bánh khúc nóng vang lên, hồi {hoi} máu tối đa và cộng {no} nộ cho cả đội.'
   }
 };
 
@@ -413,11 +413,11 @@ KIT.coc = {
   bidong: null,
   bidong2: null,
   ke: {
-    luoidai: 'Cóc Tía phóng lưỡi dài quất một địch, gây {suc} Công và {gay.uot} làm Ướt trong {luot.uot} lượt.',
-    nghienrang: 'Cóc nghiến răng tự mất 8% máu tối đa (không tự gục, không kích bị động) không cần chờ lượt, dựng khiên {khien} máu tối đa, bật Dội đòn 2 lượt và nhận {noM} nộ.',
-    trongtroi: 'Cóc tự mất 12% máu tối đa (không tự gục, không kích bị động) nện mặt trống trời không cần chờ lượt, gây {suc} Công lên mọi địch và {gay.te} làm Tê trong {luot.te} lượt.',
-    kientroi: 'Cậu Ông Trời gọi tia thiên lôi giáng xuống một địch, gây {suc} Công và {gay.te} làm Tê trong {luot.te} lượt.',
-    muatrut: 'Cóc gọi cơn mưa rào trút xuống mọi địch gây {suc} Công, chắc chắn làm Ướt trong {luot.uot} lượt và tự bọc khiên {khien} máu tối đa.'
+    luoidai: 'Cóc Tía phóng lưỡi dài quất một địch, gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
+    nghienrang: 'Cóc tự mất 8% máu tối đa (không tự gục, không kích bị động) để tự dựng khiên {khien} máu tối đa, bật Dội đòn 2 lượt (phản lại {fx.gai} sát thương cho kẻ đánh trúng) và nhận {noM} nộ.',
+    trongtroi: 'Cóc tự mất 12% máu tối đa (không tự gục, không kích bị động) nện mặt trống trời, gây {suc} lên mọi địch và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    kientroi: 'Cậu Ông Trời gọi tia thiên lôi giáng xuống một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    muatrut: 'Cóc gọi cơn mưa rào trút xuống mọi địch gây {suc}, chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện) và tự dựng khiên {khien} máu tối đa.'
   }
 };
 
@@ -434,11 +434,11 @@ KIT.heo = {
   bidong: null,
   bidong2: null,
   ke: {
-    uimom: 'Heo Đất ủi mõm vào một địch gây {suc} Công, {gay.nut} làm Nứt giáp trong {luot.nut} lượt và tích 1 dấu Xu (tối đa 5 lớp).',
+    uimom: 'Heo Đất ủi mõm vào một địch gây {suc}, có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng) và tích 1 dấu Xu (tối đa 5 dấu).',
     boong: 'Heo đút tiền vào bụng, tự dựng khiên {khien} máu tối đa, nhận {noM} nộ và tích 2 dấu Xu.',
-    lanlongloc: 'Heo Đất cuộn tròn lăn qua mọi địch gây {suc} Công và {gay.nut} làm Nứt giáp trong {luot.nut} lượt. Xả sạch toàn bộ dấu Xu đang giữ, mỗi dấu cộng thêm 25% Công lên cả đám địch.',
-    dapheo: 'Heo Đất đập vỡ vỏ văng tiền xu khắp sân địch gây {suc} Công lên mọi địch, đồng thời tự nhận lại {noM} nộ.',
-    xuban: 'Đồng xu từ bụng heo bắn ra 4 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} Công và cộng {no} nộ cho cả đội.'
+    lanlongloc: 'Heo Đất cuộn tròn lăn qua mọi địch gây {suc} và có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng). Xả toàn bộ dấu Xu đang giữ, tăng thêm 25% Công cho mỗi dấu.',
+    dapheo: 'Heo Đất đập vỡ vỏ văng tiền xu khắp sân địch gây {suc} lên mọi địch, đồng thời tự nhận {noM} nộ.',
+    xuban: 'Đồng xu từ bụng heo bắn ra 4 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc}, đồng thời cộng {no} nộ cho cả đội.'
   }
 };
 
@@ -455,11 +455,11 @@ KIT.coi = {
   bidong: null,
   bidong2: null,
   ke: {
-    nghienhat: 'Cối Đá nghiến vào một địch gây {suc} Công và đau thêm 20% nếu mục tiêu dưới nửa máu.',
-    xayhai: 'Cối xoay hai vòng liên tiếp nghiền một địch, mỗi vòng gây {suc} Công. Nếu nối ngay sau Nghiến Hạt vào cùng mục tiêu, mỗi vòng mạnh thêm 25% Công và xuyên 20% Giáp.',
-    dethot: 'Thớt đá giáng thẳng xuống một địch gây {suc} Công và {gay.cham} làm Chậm trong {luot.cham} lượt. Nếu nối ngay sau Nghiến Hạt vào cùng mục tiêu, đau thêm 55% Công và 75% làm Nứt giáp 2 lượt.',
-    xaytoiben: 'Cối quay nghiền liên tiếp 4 vòng vào một địch, mỗi vòng gây {suc} Công.',
-    giatoi: 'Chày gỗ nện liền 2 nhát vào một địch, mỗi nhát gây {suc} Công và {gay.nut} làm Nứt giáp trong {luot.nut} lượt.'
+    nghienhat: 'Cối Đá nghiến vào một địch gây {suc}. Nếu mục tiêu còn dưới nửa máu, gây thêm 20% sát thương.',
+    xayhai: 'Cối xoay hai vòng liên tiếp nghiền một địch, mỗi vòng gây {suc}. Nếu dùng ngay sau Nghiến Hạt vào cùng mục tiêu, mỗi vòng tăng lên 135% Công và xuyên 20% Giáp.',
+    dethot: 'Thớt đá giáng thẳng xuống một địch gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc). Nếu dùng ngay sau Nghiến Hạt vào cùng mục tiêu, sát thương tăng lên 290% Công và có 75% khả năng gây Nứt giáp 2 lượt (giảm {fx.nut} Giáp và Kháng).',
+    xaytoiben: 'Cối quay nghiền liên tiếp 4 vòng vào một địch, mỗi vòng gây {suc}.',
+    giatoi: 'Chày gỗ nện liền 2 nhát vào một địch, mỗi nhát gây {suc} và có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).'
   }
 };
 
@@ -476,11 +476,11 @@ KIT.mocau = {
   bidong: { ten: 'Phú Ông Xin Đổi', mo: 'Đầu mỗi lượt của mình, 35% nhận gió thuận giúp kỹ năng tung ra trong lượt đó tăng 25% sát thương, hồi máu hoặc khiên.' },
   bidong2: null,
   ke: {
-    phephay: 'Mo Cau phe phẩy làn gió ru một địch, gây {suc} Phép và {gay.ngu} làm Ngủ gật trong {luot.ngu} lượt.',
-    quatnguoc: 'Mo Cau hất ngược gió quật một địch gây {suc} Phép, phá vỡ lớp khiên và xoá sạch hiệu ứng tốt trên người nó.',
-    keomo: 'Mo Cau kéo một đồng đội lên trước, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và đẩy sớm lượt đi cho người đó.',
-    chintrau: 'Làn gió quạt mo hoá đàn ba bò chín trâu quét qua mọi địch gây {suc} Phép, đồng thời tự nạp {noM} nộ.',
-    chemua: 'Tấm áo tơi lá cau xoè che cả đội, dựng khiên {khien} máu tối đa, gỡ sạch hiệu ứng xấu cho mọi đồng đội và tự bật Chắn đòn 2 lượt.'
+    phephay: 'Mo Cau phe phẩy làn gió ru một địch, gây {suc} và có {gay.ngu} khả năng gây Ngủ gật {luot.ngu} (mất lượt, bị đánh trúng sẽ tỉnh ngay).',
+    quatnguoc: 'Mo Cau hất ngược gió quật một địch gây {suc}, phá sạch khiên và xoá hết hiệu ứng tốt trên mục tiêu.',
+    keomo: 'Mo Cau kéo một đồng đội lên trước, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và cho đồng đội đó đi ngay lượt kế tiếp.',
+    chintrau: 'Làn gió quạt mo hoá đàn ba bò chín trâu quét qua mọi địch gây {suc}, đồng thời tự nhận {noM} nộ.',
+    chemua: 'Tấm áo tơi lá cau xoè che cả đội, dựng khiên {khien} máu tối đa, gỡ sạch hiệu ứng xấu cho mọi đồng đội và tự bật Chắn đòn 2 lượt (hút mọi đòn đơn của địch về mình).'
   }
 };
 
@@ -497,11 +497,11 @@ KIT.lac = {
   bidong: null,
   bidong2: null,
   ke: {
-    modong: 'Lạc Non lao tới mổ mỏ đồng vào một địch, gây {suc} Công với thêm 10% tỉ lệ chí mạng.',
-    luonvong: 'Lạc sải cánh lượn vòng chém qua một địch, gây {suc} Công và tự nhận Lộng gió trong 2 lượt.',
-    trongdong: 'Tiếng trống đồng ngân vang dựng khiên {khien} máu tối đa và ban Hăng trong 2 lượt cho cả đội.',
-    danchim: 'Đàn chim lạc sà xuống mổ 4 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} Công với 15% tỉ lệ chí mạng.',
-    rangno: 'Hạt lạc rang nổ tung bắn 5 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} Công và {gay.nghen} làm Nghẹn trong {luot.nghen} lượt.'
+    modong: 'Lạc Non lao tới mổ mỏ đồng vào một địch, gây {suc} với thêm 10% tỉ lệ chí mạng.',
+    luonvong: 'Lạc sải cánh lượn vòng chém qua một địch, gây {suc} và tự nhận Lộng gió 2 lượt (tăng {fx.nhanh} Tốc).',
+    trongdong: 'Tiếng trống đồng ngân vang dựng khiên {khien} máu tối đa và cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).',
+    danchim: 'Đàn chim lạc sà xuống mổ 4 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} với thêm 15% tỉ lệ chí mạng.',
+    rangno: 'Hạt lạc rang nổ tung bắn 5 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} và có {gay.nghen} khả năng gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -517,10 +517,10 @@ KIT.tivi = {
   bidong: null,
   bidong2: null,
   ke: {
-    votivi: 'Tivi Lồi vỗ bộp phát sóng vào một địch, gây {suc} Phép và {gay.ngu} làm Ngủ gật trong {luot.ngu} lượt.',
-    nhieuhat: 'Màn hình loé tuyết trắng phóng tia nhiễu vào một địch, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.',
-    anten: 'Hai râu ăng ten xoay bắt sóng, dựng khiên {khien} máu tối đa, ban Lộng gió 2 lượt và tiếp {no} nộ cho cả đội.',
-    dutsong: 'Màn hình phóng luồng điện đứt sóng vào một địch, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.'
+    votivi: 'Tivi Lồi vỗ bộp phát sóng vào một địch, gây {suc} và có {gay.ngu} khả năng gây Ngủ gật {luot.ngu} (mất lượt, bị đánh trúng sẽ tỉnh ngay).',
+    nhieuhat: 'Màn hình loé tuyết trắng phóng tia nhiễu vào một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    anten: 'Hai râu ăng ten xoay bắt sóng, dựng khiên {khien} máu tối đa, cho cả đội Lộng gió 2 lượt (tăng {fx.nhanh} Tốc) và cộng {no} nộ.',
+    dutsong: 'Màn hình phóng luồng điện đứt sóng vào một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).'
   }
 };
 
@@ -536,10 +536,10 @@ KIT.voi = {
   bidong: null,
   bidong2: null,
   ke: {
-    gonap: 'Ông Bình Vôi gõ nắp sành dội sóng vào một địch gây {suc} Phép, {gay.nut} làm Nứt giáp trong {luot.nut} lượt và tích 1 dấu Vôi (tối đa 5 dấu).',
-    voianda: 'Bình hất cục vôi vào một địch gây {suc} Phép và chắc chắn làm Nứt giáp trong {luot.nut} lượt. Xả sạch mọi dấu Vôi đang giữ, mỗi dấu cộng thêm 20% Phép và kéo dài Nứt giáp thêm 1 lượt.',
-    mimmieng: 'Ông Bình Vôi mím chặt miệng bình, tự bọc khiên {khien} máu tối đa, nhận {noM} nộ và tích 2 dấu Vôi.',
-    dovoi: 'Cả bình vôi nghiêng mình trút lớp vôi khắp sân địch, gây {suc} Phép lên mọi địch và {gay.nghen} làm Nghẹn trong {luot.nghen} lượt.'
+    gonap: 'Ông Bình Vôi gõ nắp sành dội sóng vào một địch gây {suc}, có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng) và tích 1 dấu Vôi (tối đa 5 dấu).',
+    voianda: 'Bình hất cục vôi vào một địch gây {suc} và chắc chắn gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng). Xả toàn bộ dấu Vôi đang giữ, mỗi dấu tăng thêm 20% Phép và kéo dài Nứt giáp thêm 1 lượt (tối đa thêm 3 lượt).',
+    mimmieng: 'Ông Bình Vôi mím chặt miệng bình, tự dựng khiên {khien} máu tối đa, nhận {noM} nộ và tích 2 dấu Vôi.',
+    dovoi: 'Cả bình vôi nghiêng mình trút lớp vôi khắp sân địch, gây {suc} lên mọi địch và có {gay.nghen} khả năng gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -585,11 +585,11 @@ KIT.taudien = {
     mo: 'Cả {ta} dùng chung một thanh nộ tối đa 150 (nộ cho cả {ta} chỉ cộng một lần). Khi thanh nộ chung trên 80, cả {ta} gây thêm 12% sát thương.'
   },
   ke: {
-    taudien_chuong: 'Tàu Leng Keng rung chuông đồng đánh một địch gây {suc} Phép, đồng thời nạp {no} nộ vào thanh nộ chung.',
-    taudien_xetdien: 'Tàu rút 35 nộ từ thanh nộ chung quẹt điện trúng 2 địch không cần chờ lượt, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.',
-    taudien_lenben: 'Tàu tiêu 25 nộ từ thanh nộ chung đón một đồng đội lên toa không cần chờ lượt, bọc khiên {khien} máu tối đa, ban Hăng 2 lượt và kéo đồng đội đó đi sớm hơn.',
-    taudien_chayngang: 'Tàu kéo chuông chạy dọc hàng ngũ dựng khiên {khien} máu tối đa, ban Lộng gió và Hăng trong 2 lượt cho cả đội, đồng thời hồi {no} nộ vào thanh nộ chung.',
-    taudien_luongdien: 'Cần tiếp điện phóng luồng sét dọc đường ray quét qua mọi địch, gây {suc} Phép và {gay.te} làm Tê trong {luot.te} lượt.'
+    taudien_chuong: 'Tàu Leng Keng rung chuông đồng đánh một địch gây {suc}, đồng thời cộng {no} nộ vào thanh nộ chung.',
+    taudien_xetdien: 'Tàu tốn 35 nộ từ thanh nộ chung quẹt điện trúng 2 địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
+    taudien_lenben: 'Tàu tốn 25 nộ từ thanh nộ chung đón một đồng đội lên toa, dựng khiên {khien} máu tối đa, cho Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và cho đồng đội đó đi ngay lượt kế tiếp.',
+    taudien_chayngang: 'Tàu kéo chuông chạy dọc hàng ngũ dựng khiên {khien} máu tối đa, cho cả đội Lộng gió 2 lượt (tăng {fx.nhanh} Tốc) cùng Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra), đồng thời cộng {no} nộ vào thanh nộ chung.',
+    taudien_luongdien: 'Cần tiếp điện phóng luồng sét dọc đường ray quét qua mọi địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).'
   }
 };
 
@@ -605,10 +605,10 @@ KIT.phich = {
   bidong: null,
   bidong2: null,
   ke: {
-    batnut: 'Phích Hoa bật nút bần bắn tia nước nóng vào một địch, gây {suc} Phép và {gay.bong} làm Bỏng trong {luot.bong} lượt.',
-    rotnuoc: 'Phích rót dòng nước sôi vào một địch, gây {suc} Phép và chắc chắn làm Bỏng trong {luot.bong} lượt. Có sẵn 3 suất dùng liên tiếp, cứ mỗi 4 lượt nạp lại 1 suất.',
-    giunhiet: 'Phích toả hơi ấm đều khắp đội, dựng khiên {khien} máu tối đa và ban Hồi trong 2 lượt cho mọi đồng đội.',
-    soiuc: 'Nước sôi bật nắp phun khắp sân địch, gây {suc} Phép lên mọi địch và {gay.bong} làm Bỏng trong {luot.bong} lượt.'
+    batnut: 'Phích Hoa bật nút bần bắn tia nước nóng vào một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    rotnuoc: 'Phích rót dòng nước sôi vào một địch, gây {suc} và chắc chắn gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Có sẵn 3 suất dùng liên tiếp, mỗi 4 lượt nạp lại 1 suất.',
+    giunhiet: 'Phích toả hơi ấm đều khắp đội, dựng khiên {khien} máu tối đa và cho mọi đồng đội Hồi 2 lượt (cuối mỗi lượt hồi {fx.hoi} máu tối đa).',
+    soiuc: 'Nước sôi bật nắp phun khắp sân địch, gây {suc} lên mọi địch và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).'
   }
 };
 
@@ -624,10 +624,10 @@ KIT.phoi = {
   bidong: null,
   bidong2: null,
   ke: {
-    kepphoi: 'Dây Phơi bật kẹp gỗ kẹp vào một địch, gây {suc} Công với 10% tỉ lệ chí mạng.',
-    tayao: 'Hai ống tay áo quất liền 2 nhát vào một địch, mỗi nhát gây {suc} Công với 15% tỉ lệ chí mạng. Có sẵn 2 suất, mỗi 5 lượt nạp lại 1 suất.',
-    giatkep: 'Gió giật mạnh làm dây phơi chao lên cao, tự dựng khiên {khien} máu tối đa, nhận Né trong 2 lượt và nạp {noM} nộ.',
-    bayday: 'Cơn gió cuốn cả dây quần áo quật 4 cú ngẫu nhiên vào phe địch, mỗi cú gây {suc} Công và phá sạch khiên mục tiêu.'
+    kepphoi: 'Dây Phơi bật kẹp gỗ kẹp vào một địch, gây {suc} với thêm 10% tỉ lệ chí mạng.',
+    tayao: 'Hai ống tay áo quất liền 2 nhát vào một địch, mỗi nhát gây {suc} với thêm 15% tỉ lệ chí mạng. Có sẵn 2 suất dùng liên tiếp, mỗi 5 lượt nạp lại 1 suất.',
+    giatkep: 'Gió giật mạnh làm dây phơi chao lên cao, tự dựng khiên {khien} máu tối đa, nhận Né 2 lượt (tránh hoàn toàn 1 đòn đánh kế tiếp) và nhận {noM} nộ.',
+    bayday: 'Cơn gió cuốn cả dây quần áo quật 4 cú ngẫu nhiên vào phe địch, mỗi cú gây {suc} và phá sạch khiên mục tiêu.'
   }
 };
 
@@ -673,11 +673,11 @@ KIT.matna = {
     mo: 'Cứ mỗi 2 lượt của con này, trời đổ tối tới lượt kế của nó: lượt của cả {ta} tới nhanh hơn 15%, còn kỹ năng của Mặt Nạ gây thêm 25% sát thương.'
   },
   ke: {
-    matna_cuoimim: 'Ở dáng Mặt Cười, Mặt Nạ trêu một địch gây {suc} Phép và tiếp {no} nộ cho cả đội. Ở dáng Mặt Dữ, gây 155% Phép và 35% làm Cay mắt trong 2 lượt.',
-    matna_latmat: 'Từ dáng Mặt Cười, lật sang dáng Mặt Dữ nhận Hăng 2 lượt và {noM} nộ. Từ dáng Mặt Dữ, lật về Mặt Cười nhận Né 1 lượt và tiếp 10 nộ cho cả đội.',
-    matna_muadem: 'Ở dáng Mặt Cười, ban Hăng 2 lượt và bơm {no} nộ cho cả đội. Ở dáng Mặt Dữ, quét phép gây 150% Phép lên mọi địch và 45% làm Nghẹn trong 2 lượt.',
-    matna_hoadia: 'Mặt Nạ Ông Địa phe phẩy quạt gọi hội, hồi {hoi} máu tối đa, ban Hăng và Lộng gió trong 2 lượt cùng {no} nộ cho cả đội.',
-    matna_tuongco: 'Mặt Nạ Tuồng phóng lớn trợn mắt vào một địch, gây {suc} Phép và chắc chắn làm Nghẹn trong {luot.nghen} lượt.'
+    matna_cuoimim: 'Ở dáng Mặt Cười, Mặt Nạ trêu một địch gây {suc} và cộng {no} nộ cho cả đội. Ở dáng Mặt Dữ, gây 155% Phép và có 35% khả năng gây Cay mắt 2 lượt (giảm {fx.cay} sát thương đánh ra).',
+    matna_latmat: 'Từ dáng Mặt Cười, lật sang dáng Mặt Dữ để nhận Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và {noM} nộ. Từ dáng Mặt Dữ, lật về Mặt Cười để nhận Né 1 lượt (tránh hoàn toàn 1 đòn đánh kế tiếp) và cộng 10 nộ cho cả đội.',
+    matna_muadem: 'Ở dáng Mặt Cười, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và cộng {no} nộ. Ở dáng Mặt Dữ, quét phép gây 150% Phép lên mọi địch và có 45% khả năng gây Nghẹn 2 lượt (tạm khoá kỹ năng 2 và 3).',
+    matna_hoadia: 'Mặt Nạ Ông Địa phe phẩy quạt gọi hội, hồi {hoi} máu tối đa, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra), Lộng gió 2 lượt (tăng {fx.nhanh} Tốc) và cộng {no} nộ.',
+    matna_tuongco: 'Mặt Nạ Tuồng phóng lớn trợn mắt vào một địch, gây {suc} và chắc chắn gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -723,11 +723,11 @@ KIT.roinuoc = {
     mo: 'Đòn đánh đơn của {dich} có 20% bị giật dây trúng sang một con khác bên {dich} (tối đa 1 lần sau mỗi lượt của Rối), và kẻ vừa bị giật dây còn bị Ướt trong 2 lượt.'
   },
   ke: {
-    roinuoc_quatnuoc: 'Rối Nước quạt làn nước ao vào một địch, gây {suc} Phép và {gay.uot} làm Ướt trong {luot.uot} lượt.',
-    roinuoc_giatday: 'Rối tự bọc khiên {khien} máu tối đa và gài bẫy dây ngầm giữ 2 lượt. Khi một địch định tung chiêu cuối, cướp ngay 35 nộ và chặn hụt chiêu đó; hết hạn chưa nổ thì Rối nhận 15 nộ.',
-    roinuoc_teucuoi: 'Chú Tễu nhảy lên trêu một địch, gây {suc} Phép, {gay.cay} làm Cay mắt trong {luot.cay} lượt và đẩy lùi lượt đi của nó.',
-    roinuoc_haoman: 'Tấm mành tre thuỷ đình sập xuống một địch, gây {suc} Phép, cướp 30 nộ và chắc chắn làm Nghẹn trong {luot.nghen} lượt.',
-    roinuoc_rongphun: 'Rối Rồng phun luồng nước lớn trùm lên mọi địch, gây {suc} Phép và chắc chắn làm Ướt trong {luot.uot} lượt.'
+    roinuoc_quatnuoc: 'Rối Nước quạt làn nước ao vào một địch, gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
+    roinuoc_giatday: 'Rối tự dựng khiên {khien} máu tối đa và gài bẫy dây ngầm giữ 2 lượt. Khi một địch định tung chiêu cuối, cướp ngay 35 nộ và chặn đứng chiêu cuối đó (với trùm chỉ giảm một nửa sát thương); hết hạn chưa nổ thì Rối nhận 15 nộ.',
+    roinuoc_teucuoi: 'Chú Tễu nhảy lên trêu một địch, gây {suc}, có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra) và đẩy nó xuống cuối hàng chờ.',
+    roinuoc_haoman: 'Tấm mành tre thuỷ đình sập xuống một địch, gây {suc}, cướp 30 nộ và chắc chắn gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).',
+    roinuoc_rongphun: 'Rối Rồng phun luồng nước lớn trùm lên mọi địch, gây {suc} và chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).'
   }
 };
 
@@ -743,10 +743,10 @@ KIT.rom = {
   bidong: null,
   bidong2: null,
   ke: {
-    rutrom: 'Cây Rơm rút nắm rơm khô quẹt vào mặt một địch, gây {suc} Công và {gay.cay} làm Cay mắt trong {luot.cay} lượt.',
-    ramrom: 'Cây Rơm dồn bó rơm khô quất mạnh vào một địch, gây {suc} Công và chắc chắn làm Cay mắt trong {luot.cay} lượt.',
-    trumrom: 'Cây Rơm xù lớp rơm dày che thân, dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt và nạp {noM} nộ.',
-    ngarom: 'Cả cây rơm đổ rầm phủ kín mọi địch, gây {suc} Công và {gay.ngu} làm Ngủ gật trong {luot.ngu} lượt.'
+    rutrom: 'Cây Rơm rút nắm rơm khô quẹt vào mặt một địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).',
+    ramrom: 'Cây Rơm dồn bó rơm khô quất mạnh vào một địch, gây {suc} và chắc chắn gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).',
+    trumrom: 'Cây Rơm xù lớp rơm dày che thân, tự dựng khiên {khien} máu tối đa, bật Chắn đòn 2 lượt (hút mọi đòn đơn của địch về mình) và nhận {noM} nộ.',
+    ngarom: 'Cả cây rơm đổ rầm phủ kín mọi địch, gây {suc} và có {gay.ngu} khả năng gây Ngủ gật {luot.ngu} (mất lượt, bị đánh trúng sẽ tỉnh ngay).'
   }
 };
 
@@ -792,11 +792,11 @@ KIT.sieuthuoc = {
     mo: 'Hồi máu dư từ kỹ năng của cả {ta} hoá thành 1 lớp Độc 2 lượt lên một con bên {dich} (mỗi lượt tối đa 1 lớp, Hồi cuối lượt không tính), và mỗi lớp Độc làm {dich} nhận thêm 5% sát thương.'
   },
   ke: {
-    sieuthuoc_rotnuoc: 'Siêu Thuốc nghiêng vòi rót chén nước đắng vào một địch gây {suc} Phép và {gay.doc} gây Độc trong {luot.doc} lượt. Nếu mục tiêu đang dính hiệu ứng xấu sẵn, chắc chắn gieo Độc trong 2 lượt.',
-    sieuthuoc_hamthuoc: 'Siêu rót bát thuốc nóng cho một đồng đội, hồi {hoi} máu tối đa và gỡ sạch hiệu ứng xấu. Nếu đồng đội đó vừa được hồi máu trước đấy, hồi thêm 12% máu tối đa.',
-    sieuthuoc_xonghoi: 'Làn hơi thảo mộc hồi {hoi} máu tối đa và ban Hồi trong 2 lượt cho cả đội. Khi Siêu Thuốc còn dưới nửa máu, hồi thêm 6% máu tối đa và dựng khiên 8% cho cả đội.',
-    sieuthuoc_sacba: 'Mẻ thuốc sắc kỹ chia đều cho cả đội, hồi {hoi} máu tối đa và ban Hồi trong 2 lượt cho mọi đồng đội.',
-    sieuthuoc_doba: 'Siêu hất mẻ bã thuốc đắng phủ khắp sân địch, gây {suc} Phép lên mọi địch và chắc chắn gieo Độc trong {luot.doc} lượt.'
+    sieuthuoc_rotnuoc: 'Siêu Thuốc nghiêng vòi rót chén nước đắng vào một địch, gây {suc} và có {gay.doc} khả năng gây Độc {luot.doc} (cuối mỗi lượt mất {fx.doc} máu tối đa mỗi lớp, tối đa 3 lớp). Nếu mục tiêu đang dính hiệu ứng xấu, chắc chắn gây Độc 2 lượt.',
+    sieuthuoc_hamthuoc: 'Siêu rót bát thuốc nóng cho một đồng đội, hồi {hoi} máu tối đa và gỡ sạch hiệu ứng xấu. Nếu đồng đội đó vừa được hồi máu trước đó, lượng hồi tăng lên 31% máu tối đa.',
+    sieuthuoc_xonghoi: 'Làn hơi thảo mộc hồi {hoi} máu tối đa và cho cả đội Hồi 2 lượt (cuối mỗi lượt hồi {fx.hoi} máu tối đa). Khi Siêu Thuốc còn dưới nửa máu, lượng hồi tăng lên 16% máu tối đa và dựng thêm khiên 8% máu tối đa cho cả đội.',
+    sieuthuoc_sacba: 'Mẻ thuốc sắc kỹ chia đều cho cả đội, hồi {hoi} máu tối đa và cho mọi đồng đội Hồi 2 lượt (cuối mỗi lượt hồi {fx.hoi} máu tối đa).',
+    sieuthuoc_doba: 'Siêu hất mẻ bã thuốc đắng phủ khắp sân địch, gây {suc} lên mọi địch và chắc chắn gây Độc {luot.doc} (cuối mỗi lượt mất {fx.doc} máu tối đa mỗi lớp, tối đa 3 lớp).'
   }
 };
 
@@ -812,10 +812,10 @@ KIT.gieng = {
   bidong: null,
   bidong2: null,
   ke: {
-    thagau: 'Giếng Làng thả chiếc gàu gỗ hất nước trúng một địch, gây {suc} Phép và {gay.uot} làm Ướt trong {luot.uot} lượt.',
+    thagau: 'Giếng Làng thả chiếc gàu gỗ hất nước trúng một địch, gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
     gautrong: 'Giếng múc gàu nước mát cho một đồng đội, hồi {hoi} máu tối đa và gỡ sạch mọi hiệu ứng xấu.',
-    tiengvong: 'Tiếng nước vang vọng từ đáy giếng ban Hồi trong 2 lượt và tiếp {no} nộ cho cả đội.',
-    vottrang: 'Mặt nước giếng ánh vầng trăng toả mát khắp đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và bơm {no} nộ cho mọi đồng đội.'
+    tiengvong: 'Tiếng nước vang vọng từ đáy giếng cho cả đội Hồi 2 lượt (cuối mỗi lượt hồi {fx.hoi} máu tối đa) và cộng {no} nộ.',
+    vottrang: 'Mặt nước giếng ánh vầng trăng toả mát khắp đội, hồi {hoi} máu tối đa, dựng khiên {khien} máu tối đa và cộng {no} nộ cho mọi đồng đội.'
   }
 };
 
@@ -861,11 +861,11 @@ KIT.phongdat = {
     mo: 'Đòn đánh đơn của {dich} trúng đồng đội được giảm 15% tổng sát thương rồi chia đều cho các con còn đứng bên {ta}.'
   },
   ke: {
-    phongdat_vovai: 'Phỗng Đất vỗ bàn tay đất vào một địch gây {suc} Công, đồng thời tự đắp khiên {khien} máu tối đa.',
+    phongdat_vovai: 'Phỗng Đất vỗ bàn tay đất vào một địch gây {suc}, đồng thời tự dựng khiên {khien} máu tối đa.',
     phongdat_dungtan: 'Phỗng Đất ghìm thân xuống tấn, dựng khiên {khien} máu tối đa cho cả đội.',
-    phongdat_daptay: 'Phỗng Đất nặn nắm đất mát đắp vá cho cả đội, hồi {hoi} máu tối đa và ban Dội đòn trong 2 lượt cho mọi đồng đội.',
+    phongdat_daptay: 'Phỗng Đất nặn nắm đất mát đắp vá cho cả đội, hồi {hoi} máu tối đa và cho mọi đồng đội Dội đòn 2 lượt (phản lại {fx.gai} sát thương cho kẻ đánh trúng).',
     phongdat_tuongdat: 'Phỗng Đất gọi thành đất bao bọc cả đội, dựng khiên {khien} máu tối đa và gỡ sạch mọi hiệu ứng xấu cho mọi đồng đội.',
-    phongdat_quyenphap: 'Phỗng Sành tung cú đấm đất nung vào một địch gây {suc} Công, {gay.nut} làm Nứt giáp trong {luot.nut} lượt và tự dựng khiên {khien} máu tối đa.'
+    phongdat_quyenphap: 'Phỗng Sành tung cú đấm đất nung vào một địch gây {suc}, có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng) và tự dựng khiên {khien} máu tối đa.'
   }
 };
 
@@ -911,10 +911,10 @@ KIT.kemdao = {
     mo: 'Con bên {dich} đang bị Chậm vẫn bị đóng băng lượt chờ và suất nạp, đồng thời cuối mỗi lượt còn mất thêm 5% máu tối đa vì rét buốt.'
   },
   ke: {
-    kemdao_bopken: 'Thùng Kem Dạo bóp kèn phóng luồng gió lạnh vào một địch, gây {suc} Phép và {gay.cham} làm Chậm trong {luot.cham} lượt.',
-    kemdao_phahoi: 'Thùng bật nắp xả luồng hơi đá vào một địch, gây {suc} Phép và chắc chắn làm Chậm trong {luot.cham} lượt.',
-    kemdao_giolanh: 'Cơn gió kem thổi lùa qua mọi địch, gây {suc} Phép và {gay.cham} làm Chậm trong {luot.cham} lượt.',
-    kemdao_dongthung: 'Cả thùng đá bào đổ ập lên mọi địch gây {suc} Phép, chắc chắn làm Chậm trong {luot.cham} lượt và đẩy lùi lượt đi của chúng.',
-    kemdao_kemong: 'Xe Kem phóng ống đá muối vào một địch gây {suc} Phép. Nếu mục tiêu đang bị Chậm sẵn, gây thêm 25% sát thương.'
+    kemdao_bopken: 'Thùng Kem Dạo bóp kèn phóng luồng gió lạnh vào một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    kemdao_phahoi: 'Thùng bật nắp xả luồng hơi đá vào một địch, gây {suc} và chắc chắn gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    kemdao_giolanh: 'Cơn gió kem thổi lùa qua mọi địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',
+    kemdao_dongthung: 'Cả thùng đá bào đổ ập lên mọi địch gây {suc}, chắc chắn gây Chậm {luot.cham} (giảm {fx.cham} Tốc) và đẩy cả đội địch xuống cuối hàng chờ.',
+    kemdao_kemong: 'Xe Kem phóng ống đá muối vào một địch gây {suc}. Nếu mục tiêu đang bị Chậm, gây thêm 25% sát thương.'
   }
 };
