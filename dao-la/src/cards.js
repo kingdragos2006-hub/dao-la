@@ -859,14 +859,14 @@ function nhanBH(t) {
   if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}', EL[e].l] : [t, '#e4d3ab']; }
   if (t === 'Không tính hệ') return ['Không hệ', '#e4d3ab'];
   if (t === 'Lượt nào cũng dùng được') return null;
-  if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['Hồi ' + m[1] + 'L', '#e4d3ab'];
-  if (m = /^Cần (\d+) nộ$/.exec(t)) return ['Cần ' + m[1] + ' nộ', '#f3cf9a'];
-  if (m = /\+(\d+) nộ$/.exec(t)) return ['+' + m[1] + ' nộ', '#f3cf9a'];
-  if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['Mở cấp ' + m[1], '#d9cdb8'];
-  if (/^Bị động/.test(t)) return ['Bị động', '#e4d3ab'];
-  if (m = /^Có (\d+) suất, nạp (\d+) lượt$/.exec(t)) return [m[1] + ' suất (nạp ' + m[2] + 'L)', '#e4d3ab'];
-  if (m = /^Trả (\d+)% máu$/.exec(t)) return ['Trả ' + m[1] + '% máu', '#f6d5cd'];
-  if (m = /^Tốn (\d+) nộ$/.exec(t)) return ['Tốn ' + m[1] + ' nộ', '#f3cf9a'];
+  if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['{luot}Hồi ' + m[1] + 'L', '#e4d3ab'];
+  if (m = /^Cần (\d+) nộ$/.exec(t)) return ['{no}Cần ' + m[1], '#f3cf9a'];
+  if (m = /\+(\d+) nộ$/.exec(t)) return ['{no}+' + m[1], '#f3cf9a'];
+  if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['{khoa}Cấp ' + m[1], '#d9cdb8'];
+  if (/^Bị động/.test(t)) return ['{net}Bị động', '#e4d3ab'];
+  if (m = /^Có (\d+) suất, nạp (\d+) lượt$/.exec(t)) return ['{luot}' + m[1] + ' suất/' + m[2] + 'L', '#e4d3ab'];
+  if (m = /^Trả (\d+)% máu$/.exec(t)) return ['{mau}Trả ' + m[1] + '%', '#f6d5cd'];
+  if (m = /^Tốn (\d+) nộ$/.exec(t)) return ['{no}Tốn ' + m[1], '#f3cf9a'];
   return [t, '#e4d3ab'];
 }
 /* Hàng nhãn nhỏ, chật thì tự xuống dòng. ds: các câu của nhanKN(), hoặc [chữ, màu nền, biểu tượng]. Giữ tay lên nhãn thì đọc được cả câu. ve = 0: chỉ đo. Trả về chiều cao đã dùng */

@@ -132,18 +132,18 @@ const bhSuu = t => t ? [t.mau && `Máu +${t.mau}`, t.cong && `Công/Phép +${t.c
 const bhSuc = b => Object.keys(HK).filter(k => b.them && b.them[k]).map(k => bhHK[k](so(r2(b.them[k])))).join('  ');
 const bhFx = l => l.map(m => { const [f, n] = m.length > 2 ? [m[0], m[2]] : m, c = m.length > 2 && m[1] < 100 ? m[1] + '% ' : ''; return `${c}${FX[f].ten} ${n}L`; });
 const BH_AI = { e: 'dich', E: 'dich3', 2: 'dich2', a: 'ban', A: 'ban3', s: 'minh' }, bhAi = to => '{' + (BH_AI[to] || 'ngau') + '}';
-// các ý của một kỹ năng: mỗi kỹ năng giữ tối đa 1 biểu tượng chính (Công/Phép), mọi hiệu ứng khác viết gọn bằng lời
+// các ý của một kỹ năng: giữ 1 biểu tượng dễ nhận cho chỉ số/hiệu ứng cơ bản kèm tên, còn cơ chế phức tạp viết gọn bằng lời
 function bhKN(k, dang = 1) {
   const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k], L = [];
   const ai = { e: '1 địch', E: '3 địch', 2: '2 địch', a: '1 bạn', A: 'cả đội', s: 'bản thân' }[d.to] || 'ngẫu nhiên';
   const nhat = d.lan ? '×' + d.lan : d.to[0] === 'r' ? '×' + d.to[1] : '';
   if (d.suc) L.push(`{${d.k === 'c' ? 'cong' : 'phep'}}${d.suc}%${nhat} ${ai}`);
-  if (d.hoi) L.push(`Hồi ${d.hoi}% ${ai}`);
-  if (d.khien) L.push(`Khiên ${d.khien}% ${d.suc ? 'bản thân' : ai}`);
-  for (const [f, p, n] of d.gay || []) L.push(`${p < 100 ? p + '% ' : ''}${FX[f].ten} ${n}L`);
-  for (const [f, n] of d.cho || []) L.push(`${FX[f].ten} ${n}L (${ai})`);
-  for (const [f, n] of d.tu || []) L.push(`Tự ${FX[f].ten} ${n}L`);
-  if (d.cuop) L.push(`Cướp ${d.cuop} nộ`);
+  if (d.hoi) L.push(`{hoi}Hồi ${d.hoi}% ${ai}`);
+  if (d.khien) L.push(`{khien}Khiên ${d.khien}% ${d.suc ? 'mình' : ai}`);
+  for (const [f, p, n] of d.gay || []) L.push(`{f_${f}}${p < 100 ? p + '% ' : ''}${FX[f].ten} ${n}L`);
+  for (const [f, n] of d.cho || []) L.push(`{f_${f}}${FX[f].ten} ${n}L (${ai})`);
+  for (const [f, n] of d.tu || []) L.push(`{f_${f}}Tự ${FX[f].ten} ${n}L`);
+  if (d.cuop) L.push(`{no}Cướp ${d.cuop}`);
   if (d.hut) L.push(`Hút máu ${d.hut}%`);
   if (d.neu) L.push(`Địch ${FX[d.neu[0]].ten}: +${d.neu[1]}% ST`);
   if (d.ket) L.push(`Dưới 50% máu: +${d.ket}% ST`);
@@ -153,11 +153,11 @@ function bhKN(k, dang = 1) {
   if (d.day) L.push('Đẩy cuối hàng chờ');
   if (d.nhanh) L.push('Cho đi ngay');
   if (d.sach) L.push('Gỡ hiệu ứng xấu');
-  if (d.chi) L.push(`Chí mạng +${d.chi}%`);
-  if (d.hoiM) L.push(`Tự hồi ${d.hoiM}%`);
-  if (d.hoiY) L.push(`Bạn yếu hồi ${d.hoiY}%`);
-  if (d.no) L.push(`${d.to === 'a' ? 'Bạn' : 'Cả đội'} +${d.no} nộ`);
-  if (d.noM) L.push(`+${d.noM} nộ`);
+  if (d.chi) L.push(`{chi}+${d.chi}%`);
+  if (d.hoiM) L.push(`{hoi}Tự hồi ${d.hoiM}%`);
+  if (d.hoiY) L.push(`{hoi}Bạn yếu ${d.hoiY}%`);
+  if (d.no) L.push(`{no}+${d.no} ${d.to === 'a' ? 'bạn' : 'cả đội'}`);
+  if (d.noM) L.push(`{no}+${d.noM} mình`);
   if (d.gia && d.gia.mau) L.push(`Trả ${d.gia.mau}% máu`);
   if (d.gia && d.gia.no) L.push(`Tốn ${d.gia.no} nộ`);
   if (d.suat) L.push(`${d.suat.co} suất (nạp ${d.suat.nap}L)`);
@@ -177,25 +177,26 @@ function bhKN(k, dang = 1) {
   }
   return L;
 }
-// tác dụng của quà quê, bảo vật: viết gọn bằng lời, không ghép chuỗi nhiều biểu tượng
+// tác dụng của quà quê, bảo vật: 1 tác dụng đơn thì kèm 1 biểu tượng cơ bản + lời; nhiều tác dụng gộp thì viết gọn bằng lời
 function bhHT(d) {
   const ai = { a: '1 bạn', A: 'Cả đội', e: '1 địch', E: '3 địch', g: '1 bạn gục' }[d.to], l = [];
-  if (d.sach) l.push('Gỡ xấu');
-  if (d.hoi) l.push(`Hồi ${d.hoi}% máu`);
-  if (d.khien) l.push(`Khiên ${d.khien}%`);
-  if (d.no) l.push(`+${d.no} nộ`);
-  if (d.mat) l.push(`−${d.mat}% máu`);
-  for (const [f, n] of [...(d.cho || []), ...(d.gay || [])]) l.push(`${FX[f].ten} ${n}L`);
-  if (d.day) l.push('Đẩy cuối');
-  if (d.dung) l.push(`Hồi sinh ${d.dung}% máu`);
-  return `${ai}: ${l.join(', ')}`;
+  if (d.sach) l.push(['', 'Gỡ xấu']);
+  if (d.hoi) l.push(['{hoi}', `Hồi ${d.hoi}% máu`]);
+  if (d.khien) l.push(['{khien}', `Khiên ${d.khien}%`]);
+  if (d.no) l.push(['{no}', `+${d.no} nộ`]);
+  if (d.mat) l.push(['{mau}', `−${d.mat}% máu`]);
+  for (const [f, n] of [...(d.cho || []), ...(d.gay || [])]) l.push([`{f_${f}}`, `${FX[f].ten} ${n}L`]);
+  if (d.day) l.push(['', 'Đẩy cuối']);
+  if (d.dung) l.push(['', `Hồi sinh ${d.dung}% máu`]);
+  if (l.length === 1) return `${l[0][0]}${l[0][1]} (${ai})`;
+  return `${ai}: ${l.map(x => x[1]).join(', ')}`;
 }
-// món đồ: từng dòng chỉ số, và tác dụng khi đủ bộ (viết rõ bằng lời thay cho chuỗi biểu tượng)
+// món đồ: từng dòng chỉ số, và tác dụng khi đủ bộ (chỉ số đơn kèm 1 biểu tượng dễ hiểu, tác dụng phức tạp viết bằng lời)
 const bhDo = g => gearLines(g).map(([k, v]) => bhHK[k](so(v)));
 const bhBo = {
   rom: ['ST +4%', '2 lượt đầu ST +10%'],
-  gom: ['Máu +4%', 'Khiên đầu trận 8%'],
-  bac: ['Tốc +8%', 'Chí mạng +15%'],
+  gom: ['{mau}Máu +4%', '{khien}Khiên đầu trận 8%'],
+  bac: ['{toc}Tốc +8%', '{chi}Chí mạng +15%'],
   luavan: ['Giáp/Kháng +6%', 'Hồi 3%/lượt'],
   suong: ['Tỉ lệ xấu +15%', 'Đánh địch xấu +18%'],
   dong: ['Công/Phép +4%', 'Hạ địch hồi 12%'],
