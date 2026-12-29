@@ -320,7 +320,7 @@ const Xem3D = window.Xem3D = {
 };
 // ===== Bản đồ sống 3D (4.2): hòn đảo đất nặn nhìn từ trên chéo xuống, kéo & phóng to, thú đi lại quanh quê, rời màn trả sạch GPU =====
 const Dao3D = window.Dao3D = {
-  B: null, chu: null, hong: 0, tai: 0, gio: null,
+  B: null, chu: null, hong: 0, tai: 0, gio: null, taiThu: new Set(),
   duoc() { return Tran3D.duoc() && this.hong <= 1; },
   gioMay() { return typeof this.gio === 'number' ? this.gio : new Date().getHours(); },
   // chọn tối đa 8 con thú đang có, ưu tiên đội đang đánh rồi rải đều ba vùng quê
@@ -370,7 +370,20 @@ const Dao3D = window.Dao3D = {
     try {
       const q = Math.min(RS(), S && S.opt && S.opt.c3 === 'nhe' ? 1.15 : 1.75, Math.sqrt(7.5e5 / Math.max(1, w * h)));
       b.co(Math.round(w * q), Math.round(h * q));
-      b.dongBoThu(this.chonThu(S), (id, evo) => artOf(id, evo, 96));
+      const ds = this.chonThu(S), T = Tran3D, L = T.M && T.M.LUOI;
+      if (L && T.TEP) {
+        for (const p of ds) {
+          const k = p.id + (p.evo || '');
+          if (!L[k] && T.TEP['thu/' + k] && !this.taiThu.has(k)) {
+            this.taiThu.add(k);
+            T.tep('thu/' + k).then(() => {
+              if (this.B && this.B.mo_ && this.B.nangCapThu3D) this.B.nangCapThu3D();
+              nudge(300);
+            }).catch(() => {});
+          }
+        }
+      }
+      b.dongBoThu(ds, (id, evo) => artOf(id, evo, 96));
       const dung = Thu3D.cheKin(x0, y0, w, h);
       if (!dung) {
         b.buoc(dt, Object.assign({ gio: this.gioMay() }, st));

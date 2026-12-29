@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-11-rop-bong-da-cong-mai-dinh',
+    ngay: '29/12/2026',
+    ten: 'v2.5.11 — Rợp Bóng Đa Cong Mái Đình',
+    ic: 'i_dat',
+    muc: [
+      'Hòn đảo mở rộng thoáng đãng với núi non trập trùng, sông hồ uốn lượn và thảm cỏ bụi cây.',
+      'Cây đa, cây đề có gốc rễ bám đất, rễ phụ buông rủ cùng nhiều bụi tre làng chia đốt.',
+      'Mười hai cửa ải hoá thành đình làng, chùa cổ, cổng tam quan, cầu ngói, chợ quê kèm hoành phi.',
+      'Linh thú dạo quanh đảo đều hiện tượng đất nặn nổi sống động, nắng ban ngày trong trẻo sắc nét.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-10-chieu-cuoi-rang-vien-rong',
     ngay: '29/12/2026',
     ten: 'v2.5.10 — Chiêu Cuối Rạng Viền Rồng',
