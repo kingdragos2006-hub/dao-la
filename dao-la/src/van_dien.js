@@ -38,6 +38,6 @@ Object.assign(VAN_NET, {
   loa: 'Có cái loa phường trong đội thì không ai đi trễ. Cả đội được tăng 8% Tốc suốt trận, dù Loa có gục vẫn giữ nguyên.',
   loa2: 'Tiếng rao đêm làm ai nghe cũng phải móc túi. Mỗi nhát đánh trúng có 50% khả năng hút 15 nộ của địch đó về cho mình.',
   coc: 'Đánh cậu ông trời là bị sét đánh trả ngay. Khi mất máu vì bị đánh, kẻ ra tay chịu lại 20% lượng máu Cóc vừa mất (khiên đỡ hết thì không kích hoạt).',
-  coc2: 'Đám mây nhỏ theo Cóc tưới mưa liên tục. Đầu lượt của nó, một địch ngẫu nhiên bị Ướt 2 lượt, nhận thêm 30% sát thương từ đòn hệ Điện.',
+  coc2: 'Đám mây nhỏ theo Cóc tưới mưa liên tục. Đầu lượt của nó, một địch ngẫu nhiên bị Ướt 2 lượt (dập tắt Bỏng, nhận thêm 30% sát thương từ đòn hệ Điện).',
   tivi: 'Bỏ lỡ tập phim hay thì tiếc đứt ruột. Chừng nào Tivi còn đứng, địch nào mất lượt vì Tê hoặc Ngủ gật sẽ mất thêm 10% máu tối đa.',
 });

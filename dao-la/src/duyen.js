@@ -148,7 +148,7 @@ class DuyenScr {
     bh('{thu}' + suu.n + '/' + SP_IDS.length, x + lw - 12, y + 20, 15, INK, { al: 'right', cau: 'Đang có ' + suu.n + '/' + SP_IDS.length + ' loài thú' });
     let q = y + 43;
     const zN = chuMin(12);
-    q += para('Mỗi loài đang có cộng thẳng cho cả đàn sau phần trăm, giữ nguyên ban đêm.', x + 12, q, lw - 24, zN, CHU_MO, { lh: zN * 1.32 }) + 6;
+    q += para('Mỗi loài đã có cộng thẳng chỉ số cho toàn bộ thú của bạn (cộng cố định sau khi tính đồ và duyên, giữ nguyên ở Đảo Đêm).', x + 12, q, lw - 24, zN, CHU_MO, { lh: zN * 1.32 }) + 6;
     const maxS = { mau: 0, cong: 0, thu: 0, toc: 0 };
     for (const id of SP_IDS) { const s = suuCua(id); maxS[s.k] += s.v; }
     const rows = [

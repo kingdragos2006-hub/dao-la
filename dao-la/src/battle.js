@@ -326,7 +326,7 @@ const BTRO = {
   ve(l, x, y, w) { let q = y; for (const o of l) { G.save(); if (o.mo) G.globalAlpha = .5; rr(x, q, w, 40, 10, '#fff6dd', '#cdb27c', 1.8); ico(G, o.ic, x + 6, q + 7, 26); const r = bhW(o.s, 15); bh(o.s, x + w - 10, q + 20, 15, '#2d6b4f', { al: 'right', goi: 0 }); const m = w - r - 60 - (o.kia ? 30 : 0); tx(o.ten, x + 38, q + 13, 13.5, RED, { max: m }); chamBac(x + 38, q + 29, o.b, o.n, 9); if (o.kia) mat(o.kia[0], o.kia[1], x + w - r - 42, q + 7, 26, { lw: 2, v: o.kia[2] ? '#2f8f57' : INK }); G.restore(); goi(x, q, w, 40, o.ten, o.cau, o.ic); q += 45; } return q - y; },
 };
 // ô kỹ năng trong trận: thẻ kỹ năng (theKN) thêm dấu Nghẹn và mũi tên khắc hệ ở góc. o như theKN, thêm mui: 1 khắc, -1 bị kháng; nghen
-function theTran(x, y, w, h, k, el, i, o) { theKN(x, y, w, h, k, el, i, o); if (o.nghen) { rr(x + w - 32, y + 4, 28, 28, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - 30, y + 6, 24); goi(x + w - 36, y, 36, 36, 'Nghẹn', FX.nghen.mo, 'nghen'); } else if (o.mui) { muiKhac(x + w - 10, y + 4, o.mui); goi(x + w - 28, y - 10, 34, 30, o.mui > 0 ? 'Có con bị khắc' : o.mui === -2 ? 'Địch vô hiệu hệ này' : 'Đang bị kháng', o.mui > 0 ? 'Đánh đau ×1,25 (song hệ ×2)' : o.mui === -2 ? 'Gây 0 sát thương và không gây hiệu ứng xấu' : 'Đánh nhẹ hơn (×0,8)', o.mui > 0 ? 'i_len' : o.mui === -2 ? 'i_vohieu' : 'i_xuong'); } }
+function theTran(x, y, w, h, k, el, i, o) { theKN(x, y, w, h, k, el, i, o); if (o.nghen) { rr(x + w - 32, y + 4, 28, 28, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - 30, y + 6, 24); goi(x + w - 36, y, 36, 36, 'Nghẹn', FX.nghen.mo, 'nghen'); } else if (o.mui) { muiKhac(x + w - 10, y + 4, o.mui); goi(x + w - 28, y - 10, 34, 30, o.mui > 0 ? 'Có con bị khắc' : o.mui === -2 ? 'Địch vô hiệu hệ này' : 'Đang bị kháng', o.mui > 0 ? 'Khắc hệ: sát thương ×1,25 (khắc cả 2 hệ ×2)' : o.mui === -2 ? 'Vô hiệu: gây 0 sát thương và không gây hiệu ứng xấu' : 'Bị kháng: sát thương ×0,8 (bị cả 2 hệ kháng ×0,5)', o.mui > 0 ? 'i_len' : o.mui === -2 ? 'i_vohieu' : 'i_xuong'); } }
 // mũi tên ở góc ô kỹ năng: lên xanh là khắc hệ, xuống xám là bị kháng, đỏ gạch chéo là vô hiệu (×0)
 function muiKhac(x, y, m) {
   G.save(); G.translate(x, y);
@@ -413,13 +413,13 @@ function openUnit(f, u, the = 0) {
     const fx = Object.keys(u.fx), them = u.side && u.bo && Object.values(u.bo.them).some(Boolean), dSuu = u.side && b.ht.dichSuu && b.ht.dichSuu.n; scrollBox(sc, x + 12, q, w1, y + h - q - 10, sc.full || 90, () => {
       const q0 = q; let X = x + 14, Y = q + 2;
       Y += veKhacThu('ukh', X, Y, w1 - 6, u.el, u.el2, { fill: '#f7ead0' }) + 6;
-      if (them || dSuu) { const sT = [dSuu ? '{suu}' + bhSuu(b.ht.dichSuu) : '', them ? '{duyen} ' + bhSuc({ them: u.bo.them }) : ''].filter(Boolean).join('  '); Y += bhDoan(sT, X, Y, w1 - 6, 14, '#7a4a08', { cau: 'Soi bộ sưu tập đội mình nên được cộng, số trên đã tính' }) + 5; }
+      if (them || dSuu) { const sT = [dSuu ? '{suu}' + bhSuu(b.ht.dichSuu) : '', them ? '{duyen} ' + bhSuc({ them: u.bo.them }) : ''].filter(Boolean).join('  '); Y += bhDoan(sT, X, Y, w1 - 6, 14, '#7a4a08', { cau: 'Thú câu đố sao chép mức cộng Sưu tập và Duyên trung bình từ đội của bạn (đã tính sẵn vào chỉ số trên)' }) + 5; }
       for (const k of fx) { const lop = k === 'doc' && u.docLop > 1 ? ' ×' + u.docLop : '', t = `{f_${k}}${FX[k].ten}${lop}` + (u.fx[k] < 9 ? ` {luot}${u.fx[k]}` : ''), n = bhW(t, 13.5) + 16; if (X > x + 14 && X + n > x + w1 + 8) { X = x + 14; Y += 33; } rr(X, Y, n, 28, 9, FX[k].xau ? '#f3d3c4' : '#d3e8cc', '#b99a74', 1.5); bh(t, X + 7, Y + 14, 13.5, FX[k].xau ? '#8e2320' : '#2d6b4f', { cau: 'Áp dụng: ' + apInfo(FX[k]).ten + '. ' + FX[k].mo + '.' }); X += n + 6; } const ttM = [];
-      if (u.dang === 2) ttM.push(['{doi}Dáng 2', '#4a2b6e', '#ffe9a3', 'Đang ở dáng 2, kỹ năng đổi tác dụng']);
-      for (const [lo, n] of Object.entries(u.dau || {})) if (n > 0) ttM.push([`{sao}${dauTen(lo)} ${n}/5`, '#4a310e', '#ffe9a3', `Đang tích ${n} dấu ${dauTen(lo)} (tối đa 5)`]);
+      if (u.dang === 2) ttM.push(['{doi}Dáng 2', '#4a2b6e', '#ffe9a3', 'Đang ở dáng 2 (nhấn giữ từng kỹ năng để xem tác dụng ở dáng này)']);
+      for (const [lo, n] of Object.entries(u.dau || {})) if (n > 0) ttM.push([`{sao}${dauTen(lo)} ${n}/5`, '#4a310e', '#ffe9a3', `Đang tích ${n} dấu ${dauTen(lo)} (tối đa 5 dấu, dùng kỹ năng Xả dấu để tăng sát thương)`]);
       if (u.bay) {
         const bT = u.side ? 'Đang gài bẫy' : `Bẫy (${{ bi_danh: 'khi bị đánh', dich_hoi: 'khi địch hồi', dich_cuoi: 'khi địch chiêu cuối' }[u.bay.khi] || 'ẩn'}) {luot}${u.bay.giu}`;
-        ttM.push([bT, u.side ? '#6b2330' : '#4e2668', '#ffe9a3', u.side ? 'Con này đang gài bẫy, chưa rõ loại' : 'Bẫy của đội mình, giữ ' + u.bay.giu + ' lượt']);
+        ttM.push([bT, u.side ? '#6b2330' : '#4e2668', '#ffe9a3', u.side ? 'Địch đang gài bẫy — sẽ tự kích hoạt khi thoả điều kiện (chưa rõ loại bẫy)' : 'Bẫy của đội mình (còn hiệu lực ' + u.bay.giu + ' lượt)']);
       }
       if (ttM.length) {
         if (fx.length) { X = x + 14; Y += 33; }

@@ -40,10 +40,10 @@ function demHaSheet(i, P1, P1t) {
   const vuotCap = S.team.filter(id => S.own[id].lv > d.tran).map(id => tenCo(id) + ' (cấp ' + S.own[id].lv + ')');
   const vuotDo = S.team.filter(id => gearOf(S, id).some(g => g && g.lv > d.dlv)).map(id => tenCo(id));
   const lines0 = [
-    'Cấp thú tính tối đa: cấp ' + d.tran + (vuotCap.length ? ' (đang vượt: ' + vuotCap.join(', ') + ')' : ' (đội chưa vượt cấp)'),
-    'Cấp đồ tính tối đa: +' + d.dlv + (vuotDo.length ? ' (đồ vượt mức ở: ' + vuotDo.join(', ') + ')' : ' (đồ chưa vượt mức)'),
-    'Duyên đôi còn một nửa (50%), Sưu tập giữ nguyên (100%).',
-    'Lực đội của bạn vẫn là ' + P1 + '; khi vào đêm ' + st.ten + ' tính theo luật đêm còn ' + P1t + '.',
+    'Cấp thú chỉ tính tối đa: cấp ' + d.tran + (vuotCap.length ? ' (đang vượt: ' + vuotCap.join(', ') + ')' : ' (đội chưa vượt cấp)'),
+    'Cấp đồ chỉ tính tối đa: +' + d.dlv + (vuotDo.length ? ' (đồ vượt mức ở: ' + vuotDo.join(', ') + ')' : ' (đồ chưa vượt mức)'),
+    'Duyên đôi giảm một nửa (50%), Sưu tập giữ nguyên (100%).',
+    'Lực đội gốc của bạn là ' + P1 + '; khi vào ải đêm ' + st.ten + ' (tính theo giới hạn đêm) còn ' + P1t + '.',
   ];
   const cao = w => 66 + lines0.reduce((a, s) => a + lines(s, w - 42, 14).length * 20 + 8, 0);
   openModal(sheet(480, cao, 'Đêm: tính tới cấp ' + d.tran, (x, y, w) => {

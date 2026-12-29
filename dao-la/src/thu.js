@@ -198,8 +198,8 @@ const L0 = co => co ? '{chua}0' : '{thu}0'; // đầu khung khi lọc không ra 
 /* Tờ câu đố: tên, câu đố và ý của nó đều để ngỏ, viết bằng lời. Phần còn lại bằng hình: đi tới bước nào (giải, đấu, về đội) ở góc trên, luật lệ là dãy nhãn, giữ tay thì đọc câu đủ */
 function doSheet(id) {
   const c = CAU_DO[id], sp = SPECIES[id], E = EL[sp.el], v = S.own[id] ? 2 : S.cd[id] === 1 ? 1 : 0, gy = c.goi;
-  const N = v === 1 ? [['{dich}{danh}{ban3}', 'Một mình nó đấu cả đội'], ['{toc}×2', 'Lượt của nó tới nhanh gấp đôi'], ['{cap}' + doLv(S) + ' {do_}', 'Nó ở cấp ' + doLv(S) + ', đeo đồ như một con trong đội'], ['{duyen}{suu}', 'Nó cũng được cộng sưu tập và duyên, bằng mức trung bình của ba con đội mình'], ['{lai}', 'Thua thì gặp lại lúc nào cũng được']]
-    : v ? [['{lon}{cap}' + EVO_LV, 'Nó chỉ có một dạng, tới cấp ' + EVO_LV + ' là tự lớn, không cần hổ phách']] : [['{dat_}{dem}{da}', 'Trận nào cũng tính: ải, đảo đêm, Cây Đa'], ['{dich}{cap}' + DO_CAP + '+', 'Chỉ tính trận có địch từ cấp ' + DO_CAP]];
+  const N = v === 1 ? [['{dich}{danh}{ban3}', 'Một mình nó đấu cả 3 con đội bạn'], ['{toc}×2', 'Lượt đi của nó tới nhanh gấp đôi'], ['{cap}' + doLv(S) + ' {do_}', 'Nó ở cấp ' + doLv(S) + ', đeo trang bị tương đương một con trong đội bạn'], ['{duyen}{suu}', 'Nó cũng nhận thưởng Sưu tập và Duyên bằng mức trung bình của 3 con đội bạn'], ['{lai}', 'Thua không mất gì, có thể đấu lại bất cứ lúc nào']]
+    : v ? [['{lon}{cap}' + EVO_LV, 'Thú câu đố chỉ có một dạng, tới cấp ' + EVO_LV + ' sẽ tự tiến hoá mà không cần hổ phách']] : [['{dat_}{dem}{da}', 'Trận nào cũng tính: ải ngày, Đảo Đêm và Cây Đa'], ['{dich}{cap}' + DO_CAP + '+', 'Chỉ tính trận có địch từ cấp ' + DO_CAP + ' trở lên']];
   const f1 = 18.5, l1 = 26, f2 = Math.max(15, chuMin(12)), l2 = f2 * 1.4, anh = w => clamp(w * .27, 130, 190), cot = w => w - anh(w) - 54, cao = w => { const k = cot(w); return Math.max(224, 54 + lines(c.do, k, f1, 'x').length * l1 + 12 + Math.max(30, lines(gy, k - 38, f2).length * l2) + 12 + dayNhan(0, 0, k, N, 14.5, 0) + (v === 1 ? 70 : 16)); };
   openModal(sheet(720, cao, sp.ten[0], (x, y, w, h) => {
     // ba bước: giải ra, đấu thắng, về đội

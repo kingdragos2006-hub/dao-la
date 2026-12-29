@@ -31,7 +31,7 @@ Object.assign(VAN, {
   bayday: 'Dây phơi bật đứt quất loạn xạ {lan} nhát vào địch ngẫu nhiên, mỗi nhát gây sát thương {suc}. Mỗi nhát trúng sẽ phá sạch khiên của mục tiêu trước khi trừ máu.',
 });
 Object.assign(VAN_NET, {
-  dieu: 'Diều gặp gió thì bay vút lên cao. Khi đang có Lộng gió (tăng 30% Tốc), mọi đòn Diều đánh ra đều đau thêm 20%.',
+  dieu: 'Diều gặp gió thì bay vút lên cao. Khi đang có Lộng gió (tăng 30% Tốc), mọi đòn Diều đánh ra đều gây thêm 20% sát thương.',
   dieu2: 'Thân bằng giấy mỏng nên hay chao theo gió. Mỗi nhát đánh trúng nó có 30% khả năng chỉ trúng sượt, giảm một nửa sát thương.',
   co: 'Đứng im giả bù nhìn khiến địch dễ đánh hụt. Ngay khi vào trận, Cò có sẵn Né tránh hẳn đòn đầu tiên (giữ tối đa 2 lượt).',
   co2: 'Chịu khó gánh gạo chăm lo cho đồng đội. Đầu mỗi lượt của mình, tự động hồi 6% máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
