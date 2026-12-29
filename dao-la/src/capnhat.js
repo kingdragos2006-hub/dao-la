@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-7-du-no-ruc-hao-quang',
+    ngay: '29/12/2026',
+    ten: 'v2.5.7 — Đủ Nộ Rực Hào Quang',
+    ic: 'no',
+    muc: [
+      'Ô chiêu cuối khi đủ nộ sẽ tỏa hào quang vàng rực, tia sáng xoay và sao lấp lánh.',
+      'Hiệu ứng chạy mượt trên cả trận 3D lẫn 2D mà vẫn giữ rõ tên và hình chiêu.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-6-tram-chieu-tram-dang-sang-san',
     ngay: '29/12/2026',
     ten: 'v2.5.6 — Trăm Chiêu Trăm Dáng Sáng Sân',

@@ -147,7 +147,7 @@ class Fight3 extends Fight {
     const ky = [this.sel, this.soi, this.qs, this.tuiMo, this.mine ? 1 : 0, this.auto, S.opt.spd, this.bn, this.t - (this.bnT || -9e9) < 300, this.xn, this.tin, this.nk.mo, this.nk.ct, this.dauM, this.e3, this.dead, SAN.cam && SAN.cam.daChinh, SAN.nac, SAN.haMuc, modals.length, toastS ? toastS.s : '', h ? [h.e, h.a, h.x, h.y, h.z] : '', n ? n.k : '', this.the ? this.the.t : '', this.trumTen ? this.trumTen.k : '', this.mc ? this.mc.y : '', this.nk.mo ? this.nk.sc.y + '.' + this.b.log.length : '', SZ, ch ? pressed + P.moved : ''].join('|'); if (ky !== N.ky) { N.ky = ky; N.nong = Math.max(N.nong, 40); ve = 1; } return !!ve;
   }
 
-  // vẽ lại riêng ô con đang tới lượt 30 lần/giây, không vẽ lại cả lớp chữ và không đụng tới nút kỹ năng hay hộp thoại
+  // vẽ lại riêng ô con đang tới lượt (và ô chiêu cuối khi đủ nộ) 30 lần/giây, không vẽ lại cả lớp chữ và không đụng tới các ô khác hay hộp thoại
   veRiengConDi() {
     const b = this.b, X0 = this.x, u = X0 && X0.u;
     if (!u || calm() || DOC || trans || modals.length || this.tuiMo || this.nk.mo || this.ban || this.the || this.trumTen || (b.over && !SAN.dangDien)) return;
@@ -161,6 +161,25 @@ class Fight3 extends Fight {
     G.clearRect(rx, ry, rw, rh);
     this.veConDi(K, u, u.side === 0, 1);
     G.restore();
+    // khi chiêu cuối đủ nộ, chỉ vẽ lại riêng ô số 4 trong đúng khung hào quang của nó
+    const k3 = u.kn && u.kn[3], kh3 = KN_MO[3] > u.lv;
+    if (k3 && !kh3 && X0.can > 0 && X0.no >= X0.can && !X0.vi[3] && this.soi < 0) {
+      const own = u.side === 0, mine = this.mine, kw = K.w || K.z, ix3 = K.ix(3), on3 = mine && this.sel === 3, iy3 = K.y - (on3 ? 5 : 0);
+      const padX = Math.min(7.5, Math.max(4.5, K.gp - 1)), padTop = on3 ? 6.2 : 16;
+      const ml = Math.min(K.gp - .5, padX + .8), mt = on3 ? 6.4 : padTop + 1;
+      const ux = ix3 - ml, uy = Math.max(0, iy3 - mt), uw = kw + ml + 10, uh = K.z + mt + 10;
+      G.save();
+      datGoc3();
+      G.globalAlpha = 1;
+      G.translate(0, dy);
+      G.beginPath(); G.rect(ux, uy, uw, uh); G.clip();
+      G.clearRect(ux, uy, uw, uh);
+      rr(K.x0 - 8, K.y - 6, K.dockW + 16, K.z + 12, 16, 'rgba(10,26,34,.58)', 'rgba(248,236,210,.24)', 1.5);
+      if (mine && this.sel === 2) glowBox(K.ix(2), K.y - 5, kw, K.z, GOLD, 1);
+      if (!own) G.globalAlpha = .86;
+      theIcon(ix3, iy3, K.z, k3, u.el, 3, { w: kw, gp: K.gp, sel: on3, soi: false, cho: X0.vi[3], so: 0, khoa: 0, no: X0.no, noMax: X0.can, mui: own ? X0.khac[3] : 0, nghen: false, dang: X0.dang, suat: X0.suat[3], dau: X0.dau[3], dk: own && X0.dk[3] });
+      G.restore();
+    }
   }
   // ---- vẽ lớp chữ ---- trong suốt, sân 3D nằm dưới
   draw(dt) {
@@ -203,7 +222,7 @@ class Fight3 extends Fight {
     if (!own) G.globalAlpha = .86;
     u.kn.forEach((k, i) => {
       const kw = K.w || K.z, ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, kh = KN_MO[i] > u.lv;
-      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { w: kw, sel: on, soi, cho: X0.vi[i], so: !kh && i < 3 ? X0.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: X0.no, noMax: i === 3 ? X0.can : 0, mui: own && !kh ? X0.khac[i] : 0, nghen: X0.nghen && (i === 1 || i === 2) && !kh && !X0.cd[i], dang: X0.dang, suat: kh ? null : X0.suat[i], dau: X0.dau[i], dk: own && X0.dk[i] });
+      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { w: kw, gp: K.gp, sel: on, soi, cho: X0.vi[i], so: !kh && i < 3 ? X0.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: X0.no, noMax: i === 3 ? X0.can : 0, mui: own && !kh ? X0.khac[i] : 0, nghen: X0.nghen && (i === 1 || i === 2) && !kh && !X0.cd[i], dang: X0.dang, suat: kh ? null : X0.suat[i], dau: X0.dau[i], dk: own && X0.dk[i] });
       zone('k' + i, ix - K.gp / 2, K.y - 6, kw + K.gp, K.z + 16, () => this.pick(i), {
         snd: 0, giuMs: 240,
         giu: () => { this.soi = i; sfx('tap', { v: .35 }); say(LOI.doc(u.kn[i], u, i)); H3.ban = 1; },

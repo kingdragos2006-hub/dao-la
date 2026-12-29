@@ -290,7 +290,7 @@ class Fight {
     if (!own) G.globalAlpha = .84;
     u.kn.forEach((k, i) => {
       const kw = K.w || K.z, ix = K.ix(i), on = mine && this.sel === i, soi = this.soi === i, vi = b.vi(u, i), kh = KN_MO[i] > u.lv;
-      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { w: kw, sel: on, soi, cho: vi, so: !kh && i < 3 ? u.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: this.v.get(u).no, noMax: i === 3 ? b.canNo(u) : 0, mui: own && !kh ? LOI.khac(b, u, k) : 0, nghen: u.fx.nghen && (i === 1 || i === 2) && !kh && !u.cd[i], dang: u.dang, suat: !kh && u.suat ? u.suat[i] : null, dau: (() => { const dj = knEff(k, u.dang); return dj && (dj.tich || dj.xa) ? (u.dau[(dj.tich || dj.xa)[0]] || 0) : null; })(), dk: own && !vi && b.duDK(u, i) });
+      theIcon(ix, K.y - (on || soi ? 5 : 0), K.z, k, u.el, i, { w: kw, gp: K.gp, sel: on, soi, cho: vi, so: !kh && i < 3 ? u.cd[i] : 0, khoa: kh ? KN_MO[i] : 0, no: this.v.get(u).no, noMax: i === 3 ? b.canNo(u) : 0, mui: own && !kh ? LOI.khac(b, u, k) : 0, nghen: u.fx.nghen && (i === 1 || i === 2) && !kh && !u.cd[i], dang: u.dang, suat: !kh && u.suat ? u.suat[i] : null, dau: (() => { const dj = knEff(k, u.dang); return dj && (dj.tich || dj.xa) ? (u.dau[(dj.tich || dj.xa)[0]] || 0) : null; })(), dk: own && !vi && b.duDK(u, i) });
       zone('k' + i, ix - K.gp / 2, K.y - 6, kw + K.gp, K.z + 16, () => this.pick(i), {
         snd: 0, giuMs: 240,
         giu: () => { this.soi = i; sfx('tap', { v: .35 }); say(LOI.doc(u.kn[i], u, i)); },
