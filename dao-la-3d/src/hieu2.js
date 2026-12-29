@@ -31,7 +31,13 @@ class Hieu2 extends Hieu {
   }
   datMuc(i) { this.muc = i; this.M = MUC[i]; this.L.mo(this.M.sang, i); }
   get ban() { return this.so > 0 || this.hat.length > 0 || this.nong > 0 || !!(this.L && this.L.ban) || !!(this.D && this.D.kr > 0); }
-  xoa() { super.xoa(); if (this.L) { this.L.xoa(); this.V.tat(); this.D.tat(); } }
+  xoa() {
+    this.ngoai = this.ngoai.filter(x => !x._tam);
+    this.songDat = null;
+    if (this.L) { this.L.xoa(); this.V.tat(); this.D.tat(); }
+    super.xoa();
+    if (this.L) { this.L.dau(); this.L.cuoi(); }
+  }
   n2(n) { return Math.max(1, Math.round(n * this.M.hat * (this.nhe ? .45 : 1))); }
   capNhat(dt) {
     if (typeof SAN !== 'undefined' && SAN.canh && SAN.canh.thoiTiet) {
@@ -375,7 +381,14 @@ class Hieu2 extends Hieu {
   }
   keoDai(ms, f) {
     let t = 0;
-    const g = (L, dt) => { t += dt * 1000; if (t < ms) f(t, t / ms); else { this.ngoai = this.ngoai.filter(x => x !== g); f(ms, 1, 1); } };
+    const d = this.doi;
+    const g = (L, dt) => {
+      if (d !== this.doi) { this.ngoai = this.ngoai.filter(x => x !== g); return; }
+      t += dt * 1000;
+      if (t < ms) f(t, t / ms);
+      else { this.ngoai = this.ngoai.filter(x => x !== g); f(ms, 1, 1); }
+    };
+    g._tam = 1;
     this.ngoai.push(g);
     return this._cho(ms);
   }

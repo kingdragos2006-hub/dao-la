@@ -56,7 +56,7 @@ const DIEN2 = { thoiloi: {}, coc: {} };
 
   // Nhảy Triều: cưỡi sóng thấp lao tới, quật đuôi dựng vương miện nước
   DIEN2.thoiloi.nhaytrieu = async c => {
-    const { a, q, H, cam, S } = c, p = q.nha, b = a.truoc(q, 1.15), w = a.huongToi(q) * RAD, wd = w / RAD;
+    const { a, q, H, cam, S } = c, lan = S.lanDien, p = q.nha, b = a.truoc(q, 1.15), w = a.huongToi(q) * RAD, wd = w / RAD;
     c.va = false; cam.nhich({ ve: q, k: .32, gan: 1.14 }, 360);
     a.di({ x: a.nha.x, z: a.nha.z, yaw: wd }, 130);
     a.dong({ goc: bep(.76), than: { r: [10, 0, 0] }, vay: { s: [1, .8, 1] }, duoi: { r: [16, 0, 0] }, ...tay(-10, 20) }, 150);
@@ -65,17 +65,19 @@ const DIEN2 = { thoiloi: {}, coc: {} };
     const dx = b.x - a.nha.x, dz = b.z - a.nha.z; let ve = 0;
     a.di({ x: b.x, z: b.z, yaw: wd }, 400, { cao: .85, ease: 'io' });
     await H.keoDai(400, (t, k) => {
+      if (S.lanDien !== lan) return;
       const e = k * k * (3 - 2 * k), x = a.nha.x + dx * e, z = a.nha.z + dz * e, to = .95 * Math.min(1, hiBat(k / .3));
       datSong(H, x - Math.sin(w) * .35, z - Math.cos(w) * .35, w, to, 1.15);
       if (t > ve * 34) { ve++; bot(H, x, z, w, to, 1.05, 3); if (ve % 3 === 0) H.vung([x, 0, z], .8, .9, { op: .7 }); }
     });
+    if (S.lanDien !== lan) return;
     a.dong({ goc: { s: [1.14, .8, 1.14] }, than: { r: [26, 0, 0] }, vay: { s: [1.2, .95, 1] }, duoi: { r: [-34, 0, 0] }, ...tay(-16, 40) }, 60, 'in');
     const t = q.noi('tam'), m = [p.x, t.y, p.z];
     H.nuocVo(m, 1.5); H.loa([t.x, t.y, t.z], ['#8fdcff', '#ffffff'], .9, 240);
     H.vet(t.clone().lerp(cam.c.position, .07), [a.s, -.7, 0], '#7fd4ff', { to: 1.2, sao: 0, ms: 300 });
     cam.rung(.12); S.canh.gach(p.x, p.z, .7);
     const tr = c.trung();
-    H.keoDai(260, (t2, k, xong) => { datSong(H, b.x + Math.sin(w) * (.5 + k * .5), b.z + Math.cos(w) * (.5 + k * .5), w, .95 * (1 - k * .55), 1.15 + k * .4, k); if (xong) tatSong(H); });
+    H.keoDai(260, (t2, k, xong) => { if (S.lanDien !== lan) return; datSong(H, b.x + Math.sin(w) * (.5 + k * .5), b.z + Math.cos(w) * (.5 + k * .5), w, .95 * (1 - k * .55), 1.15 + k * .4, k); if (xong) tatSong(H); });
     await wait(210);
     const vc = cam.ve(340);
     a.dong({ goc: bep(1.05), than: { r: [-8, 0, 0] }, vay: {}, duoi: {}, ...tay(20) }, 110);
@@ -86,7 +88,7 @@ const DIEN2 = { thoiloi: {}, coc: {} };
 
   // Sóng Dựng Buồm: tối sân 0.3s + đèn rọi, giương vây thành buồm, sóng lớn dựng lên rồi trùm cả ba địch
   DIEN2.thoiloi.songbuom = async c => {
-    const { a, ds, H, S, cam } = c, G = giua(ds), w0 = Math.atan2(G.x - a.nha.x, G.z - a.nha.z), wd = w0 / RAD, fx = Math.sin(w0), fz = Math.cos(w0), sx = fz, sz = -fx;
+    const { a, ds, H, S, cam } = c, lan = S.lanDien, G = giua(ds), w0 = Math.atan2(G.x - a.nha.x, G.z - a.nha.z), wd = w0 / RAD, fx = Math.sin(w0), fz = Math.cos(w0), sx = fz, sz = -fx;
     c.va = false;
     const n0 = cam.goc0().goc, g1 = cam.gocTrong(a.noi('tam'), 6, a.side ? -70 : 24, 9, [a]);
     let W = 0; for (const q of ds) W = Math.max(W, Math.abs((q.nha.x - G.x) * sx + (q.nha.z - G.z) * sz)); W += 1.15;
@@ -101,11 +103,13 @@ const DIEN2 = { thoiloi: {}, coc: {} };
     const g2 = clamp(n0, -74, -30), nua = [(a.nha.x + G.x) / 2, 1.5, (a.nha.z + G.z) / 2];
     cam.canh({ nhin: nua, xa: 13.6, goc: g2, cao: 17, tranh: 0 }, 420); a.nhun(.8, 90);
     const TO = 2.05; let ve = 0; a.di({ x: a.nha.x, z: a.nha.z, yaw: wd }, 160);
-    await H.keoDai(420, (t, k) => { datSong(H, x0, z0, w0, TO * Math.max(.02, hiBat(k * .8)), W); if (t > ve * 40) { ve++; bot(H, x0, z0, w0, TO * k, W, 4); } });
+    await H.keoDai(420, (t, k) => { if (S.lanDien !== lan) return; datSong(H, x0, z0, w0, TO * Math.max(.02, hiBat(k * .8)), W); if (t > ve * 40) { ve++; bot(H, x0, z0, w0, TO * k, W, 4); } });
+    if (S.lanDien !== lan) return;
     a.dong({ goc: bep(1.08), than: { r: [18, 0, 0] }, dau: { r: [-8, 0, 0] }, vay: { s: [1.6, 1.15, 1.05] }, ...tay(50, 30) }, 140);
     const T = 760, tr = [], da = new Set(), xa = q => (q.nha.x - x0) * fx + (q.nha.z - z0) * fz;
     const tt = [...ds].sort((m, n) => xa(m) - xa(n)), n1 = ++a.n; ve = 0; let vu = 0;
     await H.keoDai(T, (t, k) => {
+      if (S.lanDien !== lan) return;
       const e = k * (.5 + .5 * k), d = L1 * e, x = x0 + fx * d, z = z0 + fz * d;
       datSong(H, x, z, w0, TO, W);
       if (a.n === n1) { a.g.position.set(x + fx * .25, Math.min(1.16 * TO, 1.16 * TO * hiMem(k / .22)) * .82, z + fz * .25); a.yaw = wd; }
@@ -119,12 +123,13 @@ const DIEN2 = { thoiloi: {}, coc: {} };
         tr.push(c.trung(vt < 0 ? undefined : Math.max(vt, i)));
       });
     });
+    if (S.lanDien !== lan) return;
     S.chamLai(.35, 90);
     const xe = x0 + fx * L1, ze = z0 + fz * L1;
     H.nuocVo([xe, .4, ze], 1.9);
     H.khoi2([xe, .5, ze], 6, { mau: '#9fdcf6', mau2: '#ffffff', r: 1.6, to: 1.5, op: .55, l: .9 });
     cam.rung(.18);
-    H.keoDai(380, (t, k, xong) => { datSong(H, xe + fx * k * .7, ze + fz * k * .7, w0, TO * (1 - k * .7), W * (1 + k * .15), k * 1.05); if (xong) tatSong(H); });
+    H.keoDai(380, (t, k, xong) => { if (S.lanDien !== lan) return; datSong(H, xe + fx * k * .7, ze + fz * k * .7, w0, TO * (1 - k * .7), W * (1 + k * .15), k * 1.05); if (xong) tatSong(H); });
     S.toi(0, 420);
     a.dong({ goc: bep(1.05), than: { r: [-10, 0, 0] }, dau: {}, vay: { s: [1.2, 1.05, 1] }, ...tay(40) }, 150);
     const vc = cam.ve(520);

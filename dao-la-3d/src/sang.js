@@ -120,7 +120,7 @@ void main() {
     E[i] = c2[0]; E[i + 1] = c2[1]; E[i + 2] = c2[2]; E[i + 3] = cong;
   }
   h(k, p, v, o = {}) {
-    if (this.hat.length > this.max * .82) return;
+    if (this.hat.length >= this.max * .82) this.hat.shift();
     const q = {
       K: SK[k] == null ? 0 : SK[k], x: p[0], y: p[1], z: p[2], vx: v[0], vy: v[1], vz: v[2],
       t: -(o.tre || 0), l: o.l || .5, g: o.g || 0, can: o.can || 0, w: o.w || .3, h: o.h || o.w || .3,
@@ -137,7 +137,7 @@ void main() {
     const kk = k === 'vong' ? 'vet' : k;
     return this.h(kk, [p[0], .042 + (o.y || 0), p[2]], [0, 0, 0], { san: 1, w: r, h: r, l: .6, gioK: 0, ...o });
   }
-  xoa() { this.hat.length = 0; this.mi.length = 0; }
+  xoa() { this.hat.length = 0; this.mi.length = 0; this.n = 0; this.g.instanceCount = 0; this.mesh.visible = false; }
   get ban() { return this.hat.length > 0; }
   mo(sang, phep) { this.sang = sang; this.phep = phep; }
   dau() { this.n = 0; }

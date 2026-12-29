@@ -38,13 +38,14 @@ class Hieu {
   _mau(h, k = 1) { if (Array.isArray(h)) return h; const id = h + k; if (this.mm[id]) return this.mm[id]; const c = new THREE.Color(h); return this.mm[id] = [c.r * k, c.g * k, c.b * k]; }
   _sl(n) { return this.nhe ? Math.ceil(n * .5) : n; }
   // chạy f(ms đã qua) trong ms, theo tốc độ trận; xoa() thì thôi
-  _chay(ms, f) { const d = this.doi; this.so++; return tw(ms, k => { if (d === this.doi) f(k * ms, k); }, 'lin').then(() => { if (d === this.doi) { this.so--; this.vua = 1; } }); }
-  _cho(ms) { const d = this.doi; this.so++; return wait(ms).then(() => { if (d === this.doi) this.so--; }); }
+  _chay(ms, f) { const d = this.doi; this.so++; return new Promise(r => tw(ms, k => { if (d === this.doi) f(k * ms, k); }, 'lin').then(() => { if (d === this.doi) { this.so--; this.vua = 1; r(); } })); }
+  _cho(ms) { const d = this.doi; this.so++; return new Promise(r => wait(ms).then(() => { if (d === this.doi) { this.so--; r(); } })); }
   _m(k, mau, sang) { const m = { k, x: 0, y: 0, z: 0, q: new THREE.Quaternion(), a: 0, b: 0, c: 0, m: mau ? this._mau(mau, sang) : null, soi: 0, ph: Math.random() * 9 }; this.mi.push(m); return m; }
   _bo(ds) { for (const m of [].concat(ds)) m.chet = 1; }
   // một hạt bay. o: g trọng lực, l đời (giây), can cản gió, xoay tốc độ quay, lon phồng dần, nay số lần nảy, keo kéo dài theo hướng bay, tre chậm (giây), d [dài, dày, dày]
   _h(k, x, y, z, vx, vy, vz, s, mau, o = {}) {
-    if (this.hat.length + this.mi.length * .5 >= (this.nhe ? 130 : 260)) return null;
+    const cap = this.nhe ? 130 : 260;
+    if (this.hat.length + this.mi.length * .5 >= cap) { if (this.hat.length) this.hat.shift(); else return null; }
     const a = hiR(0, 6.28), b = hiR(-1, 1), c = Math.sqrt(1 - b * b), d = o.d || [1, 1, 1]; const h = { k, x, y, z, vx, vy, vz, s, m: this._mau(mau || '#ffffff', o.sang), g: o.g == null ? 10 : o.g, t: -(o.tre || 0), l: o.l || .7, can: o.can || 0, w: o.xoay == null ? hiR(-9, 9) : o.xoay, goc: hiR(0, 6.28), ax: c * Math.cos(a), ay: b, az: c * Math.sin(a), lon: o.lon || 0, nay: o.nay == null ? 1 : o.nay, keo: o.keo || 0, ep: 0, d, dam: 0 };
     if (o.q) { h.q = o.q; } this.hat.push(h); return h;
   }

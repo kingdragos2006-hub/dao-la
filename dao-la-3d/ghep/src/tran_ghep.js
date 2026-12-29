@@ -46,7 +46,7 @@ class Fight3 extends Fight {
   }
   async banner(a, s, d, bo) { if (this.ra) { await this.ra; this.ra = null; if (this.dead) return; } return super.banner(a, s, d, bo); }
   // con được duyên giúp: tấm báo nổi ra rồi thu về chấm vàng trên biển tên
-  quit() { if (this._boTrum) this._boTrum(); super.quit(); }
+  quit() { if (this._boTrum) this._boTrum(); if (SAN.mo_ && !SAN.dong_ && SAN.catDien) SAN.catDien(); super.quit(); }
   async dienTrum() {
     if (calm() || this.dead || !(this instanceof Fight3) || !SAN.mo_ || SAN.dong_) return;
     const bu = this.b.units.find(u => u.boss); if (!bu || !daNan(bu)) return;

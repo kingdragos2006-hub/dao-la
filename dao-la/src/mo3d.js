@@ -187,7 +187,8 @@ const Xem3D = window.Xem3D = {
   mo(chu, id, evo, lv) {
     evo = +evo || 0; const k = id + (evo || ''), cu = this.S;
     if (cu && cu.chu === chu && cu.k === k) { cu.lv = lv; return cu; }
-    const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, choChieu: null, doi: (cu ? cu.doi : 0) + 1 };
+    const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, choChieu: null, doi: (cu ? cu.doi : 0) + 1, tVe: 0 };
+    if (cu && cu.tVe) { clearTimeout(cu.tVe); cu.tVe = 0; }
     const T = Tran3D, tep = ['ma']; if (T.TEP.dc) tep.push('dc'); if (T.TEP['thu/' + k]) tep.push('thu/' + k);
     const bat = async () => {
       if (this.S !== s || scr !== chu) return;
@@ -228,6 +229,7 @@ const Xem3D = window.Xem3D = {
     s.cuoi = idx;
     if (!s.san) { s.choChieu = idx; return; }
     const N = this.san(); if (!N) return;
+    if (s.tVe) { clearTimeout(s.tVe); s.tVe = 0; }
     const doi = ++s.doi;
     try {
       const { b, caster, k, d } = this.dungTran(id, evo, lv, idx);
@@ -245,13 +247,14 @@ const Xem3D = window.Xem3D = {
       const tgt = d.to === 'a' ? (allies[0] || caster) : d.to === 'e' ? (foes.find(u => u.i === 1) || foes[0]) : b.targets(caster, k)[0];
       b.play(idx, tgt);
       const evs = b.take();
-      await N.vao(b.units);
+      await N.vao(b.units, { em: 1 });
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
       nudge(2600);
       await N.dien(evs);
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
       if (b.units.length > 2) {
-        await new Promise(r => setTimeout(r, 260));
+        await new Promise(r => { s.tVe = setTimeout(r, 480); });
+        s.tVe = 0;
         if (this.S !== s || s.doi !== doi || !N.xemThu || N.dangDien > 0) return;
         const idle = this.dungTran(id, evo, lv, null);
         await N.vao(idle.b.units, { ngay: true });
@@ -283,6 +286,7 @@ const Xem3D = window.Xem3D = {
   // rời trang: trả hết bộ nhớ hình của sân xem trước, để vào trận ngay sau đó vẫn chạy mượt
   tha(chu) {
     const s = this.S; if (!s || chu && s.chu !== chu) return;
+    if (s.tVe) { clearTimeout(s.tVe); s.tVe = 0; }
     this.S = null; s.doi++;
     const M = this.M(), N = M && M.SAN;
     if (N && N.mo_ && N.xemThu && !(M.H3 && M.H3.chuan) && !(scr instanceof M.Fight3)) {
