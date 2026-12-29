@@ -32,9 +32,9 @@ const F_ = '(\\{m[01]_\\w+\\})', Q_ = '(\\d+)', NKQ = [
 function nkHinh(b, e) {
   if (e.h != null && e.hs === e.s) return e.h; if (!b.nkM) b.nkM = new Map(b.units.map(u => [b.goi(u), matH(u)])); const s = e.s.replace(/\[[01][^\]]*\]/g, m => b.nkM.get(m) || m.slice(2, -1)).replace(/[.:]$/, ''), u = e.u; let h = null, m; e.hs = e.s;
   if (e.t === 'kn') { const d = KN[e.k], n = /vào (\d+) chỗ/.exec(s); h = `${matH(u)} {k_${e.k}}${d.ten}` + (d.to === 's' ? '' : d.to === 'e' || d.to === 'a' ? `  {sang} ${e.v === u ? '{minh}' : matH(e.v)}` : d.to === 'A' ? `  {sang} ${u.side ? '{dich3}' : '{ban3}'}` : d.to === 'E' ? `  {sang} ${u.side ? '{ban3}' : '{dich3}'}` : `  {sang} {ngau}×${n ? n[1] : 1}`); }
-  else if (m = /^Bảo vật (.+?)(?: đủ (\d+) [^:]+)?: /.exec(s)) { const k = nkTim(BAU, m[1]), B = BAU[k]; h = `{${k}}${B.ten}: ${m[2] ? '' : bhNap(B) + ' → '}${bhHT(B)}`; }
+  else if (m = /^Bảo vật (.+?)(?: đủ (\d+) [^:]+)?: /.exec(s)) { const k = nkTim(BAU, m[1]), B = BAU[k]; h = `{${k}}${B.ten}: ${moHT(B)}`; }
   else if (/^Túi quà: /.test(s)) h = '{tui}  ' + s.slice(9).split(', ').map(t => `{${nkTim(QUA, t)}}`).join(' ');
-  else if (m = /^Đội mình dùng (.+?)(?: (?:lên|cho) (\{m\w+\}))?: /.exec(s)) { const k = nkTim(QUA, m[1]); h = `{${k}}${m[1]}${m[2] ? ' → ' + m[2] : ''} · ${bhHT(QUA[k])}`; }
+  else if (m = /^Đội mình dùng (.+?)(?: (?:lên|cho) (\{m\w+\}))?: /.exec(s)) { const k = nkTim(QUA, m[1]); h = `{${k}}${m[1]}${m[2] ? ' → ' + m[2] : ''} · ${moHT(QUA[k])}`; }
   else if (m = /^Sưu tập \((\d+) loài\)/.exec(s)) h = `Sưu tập (${m[1]} loài): ${bhSuu(b.ht.suu)}`;
   else if (m = /^Luật (.+)$/.exec(s)) h = `{${luatH(b.luat)}}${m[1]}`;
   else if (/được cộng riêng: /.test(s)) h = `${matH(u)} ${bhSuc({ them: u.bo.them })}`;

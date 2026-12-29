@@ -243,7 +243,7 @@ class DoScr {
           activeBos.forEach((bo, i) => {
             const n = st0.set[bo], t = 'Bộ ' + SETS[bo].ten + ' (' + n + '/3): ', tw1 = tw_(t, zMin);
             tx(t, X + 8, q + 14 + i * 20, zMin, '#2d6b4f', { max: iw - 76 });
-            bh(bhBo[bo][n >= 3 ? 1 : 0], X + 8 + Math.min(tw1, iw - 76) + 2, q + 14 + i * 20, zMin, '#2d6b4f', { max: Math.max(40, iw - 18 - Math.min(tw1, iw - 76)), goi: 0 });
+            bh(n >= 3 ? bhBo[bo][0] + ' ' + bhBo[bo][1] : bhBo[bo][0], X + 8 + Math.min(tw1, iw - 76) + 2, q + 14 + i * 20, 15, '#2d6b4f', { max: Math.max(40, iw - 18 - Math.min(tw1, iw - 76)), cau: '2 món: ' + SETS[bo].h2 + (n >= 3 ? '. 3 món: ' + SETS[bo].h3 : '') });
           });
         } else tx('Chạm món trong kho để mặc thử cho ' + tenThu(con, oCon.evo) + '.', X + 8, q + 13, zMin, '#5d4a48', { f: 'b', max: iw - 16 });
         q += hS + 5;
@@ -266,7 +266,7 @@ class DoScr {
         const yBo = q + 30 + rowsG * 21 + 11, nBo = st1.set[g.bo] || 0, tBo = SETS[g.bo].ten + ' (' + nBo + '/3):';
         tx(tBo, X + 8, yBo, zMin, shade(s.c, -.18), { max: iw * .46 });
         const xBo = X + 10 + Math.min(tw_(tBo, zMin), iw * .46);
-        bh('×2 ' + bhBo[g.bo][0] + '  ×3 ' + bhBo[g.bo][1], xBo, yBo, zMin, nBo >= 2 ? '#2d6b4f' : '#5d4a48', { max: X + iw - 8 - xBo, cau: '2 món: ' + s.h2 + '. 3 món: ' + s.h3 });
+        bh(bhBo[g.bo][0] + '  ' + bhBo[g.bo][1], xBo, yBo, 15, nBo >= 2 ? '#2d6b4f' : '#5d4a48', { max: X + iw - 8 - xBo, cau: '2 món: ' + s.h2 + '. 3 món: ' + s.h3 });
         q += hG + 4;
         const whoG = wornBy(S, g.id);
         if (!coThu && whoG && whoG !== con) {

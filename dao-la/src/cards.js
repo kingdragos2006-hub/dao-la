@@ -803,7 +803,7 @@ const theNho = new Map();
 function xepThe(k, w, h, dang = 1) {
   const key = [k, dang, Math.round(w), Math.round(h), Math.round(chuMin(12) * 10), Math.round(tw_('Khiên', 20, 'x') * 9)].join(); let v = theNho.get(key); if (v) return v;
   const L = bhKN(k, dang), th = h < 62 ? 21 : 24, cho = h - th - 7, z0 = Math.min(cho, w * .36, 78), nho = chuMin(12);
-  tim: for (const fs of [15, 14, 13, nho]) { if (fs < nho) continue; for (const q of [1, .84, .68]) { const z = Math.max(Math.min(z0, 30), z0 * q), W1 = w - z - 22; for (const ds of [L, bhDong(L.join('  '), W1, fs)]) if (ds.length * fs * 1.36 <= cho + 1 && ds.every(d => bhW(d, fs) <= W1)) { v = { z, fs, ds, ok: 1 }; break tim; } } }
+  tim: for (const fs of [19, 17, 15, nho]) { if (fs < nho) continue; for (const q of [1, .84, .68]) { const z = Math.max(Math.min(z0, 30), z0 * q), W1 = w - z - 22; for (const ds of [L, bhDong(L.join('  '), W1, fs)]) if (ds.length * fs * 1.36 <= cho + 1 && ds.every(d => bhW(d, fs) <= W1)) { v = { z, fs, ds, ok: 1 }; break tim; } } }
   if (!v) { const z = Math.min(z0, 32); v = { z, fs: nho, ds: bhDong(L.join('  '), w - z - 20, nho), ok: 0 }; }
   v.th = th; v.lh = Math.min(v.fs * 1.55, cho / v.ds.length); if (theNho.size > 400) theNho.clear(); theNho.set(key, v); return v;
 }
@@ -855,19 +855,17 @@ function veKhacThu(idZ, x, y, w, el, el2, o = {}) {
   return h;
 }
 function nhanBH(t) {
+  if (Array.isArray(t)) return [(t[2] ? '{' + t[2] + '}' : '') + t[0], t[1]];
   let m;
-  if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}', EL[e].l] : [t, '#e4d3ab']; }
-  if (t === 'Không tính hệ') return ['Không hệ', '#e4d3ab'];
-  if (t === 'Lượt nào cũng dùng được') return null;
-  if (m = /^Hồi (\d+) lượt$/.exec(t)) return ['{luot}Hồi ' + m[1] + 'L', '#e4d3ab'];
-  if (m = /^Cần (\d+) nộ$/.exec(t)) return ['{no}Cần ' + m[1], '#f3cf9a'];
-  if (m = /\+(\d+) nộ$/.exec(t)) return ['{no}+' + m[1], '#f3cf9a'];
-  if (m = /^Mở ở cấp (\d+)$/.exec(t)) return ['{khoa}Cấp ' + m[1], '#d9cdb8'];
-  if (/^Bị động/.test(t)) return ['{net}Bị động', '#e4d3ab'];
-  if (m = /^Có (\d+) suất, nạp (\d+) lượt$/.exec(t)) return ['{luot}' + m[1] + ' suất/' + m[2] + 'L', '#e4d3ab'];
-  if (m = /^Trả (\d+)% máu$/.exec(t)) return ['{mau}Trả ' + m[1] + '%', '#f6d5cd'];
-  if (m = /^Tốn (\d+) nộ$/.exec(t)) return ['{no}Tốn ' + m[1], '#f3cf9a'];
-  return [t, '#e4d3ab'];
+  if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}', EL[e].l] : null; }
+  if (t === 'Không tính hệ') return ['{vohe}', '#e4d3ab'];
+  if (t === 'Lượt nào cũng dùng được' || /^(?:Dùng được )?\+\d+ nộ$/.test(t)) return null;
+  if (/^Hồi \d+ lượt$/.test(t) || /^Có \d+ suất, nạp \d+ lượt$/.test(t)) return ['{luot}', '#e4d3ab'];
+  if (/^(?:Cần|Tốn) \d+ nộ$/.test(t)) return ['{no}', '#f3cf9a'];
+  if (/^Trả \d+% máu$/.test(t)) return ['{mau}', '#f6d5cd'];
+  if (/^Mở ở cấp \d+$/.test(t)) return ['{khoa}', '#d9cdb8'];
+  if (/^Bị động/.test(t)) return ['{net}', '#e4d3ab'];
+  return null;
 }
 /* Hàng nhãn nhỏ, chật thì tự xuống dòng. ds: các câu của nhanKN(), hoặc [chữ, màu nền, biểu tượng]. Giữ tay lên nhãn thì đọc được cả câu. ve = 0: chỉ đo. Trả về chiều cao đã dùng */
 function hangNhan(x, y, w, ds, ve = 1) {
