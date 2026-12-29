@@ -163,9 +163,9 @@ const Xem3D = window.Xem3D = {
   gocDau() { const N = this.san(); if (N) { N.cam.gocDau(); nudge(500); } },
   nutGoc(x, y, z) { const M = this.M(); if (M && M.nutGoc) M.nutGoc(x, y, z); },
   // dựng Battle tạm hoàn toàn tách biệt với S, kinh nghiệm, nhật ký và bản lưu
-  dungTran(id, evo, lv, idx) {
+  dungTran(id, evo, lv, idx, dang = 1) {
     const sp = SPECIES[id], petEl = sp.el, dumEl = Object.keys(EL).find(e => elMul(petEl, e) === 1) || 'co';
-    const kn = knOf(id, evo), k = idx != null ? kn[idx] : null, d = k ? KN[k] : null, nt = netK(id, evo);
+    const kn = knOf(id, evo), k = idx != null ? kn[idx] : null, d = k ? (typeof knEff === 'function' ? knEff(k, dang) : KN[k]) : null, nt = netK(id, evo);
     const canBan = !!d && (d.to === 'a' || d.to === 'A' || !!d.hoiY || nt === 'cualo2');
     const can3Dich = !!d && (d.to === 'E' || d.to === '2' || /^r\d/.test(d.to || '') || nt === 'vere' || nt === 'de2');
     const lvEff = Math.max(lv || 1, idx != null ? (KN_MO[idx] || 1) : 1);
@@ -173,6 +173,7 @@ const Xem3D = window.Xem3D = {
     const team1 = can3Dich ? [{ id: 'rom', lv: lvEff, evo: 0 }, { id: 'rom', lv: lvEff, evo: 0 }, { id: 'rom', lv: lvEff, evo: 0 }] : [{ id: 'rom', lv: lvEff, evo: 0 }];
     const b = new Battle([team0, team1], Math.random);
     const caster = b.units.find(u => !u.side && u.i === 1) || b.units[0];
+    caster.dang = dang === 2 ? 2 : 1;
     for (const u of b.units) {
       if (u === caster) continue;
       u.rom = u.side ? 1 : 2;
@@ -187,7 +188,7 @@ const Xem3D = window.Xem3D = {
   mo(chu, id, evo, lv) {
     evo = +evo || 0; const k = id + (evo || ''), cu = this.S;
     if (cu && cu.chu === chu && cu.k === k) { cu.lv = lv; return cu; }
-    const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, choChieu: null, doi: (cu ? cu.doi : 0) + 1, tVe: 0 };
+    const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, dang: 1, choChieu: null, doi: (cu ? cu.doi : 0) + 1, tVe: 0 };
     if (cu && cu.tVe) { clearTimeout(cu.tVe); cu.tVe = 0; }
     const T = Tran3D, tep = ['ma']; if (T.TEP.dc) tep.push('dc'); if (T.TEP['thu/' + k]) tep.push('thu/' + k);
     const bat = async () => {
@@ -232,12 +233,13 @@ const Xem3D = window.Xem3D = {
     if (s.tVe) { clearTimeout(s.tVe); s.tVe = 0; }
     const doi = ++s.doi;
     try {
-      const { b, caster, k, d } = this.dungTran(id, evo, lv, idx);
+      const dang0 = s.dang || 1;
+      const { b, caster, k, d } = this.dungTran(id, evo, lv, idx, dang0);
       if (!d) return;
       try { if (typeof TG !== 'undefined' && TG.sanTran) TG.sanTran([caster]); } catch (e) {}
       b.next(); b.take();
       const allies = b.units.filter(u => !u.side && u !== caster), foes = b.units.filter(u => u.side);
-      b.q = [caster, ...foes, ...allies]; b.cuaU = b.dang = caster; caster.no = 100; caster.cd = [0, 0, 0, 0];
+      b.q = [caster, ...foes, ...allies]; b.cuaU = b.dang = caster; caster.no = 100; caster.cd = [0, 0, 0, 0]; caster.dang = dang0;
       if (d.hoi || d.hoiM || d.hoiY || caster.nt === 'cualo2') for (const u of [caster, ...allies]) u.hp = Math.round(u.max * .55);
       if (d.sach || caster.nt === 'trau' && (d.hoi || d.khien)) for (const u of [caster, ...allies]) u.fx.cham = 2;
       if (d.pha) for (const u of foes) u.shield = Math.round(caster.max * .45);
@@ -247,16 +249,22 @@ const Xem3D = window.Xem3D = {
       const tgt = d.to === 'a' ? (allies[0] || caster) : d.to === 'e' ? (foes.find(u => u.i === 1) || foes[0]) : b.targets(caster, k)[0];
       b.play(idx, tgt);
       const evs = b.take();
+      const dangMoi = caster.dang || 1;
+      caster.dang = dang0; // để SAN.vao bắt đầu từ dáng cũ trước khi chiêu lật sang dáng mới trong evs
       await N.vao(b.units, { em: 1 });
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
       nudge(2600);
       await N.dien(evs);
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
+      s.dang = dangMoi;
+      caster.dang = dangMoi;
+      const conC = N.con(caster);
+      if (conC) { conC.datDang(dangMoi); if (N.tt) N.tt.dongBo(conC); }
       if (b.units.length > 2) {
         await new Promise(r => { s.tVe = setTimeout(r, 480); });
         s.tVe = 0;
         if (this.S !== s || s.doi !== doi || !N.xemThu || N.dangDien > 0) return;
-        const idle = this.dungTran(id, evo, lv, null);
+        const idle = this.dungTran(id, evo, lv, null, s.dang);
         await N.vao(idle.b.units, { ngay: true });
       }
       nudge(300);

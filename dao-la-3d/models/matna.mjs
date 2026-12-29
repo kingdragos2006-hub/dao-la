@@ -1,6 +1,5 @@
 // ===== Mặt Nạ Giấy Bồi (0), Mặt Nạ Ông Địa (1), Mặt Nạ Tuồng Đêm (2) =====
-// Mặt nạ giấy bồi Việt Nam có khối vòm dày nổi, mặt sau lót gỗ sơn son cột dây lụa lơ lửng;
-// nhánh 1 Ông Địa phúng phính đội khăn xanh cầm quạt giấy; nhánh 2 mặt nạ Tuồng chia mảng trắng-đêm đội mũ vàng cắm lông trĩ.
+// Hỗ trợ đổi dạng 3D thật: Dáng 1 (Mặt Cười: khớp matCuoi + mat) <-> Dáng 2 (Mặt Dữ: khớp matDu sơn tuồng dữ, mắt rực, mày xếch, nanh sắc, sừng/lông trĩ dữ).
 // Chạy: node models/matna.mjs [matna matna1 matna2]
 import path from 'path';
 import { fileURLToPath } from 'url';
@@ -25,10 +24,11 @@ function boAO(m, bo) {
 // ---- dáng gốc (0) và nhánh 1 Mặt Nạ Ông Địa (1) ----
 function lamMatNa(id, s1) {
   const m = new Mo(id, {
-    non: .005, sai: .0055, o: .036,
+    non: .005, sai: .0062, o: .036,
     mau: {
       giay: '#f7efe0', lot: '#7a2c24', do: '#d93e2e', xanh: '#2c8c64',
       vang: '#f5c63a', quat: '#f7e6a8', trang: '#ffffff', den: '#22161c', bong: '#44335e',
+      duNen: '#2a183b', duDo: '#e32626', duVang: '#ffda44', duTim: '#cc78ff',
     },
   });
   const CY = .94, RX = s1 ? .58 : .50, RY = s1 ? .54 : .55, RZ = .32;
@@ -36,6 +36,8 @@ function lamMatNa(id, s1) {
   m.khop('goc', null, [0, 0, 0])
     .khop('than', 'goc', [0, .42, 0])
     .khop('dau', 'than', [0, CY, 0])
+    .khop('matCuoi', 'dau', [0, CY, 0])
+    .khop('matDu', 'dau', [0, CY, 0])
     .khop('mat', 'dau', [0, MY, MZ])
     .khop('nham', 'dau', [0, MY, MZ])
     .khop('tayT', 'than', [RX, CY - .02, -.04])
@@ -50,13 +52,7 @@ function lamMatNa(id, s1) {
     ], { o: .024, non: .004, sang: .25 });
   }
 
-  // khối mặt nạ giấy bồi vòm tròn dày + mặt sau lót gỗ sơn son cột nút dây đỏ (đẹp đủ 360°)
-  m.mieng('dau', 'giay', [
-    cau([0, CY, .04], [RX, RY, RZ]),
-    cau([.34, CY - .12, .14], [.18, .15, .14]),
-    cau([-.34, CY - .12, .14], [.18, .15, .14]),
-    cau([0, CY - .04, RZ - .01], [.095, .085, .085]),
-  ], { o: .036, k: .05, non: .005, bong: .36 });
+  // khối mặt nạ sau lót gỗ sơn son cột nút dây đỏ (chung cả 2 dáng)
   m.mieng('dau', 'lot', [
     cau([0, CY, -.09], [RX * .93, RY * .92, .22]),
   ], { o: .034, non: .005, bong: .5 });
@@ -65,17 +61,24 @@ function lamMatNa(id, s1) {
     cau([0, CY, -.29], .065),
   ], { o: .022, non: .003 });
 
-  // khăn vấn xanh viền vàng (nhánh 1) hoặc dấu ấn trán đỏ (dáng 0)
+  // ==== DÁNG 1: MẶT CƯỜI (matCuoi + mat/nham) ====
+  m.mieng('matCuoi', 'giay', [
+    cau([0, CY, .04], [RX, RY, RZ]),
+    cau([.34, CY - .12, .14], [.18, .15, .14]),
+    cau([-.34, CY - .12, .14], [.18, .15, .14]),
+    cau([0, CY - .04, RZ - .01], [.095, .085, .085]),
+  ], { o: .036, k: .05, non: .005, bong: .36 });
+
   if (s1) {
-    m.mieng('dau', 'xanh', [
+    m.mieng('matCuoi', 'xanh', [
       vong([0, CY + RY * .56, -.02], RX * .94, .12, { xoay: [-14, 0, 0] }),
       cau([0, CY + RY * .78, -.04], [RX * .74, .22, .30]),
     ], { o: .03, k: .04, non: .004, bong: .34 });
-    m.mieng('dau', 'vang', [
+    m.mieng('matCuoi', 'vang', [
       vong([0, CY + RY * .46, .01], RX * 1.03, .042, { xoay: [-14, 0, 0] }),
     ], { o: .022, non: .002, bong: .75 });
   } else {
-    m.mieng('dau', 'do', [
+    m.mieng('matCuoi', 'do', [
       cau([0, CY + RY * .72, .14], [.20, .11, .14]),
       cau([0, CY + RY * .84, .10], [.11, .09, .10]),
     ], { o: .024, k: .04, non: .003, bong: .48 });
@@ -99,9 +102,9 @@ function lamMatNa(id, s1) {
     ], { o: .018, k: 0, non: 0 });
   }
 
-  // lông mày nét bút lông + mắt tròn vui vẻ + đôi má tròn đỏ chót + miệng cười ngoác rộng
+  // lông mày vui + mắt cười + má đỏ + miệng cười
   const ex = .21, er = .092;
-  m.mieng('dau', 'den', [
+  m.mieng('matCuoi', 'den', [
     day([[ex - .10, MY + .13, MZ - .05], [ex, MY + .18, MZ - .02], [ex + .10, MY + .12, MZ - .09]], .024),
     day([[-ex - .10, MY + .12, MZ - .09], [-ex, MY + .18, MZ - .02], [-ex + .10, MY + .13, MZ - .05]], .024),
   ], { o: .016, k: 0, non: 0, vet: 0 });
@@ -113,24 +116,59 @@ function lamMatNa(id, s1) {
     day([[ex - .06, MY, MZ + .04], [ex, MY + .025, MZ + .048], [ex + .06, MY, MZ + .04]], .016),
     day([[-ex - .06, MY, MZ + .04], [-ex, MY + .025, MZ + .048], [-ex + .06, MY, MZ + .04]], .016),
   ], { o: .014, k: 0, non: 0, vet: 0 });
-  m.mieng('dau', 'do', [
+  m.mieng('matCuoi', 'do', [
     cau([.35, CY - .11, MZ - .01], [.108, .096, .048], { xoay: [0, 28, 0] }),
     cau([-.35, CY - .11, MZ - .01], [.108, .096, .048], { xoay: [0, -28, 0] }),
   ], { o: .02, k: 0, non: .002, bong: .55 });
   if (s1) {
-    m.mieng('dau', 'do', [
+    m.mieng('matCuoi', 'do', [
       day([[-.22, CY - .18, MZ - .06], [-.10, CY - .32, MZ - .01], [0, CY - .34, MZ], [.10, CY - .32, MZ - .01], [.22, CY - .18, MZ - .06]], [.03, .055, .06, .055, .03]),
     ], { o: .02, non: .002, bong: .55 });
-    m.mieng('dau', 'trang', [
+    m.mieng('matCuoi', 'trang', [
       hop([0, CY - .23, MZ - .01], [.14, .042, .04], .014),
     ], { o: .016, non: 0, vet: 0 });
   } else {
-    m.mieng('dau', 'do', [
+    m.mieng('matCuoi', 'do', [
       day([[-.17, CY - .18, MZ - .06], [0, CY - .28, MZ - .01], [.17, CY - .18, MZ - .06]], [.024, .042, .024]),
     ], { o: .018, non: .002, bong: .55 });
   }
 
-  boAO(m, (a, b) => (b === 'nham' && a !== 'nham') || (a === 'nham' && b === 'mat'));
+  // ==== DÁNG 2: MẶT DỮ (matDu — mặt nạ sơn đêm đỏ dữ dằn, mày xếch vàng rực, mắt trợn phát sáng, nanh nhọn, sừng mũ tuồng) ====
+  m.mieng('matDu', 'duNen', [
+    cau([0, CY, .05], [RX * 1.04, RY * 1.05, RZ * 1.06]),
+    cau([0, CY - .26, .08], [RX * .68, .28, .26]),
+  ], { o: .038, k: .05, non: .005, bong: .62, sai: .0075 });
+  // vệt sơn mặt tuồng đỏ rực chữ W ngang má & dấu lửa trán
+  m.mieng('matDu', 'duDo', [
+    day([[-RX * .88, CY - .04, .16], [-.22, CY - .18, MZ + .04], [0, CY - .06, MZ + .06], [.22, CY - .18, MZ + .04], [RX * .88, CY - .04, .16]], [.055, .072, .06, .072, .055]),
+    cau([0, CY + RY * .72, .18], [.16, .14, .12]),
+  ], { o: .026, non: .003, bong: .6, sang: .22, sai: .0075 });
+  // cặp sừng lửa vàng vút hai bên trán + mày xếch chữ V dữ tợn
+  m.mieng('matDu', 'duVang', [
+    day([[.24, CY + RY * .66, .04], [.48, CY + RY * 1.12, -.04], [.62, CY + RY * 1.32, .04]], [.078, .056, .02]),
+    day([[-.24, CY + RY * .66, .04], [-.48, CY + RY * 1.12, -.04], [-.62, CY + RY * 1.32, .04]], [.078, .056, .02]),
+    que([.05, MY + .07, MZ + .09], [.34, MY + .21, MZ + .01], .038),
+    que([-.05, MY + .07, MZ + .09], [-.34, MY + .21, MZ + .01], .038),
+  ], { o: .024, non: .002, bong: .88, sang: .45, sai: .0075 });
+  // đôi mắt trợn rực sáng tím-vàng + miệng gầm nhe hai nanh trắng sắc
+  m.mieng('matDu', 'duTim', [cau([ex, MY, MZ + .01], [.102, .086, .055])], { o: .02, k: 0, non: 0, sang: .95, vet: 0 });
+  m.mieng('matDu', 'duVang', [cau([-ex, MY, MZ + .01], [.102, .086, .055])], { o: .02, k: 0, non: 0, sang: .95, vet: 0 });
+  m.mieng('matDu', 'den', [
+    cau([ex - .015, MY, MZ + .055], [.038, .056, .02]),
+    cau([-ex + .015, MY, MZ + .055], [.038, .056, .02]),
+    hop([0, CY - .26, MZ + .01], [.22, .078, .05], .024),
+  ], { o: .018, k: 0, non: 0, vet: 0 });
+  m.mieng('matDu', 'trang', [
+    que([-.12, CY - .21, MZ + .05], [-.12, CY - .34, MZ + .05], .034, .012),
+    que([.12, CY - .21, MZ + .05], [.12, CY - .34, MZ + .05], .034, .012),
+    que([-.04, CY - .31, MZ + .05], [-.04, CY - .24, MZ + .05], .024, .01),
+    que([.04, CY - .31, MZ + .05], [.04, CY - .24, MZ + .05], .024, .01),
+  ], { o: .016, k: 0, non: 0, vet: 0 });
+
+  boAO(m, (a, b) =>
+    (b === 'nham' && a !== 'nham') || (a === 'nham' && b === 'mat') ||
+    (b === 'matDu' && a !== 'matDu') || (a === 'matDu' && (b === 'matCuoi' || b === 'mat' || b === 'nham'))
+  );
   m.diem = { cao: s1 ? 1.80 : 1.72, tam: [0, CY, 0], mieng: [0, CY - .24, MZ + .04], tay: [RX + .34, CY - .10, .14], beo: s1 ? .74 : .64 };
   return xuat(m, THU);
 }
@@ -138,16 +176,19 @@ function lamMatNa(id, s1) {
 // ---- nhánh 2: Mặt Nạ Tuồng Đêm ----
 function lamTuong() {
   const m = new Mo('matna2', {
-    non: .005, sai: .0055, o: .036,
+    non: .005, sai: .0065, o: .036,
     mau: {
       dem: '#231d33', trang: '#f5f0e2', do: '#df3228', vang: '#f7ca3e',
       tim: '#b482ff', vangSang: '#fff5b8', den: '#120e1c',
+      duDo: '#cf1822', duTim: '#d87aff', duVang: '#ffe252',
     },
   });
   const CY = .92, RX = .48, RY = .58, RZ = .30, MY = CY + .06, MZ = RZ + .065;
   m.khop('goc', null, [0, 0, 0])
     .khop('than', 'goc', [0, .42, 0])
     .khop('dau', 'than', [0, CY, 0])
+    .khop('matCuoi', 'dau', [0, CY, 0])
+    .khop('matDu', 'dau', [0, CY, 0])
     .khop('mat', 'dau', [0, MY, MZ])
     .khop('nham', 'dau', [0, MY, MZ])
     .khop('tayT', 'than', [RX, CY, -.04])
@@ -164,22 +205,8 @@ function lamTuong() {
     m.mieng('chan' + S, 'tim', [cau([sx * .18, .18, .06], .042)], { o: .018, non: 0, sang: .75, vet: 0 });
   }
 
-  // dáng mặt nạ dài góc cạnh chia đôi mảng TRẮNG (-X) và ĐÊM (+X) + vệt sơn đỏ tuồng cổ
-  m.mieng('dau', 'trang', [
-    cau([-.16, CY, .04], [.36, RY, RZ]),
-    cau([-.08, CY - .32, .06], [.22, .26, .22]),
-  ], { o: .034, k: .04, non: .004, bong: .46 });
-  m.mieng('dau', 'dem', [
-    cau([.16, CY, .04], [.36, RY, RZ]),
-    cau([.08, CY - .32, .06], [.22, .26, .22]),
-    cau([0, CY, -.10], [RX * .95, RY * .92, .22]),
-  ], { o: .034, k: .04, non: .004, bong: .6 });
-  // mảng sơn đỏ uốn ngang gò má
-  m.mieng('dau', 'do', [
-    day([[-.44, CY - .08, .14], [-.22, CY - .22, MZ - .01], [0, CY - .12, MZ + .01], [.22, CY - .22, MZ - .01], [.44, CY - .08, .14]], [.052, .068, .058, .068, .052]),
-  ], { o: .024, non: .003, bong: .58 });
-
-  // mũ tuồng vàng đỉnh đầu + ngọc đỏ + hai cọng lông trĩ cong vút
+  // mặt sau + mũ tuồng chung + lông trĩ
+  m.mieng('dau', 'dem', [cau([0, CY, -.10], [RX * .95, RY * .92, .22])], { o: .034, non: .004, bong: .6 });
   m.mieng('dau', 'vang', [
     hop([0, CY + RY + .08, 0], [.30, .14, .22], .05),
     cau([0, CY + RY + .24, 0], [.18, .16, .16]),
@@ -195,7 +222,7 @@ function lamTuong() {
     la([-.76, CY + RY + .36, -.06], [-.92, CY + RY + .24, -.04], .085, .02, { phap: [0, 0, 1] }),
   ], { o: .02, k: 0, non: .002, bong: .6 });
 
-  // hai dải lụa đêm ánh tím bay hai bên (tayT, tayP)
+  // hai dải lụa đêm ánh tím bay hai bên
   for (const [S, sx] of [['T', 1], ['P', -1]]) {
     m.mieng('tay' + S, 'dem', [
       day([[sx * (RX - .02), CY + .02, -.06], [sx * (RX + .26), CY + .04, -.12], [sx * (RX + .38), CY - .26, -.02], [sx * (RX + .24), CY - .54, .10]], [.06, .055, .048, .03]),
@@ -205,9 +232,20 @@ function lamTuong() {
     ], { o: .018, non: 0, sang: .75, vet: 0 });
   }
 
-  // lông mày vàng xếch sắc + mắt trợn sáng vàng/tím bất đối xứng + miệng nanh tuồng
+  // ==== DÁNG 1: MẶT CƯỜI TUỒNG (trắng-đêm hài hoà, miệng cười lém) ====
+  m.mieng('matCuoi', 'trang', [
+    cau([-.16, CY, .04], [.36, RY, RZ]),
+    cau([-.08, CY - .32, .06], [.22, .26, .22]),
+  ], { o: .034, k: .04, non: .004, bong: .46 });
+  m.mieng('matCuoi', 'dem', [
+    cau([.16, CY, .04], [.36, RY, RZ]),
+    cau([.08, CY - .32, .06], [.22, .26, .22]),
+  ], { o: .034, k: .04, non: .004, bong: .6 });
+  m.mieng('matCuoi', 'do', [
+    day([[-.44, CY - .08, .14], [-.22, CY - .22, MZ - .01], [0, CY - .12, MZ + .01], [.22, CY - .22, MZ - .01], [.44, CY - .08, .14]], [.052, .068, .058, .068, .052]),
+  ], { o: .024, non: .003, bong: .58 });
   const ex = .21, er = .098;
-  m.mieng('dau', 'vang', [
+  m.mieng('matCuoi', 'vang', [
     que([ex - .11, MY + .08, MZ + .01], [ex + .14, MY + .18, MZ - .06], .026),
     que([-(ex - .11), MY + .08, MZ + .01], [-(ex + .14), MY + .18, MZ - .06], .026),
   ], { o: .018, k: 0, non: 0, bong: .82 });
@@ -223,13 +261,40 @@ function lamTuong() {
     day([[ex - .06, MY, MZ + .055], [ex + .06, MY, MZ + .055]], .015),
     day([[-ex - .06, MY, MZ + .055], [-ex + .06, MY, MZ + .055]], .015),
   ], { o: .014, k: 0, non: 0, sang: .5, vet: 0 });
-  m.mieng('dau', 'den', [hop([0, CY - .30, MZ - .04], [.14, .058, .04], .024)], { o: .018, non: 0, vet: 0 });
-  m.mieng('dau', 'trang', [
-    cau([-.075, CY - .28, MZ], [.024, .042, .02]),
-    cau([.075, CY - .28, MZ], [.024, .042, .02]),
-  ], { o: .014, k: 0, non: 0, vet: 0 });
+  m.mieng('matCuoi', 'do', [
+    day([[-.18, CY - .26, MZ - .04], [0, CY - .34, MZ + .01], [.18, CY - .26, MZ - .04]], [.025, .042, .025]),
+  ], { o: .018, non: 0, vet: 0 });
 
-  boAO(m, (a, b) => (b === 'nham' && a !== 'nham') || (a === 'nham' && b === 'mat') || b === 'long');
+  // ==== DÁNG 2: MẶT DỮ TUỒNG ĐÊM (đỏ rực rằn đen, mắt trợn lửa vàng-tím chói, 4 nanh dài + râu lửa + vầng sừng rồng!) ====
+  m.mieng('matDu', 'duDo', [
+    cau([0, CY, .05], [RX * 1.06, RY * 1.04, RZ * 1.06]),
+    cau([0, CY - .30, .08], [.34, .28, .26]),
+  ], { o: .038, k: .04, non: .004, bong: .65, sai: .0075 });
+  m.mieng('matDu', 'den', [
+    day([[-.44, CY + .16, .16], [-.18, CY + .02, MZ + .02], [0, CY + .14, MZ + .03], [.18, CY + .02, MZ + .02], [.44, CY + .16, .16]], [.055, .072, .06, .072, .055]),
+    hop([0, CY - .28, MZ - .025], [.22, .085, .048], .03),
+  ], { o: .024, non: 0, bong: .7, sai: .0075 });
+  // cặp sừng lửa vàng chói + mày lửa bốc ngược
+  m.mieng('matDu', 'duVang', [
+    day([[.22, CY + RY * .64, .06], [.52, CY + RY * 1.02, .02], [.68, CY + RY * 1.24, .08]], [.075, .055, .02]),
+    day([[-.22, CY + RY * .64, .06], [-.52, CY + RY * 1.02, .02], [-.68, CY + RY * 1.24, .08]], [.075, .055, .02]),
+    que([.04, MY + .06, MZ + .05], [.36, MY + .24, MZ - .06], .04),
+    que([-.04, MY + .06, MZ + .05], [-.36, MY + .24, MZ - .06], .04),
+  ], { o: .024, non: 0, sang: .55, bong: .9, sai: .0075 });
+  // mắt trợn siêu rực tím & vàng + râu quỷ đen bay sang hai bên + 4 nanh trắng
+  m.mieng('matDu', 'duTim', [cau([ex, MY, MZ + .01], [.115, .095, .06])], { o: .02, k: 0, non: 0, sang: 1.0, vet: 0 });
+  m.mieng('matDu', 'duVang', [cau([-ex, MY, MZ + .01], [.115, .095, .06])], { o: .02, k: 0, non: 0, sang: 1.0, vet: 0 });
+  m.mieng('matDu', 'trang', [
+    que([-.14, CY - .22, MZ + .05], [-.14, CY - .38, MZ + .05], .038, .012),
+    que([.14, CY - .22, MZ + .05], [.14, CY - .38, MZ + .05], .038, .012),
+    que([-.05, CY - .35, MZ + .05], [-.05, CY - .24, MZ + .05], .026, .01),
+    que([.05, CY - .35, MZ + .05], [.05, CY - .24, MZ + .05], .026, .01),
+  ], { o: .016, k: 0, non: 0, vet: 0 });
+
+  boAO(m, (a, b) =>
+    (b === 'nham' && a !== 'nham') || (a === 'nham' && b === 'mat') || b === 'long' ||
+    (b === 'matDu' && a !== 'matDu') || (a === 'matDu' && (b === 'matCuoi' || b === 'mat' || b === 'nham'))
+  );
   m.diem = { cao: 2.04, tam: [0, CY, 0], mieng: [0, CY - .30, MZ + .06], tay: [RX + .38, CY - .12, .12], beo: .72 };
   return xuat(m, THU);
 }

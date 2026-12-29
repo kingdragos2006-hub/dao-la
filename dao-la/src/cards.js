@@ -628,7 +628,43 @@ function thuCard(x, y, w, h, u, o = {}) {
     const s = Math.min(w * phong, wh * (bac ? 1.24 : 1.2)), ax = x + (w - s) / 2, ay = y0 + wy + wh - s * (bac ? .952 : .945);
     G.save();
     G.beginPath(); G.rect(x - M - 24, y0 - M - 24, w + (M + 24) * 2, wy + wh + M + 26); G.clip();
-    drawArt(G, u.id, u.evo, ax, ay, s, { flip: o.flip, px, net, rim: bac ? pf.c[3] : null, bac, seed: pha * .35, anim: 1, noFx: o.bare && w < 44 });
+    const d2 = o.dang === 2, cxA = ax + s / 2, cyA = ay + s * .54;
+    if (d2) {
+      // biến đổi ngoại hình 2D rõ ràng cho 3 loài đổi dạng (Thúng Úp lật ngược, Nghé Cày cúi húc rực lửa, Mặt Dữ ánh đêm dữ dằn)
+      if (u.id === 'thung') {
+        G.translate(cxA, cyA); G.scale(1, -1); G.translate(-cxA, -cyA);
+      } else if (u.id === 'ngheo') {
+        G.translate(cxA, cyA); G.rotate(o.flip ? -.14 : .14); G.scale(1.07, 1.04); G.translate(-cxA, -cyA);
+      } else if (u.id === 'matna') {
+        G.save();
+        const grd = G.createRadialGradient(cxA, cyA, s * .1, cxA, cyA, s * .56);
+        grd.addColorStop(0, 'rgba(180,58,255,.55)'); grd.addColorStop(.65, 'rgba(42,16,74,.42)'); grd.addColorStop(1, 'rgba(42,16,74,0)');
+        G.fillStyle = grd; G.beginPath(); G.arc(cxA, cyA, s * .56, 0, 7); G.fill();
+        G.restore();
+      }
+    }
+    drawArt(G, u.id, u.evo, ax, ay, s, { flip: o.flip, px, net, rim: d2 ? (u.id === 'thung' ? '#48d4ff' : u.id === 'ngheo' ? '#ff6a24' : '#d268ff') : (bac ? pf.c[3] : null), bac, seed: pha * .35, anim: 1, noFx: o.bare && w < 44 });
+    if (d2 && u.id === 'matna') {
+      // vẽ đè đôi mắt rực lửa + mày xếch + nanh dữ cho bản 2D Mặt Dữ
+      G.save(); G.translate(cxA, cyA - s * .02);
+      const ey = -s * .03, ex = s * .11, er = s * .055;
+      G.fillStyle = 'rgba(34,12,56,.42)'; G.beginPath(); G.arc(0, 0, s * .28, 0, 7); G.fill();
+      G.fillStyle = '#ffe04a'; G.beginPath(); G.arc(-ex, ey, er, 0, 7); G.fill();
+      G.fillStyle = '#d478ff'; G.beginPath(); G.arc(ex, ey, er, 0, 7); G.fill();
+      G.strokeStyle = '#ffd43b'; G.lineWidth = Math.max(2, s * .032); G.lineCap = 'round';
+      G.beginPath(); G.moveTo(-ex * 1.6, ey - er * 1.6); G.lineTo(-ex * .35, ey - er * .45); G.moveTo(ex * 1.6, ey - er * 1.6); G.lineTo(ex * .35, ey - er * .45); G.stroke();
+      G.fillStyle = '#ffffff';
+      G.beginPath(); G.moveTo(-ex * .75, s * .09); G.lineTo(-ex * .42, s * .19); G.lineTo(-ex * .18, s * .09); G.moveTo(ex * .75, s * .09); G.lineTo(ex * .42, s * .19); G.lineTo(ex * .18, s * .09); G.fill();
+      G.restore();
+    } else if (d2 && u.id === 'thung') {
+      // viền khiên nước quanh mai úp
+      G.save(); G.strokeStyle = 'rgba(110,235,255,.78)'; G.lineWidth = Math.max(2, s * .035);
+      G.beginPath(); G.arc(cxA, cyA, s * .38, Math.PI, Math.PI * 2); G.stroke(); G.restore();
+    } else if (d2 && u.id === 'ngheo') {
+      // luồng hăng đất rực quanh đầu sừng
+      G.save(); G.strokeStyle = 'rgba(255,120,40,.8)'; G.lineWidth = Math.max(2, s * .03);
+      G.beginPath(); G.arc(cxA, cyA, s * .42, -.6, .9); G.stroke(); G.restore();
+    }
     G.restore();
   }
 
@@ -672,10 +708,12 @@ function thuCard(x, y, w, h, u, o = {}) {
     const nho = chuMin(12), rW = w * .056;
     let ly = y0 + (u.lv ? 24 : m + 2);
     if (o.dang === 2) {
-      rr(x + m, y0 + wy, w - m * 2, wh, rW, null, '#ff9c38', 2.8);
-      const dw = tw_('D2', nho) + 10, dh = nho + 6;
-      rr(x + m + 2, ly, dw, dh, dh / 2, '#5e2b78', '#ffd84a', 1.8);
-      tx('D2', x + m + 2 + dw / 2, ly + dh / 2, nho, '#ffe9a3', { al: 'center' });
+      const dTen = u.id === 'matna' ? 'Mặt Dữ' : u.id === 'thung' ? 'Úp' : u.id === 'ngheo' ? 'Cày' : 'D2';
+      const dMau = u.id === 'thung' ? '#249ad8' : u.id === 'ngheo' ? '#e85a24' : '#9c36e8';
+      rr(x + m, y0 + wy, w - m * 2, wh, rW, null, dMau, 3);
+      const dw = tw_(dTen, nho) + 12, dh = nho + 6;
+      rr(x + m + 2, ly, dw, dh, dh / 2, u.id === 'thung' ? '#174868' : u.id === 'ngheo' ? '#6e2412' : '#4a1868', '#ffd84a', 1.8);
+      tx(dTen, x + m + 2 + dw / 2, ly + dh / 2, nho, '#ffe9a3', { al: 'center' });
       ly += dh + 3;
     }
     const dauE = o.dau ? Object.entries(o.dau).find(([, n]) => n > 0) : null;

@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-6-tram-chieu-tram-dang-sang-san',
+    ngay: '29/12/2026',
+    ten: 'v2.5.6 — Trăm Chiêu Trăm Dáng Sáng Sân',
+    ic: 'i_thu',
+    muc: [
+      'Sáu bạn mới đều có đạo cụ đất nặn và màn ra chiêu riêng sát từng mô tả.',
+      'Mặt Nạ, Thúng Chai và Nghé Đầm đổi dáng là biến đổi ngoại hình lẫn chiêu thức rõ rệt.',
+      'Thử chiêu đổi dáng ngay trong mục Thú để xoay ngắm cả hai dáng của thú.',
+      'Bổ sung đạo cụ và hiệu ứng riêng để cả trăm bảy mươi tư chiêu đều có dấu ấn riêng.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-5-nan-hinh-du-dang-duom-mau',
     ngay: '29/12/2026',
     ten: 'v2.5.5 — Nặn Hình Đủ Dáng Đượm Màu',

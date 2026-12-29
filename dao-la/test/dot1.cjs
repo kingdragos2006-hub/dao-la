@@ -41,12 +41,14 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
   const gDc = { Tran3D: { nhan: () => true, them: fn => fn({ LUOI: pack, VA: {}, a: 0, b: 0, h: 0, n: 0, p: 0, q: 0, y: 0, z: 0 }) } };
   vm.runInNewContext(dcJs, gDc);
   const dcNames = Object.keys(pack).filter(k => k.startsWith('dc_'));
-  T('3d/dc.js chứa đủ 49 đạo cụ đất sét', dcNames.length === 49, 'có ' + dcNames.length);
+  T('3d/dc.js chứa đủ 78 đạo cụ đất sét (49 cũ + 29 mới)', dcNames.length >= 78, 'có ' + dcNames.length);
+  T('trangthai.js có trạng thái đổi dạng dang2', /\bdang2\s*\(/.test(tt));
 
-  // Đối chiếu mọi dc_... trong VAT của dien_chung.js đều nằm trong dc.js
-  const vatRefs = [...new Set((dcSrc.match(/dc_[a-z0-9_]+/g) || []))];
+  // Đối chiếu mọi dc_... trong VAT và mọi dien_*.js đều nằm trong dc.js
+  const allDien = fs.readdirSync(path.join(ROOT, 'dao-la-3d/src')).filter(f => f.startsWith('dien_')).map(f => read('dao-la-3d/src/' + f)).join('\n');
+  const vatRefs = [...new Set((allDien.match(/dc_[a-z0-9_]+/g) || []))];
   const thieu = vatRefs.filter(k => !pack[k]);
-  T('mọi đạo cụ VAT tham chiếu đều có trong dc.js', thieu.length === 0, 'thiếu: ' + thieu.join(','));
+  T('mọi đạo cụ VAT & dien_*.js tham chiếu đều có trong dc.js', thieu.length === 0, 'thiếu: ' + thieu.join(','));
   T('VAT.chintrau có đàn 3 bò + 9 trâu = 12 con', /chintrau\s*:\s*\{[^}]*dan:\s*\[\['dc_bo',\s*3\],\s*\['dc_trau',\s*9\]\]/.test(dcSrc));
 
   // 2. Kiểm tra trong game chạy thật: Nhạc Đông Ấm mặc định, đổi 20 lần trong Cài đặt, đủ 8 bài _dg, CAP_NHAT v2.5

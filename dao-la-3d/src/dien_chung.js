@@ -518,6 +518,63 @@ const { dienChung, kieuChung } = (() => {
     xayhai:     { id: 'dc_thot',      cach: 'cam',  n: 1, s: 1.2, quay: 1 },
     dethot:     { id: 'dc_thot',      cach: 'roi',  n: 1, s: 1.45 },
     xaytoiben:  { id: 'dc_thot',      cach: 'cam',  n: 1, s: 1.3, quay: 1 },
+    // 1.6 Đạo cụ bổ sung: phủ kín 100% kỹ năng toàn game (không còn chiêu nào rơi về hình chung trống trải!)
+    setsung:    { id: 'dc_sungset',   cach: 'nem',  n: 2, s: 1.15, thang: 1 },
+    batduoc:    { id: 'dc_luoi',      cach: 'nem',  n: 4, s: 1.05, xoay: 1 },
+    demram:     { id: 'dc_denlong',   cach: 'nem',  n: 3, s: .95, xoay: 1 },
+    xuban:      { id: 'dc_dongxu',    cach: 'nem',  n: 4, s: .95, xoay: 1 },
+    rangno:     { id: 'dc_hatlac',    cach: 'nem',  n: 5, s: .9, xoay: 1 },
+    luytre:     { id: 'dc_tre',       cach: 'dung', n: 3, s: 1.2, doi: 1 },
+    dungneu:    { id: 'dc_tre',       cach: 'roi',  n: 1, s: 1.55 },
+    bemang:     { id: 'dc_tre',       cach: 'nem',  n: 1, s: .95, thang: 1 },
+    requan:     { id: 'dc_tre',       cach: 'dung', n: 2, s: 1.1 },
+    nhumam:     { id: 'dc_tre',       cach: 'dua',  n: 1, s: .95 },
+    rotnuoc:    { id: 'dc_amnuoc',    cach: 'cam',  n: 1, s: 1.15 },
+    soiuc:      { id: 'dc_amnuoc',    cach: 'dung', n: 2, s: 1.3 },
+    giunhiet:   { id: 'dc_amnuoc',    cach: 'dua',  n: 1, s: 1.05 },
+    chammuc:    { id: 'dc_butmuc',    cach: 'nem',  n: 1, s: 1.0, xoay: 1 },
+    vaymuc:     { id: 'dc_butmuc',    cach: 'dung', n: 2, s: 1.15 },
+    anten:      { id: 'dc_anten',     cach: 'dung', n: 1, s: 1.25, doi: 1 },
+    dutsong:    { id: 'dc_anten',     cach: 'roi',  n: 1, s: 1.45 },
+    nhieuhat:   { id: 'dc_anten',     cach: 'cam',  n: 1, s: 1.05, quay: 1 },
+    votivi:     { id: 'dc_anten',     cach: 'cam',  n: 1, s: 1.15 },
+    nhieusong:  { id: 'dc_anten',     cach: 'nem',  n: 1, s: 1.0, xoay: 1 },
+    ralo:       { id: 'dc_banhkhuc',  cach: 'dua',  n: 1, s: 1.15 },
+    nemtan:     { id: 'dc_than',      cach: 'nem',  n: 1, s: 1.05, xoay: 1 },
+    demruc:     { id: 'dc_bepthan',   cach: 'dung', n: 2, s: 1.25 },
+    khoimu:     { id: 'dc_than',      cach: 'roi',  n: 3, s: 1.05 },
+    samdau:     { id: 'dc_sungset',   cach: 'roi',  n: 1, s: 1.45 },
+    napsung:    { id: 'dc_sungset',   cach: 'cam',  n: 1, s: 1.15, quay: 1 },
+    ranhe:      { id: 'dc_notnhac',   cach: 'nem',  n: 3, s: .9, xoay: 1 },
+    rere:       { id: 'dc_notnhac',   cach: 'cam',  n: 1, s: 1.05, quay: 1 },
+    aloalo:     { id: 'dc_cotloa',    cach: 'cam',  n: 1, s: 1.1 },
+    tiengvong:  { id: 'dc_notnhac',   cach: 'dua',  n: 1, s: 1.05 },
+    xepgiay:    { id: 'dc_tengiay',   cach: 'nem',  n: 2, s: .95, thang: 1 },
+    khacten:    { id: 'dc_bia',       cach: 'cam',  n: 1, s: 1.1 },
+    dapmai:     { id: 'dc_bia',       cach: 'dung', n: 1, s: 1.25 },
+    rutrom:     { id: 'dc_rom',       cach: 'nem',  n: 1, s: 1.05, xoay: 1 },
+    ramrom:     { id: 'dc_rom',       cach: 'cam',  n: 1, s: 1.2 },
+    giatkep:    { id: 'dc_kep',       cach: 'cam',  n: 1, s: 1.15, quay: 1 },
+    voianda:    { id: 'dc_quevoi',    cach: 'nem',  n: 1, s: 1.05, xoay: 1 },
+    gonap:      { id: 'dc_quevoi',    cach: 'cam',  n: 1, s: 1.1 },
+    mimmieng:   { id: 'dc_vachda',    cach: 'dung', n: 1, s: 1.15, doi: 1 },
+    lanvuong:   { id: 'dc_banhchung', cach: 'chay', n: 1, s: 1.15, bui: 1 },
+    saicanh:    { id: 'dc_chimlac',   cach: 'chay', n: 2, s: .95, bay: 1 },
+    luonvong:   { id: 'dc_chimlac',   cach: 'chay', n: 3, s: .9, bay: 1 },
+    quettrau:   { id: 'dc_laphuong',  cach: 'roi',  n: 1, s: 1.4 },
+    caymoi:     { id: 'dc_laphuong',  cach: 'nem',  n: 1, s: 1.05, xoay: 1 },
+    nghienhat:  { id: 'dc_hatlac',    cach: 'cam',  n: 1, s: 1.15 },
+    gionrum:    { id: 'dc_hatlac',    cach: 'roi',  n: 2, s: 1.25 },
+    baove:      { id: 'dc_quatmo',    cach: 'dung', n: 2, s: 1.35 },
+    thoidat:    { id: 'dc_quatmo',    cach: 'nem',  n: 1, s: 1.1, xoay: 1 },
+    muatrut:    { id: 'dc_gau',       cach: 'roi',  n: 3, s: 1.1 },
+    matthuyen:  { id: 'dc_thung',     cach: 'chay', n: 1, s: 1.25 },
+    quaybun:    { id: 'dc_cucdat',    cach: 'nem',  n: 1, s: 1.05, xoay: 1 },
+    modong:     { id: 'dc_dongxu',    cach: 'cam',  n: 1, s: 1.2, quay: 1 },
+    huccuon:    { id: 'dc_trau',      cach: 'chay', n: 1, s: 1.0, bui: 1 },
+    menran:     { id: 'dc_quyen',     cach: 'cam',  n: 1, s: 1.25 },
+    phongvay:   { id: 'dc_quatdo',    cach: 'nem',  n: 1, s: 1.05, thang: 1 },
+    quetduoi:   { id: 'dc_maicheo',   cach: 'cam',  n: 1, s: 1.15, quay: 1 },
     giatoi:     { id: 'dc_chay',      cach: 'roi',  n: 2, s: 1.35, toi: 1 },
   };
   let DC_MAT = null;
@@ -544,12 +601,14 @@ const { dienChung, kieuChung } = (() => {
             m.position.set(p[0], p[1], p[2]);
             m.rotation.set(v.xoay ? k * 9 : 0, atan2(B[0] - A[0], B[2] - A[2]), v.xoay ? k * 6 : 0);
             m.scale.setScalar((v.s || 1) * min(1, hiBat(k / .2)));
+            if (Math.random() < .42) vun(H, he, p, [hiR(-.7, .7), hiR(.2, 1.3), hiR(-.7, .7)], .75);
           });
           if (S.lanDien !== c.lan) return;
           if (v.siet) {
             await H._chay(280, (t, k) => { m.position.set(B[0], B[1] * .8, B[2]); m.rotation.y += .22; m.scale.setScalar((v.s || 1) * (1 - .25 * k)); });
           }
           if (S.lanDien !== c.lan) return;
+          H.vong(B, HE[he].c, lon ? 1.7 : 1.2, { dung: 1, ms: 260, gan: .22 });
           tr.push(cham(c, q, { i, luc: lon ? 1.5 : 1, vet: 0 }));
           await H._chay(140, (t, k) => m.scale.setScalar(max(.001, (v.s || 1) * (1 - k))));
         })));

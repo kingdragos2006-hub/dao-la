@@ -19,6 +19,7 @@ class TrangThai {
     const fx = c.u.fx || {}, keys = ['bong', 'cham', 'hang', 'uot', 'te', 'ngu', 'nut', 'nhanh', 'gong', 'ne', 'hoi', 'gai', 'nghen', 'cay', 'doc'];
     for (const k of keys) this.bat(c, k, !!(c.song && fx[k] > 0));
     this.bat(c, 'khien', !!(c.song && c.u.shield > 0));
+    this.bat(c, 'dang2', !!(c.song && c.dang === 2));
   }
   bo(x) { if (x.M) for (const m of x.M) m.chet = 1; x.M = null; }
   boHet() { for (const o of this.m.values()) for (const k in o) this.bo(o[k]); this.m.clear(); }
@@ -47,6 +48,7 @@ class TrangThai {
           te: ['#ffd84e', .14 * Math.max(0, Math.sin(t * 16))],
           nut: ['#8a6345', .14],
           gong: ['#f4c44e', .12],
+          dang2: c.id === 'ngheo' ? ['#e6501c', .18 + .05 * Math.sin(t * 7)] : c.id === 'thung' ? ['#29a4e0', .14] : ['#7e2ec4', .16 + .05 * Math.sin(t * 6)],
         }[k] || nh;
       }
       if (!Object.keys(o).length) {
@@ -234,6 +236,45 @@ class TrangThai {
       x.n = 0;
       const a = h2R(0, 6.28), q = r * h2R(.2, .85);
       L.h('bong', [p.x + Math.cos(a) * q, .12, p.z + Math.sin(a) * q], [0, h2R(.55, 1.2), 0], { w: h2R(.09, .17), lon: [.5, 1.15], g: -.2, l: .72, mau: '#8d36bd', mau2: '#b8ff6b', cong: .25, op: .82 });
+    }
+  }
+  // Đổi dạng (Dáng 2): dấu ấn ngoại hình rõ ràng riêng cho 3 loài đổi dạng (Mặt Dữ, Thúng Úp, Nghé Cày)
+  dang2(L, H, c, x, p, r, cao, t, dt, S) {
+    if (c.id === 'matna') {
+      // Mặt Dữ: bóng đêm đỏ-tím dưới chân + 3 ngọn lửa vía tím-vàng xoay quanh mặt nạ
+      L.o(SK.vet, p.x, .048, p.z, 2, t * .7 + c.ph, 0, 0, r * 1.7, r * 1.6, .2, .68, sM('#2c1046'), sM('#c458ff'), S * .78, .35);
+      for (let i = 0; i < 3; i++) {
+        const a = t * 2.4 + i * 2.094 + c.ph, q = r * 1.05, y = cao * .52 + Math.sin(t * 4.2 + i * 2) * .22;
+        L.o(SK.lua, p.x + Math.cos(a) * q, y, p.z + Math.sin(a) * q, 0, Math.sin(t * 3 + i) * .2, 0, 0, .2, .38, 0, .3 + i * .27, sM('#a832e8'), sM('#ffd84a'), S * .95, .65);
+      }
+      x.n = (x.n || 0) + dt;
+      if (x.n > .22) {
+        x.n = 0;
+        const a = h2R(0, 6.28);
+        L.h('sao', [p.x + Math.cos(a) * r * .9, cao * h2R(.35, .95), p.z + Math.sin(a) * r * .9], [0, .55, 0], { w: .18, l: .52, mau: '#d46aff', mau2: '#ffe98a', cong: .85 });
+      }
+    } else if (c.id === 'thung') {
+      // Dáng Úp: vầng khiên nước ngọc bích bao bọc mai thúng úp + bọt sóng vờn quanh mép vành
+      const R = Math.max(r * 1.25, .95);
+      L.o(SK.bong, p.x, cao * .36 + p.y, p.z, 0, 0, 0, 0, R, cao * .52, 0, .42, sM('#34bce8'), sM('#e0fcff'), .72 * S, .5);
+      L.o(SK.vung, p.x, .048, p.z, 2, t * .4 + c.ph, 0, 0, r * 1.75, r * 1.7, .15, .31, sM('#1c7ec2'), sM('#a8ecff'), S * .72, .2);
+      x.n = (x.n || 0) + dt;
+      if (x.n > .25) {
+        x.n = 0;
+        const a = h2R(0, 6.28);
+        L.h('giot', [p.x + Math.cos(a) * r * 1.1, .16, p.z + Math.sin(a) * r * 1.1], [Math.cos(a) * .4, .9, Math.sin(a) * .4], { w: .08, h: .14, g: 5.5, l: .42, mau: '#48c8f5', mau2: '#ffffff', cong: .3 });
+      }
+    } else if (c.id === 'ngheo') {
+      // Dáng Cày: đường cày đất rạn đỏ rực dưới chân + phì khói nóng từ mũi + tia lửa chiến quanh cặp sừng
+      L.o(SK.nut, p.x, .049, p.z, 2, c.yaw * RAD, 0, 0, r * 1.75, r * 1.6, .32, .52, sM('#c44018'), sM('#ffd268'), S * .86, 2.8);
+      x.n = (x.n || 0) + dt;
+      if (x.n > .22) {
+        x.n = 0;
+        const m = c.noi('mieng'), f = c.yaw * RAD;
+        L.h('khoi', [m.x, m.y, m.z], [Math.sin(f) * 1.2 + h2R(-.3, .3), .45, Math.cos(f) * 1.2 + h2R(-.3, .3)], { w: .24, lon: [.45, 1.35], l: .48, mau: '#ffe0b8', mau2: '#ffffff', cong: .2, op: .62 });
+        const a = h2R(0, 6.28);
+        L.h('tia', [p.x + Math.cos(a) * r * .75, cao * h2R(.45, .85), p.z + Math.sin(a) * r * .75], [0, 1.8, 0], { w: .05, h: .26, keo: 1, l: .34, mau: '#ff6a24', mau2: '#fff2a6', cong: .75 });
+      }
     }
   }
 }
