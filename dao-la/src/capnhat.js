@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-29-v2-5-8-dao-rang-nang-dem-len-den',
+    ngay: '29/12/2026',
+    ten: 'v2.5.8 — Đảo Rạng Nắng Đêm Lên Đèn',
+    ic: 'trang',
+    muc: [
+      'Bản đồ ngày và đêm tách bạch rõ: ban ngày rực nắng ấm, ban đêm xanh sâu lung linh ánh đèn.',
+      'Ba vùng Bãi Sương, Vịnh Nồm, Đỉnh Sấm tách rõ địa hình: suối cầu, tre làng, dừa biển và núi đá bazan.',
+      'Thêm hàng loạt vật thể động: cánh diều, guồng nước, thuyền buồm, đàn chim, cờ hội và mây trôi.',
+      'Đảo đêm bừng sáng với đèn lồng, cửa sổ ấm, hoa đăng, đèn trời, đom đóm, dung nham và tia sét thật.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-7-du-no-ruc-hao-quang',
     ngay: '29/12/2026',
     ten: 'v2.5.7 — Đủ Nộ Rực Hào Quang',

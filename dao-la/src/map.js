@@ -236,6 +236,9 @@ class MapScr {
       const p = (now * .0014) % 1;
       G.save(); G.globalAlpha = (1 - p) * .85; G.beginPath(); G.arc(sx, sy, r + 4 + p * 14, 0, 7); G.strokeStyle = GOLD; G.lineWidth = 3; G.stroke(); G.restore();
     }
+    if (D && open && !on) {
+      G.save(); G.globalAlpha = .34; G.beginPath(); G.arc(sx, sy, r + 6.5, 0, 7); G.fillStyle = boss ? '#ffc848' : '#9c86ff'; G.fill(); G.restore();
+    }
     if (on) { G.beginPath(); G.arc(sx, sy, r + 4.5, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2.5; G.strokeStyle = INK; G.stroke(); }
     G.beginPath(); G.arc(sx, sy + 2.5, r, 0, 7); G.fillStyle = 'rgba(10,18,24,.48)'; G.fill();
     G.beginPath(); G.arc(sx, sy, r, 0, 7); G.fillStyle = !open ? '#4c5c66' : boss ? '#6a2030' : D ? '#3c3168' : PAPER; G.fill();
@@ -281,10 +284,23 @@ class MapScr {
     const cur = D ? this.demSel(Math.min(2, Math.floor(S.clear / 4))) : Math.min(S.clear, STAGES.length - 1);
     let pts = null;
     if (dung3) {
-      G.fillStyle = D ? '#131936' : '#1b3d4a'; G.fillRect(0, 0, W, H);
+      G.fillStyle = D ? '#070c22' : '#1b3d4a'; G.fillRect(0, 0, W, H);
       const vx = 0, vy = 40, vw = K.x - 2, vh = H - 40;
       this._v3 = { x: vx, y: vy, w: vw, h: vh };
       pts = Dao3D.ve(this, dt, vx, vy, vw, vh, { sel: this.sel, cur, dem: D, mo: moL, qua: quaL, daMo: S.clear >= DA_MO });
+      if (pts) {
+        G.save();
+        if (D) {
+          const vg = G.createRadialGradient(vx + vw * .5, vy + vh * .5, Math.min(vw, vh) * .28, vx + vw * .5, vy + vh * .5, Math.max(vw, vh) * .72);
+          vg.addColorStop(0, 'rgba(10,16,44,0)'); vg.addColorStop(1, 'rgba(4,8,26,.42)');
+          G.fillStyle = vg; G.fillRect(vx, vy, vw, vh);
+        } else {
+          const sg = G.createRadialGradient(vx + vw * .18, vy + vh * .05, 8, vx + vw * .18, vy + vh * .05, vw * .55);
+          sg.addColorStop(0, 'rgba(255,248,208,.22)'); sg.addColorStop(1, 'rgba(255,240,180,0)');
+          G.fillStyle = sg; G.fillRect(vx, vy, vw, vh);
+        }
+        G.restore();
+      }
     }
     if (!pts) {
       this._v3 = null;
