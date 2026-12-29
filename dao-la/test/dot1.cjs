@@ -17,6 +17,7 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
   const dcJs = read('dao-la/3d/dc.js');
 
   T('san3.js không còn vòng chân bẹt vongChan / TorusGeometry', !/\bvongChan\b/.test(san3) && !/TorusGeometry/.test(san3));
+  T('san3.js căn tâm từng sân (TAM_SAN: da, suong, sam, nom, xem) và xếp cân đội 2 con (CHO2)', /\bTAM_SAN\b/.test(san3) && /\bCHO2\b/.test(san3) && /da:\s*\[0,\s*1\.35\]/.test(san3));
   T('sang.js không vẽ vòng/đĩa tròn bẹt SK.tron hay SK.den', !/SK\.tron\b/.test(sang) && !/SK\.den\b/.test(sang));
   T('ma.js hợp lệ cú pháp JS', (() => { try { new vm.Script(maJs); return true; } catch (e) { console.log(e); return false; } })());
   T('dc.js hợp lệ cú pháp JS', (() => { try { new vm.Script(dcJs); return true; } catch (e) { console.log(e); return false; } })());

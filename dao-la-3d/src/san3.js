@@ -1,8 +1,11 @@
 // ===== Sân 3D: thú, camera, chất lượng, đo khung hình, và chỗ diễn mọi sự kiện của trận =====
 const RAD = Math.PI / 180, v3 = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
-// Ba chỗ đứng [x, z, hướng nhìn] của đội mình: 0 cánh trái, 1 giữa (đứng nhô lên), 2 cánh phải. Đội địch là hình quay ngược lại 180 độ quanh giữa sân. Chỗ của mỗi con là u.i của luật trận
-const CHO = [[-2.45, -2.45, 60], [-1.9, -.6, 60], [-2.75, 1.3, 60]], TEN_CHO = ['Cánh trái', 'Giữa', 'Cánh phải'], QUAY_DICH = -100; // QUAY_DICH: hướng nhìn của địch, hơi nghiêng về máy cho thấy mặt
-const choDung = (i, side) => { const [x, z, h] = CHO[i] || CHO[1]; return side ? { x: -x, z: -z, yaw: QUAY_DICH } : { x, z, yaw: h }; };
+// Tâm mặt sân phẳng thực tế của từng vùng (sân gạch gốc đa z∈[-3.15,6.53], Bãi Sương [-4.14,5.98], Đỉnh Sấm [-4.65,6.05], Vịnh Nồm [-4.32,4.92], xem trước [0,0])
+const TAM_SAN = { da: [0, 1.35], suong: [0, .72], sam: [0, .65], nom: [0, .3], xem: [0, 0] };
+const tamSan = () => (typeof SAN !== 'undefined' && TAM_SAN[SAN.vung]) || [0, 0];
+// Ba chỗ đứng [x, z, hướng nhìn] của đội mình quanh tâm sân: 0 cánh trái, 1 giữa (đứng nhô lên), 2 cánh phải. Đội địch quay ngược 180 độ quanh tâm sân. Đội chỉ có 2 con đứng cân đối hai cánh
+const CHO = [[-2.45, -2.45, 60], [-1.9, -.6, 60], [-2.75, 1.3, 60]], CHO2 = [[-2.4, -1.45, 60], [-2.4, .65, 60]], TEN_CHO = ['Cánh trái', 'Giữa', 'Cánh phải'], QUAY_DICH = -100; // QUAY_DICH: hướng nhìn của địch, hơi nghiêng về máy cho thấy mặt
+const choDung = (i, side, tong) => { const [tx, tz] = tamSan(), [x, z, h] = (tong === 2 && !(typeof SAN !== 'undefined' && SAN.xemThu) ? CHO2[i] : CHO[i]) || CHO[1]; return side ? { x: tx - x, z: tz - z, yaw: QUAY_DICH } : { x: tx + x, z: tz + z, yaw: h }; };
 const TO_TRUM = 1.42, khoaDang = u => u.id + (+u.evo || ''), daNan = u => !!LUOI[khoaDang(u)]; // trùm to gấp rưỡi; mỗi dáng tiến hoá một lưới riêng
 const DIEN = {}, NGHI = {}; // DIEN[id][kỹ năng](c): cách đánh của từng con. NGHI[id](con, t): cử động riêng lúc đứng chờ
 // chữ nổi trong trận. Trong game thì viết bằng hình (bt.js, nk.js); trang thử dùng bản game cũ, chưa có bh(), nên vẫn viết bằng lời
@@ -18,9 +21,9 @@ const TAY0 = x => ({ r: [0, 0, 0], p: [0, 0, 0], s: coS(x && x[0]).slice() });
 /* Một con thú trên sân. Tư thế = lớp nghỉ (I) cộng lớp diễn (A); lớp diễn do các hàm đánh điều khiển.
    Khớp đổi bằng c.dong({ten: {r:[độ x,y,z], p:[x,y,z] dời thêm, s:số hoặc [x,y,z]}}, ms, ease). Số nào không ghi thì về mặc định */
 class Con {
-  constructor(u, scene) {
-    this.u = u; this.id = u.id; this.side = u.side; this.i = u.i; this.evo = +u.evo || 0; this.to = u.boss ? TO_TRUM : 1; const L = this.luoi(u), X = L.xuong; this.diem = Object.assign({ cao: 1.6, tam: [0, .7, 0], mieng: [0, .7, .5], tay: [.4, .7, .4], beo: .6 }, L.diem); this.ph = u.i * 1.7 + u.side * 2.3; this.song = true; this.t = 0;
-    const s = u.side ? -1 : 1; this.nha = choDung(u.i, u.side); this.s = s; // s: 1 thì địch ở +x, -1 thì địch ở -x
+  constructor(u, scene, tong = 3) {
+    this.u = u; this.id = u.id; this.side = u.side; this.i = u.i; this.evo = +u.evo || 0; this.to = u.boss ? TO_TRUM : 1; this.tong = tong; const L = this.luoi(u), X = L.xuong; this.diem = Object.assign({ cao: 1.6, tam: [0, .7, 0], mieng: [0, .7, .5], tay: [.4, .7, .4], beo: .6 }, L.diem); this.ph = u.i * 1.7 + u.side * 2.3; this.song = true; this.t = 0;
+    const s = u.side ? -1 : 1; this.nha = choDung(u.i, u.side, tong); this.s = s; // s: 1 thì địch ở +x, -1 thì địch ở -x
     this.g = new THREE.Group(); this.lat = new THREE.Group(); this.g.add(this.lat); this.g.position.set(this.nha.x, 0, this.nha.z); this.yaw = this.nha.yaw; this.ng = [0, 0, 0]; // ng: ngả cả con (độ)
     this.B = X.map(() => new THREE.Bone()); this.R0 = []; this.k = {}; X.forEach(([ten, p, a, b, c], i) => { const q = p < 0 ? [0, 0, 0] : X[p].slice(2); this.R0[i] = [a - q[0], b - q[1], c - q[2]]; this.B[i].rotation.order = 'YXZ'; if (p >= 0) this.B[p].add(this.B[i]); this.k[ten] = i; });
     this.mat = this.chatLieu(); this.un = this.mat.userData.u; this.mesh = new THREE.SkinnedMesh(this.hinh(), this.mat); this.mesh.add(this.B[0]); X.forEach(([, p, a, b, c], i) => this.B[i].position.set(...this.R0[i])); this.mesh.updateMatrixWorld(true); this.mesh.bind(new THREE.Skeleton(this.B)); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.lat.add(this.mesh); this.lat.scale.setScalar(this.to);
@@ -44,7 +47,7 @@ class Con {
   huongToi(q) { const p = q.g ? q.g.position : q, d = Math.atan2(p.x - this.g.position.x, p.z - this.g.position.z) / RAD; return d; } // góc để nhìn thẳng vào một con hoặc một điểm
   truoc(q, cach = 1.25) { const p = q.g.position, dx = this.nha.x - p.x, dz = this.nha.z - p.z, l = Math.hypot(dx, dz) || 1; return { x: p.x + dx / l * cach, z: p.z + dz / l * cach, yaw: this.huongToi(q) }; } // chỗ đứng sát trước mặt con q
   // sang đứng chỗ khác (0, 1, 2) cùng phe
-  doiCho(i, ms = 420) { this.u.i = this.i = i; this.nha = choDung(i, this.side); this.nhun(.85, 70).then(() => this.nhun(1, 200, 'back')); return this.veNha(ms, .55); }
+  doiCho(i, ms = 420) { this.u.i = this.i = i; this.nha = choDung(i, this.side, this.tong); this.nhun(.85, 70).then(() => this.nhun(1, 200, 'back')); return this.veNha(ms, .55); }
   aoSat(q, cach, ms, cao, ease = 'in') { return this.di(this.truoc(q, cach), ms, { cao, ease }); }
   veNha(ms = 320, cao = .25, ease = 'io') { return this.di({ x: this.nha.x, z: this.nha.z, y: 0, yaw: this.nha.yaw }, ms, { cao, ease }); }
   // vị trí thật trên sân của một điểm: 'mieng' 'tay' 'tam' 'dinh' 'chan', tên khớp, hoặc [x,y,z] trong toạ độ con thú
@@ -144,7 +147,7 @@ class May {
   constructor() { this.c = new THREE.PerspectiveCamera(NUA_MO * 2, 2, .3, 160); this.nc = { goc: 0, cao: 0, gan: 1, x: 0, z: 0 }; this.vua_ = {}; this.a = { x: 0, y: .6, z: 0, xa: 13, goc: GOC_MAY.goc, cao: GOC_MAY.cao }; this.n = 0; this.ncN = 0; this.rg = 0; this.lech = 0; this.ngang = 0; this.t = 0; this.lac = 0; this.toanCanh = true; this.xem = 0; this.khoaNC = 0; this.emVe = 0; }
   // tìm chỗ đặt máy sao cho mọi chỗ đứng (chân, đỉnh đầu, biển tên) lọt khung, từ một hướng nhìn cho trước
   vua(goc, cao) {
-    const S = SAN, F = S.bien ? S.bien.f0 : 1, xem = this.xem, ky = [xem ? 1 : 0, goc.toFixed(1), cao.toFixed(1), S.w, S.h, S.che_, xem ? (S.xemCao || 1.6).toFixed(2) : (S.khungN || 0), Math.round(this.ngang)].join(), m = this.vua_; if (m.ky === ky) return m.a; const g = goc * RAD, e = cao * RAD, H = S.h, cy = (S.che_[0] + H - S.che_[1]) / 2, B = (xem ? 18 : S.cons.some(c => c.u.boss) ? 62 : 46) * F + Math.abs(this.ngang) * 1.04, V = [B, S.che_[0] + 4, Math.max(B + 40, S.w - B), Math.max(S.che_[0] + 40, H - S.che_[1] - 6)], f = H / 2 / Math.tan(NUA_MO * RAD);
+    const S = SAN, F = S.bien ? S.bien.f0 : 1, xem = this.xem, ky = [S.vung || '', xem ? 1 : 0, goc.toFixed(1), cao.toFixed(1), S.w, S.h, S.che_, xem ? (S.xemCao || 1.6).toFixed(2) : (S.khungN || 0), Math.round(this.ngang)].join(), m = this.vua_; if (m.ky === ky) return m.a; const g = goc * RAD, e = cao * RAD, H = S.h, cy = (S.che_[0] + H - S.che_[1]) / 2, B = (xem ? 18 : S.cons.some(c => c.u.boss) ? 62 : 46) * F + Math.abs(this.ngang) * 1.04, V = [B, S.che_[0] + 4, Math.max(B + 40, S.w - B), Math.max(S.che_[0] + 40, H - S.che_[1] - 6)], f = H / 2 / Math.tan(NUA_MO * RAD);
     const R = [Math.cos(g), 0, -Math.sin(g)], T = [-Math.sin(g) * Math.cos(e), -Math.sin(e), -Math.cos(g) * Math.cos(e)], U = [-Math.sin(g) * Math.sin(e), Math.cos(e), -Math.cos(g) * Math.sin(e)], P = [];
     if (xem) {
       // xem trước: neo cố định theo cặp thú chính + hình nhân rơm giữa sân, nên lúc đứng chờ và lúc diễn thêm đồng đội/địch phụ không giật góc máy
@@ -304,7 +307,7 @@ const SAN = {
   canhMay() { const c = this.F.cu; if (c.length < 6 || this.nac >= 3) return; const tb = c.reduce((a, b) => a + b, 0) / 6; if (tb > 47) return; this.nac++; this.apChat(); this.doLai(); this.haMuc = (this.haMuc || 0) + 1; toast(this.chat === 'nhe' ? 'Máy tụt khung hình, t chuyển sang mức Nhẹ' : 'Máy tụt khung hình, t hạ độ nét một nấc'); if (typeof khungBan === 'function') khungBan(); },
   // ---- thú vào sân ----
   con(u) { return this.cons.find(c => c.u === u); },
-  taoCon(u) { return u.rom ? new ConRom(u, this.s) : daNan(u) ? new Con(u, this.s) : new ConCat(u, this.s); },
+  taoCon(u, tong = 3) { return u.rom ? new ConRom(u, this.s, tong) : daNan(u) ? new Con(u, this.s, tong) : new ConCat(u, this.s, tong); },
   // cắt gọn màn diễn đang chạy ở chế độ xem trước: không phá sân, giữ đúng góc máy người chơi đang xoay
   catDien() {
     this.lanDien = (this.lanDien || 0) + 1; anims = anims.filter(a => a.chu || this.rieng && !a.s3);
@@ -342,7 +345,7 @@ const SAN = {
       }
       return;
     }
-    this.nghi(); this.cons = units.map(u => this.taoCon(u)); for (const c of this.cons) { c.lat.scale.setScalar(1e-3); this.bien.them(c); if (this.tt) this.tt.dongBo(c); } this.khungN = (this.khungN || 0) + 1; await Promise.all(this.cons.map((c, n) => wait(60 + c.i * 110).then(() => { this.hieu.bui(c.noi('chan'), 5); return tw(420, k => c.lat.scale.setScalar(Math.max(1e-3, k * c.to)), 'back'); })));
+    this.nghi(); const demP = [0, 0]; for (const u of units) demP[u.side ? 1 : 0]++; this.cons = units.map(u => this.taoCon(u, demP[u.side ? 1 : 0])); for (const c of this.cons) { c.lat.scale.setScalar(1e-3); this.bien.them(c); if (this.tt) this.tt.dongBo(c); } this.khungN = (this.khungN || 0) + 1; await Promise.all(this.cons.map((c, n) => wait(60 + c.i * 110).then(() => { this.hieu.bui(c.noi('chan'), 5); return tw(420, k => c.lat.scale.setScalar(Math.max(1e-3, k * c.to)), 'back'); })));
   },
   nghi() { this.boSuong(); anims = anims.filter(a => a.chu || this.rieng && !a.s3); this.tocK = 1; this.tocT = 0; for (const c of this.cons) c.huy(); this.cons = []; this.bien.xoa(); this.hieu.xoa(); if (this.tt) this.tt.boHet(); if (this.luatN) this.luatN.bat(0); this.chon(null); this.luot(null); this.canh.toi(0); this.toi_ = 0; this.dimDen(0); this.cam.ve(1); this.dangDien = 0; this.lanDien = (this.lanDien || 0) + 1; },
   // ---- chỉ báo lượt & mục tiêu (1.1: sáng viền thân + mũi tên trên đầu, bỏ hoàn toàn vòng tròn trên sàn) ----
