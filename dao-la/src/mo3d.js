@@ -376,7 +376,8 @@ const Dao3D = window.Dao3D = {
     const b = this.mo(chu, st.sel);
     if (!b || !b.mo_) return null;
     try {
-      const q = Math.min(RS(), S && S.opt && S.opt.c3 === 'nhe' ? 1.15 : 1.75, Math.sqrt(7.5e5 / Math.max(1, w * h)));
+      const nhe3 = S && S.opt && S.opt.c3 === 'nhe';
+      const q = Math.min(Math.max(RS(), nhe3 ? 1.15 : 1.65), nhe3 ? 1.25 : 2.25, Math.sqrt((nhe3 ? 9.5e5 : 2.4e6) / Math.max(1, w * h)));
       b.co(Math.round(w * q), Math.round(h * q));
       const ds = this.chonThu(S), T = Tran3D, L = T.M && T.M.LUOI;
       if (L && T.TEP) {
@@ -397,7 +398,10 @@ const Dao3D = window.Dao3D = {
         b.buoc(dt, Object.assign({ gio: this.gioMay() }, st));
         b.ve();
       }
+      const sm0 = G.imageSmoothingEnabled, sq0 = G.imageSmoothingQuality;
+      G.imageSmoothingEnabled = true; G.imageSmoothingQuality = 'high';
       G.drawImage(b.cv, x0, y0, w, h);
+      G.imageSmoothingEnabled = sm0; if (sq0) G.imageSmoothingQuality = sq0;
       return b.diem(w, h);
     } catch (e) { console.warn('vẽ đảo 3D', e); this.hong++; this.dong(chu); return null; }
   },

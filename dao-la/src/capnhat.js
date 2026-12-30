@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-21-non-xanh-ben-nuoc-duong-lang',
+    ngay: '30/12/2026',
+    ten: 'v2.5.21 — Non Xanh Bến Nước Đường Làng',
+    ic: 'map',
+    muc: [
+      'Làm mịn toàn bộ mặt đảo, bờ cát, thửa ruộng và vách núi, xóa hẳn vết răng cưa cho cảnh quê sắc nét và rực rỡ hơn.',
+      'Vẽ lại đường làng đất nện, sân gạch đỏ và bậc đá rêu trên núi liền mạch qua từng cửa ải, hòa tự nhiên vào cỏ cây.',
+      'Bổ sung thác nước khe núi đầu nguồn, mặt nước sông hồ gợn nắng trong veo cùng sóng bọt trắng ôm sát bờ đảo.',
+      'Đắp lại nền đá ong, bậc hiên sân nhà, thềm đình chùa và gian chợ quê ngay ngắn, không còn chỗ chồng lấn.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-20-so-tay-phep-tinh-ro-rang',
     ngay: '30/12/2026',
     ten: 'v2.5.20 — Sổ Tay Phép Tính Rõ Ràng',
