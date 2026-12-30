@@ -9,7 +9,7 @@ const NHANH = {
   thoiloi: { ten: 'Thòi Lưới', st: [925, 209, 121, 153, 150, 182], ult: 'quangluoi', vai: ['Tạt ướt cả đám địch', 'Kìm chân rồi mới đánh'], ta: 'Bị mắc lưới một lần, từ đó đi đâu cũng vác lưới theo để mắc người khác.' },
   ngheo:   { ten: 'Trâu Cày', st: [1060, 206, 123, 179, 168, 112], ult: 'cayruong', vai: ['Đứng chắn, sống dai', 'Càng đau càng húc mạnh'], ta: 'Đi trước, cái cày theo sau. Xong ruộng nhà thì cày hộ ruộng người ta.' },
   thung:   { ten: 'Ghe Chợ Nổi', st: [1075, 168, 118, 185, 176, 138], ult: 'chonoi', vai: ['Đỡ đòn rồi húc lại', 'Phát đồ cho cả đội'], ta: 'Bán gì thì treo cái đó lên cây sào. Hôm nay treo dứa, mai chưa biết.' },
-  muc:     { ten: 'Mực Một Nắng', st: [855, 123, 221, 138, 179, 168], ult: 'nuongmuc', vai: ['Kết liễu đối phương yếu máu', 'Tung chiêu cuối liên tục'], ta: 'Phơi đúng một nắng, thiếu thì ươn, thừa thì dai. Nó canh giờ kỹ lắm.' },
+  muc:     { ten: 'Mực Một Nắng', st: [855, 123, 221, 138, 179, 168], bo: ['quatnan', 'loakinh', 'gioman'], ult: 'nuongmuc', vai: ['Kết liễu đối phương yếu máu', 'Tung chiêu cuối liên tục'], ta: 'Phơi đúng một nắng, thiếu thì ươn, thừa thì dai. Nó canh giờ kỹ lắm.' },
   mang:    { ten: 'Cây Nêu', st: [940, 112, 218, 162, 170, 150], ult: 'dungneu', vai: ['Che chắn và hồi máu', 'Phạt con dính hiệu ứng xấu'], ta: 'Đứng giữa sân từ hai ba tháng Chạp. Chuông khánh kêu là xui xẻo tự tránh đường.' },
   chung:   { ten: 'Anh Tét', st: [1090, 197, 123, 173, 168, 121], ult: 'catkhoanh', vai: ['Lì đòn, tiếp sức cả đội', 'Lăn nhanh, hạ xong đi tiếp'], ta: 'Bà con phương Nam của Bé Chưng. Tròn nên lăn được, lăn được nên tới trước.' },
   chuoi:   { ten: 'Kem Chuối', st: [970, 197, 132, 162, 159, 156], ult: 'tebuot', vai: ['Đánh dồn và hút máu', 'Làm cả đám địch chậm lại'], ta: 'Ngủ quên trong ngăn đá một đêm, dậy thấy mình dính đầy lạc rang và nước cốt dừa.' },
@@ -27,7 +27,7 @@ const NHANH = {
   mocau:   { ten: 'Mo Áo Tơi', st: [940, 123, 182, 168, 174, 165], ult: 'chemua', vai: ['Quạt cả đám, xoay kỹ năng nhanh', 'Đứng chắn cho cả đội'], ta: 'Khâu thêm mấy lớp lá cọ là thành áo tơi. Mưa bão cỡ nào cũng đứng ngoài đồng.' },
   lac:     { ten: 'Lạc Rang', st: [870, 203, 135, 150, 150, 188], ult: 'rangno', vai: ['Dẫn cả đội đánh mạnh', 'Càng đau càng nổ to'], ta: 'Có người nghe chữ lạc rồi hiểu nhầm. Nó cũng nhầm theo, giờ mặn và giòn.' },
 };
-for (const id in NHANH) { const s = SPECIES[id], n = NHANH[id]; s.ten[2] = n.ten; s.ult2 = n.ult; s.ta2 = n.ta; s.vai = n.vai; s.st2 = n.st; }
+for (const id in NHANH) { const s = SPECIES[id], n = NHANH[id]; s.ten[2] = n.ten; s.ult2 = n.ult; s.ta2 = n.ta; s.vai = n.vai; s.st2 = n.st; if (n.bo) s.bo2 = n.bo; }
 
 // Thú trong câu đố: chỉ có một dạng, sinh ra đã đủ lớn. Giải được câu đố thì được gặp
 Object.assign(SPECIES, {

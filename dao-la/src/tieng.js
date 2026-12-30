@@ -87,16 +87,16 @@ const TIENG_LAM = taoTieng(DSP);
 
 // ---- phát tiếng trong game ----
 // lúc đòn chạm trong sân 3D, phần nghìn giây kể từ lúc ra chiêu, đo ở tốc độ thường. Chiêu mới chưa có ở đây thì lần đầu đoán, lần sau dùng số vừa đo
-const CHAM = Object.fromEntries('quetduoi:718 mo:701 modong:701 maicheo:518 kepthan:668 dapmai:534 thoidat:501 saicanh:401 upthung:735 cangdo:785 khacten:701 luonvong:701 trongdong:735 tiengsao:701 nghiengnon:668 lacthung:451 monaplo:1119 biado:751 baove:1152 matthuyen:1286 nungchay:1670 muathao:952 bangvang:1202 danchim:885 phonggiay:1169 ganhgao:1102 rangno:818 chonoi:1136 ralo:1202 thagau:601 gautrong:685 tiengvong:484 vottrang:1202 quaybun:484 chammuc:668 phongvay:401 xinchu:551 nhaytrieu:534 vaymuc:785 songbuom:1553 muabut:1169 quangluoi:1169 congthap:1085 nuongmuc:1470 batnut:585 rotnuoc:551 giunhiet:701 soiuc:1470 bemang:735 nemvo:518 lanvuong:534 requan:868 votron:401 buoclat:701 nhumam:1069 quatla:451 goila:685 luytre:1971 rungbuong:952 mobanh:1102 tebuot:1353 dungneu:1269 catkhoanh:1002 rutrom:518 ramrom:701 trumrom:551 ngarom:1169 rere:568 uimom:785 nhieusong:384 boong:785 ranhe:501 lanlongloc:551 samdau:1269 dapheo:2171 hatkhuya:1269 xuban:885 gonap:585 voianda:701 mimmieng:468 dovoi:1486 cangom:635 govung:852 luoidai:451 trungmat:635 phahoi:818 nghienrang:785 giamsan:1002 xoicom:969 trongtroi:918 giucua:2104 daynieu:1804 kientroi:1887 menran:1119 gionrum:1169 muatrut:1419 votivi:668 nhieuhat:384 anten:735 dutsong:1169 huccuon:534 aloalo:568 vachda:568 tiendien:451 napsung:367 namgio:701 setsung:1019 caphuong:1269 batduoc:885 banhkhuc:1102 xepgiay:668 nemtan:551 nghienhat:701 bongngua:518 vongkhoi:534 xayhai:568 thapnen:685 omthan:367 dethot:568 demram:1236 demruc:1486 xaytoiben:969 lenden:1102 khoimu:1269 giatoi:1069 kepphoi:534 tayao:568 giatkep:668 bayday:885 phephay:668 quetvoi:685 hucnhe:468 quatnguoc:568 caymoi:484 dambun:551 keomo:635 nuocmat:802 moitrau:601 chintrau:1152 canhphuong:1202 trauve:1119 chemua:1169 quettrau:1269 cayruong:1035'.split(' ').map(x => { const [k, v] = x.split(':'); return [k, +v]; }));
+const CHAM = Object.fromEntries('quetduoi:718 mo:701 modong:701 maicheo:518 kepthan:668 dapmai:534 thoidat:501 saicanh:401 upthung:735 cangdo:785 khacten:701 luonvong:701 trongdong:735 tiengsao:701 nghiengnon:668 lacthung:451 monaplo:1119 biado:751 baove:1152 matthuyen:1286 nungchay:1670 muathao:952 bangvang:1202 danchim:885 phonggiay:1169 ganhgao:1102 rangno:818 chonoi:1136 ralo:1202 thagau:601 gautrong:685 tiengvong:484 vottrang:1202 quaybun:484 chammuc:668 phongvay:401 xinchu:551 nhaytrieu:534 vaymuc:785 songbuom:1553 muabut:1169 quangluoi:1169 congthap:1085 quatnan:480 loakinh:560 gioman:720 nuongmuc:1470 batnut:585 rotnuoc:551 giunhiet:701 soiuc:1470 bemang:735 nemvo:518 lanvuong:534 requan:868 votron:401 buoclat:701 nhumam:1069 quatla:451 goila:685 luytre:1971 rungbuong:952 mobanh:1102 tebuot:1353 dungneu:1269 catkhoanh:1002 rutrom:518 ramrom:701 trumrom:551 ngarom:1169 rere:568 uimom:785 nhieusong:384 boong:785 ranhe:501 lanlongloc:551 samdau:1269 dapheo:2171 hatkhuya:1269 xuban:885 gonap:585 voianda:701 mimmieng:468 dovoi:1486 cangom:635 govung:852 luoidai:451 trungmat:635 phahoi:818 nghienrang:785 giamsan:1002 xoicom:969 trongtroi:918 giucua:2104 daynieu:1804 kientroi:1887 menran:1119 gionrum:1169 muatrut:1419 votivi:668 nhieuhat:384 anten:735 dutsong:1169 huccuon:534 aloalo:568 vachda:568 tiendien:451 napsung:367 namgio:701 setsung:1019 caphuong:1269 batduoc:885 banhkhuc:1102 xepgiay:668 nemtan:551 nghienhat:701 bongngua:518 vongkhoi:534 xayhai:568 thapnen:685 omthan:367 dethot:568 demram:1236 demruc:1486 xaytoiben:969 lenden:1102 khoimu:1269 giatoi:1069 kepphoi:534 tayao:568 giatkep:668 bayday:885 phephay:668 quetvoi:685 hucnhe:468 quatnguoc:568 caymoi:484 dambun:551 keomo:635 nuocmat:802 moitrau:601 chintrau:1152 canhphuong:1202 trauve:1119 chemua:1169 quettrau:1269 cayruong:1035'.split(' ').map(x => { const [k, v] = x.split(':'); return [k, +v]; }));
 // tiếng riêng của đủ 144 kỹ năng: tên tiếng ky_... (nằm ở gói ky.js và ky2.js) và những chiêu dùng nó, số đi kèm là to nhỏ
 const KY = {}; for (const [ten, l] of Object.entries({
   // --- 19 tiếng thật cũ (gói ky.js) ---
   lo: 'monaplo ralo nungchay demruc',
-  song: 'songbuom quangluoi.9 nuocmat.7 lacthung.85 matthuyen chonoi thagau.8 gautrong.85 vottrang roinuoc_quatnuoc.9 roinuoc_rongphun',
+  song: 'songbuom quangluoi.9 nuocmat.7 lacthung.85 matthuyen chonoi thagau.8 gautrong.85 vottrang roinuoc_quatnuoc.9 roinuoc_rongphun gioman.95',
   tre: 'luytre dungneu upthung.9',
   sam: 'samdau setsung.95 muatrut taudien_xetdien.95 taudien_luongdien',
   da: 'giucua cayruong vachda.85 biado xayhai.85 xaytoiben phongdat_dungtan.9 phongdat_tuongdat',
-  loc: 'baove quatnguoc.85 chintrau giatkep.8 thoidat.9 kemdao_giolanh.9',
+  loc: 'baove quatnguoc.85 chintrau giatkep.8 thoidat.9 kemdao_giolanh.9 quatnan.9',
   giay: 'phonggiay xepgiay.85',
   canh: 'saicanh canhphuong luonvong.9 danchim',
   vai: 'muathao chemua phephay.8 tayao.9 bayday matna_latmat.95',
@@ -130,7 +130,7 @@ const KY = {}; for (const [ten, l] of Object.entries({
   duc: 'khacten',
   xoi: 'xoicom.95 ganhgao',
   ngua: 'bongngua',
-  diem: 'thapnen',
+  diem: 'thapnen loakinh.95',
   cheo: 'maicheo.95',
   tet: 'vaymuc.95 quetvoi.9 quettrau voianda.95 dovoi',
   truot: 'nemvo.9 votron',

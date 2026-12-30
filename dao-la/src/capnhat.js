@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-19-song-but-muc-tau-quat-nang',
+    ngay: '30/12/2026',
+    ten: 'v2.5.19 — Song Bút Mực Tàu Quạt Nắng',
+    ic: 'i_nuoc',
+    muc: [
+      'Mực Nghiên và Mực Ông Đồ dùng chính bút trên tay để chấm mực và viết nét ngoằn ngoèo, bỏ hẳn bút ảo.',
+      'Chiêu Vẩy Mực đổi sang dáng nghiên đá bo tròn dân gian, hất sóng mực tàu đen bóng bám mặt địch gây Cay mắt.',
+      'Làm lại chiêu cuối Múa Bút theo thế Thủy Mặc Liên Hoàn: lướt chém ba đường mực quanh câu đối đỏ rồi dựng cột xoáy.',
+      'Mực Một Nắng có bộ ba chiêu mới đúng chất phơi nắng: Phẩy Quạt Nan, Loá Kính Phơi Nắng và Gió Mặn Phơi Giàn.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-18-nghieng-nghien-hoa-rong-muc',
     ngay: '30/12/2026',
     ten: 'v2.5.18 — Nghiêng Nghiên Họa Rồng Mực',

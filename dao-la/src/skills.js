@@ -97,11 +97,14 @@ const KN = {
   lacthung: { ten: 'Lắc Thúng', k: 'c', suc: 185, to: 'E', gay: [['uot', 100, 3]], cd: 3 },
   matthuyen: { ten: 'Mắt Thuyền Mở', k: 'c', suc: 410, to: 'e', gay: [['uot', 100, 3]], khien: 26 },
   chonoi: { ten: 'Chợ Nổi Họp', to: 'A', hoi: 24, khien: 18, no: 25 },
-  // Mực Nghiên
+  // Mực Nghiên & Mực Ông Đồ / Mực Một Nắng (bộ riêng cho nhánh 2)
   chammuc: { ten: 'Chấm Mực', k: 'p', suc: 145, to: 'e', cuop: 8 },
   xinchu: { ten: 'Xin Chữ', k: 'p', suc: 215, to: 'e', cuop: 20, cd: 2 },
   vaymuc: { ten: 'Vẩy Mực', k: 'p', suc: 135, to: 'E', gay: [['cay', 40, 2]], cd: 3 },
   muabut: { ten: 'Múa Bút', k: 'p', suc: 400, to: 'e', ket: 40 },
+  quatnan: { ten: 'Phẩy Quạt Nan', k: 'p', suc: 135, to: 'e', noM: 8 },
+  loakinh: { ten: 'Loá Kính Phơi Nắng', k: 'p', suc: 185, to: 'e', gay: [['cay', 75, 2]], noM: 10, cd: 2 },
+  gioman: { ten: 'Gió Mặn Phơi Giàn', k: 'p', suc: 135, to: 'E', gay: [['uot', 80, 2]], cd: 3 },
   nuongmuc: { ten: 'Nướng Thơm Lừng', k: 'p', suc: 225, to: 'E', noM: 20 },
   // Bắp Chuối
   nemvo: { ten: 'Ném Vỏ', k: 'c', suc: 155, to: 'e', gay: [['cham', 25, 2]] },
@@ -218,9 +221,9 @@ const KN = {
   matna_hoadia: { ten: 'Ông Địa Mở Hội', to: 'A', hoi: 18, cho: [['hang', 2], ['nhanh', 2]], no: 15 },
   matna_tuongco: { ten: 'Trợn Mắt Tuồng Cổ', k: 'p', suc: 355, to: 'e', gay: [['nghen', 100, 2]] },
 };
-for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; for (const k of [s.ult, s.ult2]) if (k) KN[k].ult = 1; }
+for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; if (s.bo2 && KN[s.bo2[0]]) KN[s.bo2[0]].n = 1; for (const k of [s.ult, s.ult2]) if (k) KN[k].ult = 1; }
 // bốn kỹ năng của một con, đúng thứ tự ô
-const knOf = (id, evo) => [...SPECIES[id].bo, ultOf(id, evo)];
+const knOf = (id, evo) => [...(evo === 2 && SPECIES[id].bo2 ? SPECIES[id].bo2 : SPECIES[id].bo), ultOf(id, evo)];
 
 // ---- Bị động ---- (doi: thưởng cho cả đội ngay khi vào trận)
 const NET = {

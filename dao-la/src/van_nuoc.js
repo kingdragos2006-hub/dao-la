@@ -18,11 +18,14 @@ Object.assign(VAN, {
   lacthung: 'Xoay vòng vành thúng quệt khắp cả ba đối phương, gây {suc} lên mỗi mục tiêu. Cả ba đều dính Ướt {luot.uot}, khiến đòn hệ Điện đánh vào đau thêm {fx.uot}.',
   matthuyen: 'Đôi mắt mũi thuyền mở bừng lao vào một địch, gây sát thương {suc} và tự nhận khiên bằng {khien} máu tối đa. Địch chắc chắn bị Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
   chonoi: 'Họp chợ sớm khao cả đội, mỗi đồng đội hồi {hoi} máu tối đa và nhận thêm {no} nộ. Cả đội còn được bọc lớp khiên bằng {khien} máu tối đa.',
-  // Mực Nghiên
+  // Mực Nghiên & Mực Một Nắng
   chammuc: 'Chấm ngòi bút lên trán một địch, gây sát thương {suc}. Đồng thời hút {cuop} nộ của địch về cho mình (địch có ít hơn thì lấy hết).',
   xinchu: 'Phóng một chữ lớn vào mặt một địch, gây sát thương {suc}. Cú viết hút ngay {cuop} nộ từ địch sang cho Mực (không đủ thì lấy sạch phần còn lại).',
   vaymuc: 'Vẩy mười tua mực bắn lên cả ba địch, toàn phe địch chịu {suc}. Mực bắn có {gay.cay} khả năng làm địch Cay mắt {luot.cay}, đánh ra yếu đi {fx.cay}.',
   muabut: 'Múa bút đặc mực đánh dồn lên một địch, gây sát thương {suc}. Nếu mục tiêu còn dưới nửa máu, sát thương được cộng thêm {ket}.',
+  quatnan: 'Mực Một Nắng phẩy chiếc quạt nan thổi luồng gió biển vào một địch gây {suc}. Nhịp quạt mát tay giúp bản thân nhận thêm {noM} nộ.',
+  loakinh: 'Đôi kính râm phản chiếu ánh mặt trời loá thẳng vào một địch gây {suc} và tăng cho bản thân {noM} nộ. Ánh nắng chói có {gay.cay} khả năng khiến địch Cay mắt {luot.cay}, giảm {fx.cay} sát thương đánh ra.',
+  gioman: 'Rung giàn phơi rồi phất quạt nan tung làn gió muối biển quét khắp cả ba đối phương, gây {suc}. Cơn sóng mặn có {gay.uot} khả năng làm địch Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
   nuongmuc: 'Toả khói nướng thơm lừng sang cả ba đối phương, từng mục tiêu chịu sát thương {suc}. Tung chiêu xong, Mực vẫn giữ lại cho bản thân {noM} nộ.',
   // Giếng Làng
   thagau: 'Thả chiếc gàu rơi trúng đầu một địch, gây sát thương {suc}. Nước bắn có {gay.uot} khả năng làm địch Ướt {luot.uot}, trúng đòn hệ Điện đau thêm {fx.uot}.',

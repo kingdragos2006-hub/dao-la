@@ -4,7 +4,7 @@ const fs=require('fs'),vm=require('vm'),path=require('path');const S0=path.join(
 const F=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio'];vm.runInContext(F.map(f=>fs.readFileSync(S0+f+'.js','utf8')).join('\n')+';this.X={VAN,VAN_NET,FXS,vanKN,vanNet,KN,NET,FX,EL,SPECIES,SP_IDS,HE_IDS,HE_CO}',ctx);const X=ctx.X;
 const he=X.HE_IDS.includes(process.argv[2])?process.argv[2]:null,inra=process.argv.includes('in');let loi=0,n=0;const sai=(k,s)=>{loi++;console.log('  '+k+': '+s)};
 const chu={k:{},net:{}};const tu=s=>s.toLowerCase().replace(/\{[^}]*\}/g,'§').replace(/[.,!?“”"():;]/g,' ').split(/\s+/).filter(Boolean);
-for(const id of X.SP_IDS){const sp=X.SPECIES[id];if(he&&sp.el!==he)continue;const ks=[...sp.bo,sp.ult];if(sp.ult2)ks.push(sp.ult2);if(inra)console.log('\n=== '+sp.ten.join(' / '));
+for(const id of X.SP_IDS){const sp=X.SPECIES[id];if(he&&sp.el!==he)continue;const ks=[...sp.bo,...(sp.bo2||[]),sp.ult];if(sp.ult2)ks.push(sp.ult2);if(inra)console.log('\n=== '+sp.ten.join(' / '));
  for(const k of ks){n++;const d=X.KN[k],v=X.VAN[k];if(!v){sai(k,'chưa có lời kể ('+d.ten+')');continue}chu.k[k]=v;
   const T=new Set([...v.matchAll(/\{([^}]*)\}/g)].map(m=>m[1])),can=[];if(d.suc)can.push('suc');if(d.lan||/^r\d/.test(d.to))can.push('lan');
   for(const f of ['chi','ket','xuyen','hoi','khien','hut','hoiM','hoiY','no','noM','cuop'])if(d[f])can.push(f);if(d.neu)can.push('neu');for(const [f,p] of d.gay||[]){if(p<100)can.push('gay.'+f);can.push('luot.'+f)}for(const [f] of [...d.cho||[],...d.tu||[]])can.push('luot.'+f);

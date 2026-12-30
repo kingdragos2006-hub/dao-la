@@ -113,7 +113,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     }
     return { tong: ks.length, thieu: thieu.length, acts: acts.size, poses: poses.size };
   })()`);
-  T('đủ 174 kỹ năng có phân loại động tác riêng', ktChieu.tong === 174 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
+  T('đủ 177 kỹ năng có phân loại động tác riêng', ktChieu.tong === 177 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
   T('các kỹ năng khác nhau sinh ra chuyển động xương 3D & 2D khác biệt rõ rệt', ktChieu.poses >= 10, JSON.stringify(ktChieu));
 
   // chạm thú để thả chiêu ngẫu nhiên & xem trước nhánh tiến hoá 2

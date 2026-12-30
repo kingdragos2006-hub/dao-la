@@ -5,6 +5,7 @@ if (typeof KIT !== 'undefined') {
     if (k.kn) for (const m in k.kn) KN[m] = Object.assign({}, k.kn[m]);
     const s = SPECIES[id];
     if (KN[s.bo[0]]) KN[s.bo[0]].n = 1;
+    if (s.bo2 && KN[s.bo2[0]]) KN[s.bo2[0]].n = 1;
     for (const u of [s.ult, s.ult2]) if (u && KN[u]) KN[u].ult = 1;
     if (k.ke) for (const m in k.ke) VAN[m] = k.ke[m];
     if (k.bidong) { NET[id] = Object.assign({ ap: (NET[id] && NET[id].ap) || 'con' }, k.bidong); VAN_NET[id] = k.bidong.mo; }

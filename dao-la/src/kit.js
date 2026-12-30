@@ -318,13 +318,16 @@ KIT.thung = {
 
 KIT.muc = {
   kieu: 4,
-  y: 'Chấm mực cướp nộ của địch rồi tiêu chính nộ đó vẽ chiêu liên tục không cần chờ lượt.',
+  y: 'Mực Nghiên và Ông Đồ cướp nộ rồi tiêu nộ phóng chiêu liên tục; Mực Một Nắng phẩy quạt đón nắng nạp nộ nhanh để nướng cả sân.',
   kn: {
     chammuc: { ten: 'Chấm Mực', k: 'p', suc: 145, to: 'e', cuop: 10 },
     xinchu: { ten: 'Xin Chữ', k: 'p', suc: 205, to: 'e', ket: 25, gia: { no: 25 } },
     vaymuc: { ten: 'Vẩy Mực', k: 'p', suc: 135, to: 'E', gay: [['cay', 60, 2]], gia: { no: 35 } },
     muabut: { ten: 'Múa Bút', k: 'p', suc: 465, to: 'e', ket: 35, ult: 1 },
-    nuongmuc: { ten: 'Nướng Thơm Lừng', k: 'p', suc: 345, to: 'E', noM: 20, ult: 1 }
+    quatnan: { ten: 'Phẩy Quạt Nan', k: 'p', suc: 135, to: 'e', noM: 8 },
+    loakinh: { ten: 'Loá Kính Phơi Nắng', k: 'p', suc: 185, to: 'e', gay: [['cay', 75, 2]], noM: 10, cd: 2 },
+    gioman: { ten: 'Gió Mặn Phơi Giàn', k: 'p', suc: 135, to: 'E', gay: [['uot', 80, 2]], cd: 3 },
+    nuongmuc: { ten: 'Nướng Thơm Lừng', k: 'p', suc: 225, to: 'E', noM: 20, ult: 1 }
   },
   bidong: null,
   bidong2: null,
@@ -333,6 +336,9 @@ KIT.muc = {
     xinchu: 'Mực tốn 25 nộ vung nét chữ lên một địch, gây {suc}. Nếu mục tiêu còn dưới nửa máu, gây thêm 25% sát thương.',
     vaymuc: 'Mực tốn 35 nộ vẩy nghiên mực lên mọi địch, gây {suc} và có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra).',
     muabut: 'Ngòi bút lông múa tít phóng nét mực vào một địch gây {suc}. Nếu mục tiêu còn dưới nửa máu, gây thêm 35% sát thương.',
+    quatnan: 'Mực Một Nắng phẩy chiếc quạt nan thổi luồng gió biển vào một địch gây {suc}. Nhịp quạt mát tay giúp bản thân nhận thêm {noM} nộ.',
+    loakinh: 'Đôi kính râm phản chiếu ánh mặt trời loá thẳng vào một địch gây {suc} và tăng cho bản thân {noM} nộ. Ánh nắng chói có {gay.cay} khả năng khiến địch Cay mắt {luot.cay}, giảm {fx.cay} sát thương đánh ra.',
+    gioman: 'Rung giàn phơi rồi phất quạt nan tung làn gió muối biển quét khắp cả ba đối phương, gây {suc}. Cơn sóng mặn có {gay.uot} khả năng làm địch Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
     nuongmuc: 'Mực toả khói nướng thiêu đốt mọi địch gây {suc}, đồng thời tự nhận {noM} nộ.'
   }
 };
