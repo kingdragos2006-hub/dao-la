@@ -98,7 +98,7 @@ function apInfo(o, dich) {
 
 // Hiệu ứng
 const FX = {
-  bong:  { ten: 'Bỏng',     xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Bỏng mất 6% máu tối đa cuối mỗi lượt của mình' },
+  bong:  { ten: 'Bỏng',     xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Bỏng mất 6% máu tối đa cuối mỗi lượt của mình (xuyên qua khiên)' },
   uot:   { ten: 'Ướt',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Ướt được dập tắt ngay Bỏng và nhận thêm 30% sát thương từ đòn hệ Điện' },
   te:    { ten: 'Tê',       xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Tê mất lượt kế tiếp; sau đó miễn Tê và Ngủ gật trong 2 lượt' },
   ngu:   { ten: 'Ngủ gật',  xau: 1, ap: 'con', mo: 'Mục tiêu đang Ngủ gật mất lượt cho đến khi tự tỉnh, nhưng bị đánh trúng là tỉnh ngay' },
@@ -112,7 +112,7 @@ const FX = {
   ne:    { ten: 'Né',       ap: 'con', mo: 'Mục tiêu đang có Né tránh hoàn toàn 1 nhát đánh kế tiếp nhắm vào bản thân' },
   hoi:   { ten: 'Hồi',      ap: 'con', mo: 'Mục tiêu đang có Hồi tự hồi 8% máu tối đa cuối mỗi lượt của mình' },
   gai:   { ten: 'Dội đòn',  ap: 'con', mo: 'Mục tiêu đang Dội đòn phản lại 30% sát thương cho đối phương vừa đánh trúng bản thân' },
-  doc:   { ten: 'Độc',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp, tối đa 3 lớp' },
+  doc:   { ten: 'Độc',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp, tối đa 3 lớp (xuyên qua khiên)' },
 };
 const tenThu = (id, evo) => SPECIES[id].ten[+evo || 0];
 

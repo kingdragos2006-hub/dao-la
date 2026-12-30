@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-20-so-tay-phep-tinh-ro-rang',
+    ngay: '30/12/2026',
+    ten: 'v2.5.20 — Sổ Tay Phép Tính Rõ Ràng',
+    ic: 'so',
+    muc: [
+      'Thêm mục Công thức ngay trong Cách chơi, giải thích đủ phép tính sát thương, Giáp/Kháng, chí mạng, khiên, tốc độ và nộ.',
+      'Nói rõ các quy tắc dễ nhầm: trần khiên 50% máu, Bỏng và Độc xuyên khiên, chống khống chế liên tiếp, và Đảo Đêm giảm nửa duyên.',
+      'Bổ sung chi tiết vào lời giải thích biểu tượng khắp game và mở nhanh bảng Công thức ngay từ tờ 1000 điểm ở mục Thú.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-19-song-but-muc-tau-quat-nang',
     ngay: '30/12/2026',
     ten: 'v2.5.19 — Song Bút Mực Tàu Quạt Nắng',

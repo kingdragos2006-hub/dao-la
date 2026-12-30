@@ -12,14 +12,15 @@ const gach = h => so(h[0]) + (h.length > 1 ? '–' + so(h[h.length - 1]) : ''); 
 // Điểm gốc: con nào, dạng nào cũng DIEM_ST điểm, máu tính 5 ăn 1. Tờ này bày điểm của từng dạng ra cho thấy chỉ khác cách chia
 const DIEM_CHIA = [['mau', 0, '#f4b5a8'], ['cong', 1, '#f1cf8c'], ['phep', 2, '#d3c3ee'], ['giap', 3, '#c5d5da'], ['khang', 4, '#b9caee'], ['toc', 5, '#b0dfd4']];
 function diemSheet(id, ds, co) {
-  const sp = SPECIES[id], z = chuMin(14.5), hd = 54, noi = 'Cùng cấp và cùng bậc tiến hoá thì thú nào cũng ngang sức, chỉ khác cách chia điểm chỉ số và lối đánh.';
-  openModal(sheet(500, w => 58 + ds.length * hd + 6 + 40 + lines(noi, w - 40, z).length * z * 1.38 + 16, '', (x, y, w) => {
+  const sp = SPECIES[id], z = chuMin(13.8), hd = 54, noi = 'Máu, Công, Phép, Giáp, Kháng nhân (16 + cấp)/26 và +20% khi tiến hoá; Tốc nhân (0,8 + 0,02×cấp) và +10% khi tiến hoá. Chí mạng cơ bản là 8%. Đồ và duyên nhân theo %, Sưu tập cộng thẳng sau cùng.';
+  openModal(sheet(520, w => 58 + ds.length * hd + 6 + 40 + lines(noi, w - 40, z).length * z * 1.38 + 52, '', (x, y, w, h) => {
     bh('{can}' + DIEM_ST, x + 18, y + 28, 25, RED, { f: 'd', cau: 'Thú nào, dạng nào cũng đúng ' + DIEM_ST + ' điểm chỉ số' }); bh('{mau}5 = {can}1', x + w - 62, y + 28, 16, '#5d4a48', { al: 'right', cau: 'Máu tính 5 ăn 1' });
     let q = y + 56; const X = x + 20, X1 = X + 50, bw = w - 40 - 50; for (const n of ds) {
       const st = n === 2 && sp.st2 ? sp.st2 : sp.st, d = DIEM_CHIA.map(c => c[1] ? st[c[1]] : st[0] / 5), t = d.reduce((a, v) => a + v, 0); mat(id, n, X, q, 42, { lw: 2.4 }); goi(X, q, 42, 42, tenThu(id, n), 'Điểm gốc chia ra như bên cạnh'); let A = X1;
       G.save(); G.beginPath(); G.roundRect(X1, q, bw, 42, 11); G.clip(); DIEM_CHIA.forEach((c, i) => { const k = bw * d[i] / t; G.fillStyle = c[2]; G.fillRect(A, q, k + 1, 42); if (i) { G.fillStyle = INK; G.fillRect(A - 1, q, 2, 42); } A += k; }); G.restore(); rr(X1, q, bw, 42, 11, null, INK, 3); A = X1;
       DIEM_CHIA.forEach((c, i) => { const k = bw * d[i] / t, v = so(r2(d[i])), tv = tw_(v, 14.5), i1 = Math.min(20, k - tv - 7), a0 = A + (k - Math.max(0, i1) - 2 - tv) / 2; if (i1 > 8) ico(G, hinhBT(c[0]), a0, q + 21 - i1 / 2, i1); tx(v, a0 + Math.max(0, i1) + 2, q + 21, 14.5, INK); goi(A, q - 3, k, 48, tenBT(c[0]) + ' ' + v + ' điểm', BTG[c[0]][2], hinhBT(c[0])); A += k; }); q += hd; }
-    bh('{can} × {cap}{lon}' + (co ? '  +  {do_}  +  {duyen}  +  {suu}' : ''), x + w / 2, q + 20, 19, INK, { al: 'center', cau: 'Chỉ số ở trang này tính từ điểm gốc nhân theo cấp và tiến hoá' + (co ? ', rồi cộng thêm đồ, duyên và sưu tập' : '') }); q += 46; para(noi, X, q, w - 40, z, '#4b3a3c');
+    bh('{can} × {cap}{lon}' + (co ? '  +  {do_}  +  {duyen}  +  {suu}' : ''), x + w / 2, q + 20, 18.5, INK, { al: 'center', cau: 'Chỉ số ở trang này tính từ điểm gốc nhân theo cấp và tiến hoá' + (co ? ', rồi cộng % từ đồ/duyên và cộng thẳng Sưu tập' : '') }); q += 44; para(noi, X, q, w - 40, z, '#4b3a3c', { lh: z * 1.38 });
+    btn('xemct', x + w / 2 - 96, y + h - 44, 192, 34, 'Xem bảng công thức', () => { closeModal(); help(2); }, { k: 'so', size: 13.5, is: 18, chu: 1, c: '#2b6a78' });
   }));
 }
 // tổng điểm gốc, có dấu hỏi tròn ở cuối: chạm được để đọc thêm. cx: giữa dòng
