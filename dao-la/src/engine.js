@@ -41,9 +41,9 @@ const clamp = (v, a, b) => v < a ? a : v > b ? b : v;
 
 function gearSum(gears, them) {
   const s = { cong: 0, mau: 0, thu: 0, toc: 0, chi: 0, set: {} };
-  if (them) for (const k in them) if (k in s) s[k] += them[k];
+  if (them) for (const k in them) if (k in s) s[k] = r2(s[k] + them[k]);
   for (const g of gears) if (g) {
-    for (const [k, v] of gearLines(g)) s[k] += v;
+    for (const [k, v] of gearLines(g)) s[k] = r2(s[k] + v);
     s.set[g.bo] = (s.set[g.bo] || 0) + 1;
   }
   if (s.set.gom >= 2) s.mau += 4;
@@ -65,7 +65,7 @@ function statsOf(id, lv, evo, gears = [], them, suu = null) {
   const r = (v, p) => Math.round(v * m * (1 + p / 100));
   return { hp: r(b[0], g.mau) + (f && f.mau || 0), atk: r(b[1], g.cong) + (f && f.cong || 0), mag: r(b[2], g.cong) + (f && f.cong || 0),
     def: r(b[3], g.thu) + (f && f.thu || 0), res: r(b[4], g.thu) + (f && f.thu || 0),
-    spd: Math.round(b[5] * (0.8 + lv * 0.02) * (lon ? 1.1 : 1) * (1 + g.toc / 100)) + (f && f.toc || 0), crit: 8 + g.chi, set: g.set };
+    spd: Math.round(b[5] * (0.8 + lv * 0.02) * (lon ? 1.1 : 1) * (1 + g.toc / 100)) + (f && f.toc || 0), crit: r2(8 + g.chi), set: g.set };
 }
 // phần cộng của một con. ks: khoá bị động của cả đội (bị động giúp cả đội), nen: phần riêng của con đó từ duyên
 const THEM0 = () => ({ mau: 0, thu: 0, toc: 0, cong: 0, chi: 0, khien: 0, nang: 0, hoi: 0, giam: 0 });
@@ -85,7 +85,7 @@ const CRIT = 1.5;
 const NHIP = 6, HOT = 40, HOT_BUOC = 4, HANG_DAI = 14;
 const nangGat = n => n >= HOT ? r2(1 + 0.2 * (Math.floor((n - HOT) / HOT_BUOC) + 1)) : 1;
 const r2 = v => Math.round(v * 100) / 100;
-const so = v => String(v).replace('.', ',');
+const so = v => String(typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 1e6) / 1e6 : v).replace('.', ',');
 const xau = v => Object.keys(v.fx).some(k => FX[k].xau);
 const gocMau = v => v.max / (v.boss || 1); // phần trăm máu của trùm tính theo máu gốc
 const ptMau = (v, pc) => Math.max(1, Math.round(gocMau(v) * pc / 100));
@@ -438,7 +438,7 @@ class Battle {
   }
   goc(u, d) { return Math.round((d.k === 'c' ? u.atk : u.mag) * d.suc / 100); }
   calc(u, v, k) { const d = this.effD(u, k, v); return d && d.suc ? this.nhan(u, v, d).reduce((a, f) => a * f[1], this.goc(u, d)) : 0; } // sát thương trung bình, chưa chí mạng, chưa trừ khiên
-  critOf(u, d) { return u.crit + (d.chi || 0) + (u.nk.chi ? u.nk.chi(this, u) : 0); }
+  critOf(u, d) { return r2(u.crit + (d.chi || 0) + (u.nk.chi ? u.nk.chi(this, u) : 0)); }
 
   // trừ máu: khiên đỡ trước, Bắp Chuối gượng dậy một lần. Trả về phần máu mất thật
   lose(v, d) {

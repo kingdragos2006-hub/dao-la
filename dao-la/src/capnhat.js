@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-14-tron-so-chi-mang-gon-gang',
+    ngay: '30/12/2026',
+    ten: 'v2.5.14 — Tròn Số Chí Mạng Gọn Gàng',
+    ic: 'sao',
+    muc: [
+      'Sửa lỗi tỉ lệ chí mạng và chỉ số trang bị hiện số lẻ dài kiểu 2,9000000000000004% do sai số cộng số thực.',
+      'Làm tròn chuẩn khi cộng chỉ số trong bộ đồ, màn thông tin thú và trong trận đấu.',
+      'Giữ nguyên độ chính xác của hệ số tính sát thương và ghi chép trong nhật ký trận.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-13-rang-vien-vang-giu-net-xua',
     ngay: '30/12/2026',
     ten: 'v2.5.13 — Rạng Viền Vàng Giữ Nét Xưa',
