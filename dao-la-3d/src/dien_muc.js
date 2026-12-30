@@ -17,7 +17,7 @@
     if (CACHE) return CACHE;
     const M_DC = matDat({ vai: .75, luc: .48 });
 
-    // 1. Tạo tranh thư pháp 256×256 sắc nét cho 3 hình thái ("MỰC", "PHÚC", "NẮNG")
+    // 1. Tạo tranh thư pháp 256×256 nét ngoằn ngoèo nghệ thuật cho 3 hình thái (không viết chữ cụ thể)
     const veChuTex = kieu => {
       const cv = mkCanvas(256, 256), g = cv.getContext('2d');
       g.clearRect(0, 0, 256, 256);
@@ -33,31 +33,55 @@
       g.lineWidth = 7; g.strokeRect(30, 24, 196, 208);
       g.strokeStyle = kieu === 1 ? '#fff4b8' : kieu === 2 ? '#ff8e26' : '#2498eb';
       g.lineWidth = 2.5; g.strokeRect(40, 34, 176, 188);
-      // chấm mực / tia nắng góc giấy
+      // chấm mực nhỏ tự nhiên trên nền giấy
       g.fillStyle = kieu === 1 ? 'rgba(255,220,100,.24)' : kieu === 2 ? 'rgba(255,146,36,.24)' : 'rgba(36,138,224,.22)';
       for (let i = 0; i < 6; i++) {
         const a = i * 1.05, r = 68 + (i % 2) * 18;
-        g.beginPath(); g.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 8 + (i % 3) * 4, 0, Math.PI * 2); g.fill();
+        g.beginPath(); g.arc(128 + Math.cos(a) * r, 128 + Math.sin(a) * r, 6 + (i % 3) * 3.5, 0, Math.PI * 2); g.fill();
       }
-      // chữ thư pháp lớn đậm nét + bóng ánh nước
-      const txt = kieu === 1 ? 'PHÚC' : kieu === 2 ? 'NẮNG' : 'MỰC';
+      // vẽ những dòng mực ngoằn ngoèo uốn lượn tự nhiên (thư pháp thảo nghịch ngợm đúng chất Mực!)
+      const veNgoan = (pts, col, halo, lw) => {
+        const chay = (c, w) => {
+          g.strokeStyle = c; g.lineWidth = w; g.lineCap = 'round'; g.lineJoin = 'round';
+          g.beginPath(); g.moveTo(pts[0][0], pts[0][1]);
+          for (let i = 1; i < pts.length - 1; i++) {
+            const mx = (pts[i][0] + pts[i + 1][0]) * .5, my = (pts[i][1] + pts[i + 1][1]) * .5;
+            g.quadraticCurveTo(pts[i][0], pts[i][1], mx, my);
+          }
+          const last = pts[pts.length - 1]; g.lineTo(last[0], last[1]); g.stroke();
+        };
+        if (halo) chay(halo, lw + 7);
+        chay(col, lw);
+      };
       g.save();
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = '900 66px "Dela Gothic One", "Be Vietnam Pro", serif';
-      // hào quang nét bút
-      g.strokeStyle = kieu === 1 ? '#360a0a' : kieu === 2 ? '#ffffff' : '#32b6ff';
-      g.lineWidth = 13; g.lineJoin = 'round';
-      g.strokeText(txt, 128, 130);
-      g.fillStyle = kieu === 1 ? '#ffe474' : kieu === 2 ? '#124e8a' : '#0f1c30';
-      g.fillText(txt, 128, 130);
-      // nét gạch thư pháp vẩy dưới chân chữ
-      g.strokeStyle = kieu === 1 ? '#ffd85c' : kieu === 2 ? '#ff7b1c' : '#1b76d2';
-      g.lineWidth = 9; g.lineCap = 'round';
-      g.beginPath(); g.moveTo(58, 178); g.quadraticCurveTo(132, 162, 198, 182); g.stroke();
-      // dấu ấn triện đỏ nhỏ góc dưới phải
+      const colMain = kieu === 1 ? '#ffe474' : kieu === 2 ? '#124e8a' : '#0f1c30';
+      const colHalo = kieu === 1 ? '#3d0808' : kieu === 2 ? '#ffffff' : '#32b6ff';
+      const colSub  = kieu === 1 ? '#fff4b8' : kieu === 2 ? '#ff7b1c' : '#1b76d2';
+      if (kieu === 0) {
+        // Mực Nghiên: 3 dòng ngoằn ngoèo tinh nghịch + vòng xoắn bút + vệt vẩy mực
+        veNgoan([[74, 58], [116, 68], [68, 92], [134, 102], [78, 128], [142, 138], [86, 166], [126, 186]], colMain, colHalo, 11);
+        veNgoan([[156, 64], [186, 84], [148, 110], [188, 130], [150, 158], [176, 178]], colMain, colHalo, 9);
+        veNgoan([[58, 196], [108, 184], [154, 202], [192, 188]], colSub, null, 7.5);
+        g.fillStyle = colMain;
+        for (const [bx, by, br] of [[66, 72, 5.5], [144, 78, 4.5], [182, 152, 6], [88, 188, 4.5]]) {
+          g.beginPath(); g.arc(bx, by, br, 0, Math.PI * 2); g.fill();
+        }
+      } else if (kieu === 1) {
+        // Mực Ông Đồ: 3 cột nét thảo ngoằn ngoèo uốn rồng bay phượng múa vàng rực trên giấy điều đỏ
+        veNgoan([[168, 56], [192, 72], [156, 94], [190, 114], [160, 138], [186, 160], [162, 184]], colMain, colHalo, 10.5);
+        veNgoan([[118, 54], [144, 76], [104, 98], [146, 122], [108, 148], [142, 172], [114, 198]], colMain, colHalo, 12);
+        veNgoan([[74, 62], [96, 84], [62, 108], [94, 134], [64, 160], [88, 186]], colSub, colHalo, 9.5);
+      } else {
+        // Mực Một Nắng: những dòng ngoằn ngoèo lượn sóng biển & tia nắng uốn mềm
+        veNgoan([[62, 76], [96, 56], [130, 86], [166, 60], [196, 82]], colMain, colHalo, 10.5);
+        veNgoan([[58, 124], [94, 104], [128, 138], [164, 108], [198, 132]], colMain, colHalo, 11.5);
+        veNgoan([[66, 172], [104, 152], [138, 184], [176, 158], [196, 174]], colSub, colHalo, 9.5);
+      }
+      // dấu ấn triện đỏ nhỏ góc dưới phải (nét hình học, không viết chữ)
       g.fillStyle = '#d9281e';
-      g.fillRect(172, 186, 30, 30);
-      g.strokeStyle = '#ffe9a8'; g.lineWidth = 2.2; g.strokeRect(176, 190, 22, 22);
+      g.fillRect(174, 188, 28, 28);
+      g.strokeStyle = '#ffe9a8'; g.lineWidth = 2.2; g.strokeRect(178, 192, 20, 20);
+      g.beginPath(); g.moveTo(182, 198); g.lineTo(194, 198); g.moveTo(188, 195); g.lineTo(188, 208); g.moveTo(183, 205); g.lineTo(193, 205); g.stroke();
       g.restore();
       const tex = new THREE.CanvasTexture(cv);
       tex.colorSpace = THREE.SRGBColorSpace;
@@ -104,11 +128,14 @@
       g.fillRect(42, 42, 172, 172);
       g.strokeStyle = '#ffe178'; g.lineWidth = 10; g.strokeRect(50, 50, 156, 156);
       g.strokeStyle = '#fff6cf'; g.lineWidth = 3; g.strokeRect(64, 64, 128, 128);
-      // nét triện cách điệu rực vàng
-      g.fillStyle = '#fff1b0';
-      g.textAlign = 'center'; g.textBaseline = 'middle';
-      g.font = '900 74px "Dela Gothic One", serif';
-      g.fillText('ẤN', 128, 132);
+      // hoa văn triện khắc gỗ cách điệu rực vàng (không dùng phông chữ)
+      g.strokeStyle = '#fff1b0'; g.lineWidth = 11; g.lineCap = 'square'; g.lineJoin = 'miter';
+      g.beginPath();
+      g.moveTo(84, 88); g.lineTo(172, 88); g.lineTo(172, 122); g.lineTo(112, 122);
+      g.lineTo(112, 144); g.lineTo(172, 144); g.lineTo(172, 170); g.lineTo(84, 170);
+      g.lineTo(84, 114); g.lineTo(142, 114);
+      g.moveTo(128, 88); g.lineTo(128, 170);
+      g.stroke();
       const tex = new THREE.CanvasTexture(cv);
       tex.colorSpace = THREE.SRGBColorSpace;
       return tex;

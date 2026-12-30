@@ -269,8 +269,13 @@ const Xem3D = window.Xem3D = {
       await N.vao(b.units, { em: 1 });
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
       traTT(sau); // khôi phục số liệu cuối để mot('fx') và finally đồng bộ chuẩn sau khi diễn
-      nudge(2600);
-      await N.dien(evs);
+      TS = typeof tocNay === 'function' ? tocNay()[0] : (S && S.opt && S.opt.spd || 1);
+      nudge(Math.round(2800 / Math.max(.25, TS)));
+      try {
+        await N.dien(evs);
+      } finally {
+        if (this.S === s && s.doi === doi) TS = 1;
+      }
       if (this.S !== s || s.doi !== doi || !N.xemThu) return;
       s.dang = dangMoi;
       caster.dang = dangMoi;
@@ -300,7 +305,10 @@ const Xem3D = window.Xem3D = {
       N.che(Math.round(topH * U), Math.round(botH * U));
       N.cv.style.display = 'none';
       const dung = Thu3D.cheKin(x0, 0, L, H);
-      if (!dung) N.buoc(Math.min(dt, 50));
+      if (!dung) {
+        if (N.dangDien > 0) TS = typeof tocNay === 'function' ? tocNay()[0] : 1;
+        N.buoc(Math.min(dt, 50));
+      }
       N.ve();
       G.drawImage(N.cv, x0, 0, L, H);
       if (!dung && N.ban) nudge(140);
@@ -311,7 +319,7 @@ const Xem3D = window.Xem3D = {
   tha(chu) {
     const s = this.S; if (!s || chu && s.chu !== chu) return;
     if (s.tVe) { clearTimeout(s.tVe); s.tVe = 0; }
-    this.S = null; s.doi++;
+    this.S = null; s.doi++; TS = 1;
     const M = this.M(), N = M && M.SAN;
     if (N && N.mo_ && N.xemThu && !(M.H3 && M.H3.chuan) && !(scr instanceof M.Fight3)) {
       M.dongSan ? M.dongSan() : N.cat();

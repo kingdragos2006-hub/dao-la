@@ -3,8 +3,8 @@
    NOI: dựng trận, ghi sổ, chia thưởng, nạp và canh màn 3D. LOI: chữ và phép tính mà màn đánh nào cũng cần. Cả hai không vẽ gì và không biết class Fight vẽ ra sao,
    nên bản 2D (class Fight) và bản 3D dùng chung, không bản nào tự tính. Cách gắn bản 3D: xem GHEP3D.md */
 const TOC_CAU = 'Tốc cao thì lượt tới nhanh, nên xuất hiện nhiều lần hơn.';
-// tốc độ diễn: Chậm để nhìn kỹ chiêu, Vừa, Nhanh
-const TOC_DO = [[.6, 'Chậm', 'f_cham'], [1, 'Vừa', 'vua'], [1.9, 'Nhanh', 'nhanh']], tocNay = () => TOC_DO.find(t => t[0] === S.opt.spd) || TOC_DO[1], tocKe = () => { S.opt.spd = TOC_DO[(TOC_DO.indexOf(tocNay()) + 1) % 3][0]; commit(); };
+// tốc độ diễn: Chậm (0.35× để soi rõ từng động tác), Vừa (1×), Nhanh (1.9×)
+const TOC_DO = [[.35, 'Chậm', 'f_cham'], [1, 'Vừa', 'vua'], [1.9, 'Nhanh', 'nhanh']], tocNay = () => TOC_DO.find(t => t[0] === S.opt.spd) || (S.opt.spd > 0 && S.opt.spd < 1 ? TOC_DO[0] : TOC_DO[1]), tocKe = () => { S.opt.spd = TOC_DO[(TOC_DO.indexOf(tocNay()) + 1) % 3][0]; commit(); };
 const NOI = {
   // dựng một trận. at: số ải, { canh }, { dem }, { do }. Trả về phiếu trận T, mọi thứ màn đánh cần đều ở trong đó
   tao(at) {
@@ -32,7 +32,7 @@ const NOI = {
   // trận hỏng, không có kết quả: trả lại quà đã dùng
   tra(T) { if (!T.quaDung.length) return; for (const k of T.quaDung) themQua(S, k); T.quaDung = []; commit(); },
   // hai nút trên thanh: đánh nhanh, tự đánh. Nhớ vào bản lưu nên trận sau vẫn vậy
-  tocDo() { tocKe(); TS = S.opt.spd; },
+  tocDo() { tocKe(); TS = tocNay()[0]; },
   tuDanh(on) { S.opt.auto = on ? 1 : 0; commit(); },
   hoiBo(T, f) { ask('Bỏ trận này?', T.b.an_ ? 'Không có thưởng, mấy món quà đã dùng cũng không lấy lại được.' : 'Không mất gì, chỉ là không có thưởng.', 'Bỏ trận', f); },
 

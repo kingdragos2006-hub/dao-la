@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-17-net-muc-ngoan-ngoeo-soi-cham',
+    ngay: '30/12/2026',
+    ten: 'v2.5.17 — Nét Mực Ngoằn Ngoèo Soi Chậm',
+    ic: 'f_cham',
+    muc: [
+      'Chiêu Xin Chữ của Mực Nghiên đổi sang cuộn nét mực ngoằn ngoèo đúng chất thú, bỏ chữ viết trên giấy.',
+      'Thêm nút chỉnh tốc độ ngay trong màn xem trước thú để dễ ngắm từng động tác và hiệu ứng chiêu thức.',
+      'Hạ mức tốc độ Chậm xuống 0.35 lần trong cả trận đấu và xem trước để quan sát thật rõ từng chiêu.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-16-khai-but-vay-muc-rang-chu',
     ngay: '30/12/2026',
     ten: 'v2.5.16 — Khai Bút Vẩy Mực Rạng Chữ',

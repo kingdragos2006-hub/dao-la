@@ -902,6 +902,23 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
   return c;
 }
 
+// nút chỉnh tốc độ ngay trên sân khấu xem trước (Chậm 0.35× · Vừa 1× · Nhanh 1.9×)
+function nutTocXem(xRight, yBot, scr0) {
+  if (typeof tocNay !== 'function') return;
+  const t = tocNay(), on = t[0] !== 1;
+  const lbl = t[1] + ' ' + (t[0] === 1 ? '1×' : t[0] + '×');
+  const z = chuMin(12.2), w = Math.max(88, Math.ceil(tw_(lbl, z, 'x') + 36)), h = 30;
+  const x = xRight - w, y = yBot - h, d = isP('xemt') ? 1.5 : 0;
+  const bg = t[0] < 1 ? '#256c8a' : t[0] > 1 ? '#b85b18' : 'rgba(20,48,58,.88)';
+  rr(x, y + d, w, h, 11, bg, on ? GOLD : 'rgba(248,236,210,.55)', on ? 2.4 : 1.8);
+  ico(G, hinhBT(t[2]), x + 7, y + (h - 18) / 2 + d, 18);
+  tx(lbl, x + 28, y + h / 2 + d, z, on ? '#fffdf0' : '#f2e6cc', { max: w - 34 });
+  zone('xemt', x - 3, y - 4, w + 6, h + 8, () => {
+    tocKe();
+    if ((scr0 && scr0.song3 && typeof Xem3D !== 'undefined' && Xem3D.dangDien()) || (scr0 && scr0.chieu)) TS = tocNay()[0];
+  }, { snd: 'lat', ten: 'Tốc độ xem chiêu: ' + lbl, cau: 'Chạm đổi Chậm (0.35×), Vừa (1×) hoặc Nhanh (1.9×) để nhìn rõ động tác và hiệu ứng', ic: hinhBT(t[2]) });
+}
+
 class Detail {
   // xem: { f: dạng đang xem (0 lúc nhỏ, 1 và 2 là hai nhánh), lv: cấp tính thử, tab: 0 Kỹ năng | 1 Bồi dưỡng | 2 Trang bị, an: 1 ẩn bảng phải đưa thú ra giữa }
   constructor(id, ve, xem = {}) {
@@ -986,7 +1003,7 @@ class Detail {
           if (nh > .2) { const g0 = i * 1.15 + pfD.ph + tt * .14; sao4(cx0 + Math.cos(g0) * Math.min(stageW * .38, as * .62), cy + Math.sin(g0) * as * .42, 6 + nh * 5, i % 2 ? dc3 : dc1, nh * .88, tt + i); }
         }
       }
-      if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 4, stageW - 8, 46, day - 46);
+      if (this.chieu) this.chieu = veChieu(this.chieu, dt * (typeof tocNay === 'function' ? tocNay()[0] : 1), cx0, cy, as, 4, stageW - 8, 46, day - 46);
     }
     G.restore();
 
@@ -1047,6 +1064,7 @@ class Detail {
       }
     }
     if (!co) hinh('chua', 10, 48, 26);
+    nutTocXem(stageW - 8, dockY - 6, this);
     // nhãn vai trò chủ đạo (chạm hiện giải thích) + câu vai riêng ngay dưới
     {
       const vx = co ? 10 : 40, vt = vaiTroOf(id, f), maxV = Math.max(100, stageW - vx - 48);
@@ -1505,7 +1523,7 @@ class XemThu {
           if (nh > .2) { const g0 = i * 1.05 + pf.ph + tt * .14; sao4(cx0 + Math.cos(g0) * as * .64, cy + Math.sin(g0) * as * .42, 7 + nh * 6, i % 2 ? c3 : c1, nh * .9, tt + i); }
         }
       }
-      if (this.chieu) this.chieu = veChieu(this.chieu, dt, cx0, cy, as, 10, W - 20, stTop, stH);
+      if (this.chieu) this.chieu = veChieu(this.chieu, dt * (typeof tocNay === 'function' ? tocNay()[0] : 1), cx0, cy, as, 10, W - 20, stTop, stH);
     }
 
     // thanh trên: lùi, chuyển sang chi tiết, đổi dạng lúc nhỏ / 2 nhánh tiến hoá, Quê & Hệ (chạm Hệ mở Bảng khắc hệ)
@@ -1548,6 +1566,7 @@ class XemThu {
       });
     }
 
+    nutTocXem(W - 10, dockY - 6, this);
     panel(10, dockY, W - 20, dockH, { r: 14, fill: 'rgba(18,44,54,.92)', bd: GOLD });
     const kn = knOf(id, f), sz = Math.min(50, dockH - 12), kg = 6, randW = clamp(W * .16, 104, 138);
     const randX = W - 18 - randW, sk0X = randX - 10 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;

@@ -13,7 +13,7 @@ class Fight {
   // tạm chờ khi có bảng thông tin mở giữa trận: cảnh vẫn sống, lượt đánh không tự trôi
   async choBang() { while (modals.length && !this.dead) await wait(60); }
   async chay() {
-    TS = S.opt.spd; const b = this.b;
+    TS = tocNay()[0]; const b = this.b;
     await Promise.all(b.units.map((u, k) => wait(60 + (u.side ? u.i : 2 - u.i) * 90).then(() => tw(420, e => { this.v.get(u).dx = (1 - e) * (u.side ? 260 : -260); }, 'back'))));
     await (this.tran.dot === 2 ? this.banner('Đợt 2', '', 1200, 1) : this.banner(this.tran.ten, this.tran.mo, this.tran.moMs));
     if (this.dead) return; await this.baoBo(); if (this.dead) return;
