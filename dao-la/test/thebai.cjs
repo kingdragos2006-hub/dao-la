@@ -179,14 +179,19 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     })()`);
     T('đủ 6 biểu tượng vai trò riêng khác biểu tượng hệ', ktIco.du && ktIco.rieng, JSON.stringify(ktIco));
 
-    // Lọc vai trò ở mục Thú (bấm chọn -> lọc đúng, bấm lại -> bỏ lọc)
+    // Lọc vai trò trong bảng Lọc thú (mở nút mo_loc, bấm chọn -> lọc đúng, bấm lại -> bỏ lọc)
     X.go(new X.ThuScr()); await e.tick(700);
-    T('mục Thú có đủ 6 nút lọc vai trò (lv_*)', X.VT_IDS.every(k => !!e.zone('lv_' + k)));
+    T('mục Thú có nút Lọc thú (mo_loc) và nút Sắp xếp (xep_lc)', !!e.zone('mo_loc') && !!e.zone('xep_lc'));
+    await e.tap('mo_loc'); await e.tick(260);
+    T('bảng Lọc thú có đủ 6 nút lọc vai trò (lv_*)', X.VT_IDS.every(k => !!e.zone('lv_' + k)));
     await e.tap('lv_lachan'); await e.tick(120);
+    await e.tap('loc_ok'); await e.tick(200);
     const locThu = X.zones.filter(z => /^c/.test(z.id) && X.SP_IDS.includes(z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, ''))).map(z => z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, ''));
     const dungLC = X.SP_IDS.filter(id => X.vaiTroOf(id, X.S.own[id] ? X.S.own[id].evo : 0) === 'lachan');
     T('lọc vai trò Lá Chắn ở mục Thú ra đúng danh sách', locThu.sort().join() === dungLC.sort().join(), locThu.join() + ' vs ' + dungLC.join());
+    await e.tap('mo_loc'); await e.tick(260);
     await e.tap('lv_lachan'); await e.tick(120);
+    await e.tap('loc_ok'); await e.tick(200);
     const sauBo = X.zones.filter(z => /^c/.test(z.id) && X.SP_IDS.includes(z.id.replace(/^c(d(?=(gieng|phich|rom|voi|tivi|phoi)$))?/, '')));
     T('bấm lại nút vai trò đang lọc ở mục Thú thì bỏ lọc', sauBo.length === 36, 'hien=' + sauBo.length);
 

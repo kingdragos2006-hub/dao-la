@@ -186,8 +186,12 @@ const CHUAN = {
     }
     Y.go(new Y.ThuScr());
     await e.tick(500, 40);
+    await e.tap('mo_loc');
+    await e.tick(260, 40);
     const locHe = Y.zones.filter(z => /^le[a-z]+$/.test(z.id)).map(z => z.id.slice(2));
     T('bộ lọc mục Thú hiện đủ 12 hệ', locHe.length === 12 && locHe.every(k => heCo.includes(k)), locHe.join(','));
+    await e.tap('loc_ok');
+    await e.tick(180, 40);
     T('mục Thú có nút mở Bảng khắc hệ', !!e.zone('bhe'));
 
     let chu = '';

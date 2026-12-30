@@ -91,61 +91,64 @@ class ThuScr {
     const cao = D.map(d => Math.max(zm, (kieu ? 20 : 0) + (kieu > 1 ? lines(d.n.mo, wd, 12.8).length * 16.5 + 2 : 0) + dong(d, z, wd))), du = Math.max(0, cho - cao.reduce((a, b) => a + b, 0)) / 3; let q = q0 + Math.min(du, 14) / 2;
     D.forEach((d, i) => { const h = cao[i]; mat(d.id, d.evo, x0 + 10, kieu > 1 ? q + 1 : q + (h - zm) / 2, zm, { lw: 2 }); ico(G, vtBT(d.vt), x0 + 10 + zm - 13, (kieu > 1 ? q + 1 : q + (h - zm) / 2) + zm - 13, 16); let Y = q; if (kieu) { hinh('net', X - 2, Y, 18); tx(d.n.ten, X + 19, Y + 9, 14, RED, { max: wd - 20 }); Y += 20; } else Y += (h - dong(d, z, wd)) / 2; if (kieu > 1) { const l = lines(d.n.mo, wd, 12.8); l.forEach((s, j) => tx(s, X, Y + 8 + j * 16.5, 12.8, '#4b3a3c', { f: 'b' })); Y += l.length * 16.5 + 2; } G.save(); if (!d.co) G.globalAlpha *= .5; bhDoan(d.b, X, Y, wd, z, '#23563f', { lh: z * 1.4 }); G.restore(); q += h + Math.min(du, 14); });
   }
-  // hàng lọc: khi có trên 6 hệ thì tách hàng 1 riêng cho các hệ (đủ rộng >= 40px) và hàng 2 cho quê/đố/có-chưa/bỏ lọc; hàng cuối là 6 vai trò + sắp xếp lực
+  // thanh lọc gọn 1 hàng: nút Lọc thú (mở bảng đa chọn hệ/vai trò/quê/có-chưa/sắp xếp), chip xem nhanh khi đang lọc, nút Bỏ lọc và nút Sắp xếp theo lực chiến
   loc(x, y, w) {
-    const L = ThuScr.loc, heL = heCo(), nh = heL.length, tach = nh > 6, h = tach ? 34 : 40;
-    const bat = (l, k) => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); };
-    const doi = f => () => { f(); if (L.el.length === nh) L.el = []; if (L.que.length === 4) L.que = []; if (L.vt.length === VT_IDS.length) L.vt = []; this.sc.y = 0; };
-    const Bhe = heL.map(e => ({ id: 'le' + e, k: heBT(e), t: EL[e].ten, on: L.el.includes(e), mo: L.el.length, c: EL[e].l, fn: () => bat(L.el, e) }));
-    const Bkh = [...[0, 1, 2].map(i => ({ id: 'l' + i, k: 'v' + i, t: QUE_NGAN[i], on: L.que.includes(i), mo: L.que.length, fn: () => bat(L.que, i) })), { id: 'l4', k: 'cau', t: 'Đố', on: L.que.includes(3), mo: L.que.length, fn: () => bat(L.que, 3) }, ...[['co', 'tich', 'Có'], ['chua', 'chua', 'Chưa']].map(([v, k, t]) => ({ id: 'l' + v, k, t, on: L.co === v, mo: L.co, fn: () => { L.co = L.co === v ? '' : v; } }))];
-    const veNut = (b, X, Y, rong, ten, fs) => {
-      const nhat = b.mo && !b.on, d = isP(b.id) ? 1.5 : 0;
-      rr(X + 2, Y + d, rong - 4, h, 10, b.on ? b.c || '#ffe9a3' : nhat ? '#1d434e' : '#2b5560', b.on ? GOLD : INK, b.on ? 3.6 : 2.2);
-      G.save(); if (nhat) G.globalAlpha *= .5;
-      const z = ten ? Math.min(20, h - 14) : Math.min(26, rong - 10, h - 8);
-      ico(G, hinhBT(b.k), X + (rong - z) / 2, Y + d + (ten ? 2 : (h - z) / 2), z);
-      if (ten) tx(b.t, X + rong / 2, Y + d + h - 7.5, fs, b.on ? INK : '#fff', { al: 'center' });
+    const L = ThuScr.loc, h = 40, gp = 6, dang = this.dangLoc(), nDieu = L.el.length + L.que.length + L.vt.length + (L.co ? 1 : 0);
+    const zN = chuMin(12.5);
+    const xepTen = L.xep === 'lc' ? 'Lực ↓' : L.xep === 'lct' ? 'Lực ↑' : L.xep === 'lv' ? 'Cấp ↓' : 'Sắp xếp';
+    const xepOn = !!L.xep;
+    const wSort = clamp(Math.ceil(34 + tw_(xepTen, zN)), 96, Math.min(136, w * .34));
+    const tLoc = dang ? 'Lọc (' + nDieu + ')' : 'Lọc thú';
+    const wLoc = clamp(Math.ceil(38 + tw_(tLoc, zN)), 96, Math.min(136, w * .34));
+    // nút Lọc thú bên trái
+    const dL = isP('mo_loc') ? 1.5 : 0;
+    rr(x, y + 2 + dL, wLoc, h, 11, dang ? '#c28312' : '#17363f', INK, 2.2);
+    rr(x, y + dL, wLoc, h, 11, dang ? '#ffe9a3' : '#2b5560', dang ? GOLD : INK, dang ? 3 : 2.2);
+    veTuyetNut(x, y + dL, wLoc, h, 11, .7);
+    ico(G, 'i_loc', x + 9, y + dL + (h - 20) / 2, 20);
+    tx(tLoc, x + 33, y + dL + h / 2, zN, dang ? INK : '#fff', { max: wLoc - 40 });
+    zone('mo_loc', x - 1, y - 2, wLoc + 2, h + 4, () => locThuSheet(this), { ten: dang ? 'Đang lọc (' + nDieu + ')' : 'Lọc thú', cau: dang ? this.tenLoc() + '. Chạm để đổi bộ lọc hoặc sắp xếp' : 'Mở bảng lọc nhiều hệ, vai trò, quê, có/chưa và sắp xếp theo lực chiến', ic: 'i_loc', snd: 'mo' });
+
+    // nút Sắp xếp nhanh bên phải (chạm xoay vòng: Mặc định -> Lực ↓ -> Lực ↑ -> Cấp ↓ -> Mặc định)
+    const sx = x + w - wSort, dS = isP('xep_lc') ? 1.5 : 0;
+    rr(sx, y + 2 + dS, wSort, h, 11, xepOn ? '#c28312' : '#17363f', INK, 2.2);
+    rr(sx, y + dS, wSort, h, 11, xepOn ? '#ffe9a3' : '#244b55', xepOn ? GOLD : INK, xepOn ? 3 : 2.2);
+    veTuyetNut(sx, y + dS, wSort, h, 11, .7);
+    ico(G, L.xep === 'lv' ? 'i_cap' : 'i_luc', sx + 8, y + dS + (h - 19) / 2, 19);
+    tx(xepTen, sx + 30, y + dS + h / 2, zN, xepOn ? INK : '#ffe9a3', { max: wSort - 36 });
+    const nextXep = () => L.xep === '' ? 'lc' : L.xep === 'lc' ? 'lct' : L.xep === 'lct' ? 'lv' : '';
+    zone('xep_lc', sx - 1, y - 2, wSort + 2, h + 4, () => { L.xep = nextXep(); this.sc.y = 0; }, { ten: xepOn ? 'Đang xếp: ' + xepTen : 'Sắp xếp thú', cau: 'Chạm để đổi: Mặc định → Lực chiến ↓ → Lực chiến ↑ → Cấp ↓', ic: L.xep === 'lv' ? 'i_cap' : 'i_luc', snd: 'lat' });
+
+    // khoảng giữa: hiện nhanh các biểu tượng điều kiện đang lọc + nút Bỏ lọc gọn
+    let mx = x + wLoc + gp, mw = sx - gp - mx;
+    if (dang && mw >= 42) {
+      const wXoa = 42, dX = isP('lx') ? 1.5 : 0, xx = sx - gp - wXoa;
+      rr(xx, y + 2 + dX, wXoa, h, 11, '#6b1d17', INK, 2.2);
+      rr(xx, y + dX, wXoa, h, 11, RED, INK, 2.2);
+      ico(G, 'i_loc', xx + 6, y + dX + (h - 20) / 2, 20);
+      G.save(); G.lineCap = 'round';
+      for (const [lw1, c1] of [[5.5, INK], [2.6, '#fff']]) { G.beginPath(); G.moveTo(xx + 26, y + dX + 19); G.lineTo(xx + 34, y + dX + 27); G.moveTo(xx + 34, y + dX + 19); G.lineTo(xx + 26, y + dX + 27); G.lineWidth = lw1; G.strokeStyle = c1; G.stroke(); }
       G.restore();
-      zone(b.id, X, Y - 3, rong, h + 6, doi(b.fn), { ten: b.id === 'l4' ? 'Thú câu đố' : /^l\d/.test(b.id) ? 'Quê ' + AREAS[+b.id[1]].ten : tenBT(b.k), cau: b.id === 'l4' ? 'Giải được câu đố thì nó ra gặp' : '', ic: hinhBT(b.k), snd: 'lat' });
-    };
-    const veXoa = (X, Y, rong) => {
-      if (!this.dangLoc()) { G.save(); G.globalAlpha *= .45; ico(G, 'i_loc', X + rong / 2 - 11, Y + h / 2 - 11, 22); G.restore(); goi(X, Y - 3, rong, h + 6, 'Lọc thú', 'Bấm vào các hình bên trái hoặc hàng vai trò bên dưới để lọc, bấm lại là thôi', 'i_loc'); return; }
-      const d = isP('lx') ? 1.5 : 0; rr(X + 2, Y + d, rong - 4, h, 10, RED, INK, 2.4); ico(G, 'i_loc', X + rong / 2 - 13, Y + d + h / 2 - 12, 24);
-      G.save(); G.lineCap = 'round'; for (const [m, c] of [[6.5, INK], [3.2, '#fff']]) { G.beginPath(); const a = X + rong / 2 + 8, b = Y + d + h / 2 + 8; G.moveTo(a - 4.5, b - 4.5); G.lineTo(a + 4.5, b + 4.5); G.moveTo(a + 4.5, b - 4.5); G.lineTo(a - 4.5, b + 4.5); G.lineWidth = m; G.strokeStyle = c; G.stroke(); } G.restore();
-      zone('lx', X, Y - 3, rong, h + 6, () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; this.sc.y = 0; }, { ten: 'Bỏ lọc', cau: this.tenLoc(), ic: 'i_loc', snd: 'lui' });
-    };
-    let ySau = y + h + 5;
-    if (!tach) {
-      const tong = nh + 7, cach = clamp((w - tong * 44) / 3, 2, 9), rong = (w - cach * 3) / tong, B = [...Bhe, ...Bkh];
-      const fs = Math.min(12.5, 12 * (rong - 7) / Math.max(...B.map(b => tw_(b.t, 12)))), ten = nhanMoi('locthu') && fs * U >= 12;
-      let X = x; B.forEach((b, i) => { if (i === nh || i === nh + 4) X += cach; veNut(b, X, y, rong, ten, fs); X += rong; });
-      veXoa(X + cach, y, rong);
-    } else {
-      const r1 = w / nh, fs1 = Math.min(12, 12 * (r1 - 7) / Math.max(...Bhe.map(b => tw_(b.t, 12)))), ten1 = nhanMoi('locthu') && fs1 * U >= 12 && h >= 38;
-      let X = x; Bhe.forEach(b => { veNut(b, X, y, r1, ten1, fs1); X += r1; });
-      const y1b = y + h + 7, cach = clamp((w - 7 * 52) / 2, 4, 10), r2 = (w - cach * 2) / 7;
-      const fs2 = Math.min(12, 12 * (r2 - 7) / Math.max(...Bkh.map(b => tw_(b.t, 12)))), ten2 = nhanMoi('locthu') && fs2 * U >= 12 && h >= 38;
-      X = x; Bkh.forEach((b, i) => { if (i === 4) X += cach; veNut(b, X, y1b, r2, ten2, fs2); X += r2; });
-      veXoa(X + cach, y1b, r2);
-      ySau = y1b + h + 5;
+      zone('lx', xx - 1, y - 2, wXoa + 2, h + 4, () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; this.sc.y = 0; }, { ten: 'Bỏ lọc', cau: this.tenLoc(), ic: 'i_loc', snd: 'lui' });
+      const chipW = xx - gp - mx;
+      if (chipW >= 34) {
+        const ics = [
+          ...heCo().filter(e => L.el.includes(e)).map(e => hinhBT(heBT(e))),
+          ...VT_IDS.filter(v => L.vt.includes(v)).map(v => vtBT(v)),
+          ...[0, 1, 2].filter(q => L.que.includes(q)).map(q => hinhBT('v' + q)),
+          ...(L.que.includes(3) ? [hinhBT('cau')] : []),
+          ...(L.co ? [hinhBT(L.co === 'co' ? 'tich' : 'chua')] : []),
+        ];
+        rr(mx, y, chipW, h, 11, 'rgba(16,42,50,.72)', 'rgba(248,236,210,.28)', 1.8);
+        const iz = 20, step = iz + 4, maxI = Math.max(1, Math.floor((chipW - 14) / step));
+        const show = ics.length > maxI ? ics.slice(0, Math.max(1, maxI - 1)) : ics;
+        let cx = mx + 7;
+        for (const ic of show) { ico(G, ic, cx, y + (h - iz) / 2, iz); cx += step; }
+        if (ics.length > show.length) tx('+' + (ics.length - show.length), cx + 2, y + h / 2, zN, '#ffe9a3');
+        zone('loc_chip', mx, y, chipW, h, () => locThuSheet(this), { ten: 'Điều kiện đang lọc', cau: this.tenLoc() + '. Chạm để sửa bộ lọc', ic: 'i_loc', snd: 'mo' });
+      }
     }
-    // hàng cuối: 6 biểu tượng vai trò chủ đạo (chạm lại để bỏ lọc) + nút sắp theo lực chiến
-    const y2 = ySau, h2 = tach ? 28 : 30, vg = 5, sw = Math.min(86, Math.max(40, w * .16)), zv = chuMin(12), iz = 18, vw = (w - sw - vg * VT_IDS.length) / VT_IDS.length;
-    const showName = vw >= iz + 16 + Math.max(...VT_IDS.map(v => tw_(VAI_TRO[v].ten, zv)));
-    VT_IDS.forEach((v, i) => {
-      const vx = x + i * (vw + vg), V = VAI_TRO[v], on = L.vt.includes(v), nhat = L.vt.length && !on, d = isP('lv_' + v) ? 1.5 : 0;
-      rr(vx, y2 + d, vw, h2, 9.5, on ? '#fff6dd' : nhat ? '#183740' : '#244b55', on ? V.c : INK, on ? 3 : 2);
-      G.save(); if (nhat) G.globalAlpha *= .5;
-      if (showName) {
-        const tw1 = tw_(V.ten, zv), tot = iz + 5 + tw1, sx = vx + (vw - tot) / 2;
-        ico(G, vtBT(v), sx, y2 + d + (h2 - iz) / 2, iz);
-        tx(V.ten, sx + iz + 5, y2 + d + h2 / 2, zv, on ? shade(V.c, -.22) : '#f3e8d2');
-      } else ico(G, vtBT(v), vx + (vw - iz) / 2, y2 + d + (h2 - iz) / 2, iz);
-      G.restore();
-      zone('lv_' + v, vx - 1, y2 - 2, vw + 2, h2 + 4, doi(() => bat(L.vt, v)), { ten: V.ten, cau: V.mo + '. Bấm lại để bỏ lọc', ic: vtBT(v), snd: 'lat' });
-    });
-    { const sx = x + w - sw, on = L.xep === 'lc', d = isP('xep_lc') ? 1.5 : 0; rr(sx, y2 + d, sw, h2, 9.5, on ? '#ffe9a3' : '#244b55', on ? GOLD : INK, on ? 3 : 2); const tS = 'Lực', coCh = sw >= iz + 14 + tw_(tS, zv); if (coCh) { const x0 = sx + (sw - iz - 4 - tw_(tS, zv)) / 2; ico(G, 'i_luc', x0, y2 + d + (h2 - iz) / 2, iz); tx(tS, x0 + iz + 4, y2 + d + h2 / 2, zv, on ? INK : '#ffe9a3'); } else ico(G, 'i_luc', sx + (sw - iz) / 2, y2 + d + (h2 - iz) / 2, iz); zone('xep_lc', sx - 1, y2 - 2, sw + 2, h2 + 4, () => { L.xep = on ? '' : 'lc'; this.sc.y = 0; }, { ten: on ? 'Đang sắp theo lực chiến' : 'Sắp theo lực chiến', cau: on ? 'Chạm để về thứ tự đội và cấp như cũ' : 'Xếp các thú đã có từ lực chiến cao tới thấp', ic: 'i_luc', snd: 'lat' }); }
-    return y2 + h2 + 6;
+    return y + h + 6;
   }
   dangLoc() { const L = ThuScr.loc; return L.el.length || L.que.length || L.co || L.vt.length; }
   // câu nói đang lọc gì, đọc khi giữ tay lên nút bỏ lọc
@@ -153,11 +156,11 @@ class ThuScr {
     const L = ThuScr.loc, hoac = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' hoặc ' + l[l.length - 1], el = heCo().filter(e => L.el.includes(e)).map(e => EL[e].ten), q = [0, 1, 2].filter(r => L.que.includes(r)).map(r => AREAS[r].tat), vt = VT_IDS.filter(v => L.vt.includes(v)).map(v => VAI_TRO[v].ten);
     return 'Đang lọc: ' + [el.length ? 'hệ ' + hoac(el) : '', vt.length ? 'vai ' + hoac(vt) : '', [...(q.length ? ['quê ' + q.join(' hoặc ')] : []), ...(L.que.includes(3) ? ['thú câu đố'] : [])].join(' hoặc '), L.co === 'co' ? 'chỉ con đã có' : L.co ? 'chỉ con chưa có' : ''].filter(Boolean).join(', ');
   }
-  // xếp thứ tự và chỗ đặt, chỉ tính lại khi có gì đổi. Có: đội trước, rồi cấp cao. Chưa có: con gặp được ngay trước, rồi theo ải
+  // xếp thứ tự và chỗ đặt, chỉ tính lại khi có gì đổi. Mặc định: đội trước rồi cấp cao; lc: lực giảm dần; lct: lực tăng dần; lv: cấp giảm dần rồi lực
   xep(gw) {
     const L = ThuScr.loc, key = [gw, U, S.team.join(), S.clear, SP_IDS.map(id => S.own[id] ? S.own[id].lv + '_' + S.own[id].evo + '_' + lucChienThu(S, id) : doXong(id) ? 'x' : '').join(), L.el.join(), L.que.join(), L.co, L.vt.join(), L.xep].join('|'); if (this.key === key) return this.o; this.key = key;
     const pad = 6, gp = 8, cot = Math.max(3, Math.floor((gw - pad * 2 + gp) / (theMin() - 1 + gp))), cw = (gw - pad * 2 - (cot - 1) * gp) / cot, ch = cw * 1.16, sh = 30, hop = id => (!L.el.length || L.el.includes(SPECIES[id].el) || (SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) && (!L.que.length || L.que.includes(SPECIES[id].mot ? 3 : QUE[id])) && (!L.vt.length || L.vt.includes(vaiTroOf(id, S.own[id] ? S.own[id].evo : 0)));
-    const all = [...SP_XEP, ...DO_IDS].filter(hop), hang = id => { if (L.xep === 'lc') return -lucChienThu(S, id); const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; }, gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0], xs = (l, f) => l.map((id, i) => [id, f(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
+    const all = [...SP_XEP, ...DO_IDS].filter(hop), hang = id => { if (L.xep === 'lc') return -lucChienThu(S, id); if (L.xep === 'lct') return lucChienThu(S, id); if (L.xep === 'lv') return -S.own[id].lv * 100000 - lucChienThu(S, id); const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; }, gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0], xs = (l, f) => l.map((id, i) => [id, f(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
     const co = L.co === 'chua' ? [] : xs(all.filter(id => S.own[id]), hang), chua = L.co === 'co' ? [] : xs(all.filter(id => !S.own[id]), gan), o = { cw, ch, sh, the: [], dau: [], am: 0 }; let y = 4;
     for (const [l, t, them] of [[co, 0, 0], [chua, 1, sh]]) { if (!l.length) continue; o.dau.push([t, y, l.length]); y += 34; l.forEach((id, i) => { o.the.push({ id, x: pad + (i % cot) * (cw + gp), y: y + (i / cot | 0) * (ch + them + 16), h: ch + them, ng: them ? noiBH(id) : '' }); }); y += Math.ceil(l.length / cot) * (ch + them + 16); }
     const th = chua.filter(id => !SPECIES[id].mot); o.tron = th.length; o.nhac = !th.length ? 'Giải được câu đố thì thú ra gặp, đấu thắng sẽ về đội' : 'Rủ về ở mục Trốn Tìm' + (th.some(id => !raNay(id).length) ? ', qua thêm ải thì thêm thú ra chơi' : ''); o.cao = y; o.sot = L.co && !o.the.length ? all : []; return this.o = o;
@@ -195,6 +198,153 @@ class ThuScr {
 }
 ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: '' };
 const L0 = co => co ? '{chua}0' : '{thu}0'; // đầu khung khi lọc không ra con nào
+// bảng Lọc & Sắp xếp thú đa chọn: gom đủ 12 hệ, 6 vai trò, quê/câu đố/sở hữu và sắp xếp theo lực chiến vào một tờ gọn mắt
+function locThuSheet(scr) {
+  const demKhop = () => {
+    const L = ThuScr.loc;
+    return SP_IDS.filter(id =>
+      (!L.el.length || L.el.includes(SPECIES[id].el) || (SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) &&
+      (!L.que.length || L.que.includes(SPECIES[id].mot ? 3 : QUE[id])) &&
+      (!L.vt.length || L.vt.includes(vaiTroOf(id, S.own[id] ? S.own[id].evo : 0))) &&
+      (!L.co || (L.co === 'co' ? !!S.own[id] : !S.own[id]))
+    ).length;
+  };
+  const bat = (l, k) => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); };
+  const doi = f => () => {
+    const L = ThuScr.loc, nh = heCo().length;
+    f();
+    if (L.el.length === nh) L.el = [];
+    if (L.que.length === 4) L.que = [];
+    if (L.vt.length === VT_IDS.length) L.vt = [];
+    if (scr && scr.sc) scr.sc.y = 0;
+  };
+  const caoTo = () => clamp(H - 12, 260, 448);
+  const m = sheet(760, caoTo, 'Lọc & sắp xếp thú', (x, y, w, h) => {
+    const L = ThuScr.loc, heL = heCo(), nh = heL.length;
+    const pad = 14, X0 = x + pad, W0 = w - pad * 2;
+    const dang = !!(L.el.length || L.que.length || L.co || L.vt.length);
+    const nKhop = demKhop();
+    const zLbl = chuMin(12), zBtn = chuMin(12.2);
+
+    // nhãn đếm số thú khớp ngay bên phải tiêu đề
+    {
+      const tK = nKhop + '/' + SP_IDS.length + ' thú', wK = tw_(tK, zLbl) + 18;
+      const kx = x + w - 50 - wK, ky = y + 10;
+      rr(kx, ky, wK, 26, 13, nKhop ? '#dcebc4' : '#f6d5cd', nKhop ? '#57a84c' : RED, 2);
+      tx(tK, kx + wK / 2, ky + 13, zLbl, nKhop ? '#23563f' : '#a32a1c', { al: 'center' });
+    }
+
+    // chia chiều cao thông minh: màn rộng/cao xếp nhãn phía trên (Hệ 2 hàng x 6 cột), màn ngang thấp xếp nhãn bên trái (4 hàng thoáng, nút cao >= 36px)
+    const bodyTop = y + 48, footH = 52, avail = h - (bodyTop - y) - footH - 8;
+    const side = avail < 258, gp = side ? 4 : 6;
+    const rowH = side ? clamp(Math.floor((avail - 3 * 7) / 4), 36, 48) : clamp(Math.floor((avail - 4 * 20 - 3 * 10 - 5) / 5), 36, 44);
+    const lblW = side ? 58 : 0;
+    const bx0 = X0 + lblW, bw0 = W0 - lblW;
+    let q = bodyTop + (side ? Math.max(0, (avail - (rowH * 4 + 3 * 7)) / 2) : 0);
+
+    const veRow = (txt, sub, hRow, fn) => {
+      if (side) {
+        tx(txt, X0, q + hRow / 2, zLbl, '#5d4a48', { max: lblW - 5 });
+        fn(bx0, q, bw0, hRow);
+        q += hRow + 7;
+      } else {
+        tx(txt, X0 + 2, q + 10, zLbl, '#5d4a48');
+        if (sub) tx(sub, X0 + W0 - 2, q + 10, zLbl, '#8a7460', { al: 'right', f: 'b' });
+        q += 20;
+        fn(X0, q, W0, hRow);
+        q += hRow + 10;
+      }
+    };
+    const veO = (id, bx, by, bw, bh1, on, bgOn, borOn, ic, txt, colTxtOn, fn, tip) => {
+      const d = isP(id) ? 1.5 : 0;
+      rr(bx, by + d, bw, bh1, 9, on ? bgOn : '#efe1c0', on ? borOn : '#b89f72', on ? 3 : 1.6);
+      const iz = Math.min(side ? 20 : 21, bh1 - 10, bw - 8);
+      const wT = txt ? tw_(txt, zBtn) : 0;
+      if (txt && bw >= iz + 10 + wT) {
+        const sx = bx + (bw - iz - 3 - wT) / 2;
+        if (ic) ico(G, ic, sx, by + d + (bh1 - iz) / 2, iz);
+        tx(txt, sx + (ic ? iz + 3 : 0), by + d + bh1 / 2, zBtn, on ? colTxtOn : INK, { max: bw - (ic ? iz + 8 : 8) });
+      } else if (ic && txt && bh1 >= 36 && bw >= 38 && !side) {
+        ico(G, ic, bx + (bw - iz) / 2, by + d + 4, iz);
+        tx(txt, bx + bw / 2, by + d + bh1 - 8, chuMin(12), on ? colTxtOn : INK, { al: 'center', max: bw - 4 });
+      } else if (ic) {
+        ico(G, ic, bx + (bw - iz) / 2, by + d + (bh1 - iz) / 2, iz);
+      } else {
+        tx(txt, bx + bw / 2, by + d + bh1 / 2, zBtn, on ? colTxtOn : INK, { al: 'center', max: bw - 10 });
+      }
+      if (on) {
+        G.beginPath(); G.arc(bx + bw - 6, by + d + 6, 4.2, 0, 7);
+        G.fillStyle = borOn; G.fill(); G.lineWidth = 1.3; G.strokeStyle = '#fff'; G.stroke();
+      }
+      zone(id, bx - 1, by - 1, bw + 2, bh1 + 2, fn, tip);
+    };
+
+    // 1) HỆ (đa chọn)
+    veRow('Hệ', L.el.length ? 'Đang chọn ' + L.el.length + '/' + nh : 'Chọn nhiều được', side ? rowH : rowH * 2 + 5, (rx, ry, rw, rh) => {
+      if (side) {
+        const wHe = (rw - gp * (nh - 1)) / nh;
+        heL.forEach((e, i) => {
+          const on = L.el.includes(e), E = EL[e];
+          veO('le' + e, rx + i * (wHe + gp), ry, wHe, rh, on, E.l, E.c || GOLD, hinhBT(heBT(e)), '', INK, doi(() => bat(L.el, e)), { ten: 'Hệ ' + E.ten, cau: on ? 'Đang chọn. Chạm để bỏ' : 'Chạm để thêm vào bộ lọc (chọn nhiều hệ được)', ic: hinhBT(heBT(e)), snd: 'lat' });
+        });
+      } else {
+        const cHe = Math.ceil(nh / 2), wHe = (rw - gp * (cHe - 1)) / cHe;
+        heL.forEach((e, i) => {
+          const col = i % cHe, row = (i / cHe) | 0, bx = rx + col * (wHe + gp), by = ry + row * (rowH + 5);
+          const on = L.el.includes(e), E = EL[e];
+          veO('le' + e, bx, by, wHe, rowH, on, E.l, E.c || GOLD, hinhBT(heBT(e)), E.ten, INK, doi(() => bat(L.el, e)), { ten: 'Hệ ' + E.ten, cau: on ? 'Đang chọn. Chạm để bỏ' : 'Chạm để thêm vào bộ lọc (chọn nhiều hệ được)', ic: hinhBT(heBT(e)), snd: 'lat' });
+        });
+      }
+    });
+
+    // 2) VAI TRÒ (đa chọn)
+    veRow('Vai trò', L.vt.length ? 'Đang chọn ' + L.vt.length + '/' + VT_IDS.length : 'Chọn nhiều được', rowH, (rx, ry, rw, rh) => {
+      const wVt = (rw - gp * (VT_IDS.length - 1)) / VT_IDS.length;
+      VT_IDS.forEach((v, i) => {
+        const V = VAI_TRO[v], on = L.vt.includes(v);
+        veO('lv_' + v, rx + i * (wVt + gp), ry, wVt, rh, on, '#fff6dd', V.c, vtBT(v), V.ten, shade(V.c, -.22), doi(() => bat(L.vt, v)), { ten: V.ten, cau: V.mo + '. Chọn nhiều vai cùng lúc được', ic: vtBT(v), snd: 'lat' });
+      });
+    });
+
+    // 3) QUÊ / LOẠI (đa chọn) & TRẠNG THÁI (Đã có / Chưa có)
+    veRow(side ? 'Quê & có' : 'Quê, loại & sở hữu', '', rowH, (rx, ry, rw, rh) => {
+      const gMid = 12, w6 = (rw - gp * 4 - gMid) / 6;
+      const Bque = [
+        ...[0, 1, 2].map(i => ({ id: 'l' + i, k: 'v' + i, t: QUE_NGAN[i], on: L.que.includes(i), ten: 'Quê ' + AREAS[i].ten, fn: () => bat(L.que, i) })),
+        { id: 'l4', k: 'cau', t: 'Đố', on: L.que.includes(3), ten: 'Thú câu đố', fn: () => bat(L.que, 3) },
+      ];
+      Bque.forEach((b, i) => {
+        veO(b.id, rx + i * (w6 + gp), ry, w6, rh, b.on, '#ffe9a3', GOLD, hinhBT(b.k), b.t, INK, doi(b.fn), { ten: b.ten, cau: b.on ? 'Đang chọn. Chạm để bỏ' : 'Chạm để thêm vào bộ lọc', ic: hinhBT(b.k), snd: 'lat' });
+      });
+      const xCo = rx + 4 * w6 + 3 * gp + gMid;
+      [['co', 'tich', 'Đã có', '#dcebc4', '#57a84c'], ['chua', 'chua', 'Chưa có', '#f6d5cd', RED]].forEach(([val, k, t, bg, bo], i) => {
+        const on = L.co === val;
+        veO('l' + val, xCo + i * (w6 + gp), ry, w6, rh, on, bg, bo, hinhBT(k), t, INK, doi(() => { L.co = L.co === val ? '' : val; }), { ten: t, cau: on ? 'Đang chọn. Chạm để xem tất cả' : 'Chỉ hiện thú ' + t.toLowerCase(), ic: hinhBT(k), snd: 'lat' });
+      });
+    });
+
+    // 4) SẮP XẾP (Mặc định / Lực chiến ↓ / Lực chiến ↑ / Cấp ↓)
+    veRow('Sắp xếp', '', rowH, (rx, ry, rw, rh) => {
+      const SX = [
+        ['', hinhBT('trongdoi'), 'Mặc định', 'Đội đang dùng trước, sau đó cấp cao tới thấp'],
+        ['lc', 'i_luc', 'Lực ↓', 'Xếp theo lực chiến từ cao xuống thấp'],
+        ['lct', 'i_luc', 'Lực ↑', 'Xếp theo lực chiến từ thấp lên cao'],
+        ['lv', 'i_cap', 'Cấp ↓', 'Xếp theo cấp độ từ cao xuống thấp, bằng cấp thì theo lực'],
+      ];
+      const wSx = (rw - gp * (SX.length - 1)) / SX.length;
+      SX.forEach(([val, ic, t, cau], i) => {
+        const on = L.xep === val;
+        veO('sx_' + (val || 'mac'), rx + i * (wSx + gp), ry, wSx, rh, on, '#ffe9a3', GOLD, ic, t, INK, () => { L.xep = val; if (scr && scr.sc) scr.sc.y = 0; }, { ten: t, cau, ic, snd: 'lat' });
+      });
+    });
+
+    // chân tờ: Bỏ lọc + Xong
+    const by = y + h - footH + 4, bwX = Math.max(124, Math.min(180, W0 * .34)), bwOk = W0 - bwX - 10;
+    btn('lx', X0, by, bwX, 42, 'Bỏ lọc', () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; if (scr && scr.sc) scr.sc.y = 0; }, { k: 'loc', c: dang ? RED : '#8d8274', size: 15, dis: !dang, cau: dang ? scr.tenLoc() : 'Chưa chọn điều kiện lọc nào' });
+    btn('loc_ok', X0 + bwX + 10, by, bwOk, 42, 'Xong (' + nKhop + ' thú)', closeModal, { k: 'tich', c: '#2b7a6b', size: 16, f: 'd', cau: 'Đóng bảng lọc và xem ' + nKhop + ' thú đang khớp' });
+  });
+  openModal(m);
+}
 /* Tờ câu đố: tên, câu đố và ý của nó đều để ngỏ, viết bằng lời. Phần còn lại bằng hình: đi tới bước nào (giải, đấu, về đội) ở góc trên, luật lệ là dãy nhãn, giữ tay thì đọc câu đủ */
 function doSheet(id) {
   const c = CAU_DO[id], sp = SPECIES[id], E = EL[sp.el], v = S.own[id] ? 2 : S.cd[id] === 1 ? 1 : 0, gy = c.goi;

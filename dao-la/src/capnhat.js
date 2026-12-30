@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-15-gom-loc-gon-mat-xep-luc',
+    ngay: '30/12/2026',
+    ten: 'v2.5.15 — Gom Lọc Gọn Mắt Xếp Lực',
+    ic: 'loc',
+    muc: [
+      'Gom toàn bộ nút lọc hệ, vai trò, quê và có/chưa vào bên trong nút Lọc thú để lưới thẻ thoáng rộng hơn.',
+      'Bảng Lọc thú hỗ trợ chọn nhiều hệ, nhiều vai trò và nhiều quê cùng lúc, báo ngay số thú khớp.',
+      'Thêm nút sắp xếp nhanh theo lực chiến cao xuống thấp, thấp lên cao hoặc theo cấp độ ngay trên thanh công cụ.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-14-tron-so-chi-mang-gon-gang',
     ngay: '30/12/2026',
     ten: 'v2.5.14 — Tròn Số Chí Mạng Gọn Gàng',
