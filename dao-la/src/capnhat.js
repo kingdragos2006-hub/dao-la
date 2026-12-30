@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-16-khai-but-vay-muc-rang-chu',
+    ngay: '30/12/2026',
+    ten: 'v2.5.16 — Khai Bút Vẩy Mực Rạng Chữ',
+    ic: 'i_nuoc',
+    muc: [
+      'Làm lại toàn bộ động tác và hiệu ứng 3D cho cả 5 chiêu thức của Mực Nghiên, tách biệt rõ từng chiêu.',
+      'Mỗi hình thái Mực Nghiên, Mực Ông Đồ và Mực Một Nắng nay có 12 màn diễn riêng với bút lông, liễn đỏ và quạt nan.',
+      'Chiêu cuối Múa Bút dựng rồng mực đóng ấn triện; Nướng Thơm Lừng mở bếp than vỉ nướng tỏa khói thơm cả sân.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-15-gom-loc-gon-mat-xep-luc',
     ngay: '30/12/2026',
     ten: 'v2.5.15 — Gom Lọc Gọn Mắt Xếp Lực',
