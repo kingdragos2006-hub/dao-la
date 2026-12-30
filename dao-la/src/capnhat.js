@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-13-rang-vien-vang-giu-net-xua',
+    ngay: '30/12/2026',
+    ten: 'v2.5.13 — Rạng Viền Vàng Giữ Nét Xưa',
+    ic: 'no',
+    muc: [
+      'Chiêu cuối khi sẵn sàng chỉ làm sáng viền và tỏa hào quang, tia sáng, sao băng ra ngoài.',
+      'Phần tranh, màu nền và dải tên bên trong ô chiêu cuối giữ nguyên sắc nét như bản cũ.',
+    ],
+  },
+  {
     ma: '2026-12-29-v2-5-12-lung-tua-nui-mat-trong-vinh',
     ngay: '29/12/2026',
     ten: 'v2.5.12 — Lưng Tựa Núi Mặt Trông Vịnh',

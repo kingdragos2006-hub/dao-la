@@ -63,17 +63,10 @@ function tenDoc(t, w, z) { const k = t.split(' '); if (k.length < 2 || tw_(t, z)
 function oDoc(id, x, y, w, h, k, el, ten, on, fn, o = {}) {
   const isUlt = !!(k && KN[k] && KN[k].ult && !o.khoa);
   const c = Math.min(h - 12, w - 12), cx = x + (w - c) / 2, cy = y + (h - c) / 2 + (isP(id) ? 1.5 : 0);
-  if (isUlt) {
-    veHaoQuangUlt(x, y, w, h, 12, on, 6.5, 11, 7, { gon: w < 54 });
-    rr(x, y, w, h, 12, on ? '#fff9e0' : '#4a2a0a', GOLD, on ? 3.5 : 2.8);
-    G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, w - 4, h - 4, 10); G.clip();
-    veNenUlt(x, y, w, h, k, el, { iz: Math.max(24, c * .94), iyOff: isP(id) ? 1.5 : 0 });
-    G.restore();
-    veVienUlt(x, y, w, h, h, 12, { padX: 6.5, padTop: 11, gon: w < 54, noCrest: h < 50 });
-  } else {
-    rr(x, y, w, h, 12, on ? PAPER : '#24525f', on ? GOLD : 'rgba(248,236,210,.42)', on ? 3.5 : 2);
-    if (k) oKN(cx, cy, c, k, el, { toi: o.khoa, ultFx: 0 }); else { rr(cx, cy, c, c, c * .2, '#fff6dd', INK, 2.5); ico(G, 'net', cx + c * .08, cy + c * .08, c * .84); }
-  }
+  if (isUlt) veHaoQuangUlt(x, y, w, h, 12, on, 6.5, 11, 7, { gon: w < 54 });
+  rr(x, y, w, h, 12, on ? PAPER : '#24525f', on ? GOLD : 'rgba(248,236,210,.42)', on ? 3.5 : 2);
+  if (k) oKN(cx, cy, c, k, el, { toi: o.khoa, ultFx: 0 }); else { rr(cx, cy, c, c, c * .2, '#fff6dd', INK, 2.5); ico(G, 'net', cx + c * .08, cy + c * .08, c * .84); }
+  if (isUlt) veVienUlt(x, y, w, h, h, 12, { padX: 6.5, padTop: 11, padBot: 7, gon: w < 54, noCrest: h < 50 });
   if (o.khoa) { ico(G, 'khoa', cx + c * .27, cy - 1, c * .46); const z = chuMin(12), wl = bhW('{cap}' + o.khoa, z) + 8; rr(cx + (c - wl) / 2, cy + c - z - 9, wl, z + 6, 7, INK); bh('{cap}' + o.khoa, cx + c / 2, cy + c - z / 2 - 6, z, '#ffe9a3', { al: 'center', goi: 0 }); } if (o.khac) ico(G, 'i_khac', x + w - 14, y - 7, 20);
   zone(id, x - 2, y - 2, w + 4, h + 4, fn, { ten, cau: [k ? '' : 'Bị động, tự chạy, không phải bấm', o.khoa ? 'Mở ở cấp ' + o.khoa : '', o.khac || ''].filter(Boolean).join('. ') });
 }
