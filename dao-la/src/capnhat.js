@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-30-v2-5-18-nghieng-nghien-hoa-rong-muc',
+    ngay: '30/12/2026',
+    ten: 'v2.5.18 — Nghiêng Nghiên Họa Rồng Mực',
+    ic: 'i_nuoc',
+    muc: [
+      'Chiêu Chấm Mực dí thẳng đầu ngòi bút lông 3D đẫm mực vào mặt địch, để lại vết mực bóng rồi rút nộ.',
+      'Chiêu Xin Chữ mở cuộn giấy 3D khối thật đắp nổi nét ngoằn ngoèo hai mặt rồi xoay lộn 3D ném vào địch.',
+      'Chiêu Vẩy Mực dựng nghiên mực đá 3D hất cả sóng nước mực đen-xanh vô thẳng mặt cả ba địch.',
+      'Chiêu cuối Múa Bút dùng một cây đại bút 3D bay liền mạch vẽ sống rồng mực quấn địch rồi hạ bút điểm mắt.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-17-net-muc-ngoan-ngoeo-soi-cham',
     ngay: '30/12/2026',
     ten: 'v2.5.17 — Nét Mực Ngoằn Ngoèo Soi Chậm',
