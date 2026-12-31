@@ -1026,6 +1026,7 @@ class Bando3D {
   _trongCho(wx, wz, rW, o = {}) {
     const pad = o.pad != null ? o.pad : 0.35;
     if (!o.choNuoc && !datLienAnToan(wx, wz, rW * 0.92, o.minH != null ? o.minH : 0.25)) return false;
+    if (o.maxDoc != null && daoDoDoc(wx / DAO_W, wz / DAO_W) > o.maxDoc) return false;
     for (const v of this.vatDat) {
       if (o.boQua && o.boQua.includes(v.loai)) continue;
       if (Math.hypot(wx - v.wx, wz - v.wz) < rW + v.r + pad) return false;
@@ -1035,6 +1036,13 @@ class Bando3D {
       for (let i = 0; i < this._duongPts.length; i++) {
         const dp = this._duongPts[i];
         if (Math.hypot(wx - dp[0], wz - dp[1]) < dr) return false;
+      }
+    }
+    if (!o.choBac && this._bacThangPts && this._bacThangPts.length) {
+      const br = rW + (o.padBac != null ? o.padBac : 1.15);
+      for (let i = 0; i < this._bacThangPts.length; i++) {
+        const bp = this._bacThangPts[i];
+        if (Math.hypot(wx - bp[0], wz - bp[1]) < br) return false;
       }
     }
     if (o.tranhMatTien) {
@@ -2073,7 +2081,7 @@ class Bando3D {
         gop.them(M.cyl6, 0x5c361d, wxC + k * 0.62, wyC - 0.28, wzC, 0, 0, 0, 0.22, 1.15, 0.22, 0.1);
       }
     }
-    this._dangKy(wxC, wzC, 2.05, 'cau', true);
+    this._dangKy(wxC, wzC, 1.85, 'cau', true);
     for (const dx of [-1.46, 1.46]) {
       const denC = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.14, 8, 7)), this._matClay(0xffbc3a, 0.3, 0xff9a1c, 1.0));
       denC.position.set(wxC + dx, wyC + 0.84, wzC + 0.59);
@@ -2167,8 +2175,16 @@ class Bando3D {
       const grp = new THREE.Group();
       grp.position.set(wx, wy, wz);
 
-      const fpR = m.loai === 'dinh' ? 4.1 : m.loai === 'cau' ? 2.8 : m.boss ? 2.65 : 2.35;
-      this._dangKy(wx, wz, fpR, 'moc', isWaterStage);
+      const fpR = m.loai === 'dinh' ? 2.35 : m.loai === 'cau' ? 2.85 : m.loai === 'cong' ? 2.55 : m.loai === 'lay' ? 2.15 : m.loai === 'sam' ? 2.35 : m.boss ? 2.55 : 2.25;
+      if (m.loai === 'dinh') {
+        // Sân Đình: đăng ký chính xác khối Đại Đình + tam cấp, đống lửa giữa sân & 2 cột cờ (0 tự chồng nhau, chừa trọn quảng trường Chợ Quê phía trước!)
+        this._dangKy(wx, wz - 0.88, 2.35, 'moc', false);
+        this._dangKy(wx, wz + 2.05, 0.55, 'lua', false);
+        this._dangKy(wx - 2.05, wz + 0.72, 0.24, 'co', false);
+        this._dangKy(wx + 2.05, wz + 0.72, 0.24, 'co', false);
+      } else {
+        this._dangKy(wx, wz, fpR, 'moc', isWaterStage);
+      }
 
       let yRing = 0.24;
       const prop = new THREE.Group();
@@ -2307,17 +2323,15 @@ class Bando3D {
         gopSon.them(M.ico0, 0xffd24a, wx, wy + 3.5, wz - 0.82, 0, 0, 0, 0.35, 0.35, 0.35, 0.08);
         this._themCuaSo(wx, wy + 0.98, wz - 0.18, 1.28, 0.74, 0.08, 0, 0xffc642);
 
-        // 4 gian Chợ Quê đặt cân đối hai bên đại lộ gạch đỏ (±2.86), cách xa hiên mái Đại Đình & cách nhau > 1.85m (0 chồng lấn, đủ 4 gian trên đất khô!)
+        // 2 gian Chợ Quê truyền thống đặt thoáng hai cánh sau quảng trường (cánh trước nhường trọn cho 2 quầy 3D dc_gianhang & dc_quayan — 0 chồng mái!)
         const CHO_GIAN = [
-          [wx - 2.86, wz + 0.96,  0.22, 0.9, [0xe84830, 0xf2c238, 0x52b046], 0xe2b148],
-          [wx - 2.78, wz + 2.84,  0.14, 0.88,[0xff8c2b, 0xffe488, 0xd63e52], 0xd9663c],
-          [wx + 2.76, wz + 0.86, -0.22, 0.9, [0x4cb548, 0xf7b838, 0xc85236], 0x3b789c],
-          [wx + 2.42, wz + 2.68, -0.14, 0.88,[0xef6c48, 0x72c852, 0xf2d04c], 0xe2b148],
+          [wx - 3.24, wz + 0.58,  0.22, 0.90, [0xe84830, 0xf2c238, 0x52b046], 0xe2b148],
+          [wx + 3.24, wz + 0.58, -0.22, 0.90, [0x4cb548, 0xf7b838, 0xc85236], 0x3b789c],
         ];
         for (const [gx, gz, ry, sc0, mh, mm] of CHO_GIAN) {
           if (datLienAnToan(gx, gz, 0.72, 0.18)) {
             veLeuCho(gop, M, gx, gz, ry, sc0, mh, mm);
-            this._dangKy(gx, gz, 0.86, 'cho');
+            this._dangKy(gx, gz, 0.84, 'cho');
           }
         }
         for (const dx of [-2.05, 2.05]) {
@@ -2602,9 +2616,28 @@ class Bando3D {
       this.songBo.push({ mesh: foam, mat: botMat, base: kw * 1.18, ph: kx, loai: 'karst' });
     }
 
+    // Hòn Hải Đăng ngoài khơi phía đông nam (tách biệt hoàn toàn khỏi Cầu Gió, làng quê & vòng hải trình thuyền buồm!)
+    {
+      const hx = 8.9, hz = 6.8, hwx = daoWX(hx), hwz = daoWZ(hz);
+      // Bãi đá ngầm & khối đá vôi vươn khỏi mặt biển tạo bệ đứng vững chãi cho Ngọn Hải Đăng
+      gop.them(M.cyl8, 0x526b68, hwx, 0.42, hwz, 0, 0.3, 0, 4.1, 1.55, 3.8, 0.14);
+      gop.them(M.rock, 0x4b6360, hwx - 1.25, 0.32, hwz + 0.78, 0.1, 0.9, 0.08, 1.95, 1.25, 1.65, 0.16);
+      gop.them(M.rock, 0x5a736e, hwx + 1.32, 0.28, hwz - 0.65, -0.08, 2.1, -0.1, 1.85, 1.18, 1.55, 0.16);
+      gop.them(M.rock, 0x485e5c, hwx + 0.42, 0.24, hwz + 1.28, 0.12, 1.4, 0.05, 1.55, 1.05, 1.35, 0.15);
+      // Bệ đá xanh phẳng trên đỉnh hòn đảo nhỏ đỡ chân Hải Đăng
+      gop.them(M.cyl10, 0x7c7a74, hwx, 1.32, hwz, 0, 0, 0, 2.65, 0.48, 2.65, 0.08);
+      gop.them(M.cyl10, 0x9b978e, hwx, 1.58, hwz, 0, 0, 0, 2.38, 0.14, 2.38, 0.06);
+      const foamH = new THREE.Mesh(gVongBot, botMat);
+      foamH.position.set(hwx, -0.09, hwz);
+      foamH.scale.set(2.95, 1, 2.75);
+      this.s.add(foamH);
+      this.songBo.push({ mesh: foamH, mat: botMat, base: 2.85, ph: 4.2, loai: 'karst' });
+      this._haiDangPos = { lx: hx, lz: hz, wx: hwx, wy: 1.65, wz: hwz };
+    }
+
     const mThanT = this._matClay(0x704224), mBuom = this._matClay(0xd44c28, 0.76), mCot = this._matClay(0x4c2e1b);
     const THUYEN_CAND = [
-      { cxL: 11.2, czL: 5.8,  rxL: 1.25, rzL: 1.15, spd: 0.22,  ph: 0.3, sc: 1.45 },
+      { cxL: 12.1, czL: 5.9,  rxL: 1.12, rzL: 0.98, spd: 0.22,  ph: 0.3, sc: 1.45 },
       { cxL: 2.8,  czL: 9.2,  rxL: 1.85, rzL: 0.9,  spd: -0.18, ph: 2.6, sc: 1.35 },
       { cxL: -12.4,czL: 7.2,  rxL: 1.2,  rzL: 0.95, spd: 0.19,  ph: 4.5, sc: 1.32 },
     ];
@@ -2682,11 +2715,11 @@ class Bando3D {
       this._themQuang(wx, wy + 0.24, wz, 3.6, 0xffb83c, 0.45, nx, true);
     }
 
-    // 2) Dãy núi đá nhiều tầng ôm cánh cung phía bắc
+    // 2) Dãy núi đá nhiều tầng ôm cánh cung phía bắc (chừa trọn các bình nguyên phẳng đỉnh núi cho Chùa Nhiều Tầng, Miếu Hoàng Kim & Tháp Đá 3D!)
     const DA_NUI = [
       [-4.9, -1.5, 1.15, 0], [-2.8, -1.5, 1.08, 0], [-1.35,-1.65,1.08, 0], [1.4, -1.4, 1.02, 0], [3.4, -1.6, 1.08, 0], [6.4, -1.8, 1.22, 0],
-      [-5.6, -6.2, 2.05, 1], [-1.5, -7.7, 2.25, 1], [4.9, -6.6, 2.15, 1], [7.2, -4.3, 1.85, 1], [-8.0, -3.5, 1.55, 1],
-      [-4.3, -3.8, 1.25, 0], [3.7, -4.9, 1.48, 1], [6.6, -3.2, 1.38, 0], [-0.2, -5.9, 1.42, 1], [3.2, -6.1, 1.6, 1], [-0.8, -6.7, 1.68, 1],
+      [-1.5, -7.7, 2.25, 1], [-8.0, -3.5, 1.55, 1],
+      [3.7, -4.9, 1.48, 1], [-0.2, -5.9, 1.42, 1], [3.2, -6.1, 1.6, 1], [-0.8, -6.7, 1.68, 1],
     ];
     DA_NUI.forEach(([x, z, sc, cao], idx) => {
       const wx = daoWX(x), wz = daoWZ(z);
@@ -2722,7 +2755,7 @@ class Bando3D {
       [-9.5, 4.1, 1.02], [-8.8, 5.5, 0.95], [-7.5, 0.5, 1.04], [-6.6, 5.8, 0.95], [-4.7, -0.5, 1.0],
       [-2.7, 5.6, 0.94], [-1.2, 2.5, 0.92], [-3.5, -0.9, 0.96], [-7.4, 5.3, 1.0], [-8.9, 1.8, 0.94],
       [-5.1, -0.8, 1.0], [0.9, 1.4, 0.94], [2.1, 3.2, 0.92], [3.4, 5.6, 0.95], [8.1, 4.2, 0.94],
-      [-7.4, -3.2, 0.92], [-4.5, -3.0, 0.88], [6.8, -0.7, 0.92],
+      [-7.4, -3.2, 0.92], [-4.5, -3.0, 0.88],
     ];
     TRE.forEach(([x, z, sc], idx) => {
       const wx = daoWX(x), wz = daoWZ(z);
@@ -2731,10 +2764,10 @@ class Bando3D {
       this._dangKy(wx, wz, 1.08 * sc, 'cay');
     });
 
-    // 5) Dừa biển đón gió nồm
+    // 5) Dừa biển đón gió nồm (tránh hẳn lối lên Cổng Núi Torii!)
     const DUA = [
       [2.1, 5.4], [3.5, 5.4], [7.8, 4.6], [8.4, 2.2], [9.4, 0.9], [8.8, -0.5],
-      [6.9, 1.2], [5.8, 0.0], [4.1, 0.2], [2.4, 0.0], [0.9, 2.2], [9.3, -0.1], [4.4, 5.5], [2.9, 5.3],
+      [6.9, 1.2], [4.1, 0.2], [2.4, 0.0], [0.9, 2.2], [9.3, -0.1], [4.4, 5.5], [2.9, 5.3],
     ];
     DUA.forEach(([x, z], idx) => {
       const wx = daoWX(x), wz = daoWZ(z);
@@ -2889,10 +2922,23 @@ class Bando3D {
     const mDenVang = mkDenMat(0xffc942, 0xffa61c);
     const mDenAndon = mkDenMat(0xffe6a8, 0xffb236);
 
-    // Tạo cây hoa Tết 3D (Hoa Đào hồng / Hoa Mai vàng / Đào Rừng tuyết) dáng đất nặn nhiều tầng cánh rực rỡ
-    const veCayHoa = (v, lx, lz, sc, c1, c2, c3) => {
-      const wx = daoWX(lx), wz = daoWZ(lz);
-      if (!datLienAnToan(wx, wz, 0.65, 0.20)) return;
+    // Tạo cây hoa Tết 3D (Hoa Đào hồng / Hoa Mai vàng / Đào Rừng tuyết) — tự tìm điểm thoáng gần nhất trong bán kính nhỏ & đăng ký dấu chân để 0 chồng lấn!
+    const NUDGE = [[0,0],[0.36,0],[-0.36,0],[0,0.36],[0,-0.36],[0.38,0.38],[-0.38,0.38],[0.38,-0.38],[-0.38,-0.38],[0.68,0],[-0.68,0],[0,0.68],[0,-0.68]];
+    const timChoThoang = (lx0, lz0, rW, opts) => {
+      for (const [dx, dz] of NUDGE) {
+        const lx = lx0 + dx, lz = lz0 + dz;
+        const wx = daoWX(lx), wz = daoWZ(lz);
+        if (this._trongCho(wx, wz, rW, opts)) return [lx, lz, wx, wz];
+      }
+      return null;
+    };
+
+    const veCayHoa = (v, lx0, lz0, sc, c1, c2, c3) => {
+      const rW = 0.78 * sc;
+      const hit = timChoThoang(lx0, lz0, rW, { pad: 0.28, padDuong: 0.88, padBac: 1.05, maxDoc: 0.95, minH: 0.24 });
+      if (!hit) return;
+      const [lx, lz, wx, wz] = hit;
+      this._dangKy(wx, wz, rW, 'tet');
       const wy = daoWY(lx, lz);
       const g = gops[v];
       g.doan(wx, wy - 0.18 * sc, wz, wx + 0.14 * sc, wy + 0.88 * sc, wz - 0.06 * sc, 0.20 * sc, 0.12 * sc, 0x4e2d1d, 7);
@@ -2910,7 +2956,6 @@ class Bando3D {
       for (const [dx, dy, dz, sx, sy, sz, hex] of blobs) {
         g.them(M.ico1, hex, wx + dx * sc, wy + dy * sc, wz + dz * sc, 0, dx * 3, 0, sx * sc, sy * sc, sz * sc, 0.12);
       }
-      // Chậu gốm đỏ viền vàng dưới gốc cho cây đặt gần cổng/đình
       g.them(M.cyl8, 0xb83024, wx, wy + 0.12 * sc, wz, 0, 0, 0, 0.54 * sc, 0.32 * sc, 0.54 * sc, 0.08);
       gopsSon[v].them(M.cyl8, 0xf2c846, wx, wy + 0.28 * sc, wz, 0, 0, 0, 0.58 * sc, 0.06 * sc, 0.58 * sc, 0.06);
     };
@@ -2935,8 +2980,8 @@ class Bando3D {
       this.tetHoat.push({ k: 'den', obj: dg, hal, halMat, ph, v });
     };
 
-    // Tạo dây đèn lồng vắt cong 2 đầu trụ
-    const veCongDen = (v, wx, wy, wz, w, h, rotY = 0, soDen = 5) => {
+    // Tạo dây đèn lồng vắt cong 2 đầu trụ (đăng ký chân 2 trụ vào vatDat để 0 vật thể nào chạm cột!)
+    const veCongDen = (v, wx, wy, wz, w, h, rotY = 0, soDen = 5, dangKyTru = true) => {
       const g = gops[v], gs = gopsSon[v];
       const ca = Math.cos(rotY), sa = Math.sin(rotY);
       const toW = (lx, ly, lz) => [wx + lx * ca + lz * sa, wy + ly, wz - lx * sa + lz * ca];
@@ -2944,6 +2989,7 @@ class Bando3D {
         const [px, py, pz] = toW(sgn * w * 0.5, 0, 0);
         g.doan(px, py - 0.35, pz, px, py + h, pz, 0.12, 0.09, 0x9e221b, 8);
         gs.them(M.ico0, 0xffd24a, px, py + h + 0.14, pz, 0, 0, 0, 0.24, 0.24, 0.24, 0.08);
+        if (dangKyTru) this._dangKy(px, pz, 0.48, 'tet', true);
       }
       const [a1, a2, a3] = toW(-w * 0.5, h - 0.12, 0);
       const [b1, b2, b3] = toW(w * 0.5, h - 0.12, 0);
@@ -2956,10 +3002,12 @@ class Bando3D {
       }
     };
 
-    // Tạo Cây Nêu ngày Tết 3D (thân tre vươn cao, vòng khánh vàng, phướn đỏ phấp phới & lồng đèn treo ngọn)
-    const veCayNeu = (v, lx, lz) => {
-      const wx = daoWX(lx), wz = daoWZ(lz);
-      if (!datLienAnToan(wx, wz, 0.5, 0.20)) return;
+    // Tạo Cây Nêu ngày Tết 3D — tìm vị trí thoáng & đăng ký dấu chân!
+    const veCayNeu = (v, lx0, lz0) => {
+      const hit = timChoThoang(lx0, lz0, 0.52, { pad: 0.28, padDuong: 0.88, padBac: 1.05, maxDoc: 0.95, minH: 0.24 });
+      if (!hit) return;
+      const [lx, lz, wx, wz] = hit;
+      this._dangKy(wx, wz, 0.52, 'tet');
       const wy = daoWY(lx, lz);
       const g = gops[v], gs = gopsSon[v];
       g.doan(wx, wy - 0.2, wz, wx + 0.08, wy + 4.45, wz, 0.11, 0.045, 0x589a3c, 7);
@@ -2975,64 +3023,12 @@ class Bando3D {
       themDenTreo(v, wx - 0.28, wy + 3.85, wz, 0.92, false, lx);
     };
 
-    // Tạo Mâm Bánh Chưng, Dưa Hấu & Hộp Quà Lì Xì Tết 3D (dáng kenney_present & kenney_watermelon)
-    const veMamTet = (v, lx, lz, rotY = 0) => {
-      const wx = daoWX(lx), wz = daoWZ(lz);
-      if (!datLienAnToan(wx, wz, 0.55, 0.20)) return;
-      const wy = daoWY(lx, lz);
-      const g = gops[v], gs = gopsSon[v];
-      g.them(M.box, 0x8f241c, wx, wy + 0.22, wz, 0, rotY, 0, 1.18, 0.44, 0.88, 0.08);
-      gs.them(M.box, 0xd83226, wx, wy + 0.45, wz, 0, rotY, 0, 1.24, 0.06, 0.94, 0.06);
-      // 2 chiếc Bánh Chưng xanh vuông buộc lạt trắng
-      g.them(M.box, 0x2f8a36, wx - 0.28, wy + 0.62, wz - 0.08, 0, rotY + 0.2, 0, 0.36, 0.24, 0.36, 0.08);
-      g.them(M.box, 0xe8d898, wx - 0.28, wy + 0.62, wz - 0.08, 0, rotY + 0.2, 0, 0.38, 0.05, 0.05, 0.04);
-      g.them(M.box, 0xe8d898, wx - 0.28, wy + 0.62, wz - 0.08, 0, rotY + 0.2, 0, 0.05, 0.05, 0.38, 0.04);
-      // Quả Dưa Hấu tròn xanh đậm
-      g.them(M.ico1, 0x1e6e2b, wx + 0.26, wy + 0.66, wz - 0.1, 0, 0, 0, 0.34, 0.38, 0.34, 0.1);
-      // Hộp Quà / Bao Lì Xì đỏ thắt nơ vàng đặt cạnh
-      gs.them(M.box, 0xe62e24, wx + 0.04, wy + 0.62, wz + 0.22, 0, rotY - 0.15, 0, 0.30, 0.26, 0.30, 0.06);
-      gs.them(M.box, 0xffd646, wx + 0.04, wy + 0.62, wz + 0.22, 0, rotY - 0.15, 0, 0.32, 0.28, 0.06, 0.04);
-      gs.them(M.box, 0xffd646, wx + 0.04, wy + 0.62, wz + 0.22, 0, rotY - 0.15, 0, 0.06, 0.28, 0.32, 0.04);
-    };
-
-    // Tạo Dù Giấy Hội Xuân 3D (dáng polyfork_bangasa-paper-umbrella)
-    const veDuGiay = (v, lx, lz, cMai) => {
-      const wx = daoWX(lx), wz = daoWZ(lz);
-      if (!datLienAnToan(wx, wz, 0.45, 0.20)) return;
-      const wy = daoWY(lx, lz);
-      const g = gops[v], gs = gopsSon[v];
-      g.doan(wx, wy - 0.12, wz, wx, wy + 1.48, wz, 0.06, 0.045, 0x6e3a1e, 6);
-      gs.them(M.cone6, cMai, wx, wy + 1.54, wz, 0, lx, 0, 1.48, 0.44, 1.48, 0.1);
-      gs.them(M.ico0, 0xffd64a, wx, wy + 1.78, wz, 0, 0, 0, 0.16, 0.16, 0.16, 0.06);
-    };
-
-    // Tạo Đèn Cột Cung Đình 3D (dáng polyfork_andon-floor-lantern) cho vùng núi Đỉnh Sấm Khan
-    const veDenCot = (v, lx, lz) => {
-      const wx = daoWX(lx), wz = daoWZ(lz);
-      if (!datLienAnToan(wx, wz, 0.42, 0.20)) return;
-      const wy = daoWY(lx, lz);
-      const g = gops[v], gs = gopsSon[v];
-      g.them(M.box, 0x4d2616, wx, wy + 0.22, wz, 0, 0, 0, 0.56, 0.46, 0.56, 0.1);
-      g.doan(wx, wy + 0.4, wz, wx, wy + 1.42, wz, 0.11, 0.09, 0x5c2c18, 8);
-      gs.them(M.cone4, 0xc83222, wx, wy + 2.02, wz, 0, Math.PI * 0.25, 0, 0.82, 0.34, 0.82, 0.08);
-      gs.them(M.ico0, 0xffd64a, wx, wy + 2.22, wz, 0, 0, 0, 0.16, 0.22, 0.16, 0.06);
-      const core = new THREE.Mesh(this._g(new THREE.BoxGeometry(0.36, 0.48, 0.36)), mDenAndon);
-      core.position.set(wx, wy + 1.62, wz);
-      const halMat = this._m(new THREE.SpriteMaterial({
-        map: this.quangTex, color: 0xffb838, transparent: true, opacity: 0,
-        blending: THREE.AdditiveBlending, depthWrite: false,
-      }));
-      const hal = new THREE.Sprite(halMat);
-      hal.scale.set(2.5, 2.5, 1);
-      hal.position.set(wx, wy + 1.62, wz);
-      grpV[v].add(core, hal);
-      this.tetHoat.push({ k: 'den', obj: core, hal, halMat, ph: lx * 2.1 + lz, v, fixed: true });
-    };
-
-    // Tạo Cờ Phướn Đền Thượng 3D phấp phới trên gió núi
-    const veCoPhuon = (v, lx, lz, vang = false) => {
-      const wx = daoWX(lx), wz = daoWZ(lz);
-      if (!datLienAnToan(wx, wz, 0.35, 0.20)) return;
+    // Tạo Cờ Phướn Đền Thượng 3D phấp phới trên gió núi — tìm vị trí thoáng & đăng ký dấu chân!
+    const veCoPhuon = (v, lx0, lz0, vang = false) => {
+      const hit = timChoThoang(lx0, lz0, 0.42, { pad: 0.26, padDuong: 0.85, padBac: 1.0, maxDoc: 1.05, minH: 0.24 });
+      if (!hit) return;
+      const [lx, lz, wx, wz] = hit;
+      this._dangKy(wx, wz, 0.42, 'tet');
       const wy = daoWY(lx, lz);
       gops[v].doan(wx, wy - 0.18, wz, wx, wy + 2.85, wz, 0.07, 0.04, 0x6b2814, 6);
       gopsSon[v].them(M.ico0, 0xffd446, wx, wy + 2.94, wz, 0, 0, 0, 0.16, 0.24, 0.16, 0.06);
@@ -3042,69 +3038,42 @@ class Bando3D {
       this.tetHoat.push({ k: 'co', obj: co, ph: lx + lz * 1.5, v });
     };
 
-    // ===== VÙNG 0 — BÃI SƯƠNG (Tết Quê Hoa Đào, Cây Nêu, Mâm Bánh Chưng & Dây Đèn Lồng) =====
+    // ===== VÙNG 0 — BÃI SƯƠNG (Tết Quê Hoa Đào, Cây Nêu & Dây Đèn Lồng Cầu Sông Làng — 0 cổng chồng trước Cổng Gạch!) =====
     for (const [lx, lz, sc] of [
-      [-7.2, 4.9, 1.05], [-5.2, 3.8, 0.96], [-4.6, 5.2, 1.02], [-2.7, 4.8, 1.08],
-      [-5.1, 1.4, 0.98], [-3.2, 1.9, 0.95], [-5.3, -1.6, 1.06],
+      [-6.4, 5.2, 1.00], [-5.1, 3.6, 0.96], [-2.05, 4.35, 1.02], [-3.85, 1.65, 0.95],
+      [-7.8, 1.8, 0.96], [-4.85, -1.55, 0.98], [-8.65, 2.85, 0.96],
     ]) veCayHoa(0, lx, lz, sc, 0xff7aa8, 0xffa8c6, 0xffd4e4);
-    veCayNeu(0, -4.55, 4.05);
-    veCayNeu(0, -7.6, -1.4);
-    veMamTet(0, -2.95, 5.15, -0.25);
-    veMamTet(0, -7.25, 3.95, 0.38);
-    // Dây đèn lồng vắt ngang trước Cổng Gạch & trên Cầu Sông Làng
-    veCongDen(0, daoWX(-3.7), daoWY(-3.7, 5.42), daoWZ(5.42), 3.4, 2.5, 0, 5);
+    veCayNeu(0, -5.05, 4.55);
+    veCayNeu(0, -8.15, -1.65);
+    // Dây đèn lồng vắt ngang duyên dáng trên Cầu Sông Làng (không chắn Cổng Gạch!)
     const czC = 3.1, cxC = daoSuoiX(czC);
-    veCongDen(0, daoWX(cxC), Math.max(0.32, daoWY(cxC, czC)) + 0.45, daoWZ(czC), 3.3, 2.05, 0, 4);
+    veCongDen(0, daoWX(cxC), Math.max(0.32, daoWY(cxC, czC)) + 0.48, daoWZ(czC), 3.3, 2.15, 0, 4, false);
 
-    // ===== VÙNG 1 — VỊNH NỒM (Tết Hội Làng Hoa Mai Vàng, Cổng Đèn Lồng, Dù Giấy & Đài Trống Lân) =====
+    // ===== VÙNG 1 — VỊNH NỒM (Tết Hội Làng Hoa Mai Vàng & Cổng Đèn Lồng Quảng Trường Sân Đình — 0 cổng chồng lên Cầu Gió!) =====
     for (const [lx, lz, sc] of [
-      [2.6, 4.5, 1.02], [4.6, 4.9, 1.08], [7.2, 4.2, 1.05], [6.6, 2.8, 0.96],
-      [4.9, 2.2, 1.00], [2.4, 2.3, 0.95], [7.0, 0.2, 1.02],
+      [2.65, 4.55, 1.00], [3.55, 3.95, 1.00], [7.85, 3.75, 1.00], [6.65, 2.85, 0.96],
+      [4.75, 2.05, 0.98], [1.95, 2.15, 0.94], [4.55, -0.25, 0.96],
     ]) veCayHoa(1, lx, lz, sc, 0xffcf1f, 0xffe454, 0xfff29c);
-    // Cổng vòm đèn lồng rực rỡ trước Sân Đình & trên lối lên Cầu Gió
-    veCongDen(1, daoWX(5.9), daoWY(5.9, 5.25), daoWZ(5.25), 4.2, 2.85, 0, 6);
-    veCongDen(1, daoWX(7.15), daoWY(7.15, 0.42), daoWZ(0.42), 2.9, 2.45, Math.PI * 0.5, 4);
-    // 4 Dù Giấy Hội Xuân nhiều sắc màu tô điểm Chợ Quê
-    for (const [lx, lz, col] of [
-      [4.2, 4.1, 0xe83228], [4.3, 5.2, 0xffc82e], [7.35, 3.85, 0x2ca87a], [7.15, 5.05, 0xff6b9c],
-    ]) veDuGiay(1, lx, lz, col);
-    // Đài Trống Lân & Chiêng Đồng Hội Xuân ngay góc đông quảng trường Sân Đình
-    {
-      const tx = daoWX(5.25), tz = daoWZ(4.82), ty = daoWY(5.25, 4.82);
-      gops[1].them(M.box, 0x7a3418, tx, ty + 0.16, tz, 0, 0.2, 0, 1.25, 0.34, 1.1, 0.08);
-      gopsSon[1].them(M.cyl10, 0xd9261e, tx - 0.12, ty + 0.72, tz, 0, 0.2, Math.PI * 0.5, 0.68, 0.62, 0.68, 0.08);
-      gops[1].them(M.cyl10, 0xf7e6b8, tx - 0.12, ty + 0.72, tz, 0, 0.2, Math.PI * 0.5, 0.56, 0.66, 0.56, 0.04);
-      // Giá treo Chiêng Đồng vàng rực bên cạnh
-      gops[1].doan(tx + 0.55, ty + 0.2, tz - 0.35, tx + 0.55, ty + 1.48, tz - 0.35, 0.06, 0.05, 0x6b2814, 6);
-      gops[1].doan(tx + 0.55, ty + 0.2, tz + 0.35, tx + 0.55, ty + 1.48, tz + 0.35, 0.06, 0.05, 0x6b2814, 6);
-      gops[1].doan(tx + 0.55, ty + 1.45, tz - 0.42, tx + 0.55, ty + 1.45, tz + 0.42, 0.06, 0.06, 0x9e241c, 6);
-      gopsSon[1].them(M.cyl10, 0xffd23a, tx + 0.55, ty + 0.94, tz, 0, 0, Math.PI * 0.5, 0.56, 0.10, 0.56, 0.08);
-      veMamTet(1, 6.62, 4.82, -0.3);
-    }
+    // Cổng vòm đèn lồng mở thoáng mép nam sân gạch Sân Đình (tách hẳn 2 gian Chợ Quê & đống lửa)
+    veCongDen(1, daoWX(5.9), daoWY(5.9, 5.26), daoWZ(5.26), 3.65, 2.78, 0, 5, true);
 
-    // ===== VÙNG 2 — ĐỈNH SẤM KHAN (Đào Rừng Tuyết, Đèn Cột Cung Đình, Cờ Phướn Đền Thượng & Đỉnh Đồng Giao Thừa) =====
+    // ===== VÙNG 2 — ĐỈNH SẤM KHAN (Đào Rừng Tuyết, Cờ Phướn Đền Thượng & Đỉnh Đồng Giao Thừa — đèn trụ dùng 100% asset 3D thật, 0 chồng đôi!) =====
     for (const [lx, lz, sc] of [
-      [4.2, -1.8, 0.98], [5.8, -2.1, 0.94], [-1.5, -4.1, 1.02], [-3.4, -4.2, 0.98],
-      [0.3, -5.8, 0.95], [2.5, -5.9, 0.95],
+      [3.85, -3.55, 0.95], [6.45, -2.55, 0.92], [-1.25, -4.85, 0.96], [-3.65, -4.75, 0.94],
+      [0.35, -5.65, 0.92], [2.75, -5.75, 0.92],
     ]) veCayHoa(2, lx, lz, sc, 0xffc6d8, 0xffe6ee, 0xfff8e2);
-    // 8 Đèn Cột Cung Đình soi sáng đường núi lên Đỉnh Sấm
-    for (const [lx, lz] of [
-      [4.35, -2.05], [5.65, -2.05], [1.15, -3.15], [2.45, -3.15],
-      [-1.75, -4.15], [-3.25, -4.15], [0.55, -5.55], [2.25, -5.55],
-    ]) veDenCot(2, lx, lz);
-    // 6 Cờ Phướn Đền Thượng đỏ vàng đón gió đỉnh núi
     for (const [lx, lz, vg] of [
-      [4.1, -2.6, false], [5.9, -2.6, true], [-1.5, -4.9, true], [-3.5, -4.9, false],
-      [0.2, -6.5, false], [2.6, -6.5, true],
+      [4.05, -2.75, false], [5.95, -2.75, true], [-1.45, -5.25, true], [-3.55, -5.05, false],
+      [0.25, -6.45, false], [2.65, -6.45, true],
     ]) veCoPhuon(2, lx, lz, vg);
-    // Đỉnh Đồng Giao Thừa trên đàn tế Đỉnh Sấm (tỏa ánh vàng rực về đêm)
+    // Đỉnh Đồng Giao Thừa đặt gọn ngay chính giữa bậc thềm đàn tế Đỉnh Sấm (tách rõ khỏi bậc thang núi!)
     {
-      const sx = daoWX(1.4), sz = daoWZ(-5.35), sy = daoWY(1.4, -5.35);
-      gopsSon[2].them(M.cyl10, 0xe8b434, sx, sy + 0.56, sz, 0, 0, 0, 0.88, 0.62, 0.88, 0.1);
-      gopsSon[2].them(M.cyl10, 0xffd858, sx, sy + 0.88, sz, 0, 0, 0, 0.98, 0.12, 0.98, 0.08);
+      const sx = daoWX(1.4), sz = daoWZ(-5.32), sy = daoWY(1.4, -5.32);
+      gopsSon[2].them(M.cyl10, 0xe8b434, sx, sy + 0.52, sz, 0, 0, 0, 0.78, 0.56, 0.78, 0.1);
+      gopsSon[2].them(M.cyl10, 0xffd858, sx, sy + 0.80, sz, 0, 0, 0, 0.88, 0.10, 0.88, 0.08);
       const emMat = this._m(new THREE.MeshBasicMaterial({ color: 0xffb832 }));
-      const em = new THREE.Mesh(this._g(new THREE.ConeGeometry(0.32, 0.68, 6)), emMat);
-      em.position.set(sx, sy + 1.18, sz);
+      const em = new THREE.Mesh(this._g(new THREE.ConeGeometry(0.28, 0.60, 6)), emMat);
+      em.position.set(sx, sy + 1.08, sz);
       grpV[2].add(em);
       this.tetHoat.push({ k: 'lua', obj: em, ph: 1.4, v: 2 });
     }
@@ -3131,22 +3100,55 @@ class Bando3D {
     }
   }
 
-  // Gắn trực tiếp toàn bộ bộ asset 3D thu thập thật từ tai-nguyen/3d/mau/ (đã nén vào dc.js) lên 3 miền hòn đảo!
+  // Gắn trực tiếp toàn bộ bộ asset 3D thu thập thật từ tai-nguyen/3d/mau/ (đã nén vào dc.js) lên 3 miền hòn đảo — KIỂM SOÁT 0 CHỒNG LẤN & CHUẨN LOGIC ĐỊA LÝ!
   nangCapDaoAsset3D() {
     if (!this.mo_ || this.tetHero || typeof LUOI === 'undefined' || typeof vatDat !== 'function') return;
     if (!LUOI.dc_chuamay && !LUOI.dc_daurong && !LUOI.dc_cakoi && !LUOI.dc_banhchung) return;
     this.tetHero = [];
     this.asset3D = [];
 
-    const dat = (v, ten, lx, lz, sc, ry = 0, dy = 0) => {
+    // Bộ đặt chuẩn cho mọi vật thể trên đất liền: tự tìm ô thoáng sát nhất trong bán kính nhỏ nếu vướng nhẹ, LUÔN đảm bảo 0 chồng lấn nước/dốc/đường/bậc thang/vật thể!
+    const NUDGE3D = [[0,0],[0.32,0],[-0.32,0],[0,0.32],[0,-0.32],[0.35,0.35],[-0.35,0.35],[0.35,-0.35],[-0.35,-0.35],[0.62,0],[-0.62,0],[0,0.62],[0,-0.62]];
+    const datAnToan = (v, ten, lx0, lz0, sc, ry = 0, dy = 0, rW = 0.68, o = {}) => {
+      if (!LUOI[ten] || !this.tetVung[v]) return null;
+      const checkOpts = Object.assign({ pad: 0.24, padDuong: 0.82, padBac: 0.98, maxDoc: 0.95, minH: 0.24 }, o);
+      const listOff = o.noNudge ? [[0, 0]] : NUDGE3D;
+      let hit = null;
+      for (const [dx, dz] of listOff) {
+        const lx = lx0 + dx, lz = lz0 + dz;
+        const wx = daoWX(lx), wz = daoWZ(lz);
+        if (this._trongCho(wx, wz, rW, checkOpts)) { hit = [lx, lz, wx, wz]; break; }
+      }
+      if (!hit) return null;
+      const [lx, lz, wx, wz] = hit;
+      try {
+        const m = vatDat(ten);
+        if (!m) return null;
+        const wy = Math.max(0.22, daoWY(lx, lz));
+        m.position.set(wx, wy + dy, wz);
+        m.scale.setScalar(sc);
+        m.rotation.y = ry;
+        m.userData.ten = ten;
+        m.userData.rW = rW;
+        this.tetVung[v].add(m);
+        this.tetHero.push(m);
+        this.asset3D.push(m);
+        this._dangKy(wx, wz, rW, 'asset');
+        return m;
+      } catch (_) { return null; }
+    };
+
+    // Bộ đặt riêng cho công trình biểu tượng gắn trên bệ/cổng cố định (Hòn Hải Đăng ngoài khơi, Cổng Núi Torii bắc ngang lối phẳng, Sao Vàng trên đỉnh đền)
+    const datBieuTuong = (v, ten, wx, yAbs, wz, sc, ry = 0) => {
       if (!LUOI[ten] || !this.tetVung[v]) return null;
       try {
         const m = vatDat(ten);
         if (!m) return null;
-        const wx = daoWX(lx), wz = daoWZ(lz), wy = Math.max(0.22, daoWY(lx, lz));
-        m.position.set(wx, wy + dy, wz);
+        m.position.set(wx, yAbs, wz);
         m.scale.setScalar(sc);
         m.rotation.y = ry;
+        m.userData.ten = ten;
+        m.userData.dacBiet = true;
         this.tetVung[v].add(m);
         this.tetHero.push(m);
         this.asset3D.push(m);
@@ -3154,110 +3156,134 @@ class Bando3D {
       } catch (_) { return null; }
     };
 
-    // --- Vùng 0 (Bãi Sương): Giếng Làng, Cối Xay Gió, Chòi Nghỉ Ven Hồ, Đụn Rơm, Xe Thồ, Chuối Quê, Tre Làng, Cây Mưa, Nấm Rừng, Đèn Đá & Bonsai ---
-    dat(0, 'dc_banhchung', -3.02, 5.08, 0.78, 0.35, 0.36);
-    dat(0, 'dc_duahau',    -2.78, 5.18, 0.80, 0.2,  0.34);
-    dat(0, 'dc_hopqua',    -7.18, 4.02, 0.92, 0.45, 0.32);
-    dat(0, 'dc_dentre',    -4.38, 4.88, 1.12, 0.0,  0.02);
-    dat(0, 'dc_dentre',    -3.02, 4.88, 1.12, 0.0,  0.02);
-    dat(0, 'dc_dentre',    -5.82, -1.65, 1.15, 0.3, 0.02);
-    // Giếng Làng cổ, Khóm Ngô Lúa đồng quê & Chòi nghỉ ven hồ Ao Làng
-    dat(0, 'dc_gienglang', -5.42, -0.92, 0.96, 0.35, -0.04);
-    dat(0, 'dc_gienglang', -7.25,  3.62, 0.92, -0.4, -0.04);
+    // === 1. CÔNG TRÌNH BIỂU TƯỢNG CHUẨN LOGIC ĐỊA LÝ ===
+    // a) Ngọn Hải Đăng đặt trên Hòn Hải Đăng ngoài khơi đông nam (cách xa Cầu Gió 16m, tách hẳn đường tàu buồm!)
+    if (this._haiDangPos && LUOI.dc_haidang) {
+      const hp = this._haiDangPos;
+      const hd = datBieuTuong(1, 'dc_haidang', hp.wx, hp.wy - 0.04, hp.wz, 1.36, -0.55);
+      if (hd) {
+        this._themQuang(hp.wx, hp.wy + 4.95, hp.wz, 9.2, 0xfff08a, 0.98, 1, false, 0.18);
+        const lHd = new THREE.PointLight(0xffe882, 0, 22, 1.35);
+        lHd.position.set(hp.wx, hp.wy + 4.85, hp.wz);
+        this.s.add(lHd);
+        this.denVung.push({ light: lHd, ph: 7.7, dayI: 0.0, nightI: 8.2, spd: 2.2, amp: 0.28, v: 1 });
+      }
+    }
+    // b) Cổng Núi Torii đặt chuẩn giữa khoảng phẳng không bậc thang (lx=6.06, lz=-0.28) ngay trước chân dãy bậc đá Vách Dê!
+    if (LUOI.dc_congnui) {
+      const tx = 6.06, tz = -0.28, twx = daoWX(tx), twz = daoWZ(tz), twy = daoWY(tx, tz);
+      const tRy = 0.28;
+      const cg = datBieuTuong(2, 'dc_congnui', twx, twy - 0.06, twz, 1.28, tRy);
+      if (cg) {
+        const ca = Math.cos(tRy), sa = Math.sin(tRy);
+        for (const sgn of [-1, 1]) {
+          this._dangKy(twx + sgn * 1.15 * ca, twz - sgn * 1.15 * sa, 0.38, 'asset', true);
+        }
+      }
+    }
+    // c) Sao Vàng tỏa sáng trên nóc Đền Thượng Đỉnh Sấm
+    datBieuTuong(2, 'dc_saovang', daoWX(1.40), daoWY(1.40, -6.30) + 4.48, daoWZ(-6.30), 1.08, 0.0);
+
+    // === 2. VÙNG 0 — BÃI SƯƠNG (Giếng Làng, Chòi Nghỉ Ao Làng, Ngô Lúa, Đụn Rơm, Xe Thồ, Cây Mưa, Chuối, Tre, Nấm, Đèn Đá & Quà Tết) ===
+    // Một Giếng Làng cổ đặt tại thảm cỏ bằng phẳng thoáng giữa làng (giữa Ruộng Cạn và Ao Làng!)
+    datAnToan(0, 'dc_gienglang', -4.25,  1.85, 0.96,  0.35, -0.04, 0.78, { maxDoc: 0.75 });
+    // Chòi Nghỉ gỗ thoáng trên bãi cỏ phía tây bắc Ao Làng
+    datAnToan(0, 'dc_choigo',    -3.85, -0.45, 0.92,  0.52, -0.05, 1.02, { maxDoc: 0.75 });
+    // Khóm Ngô Lúa vàng rực quanh đồng Ruộng Cạn
     for (const [lx, lz, sc, ry] of [
-      [-7.25, 1.38, 1.05, 0.3], [-7.55, 1.62, 0.98, 1.4], [-6.92, 1.15, 0.95, 2.5], [-5.02, 1.85, 0.96, 0.8],
-    ]) dat(0, 'dc_coixay', lx, lz, sc, ry, -0.04);
-    dat(0, 'dc_choigo',    -4.18,  0.18, 0.92, 0.45, -0.05);
-    dat(0, 'dc_xetho',     -6.85,  2.85, 0.92, 0.65, 0.0);
-    dat(0, 'dc_dongrom',   -5.15,  1.32, 0.96, 0.2,  0.0);
-    dat(0, 'dc_dongrom',   -7.65,  3.08, 0.88, 1.4,  0.0);
-    dat(0, 'dc_dongrom',   -6.62,  3.42, 0.84, 2.3,  0.0);
-    dat(0, 'dc_bonsai',    -4.28,  4.42, 0.78, 0.3,  0.04);
-    dat(0, 'dc_bonsai',    -3.12,  4.42, 0.78, -0.3, 0.04);
-    dat(0, 'dc_denda',     -5.65, -0.58, 0.88, 0.1,  -0.02);
-    dat(0, 'dc_denda',     -6.35, -0.42, 0.88, -0.2, -0.02);
+      [-7.45, 1.25, 1.00, 0.3], [-7.85, 2.05, 0.95, 1.4], [-6.85, 0.65, 0.94, 2.5], [-4.95, 1.55, 0.94, 0.8],
+    ]) datAnToan(0, 'dc_coixay', lx, lz, sc, ry, -0.04, 0.52);
+    // Xe Thồ & Đụn Rơm dân dã ven làng (tách thoáng khỏi bậc thang!)
+    datAnToan(0, 'dc_xetho',     -7.05,  2.75, 0.90,  0.65,  0.00, 0.65);
+    datAnToan(0, 'dc_dongrom',   -5.15,  0.95, 0.90,  0.20,  0.00, 0.65);
+    datAnToan(0, 'dc_dongrom',   -8.15,  3.15, 0.86,  1.40,  0.00, 0.62);
+    datAnToan(0, 'dc_dongrom',   -6.65,  3.55, 0.84,  2.30,  0.00, 0.62);
+    // Cặp Đèn Tre, Bonsai & Quà Tết đặt thoáng hai bên ngoài Cổng Gạch Tam Quan (0 đụng mái cổng!)
+    datAnToan(0, 'dc_dentre',    -5.25,  4.85, 1.05,  0.00,  0.02, 0.48);
+    datAnToan(0, 'dc_dentre',    -2.22,  4.68, 1.05,  0.00,  0.02, 0.48);
+    datAnToan(0, 'dc_bonsai',    -5.15,  4.12, 0.78,  0.30,  0.02, 0.45);
+    datAnToan(0, 'dc_bonsai',    -2.42,  4.05, 0.78, -0.30,  0.02, 0.45);
+    datAnToan(0, 'dc_banhchung', -2.55,  5.62, 0.84,  0.35,  0.02, 0.42);
+    datAnToan(0, 'dc_duahau',    -1.95,  5.68, 0.84,  0.20,  0.02, 0.42);
+    datAnToan(0, 'dc_hopqua',    -7.15,  5.35, 0.90,  0.45,  0.02, 0.44);
+    // Đèn Đá Cổ đặt thoáng bên ngoài lối lên Cây Đa
+    datAnToan(0, 'dc_denda',     -6.45, -0.42, 0.88,  0.10, -0.02, 0.44);
+    datAnToan(0, 'dc_denda',     -4.65, -0.35, 0.88, -0.20, -0.02, 0.44);
     // Thực vật 3D thật Bãi Sương: Cây Mưa cổ thụ, Chuối Quê, Tre Làng & Khóm Nấm Đỏ quanh gốc Đa
-    dat(0, 'dc_caymua',    -8.45,  3.25, 1.05, 0.4,  -0.08);
-    dat(0, 'dc_caymua',    -4.78,  5.68, 0.96, 2.1,  -0.08);
+    datAnToan(0, 'dc_caymua',    -8.95,  2.85, 1.02,  0.40, -0.06, 0.96);
+    datAnToan(0, 'dc_caymua',    -4.55,  6.05, 0.94,  2.10, -0.06, 0.92);
     for (const [lx, lz, sc, ry] of [
-      [-8.65, 4.95, 0.92, 0.2], [-7.85, 1.95, 0.88, 1.5], [-4.65, 3.85, 0.85, 2.6],
-      [-3.25, 5.55, 0.88, 0.9], [-1.45, 4.95, 0.84, 3.4],
-    ]) dat(0, 'dc_caychuoi', lx, lz, sc, ry, -0.04);
+      [-9.05, 5.25, 0.90, 0.2], [-8.25, 1.65, 0.86, 1.5], [-4.55, 3.15, 0.84, 2.6],
+      [-3.15, 6.05, 0.86, 0.9], [-1.35, 4.15, 0.84, 3.4],
+    ]) datAnToan(0, 'dc_caychuoi', lx, lz, sc, ry, -0.04, 0.56);
     for (const [lx, lz, sc, ry] of [
-      [-8.15, -0.85, 1.05, 0.3], [-5.25, -2.55, 1.02, 1.7], [-7.65, -2.95, 1.08, 2.9], [-3.65, -1.25, 0.96, 0.8],
-    ]) dat(0, 'dc_buitre', lx, lz, sc, ry, -0.05);
+      [-8.35, -0.95, 1.00, 0.3], [-5.05, -2.95, 0.98, 1.7], [-7.95, -3.25, 1.02, 2.9], [-3.45, -1.25, 0.94, 0.8],
+    ]) datAnToan(0, 'dc_buitre', lx, lz, sc, ry, -0.05, 0.72);
     for (const [lx, lz, sc, ry] of [
-      [-7.05, -1.35, 0.86, 0.4], [-5.88, -2.62, 0.82, 1.9], [-7.25, -2.42, 0.90, 3.1], [-4.52, 0.62, 0.78, 2.2],
-    ]) dat(0, 'dc_namdo', lx, lz, sc, ry, 0.0);
+      [-7.35, -0.95, 0.84, 0.4], [-5.85, -3.25, 0.80, 1.9], [-7.55, -2.65, 0.86, 3.1], [-4.65, 0.65, 0.76, 2.2],
+    ]) datAnToan(0, 'dc_namdo', lx, lz, sc, ry, 0.00, 0.42);
 
-    // --- Vùng 1 (Vịnh Nồm): Ngọn Hải Đăng ven biển, Đình Phụ, Chòi Ven Đầm Sen, Gian Hàng & Quầy Chợ Quê, Lửa Trại, Dừa Biển, Chuối Quê & Lễ Hội ---
-    dat(1, 'dc_dentho',     7.82, 2.52, 1.08, -0.52, -0.06);
-    dat(1, 'dc_haidang',    9.22, 0.78, 1.15, -0.35, -0.10);
-    dat(1, 'dc_choigo',     5.28, 0.98, 0.94, -0.55, -0.05);
-    dat(1, 'dc_gianhang',   4.38, 5.12, 0.96,  0.22, -0.04);
-    dat(1, 'dc_quayan',     7.32, 4.92, 0.96, -0.38, -0.04);
-    dat(1, 'dc_xetho',      3.82, 4.65, 0.92, -0.45, 0.0);
-    dat(1, 'dc_luatrai',    5.88, 5.42, 0.88,  0.3,  0.02);
-    dat(1, 'dc_bonsai',     4.95, 3.88, 0.82,  0.2,  0.04);
-    dat(1, 'dc_bonsai',     6.85, 3.88, 0.82, -0.2,  0.04);
-    dat(1, 'dc_dugiay',     4.58, 4.35, 1.14, 0.2,   0.0);
-    dat(1, 'dc_dugiay',     7.10, 4.55, 1.14, -0.4,  0.0);
-    dat(1, 'dc_daurong',    6.35, 5.08, 0.86, -0.42, 0.38);
-    dat(1, 'dc_tronglan',   5.52, 5.12, 0.82, 0.25,  0.22);
-    dat(1, 'dc_trongle',    4.88, 4.88, 0.78, 0.12,  0.18);
-    dat(1, 'dc_kieuruoc',   6.85, 4.82, 0.86, -0.6,  0.12);
-    dat(1, 'dc_hopqua',     6.52, 4.78, 0.84, 0.3,   0.36);
-    dat(1, 'dc_duahau',     6.72, 4.88, 0.76, 0.1,   0.36);
-    dat(1, 'dc_chieng',     5.12, 4.68, 0.84, 0.3,   0.18);
-    // Dừa Biển, Cây Mưa & Chuối Quê ven Vịnh Nồm
-    dat(1, 'dc_caymua',     6.82, 1.68, 0.98, 1.2,  -0.08);
+    // === 3. VÙNG 1 — VỊNH NỒM (Quảng trường Sân Đình & Chợ Quê rộng thoáng, Chòi Ven Đầm Sen, Dừa Biển, Chuối Quê) ===
+    // Chòi Nghỉ đặt thoáng trên bãi cỏ phẳng phía bắc Đầm Sen (sl = 0.16, hướng nhìn trọn mặt đầm!)
+    datAnToan(1, 'dc_choigo',     3.45, -0.45, 0.96, -0.25, -0.05, 1.08, { maxDoc: 0.50, noNudge: true });
+    // Hai quầy Chợ Quê 3D (dc_gianhang & dc_quayan) đặt cân đối cánh trước sân gạch Bát Tràng (0 chạm mái, 0 chạm trụ cổng đèn!)
+    const oSan = { pad: 0.22, choDuong: true, choBac: true, maxDoc: 1.25, minH: 0.24, noNudge: true };
+    datAnToan(1, 'dc_gianhang',   4.45,  5.28, 0.80,  0.22, -0.04, 0.78, oSan);
+    datAnToan(1, 'dc_quayan',     7.35,  5.24, 0.86, -0.32, -0.04, 0.78, oSan);
+    // Đạo cụ Hội Xuân bày gọn hai cánh đại lộ trên sân gạch Sân Đình (tách rạch ròi đống lửa giữa sân & 2 trụ cổng đèn!)
+    datAnToan(1, 'dc_tronglan',   5.12,  4.84, 0.78,  0.25,  0.02, 0.42, oSan);
+    datAnToan(1, 'dc_chieng',     6.68,  4.84, 0.80, -0.25,  0.02, 0.42, oSan);
+    datAnToan(1, 'dc_daurong',    5.52,  5.58, 0.82,  0.30,  0.04, 0.42, oSan);
+    datAnToan(1, 'dc_kieuruoc',   6.32,  5.58, 0.80, -0.32,  0.04, 0.46, oSan);
+    datAnToan(1, 'dc_dugiay',     3.68,  4.82, 1.00,  0.20,  0.00, 0.62, { pad: 0.24, padDuong: 0.65, maxDoc: 1.05, minH: 0.24, noNudge: true });
+    datAnToan(1, 'dc_dugiay',     7.95,  4.75, 1.00, -0.40,  0.00, 0.62, { pad: 0.24, padDuong: 0.65, maxDoc: 1.05, minH: 0.24, noNudge: true });
+    datAnToan(1, 'dc_hopqua',     4.78,  5.66, 0.82,  0.30,  0.02, 0.36, oSan);
+    datAnToan(1, 'dc_duahau',     7.02,  5.64, 0.76,  0.10,  0.02, 0.36, oSan);
+    datAnToan(1, 'dc_bonsai',     4.42,  3.58, 0.78,  0.20,  0.02, 0.42, oSan);
+    datAnToan(1, 'dc_bonsai',     7.38,  3.58, 0.78, -0.20,  0.02, 0.42, oSan);
+    datAnToan(1, 'dc_xetho',      3.35,  4.95, 0.90, -0.45,  0.00, 0.65);
+    // Dừa Biển, Cây Mưa & Chuối Quê ven Vịnh Nồm (0 mọc trên cầu thang!)
+    datAnToan(1, 'dc_caymua',     5.15,  1.25, 0.96,  1.20, -0.06, 0.92);
     for (const [lx, lz, sc, ry] of [
-      [2.15, 5.45, 1.05, 0.4], [3.55, 5.52, 1.00, 1.9], [7.88, 4.55, 1.08, -0.6],
-      [8.65, 1.95, 1.04, 2.5], [9.45, 0.18, 0.98, 1.1], [1.18, 5.35, 0.94, 3.2],
-    ]) dat(1, 'dc_duabien', lx, lz, sc, ry, -0.08);
+      [2.65, 5.45, 1.02, 0.4], [3.65, 5.65, 0.98, 1.9], [8.15, 4.55, 1.02, -0.6],
+      [8.75, 2.05, 1.00, 2.5], [9.55, 0.15, 0.96, 1.1], [2.15, 3.65, 0.92, 3.2],
+    ]) datAnToan(1, 'dc_duabien', lx, lz, sc, ry, -0.06, 0.64);
     for (const [lx, lz, sc, ry] of [
-      [1.05, 3.92, 0.88, 0.5], [2.25, 3.72, 0.86, 2.2], [5.85, 0.35, 0.85, 1.4], [7.45, 3.45, 0.84, 3.0],
-    ]) dat(1, 'dc_caychuoi', lx, lz, sc, ry, -0.04);
-    // Ánh sáng hải đăng & lửa trại lễ hội ban đêm
-    if (LUOI.dc_haidang) {
-      const yHd = Math.max(0.3, daoWY(9.22, 0.78)) + 4.35;
-      this._themQuang(daoWX(9.22), yHd, daoWZ(0.78), 7.8, 0xfff08a, 0.96, 1, false, 0.15);
-    }
-    if (LUOI.dc_luatrai) {
-      const yLt = Math.max(0.3, daoWY(5.88, 5.42)) + 0.55;
-      this._themQuang(daoWX(5.88), yLt, daoWZ(5.42), 5.2, 0xff6e20, 0.92, 1, false, 0.25);
-    }
+      [0.95, 3.92, 0.86, 0.5], [2.05, 3.25, 0.84, 2.2], [5.45, 0.35, 0.84, 1.4], [7.65, 3.15, 0.82, 3.0],
+    ]) datAnToan(1, 'dc_caychuoi', lx, lz, sc, ry, -0.04, 0.56);
 
-    // --- Vùng 2 (Đỉnh Sấm Khan): Cổng Núi Torii, Chùa Nhiều Tầng, Miếu Núi Hoàng Kim, 3 Tháp Đá Cổ, Dãy 8 Đèn Đá Cổ, Lửa Trại Rừng Than & Bonsai ---
-    dat(2, 'dc_congnui',    5.58, -1.25, 1.36, 0.38, -0.10);
-    dat(2, 'dc_chuamay',   -3.68, -4.18, 1.48, 0.42, -0.08);
-    dat(2, 'dc_mieuhoa',   -0.82, -5.28, 1.04, 0.15, -0.08);
-    dat(2, 'dc_thapda',    -3.85, -5.22, 1.08, 0.4,  -0.06);
-    dat(2, 'dc_thapda',     3.18, -5.65, 1.12, -0.3, -0.06);
-    dat(2, 'dc_thapda',     6.08, -2.85, 0.96, 0.2,  -0.06);
-    dat(2, 'dc_luatrai',    0.78, -3.55, 0.92, 0.4,  0.02);
-    dat(2, 'dc_luatrai',    2.72, -3.28, 0.90, 1.8,  0.02);
-    dat(2, 'dc_dencot',     4.55, -2.05, 1.06, 0.0,  0.0);
-    dat(2, 'dc_dencot',     5.45, -2.05, 1.06, 0.0,  0.0);
-    dat(2, 'dc_dencot',     0.72, -5.78, 1.10, 0.2,  0.0);
-    dat(2, 'dc_dencot',     2.08, -5.78, 1.10, -0.2, 0.0);
-    dat(2, 'dc_boduoc',     1.18, -3.12, 0.96, 0.0,  0.05);
-    dat(2, 'dc_boduoc',     2.42, -3.12, 0.96, 0.0,  0.05);
-    dat(2, 'dc_chieng',     2.18, -6.02, 0.88, -0.3, 0.18);
-    dat(2, 'dc_saovang',    1.40, -6.30, 1.08, 0.0,  4.45);
-    // Dãy 8 Đèn Đá Cổ dọc đường bậc thang núi cao + Bonsai & Tre Núi & Nấm Đỏ
+    // === 4. VÙNG 2 — ĐỈNH SẤM KHAN (Chùa Nhiều Tầng & Miếu Hoàng Kim trên 2 bình nguyên đỉnh phẳng tách biệt, 3 Tháp Đá Cổ, Đèn Cột, Đèn Đá dọc lề đường núi!) ===
+    // Chùa Nhiều Tầng trên chóp bình nguyên phẳng phía tây bắc (-4.05, -5.52; sl = 0.22; cách Đường Mây gần 5m!)
+    datAnToan(2, 'dc_chuamay',   -4.05, -5.52, 1.36,  0.42, -0.08, 1.25, { maxDoc: 0.70 });
+    // Miếu Núi Hoàng Kim trên đỉnh cao nguyên phẳng phía đông (4.95, -6.02; sl = 0.55; hướng nhìn ra Đỉnh Sấm!)
+    datAnToan(2, 'dc_mieuhoa',    4.95, -6.02, 1.06, -0.45, -0.08, 1.15, { maxDoc: 0.80 });
+    // 3 Tháp Đá Cổ trên các mỏm núi đá phẳng tách xa cầu thang
+    datAnToan(2, 'dc_thapda',    -5.75, -6.05, 1.08,  0.40, -0.06, 0.95, { maxDoc: 0.85 });
+    datAnToan(2, 'dc_thapda',     6.18, -3.95, 1.06, -0.30, -0.06, 0.95, { maxDoc: 0.85 });
+    datAnToan(2, 'dc_thapda',     3.78, -3.02, 0.96,  0.20, -0.06, 0.82, { maxDoc: 0.75 });
+    // 2 Đống Lửa Trại Rừng Than đặt thoáng trên bình nguyên đá bazan hai bên Rừng Than
+    datAnToan(2, 'dc_luatrai',    0.65, -3.55, 0.88,  0.40,  0.02, 0.55, { maxDoc: 0.85 });
+    datAnToan(2, 'dc_luatrai',    3.05, -3.52, 0.88,  1.80,  0.02, 0.55, { maxDoc: 0.85 });
+    // Đèn Cột Cung Đình & Bó Đuốc Lửa đặt thoáng bên ngoài nền ải núi (0 trùng đèn, 0 đè bậc thang!)
+    datAnToan(2, 'dc_dencot',     3.95, -2.55, 1.00,  0.00,  0.00, 0.44, { padDuong: 0.72, padBac: 0.88, maxDoc: 1.05 });
+    datAnToan(2, 'dc_dencot',     6.15, -2.45, 1.00,  0.00,  0.00, 0.44, { padDuong: 0.72, padBac: 0.88, maxDoc: 1.05 });
+    datAnToan(2, 'dc_dencot',     0.22, -5.75, 1.04,  0.20,  0.00, 0.44, { padDuong: 0.72, padBac: 0.88, maxDoc: 1.05 });
+    datAnToan(2, 'dc_dencot',     2.58, -5.75, 1.04, -0.20,  0.00, 0.44, { padDuong: 0.72, padBac: 0.88, maxDoc: 1.05 });
+    datAnToan(2, 'dc_boduoc',     0.72, -3.05, 0.92,  0.00,  0.04, 0.42, { padDuong: 0.72, padBac: 0.88, maxDoc: 1.05 });
+    datAnToan(2, 'dc_boduoc',     2.88, -3.05, 0.92,  0.00,  0.04, 0.42, { padDuong: 0.72, padBac: 0.88, maxDoc: 1.05 });
+    // Dãy Đèn Đá Cổ đặt gọn BÊN LỀ đường núi (không bao giờ đè lên bậc thang!)
     for (const [lx, lz, ry] of [
-      [5.35, -1.78, 0.2], [4.22, -2.25, -0.3], [2.58, -2.62, 0.1], [0.65, -2.88, -0.2],
-      [-1.55, -3.65, 0.3], [-2.15, -4.18, -0.1], [0.35, -5.45, 0.2], [2.45, -5.52, -0.2],
-    ]) dat(2, 'dc_denda', lx, lz, 0.92, ry, -0.02);
-    dat(2, 'dc_bonsai',    -1.65, -4.75, 0.82, 0.5,  0.02);
-    dat(2, 'dc_bonsai',     0.52, -6.08, 0.84, -0.4, 0.02);
+      [6.78, -0.95, 0.2], [3.25, -3.65, -0.3], [0.85, -4.15, 0.1], [-1.45, -4.75, -0.2],
+      [-3.55, -4.85, 0.3], [-1.62, -5.55, -0.1], [2.42, -5.25, 0.2],
+    ]) datAnToan(2, 'dc_denda', lx, lz, 0.88, ry, -0.02, 0.44, { padDuong: 0.78, padBac: 0.92, maxDoc: 1.05 });
+    datAnToan(2, 'dc_bonsai',    -1.65, -5.05, 0.80,  0.50,  0.02, 0.44, { maxDoc: 0.95 });
+    datAnToan(2, 'dc_bonsai',     0.52, -6.25, 0.82, -0.40,  0.02, 0.44, { maxDoc: 0.95 });
     for (const [lx, lz, sc, ry] of [
-      [4.12, -1.35, 0.96, 0.6], [-4.55, -3.55, 1.02, 2.1], [6.42, -1.65, 0.94, 1.3],
-    ]) dat(2, 'dc_buitre', lx, lz, sc, ry, -0.05);
+      [6.85, -1.25, 0.94, 0.6], [-4.62, -3.05, 0.98, 2.1], [3.15, -1.05, 0.92, 1.3],
+    ]) datAnToan(2, 'dc_buitre', lx, lz, sc, ry, -0.05, 0.72, { maxDoc: 0.95 });
     for (const [lx, lz, sc, ry] of [
-      [3.72, -2.15, 0.82, 0.8], [-1.95, -3.22, 0.84, 2.4], [0.15, -4.78, 0.80, 1.5],
-    ]) dat(2, 'dc_namdo', lx, lz, sc, ry, 0.0);
+      [4.35, -3.95, 0.80, 0.8], [-2.18, -5.92, 0.82, 2.4], [1.95, -1.05, 0.78, 1.5],
+    ]) datAnToan(2, 'dc_namdo', lx, lz, sc, ry, 0.00, 0.42, { maxDoc: 0.95 });
 
     // --- Trọn bộ chi tiết hồ nước tự nhiên 3D thật (Poly Pizza + Quaternius + Kenney CC0): cầu tàu gỗ, thuyền chèo, vịt bơi, thiên nga, rùa hồ, lá súng, hoa sen, cỏ lau sậy, đá bờ hồ & đàn 3 loài cá! ---
     const yAo = this._yAo || Math.max(0.54, daoWY(-2.30, 1.00) + 0.56);
@@ -3319,25 +3345,36 @@ class Bando3D {
       if (daoNuocInfo(lx, lz).nuoc) datHo(v, 'dc_hoasen', lx, lz, yH, sc, ry);
     }
 
-    // 4. Bụi Cỏ Lau Sậy (dc_lauso) & Đá Tảng Rêu Bờ Hồ (dc_dahonuoc) mọc quanh mép bờ uốn lượn tự nhiên
+    // 4. Bụi Cỏ Lau Sậy (dc_lauso) & Đá Tảng Rêu Bờ Hồ (dc_dahonuoc) mọc quanh mép bờ uốn lượn tự nhiên (tránh đường làng, bậc thang & không đè lên nhau!)
+    const venHoPts = [];
+    const venHoThoang = (lx, lz, rW) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      for (const dp of this._duongPts) if (Math.hypot(wx - dp[0], wz - dp[1]) < rW + 0.95) return false;
+      for (const bp of this._bacThangPts) if (Math.hypot(wx - bp[0], wz - bp[1]) < rW + 1.15) return false;
+      for (const vp of venHoPts) if (Math.hypot(wx - vp[0], wz - vp[1]) < rW + vp[2] + 0.28) return false;
+      venHoPts.push([wx, wz, rW]);
+      return true;
+    };
     for (const [v, px, pz, rxL, rzL, rFn, yH, nLau, nDa] of [
       [0, -2.30, 1.00, 1.68, 1.44, daoHoAoR,  yAo,  10, 7],
       [1,  3.30, 1.48, 1.76, 1.48, daoHoSenR, ySen, 11, 8],
     ]) {
       for (let k = 0; k < nLau; k++) {
         const a = (k / nLau) * Math.PI * 2 + 0.22;
-        if (Math.sin(a) > 0.65 && Math.abs(Math.cos(a)) < 0.48) continue;
+        if (Math.sin(a) > 0.60 && Math.abs(Math.cos(a)) < 0.55) continue;
         const rr = rFn(a) * 0.96;
         const lx = px + Math.cos(a) * rxL * rr, lz = pz + Math.sin(a) * rzL * rr;
+        if (!venHoThoang(lx, lz, 0.36)) continue;
         const y0 = Math.max(yH - 0.16, daoWY(lx, lz) - 0.06);
         const lau = datHo(v, 'dc_lauso', lx, lz, y0, 0.78 + (k % 3) * 0.14, a + k);
         if (lau) this.lauHo.push({ mesh: lau, v, ph: k * 1.1 + v * 3 });
       }
       for (let k = 0; k < nDa; k++) {
         const a = (k / nDa) * Math.PI * 2 + 0.55;
-        if (Math.sin(a) > 0.62 && Math.abs(Math.cos(a)) < 0.50) continue;
+        if (Math.sin(a) > 0.58 && Math.abs(Math.cos(a)) < 0.55) continue;
         const rr = rFn(a) * 1.00;
         const lx = px + Math.cos(a) * rxL * rr, lz = pz + Math.sin(a) * rzL * rr;
+        if (!venHoThoang(lx, lz, 0.48)) continue;
         const y0 = Math.max(yH - 0.14, daoWY(lx, lz) - 0.08);
         const daM = datHo(v, 'dc_dahonuoc', lx, lz, y0, 0.72 + (k % 3) * 0.18, a * 1.7);
         if (daM) daM.scale.y *= 1.55;

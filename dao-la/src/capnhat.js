@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-36-quy-hoach-dao-chuan-logic',
+    ngay: '31/12/2026',
+    ten: 'v2.5.36 — Quy Hoạch Đảo Chuẩn Logic, Sạch Chồng Lấn',
+    ic: 'v2',
+    muc: [
+      'Dời Ngọn Hải Đăng ra hẳn Hòn Hải Đăng ngoài khơi phía đông nam (tách biệt hoàn toàn khỏi Cầu Gió và đường tàu buồm), đứng trên đảo đá giữa biển khơi soi sáng luồng thuyền về đêm.',
+      'Gỡ bỏ toàn bộ cổng chồng lấn (cổng đèn chắn trước Cổng Gạch Tam Quan, cổng chắn mái Cầu Gió), đặt lại Cổng Núi Torii thẳng hàng trên khoảng đất phẳng trước chân dãy bậc đá lên Vách Dê.',
+      'Dọn sạch và quy hoạch lại Chợ Quê, quảng trường Sân Đình, khu dân cư Bãi Sương và dãy núi Đỉnh Sấm Khan: gỡ công trình trùng lắp, tách riêng Chùa Nhiều Tầng, Miếu Hoàng Kim và 3 Tháp Đá Cổ lên các bình nguyên đỉnh núi phẳng.',
+      'Áp bộ kiểm tra khoảng trống tự động theo địa hình, độ dốc, đường làng, bậc thang và dấu chân mọi vật thể để bảo đảm 0 chồng lấn trên toàn bản đồ 3D.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-35-dao-la-bach-canh-3d',
     ngay: '31/12/2026',
     ten: 'v2.5.35 — Đảo Lá Bách Cảnh 3D',
