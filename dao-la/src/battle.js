@@ -13,21 +13,88 @@ class Fight {
   // tạm chờ khi có bảng thông tin mở giữa trận: cảnh vẫn sống, lượt đánh không tự trôi
   async choBang() { while (modals.length && !this.dead) await wait(60); }
   async chay() {
-    TS = tocNay()[0]; const b = this.b;
-    await Promise.all(b.units.map((u, k) => wait(60 + (u.side ? u.i : 2 - u.i) * 90).then(() => tw(420, e => { this.v.get(u).dx = (1 - e) * (u.side ? 260 : -260); }, 'back'))));
-    await (this.tran.dot === 2 ? this.banner('Đợt 2', '', 1200, 1) : this.banner(this.tran.ten, this.tran.mo, this.tran.moMs));
+    TS = tocNay()[0];
+    await Promise.all(this.b.units.map((u, k) => wait(60 + (u.side ? u.i : 2 - u.i) * 90).then(() => tw(420, e => { this.v.get(u).dx = (1 - e) * (u.side ? 260 : -260); }, 'back'))));
+    await (this.tran.dot === 2 ? this.banner('Đợt 2', '', 900, 1) : this.banner(this.tran.ten, this.tran.mo, this.tran.moMs));
     if (this.dead) return; await this.baoBo(); if (this.dead) return;
     for (;;) {
+      const b = this.b;
+      for (;;) {
+        await this.choBang(); if (this.dead) return;
+        const u = b.next(); this.bao(); await this.play(b.take()); if (this.dead) return; if (!u) break;
+        const mine = u.side === 0; if (mine) say(`Lượt của ${u.ten}`);
+        // chờ người chơi; dùng quà thì chưa hết lượt, diễn xong lại chờ tiếp
+        if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); await this.choBang(); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
+        else { await wait(mine ? 380 : 320); await this.choBang(); if (this.dead) return; if (mine) { await this.tuAn(); await this.choBang(); if (this.dead) return; if (b.over) continue; } NOI.may(this.tran); }
+        this.sel = -1; this.soi = -1; if (this.dead) return; this.bao(); await this.play(b.take()); if (this.dead) return; await wait(150);
+      }
       await this.choBang(); if (this.dead) return;
-      const u = b.next(); this.bao(); await this.play(b.take()); if (this.dead) return; if (!u) break;
-      const mine = u.side === 0; if (mine) say(`Lượt của ${u.ten}`);
-      // chờ người chơi; dùng quà thì chưa hết lượt, diễn xong lại chờ tiếp
-      if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); await this.choBang(); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
-      else { await wait(mine ? 380 : 320); await this.choBang(); if (this.dead) return; if (mine) { await this.tuAn(); await this.choBang(); if (this.dead) return; if (b.over) continue; } NOI.may(this.tran); }
-      this.sel = -1; this.soi = -1; if (this.dead) return; this.bao(); await this.play(b.take()); if (this.dead) return; await wait(150);
+      // Ải 2 đợt: thắng đợt 1 thì gọi quái đợt 2 xuất hiện nối tiếp ngay, không múa thắng lợi và không cắt cảnh!
+      if (this.b.over === 1 && this.tran.dot === 1 && this.tran.tongDot === 2) {
+        const { b: b2, gains } = NOI.sangDot2(this.tran);
+        await this.sangDot2(b2, gains);
+        if (this.dead) return;
+        continue;
+      }
+      break;
     }
     await this.choBang(); if (this.dead) return;
     this.ket = this.b.over; await wait(520); await this.choBang(); if (!this.dead) this.finish();
+  }
+  // chuyển liền mạch sang đợt 2 ở bản 2D: giữ nguyên đội mình, hồi nhẹ 20% máu rồi quái đợt 2 lao vào ngay
+  async sangDot2(b2, gains = new Map()) {
+    const oldFoes = this.b.units.filter(u => u.side);
+    const oldAllies = new Map(this.b.units.filter(u => !u.side).map(u => [u.id, this.v.get(u)]));
+    if (!calm() && oldFoes.length) {
+      await tw(190, k => {
+        for (const f of oldFoes) {
+          const V = this.v.get(f);
+          if (V) { V.dx = 60 * k; V.a = 1 - k; }
+        }
+      }, 'in');
+    }
+    if (this.dead) return;
+    this.b = b2; this.ht = this.tran.ht; this.bn = b2.bau ? b2.bau.n : 0;
+    this.sel = -1; this.soi = -1; this.qs = -1; this.tuiMo = false; this.actU = null; this.tdAnim = null; this.tdPos = null;
+    TG.sanTran(b2.units);
+    const nextV = new Map();
+    for (const u of b2.units) {
+      const dead0 = u.hp <= 0;
+      const cu = !u.side ? oldAllies.get(u.id) : null;
+      nextV.set(u, {
+        dx: u.side ? 280 : 0, dy: dead0 ? 8 : 0, sc: dead0 ? .88 : 1, rot: dead0 ? (u.side ? .14 : -.14) : 0,
+        flash: 0, hp: cu ? cu.hp : u.hp, ghost: cu ? cu.hp : u.hp, sh: u.shield, no: u.no,
+        fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null,
+        dk: dead0 ? .72 : 0, a: 1, shk: 0,
+      });
+    }
+    this.v = nextV;
+    this.qv = b2.hang();
+    // Đồng đội sống sót hồi 20% máu êm ái ngay tại chỗ
+    for (const u of b2.units) if (!u.side && u.hp > 0) {
+      const gain = gains.get(u.id) || 0;
+      if (gain > 0) {
+        const [x, y] = this.pos(u);
+        burst(x, y + 10, 12, { c: ['#5ce098', '#b8f7c8', '#ffe88a'], up: 100, v: 65, g: -30, k: 'dot' });
+        float(x, y - 6, '+' + gain, '#b7f08c', 22);
+        this.hpTo(u, u.hp);
+      }
+    }
+    // Băng chữ ngắn "Đợt 2!" cùng lúc quái đợt 2 lao ào vào sân
+    const banP = this.banner('Đợt 2!', '', 520, 1);
+    const foes2 = b2.units.filter(u => u.side);
+    await Promise.all(foes2.map((u, idx) => wait(calm() ? 0 : idx * 90).then(async () => {
+      if (this.dead) return;
+      const V = this.v.get(u);
+      await tw(calm() ? 1 : 280, e => { if (V) V.dx = (1 - e) * 280; }, 'back');
+      if (this.dead) return;
+      const [x, y] = this.pos(u), col = EC[u.el] || EC.x;
+      burst(x, y + 16, u.boss ? 22 : 12, { c: col, v: u.boss ? 220 : 150, s: u.boss ? 8 : 6 });
+      ring(x, y, col[0], u.boss ? 76 : 48, u.boss ? 10 : 6);
+      if (!calm()) shk = Math.max(shk, u.boss ? 6 : 3);
+      sfx(u.boss ? 'trung_dat_to' : 'trung_dat', { v: .72 });
+    })));
+    await banP;
   }
   finish() { this.dead = true; NOI.xong(this.tran); }
   quit() { this.dead = true; const r = this.input; this.input = null; if (r) r(); NOI.bo(this.tran); }
@@ -98,10 +165,36 @@ class Fight {
   nho(u, c) { this.chuNho(u, c.s, c.c, c.z, c.life); }
   // chữ nhỏ (hiệu ứng, bị động) nổi dưới con số; ra dồn dập thì xếp thành hàng, không đè nhau
   chuNho(u, s, c, z = 16, life = 950) { const v = this.v.get(u), [x, y] = this.pos(u); v.cn = this.t - (v.cnT || -9999) < 520 ? (v.cn + 1) % 3 : 0; v.cnT = this.t; float(x, y + 28 + v.cn * 17, s, c, z, { life }); }
-  // quà, bảo vật: hiện to giữa sân rồi mới tác dụng
+  // quà, bảo vật: hiện hoành tráng giữa sân kèm sóng nổ, hào quang & hạt màu theo loại rồi bay về mục tiêu
   async htAnim(e) {
-    this.htk = e.k; this.lan = 0; const qua = !!QUA[e.k], g = this.geo(), khe = W - 28 - 6 * g.uw - 32, n = this.hien = { k: e.k, ten: e.ten, e: 0, x: g.cx, y: khe < 116 ? g.cy - 12 : g.cy, z: qua ? 70 : clamp(khe + 26, 76, 104), a: 1, hep: khe < 150 }; if (e.n != null) this.bn = e.n; this.multi = !e.v; if (!qua) { ring(n.x, n.y, '#ffe58a', 150, 14); if (!calm()) shk = 5; }
-    await tw(200, k => { n.e = k; }, 'back'); await wait(qua ? 260 : 480); if (this.dead) return; if (e.v) { const [x, y] = this.pos(e.v), x0 = n.x, y0 = n.y; await tw(240, k => { n.x = x0 + (x - x0) * k; n.y = y0 + (y - y0) * k - Math.sin(k * 3.14) * 40; n.z = 70 - 34 * k; }, 'io'); } tw(180, k => { n.a = 1 - k; }, 'out').then(() => { if (this.hien === n) this.hien = null; });
+    this.htk = e.k; this.lan = 0; const qua = !!QUA[e.k], d = BAU[e.k] || QUA[e.k], g = this.geo(), khe = W - 28 - 6 * g.uw - 32;
+    const cMain = qua ? mauQua(e.k) : mauBau(e.k), cSub = (BAU_STYLE[e.k] || QUA_STYLE[e.k] || { c2: GOLD }).c2;
+    const n = this.hien = { k: e.k, ten: e.ten, e: 0, x: g.cx, y: khe < 116 ? g.cy - 12 : g.cy, z: qua ? 78 : clamp(khe + 34, 86, 118), a: 1, hep: khe < 150 };
+    if (e.n != null) this.bn = e.n; this.multi = !e.v;
+    if (!qua) {
+      this.toi = 0; tw(180, k => { this.toi = .42 * k; });
+      ring(n.x, n.y, cMain, 175, 16); ring(n.x, n.y, '#fff5cc', 110, 9);
+      burst(n.x, n.y, 28, { c: [cMain, cSub, '#fff8dc'], v: 260, up: 90, s: 8 });
+      if (!calm()) shk = 7;
+    } else {
+      ring(n.x, n.y, cMain, 96, 10);
+      burst(n.x, n.y, 16, { c: [cMain, cSub, '#fff8dc'], v: 180, up: 70, s: 6.5 });
+    }
+    await tw(210, k => { n.e = k; }, 'back'); await wait(qua ? 270 : 480); if (this.dead) return;
+    if (e.v) {
+      const [x, y] = this.pos(e.v), x0 = n.x, y0 = n.y;
+      await tw(250, k => { n.x = x0 + (x - x0) * k; n.y = y0 + (y - y0) * k - Math.sin(k * 3.14) * 46; n.z = 78 - 36 * k; }, 'io');
+      ring(x, y, cMain, 78, 9); burst(x, y, 16, { c: [cMain, cSub, '#fff'], v: 190, s: 7 });
+    } else if (d) {
+      const phe = d.to === 'E' || d.to === 'e' ? 1 : 0;
+      for (const u of this.b.live(phe)) {
+        const [x, y] = this.pos(u);
+        ring(x, y, cMain, qua ? 64 : 88, qua ? 8 : 11);
+        burst(x, y, qua ? 12 : 18, { c: [cMain, cSub, '#fff6d8'], v: 200, up: 60, s: 7 });
+      }
+    }
+    if (this.toi) { const a = this.toi; tw(240, k => { this.toi = a * (1 - k); }); }
+    tw(180, k => { n.a = 1 - k; }, 'out').then(() => { if (this.hien === n) this.hien = null; });
   }
   // chỗ của dấu tròn trên thẻ, ngay dưới biểu tượng hệ
   oDau(u) { const g = this.geo(), [x, y] = g.pos(u.side, u.cho), v = this.v.get(u), z = Math.max(20, g.uw * .19); return [x + v.dx + g.uw * 1.003 - z / 2 - g.uw * .1, y + v.dy + g.uw * .2, z, z]; }

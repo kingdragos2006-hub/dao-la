@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-29-hanh-trang-day-song',
+    ngay: '31/12/2026',
+    ten: 'v2.5.29 — Hành Trang Dậy Sóng',
+    ic: 'b_kieu',
+    muc: [
+      'Tăng tần suất phát động cho toàn bộ 5 Bảo vật trong Hành trang để bùng nổ đều đặn hơn trong trận.',
+      'Thêm màn Xem thử ngay trong Hành trang cho đủ 13 Quà quê và Bảo vật, kèm chọn tốc độ và phát lại.',
+      'Nâng cấp hiệu ứng sân đấu hoành tráng hơn với thêm 5 đạo cụ 3D mới, cột lửa, vương miện nước và ánh sáng động.',
+      'Ải 2 đợt nay chuyển liền mạch: xong đợt 1 quái đợt 2 xuất hiện ngay trên sân, không còn múa thắng hay cắt cảnh rời rạc.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-28-cot-luot-ro-nhip',
     ngay: '31/12/2026',
     ten: 'v2.5.28 — Cột Lượt Rõ Nhịp',

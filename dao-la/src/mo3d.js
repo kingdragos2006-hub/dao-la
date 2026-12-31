@@ -336,6 +336,148 @@ const Xem3D = window.Xem3D = {
     }
   },
 };
+// ===== Xem trước 3D toàn bộ 13 vật phẩm Hành Trang (5 Bảo vật + 8 Quà quê) dùng đúng SAN + dienHanhTrang =====
+const XemHT3D = window.XemHT3D = {
+  S: null, hong: 0,
+  duoc() { return Tran3D.duoc() && Thu3D.hong <= 1 && this.hong <= 1; },
+  M() { return Tran3D.M; },
+  san() { const M = this.M(); return M && M.SAN && M.SAN.mo_ && !M.SAN.dong_ && M.SAN.xemThu ? M.SAN : null; },
+  dangDien() { const s = this.S; return !!(s && s.dang); },
+  dungTran(k) {
+    const d = BAU[k] || QUA[k];
+    const team0 = (S && S.team && S.team.length ? S.team : ['cualo', 'mang', 'dieu']).slice(0, 3).map(id => {
+      const o = S && S.own && S.own[id];
+      return { id, lv: o ? o.lv : 15, evo: o ? o.evo : 1 };
+    });
+    while (team0.length < 3) team0.push({ id: SP_IDS[team0.length], lv: 15, evo: 1 });
+    const team1 = [{ id: 'cualo', lv: 15, evo: 0 }, { id: 'dieu', lv: 15, evo: 0 }, { id: 'heo', lv: 15, evo: 0 }];
+    const b = new Battle([team0, team1], () => .5);
+    const allies = b.units.filter(u => !u.side), foes = b.units.filter(u => u.side);
+    for (const u of b.units) { u.shield = 0; u.fx = {}; u.no = 40; }
+    if (d.hoi) for (const u of allies) u.hp = Math.round(u.max * .55);
+    if (d.sach) for (const u of allies) { u.fx.bong = 2; u.fx.cham = 2; }
+    if (d.dung) { allies[0].hp = 0; }
+    if (d.to === 'e' || d.to === 'E') for (const u of foes) u.hp = u.max;
+    const tgts = d.to === 'a' ? [allies[0]] : d.to === 'g' ? [allies[0]] : d.to === 'A' ? allies : d.to === 'e' ? [foes[1] || foes[0]] : foes;
+    return { b, d, allies, foes, tgts };
+  },
+  mo(chu, k) {
+    const cu = this.S;
+    if (cu && cu.chu === chu) {
+      if (cu.san && cu.k !== k) this.dien(chu, k);
+      else cu.k = k;
+      return cu;
+    }
+    Xem3D.tha(); Thu3D.tha(); if (typeof Dao3D !== 'undefined' && Dao3D.dong) Dao3D.dong();
+    const s = this.S = { chu, k, san: 0, dang: 0, doi: (cu ? cu.doi : 0) + 1, hong: 0 };
+    const { b } = this.dungTran(k);
+    const T = Tran3D, tep = ['ma', 'san/da'];
+    if (T.TEP.dc) tep.push('dc');
+    for (const u of b.units) {
+      const tk = 'thu/' + u.id + (+u.evo || '');
+      if (T.TEP[tk] && !tep.includes(tk)) tep.push(tk);
+    }
+    const bat = async () => {
+      if (this.S !== s || scr !== chu) return;
+      const M = T.M; if (!M || !M.SAN || M.H3 && M.H3.chuan) return;
+      const N = M.SAN;
+      try {
+        if (!N.mo_) {
+          N.canh = null; N.cons = [];
+          const cv = M.H3.cv || M.taoSan(); N.cv = cv;
+          if (!N.mo(cv, 'da', 0)) { this.hong = 9; s.hong = 1; return; }
+          if (S.opt.c3 === 'nhe') N.datChat('nhe');
+        } else {
+          N.moLai(); N.doiSan('da', 0);
+        }
+        N.cv.style.display = 'none';
+        N.xemThu = 1; N.cam.xem = 0; N.cam.khoaNC = 0; N.cam.emVe = 0; N.ngoai = null;
+        N.canNo = u => u.nt === 'muc2' ? 75 : 100;
+        N.cam.nc = { goc: 0, cao: 0, gan: 1, x: 0, z: 0 }; N.cam.toanCanh = true; N.cam.vua_ = {};
+        if (typeof TG !== 'undefined' && TG.noi3d) TG.noi3d(N);
+        M.CU.nghe(); M.canhCua();
+        const cat = b.units.filter(u => !M.LUOI[u.id + (+u.evo || '')]);
+        if (cat.length && M.CAT) await M.CAT.chuan(cat);
+        if (this.S !== s || scr !== chu || M.H3 && M.H3.chuan) return;
+        await N.vao(b.units, { ngay: true });
+        if (this.S !== s || scr !== chu) return;
+        s.san = 1; nudge(500);
+        this.dien(chu, s.k);
+      } catch (e) { console.warn('xem HT 3D', k, e); this.hong++; s.hong = 1; }
+    };
+    if (tep.every(t => T.da.has(t))) bat(); else Promise.all(tep.map(t => T.tep(t).catch(() => {}))).then(bat, () => { if (this.S === s) s.hong = 1; });
+    return s;
+  },
+  async dien(chu, k) {
+    const s = this.mo(chu, k);
+    s.k = k;
+    if (!s.san) return;
+    const M = this.M(), N = this.san();
+    if (!M || !N) return;
+    const doi = ++s.doi;
+    s.dang = 1;
+    try {
+      N.catDien();
+      const { b, d, tgts } = this.dungTran(k);
+      const chup = () => b.units.map(u => ({ u, hp: u.hp, shield: u.shield, no: u.no, fx: Object.assign({}, u.fx) }));
+      const tra = ds => { for (const x of ds) { x.u.hp = x.hp; x.u.shield = x.shield; x.u.no = x.no; x.u.fx = Object.assign({}, x.fx); } };
+      const truoc = chup();
+      b.take();
+      b.giup(d, tgts, d.ten);
+      const evs = b.take();
+      const sau = chup();
+      tra(truoc);
+      await N.vao(b.units, { ngay: true });
+      if (this.S !== s || s.doi !== doi || !N.xemThu) return;
+      if (d.dung) {
+        const c0 = N.con(tgts[0]);
+        if (c0) { c0.song = false; c0.guc(); N.bien.guc(c0); }
+      }
+      TS = typeof tocNay === 'function' ? tocNay()[0] : 1;
+      nudge(Math.round(3600 / Math.max(.25, TS)));
+      const motMuc = d.to === 'a' || d.to === 'e' || d.to === 'g' ? tgts[0] : null;
+      if (typeof M.dienHanhTrang === 'function') {
+        await M.dienHanhTrang({ t: 'ht', k, ten: d.ten, v: motMuc }, { b, hien: null });
+      }
+      if (this.S !== s || s.doi !== doi || !N.xemThu) return;
+      tra(sau);
+      if (evs.length) await N.dien(evs);
+      nudge(400);
+    } catch (e) {
+      console.error('xem HT 3D dien', k, e);
+    } finally {
+      if (this.S === s && s.doi === doi) { s.dang = 0; TS = 1; }
+    }
+  },
+  ve(chu, k, dt, L, H, x0 = 0, topH = 48, botH = 88) {
+    if (!this.duoc()) return 0;
+    const M = this.M(); if (M && M.H3 && M.H3.chuan) return 0;
+    const s = this.mo(chu, k); if (!s || !s.san || s.hong) return 0;
+    const N = this.san(); if (!N) return 0;
+    try {
+      const pxW = Math.max(8, Math.round(L * U)), pxH = Math.max(8, Math.round(H * U));
+      N.xemOff = [(x0 + OX) * U, OY * U];
+      N.dprMay = Math.min(window.devicePixelRatio || 1, 2);
+      if (Math.abs(pxW - N.w) >= 2 || Math.abs(pxH - N.h) >= 2) N.co(pxW, pxH);
+      N.che(Math.round(topH * U), Math.round(botH * U));
+      N.cv.style.display = 'none';
+      if (s.dang) TS = typeof tocNay === 'function' ? tocNay()[0] : 1;
+      N.buoc(Math.min(dt, 50));
+      N.ve();
+      G.drawImage(N.cv, x0, 0, L, H);
+      nudge(120);
+      return 1;
+    } catch (e) { console.warn('ve xem HT 3D', e); this.hong++; this.tha(chu); return 0; }
+  },
+  tha(chu) {
+    const s = this.S; if (!s || chu && s.chu !== chu) return;
+    this.S = null; s.doi++; s.dang = 0; TS = 1;
+    const M = this.M(), N = M && M.SAN;
+    if (N && N.mo_ && N.xemThu && !(M.H3 && M.H3.chuan) && !(scr instanceof M.Fight3)) {
+      M.dongSan ? M.dongSan() : N.cat();
+    }
+  },
+};
 // ===== Bản đồ sống 3D (4.2): hòn đảo đất nặn nhìn từ trên chéo xuống, kéo & phóng to, thú đi lại quanh quê, rời màn trả sạch GPU =====
 const Dao3D = window.Dao3D = {
   B: null, chu: null, hong: 0, tai: 0, gio: null, taiThu: new Set(),

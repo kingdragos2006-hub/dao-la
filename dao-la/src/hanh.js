@@ -46,6 +46,7 @@ function monSheet(k0, ht) {
   const m = sheet(900, la ? 392 : 348, (la ? QUA : BAU)[k].ten, (x, y, w, h) => {
     const d = la ? QUA[k] : BAU[k], c = la ? S.qua[k] || 0 : 0, co = la ? c > 0 : bauMo(S, k), L = 152, lx = x + 14, day = y + h - 12, X = lx + L + 16, ww = x + w - 16 - X, wa = Math.floor((ww - 20) * .47), xb = X + wa + 20, wb = ww - wa - 20;
     tx(ds.indexOf(k) + 1 + '/' + ds.length, x + w - 146, y + 25, 13.5, CHU_MO, { al: 'right' }); ibtn('tt', x + w - 132, y + 9, 32, 'la-chay', () => doi(-1), '#2b6a78'); { const X1 = x + w - 87; ibtn('ts', X1, y + 9, 32, 'la-chay', () => doi(1), '#2b6a78'); rr(X1 + 3, y + 12 + (isP('ts') ? 2 : 0), 26, 26, 6, '#2b6a78'); G.save(); G.translate(X1 + 32, y + 9 + (isP('ts') ? 2 : 0)); G.scale(-32 / 34, 32 / 34); G.beginPath(); GLY['la-chay'](G); G.strokeStyle = '#fff'; G.lineWidth = 3.6; G.lineCap = G.lineJoin = 'round'; G.stroke(); G.restore(); }
+    btn('htxem', x + w - 266, y + 8, 108, 34, 'Xem thử', () => { closeModal(); go(new XemHTScr(k, () => man)); }, { k: 'vua', chu: 1, c: '#2b6a78', size: 13.5 });
     // trái: hình, đang có mấy món, lời quê, nút
     veKhungVat(lx, y + 47, L, 94, la ? bacQua(k) : bacBau(k), la ? mauQua(k) : mauBau(k), { c2: (la ? QUA_STYLE[k] : BAU_STYLE[k]).c2, noi: 1, tat: !co, nen: co ? null : '#d9cfb9', r: 14, lw: 2.5, seed: ds.indexOf(k) + 1 }, (dy, sc) => {
       G.save(); if (!co) G.globalAlpha = .6; G.translate(lx + L / 2, y + 93 + dy); G.scale(sc, sc); ico(G, k, -40, -40, 80); G.restore();
@@ -169,8 +170,10 @@ class HanhScr {
     });
     // công tắc: tự đánh có được dùng quà không
     { const on = S.opt.tq !== 0, X3 = x + 12 + 3 * (z + 9), sw = Math.min(60, x + w - 12 - X3), X = X3 + (x + w - 10 - X3 - sw) / 2, zi = Math.min(27, z * .46), hs = Math.min(z - zi - 4, 31), Y = y1 + zi + 4; G.save(); if (!on) G.globalAlpha *= .5; ico(G, 'i_tu', X + 2, y1 - 1, zi); ico(G, 'tui', X + sw - zi - 2, y1 - 1, zi); G.restore(); rr(X, Y, sw, hs, hs / 2, on ? '#57a84c' : '#a69a88', INK, 2.6); G.beginPath(); G.arc(on ? X + sw - hs / 2 : X + hs / 2, Y + hs / 2, hs / 2 - 4, 0, 7); G.fillStyle = '#fff'; G.fill(); G.lineWidth = 2.2; G.strokeStyle = INK; G.stroke(); zone('tq', X - 5, y1 - 6, sw + 10, z + 11, () => { S.opt.tq = on ? 0 : 1; commit(); }); datTen('Tự đánh dùng quà', on ? 'Đang bật' : 'Đang tắt', 'i_tu'); }
-    // món đang xem
-    const d = QUA[this.xem], bw = 108, wt = w - bw - 32, wn = Math.min(tw_(d.ten, 15), wt - 26); G.fillStyle = 'rgba(42,24,32,.14)'; G.fillRect(x + 12, y2 - 6, w - 24, 2); tx(d.ten, x + 12, y2 + 11, 15, RED, { max: wt - 26 }); nutIH(x + 12 + wn + 17, y2 + 11); bh(bhHT(d), x + 12, y2 + 35, 18, INK, { max: wt }); zone('qi', x + 6, y2 - 3, wt + 10, 51, () => monSheet(this.xem, this)); datTen(d.ten, moHT(d) + '. Chạm để đọc kỹ', this.xem); nutMuaH(this.xem, x + w - bw - 10, y2, bw, 47);
+    // món đang xem + nút xem thử hiệu ứng + nút mua
+    const d = QUA[this.xem], bw = 96, pw = 42, wt = w - bw - pw - 34, wn = Math.min(tw_(d.ten, 15), wt - 24); G.fillStyle = 'rgba(42,24,32,.14)'; G.fillRect(x + 12, y2 - 6, w - 24, 2); tx(d.ten, x + 12, y2 + 11, 15, RED, { max: wt - 24 }); nutIH(x + 12 + wn + 16, y2 + 11); bh(bhHT(d), x + 12, y2 + 35, 18, INK, { max: wt }); zone('qi', x + 6, y2 - 3, wt + 10, 51, () => monSheet(this.xem, this)); datTen(d.ten, moHT(d) + '. Chạm để đọc kỹ', this.xem);
+    { const px = x + w - bw - pw - 14, py = y2 + 2, dn = isP('qxem') ? 2 : 0; rr(px, py + 4, pw, 40, 11, '#1a424d', INK, 2.5); rr(px, py + dn, pw, 40, 11, '#2b6a78', INK, 2.5); ico(G, 'i_vua', px + 9, py + 8 + dn, 24); zone('qxem', px - 2, py - 2, pw + 4, 48, () => go(new XemHTScr(this.xem, () => this)), { ten: 'Xem thử ' + d.ten, cau: 'Xem trước hiệu ứng của ' + d.ten + ' ngay trên sân đấu', ic: 'i_vua' }); }
+    nutMuaH(this.xem, x + w - bw - 10, y2, bw, 47);
     const cw = (w - 24 - 18) / 4; this.xq.forEach((k, i) => {
       const X = x + 12 + (i % 4) * (cw + 6), Y = y3 + (i / 4 | 0) * (ch + 6), c = S.qua[k] || 0, on = this.xem === k, co = ch > 100, iz = Math.min(co ? ch - 62 : ch - 8, cw * .7, 78), nen = c ? '#ecdcb8' : '#d3c9b3', dim = K && K.l === 'q' && K.k === k;
       veKhungVat(X, Y, cw, ch, bacQua(k), mauQua(k), { c2: QUA_STYLE[k].c2, gon: 1, chu: 1, tat: !c, nen: c ? null : nen, vien: on ? RED : INK, lw: on ? 3.5 : 2, r: 11, seed: i + 10 }, (dy) => {
@@ -192,9 +195,11 @@ class HanhScr {
     });
     if (!mo) ico(G, 'khoa', x + 12 + z - 25, y1 + z - 26, 24);
     const X1 = x + z + 23, wn = x + w - 12 - X1, l = lines(d.ten, wn, 15.5, 'x').slice(0, 3), lh = 19, yn = y1 + (z - l.length * lh) / 2; l.forEach((t, i) => tx(t, X1, yn + lh * (i + .5), 15.5, mo ? RED : NHAT_H, { max: wn - (i === l.length - 1 ? 24 : 0) })); nutIH(Math.min(X1 + tw_(l[l.length - 1], 15.5) + 17, x + w - 20), yn + lh * (l.length - .5));
-    // nạp bằng gì, đủ mấy lần thì kích hoạt làm gì
-    G.fillStyle = 'rgba(42,24,32,.14)'; G.fillRect(x + 12, y2 - 6, w - 24, 2); if (mo) { const napS = bhNap(d), nw = bhW(napS, 17); bh(napS, x + 12, y2 + 11, 17, NAU_H, { goi: 0 }); const a = x + 12 + nw + 8, n = d.du, r = Math.min(5.5, (x + w - 14 - a) / n / 2 - 1); if (r >= 2.2) for (let i = 0; i < n; i++) { G.beginPath(); G.arc(a + r + i * (r * 2 + 2), y2 + 11, r, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } } else { const n = d.canh || d.mo, v = Math.min(n, d.canh ? S.tang : S.clear), t = v + '/' + n; bh((d.canh ? '{da}' : '{khoa}') + t, x + 12, y2 + 11, 15, SAM_H, { goi: 0 }); tx(d.canh ? 'Cành ' + d.canh : 'Ải ' + STAGES[d.mo - 1].ten, x + 22 + bhW('{da}' + t, 15), y2 + 11, 13.5, SAM_H, { f: 'b', max: w - 34 - bhW('{da}' + t, 15) }); }
-    muiSang(x + 21, y2 + 35, '#c98412', .9); bh(bhHT(d), x + 36, y2 + 35, 17.5, INK, { max: w - 46 }); zone('bi', x + 6, y1 - 4, w - 12, y3 - y1 - 2, () => monSheet(xem, this)); datTen(d.ten, (mo ? '' : bauDk(xem) + ' thì có. ') + d.cach + '. Đủ ' + d.du + ' ' + d.dv + ' thì ' + lc(moHT(d)), xem);
+    // nạp bằng gì, đủ mấy lần thì kích hoạt làm gì + nút xem thử hiệu ứng bảo vật
+    const pbx = x + w - 48, pby = y2 + 3, pbw = 38;
+    G.fillStyle = 'rgba(42,24,32,.14)'; G.fillRect(x + 12, y2 - 6, w - 24, 2); if (mo) { const napS = bhNap(d), nw = bhW(napS, 17); bh(napS, x + 12, y2 + 11, 17, NAU_H, { goi: 0 }); const a = x + 12 + nw + 8, n = d.du, r = Math.min(5.5, (pbx - 6 - a) / n / 2 - 1); if (r >= 2.2) for (let i = 0; i < n; i++) { G.beginPath(); G.arc(a + r + i * (r * 2 + 2), y2 + 11, r, 0, 7); G.fillStyle = GOLD; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } } else { const n = d.canh || d.mo, v = Math.min(n, d.canh ? S.tang : S.clear), t = v + '/' + n; bh((d.canh ? '{da}' : '{khoa}') + t, x + 12, y2 + 11, 15, SAM_H, { goi: 0 }); tx(d.canh ? 'Cành ' + d.canh : 'Ải ' + STAGES[d.mo - 1].ten, x + 22 + bhW('{da}' + t, 15), y2 + 11, 13.5, SAM_H, { f: 'b', max: pbx - 26 - bhW('{da}' + t, 15) }); }
+    muiSang(x + 21, y2 + 35, '#c98412', .9); bh(bhHT(d), x + 36, y2 + 35, 17.5, INK, { max: pbx - x - 42 }); zone('bi', x + 6, y1 - 4, w - 12, y3 - y1 - 2, () => monSheet(xem, this)); datTen(d.ten, (mo ? '' : bauDk(xem) + ' thì có. ') + d.cach + '. Đủ ' + d.du + ' ' + d.dv + ' thì ' + lc(moHT(d)), xem);
+    { const dn = isP('bxem') ? 2 : 0; rr(pbx, pby + 4, pbw, 38, 10, '#1a424d', INK, 2.5); rr(pbx, pby + dn, pbw, 38, 10, '#2b6a78', INK, 2.5); ico(G, 'i_vua', pbx + 8, pby + 7 + dn, 22); zone('bxem', pbx - 2, pby - 2, pbw + 4, 46, () => go(new XemHTScr(xem, () => this)), { ten: 'Xem thử ' + d.ten, cau: 'Xem trước hiệu ứng bị động của ' + d.ten + ' ngay trên sân đấu', ic: 'i_vua' }); }
     truocH(B_IDS, k => bauMo(S, k)).forEach((k, i) => {
       const cot = i < 3 ? 3 : 2, cw = (w - 24 - (cot - 1) * 6) / cot, X = x + 12 + (i < 3 ? i : i - 3) * (cw + 6), Y = y3 + (i < 3 ? 0 : ch + 6), m = bauMo(S, k), on = k === cur, ten = ch > 100, lt = ten ? lines(BAU[k].ten, cw - 6, 12.5, 'x') : [], ht = lt.length * 14, iz = Math.min(ch - (ten ? ht + 18 : 10), cw - 12, 76), dim = kB && K.k === k;
       veKhungVat(X, Y, cw, ch, bacBau(k), mauBau(k), { c2: BAU_STYLE[k].c2, on, gon: 1, chu: 1, tat: !m, nen: m ? null : '#cfc7b4', vien: xem === k ? RED : INK, lw: xem === k ? 3.5 : 2, r: 11, seed: i + 40 }, (dy, sc) => {
@@ -230,6 +235,156 @@ class HanhScr {
       zone('dt' + i, x + w - 48, q - 1, 42, Math.max(40, hr + 2), () => khoThuSheet(at, i), { ten: 'Đổi ' + tenCo(id), cau: 'Chọn thú khác từ kho vào ' + lc(CHO_TEN[i]), ic: 'thu' });
     });
     if (bt) btn('fight', x + 10, by, w - 20, 51, at.canh ? 'Leo cành ' + at.canh : at.do ? 'Ra gặp nó' : dem_(at) ? 'Vào đêm' : 'Vào trận', () => vaoTran(at), { k: 'danh', so: at.canh ? '{da}' + at.canh : dem_(at) ? '{dem}' : '', size: 17.5, f: 'd', c: dem_(at) || at.do ? '#5b3f8c' : RED });
+  }
+}
+
+// ===== Màn xem trước hiệu ứng Hành trang (đủ cả 5 Bảo vật bị động và 8 Quà quê, chạy thật trên sân 3D hoặc 2D) =====
+class XemHTScr {
+  constructor(k, ve) {
+    this.name = 'xemht';
+    this.ds = [...B_IDS, ...Q_IDS];
+    this.k = this.ds.includes(k) ? k : this.ds[0];
+    this.ve = ve || (() => new HanhScr(() => new MapScr()));
+    this.t = 0;
+    this.p2 = 0;
+    this.a2 = 0;
+    this.lan = 0;
+    this.bat2D();
+  }
+  bat2D() {
+    this.p2 = 0; this.a2 = 1; this.lan++;
+    const k = this.k, d = BAU[k] || QUA[k], laBau = !!BAU[k];
+    const cMain = laBau ? mauBau(k) : mauQua(k), cSub = (BAU_STYLE[k] || QUA_STYLE[k] || { c2: GOLD }).c2;
+    this.fx2 = { cMain, cSub, laBau, d, burst0: 0, burst1: 0 };
+    nudge(2600);
+  }
+  doi(n) {
+    const i = (this.ds.indexOf(this.k) + n + this.ds.length) % this.ds.length;
+    this.k = this.ds[i];
+    sfx('chon');
+    this.bat2D();
+    if (typeof XemHT3D !== 'undefined' && XemHT3D.duoc()) XemHT3D.dien(this, this.k);
+  }
+  xemLai() {
+    sfx('chon');
+    this.bat2D();
+    if (typeof XemHT3D !== 'undefined' && XemHT3D.duoc()) XemHT3D.dien(this, this.k);
+  }
+  thoat() {
+    if (typeof XemHT3D !== 'undefined') XemHT3D.tha(this);
+    go(this.ve());
+  }
+  ve2D(dt) {
+    const k = this.k, d = BAU[k] || QUA[k], laBau = !!BAU[k];
+    const cMain = laBau ? mauBau(k) : mauQua(k), cSub = (BAU_STYLE[k] || QUA_STYLE[k] || { c2: GOLD }).c2;
+    drawScene(G, 'da0', 0, 0, W, H);
+    G.fillStyle = 'rgba(10,32,40,.34)'; G.fillRect(0, 0, W, H);
+    const spd = typeof tocNay === 'function' ? tocNay()[0] : 1;
+    if (this.a2) {
+      this.p2 += dt * spd / 1850;
+      if (this.p2 >= 1) { this.p2 = 1; this.a2 = 0; }
+      else nudge(120);
+    }
+    const p = this.p2, cy = H * .46;
+    const allies = (S.team && S.team.length ? S.team : ['cualo', 'mang', 'dieu']).slice(0, 3).map(id => ({ id, evo: (S.own[id] && S.own[id].evo) || 0 }));
+    const foes = [{ id: 'cualo', evo: 0 }, { id: 'dieu', evo: 0 }, { id: 'heo', evo: 0 }];
+    const cw = clamp(W * .11, 74, 96), ch = cw * 1.18, gap = 10;
+    const pheDich = d.to === 'e' || d.to === 'E', don = d.to === 'a' || d.to === 'e' || d.to === 'g';
+    const posA = i => [W * .25 - cw * 1.5 + i * (cw + gap), cy - ch / 2 + (i === 1 ? 14 : -10)];
+    const posE = i => [W * .75 - cw * 1.5 + i * (cw + gap), cy - ch / 2 + (i === 1 ? 14 : -10)];
+    const hitT = clamp((p - .48) / .32, 0, 1);
+    const veThe = (arr, side, posFn) => arr.forEach((u, i) => {
+      const [x, y] = posFn(i);
+      const isT = (side === (pheDich ? 1 : 0)) && (!don || i === (pheDich ? 1 : 0));
+      const guc = d.dung && isT && p < .52;
+      const nhay = isT && hitT > 0 ? Math.sin(hitT * Math.PI) * (pheDich ? 6 : -14) : 0;
+      const rung = isT && pheDich && hitT > 0 ? Math.sin(hitT * 28) * 6 * (1 - hitT) : 0;
+      G.save();
+      G.translate(x + cw / 2 + rung, y + ch / 2 + nhay + (guc ? 8 : 0));
+      if (guc) { G.rotate(-.14); G.scale(.88, .88); }
+      thuCard(-cw / 2, -ch / 2, cw, ch, { id: u.id, evo: u.evo, side, lv: 15, ten: tenThu(u.id, u.evo), el: SPECIES[u.id].el }, {
+        hp: guc ? 0 : d.hoi && isT ? Math.round(55 + 28 * hitT) : 100, max: 100,
+        sh: d.khien && isT ? Math.round(22 * hitT) : 0,
+        no: d.no && isT ? Math.round(40 + d.no * hitT) : 40, noMax: 100,
+        flip: side === 1, dark: guc ? .68 : 0, glow: isT && hitT > 0 ? cMain : null,
+      });
+      G.restore();
+      if (isT && p >= .5 && !this.fx2['h' + side + i]) {
+        this.fx2['h' + side + i] = 1;
+        ring(x + cw / 2, y + ch / 2, cMain, laBau ? 88 : 66, laBau ? 10 : 8);
+        burst(x + cw / 2, y + ch / 2, laBau ? 20 : 14, { c: [cMain, cSub, '#fff6d8'], v: 200, up: 70, s: 7 });
+        const txt = d.dung ? 'Đứng dậy!' : d.hoi ? '+' + d.hoi + '% Máu' : d.khien ? '+' + d.khien + '% Khiên' : d.no ? '+' + d.no + ' Nộ' : d.mat ? '−' + d.mat + '% Máu' : d.day ? 'Đẩy lượt!' : 'Kích hoạt!';
+        float(x + cw / 2, y + 6, txt, pheDich ? '#ffb36b' : '#b7f08c', 18);
+      }
+    });
+    veThe(allies, 0, posA);
+    veThe(foes, 1, posE);
+    // Vật phẩm xuất hiện lớn giữa sân rồi phóng luồng năng lượng về mục tiêu
+    if (p < .92) {
+      const pop = EASE.back(clamp(p / .22, 0, 1)), fade = clamp((.92 - p) / .2, 0, 1);
+      const tx0 = W / 2, ty0 = cy - 10;
+      const [tx1, ty1] = pheDich ? posE(1) : posA(don ? 0 : 1);
+      const fly = EASE.io(clamp((p - .28) / .26, 0, 1));
+      const ix = tx0 + (tx1 + cw / 2 - tx0) * fly;
+      const iy = ty0 + (ty1 + ch / 2 - ty0) * fly - Math.sin(fly * Math.PI) * 52;
+      const iz = (laBau ? 96 : 82) * pop * (1 - fly * .38);
+      if (p >= .12 && !this.fx2.burst0) {
+        this.fx2.burst0 = 1;
+        ring(tx0, ty0, cMain, laBau ? 170 : 108, laBau ? 15 : 10);
+        burst(tx0, ty0, laBau ? 28 : 16, { c: [cMain, cSub, '#fff8dc'], v: 240, up: 80, s: 8 });
+      }
+      G.save(); G.globalAlpha = fade;
+      veKhungVat(ix - iz / 2, iy - iz / 2, iz, iz, laBau ? bacBau(k) : bacQua(k), cMain, { c2: cSub, noi: 1, r: iz * .24, seed: 7 }, (dy, sc) => {
+        G.save(); G.translate(ix, iy + dy); G.scale(sc, sc); ico(G, k, -iz * .4, -iz * .4, iz * .8); G.restore();
+      });
+      G.restore();
+    }
+  }
+  draw(dt) {
+    this.t += dt;
+    const k = this.k, d = BAU[k] || QUA[k], laBau = !!BAU[k];
+    const used3d = typeof XemHT3D !== 'undefined' && XemHT3D.ve(this, k, dt, W, H, 0, 48, 92);
+    if (!used3d) this.ve2D(dt);
+
+    // Thanh trên cùng: Quay lại, tên vật phẩm, chuyển trước/sau, tốc độ, Xem lại
+    G.fillStyle = 'rgba(12,30,38,.82)'; G.fillRect(0, 0, W, 44);
+    ibtn('bk', 8, 6, 32, 'la-chay', () => this.thoat());
+    const idx = this.ds.indexOf(k);
+    const badge = laBau ? 'Bảo vật · Bị động' : 'Quà quê';
+    const wb = tw_(badge, 12, 'x') + 14;
+    rr(48, 11, wb, 22, 11, laBau ? '#9a5418' : '#2d7a4f', GOLD, 1.6);
+    tx(badge, 48 + wb / 2, 22, 12, '#fff', { al: 'center' });
+    tx(d.ten, 56 + wb, 22, 17, '#ffe9a3', { f: 'd', max: W - 340 - wb });
+
+    // Cụm nút phải trên: < | > | tốc độ | Xem lại
+    const td = tocNay();
+    let rx = W - 8;
+    const wLai = 92; rx -= wLai;
+    btn('xht_lai', rx, 5, wLai, 34, 'Xem lại', () => this.xemLai(), { k: 'lai', chu: 1, c: RED, size: 13.5 });
+    rx -= 6;
+    const wSpd = 34; rx -= wSpd;
+    rr(rx, 5 + (isP('xht_toc') ? 1.5 : 0), wSpd, 34, 9, td[0] !== 1 ? GOLD : '#2b5560', INK, 2.4);
+    ico(G, hinhBT(td[2]), rx + 5, 10 + (isP('xht_toc') ? 1.5 : 0), 24);
+    zone('xht_toc', rx - 3, 2, wSpd + 6, 40, () => { NOI.tocDo(); toast('Tốc độ: ' + tocNay()[1]); }, { ten: 'Tốc độ: ' + td[1], cau: 'Chạm đổi Chậm, Vừa, Nhanh', ic: hinhBT(td[2]) });
+    rx -= 8;
+    ibtn('xht_sau', rx - 32, 6, 32, 'la-chay', () => this.doi(1), '#2b6a78');
+    rr(rx - 29, 9 + (isP('xht_sau') ? 2 : 0), 26, 26, 6, '#2b6a78');
+    G.save(); G.translate(rx, 6 + (isP('xht_sau') ? 2 : 0)); G.scale(-32 / 34, 32 / 34); G.beginPath(); GLY['la-chay'](G); G.strokeStyle = '#fff'; G.lineWidth = 3.6; G.lineCap = G.lineJoin = 'round'; G.stroke(); G.restore();
+    rx -= 38;
+    tx((idx + 1) + '/' + this.ds.length, rx - 18, 22, 13, '#dfeeee', { al: 'center' });
+    rx -= 38;
+    ibtn('xht_truoc', rx - 32, 6, 32, 'la-chay', () => this.doi(-1), '#2b6a78');
+
+    // Khung thông tin gọn ở đáy màn hình
+    const bh_ = 74, by = H - bh_ - 8, bx = 12, bw = W - 24;
+    rr(bx, by, bw, bh_, 14, 'rgba(12,28,36,.84)', GOLD, 2.2);
+    veKhungVat(bx + 10, by + 10, 54, 54, laBau ? bacBau(k) : bacQua(k), laBau ? mauBau(k) : mauQua(k), { c2: (BAU_STYLE[k] || QUA_STYLE[k]).c2, gon: 1, r: 11, seed: idx + 1 }, (dy) => {
+      ico(G, k, bx + 16, by + 16 + dy, 42);
+    });
+    const txX = bx + 74, txW = bw - 88;
+    const sub = laBau ? (d.cach + ' · Đủ ' + d.du + ' ' + d.dv + ' tự kích hoạt.') : ('“' + d.ta + '”');
+    tx(moHT(d) + '.', txX, by + 24, 14.5, '#fff6dd', { max: txW });
+    tx(sub, txX, by + 50, 12.8, '#cde2e0', { f: 'b', max: txW });
   }
 }
 

@@ -19,7 +19,20 @@ const NOI = {
     if (T.dong) return; if (!T.b.over) return vuong(new Error('bao xong ma tran chua xong'), T.at);
     NOI.chia(T);
   },
-  chia(T) { if (T.dong) return; T.dong = 1; const win = T.b.over === 1; if (win && T.dot === 1 && T.tongDot === 2) { const ht = Object.assign({}, T.ht, { qua: T.b.qua.slice(), mang: { doi: T.b.units.filter(u => !u.side), bauN: T.b.bau ? T.b.bau.n : 0, tk: Object.assign({}, T.b.tk, { vong: 0 }), an_: T.b.an_ } }), b = new Battle([teamFor(S, T.at), T.dich2], Math.random, T.luat, ht); return go(tranMoi(Object.assign({}, T, { ht, b, dot: 2, dong: 0, vaoRoi: 1, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
+  sangDot2(T) {
+    const oldAllies = T.b.units.filter(u => !u.side);
+    const oldHp = new Map(oldAllies.map(u => [u.id, u.hp]));
+    const ht = Object.assign({}, T.ht, { qua: T.b.qua.slice(), mang: { doi: oldAllies, bauN: T.b.bau ? T.b.bau.n : 0, tk: Object.assign({}, T.b.tk, { vong: 0 }), an_: T.b.an_ } });
+    const b = new Battle([teamFor(S, T.at), T.dich2], Math.random, T.luat, ht);
+    const gains = new Map();
+    for (const u of b.units) if (!u.side) {
+      const h0 = oldHp.get(u.id) || 0;
+      if (h0 > 0 && u.hp > h0) gains.set(u.id, u.hp - h0);
+    }
+    Object.assign(T, { ht, b, dot: 2, dong: 0, vaoRoi: 1 });
+    return { b, gains };
+  },
+  chia(T) { if (T.dong) return; T.dong = 1; const win = T.b.over === 1; if (win && T.dot === 1 && T.tongDot === 2) { const { b } = NOI.sangDot2(T); return go(tranMoi(Object.assign({}, T, { b, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
   bo(T) { if (T.dong) return; T.dong = 1; TS = 1; S.nk.roi++; commit(); go(veScr(T.at)); },
   // ---- việc trong trận có đụng tới bản lưu ----
   // người chơi dùng kỹ năng ô i lên v; máy tự chọn rồi đánh (cho địch, và cho đội mình lúc tự đánh)

@@ -85,11 +85,11 @@ const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich
 
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {
-  b_mo:    { ten: 'Mõ Cá Gỗ', ap: 'minh', nap: 'kn', du: 7, cach: 'Mỗi lần một đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
-  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 10, cach: 'Mỗi lần một đồng đội bị đối phương đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
-  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', ap: 'dich', nap: 'khac', du: 5, cach: 'Mỗi lần một đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
-  b_khanh: { ten: 'Khánh Đá', ap: 'minh', nap: 'luot', du: 3, cach: 'Vào trận và cứ sau 6 lượt đi của cả trận, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
-  b_kieu:  { ten: 'Kiệu Rước Làng', ap: 'minh', nap: 'guc', du: 2, cach: 'Mỗi khi có 1 thú bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
+  b_mo:    { ten: 'Mõ Cá Gỗ', ap: 'minh', nap: 'kn', du: 4, cach: 'Mỗi lần một đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
+  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 6, cach: 'Mỗi lần một đồng đội bị đối phương đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
+  b_duoc:  { ten: 'Bó Đuốc Rước Đêm', ap: 'dich', nap: 'khac', du: 3, cach: 'Mỗi lần một đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
+  b_khanh: { ten: 'Khánh Đá', ap: 'minh', nap: 'luot', du: 2, cach: 'Vào trận và cứ sau 6 lượt đi của cả trận, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
+  b_kieu:  { ten: 'Kiệu Rước Làng', ap: 'minh', nap: 'guc', du: 1, cach: 'Mỗi khi có 1 thú bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
 };
 const B_IDS = Object.keys(BAU);
 // chữ mô tả sinh thẳng từ số liệu nên không lệch với luật được

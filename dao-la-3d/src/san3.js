@@ -405,6 +405,96 @@ const SAN = {
     }
     this.nghi(); const demP = [0, 0]; for (const u of units) demP[u.side ? 1 : 0]++; this.cons = units.map(u => this.taoCon(u, demP[u.side ? 1 : 0])); for (const c of this.cons) { c.lat.scale.setScalar(1e-3); this.bien.them(c); if (this.tt) this.tt.dongBo(c); } this.khungN = (this.khungN || 0) + 1; await Promise.all(this.cons.map((c, n) => wait(60 + c.i * 110).then(() => { this.hieu.bui(c.noi('chan'), 5); return tw(420, k => c.lat.scale.setScalar(Math.max(1e-3, k * c.to)), 'back'); })));
   },
+  // chuyển liền mạch từ Đợt 1 sang Đợt 2 ngay trên sân đang đứng: không múa thắng, không cắt cảnh, quái đợt 2 lao xuống đầy khí thế!
+  async sangDot2(units, gains = new Map()) {
+    this.luot(null); this.chon(null); this.uoc(null); this.donVat();
+    const lan = this.lanDien;
+    const alliesNew = units.filter(u => !u.side), foesNew = units.filter(u => u.side);
+    const oldFoes = this.cons.filter(c => c.side === 1);
+    const keptAllies = [];
+    // 1) Đồng đội giữ nguyên vị trí trên sân, cập nhật chỉ số đợt 2 & hồi 20% máu nhẹ nhàng
+    for (const u of alliesNew) {
+      const old = this.cons.find(c => !c.side && c.u && c.u.id === u.id);
+      if (old) {
+        old.u = u;
+        old.nha = choDung(u.i, 0, alliesNew.length);
+        old.datDang(u.dang || 1);
+        old.song = u.hp > 0;
+        keptAllies.push(old);
+      } else {
+        keptAllies.push(this.taoCon(u, alliesNew.length));
+      }
+    }
+    // 2) Quái đợt 1 đã gục tan khói biến mất gọn trong lúc đồng đội hồi sức
+    const pTan = oldFoes.length ? Promise.all(oldFoes.map(c => {
+      this.hieu.bui(c.noi('chan'), 6);
+      if (this.hieu.khoi2) this.hieu.khoi2([c.nha.x, .35, c.nha.z], 5, { mau: '#d9d4cc', mau2: '#ffffff', r: .45, to: .9, op: .55 });
+      return tw(calm() ? 1 : 220, k => { c.lat.scale.setScalar(Math.max(1e-3, (1 - k) * c.to)); }, 'in');
+    })) : Promise.resolve();
+    for (const c of keptAllies) {
+      const g = gains.get(c.u.id) || 0;
+      if (c.song && g > 0) {
+        this.hieu.hoiMau(c.noi('chan'), { beo: c.diem.beo * c.to, mau: '#5ce098' });
+        this.bien.so(c, '+' + g, { kieu: 'hoi' });
+        c.nhun(1.08, 120).then(() => c.nhun(1, 180, 'back'));
+      }
+    }
+    await pTan;
+    if (this.lanDien !== lan) return;
+    for (const c of oldFoes) c.huy();
+
+    // 3) Dựng quái đợt 2 mới và cho đáp/nhảy ầm ầm xuống sân ngay lập tức!
+    const newFoes = foesNew.map(u => this.taoCon(u, foesNew.length));
+    for (const c of newFoes) {
+      c.lat.scale.setScalar(1e-3);
+      c.di({ x: c.nha.x + 1.8, y: 3.4, z: c.nha.z }, 1);
+    }
+    this.cons = [...keptAllies, ...newFoes];
+    this.bien.xoa();
+    if (this.tt) this.tt.boHet();
+    for (const c of this.cons) {
+      this.bien.them(c);
+      if (this.tt) this.tt.dongBo(c);
+    }
+    this.khungN = (this.khungN || 0) + 1;
+
+    // Máy quay hơi nghiêng nhẹ đón quái đợt 2 rồi êm về ngay, không cắt cảnh
+    const hasBoss = newFoes.some(c => c.u && c.u.boss);
+    if (!calm()) {
+      const a0 = this.cam.goc0();
+      this.cam.canh({ nhin: [a0.x + .9, a0.y + .2, a0.z], xa: a0.xa * .95, goc: a0.goc - 10, cao: a0.cao + 2, tranh: 0 }, 240);
+    }
+    await Promise.all(newFoes.map((c, idx) => wait(calm() ? 0 : idx * 115).then(async () => {
+      if (this.lanDien !== lan) return;
+      const boss = !!(c.u && c.u.boss);
+      const col = MAU_CHINH[c.u.el] || '#ffd84a';
+      const p0 = { x: c.nha.x + (boss ? 2.4 : 1.6), y: boss ? 4.4 : 3.2, z: c.nha.z };
+      await tw(calm() ? 1 : boss ? 280 : 220, k => {
+        if (this.lanDien !== lan) return;
+        const e = EASE.in(k);
+        c.g.position.set(p0.x + (c.nha.x - p0.x) * k, p0.y * (1 - e), c.nha.z);
+        c.lat.scale.setScalar(Math.max(1e-3, (.25 + .75 * k) * c.to));
+      }, 'lin');
+      if (this.lanDien !== lan) return;
+      c.g.position.set(c.nha.x, 0, c.nha.z);
+      c.lat.scale.setScalar(c.to);
+      this.am(boss ? 'big' : 'hit');
+      this.cam.rung(boss ? .15 : .075);
+      this.hieu.bui([c.nha.x, 0, c.nha.z], boss ? 14 : 8);
+      this.hieu.no([c.nha.x, .65, c.nha.z], VA[c.u.el] || 'trang', { n: boss ? 18 : 11, luc: boss ? 1.3 : .95, len: 1.3 });
+      if (this.hieu.vong) this.hieu.vong([c.nha.x, .08, c.nha.z], col, boss ? 2.5 : 1.55, { ms: 420 });
+      if (this.hieu.D) this.hieu.D.chop([c.nha.x, .85, c.nha.z], col, boss ? 18 : 10, 260);
+      if (boss && this.hieu.luoiSan) this.hieu.luoiSan([c.nha.x, .04, c.nha.z], 2.2, .9, { mau: col, mau2: '#fff6d8' });
+      await c.nhun(boss ? .72 : .8, 80);
+      if (this.lanDien !== lan) return;
+      await c.nhun(boss ? 1.14 : 1.08, 120, 'back');
+      if (this.lanDien !== lan) return;
+      c.nhun(1, 130);
+    })));
+    if (this.lanDien !== lan) return;
+    if (!calm()) await this.cam.ve(280);
+    for (const c of this.cons) { this.bien.dongBo(c); if (this.tt) this.tt.dongBo(c); }
+  },
   nghi() { this.boSuong(); this.donVat(); anims = anims.filter(a => a.chu || this.rieng && !a.s3); this.tocK = 1; this.tocT = 0; this.conDanh = null; for (const c of this.cons) c.huy(); this.cons = []; this.bien.xoa(); this.hieu.xoa(); if (this.tt) this.tt.boHet(); if (this.luatN) this.luatN.bat(0); this.chon(null); this.luot(null); this.canh.toi(0); this.toi_ = 0; this.dimDen(0); this.cam.rg = 0; this.cam.ve(1); this.dangDien = 0; this.lanDien = (this.lanDien || 0) + 1; },
   // ---- chỉ báo lượt & mục tiêu (1.1: sáng viền thân + mũi tên trên đầu, bỏ hoàn toàn vòng tròn trên sàn) ----
   luot(u) { this.cl = u ? this.con(u) : null; },

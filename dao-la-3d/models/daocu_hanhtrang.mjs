@@ -200,6 +200,26 @@ async function lamSaoVang() {
   const buf = docZipFile(path.join(TN3D, 'goi', 'polypizza-3d-vfx-elements.zip'), 'star_CeJcPl217O.glb');
   await nhapGLB('dc_saovang', buf, { cao: .52, epMau: [255, 222, 82], bong: .9, sang: .75, maxTri: 240 });
 }
+async function lamVuongNuoc() {
+  const buf = fs.readFileSync(path.join(TN3D, 'mau', 'asia3d_water_crown_lod2.glb'));
+  await nhapGLB('dc_vuongnuoc', buf, { cao: 1.15, epMau: [104, 234, 220], bong: .92, sang: .36, maxTri: 620 });
+}
+async function lamTrongLe() {
+  const buf = fs.readFileSync(path.join(TN3D, 'mau', 'asia3d_kendang_lod2.glb'));
+  await nhapGLB('dc_trongle', buf, { cao: 1.05, epMau: [204, 62, 42], bong: .68, sang: .14, maxTri: 560 });
+}
+async function lamDauLua() {
+  const buf = fs.readFileSync(path.join(TN3D, 'mau', 'kenney_campfire_stones.glb'));
+  await nhapGLB('dc_daulua', buf, { cao: .55, epMau: [132, 114, 106], bong: .28, sang: .12, maxTri: 460 });
+}
+async function lamDenCot() {
+  const buf = fs.readFileSync(path.join(TN3D, 'mau', 'polyfork_andon-floor-lantern-b1b7ea.glb'));
+  await nhapGLB('dc_dencot', buf, { cao: 1.65, epMau: [252, 206, 112], bong: .62, sang: .54, maxTri: 520 });
+}
+async function lamBanChu() {
+  const buf = fs.readFileSync(path.join(TN3D, 'mau', 'kenney_altar-stone.glb'));
+  await nhapGLB('dc_banchu', buf, { cao: .82, epMau: [142, 188, 178], bong: .58, sang: .18, maxTri: 480 });
+}
 
 // ===== 4. KHOAI LÙI TRO (dc_khoai): củ khoai mật vỏ tím nâu nứt đôi lộ ruột vàng óng nóng hổi =====
 async function lamKhoai() {
@@ -543,6 +563,11 @@ const ALL = [
   ['dc_chentra', lamChenTra],
   ['dc_chieng', lamChieng],
   ['dc_saovang', lamSaoVang],
+  ['dc_vuongnuoc', lamVuongNuoc],
+  ['dc_trongle', lamTrongLe],
+  ['dc_daulua', lamDauLua],
+  ['dc_dencot', lamDenCot],
+  ['dc_banchu', lamBanChu],
   ['dc_khoai', lamKhoai],
   ['dc_che', lamChe],
   ['dc_omai', lamOmai],

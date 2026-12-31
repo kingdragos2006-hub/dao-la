@@ -26,7 +26,7 @@ async function chuan([vung, dem], f, bao) {
 // rời trận 3D: trả bộ nhớ hình, giấu khung
 function dongSan() { SAN.ngoai = null; SAN.xemThu = 0; SAN.xemOff = null; if (SAN.cam) { SAN.cam.xem = 0; SAN.cam.khoaNC = 0; SAN.cam.emVe = 0; } if (SAN.mo_) SAN.cat(); H3.ky = ''; }
 // phòng khi màn bị thay từ chỗ khác mà không ai báo
-function canhCua() { clearInterval(H3.canh); H3.canh = setInterval(() => { if (scr instanceof Fight3 || H3.chuan || SAN.xemThu && (scr.name === 'detail' || scr.name === 'xemthu') || scr.f && scr.at != null && !scr.xg || trans) { H3.gac = 0; return; } if (++H3.gac < 3) return; clearInterval(H3.canh); if (SAN.mo_ && !SAN.dong_) dongSan(); }, 700); }
+function canhCua() { clearInterval(H3.canh); H3.canh = setInterval(() => { if (scr instanceof Fight3 || H3.chuan || SAN.xemThu && (scr.name === 'detail' || scr.name === 'xemthu' || scr.name === 'xemht') || scr.f && scr.at != null && !scr.xg || trans) { H3.gac = 0; return; } if (++H3.gac < 3) return; clearInterval(H3.canh); if (SAN.mo_ && !SAN.dong_) dongSan(); }, 700); }
 // mất 3D giữa chừng (máy thu bộ nhớ hình, hoặc vẽ hỏng liên tiếp): trận đang đánh chạy tiếp bằng 2D ở đúng chỗ đó
 function mat3D(loi) { const cv = H3.cv; H3.cv = null; if (scr instanceof Fight3) H3.matN++; SAN.mo_ = false; SAN.dong_ = false; if (cv && cv.remove) cv.remove(); if (H3.matN > 1) Tran3D.loi = 9; if (scr instanceof Fight3) rut2D(scr, loi); try { SAN.r.dispose(); } catch (e) {} H3.hong = 0; }
 function rut2D(f, loi) { Object.setPrototypeOf(f, Fight.prototype); SAN.ngoai = e => f.play([e]); f.the = null; f.dauM = 1; khop2D(f); if (loi) toast(loi); nudge(3000); }
@@ -111,6 +111,28 @@ class Fight3 extends Fight {
       if (da || this.dead || !(this instanceof Fight3)) return;
     }
     const lon = !!BAU[e.k], s = SAN; if (lon) s.toi(.42, 180); await super.htAnim(e); shk = 0; if (this.dead || !(this instanceof Fight3)) return; const l = e.v ? [e.v] : lon ? this.b.live(BAU[e.k].to === 'E' ? 1 : 0) : []; for (const u of l) { const c = s.con(u); if (c) s.hieu.no(c.noi('tam'), 'la', { n: e.v ? 9 : 6, luc: .8, len: 1.4 }); } if (lon) { s.cam.rung(.1); s.toi(0, 520); }
+  }
+  async sangDot2(b2, gains = new Map()) {
+    if (this.dead) return;
+    if (!(this instanceof Fight3) || !SAN.mo_ || SAN.dong_) return super.sangDot2(b2, gains);
+    this.b = b2; this.ht = this.tran.ht; this.bn = b2.bau ? b2.bau.n : 0;
+    this.sel = -1; this.soi = -1; this.qs = -1; this.tuiMo = false; this.actU = null; this.tdAnim = null; this.tdPos = null;
+    TG.sanTran(b2.units);
+    this.v = new Map(b2.units.map(u => { const dead0 = u.hp <= 0; return [u, { dx: 0, dy: dead0 ? 8 : 0, sc: dead0 ? .88 : 1, rot: dead0 ? (u.side ? .14 : -.14) : 0, flash: 0, hp: u.hp, ghost: u.hp, sh: u.shield, no: u.no, fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null, dk: dead0 ? .72 : 0, a: 1, shk: 0 }]; }));
+    // bảo đảm lưới quái đợt 2 đã sẵn sàng (thường đã tải sẵn từ lúc vào trận)
+    const cat = b2.units.filter(u => u.side && !daNan(u));
+    if (cat.length && typeof CAT !== 'undefined' && CAT.chuan) await CAT.chuan(cat);
+    for (const u of b2.units) if (u.side && daNan(u)) hinhLuoi(khoaDang(u));
+    if (this.dead || !(this instanceof Fight3)) return;
+    const banP = this.banner('Đợt 2!', '', 560, 1);
+    H3.ban = 1;
+    await SAN.sangDot2(b2.units, gains);
+    if (this.dead || !(this instanceof Fight3)) return;
+    for (const u of b2.units) if (!u.side) { const c = SAN.con(u); if (c) SAN.bien.dauVang(c, BTRO.dau(u)); }
+    this.qv = b2.hang();
+    this.chup();
+    H3.ban = 1;
+    await banP;
   }
   finish() {
     const go0 = go; let kq = null; go = x => { kq = x; }; try { super.finish(); } finally { go = go0; } if (!kq) return; this.het3 = 1; this.nk.mo = false; this.tuiMo = false; this.sel = this.soi = this.qs = -1; tw(260, k => { this.e3 = 1 - k; });
