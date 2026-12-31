@@ -20,5 +20,125 @@ Object.assign(ICON, {
   tr_da: a => { a.p('M4 90Q6 62 24 52Q30 24 56 26Q82 28 84 54Q98 66 96 90Z', '#8b9698', { lw: 5.5, sh: [['M62 24Q78 60 52 94H102V40Z', '#5c686c'], ['M28 62Q32 42 48 38', '#cfd7d6', 5]] }); a.l('M20 78Q30 72 40 78M58 66Q66 62 72 68', 4, '#4b5659'); a.p('M12 90Q24 78 38 90Z', '#6db04c', { lw: 4 }); },
   tr_la: a => { a.p('M8 90Q0 40 40 10Q52 44 40 92Z', '#4f9a52', { lw: 5.5, sh: [['M36 12L38 92H54V10Z', '#2f6b39']] }); a.p('M34 92Q40 34 92 18Q96 66 66 92Z', '#79b956', { lw: 5.5, sh: [['M90 20Q70 60 52 94H100V20Z', '#4b8a3c']] }); a.l('M40 90Q58 54 88 24M52 70L74 72M62 54L84 54M22 84Q22 50 38 20', 3.5, '#2f6b39'); },
   goc: a => { a.p('M22 -4Q30 40 6 74Q0 88 -6 98H44Q50 84 56 98H108Q100 84 92 72Q70 40 80 -4Z', '#7d5638', { lw: 5, sh: [['M64 -6Q56 44 74 74Q82 90 80 100H112V-6Z', '#523420'], ['M34 6Q38 44 24 78', '#b98a5d', 4]] }); a.p('M38 40H62V62H38Z', '#d5402b', { lw: 4 }); a.l('M44 46V56M50 44V58M56 46V56', 3.5, '#fff2d8'); },
+
+  // ===== 15 biểu tượng trạng thái độc nhất (v2.5.39), không dùng chung với hệ/chỉ số/kỹ năng =====
+  // 1. Bỏng: hòn than hồng nứt đỏ rực + ngọn lửa cháy bùng phía trên
+  fx_bong: a => {
+    a.p('M14 78L24 58L50 52L76 58L86 78L72 92H28Z', '#3b201c', { lw: 5.5, sh: [['M52 52L80 58L88 78L72 94H52Z', '#221010']] });
+    a.l('M30 74L44 68L56 76L70 70M48 68L52 84', 4.5, '#ff6a18');
+    a.p(flame(50, 74, 68, 34), '#ff4e14', { lw: 5.5 });
+    a.p(flame(50, 72, 40, 18), '#ffe04d', { lw: 0 });
+    a.e(20, 32, 5.5, 5.5, '#ffe04d', { lw: 3 }); a.e(82, 26, 4.5, 4.5, '#ff7b24', { lw: 3 });
+  },
+  // 2. Ướt: đám mây mưa xanh trên đầu + 3 giọt mưa rơi xuống vũng nước gợn sóng
+  fx_uot: a => {
+    a.p('M16 42Q6 42 8 28Q12 16 28 18Q36 6 54 10Q70 12 74 24Q92 22 92 36Q92 46 78 44Z', '#7aa4c8', { lw: 5.5, sh: [['M56 8Q76 26 52 46H96V8Z', '#4d769e']] });
+    for (const [x, y] of [[28, 60], [50, 66], [72, 58]]) {
+      a.p(`M${x} ${y - 11}Q${x + 8} ${y + 1} ${x} ${y + 9}Q${x - 8} ${y + 1} ${x} ${y - 11}Z`, '#36b8ff', { lw: 4 });
+    }
+    a.e(50, 86, 36, 9, '#2c92e0', { lw: 5, sh: [[a.E(50, 86, 18, 4.5), '#b8ecff']] });
+  },
+  // 3. Tê: tia sét giật mạnh bên trong vòng sóng điện vàng chói
+  fx_te: a => {
+    a.e(50, 50, 39, 39, null, { lw: 11 }); a.e(50, 50, 39, 39, null, { lw: 5.5, k: '#ffdf24' });
+    a.l('M10 14L22 26M90 14L78 26M10 86L22 74M90 86L78 74', 6.5, '#ffdf24');
+    a.p('M58 10L24 52H48L38 90L76 44H52L66 10Z', '#ffea38', { lw: 5.5, sh: [['M56 44L38 90L80 42Z', '#e09800']] });
+  },
+  // 4. Ngủ gật: trăng khuyết vàng êm dịu + chữ Zz xanh sáng rõ nét
+  fx_ngu: a => {
+    a.p('M42 14Q10 18 10 52Q10 86 48 86Q62 86 70 76Q40 78 36 52Q34 30 42 14Z', '#ffe268', { lw: 5.5, sh: [['M28 52Q30 78 66 78Q48 88 26 78Z', '#e0a81e']] });
+    a.l('M44 48H66L44 70H68', 13); a.l('M44 48H66L44 70H68', 6.5, '#9ec4ff');
+    a.l('M62 14H88L62 40H90', 14); a.l('M62 14H88L62 40H90', 7, '#d8eaff');
+  },
+  // 5. Chậm: quả tạ xích sắt nặng nề + 2 mũi tên tím chúc xuống
+  fx_cham: a => {
+    a.t('M20 26L40 48', 7, '#cfd8e0', 4.5);
+    a.e(18, 22, 11, 11, '#8c72c4', { lw: 5 });
+    a.e(36, 70, 24, 24, '#4a405c', { lw: 6, sh: [[a.E(44, 78, 22, 22), '#2b2238'], ['M24 62Q26 54 34 54', '#9e92b8', 5]] });
+    a.l('M64 20L78 36L92 20M64 46L78 62L92 46', 14);
+    a.l('M64 20L78 36L92 20M64 46L78 62L92 46', 7, '#a87cff');
+  },
+  // 6. Nứt giáp: chiếc khiên thép vỡ tách làm đôi lộ khe nứt cam rực
+  fx_nut: a => {
+    a.p('M44 10L12 22Q10 66 44 90L38 62L46 46L36 30Z', '#9eb2c2', { lw: 5.5, sh: [['M10 46H48V92H10Z', '#6a7f90']] });
+    a.p('M56 10L88 22Q90 66 56 90L62 62L54 46L64 30Z', '#9eb2c2', { lw: 5.5, sh: [['M54 10H92V92H54Z', '#6a7f90']] });
+    a.l('M50 12L44 30L54 46L46 64L50 88', 11);
+    a.l('M50 12L44 30L54 46L46 64L50 88', 5.5, '#ff7818');
+  },
+  // 7. Cay mắt: mắt nheo đỏ cay + tia cay cam + 2 giọt nước mắt xanh rơi
+  fx_cay: a => {
+    a.p('M8 46Q50 16 92 46Q50 72 8 46Z', '#fff4ea', { lw: 5.5, sh: [['M8 46Q50 22 92 46Q50 38 8 46Z', '#ff9e82']] });
+    a.e(50, 46, 15, 13, '#e84828', { lw: 4.5 }); a.e(50, 46, 6, 6, INK, { lw: 0 });
+    a.l('M20 20L32 26M50 10V20M80 20L68 26', 6, '#ff6a18');
+    a.p('M24 62Q35 76 24 90Q13 76 24 62Z', '#36bfff', { lw: 4.5 });
+    a.p('M76 62Q87 76 76 90Q65 76 76 62Z', '#36bfff', { lw: 4.5 });
+  },
+  // 8. Nghẹn (Khóa kỹ năng 2 & 3): ổ khóa đỏ rực + dấu gạch chéo X niêm phong
+  fx_nghen: a => {
+    a.t('M32 46V30Q32 12 50 12Q68 12 68 30V46', 9, '#d6dfe6', 5);
+    a.p('M20 44H80V88H20Z', '#d6243a', { lw: 5.5, sh: [['M56 42H84V92H56Z', '#961224']] });
+    a.e(50, 62, 7, 7, '#ffd23f', { lw: 3 }); a.l('M50 66V78', 6, '#ffd23f');
+    a.l('M12 18L88 86M88 18L12 86', 14);
+    a.l('M12 18L88 86M88 18L12 86', 6.5, '#ff4258');
+  },
+  // 9. Hăng (+30% sát thương): 2 mũi tên chiến đỏ-vàng rực cháy hướng thẳng lên
+  fx_hang: a => {
+    a.p('M14 54L50 12L86 54L70 54L50 32L30 54Z', '#ff3428', { lw: 5.5, sh: [['M50 12L86 54H70L50 32Z', '#c41818']] });
+    a.p('M18 88L50 50L82 88L66 88L50 70L34 88Z', '#ffd43b', { lw: 5.5, sh: [['M50 50L82 88H66L50 70Z', '#e09200']] });
+  },
+  // 10. Lộng gió (+30% Tốc): cánh gió xanh ngọc + mũi tên tốc độ >> vút nhanh
+  fx_nhanh: a => {
+    a.p('M10 68Q14 22 60 12Q56 30 44 36Q56 40 48 54Q38 62 28 60Q32 72 10 68Z', '#40f0d0', { lw: 5.5, sh: [['M12 68Q36 56 58 14L62 56Z', '#1cb89c']] });
+    a.l('M44 46L64 64L44 82M68 46L88 64L68 82', 14);
+    a.l('M44 46L64 64L44 82M68 46L88 64L68 82', 7, '#d4fff8');
+    a.l('M8 84H38', 6.5, '#40f0d0');
+  },
+  // 11. Chắn đòn (Hút đòn đơn): khiên vàng ngũ giác có hồng tâm đỏ hút đòn ở giữa
+  fx_gong: a => {
+    a.p('M50 8L88 22Q88 68 50 92Q12 68 12 22Z', '#ffd23f', { lw: 6, sh: [['M50 6H92V94H50Z', '#d88e14']] });
+    a.e(50, 48, 22, 22, '#fff5d8', { lw: 4.5 });
+    a.e(50, 48, 12, 12, '#e62e28', { lw: 4 });
+    a.e(50, 48, 4.5, 4.5, '#ffd23f', { lw: 0 });
+    a.l('M4 48H18M96 48H82', 7, '#fff5d8');
+  },
+  // 12. Né: bóng ảnh tàng hình xanh băng lách nhanh né đòn + vệt gió lướt
+  fx_ne: a => {
+    a.e(28, 30, 12, 12, '#62e8ff', { lw: 4.5 });
+    a.p('M14 78Q14 48 28 48Q42 48 42 78Z', '#62e8ff', { lw: 4.5 });
+    a.e(68, 26, 13, 13, '#e8fcff', { lw: 5.5 });
+    a.p('M50 84Q52 44 68 44Q86 44 88 84Z', '#ffffff', { lw: 5.5, sh: [['M68 42H90V86H68Z', '#a2ecff']] });
+    a.l('M6 42H26M4 58H22M10 74H30', 6, '#3cd4f5');
+  },
+  // 13. Hồi: dấu cộng (+) ngọc lục bảo phát sáng + 2 ngôi sao hồi sinh
+  fx_hoi: a => {
+    a.p('M36 14H64V36H86V64H64V86H36V64H14V36H36Z', '#2ee678', { lw: 6, sh: [['M50 12H88V88H50Z', '#16ad52']] });
+    a.p('M44 26H56V44H74V56H56V74H44V56H26V44H44Z', '#eafff2', { lw: 0 });
+    a.p('M82 8L85 16L93 19L85 22L82 30L79 22L71 19L79 16Z', '#fff5a8', { lw: 2.5 });
+    a.p('M18 70L21 77L28 80L21 83L18 90L15 83L8 80L15 77Z', '#fff5a8', { lw: 2.5 });
+  },
+  // 14. Dội đòn: vòng gai vàng đồng 8 mũi nhọn chĩa mạnh ra ngoài
+  fx_gai: a => {
+    let d = '';
+    for (let i = 0; i < 8; i++) {
+      const t = i * Math.PI / 4, u = t + Math.PI / 8;
+      d += (i ? 'L' : 'M') + (50 + Math.cos(t) * 44).toFixed(1) + ' ' + (50 + Math.sin(t) * 44).toFixed(1)
+        + 'L' + (50 + Math.cos(u) * 23).toFixed(1) + ' ' + (50 + Math.sin(u) * 23).toFixed(1);
+    }
+    a.p(d + 'Z', '#f5c044', { lw: 5.5, sh: [['M50 4H98V96H50Z', '#c47e18']] });
+    a.e(50, 50, 16, 16, '#5c3c18', { lw: 4.5, sh: [[a.E(50, 50, 8, 8), '#ffe68a']] });
+  },
+  // 15. Độc: chùm 3 bong bóng độc tím-xanh axit sủi bọt nổi lên
+  fx_doc: a => {
+    a.e(42, 62, 26, 26, '#962ce6', { lw: 5.5, sh: [[a.E(50, 70, 24, 24), '#60149c']] });
+    a.e(32, 52, 6, 6, '#e8c4ff', { lw: 0 });
+    a.e(72, 36, 18, 18, '#a6f536', { lw: 5, sh: [[a.E(78, 42, 16, 16), '#66b810']] });
+    a.e(66, 29, 4.5, 4.5, '#f2ffd0', { lw: 0 });
+    a.e(32, 22, 11, 11, '#b854ff', { lw: 4.5 });
+    a.e(74, 76, 11, 11, '#a6f536', { lw: 4.5 });
+  },
 });
-FXI.ngu = 'ngu'; FXI.nghen = 'nghen'; FXI.doc = 'doc';
+Object.assign(FXI, {
+  bong: 'fx_bong', uot: 'fx_uot', te: 'fx_te', ngu: 'fx_ngu', cham: 'fx_cham',
+  nut: 'fx_nut', cay: 'fx_cay', nghen: 'fx_nghen', hang: 'fx_hang', nhanh: 'fx_nhanh',
+  gong: 'fx_gong', ne: 'fx_ne', hoi: 'fx_hoi', gai: 'fx_gai', doc: 'fx_doc',
+});

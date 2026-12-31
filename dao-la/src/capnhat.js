@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-39-hieu-ung-trang-thai-3d-2d-doc-nhat',
+    ngay: '31/12/2026',
+    ten: 'v2.5.39 — Hiệu Ứng Trạng Thái 3D & 2D Độc Nhất, Rõ Nét',
+    ic: 'fx_nhanh',
+    muc: [
+      'Thiết kế lại hoàn toàn 15 hiệu ứng trạng thái 3D trên sân đấu để mỗi trạng thái có tạo hình, màu sắc và chuyển động độc nhất, nhìn thoáng qua là nhận ra ngay, không còn trạng thái nào bị mờ nhạt hay trùng lặp.',
+      'Nổi bật: Lộng gió (2 dải gió xoắn + đôi cánh ngọc bích vỗ hai bên), Chắn đòn (3 khiên vàng ngũ giác có hồng tâm + tia hút đòn lao từ ngoài vào), Nghẹn (ổ khoá đỏ 3D + dấu gạch chéo X niêm phong), Né (2 bóng ảnh xanh băng lướt trái-phải), Cay mắt (vòng xoáy cay cam + giọt nước mắt xanh 3D), Ngủ gật (3 chữ Z 3D + bong bóng mũi + nhắm mắt), Chậm (cùm tạ xích sắt + mũi tên tím chúc xuống), Nứt giáp (khiên thép vỡ đôi lộ khe nứt cam rực), Hăng (mũi tên chiến đỏ-vàng vút lên), Hồi (dấu cộng ngọc lục bảo 3D bay lên), Dội đòn (vòng vương miện 8 mũi gai đồng ngang thân), Ướt (đám mây mưa 3D rơi xuống vũng nước), Bỏng (than hồng + lửa bùng), Tê (lồng tia sét 3D zigzag) và Độc (bong bóng độc tím-xanh axit sủi bọt).',
+      'Vẽ mới 15 biểu tượng 2D riêng biệt cho toàn bộ 15 trạng thái (không còn mượn chung biểu tượng của hệ, chỉ số hay kỹ năng) để hiển thị rõ nét trên thanh máu, thẻ thú và bách khoa.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-38-ban-do-sach-thoang-0-chong-lan',
     ngay: '31/12/2026',
     ten: 'v2.5.38 — Bản Đồ 3D Sạch Thoáng Tuyệt Đối',
