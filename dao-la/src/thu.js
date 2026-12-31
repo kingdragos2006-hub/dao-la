@@ -21,8 +21,51 @@ const noiBH = id => { if (SPECIES[id].mot) return doXong(id) ? '{danh}' : '{cau}
 let theHep = [0, 0]; const theMin = () => { const s = chuMin(12); if (theHep[0] !== s) theHep = [s, Math.max(...SP_IDS.flatMap(id => SPECIES[id].ten.map(t => tw_(t, s)))) + 7]; return theHep[1]; };
 
 const QUE_NGAN = ['Sương', 'Nồm', 'Sấm']; // tên ngắn dưới nút lọc, chỉ hiện mấy lần đầu
+const cacDang = id => SPECIES[id] && SPECIES[id].mot ? [0] : [0, 1, 2];
+const tenDangNgan = (f, hep) => f === 0 ? (hep ? 'Gốc' : 'Dạng gốc') : f === 1 ? (hep ? 'N1' : 'Nhánh 1') : (hep ? 'N2' : 'Nhánh 2');
+const lucDangThu = (id, evo) => {
+  const o = S && S.own && S.own[id];
+  if (!o) return 0;
+  if (o.evo === evo) return lucChienThu(S, id);
+  return lucChien({ id, lv: o.lv, evo, gears: gearOf(S, id) }, sucCua(S, id).them, suuTong(S));
+};
+const TONG_DANG = SP_IDS.reduce((a, id) => a + cacDang(id).length, 0);
+const docThuCot = () => { try { const v = +localStorage.getItem('daola.thucot'); return v >= 2 && v <= 10 ? v : 0; } catch (e) { return 0; } };
+const luuThuCot = v => { try { if (v > 0) localStorage.setItem('daola.thucot', String(v)); else localStorage.removeItem('daola.thucot'); } catch (e) {} };
 class ThuScr {
-  constructor() { this.name = 'thu'; this.sc = { y: ThuScr.y || 0 }; this.keo = null; this.oDoi = []; this.oLuoi = []; }
+  constructor() { this.name = 'thu'; this.sc = { y: ThuScr.y || 0 }; this.keo = null; this.oDoi = []; this.oLuoi = []; this._gw = 0; this._gx = 0; this._gy = 0; this._vh = 0; this._pinch = null; }
+  cotGioi(gw) { return [2, clamp(Math.floor((gw - 12 + 8) / 80), 5, 10)]; }
+  cotMac(gw) { const [mn, mx] = this.cotGioi(gw); return clamp(Math.max(3, Math.floor((gw - 12 + 8) / (theMin() - 1 + 8))), mn, mx); }
+  cotHien(gw) { const [mn, mx] = this.cotGioi(gw); return ThuScr.cot > 0 ? clamp(ThuScr.cot, mn, mx) : this.cotMac(gw); }
+  doiCot(delta, gw = this._gw) {
+    if (!gw) return false;
+    const [mn, mx] = this.cotGioi(gw), c0 = this.cotHien(gw), c1 = clamp(c0 + delta, mn, mx);
+    if (c1 === c0) { sfx('khong'); return false; }
+    const ti = this.o && this.o.cao > 0 ? this.sc.y / this.o.cao : 0;
+    ThuScr.cot = c1; luuThuCot(c1); this.key = '';
+    const o = this.xep(gw);
+    this.sc.y = clamp(ti * o.cao, 0, Math.max(0, o.cao + 66 - (this._vh || 240)));
+    ThuScr.y = this.sc.y;
+    sfx('lat', { v: .55 });
+    nudge(320);
+    return true;
+  }
+  onPinch(k, dist, cx, cy) {
+    if (k === 'start') {
+      if (cx >= this._gx - 8 && cy >= this._gy - 8) this._pinch = { d0: Math.max(20, dist) };
+      else this._pinch = null;
+      return;
+    }
+    if (k === 'end' || !this._pinch) { this._pinch = null; return; }
+    const r = dist / this._pinch.d0;
+    if (r >= 1.18) { this._pinch.d0 = Math.max(20, dist); this.doiCot(-1); }
+    else if (r <= .84) { this._pinch.d0 = Math.max(20, dist); this.doiCot(1); }
+  }
+  onWheel(x, y, dy, ctrl) {
+    if (!ctrl || !dy || x < this._gx - 8 || y < this._gy - 8) return false;
+    this.doiCot(dy > 0 ? 1 : -1);
+    return true;
+  }
   dichDoi(x, y) { for (let i = 0; i < this.oDoi.length; i++) { const [bx, by, bw, bh] = this.oDoi[i]; if (x >= bx - 10 && x <= bx + bw + 10 && y >= by - 10 && y <= by + bh + 10) return i; } return -1; }
   dichLuoi(x, y) { for (const [id, bx, by, bw, bh] of this.oLuoi) if (!S.team.includes(id) && x >= bx - 4 && x <= bx + bw + 4 && y >= by - 4 && y <= by + bh + 4) return id; return null; }
   keoThu(v, id, tu, x, y, w, h) {
@@ -48,7 +91,7 @@ class ThuScr {
   draw() {
     drawScene(G, 'suong', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.72)'; G.fillRect(0, 0, W, H); khung('thu', 'Thú'); const x0 = RAIL + 8, lw = Math.min(H > 420 ? 290 : clamp(W * .298, 250, 290), Math.max(250, W - 540)); // màn hẹp thì nhường chỗ cho hàng lọc
     this.oDoi = []; this.oLuoi = [];
-    this.doi(x0, lw); const gx = x0 + lw + 9, gw = W - gx - 8; const y1 = this.loc(gx, 46, gw); this.luoi(gx, y1, gw, H - y1); ThuScr.y = this.sc.y;
+    this.doi(x0, lw); const gx = x0 + lw + 9, gw = W - gx - 8; this._gx = gx; this._gw = gw; const y1 = this.loc(gx, 46, gw); this._gy = y1; this._vh = H - y1; this.luoi(gx, y1, gw, H - y1); ThuScr.y = this.sc.y;
     if (this.keo) this.veKeo();
   }
   // đội hình và những gì đội đang được. Lực đội với nút xếp chỗ nằm trên thanh đầu màn, nhường chỗ cho ba tấm thẻ
@@ -91,15 +134,15 @@ class ThuScr {
     const cao = D.map(d => Math.max(zm, (kieu ? 20 : 0) + (kieu > 1 ? lines(d.n.mo, wd, 12.8).length * 16.5 + 2 : 0) + dong(d, z, wd))), du = Math.max(0, cho - cao.reduce((a, b) => a + b, 0)) / 3; let q = q0 + Math.min(du, 14) / 2;
     D.forEach((d, i) => { const h = cao[i]; mat(d.id, d.evo, x0 + 10, kieu > 1 ? q + 1 : q + (h - zm) / 2, zm, { lw: 2 }); ico(G, vtBT(d.vt), x0 + 10 + zm - 13, (kieu > 1 ? q + 1 : q + (h - zm) / 2) + zm - 13, 16); let Y = q; if (kieu) { hinh('net', X - 2, Y, 18); tx(d.n.ten, X + 19, Y + 9, 14, RED, { max: wd - 20 }); Y += 20; } else Y += (h - dong(d, z, wd)) / 2; if (kieu > 1) { const l = lines(d.n.mo, wd, 12.8); l.forEach((s, j) => tx(s, X, Y + 8 + j * 16.5, 12.8, '#4b3a3c', { f: 'b' })); Y += l.length * 16.5 + 2; } G.save(); if (!d.co) G.globalAlpha *= .5; bhDoan(d.b, X, Y, wd, z, '#23563f', { lh: z * 1.4 }); G.restore(); q += h + Math.min(du, 14); });
   }
-  // thanh lọc gọn 1 hàng: nút Lọc thú (mở bảng đa chọn hệ/vai trò/quê/có-chưa/sắp xếp), chip xem nhanh khi đang lọc, nút Bỏ lọc và nút Sắp xếp theo lực chiến
+  // thanh lọc gọn 1 hàng: nút Lọc thú, chip xem nhanh + nút Bỏ lọc, cụm Thu phóng số thú/hàng (− N +) và nút Sắp xếp theo lực chiến
   loc(x, y, w) {
     const L = ThuScr.loc, h = 40, gp = 6, dang = this.dangLoc(), nDieu = L.el.length + L.que.length + L.vt.length + (L.co ? 1 : 0);
     const zN = chuMin(12.5);
     const xepTen = L.xep === 'lc' ? 'Lực ↓' : L.xep === 'lct' ? 'Lực ↑' : L.xep === 'lv' ? 'Cấp ↓' : 'Sắp xếp';
     const xepOn = !!L.xep;
-    const wSort = clamp(Math.ceil(34 + tw_(xepTen, zN)), 96, Math.min(136, w * .34));
+    const wSort = clamp(Math.ceil(34 + tw_(xepTen, zN)), 94, Math.min(132, w * .3));
     const tLoc = dang ? 'Lọc (' + nDieu + ')' : 'Lọc thú';
-    const wLoc = clamp(Math.ceil(38 + tw_(tLoc, zN)), 96, Math.min(136, w * .34));
+    const wLoc = clamp(Math.ceil(38 + tw_(tLoc, zN)), 94, Math.min(132, w * .3));
     // nút Lọc thú bên trái
     const dL = isP('mo_loc') ? 1.5 : 0;
     rr(x, y + 2 + dL, wLoc, h, 11, dang ? '#c28312' : '#17363f', INK, 2.2);
@@ -109,7 +152,7 @@ class ThuScr {
     tx(tLoc, x + 33, y + dL + h / 2, zN, dang ? INK : '#fff', { max: wLoc - 40 });
     zone('mo_loc', x - 1, y - 2, wLoc + 2, h + 4, () => locThuSheet(this), { ten: dang ? 'Đang lọc (' + nDieu + ')' : 'Lọc thú', cau: dang ? this.tenLoc() + '. Chạm để đổi bộ lọc hoặc sắp xếp' : 'Mở bảng lọc nhiều hệ, vai trò, quê, có/chưa và sắp xếp theo lực chiến', ic: 'i_loc', snd: 'mo' });
 
-    // nút Sắp xếp nhanh bên phải (chạm xoay vòng: Mặc định -> Lực ↓ -> Lực ↑ -> Cấp ↓ -> Mặc định)
+    // nút Sắp xếp nhanh bên phải
     const sx = x + w - wSort, dS = isP('xep_lc') ? 1.5 : 0;
     rr(sx, y + 2 + dS, wSort, h, 11, xepOn ? '#c28312' : '#17363f', INK, 2.2);
     rr(sx, y + dS, wSort, h, 11, xepOn ? '#ffe9a3' : '#244b55', xepOn ? GOLD : INK, xepOn ? 3 : 2.2);
@@ -119,10 +162,38 @@ class ThuScr {
     const nextXep = () => L.xep === '' ? 'lc' : L.xep === 'lc' ? 'lct' : L.xep === 'lct' ? 'lv' : '';
     zone('xep_lc', sx - 1, y - 2, wSort + 2, h + 4, () => { L.xep = nextXep(); this.sc.y = 0; }, { ten: xepOn ? 'Đang xếp: ' + xepTen : 'Sắp xếp thú', cau: 'Chạm để đổi: Mặc định → Lực chiến ↓ → Lực chiến ↑ → Cấp ↓', ic: L.xep === 'lv' ? 'i_cap' : 'i_luc', snd: 'lat' });
 
+    // cụm Thu phóng số thú/hàng (− [N] +) đặt gọn ngay bên trái nút Sắp xếp
+    const [cMin, cMax] = this.cotGioi(w), cot = this.cotHien(w);
+    const wZBtn = 40, wZMid = w >= 640 ? 44 : 26, wZoom = wZBtn * 2 + wZMid;
+    const zx = sx - gp - wZoom;
+    let phai = sx;
+    if (zx - (x + wLoc + gp) >= (dang ? 48 : 4)) {
+      phai = zx;
+      const disOut = cot >= cMax, disIn = cot <= cMin;
+      rr(zx, y + 2, wZoom, h, 11, '#122b33', INK, 2);
+      rr(zx, y, wZoom, h, 11, 'rgba(16,42,50,.88)', 'rgba(248,236,210,.3)', 1.8);
+      // nút − (thu nhỏ thẻ -> nhiều thú/hàng hơn)
+      const dZo = isP('thu_zo') && !disOut ? 1.5 : 0;
+      rr(zx + 1, y + 1 + dZo, wZBtn - 2, h - 2, 10, disOut ? '#32484f' : '#244b55', INK, 1.8);
+      G.save(); G.strokeStyle = disOut ? 'rgba(255,255,255,.35)' : '#ffe9a3'; G.lineWidth = 3; G.lineCap = 'round';
+      G.beginPath(); G.moveTo(zx + wZBtn / 2 - 6, y + dZo + h / 2); G.lineTo(zx + wZBtn / 2 + 6, y + dZo + h / 2); G.stroke(); G.restore();
+      zone('thu_zo', zx, y - 1, wZBtn, h + 2, () => this.doiCot(1, w), { snd: 0, ten: 'Thu nhỏ thẻ', cau: disOut ? 'Đã thu nhỏ tối đa (' + cot + ' thú mỗi hàng)' : 'Thu nhỏ thẻ để xem thêm thú mỗi hàng (' + cot + ' → ' + Math.min(cMax, cot + 1) + ' thú/hàng). Hỗ trợ chụm 2 ngón hoặc Ctrl + cuộn chuột' });
+      // nhãn số thú/hàng ở giữa
+      const lblCot = wZMid >= 40 ? cot + '/h' : String(cot);
+      tx(lblCot, zx + wZBtn + wZMid / 2, y + h / 2, chuMin(12.5), '#ffe9a3', { al: 'center', max: wZMid - 4 });
+      goi(zx + wZBtn, y, wZMid, h, cot + ' thú mỗi hàng', 'Chạm − hoặc +, chụm/tách 2 ngón hoặc Ctrl + cuộn chuột để điều chỉnh kích thước thẻ (' + cMin + ' tới ' + cMax + ' thú/hàng)');
+      // nút + (phóng to thẻ -> ít thú/hàng hơn)
+      const xZi = zx + wZBtn + wZMid, dZi = isP('thu_zi') && !disIn ? 1.5 : 0;
+      rr(xZi + 1, y + 1 + dZi, wZBtn - 2, h - 2, 10, disIn ? '#32484f' : '#2b5f6c', INK, 1.8);
+      G.save(); G.strokeStyle = disIn ? 'rgba(255,255,255,.35)' : '#ffe9a3'; G.lineWidth = 3; G.lineCap = 'round';
+      G.beginPath(); G.moveTo(xZi + wZBtn / 2 - 6, y + dZi + h / 2); G.lineTo(xZi + wZBtn / 2 + 6, y + dZi + h / 2); G.moveTo(xZi + wZBtn / 2, y + dZi + h / 2 - 6); G.lineTo(xZi + wZBtn / 2, y + dZi + h / 2 + 6); G.stroke(); G.restore();
+      zone('thu_zi', xZi, y - 1, wZBtn, h + 2, () => this.doiCot(-1, w), { snd: 0, ten: 'Phóng to thẻ', cau: disIn ? 'Đã phóng to tối đa (' + cot + ' thú mỗi hàng)' : 'Phóng to thẻ để nhìn rõ hơn (' + cot + ' → ' + Math.max(cMin, cot - 1) + ' thú/hàng). Hỗ trợ tách 2 ngón hoặc Ctrl + cuộn chuột' });
+    }
+
     // khoảng giữa: hiện nhanh các biểu tượng điều kiện đang lọc + nút Bỏ lọc gọn
-    let mx = x + wLoc + gp, mw = sx - gp - mx;
+    let mx = x + wLoc + gp, mw = phai - gp - mx;
     if (dang && mw >= 42) {
-      const wXoa = 42, dX = isP('lx') ? 1.5 : 0, xx = sx - gp - wXoa;
+      const wXoa = 42, dX = isP('lx') ? 1.5 : 0, xx = phai - gp - wXoa;
       rr(xx, y + 2 + dX, wXoa, h, 11, '#6b1d17', INK, 2.2);
       rr(xx, y + dX, wXoa, h, 11, RED, INK, 2.2);
       ico(G, 'i_loc', xx + 6, y + dX + (h - 20) / 2, 20);
@@ -156,58 +227,99 @@ class ThuScr {
     const L = ThuScr.loc, hoac = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' hoặc ' + l[l.length - 1], el = heCo().filter(e => L.el.includes(e)).map(e => EL[e].ten), q = [0, 1, 2].filter(r => L.que.includes(r)).map(r => AREAS[r].tat), vt = VT_IDS.filter(v => L.vt.includes(v)).map(v => VAI_TRO[v].ten);
     return 'Đang lọc: ' + [el.length ? 'hệ ' + hoac(el) : '', vt.length ? 'vai ' + hoac(vt) : '', [...(q.length ? ['quê ' + q.join(' hoặc ')] : []), ...(L.que.includes(3) ? ['thú câu đố'] : [])].join(' hoặc '), L.co === 'co' ? 'chỉ con đã có' : L.co ? 'chỉ con chưa có' : ''].filter(Boolean).join(', ');
   }
-  // xếp thứ tự và chỗ đặt, chỉ tính lại khi có gì đổi. Mặc định: đội trước rồi cấp cao; lc: lực giảm dần; lct: lực tăng dần; lv: cấp giảm dần rồi lực
+  // xếp thứ tự và chỗ đặt cho TẤT CẢ CÁC DẠNG (gốc + 2 nhánh tiến hoá) theo số thú/hàng đang chọn
   xep(gw) {
-    const L = ThuScr.loc, key = [gw, U, S.team.join(), S.clear, SP_IDS.map(id => S.own[id] ? S.own[id].lv + '_' + S.own[id].evo + '_' + lucChienThu(S, id) : doXong(id) ? 'x' : '').join(), L.el.join(), L.que.join(), L.co, L.vt.join(), L.xep].join('|'); if (this.key === key) return this.o; this.key = key;
-    const pad = 6, gp = 8, cot = Math.max(3, Math.floor((gw - pad * 2 + gp) / (theMin() - 1 + gp))), cw = (gw - pad * 2 - (cot - 1) * gp) / cot, ch = cw * 1.16, sh = 30, hop = id => (!L.el.length || L.el.includes(SPECIES[id].el) || (SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) && (!L.que.length || L.que.includes(SPECIES[id].mot ? 3 : QUE[id])) && (!L.vt.length || L.vt.includes(vaiTroOf(id, S.own[id] ? S.own[id].evo : 0)));
-    const all = [...SP_XEP, ...DO_IDS].filter(hop), hang = id => { if (L.xep === 'lc') return -lucChienThu(S, id); if (L.xep === 'lct') return lucChienThu(S, id); if (L.xep === 'lv') return -S.own[id].lv * 100000 - lucChienThu(S, id); const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; }, gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0], xs = (l, f) => l.map((id, i) => [id, f(id), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
-    const co = L.co === 'chua' ? [] : xs(all.filter(id => S.own[id]), hang), chua = L.co === 'co' ? [] : xs(all.filter(id => !S.own[id]), gan), o = { cw, ch, sh, the: [], dau: [], am: 0 }; let y = 4;
-    for (const [l, t, them] of [[co, 0, 0], [chua, 1, sh]]) { if (!l.length) continue; o.dau.push([t, y, l.length]); y += 34; l.forEach((id, i) => { o.the.push({ id, x: pad + (i % cot) * (cw + gp), y: y + (i / cot | 0) * (ch + them + 16), h: ch + them, ng: them ? noiBH(id) : '' }); }); y += Math.ceil(l.length / cot) * (ch + them + 16); }
-    const th = chua.filter(id => !SPECIES[id].mot); o.tron = th.length; o.nhac = !th.length ? 'Giải được câu đố thì thú ra gặp, đấu thắng sẽ về đội' : 'Rủ về ở mục Trốn Tìm' + (th.some(id => !raNay(id).length) ? ', qua thêm ải thì thêm thú ra chơi' : ''); o.cao = y; o.sot = L.co && !o.the.length ? all : []; return this.o = o;
+    const L = ThuScr.loc, cot = this.cotHien(gw);
+    const key = [gw, U, cot, S.team.join(), S.clear, SP_IDS.map(id => S.own[id] ? S.own[id].lv + '_' + S.own[id].evo + '_' + lucChienThu(S, id) : doXong(id) ? 'x' : '').join(), L.el.join(), L.que.join(), L.co, L.vt.join(), L.xep].join('|'); if (this.key === key) return this.o; this.key = key;
+    const pad = 6, gp = 8, cw = (gw - pad * 2 - (cot - 1) * gp) / cot, ch = cw * 1.16, sh = 30, rg = Math.max(16, Math.round(cw * .115));
+    const hopSp = id => (!L.el.length || L.el.includes(SPECIES[id].el) || (SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) && (!L.que.length || L.que.includes(SPECIES[id].mot ? 3 : QUE[id]));
+    const hopDang = (id, evo) => !L.vt.length || L.vt.includes(vaiTroOf(id, evo));
+    const spOrder = [...SP_XEP, ...DO_IDS].filter(hopSp);
+    const gan = id => SPECIES[id].mot ? doXong(id) ? -2 : 99 : raNay(id).length ? -1 : RA_AI[id][0];
+    const hangSp = id => { const i = S.team.indexOf(id); return i >= 0 ? i - 1000 : -S.own[id].lv; };
+    const xs = (l, f) => l.map((it, i) => [it, f(it), i]).sort((a, b) => a[1] - b[1] || a[2] - b[2]).map(a => a[0]);
+
+    const coSp = L.co === 'chua' ? [] : xs(spOrder.filter(id => S.own[id]), hangSp);
+    const chuaSp = L.co === 'co' ? [] : xs(spOrder.filter(id => !S.own[id]), gan);
+    let co = [];
+    for (const id of coSp) for (const evo of cacDang(id)) if (hopDang(id, evo)) co.push({ id, evo, lc: lucDangThu(id, evo), lv: S.own[id].lv });
+    if (L.xep === 'lc') co = xs(co, d => -d.lc);
+    else if (L.xep === 'lct') co = xs(co, d => d.lc);
+    else if (L.xep === 'lv') co = xs(co, d => -d.lv * 100000 - d.lc);
+    const chua = [];
+    for (const id of chuaSp) for (const evo of cacDang(id)) if (hopDang(id, evo)) chua.push({ id, evo, lc: 0, lv: 0 });
+
+    const o = { cw, ch, sh, cot, the: [], dau: [], am: 0 }; let y = 4;
+    for (const [l, t, them] of [[co, 0, 0], [chua, 1, sh]]) {
+      if (!l.length) continue;
+      const nLoai = new Set(l.map(d => d.id)).size;
+      o.dau.push([t, y, nLoai, l.length]); y += 34;
+      l.forEach((d, i) => { o.the.push({ id: d.id, evo: d.evo, lc: d.lc, x: pad + (i % cot) * (cw + gp), y: y + (i / cot | 0) * (ch + them + rg), h: ch + them, ng: them ? noiBH(d.id) : '' }); });
+      y += Math.ceil(l.length / cot) * (ch + them + rg);
+    }
+    const th = [...new Set(chua.map(d => d.id))].filter(id => !SPECIES[id].mot); o.tron = th.length; o.nhac = !th.length ? 'Giải được câu đố thì thú ra gặp, đấu thắng sẽ về đội' : 'Rủ về ở mục Trốn Tìm' + (th.some(id => !raNay(id).length) ? ', qua thêm ải thì thêm thú ra chơi' : ''); o.cao = y;
+    o.sot = L.co && !o.the.length ? spOrder.flatMap(id => cacDang(id).filter(evo => hopDang(id, evo)).map(evo => ({ id, evo }))) : [];
+    return this.o = o;
   }
   luoi(gx, y1, gw, vh) {
     const o = this.xep(gw), { cw, ch } = o;
-    // không có con nào như vậy: bày mặt những con hợp mà đang ở bên kia (đã có hay chưa có)
-    if (!o.the.length) { const co = ThuScr.loc.co === 'co', z = 48, fs = chuMin(12.5), cw1 = theMin() + 10, ch1 = z + fs + 15, cot = Math.max(1, Math.floor((gw - 24) / cw1)), hg = Math.ceil(o.sot.length / cot), h = 46 + hg * ch1 + (hg ? 2 : 0), cau = !o.sot.length ? 'Không có thú nào như vậy. Bỏ bớt một điều xem sao' : co ? 'Trong số thú đã có thì không thú nào như vậy. Dưới đây là thú hợp mà chưa có' : 'Thú như vậy thì có đủ cả rồi, là các thú dưới đây'; rr(gx, y1 + 4, gw, h, 12, 'rgba(10,28,34,.7)', 'rgba(248,236,210,.35)', 2); bh((co ? '{tich}0' : L0(ThuScr.loc.co)) + (o.sot.length ? (co ? '  {chua}' : '  {tich}') + o.sot.length : ''), gx + 14, y1 + 27, 18, '#ffe9a3', { cau });
-      o.sot.forEach((id, i) => { const X = gx + 12 + (i % cot) * cw1, Y = y1 + 48 + (i / cot | 0) * ch1, u = S.own[id], t = tenThu(id, u ? u.evo : 0); mat(id, u ? u.evo : 0, X + (cw1 - z) / 2, Y, z, { toi: !u }); tx(t, X + cw1 / 2, Y + z + 4 + fs * .6, fs, '#f3e2b8', { al: 'center', max: cw1 - 4 }); zone('s' + id, X, Y - 3, cw1, ch1, () => this.mo(id), { ten: t, cau: u ? '' : 'Chưa có. ' + where(id) }); }); this.sc.y = 0; return; }
+    // không có con nào như vậy: bày mặt những dạng hợp mà đang ở bên kia (đã có hay chưa có)
+    if (!o.the.length) { const co = ThuScr.loc.co === 'co', z = 48, fs = chuMin(12.5), cw1 = theMin() + 10, ch1 = z + fs + 15, cot = Math.max(1, Math.floor((gw - 24) / cw1)), hg = Math.ceil(o.sot.length / cot), h = 46 + hg * ch1 + (hg ? 2 : 0), cau = !o.sot.length ? 'Không có thú nào như vậy. Bỏ bớt một điều xem sao' : co ? 'Trong số thú đã có thì không thú nào như vậy. Dưới đây là dạng hợp mà chưa có' : 'Thú như vậy thì có đủ cả rồi, là các dạng dưới đây'; rr(gx, y1 + 4, gw, h, 12, 'rgba(10,28,34,.7)', 'rgba(248,236,210,.35)', 2); bh((co ? '{tich}0' : L0(ThuScr.loc.co)) + (o.sot.length ? (co ? '  {chua}' : '  {tich}') + o.sot.length : ''), gx + 14, y1 + 27, 18, '#ffe9a3', { cau });
+      o.sot.forEach(({ id, evo }, i) => { const X = gx + 12 + (i % cot) * cw1, Y = y1 + 48 + (i / cot | 0) * ch1, u = S.own[id], t = tenThu(id, evo); mat(id, evo, X + (cw1 - z) / 2, Y, z, { toi: !u }); tx(t, X + cw1 / 2, Y + z + 4 + fs * .6, fs, '#f3e2b8', { al: 'center', max: cw1 - 4 }); zone('s' + id + '_' + evo, X, Y - 3, cw1, ch1, () => this.mo(id, evo), { ten: t, cau: u ? '' : 'Chưa có. ' + where(id) }); }); this.sc.y = 0; return; }
     scrollBox(this.sc, gx, y1, gw, vh, o.cao + 66, () => {
       const a = this.sc.y - 12, b = this.sc.y + vh + 12;
-      for (const [t, y, n] of o.dau) if (y + 28 > a && y < b) { const Y = y1 + y + 12; if (!t) bh('{tich}' + n, gx + 1, Y, 17, '#ffe9a3', { cau: 'Đã có ' + n + ' con' }); else bh('{chua}' + n + '   ' + (o.tron ? '{tron}' : '{cau}'), gx + 1, Y, 17, '#ffe9a3', { cau: 'Chưa có ' + n + ' con. ' + o.nhac }); }
+      for (const [t, y, nLoai, nDang] of o.dau) if (y + 28 > a && y < b) {
+        const Y = y1 + y + 12, soDang = nDang > nLoai ? ' · ' + nDang + ' dạng' : '';
+        if (!t) bh('{tich}' + nLoai + soDang, gx + 1, Y, 17, '#ffe9a3', { cau: 'Đã có ' + nLoai + ' loài (' + nDang + ' dạng)' });
+        else bh('{chua}' + nLoai + soDang + '   ' + (o.tron ? '{tron}' : '{cau}'), gx + 1, Y, 17, '#ffe9a3', { cau: 'Chưa có ' + nLoai + ' loài (' + nDang + ' dạng). ' + o.nhac });
+      }
       for (const c of o.the) {
-        const id = c.id, x = gx + c.x, Y = y1 + c.y, u = S.own[id], mot = SPECIES[id].mot, sy = Y - this.sc.y;
-        const opt = { ten: tenThu(id, u ? u.evo : 0), cau: u ? VAI_TRO[vaiTroOf(id, u.evo)].ten + ' · Hệ ' + EL[SPECIES[id].el].ten + ' · Sưu tập ' + suuCua(id).ten + ', cấp ' + u.lv + '. Kéo sang trái để cho vào đội nhanh' : 'Chưa có · ' + VAI_TRO[vaiTroOf(id, 0)].ten + ' · Sưu tập ' + suuCua(id).ten + '. ' + where(id) };
-        if (u) { opt.keo = 1; opt.drag = (v, mx, my) => this.keoThu(v, id, -1, mx, my, cw, ch); }
-        zone((mot ? 'cd' : 'c') + id, x, Y, cw, c.h, () => this.mo(id), opt); const xong = !u && doXong(id); if (xong) zone('gap' + id, x, Y + ch - 14, cw, o.sh + 18, () => doSheet(id), { ten: 'Ra gặp nó', ic: 'i_danh' });
-        if (c.y + c.h < a || c.y > b) { if (o.am <= o.the.indexOf(c) && !this.vua) { this.vua = 1; if (anhSo(id, u ? u.evo : 0, cw * 1.12 * RS()) !== 'c') { thuBase(id, u ? u.evo : 0, cw, ch, { nb: 1, lv: u ? u.lv : 0 }); o.am = o.the.indexOf(c) + 1; } } continue; } // chưa hiện: mỗi khung hình vẽ sẵn một thẻ để lúc cuộn không khựng
+        const id = c.id, evo = c.evo, x = gx + c.x, Y = y1 + c.y, u = S.own[id], mot = SPECIES[id].mot, sy = Y - this.sc.y;
+        const chinh = u ? evo === u.evo : evo === 0;
+        const zId = chinh ? (mot ? 'cd' : 'c') + id : 'f' + id + '_' + evo;
+        const dangTxt = mot ? '' : ' · ' + tenDangNgan(evo, 0);
+        const opt = { ten: tenThu(id, evo), cau: u ? VAI_TRO[vaiTroOf(id, evo)].ten + ' · Hệ ' + EL[SPECIES[id].el].ten + dangTxt + ' · Sưu tập ' + suuCua(id).ten + ', cấp ' + u.lv + (chinh ? '. Kéo sang trái để cho vào đội nhanh' : '. Chạm để xem chi tiết dạng này') : 'Chưa có · ' + VAI_TRO[vaiTroOf(id, evo)].ten + dangTxt + ' · Sưu tập ' + suuCua(id).ten + '. ' + where(id) };
+        if (u && chinh) { opt.keo = 1; opt.drag = (v, mx, my) => this.keoThu(v, id, -1, mx, my, cw, ch); }
+        zone(zId, x, Y, cw, c.h, () => this.mo(id, evo), opt); const xong = !u && chinh && doXong(id); if (xong) zone('gap' + id, x, Y + ch - 14, cw, o.sh + 18, () => doSheet(id), { ten: 'Ra gặp nó', ic: 'i_danh' });
+        if (c.y + c.h < a || c.y > b) { if (o.am <= o.the.indexOf(c) && !this.vua) { this.vua = 1; if (anhSo(id, evo, cw * 1.12 * RS()) !== 'c') { thuBase(id, evo, cw, ch, { nb: 1, lv: u ? u.lv : 0 }); o.am = o.the.indexOf(c) + 1; } } continue; } // chưa hiện: mỗi khung hình vẽ sẵn một thẻ để lúc cuộn không khựng
         if (u) {
-          if (sy + ch > y1 && sy < y1 + vh) this.oLuoi.push([id, x, Math.max(sy, y1), cw, Math.min(sy + ch, y1 + vh) - Math.max(sy, y1)]);
-          const K = this.keo, dim = K && K.tu < 0 && K.id === id, hit = K && K.tu >= 0 && !S.team.includes(id) && K.x >= x - 4 && K.x <= x + cw + 4 && K.y >= sy - 4 && K.y <= sy + ch + 4;
+          if (chinh && sy + ch > y1 && sy < y1 + vh) this.oLuoi.push([id, x, Math.max(sy, y1), cw, Math.min(sy + ch, y1 + vh) - Math.max(sy, y1)]);
+          const K = this.keo, dim = K && K.tu < 0 && K.id === id && chinh, hit = chinh && K && K.tu >= 0 && !S.team.includes(id) && K.x >= x - 4 && K.x <= x + cw + 4 && K.y >= sy - 4 && K.y <= sy + ch + 4;
           G.save(); if (dim) G.globalAlpha *= .42;
-          thuCard(x, Y, cw, ch, { id, lv: u.lv, evo: u.evo }, hit ? { glow: GOLD, dong: 1 } : { dong: 1, trongDoi: S.team.includes(id) }); if (canEvo(S, id)) evoTag(x, Y, cw, ch);
+          thuCard(x, Y, cw, ch, { id, lv: chinh ? u.lv : 0, evo }, hit ? { glow: GOLD, dong: 1, lc: c.lc } : { dong: 1, lc: c.lc, trongDoi: chinh && S.team.includes(id) });
+          if (chinh && canEvo(S, id)) evoTag(x, Y, cw, ch);
+          if (!chinh && !mot) {
+            const hep = cw < 104, lbl = tenDangNgan(evo, hep), sz = chuMin(12), pw = Math.min(cw * .68, tw_(lbl, sz) + 10), ph = sz + 6;
+            rr(x - 2, Math.max(y1 + 1, Y - 3), pw, ph, ph / 2, evo === 0 ? 'rgba(26,56,64,.92)' : evo === 1 ? 'rgba(92,46,24,.92)' : 'rgba(66,34,94,.92)', evo ? GOLD : '#a8d8d0', 1.6);
+            tx(lbl, x - 2 + pw / 2, Math.max(y1 + 1, Y - 3) + ph / 2, sz, '#fff6dd', { al: 'center', max: pw - 6 });
+          }
           G.restore();
           if (hit) { rr(x + cw / 2 - 16, Y + ch / 2 - 16, 32, 32, 16, '#2b7a6b', INK, 2.4); veDoi(x + cw / 2, Y + ch / 2, 9, '#ffe9a3'); }
           continue;
         }
-        if (!xong) { const nay = !mot && raNay(id).length; rr(x + 5, Y + ch - 10, cw - 10, o.sh + 10, 9, '#17363f', nay ? '#ffe9a3' : 'rgba(243,226,184,.4)', 1.8); thuChua(x, Y, cw, ch, id); G.save(); if (!nay && !mot) G.globalAlpha *= .72; bh(c.ng, x + cw / 2, Y + ch + o.sh / 2, nay || mot ? 16 : 14, '#ffe9a3', { al: 'center', max: cw - 16, goi: 0 }); G.restore(); continue; }
-        thuChua(x, Y, cw, ch, id); rr(x - 1, Y - 1, cw + 2, ch + 2, 9, null, GOLD, 3); const d = isP('gap' + id) ? 2 : 0; rr(x + 2, Y + ch + 3, cw - 4, o.sh, 10, '#8a5a06', INK, 2.5); rr(x + 2, Y + ch + d, cw - 4, o.sh, 10, GOLD, INK, 2.5); ico(G, 'i_danh', x + cw / 2 - 12, Y + ch + d + o.sh / 2 - 12, 24);
+        if (!xong) { const nay = !mot && raNay(id).length; rr(x + 5, Y + ch - 10, cw - 10, o.sh + 10, 9, '#17363f', nay ? '#ffe9a3' : 'rgba(243,226,184,.4)', 1.8); thuChua(x, Y, cw, ch, id, evo); G.save(); if (!nay && !mot) G.globalAlpha *= .72; bh(c.ng, x + cw / 2, Y + ch + o.sh / 2, nay || mot ? 16 : 14, '#ffe9a3', { al: 'center', max: cw - 16, goi: 0 }); G.restore(); continue; }
+        thuChua(x, Y, cw, ch, id, evo); rr(x - 1, Y - 1, cw + 2, ch + 2, 9, null, GOLD, 3); const d = isP('gap' + id) ? 2 : 0; rr(x + 2, Y + ch + 3, cw - 4, o.sh, 10, '#8a5a06', INK, 2.5); rr(x + 2, Y + ch + d, cw - 4, o.sh, 10, GOLD, INK, 2.5); ico(G, 'i_danh', x + cw / 2 - 12, Y + ch + d + o.sh / 2 - 12, 24);
       }
       if (this.vua) { this.vua = 0; nudge(80); }
     });
   }
-  mo(id) { ThuScr.y = this.sc.y; go(new Detail(id, () => new ThuScr())); }
+  mo(id, evo = null) { ThuScr.y = this.sc.y; go(new Detail(id, () => new ThuScr(), evo == null ? {} : { f: evo })); }
 }
 ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: '' };
+ThuScr.cot = docThuCot();
 const L0 = co => co ? '{chua}0' : '{thu}0'; // đầu khung khi lọc không ra con nào
 // bảng Lọc & Sắp xếp thú đa chọn: gom đủ 12 hệ, 6 vai trò, quê/câu đố/sở hữu và sắp xếp theo lực chiến vào một tờ gọn mắt
 function locThuSheet(scr) {
   const demKhop = () => {
     const L = ThuScr.loc;
-    return SP_IDS.filter(id =>
-      (!L.el.length || L.el.includes(SPECIES[id].el) || (SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) &&
-      (!L.que.length || L.que.includes(SPECIES[id].mot ? 3 : QUE[id])) &&
-      (!L.vt.length || L.vt.includes(vaiTroOf(id, S.own[id] ? S.own[id].evo : 0))) &&
-      (!L.co || (L.co === 'co' ? !!S.own[id] : !S.own[id]))
-    ).length;
+    let n = 0;
+    for (const id of SP_IDS) {
+      if (L.el.length && !L.el.includes(SPECIES[id].el) && !(SPECIES[id].el2 && L.el.includes(SPECIES[id].el2))) continue;
+      if (L.que.length && !L.que.includes(SPECIES[id].mot ? 3 : QUE[id])) continue;
+      if (L.co && (L.co === 'co' ? !S.own[id] : !!S.own[id])) continue;
+      for (const evo of cacDang(id)) if (!L.vt.length || L.vt.includes(vaiTroOf(id, evo))) n++;
+    }
+    return n;
   };
   const bat = (l, k) => { const i = l.indexOf(k); if (i < 0) l.push(k); else l.splice(i, 1); };
   const doi = f => () => {
@@ -226,9 +338,9 @@ function locThuSheet(scr) {
     const nKhop = demKhop();
     const zLbl = chuMin(12), zBtn = chuMin(12.2);
 
-    // nhãn đếm số thú khớp ngay bên phải tiêu đề
+    // nhãn đếm số dạng khớp ngay bên phải tiêu đề
     {
-      const tK = nKhop + '/' + SP_IDS.length + ' thú', wK = tw_(tK, zLbl) + 18;
+      const tK = nKhop + '/' + TONG_DANG + ' dạng', wK = tw_(tK, zLbl) + 18;
       const kx = x + w - 50 - wK, ky = y + 10;
       rr(kx, ky, wK, 26, 13, nKhop ? '#dcebc4' : '#f6d5cd', nKhop ? '#57a84c' : RED, 2);
       tx(tK, kx + wK / 2, ky + 13, zLbl, nKhop ? '#23563f' : '#a32a1c', { al: 'center' });
@@ -341,7 +453,7 @@ function locThuSheet(scr) {
     // chân tờ: Bỏ lọc + Xong
     const by = y + h - footH + 4, bwX = Math.max(124, Math.min(180, W0 * .34)), bwOk = W0 - bwX - 10;
     btn('lx', X0, by, bwX, 42, 'Bỏ lọc', () => { ThuScr.loc = { el: [], que: [], co: '', vt: [], xep: ThuScr.loc.xep }; if (scr && scr.sc) scr.sc.y = 0; }, { k: 'loc', c: dang ? RED : '#8d8274', size: 15, dis: !dang, cau: dang ? scr.tenLoc() : 'Chưa chọn điều kiện lọc nào' });
-    btn('loc_ok', X0 + bwX + 10, by, bwOk, 42, 'Xong (' + nKhop + ' thú)', closeModal, { k: 'tich', c: '#2b7a6b', size: 16, f: 'd', cau: 'Đóng bảng lọc và xem ' + nKhop + ' thú đang khớp' });
+    btn('loc_ok', X0 + bwX + 10, by, bwOk, 42, 'Xong (' + nKhop + ' dạng)', closeModal, { k: 'tich', c: '#2b7a6b', size: 16, f: 'd', cau: 'Đóng bảng lọc và xem ' + nKhop + ' dạng đang khớp' });
   });
   openModal(m);
 }

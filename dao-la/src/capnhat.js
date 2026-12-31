@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-25-thu-du-moi-dang-thu-phong-luoi',
+    ngay: '31/12/2026',
+    ten: 'v2.5.25 — Đủ Mọi Hình Thái, Thu Phóng Lưới Thú',
+    ic: 'thu',
+    muc: [
+      'Tab Thú nay hiển thị trọn bộ tất cả các dạng của từng loài (dạng gốc cùng hai nhánh tiến hóa, đủ 96 hình thái), chạm thẻ nào mở thẳng đúng dạng đó.',
+      'Thêm cụm nút thu phóng (− / +) trên thanh lọc để chỉnh kích thước thẻ và số thú mỗi hàng tùy thích, kèm hỗ trợ chụm/tách hai ngón trên điện thoại và Ctrl + cuộn chuột trên máy tính.',
+      'Bộ lọc vai trò và sắp xếp theo lực chiến nay tính chính xác theo từng hình thái riêng lẻ.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-24-bau-vat-ra-san-qua-que-khai-tiec',
     ngay: '31/12/2026',
     ten: 'v2.5.24 — Báu Vật Ra Sân, Quà Quê Khai Tiệc',

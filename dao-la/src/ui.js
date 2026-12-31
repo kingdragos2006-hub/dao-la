@@ -223,6 +223,11 @@ function onMove(e) {
 const NUT_KEU = { bk: 'lui', bq: 'lui', no: 'lui', ven: 'lui', mp: 'lui', mx: 'dong', nkx: 'dong', nkx0: 'dong', fabx: 'dong', go: 'dongy', fight: 'dongy', yes: 'dongy', ok: 'dongy', choi: 'dongy', dung: 'dongy', tm: 'dongy', di: 'dongy', ev: 'dongy', dgap: 'dongy', xt: 'dongy', nx: 'dongy', ag: 'dongy', cau: 'dongy', qmang: 'dongy', moc: 'mo' };
 function onWheel(e) {
   const [x, y] = ptr(e);
+  if ((e.ctrlKey || e.metaKey) && !modals.length && !(fab && fab.mo) && scr && scr.onWheel && scr.onWheel(x, y, e.deltaY || 0, true)) {
+    nudge(300);
+    if (e.cancelable && e.preventDefault) e.preventDefault();
+    return;
+  }
   const sc = scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0);
   if (sc) {
     sc.y = clamp((sc.y || 0) + (e.deltaY || 0) * .75, 0, sc.max);
@@ -230,7 +235,7 @@ function onWheel(e) {
     if (e.cancelable && e.preventDefault) e.preventDefault();
     return;
   }
-  if (!modals.length && !(fab && fab.mo) && scr && scr.onWheel && scr.onWheel(x, y, e.deltaY || 0)) {
+  if (!modals.length && !(fab && fab.mo) && scr && scr.onWheel && scr.onWheel(x, y, e.deltaY || 0, false)) {
     nudge(300);
     if (e.cancelable && e.preventDefault) e.preventDefault();
   }

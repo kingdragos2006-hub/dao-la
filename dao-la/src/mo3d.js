@@ -19,16 +19,26 @@ const Thu3D = window.Thu3D = {
   tep(a, id) { if (typeof a[id] !== 'string') return a[id]; const s = atob(a[id]), b = new Uint8Array(s.length); for (let i = 0; i < s.length; i++) b[i] = s.charCodeAt(i); return a[id] = new Blob([b], { type: 'image/webp' }); },
   // ảnh của một dạng, vừa đúng cỡ px (tính cả lề như artOf); net: chỗ vẽ to hơn ảnh gói sẵn thì chụp lại từ mô hình cho nét. { c, so }: có ảnh; 0: sắp có, cứ để trống; null: dùng hình vẽ
   hinh(id, evo, px, mode, net) {
-    if (!this.o()) return null; evo = +evo || 0; const z = Math.max(32, Math.ceil(px * LE_K / 16) * 16), k = id + evo + '_' + z, km = k + mode, N = this.nho; let v = N.get(mode ? km : k);
-    const gan = this.gan[id + evo], tam = gan && gan.z >= z * .6 ? gan : 0; if (v) { if (v.c) return v; return v.hong ? null : tam; } // tam: trong lúc chờ đúng cỡ thì mượn ảnh cỡ gần đó
-    if (mode) { const h = this.hinh(id, evo, px, null, net); if (!h) return h; if (h.z !== z) return 0; const c = mkCanvas(z, z), g = c.getContext('2d'); g.drawImage(h.c, 0, 0, z, z); g.globalCompositeOperation = 'source-in'; g.fillStyle = mode; g.fillRect(0, 0, z, z); v = { c, so: ++this.dem, z }; N.set(km, v); return v; }
+    if (!this.o()) return null; evo = +evo || 0; const z = Math.max(32, Math.ceil(px * LE_K / 16) * 16), k = id + evo + '_' + z, km = k + mode, key = mode ? km : k, N = this.nho;
+    const tot = x => !!(x && x.c && !x.bo && (x.c.width > 0));
+    let v = N.get(key);
+    const gan = this.gan[id + evo], tam = tot(gan) && gan.z >= z * .6 ? gan : 0;
+    if (v) {
+      if (tot(v)) { N.delete(key); N.set(key, v); return v; } // làm tươi LRU để ảnh đang vẽ (đội hình / lưới) không bị dọn
+      return v.hong ? null : tam;
+    }
+    if (mode) {
+      const h = this.hinh(id, evo, px, null, net); if (!h) return h; if (h.z !== z || !tot(h)) return 0;
+      const c = mkCanvas(z, z), g = c.getContext('2d'); g.drawImage(h.c, 0, 0, z, z); g.globalCompositeOperation = 'source-in'; g.fillStyle = mode; g.fillRect(0, 0, z, z);
+      v = { c, so: ++this.dem, z }; N.set(km, v); this.don(); return v;
+    }
     const K = this.kho[evo]; if (!K) { this.tai(evo); return 0; } if (!K.a) return K.hong || now - K.t > this.CHO ? null : 0; if (!K.a[id] || !window.createImageBitmap) return null;
-    v = { c: null, so: 0, z }; N.set(k, v); this.don(); const s = Math.min(z, this.CO), dat = c => { if (N.get(k) !== v) { if (c.close) c.close(); return; } v.c = c; v.so = ++this.dem; if (!this.gan[id + evo] || z >= this.gan[id + evo].z) this.gan[id + evo] = v; nudge(200); };
+    v = { c: null, so: 0, z }; N.set(k, v); this.don(); const s = Math.min(z, this.CO), dat = c => { if (N.get(k) !== v) { if (c && c.close) c.close(); return; } v.c = c; v.so = ++this.dem; if (!this.gan[id + evo] || !tot(this.gan[id + evo]) || z >= this.gan[id + evo].z) this.gan[id + evo] = v; nudge(200); };
     createImageBitmap(this.tep(K.a, id), { resizeWidth: s, resizeHeight: s, resizeQuality: 'high' }).then(c => { dat(c); if (net && z > this.CO * 1.12) return this.chup(id, evo, z).then(b => { if (b && N.get(k) === v) dat(b); }); }).catch(() => { if (!v.c) v.hong = 1; }); return tam;
   },
-  // nhiều ảnh quá thì bỏ bớt cái cũ nhất
-  don() { while (this.nho.size > 150) { const [k, v] = this.nho.entries().next().value; this.nho.delete(k); for (const q in this.gan) if (this.gan[q] === v) delete this.gan[q]; if (v.c && v.c.close) v.c.close(); } },
-  bo() { this.nho.clear(); this.gan = {}; }, // khung đổi cỡ hoặc máy vừa thu bộ nhớ hình
+  // nhiều ảnh quá thì bỏ bớt cái lâu dùng nhất (LRU), trì hoãn close() sang nhịp sau để không bao giờ đóng ImageBitmap đang vẽ dở trong khung hình hiện tại
+  don() { while (this.nho.size > 360) { const [k, v] = this.nho.entries().next().value; this.nho.delete(k); v.bo = 1; for (const q in this.gan) if (this.gan[q] === v) delete this.gan[q]; const c = v.c; v.c = null; if (c && c.close) setTimeout(() => { try { c.close(); } catch (_) {} }, 120); } },
+  bo() { for (const v of this.nho.values()) { v.bo = 1; const c = v.c; v.c = null; if (c && c.close) setTimeout(() => { try { c.close(); } catch (_) {} }, 120); } this.nho.clear(); this.gan = {}; }, // khung đổi cỡ hoặc máy vừa thu bộ nhớ hình
   // lúc rảnh thì tải trước gói ảnh, để vào mục Thú là có ngay
   truoc() { const n = navigator.connection; if (!this.GOI['anh/0'] || !Tran3D.duoc() || n && (n.saveData || n.effectiveType && n.effectiveType !== '4g')) return; const l = [...new Set([0, ...S.team.map(id => S.own[id].evo), 1, 2])]; (async () => { for (const n of l) if (!this.kho[n] && scr.name !== 'battle') { this.tai(n); await Tran3D.tep('anh/' + n).catch(() => {}); } })(); },
 

@@ -234,7 +234,7 @@ function thuBase(id, evo, w, h, o) {
     const chuMau = o.boss ? '#ffe3a0' : bac && o.nb ? '#fff9e6' : INK, vienChu = o.boss ? '#5a1d2a' : bac && o.nb ? '#241418' : PAPER;
     T.ls.forEach((n, i) => tx(n, w / 2, (o.nb ? h - foot * .5 - (T.ls.length > 1 ? 1 : 0) : h - foot + (foot - w * .19) * .42) + (i - (T.ls.length - 1) / 2) * T.lh, T.z, chuMau, { g, al: 'center', max: w - (bac && o.nb ? 14 : 6), out: vienChu, ow: w * .04 }));
   }
-  baseCache.set(k, c); if (baseCache.size > 110) baseCache.delete(baseCache.keys().next().value); return c;
+  baseCache.set(k, c); if (baseCache.size > 240) baseCache.delete(baseCache.keys().next().value); return c;
 }
 // quầng sáng quanh thẻ, nhớ đệm vì làm mờ mỗi khung hình thì nặng máy
 function glowBox(x, y, w, h, c, a = 1) {
@@ -1258,7 +1258,7 @@ function chuaBase(id, evo, w, h) {
       }
     }
   }
-  baseCache.set(k, c); if (baseCache.size > 90) baseCache.delete(baseCache.keys().next().value); return c;
+  baseCache.set(k, c); if (baseCache.size > 240) baseCache.delete(baseCache.keys().next().value); return c;
 }
 function thuChua(x, y, w, h, id, evo = 0) { const M = 16; G.drawImage(chuaBase(id, evo, w, h), x - M, y - M, w + M * 2, h + M * 2); }
 // nhãn vai trò chủ đạo: hiện biểu tượng kèm tên (only: 1 chỉ hiện biểu tượng), chạm vào hiện câu giải thích
