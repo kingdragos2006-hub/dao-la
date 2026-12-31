@@ -1282,17 +1282,17 @@ class Detail {
     let y = y0; const Rm = Rx + 1, wR = Rw - 2, veD = () => this;
     const hon = thu ? 'dáng hiện tại' : vua ? 'cấp ' + (lv - 1) : 'lúc chưa được cộng riêng';
     [['mau', 'hp'], ['cong', 'atk'], ['phep', 'mag'], ['toc', 'spd'], ['giap', 'def'], ['khang', 'res']].forEach(([k, n], i) => {
-      const X = Rx + (i % 3) * (cs + 5), Y = y + (i / 3 | 0) * (ch + 4), d = s[n] - s0[n], len = d > 0, hai = moi || d;
-      const z = cao ? 19 : 17.5, c = d ? len ? '#1f5a3d' : '#8e2320' : INK, zi = cao ? 24 : 21, wn = tw_(s[n], z), A = X + Math.max(6, (cs - zi - 5 - wn) / 2), Yn = Y + ch / 2 - (hai ? 6.5 : 0);
+      const X = Rx + (i % 3) * (cs + 5), Y = y + (i / 3 | 0) * (ch + 4), d = r2(s[n] - s0[n]), len = d > 0, hai = moi || d, vs = so(s[n]), ad = so(Math.abs(d));
+      const z = cao ? 19 : 17.5, c = d ? len ? '#1f5a3d' : '#8e2320' : INK, zi = cao ? 24 : 21, wn = tw_(vs, z), A = X + Math.max(6, (cs - zi - 5 - wn) / 2), Yn = Y + ch / 2 - (hai ? 6.5 : 0);
       rr(X, Y, cs, ch, 10, d ? len ? '#e6f1cf' : '#f8dcc9' : PAPER, d ? len ? '#3d8b57' : '#c43d2b' : INK, 2.4);
       ico(G, hinhBT(k), A, Yn - zi / 2 + (hai ? 1 : 0), zi);
-      tx(s[n], A + zi + 5, Yn, z, c, { max: X + cs - 5 - A - zi - 5 });
+      tx(vs, A + zi + 5, Yn, z, c, { max: X + cs - 5 - A - zi - 5 });
       if (hai) {
-        const t1 = moi ? tenBT(k) : '', t2 = d ? (len ? '+' : '−') + Math.abs(d) : '', w1 = t1 ? tw_(t1, nc, 'b') + (t2 ? 4 : 0) : 0, B0 = X + (cs - w1 - (t2 ? tw_(t2, nc) : 0)) / 2;
+        const t1 = moi ? tenBT(k) : '', t2 = d ? (len ? '+' : '−') + ad : '', w1 = t1 ? tw_(t1, nc, 'b') + (t2 ? 4 : 0) : 0, B0 = X + (cs - w1 - (t2 ? tw_(t2, nc) : 0)) / 2;
         if (t1) tx(t1, B0, Y + ch - 9.5, nc, '#5d4a48', { f: 'b' });
         if (t2) tx(t2, B0 + w1, Y + ch - 9.5, nc, len ? '#2d6b4f' : '#a82f1c');
       }
-      goi(X, Y - 2, cs, ch + 4, tenBT(k) + ' ' + s[n], BTG[k][2] + (d ? '. ' + (len ? 'Hơn ' : 'Kém ') + hon + ' ' + Math.abs(d) : ''), hinhBT(k));
+      goi(X, Y - 2, cs, ch + 4, tenBT(k) + ' ' + vs, BTG[k][2] + (d ? '. ' + (len ? 'Hơn ' : 'Kém ') + hon + ' ' + ad : ''), hinhBT(k));
     });
     y += ch * 2 + 7;
     canNho(Rx + Rw * .28, y + 9, 13.5);

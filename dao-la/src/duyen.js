@@ -51,7 +51,7 @@ const haiCau = (k, v) => [HK[k](so(v)), HKN[k](so(v))];
 const HINH_HK = { mau: ['{mau}'], thu: ['Giáp/Kháng'], toc: ['{toc}'], cong: ['Công/Phép'], chi: ['{chi}'], khien: ['{khien}'], nang: ['{no}'], hoi: ['Hồi/lượt'], giam: ['Giảm ST'] };
 const TEN_HK = { mau: 'Máu', thu: 'Giáp và Kháng', toc: 'Tốc', cong: 'Công và Phép', chi: 'Chí mạng', khien: 'Khiên đầu trận', nang: 'Nộ đầu trận', hoi: 'Hồi máu mỗi lượt', giam: 'Giảm sát thương nhận' };
 const hinhHK = k => HINH_HK[k] || ['{duyen}'];
-const soHK = (k, v) => ({ mau: '+' + v + '%', thu: '+' + v + '%', toc: '+' + v + '%', cong: '+' + v + '%', chi: '+' + v + '%', khien: v + '%', nang: '+' + v, hoi: v + '%', giam: v + '%' }[k] || String(v));
+const soHK = (k, v) => { const s = so(v); return ({ mau: '+' + s + '%', thu: '+' + s + '%', toc: '+' + s + '%', cong: '+' + s + '%', chi: '+' + s + '%', khien: s + '%', nang: '+' + s, hoi: s + '%', giam: s + '%' }[k] || s); };
 // điều kiện của bậc i trong một duyên
 const dkDuyen = (k, i) => { const t = DUYEN[k].t; return t === 'lon' ? '{lon}×2' : `{${t}}${DK[t].moc[i]}`; };
 // bậc sau của duyên, đủ câu

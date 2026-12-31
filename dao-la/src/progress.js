@@ -323,7 +323,7 @@ function cleanSave(x) {
   const S = newSave(), num = (v, d, a = 0, b = 1e6) => Number.isFinite(+v) ? clamp(Math.floor(+v), a, b) : d;
   S.t = num(x.t, 0, 0, 1e15); S.dev = String(x.dev || '').slice(0, 20);
   for (const k of ['xu', 'la', 'ho', 'wins', 'mai']) S[k] = num(x[k], S[k]); S.tang = num(x.tang, 0, 0, 1e5); S.clear = num(x.clear, 0, 0, STAGES.length); S.gid = num(x.gid, 1, 1);
-  for (const g of Array.isArray(x.bag) ? x.bag : []) if (g && SLOT[g.o] && SETS[g.bo] && QUAL[g.q] && LINE[g.main]) S.bag.push({ id: num(g.id, 1), o: g.o, bo: g.bo, q: +g.q, lv: num(g.lv, 0, 0, GEAR_CAP), main: g.main, m: num(g.m, 0, 0, 9), sub: (Array.isArray(g.sub) ? g.sub : []).filter(Boolean).map(s => Array.isArray(s) ? s : [s.k, s.v]).filter(s => LINE[s[0]] && Number.isFinite(+s[1])).map(s => [s[0], +s[1]]) });
+  for (const g of Array.isArray(x.bag) ? x.bag : []) if (g && SLOT[g.o] && SETS[g.bo] && QUAL[g.q] && LINE[g.main]) S.bag.push({ id: num(g.id, 1), o: g.o, bo: g.bo, q: +g.q, lv: num(g.lv, 0, 0, GEAR_CAP), main: g.main, m: num(g.m, 0, 0, 9), sub: (Array.isArray(g.sub) ? g.sub : []).filter(Boolean).map(s => Array.isArray(s) ? s : [s.k, s.v]).filter(s => LINE[s[0]] && Number.isFinite(+s[1])).map(s => [s[0], Math.round(+s[1] * 10) / 10]) });
   for (const g of S.bag) { g.sub = g.sub.slice(0, SUB_CAP); mocGear(g, rngFrom(g.id * 131 + g.lv + 7)); } // đồ nâng từ bản trước được bù dòng phụ của các mốc đã qua
   S.gid = Math.max(S.gid, ...S.bag.map(g => g.id + 1), 1);
   for (const id of SP_IDS) { const o = x.own[id]; if (!o) continue; S.own[id] = { lv: num(o.lv, 1, 1, LV_CAP), exp: num(o.exp, 0), evo: SPECIES[id].mot ? 0 : num(o.evo === true ? 1 : o.evo, 0, 0, 2), tm: 0, g: {} };

@@ -183,7 +183,7 @@ class DoScr {
       if (coThu) {
         // thu thập chỉ số đổi và thưởng bộ đổi
         const ST_CMP = [['mau', 'hp', 'Máu', ''], ['cong', 'atk', 'Công', ''], ['phep', 'mag', 'Phép', ''], ['giap', 'def', 'Giáp', ''], ['khang', 'res', 'Kháng', ''], ['toc', 'spd', 'Tốc', ''], ['chi', 'crit', 'Chí mạng', '%']];
-        const diffs = ST_CMP.map(([k, p, ten, suf]) => [k, ten, st0[p], st1[p], st1[p] - st0[p], suf]).filter(r => r[4] !== 0);
+        const diffs = ST_CMP.map(([k, p, ten, suf]) => [k, ten, r2(st0[p]), r2(st1[p]), r2(st1[p] - st0[p]), suf]).filter(r => r[4] !== 0);
         const boChg = [];
         for (const bo of Object.keys(SETS)) {
           const n0 = st0.set[bo] || 0, n1 = st1.set[bo] || 0, sb = SETS[bo];
@@ -214,11 +214,11 @@ class DoScr {
         let qy = q + 28;
         const cw2 = (iw - 16) / 2;
         diffs.forEach(([k, ten, v0, v1, d, suf], i) => {
-          const cx = X + 8 + (i % 2) * cw2, cy = qy + (i / 2 | 0) * 20 + 9, up = d > 0, mc = up ? '#2d6b4f' : '#a82f1c';
+          const cx = X + 8 + (i % 2) * cw2, cy = qy + (i / 2 | 0) * 20 + 9, up = d > 0, mc = up ? '#2d6b4f' : '#a82f1c', ad = so(Math.abs(d));
           ico(G, hinhBT(k), cx, cy - 8, 16);
           veMui(cx + 22, cy, up, mc, 3.6);
-          tx((up ? '+' : '−') + Math.abs(d) + suf + ' ' + ten, cx + 29, cy, zMin, mc, { max: cw2 - 32 });
-          goi(cx, cy - 10, cw2, 20, ten + ': ' + v0 + ' thành ' + v1, (up ? 'Tăng ' : 'Giảm ') + Math.abs(d) + suf + ' cho ' + tenThu(con, oCon.evo), hinhBT(k));
+          tx((up ? '+' : '−') + ad + suf + ' ' + ten, cx + 29, cy, zMin, mc, { max: cw2 - 32 });
+          goi(cx, cy - 10, cw2, 20, ten + ': ' + so(v0) + suf + ' thành ' + so(v1) + suf, (up ? 'Tăng ' : 'Giảm ') + ad + suf + ' cho ' + tenThu(con, oCon.evo), hinhBT(k));
         });
         qy += Math.ceil(diffs.length / 2) * 20;
         boChg.forEach(bc => {

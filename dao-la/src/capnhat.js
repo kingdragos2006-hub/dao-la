@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-26-lam-tron-chi-so-chi-mang-trang-bi',
+    ngay: '31/12/2026',
+    ten: 'v2.5.26 — Sửa Lỗi Hiển Thị Số Lẻ Chỉ Số Trang Bị',
+    ic: 'do',
+    muc: [
+      'Sửa triệt để lỗi hiển thị số thập phân dài (như 2,9000000000000004% hay 2,89999999%) khi mặc thử, so sánh tỉ lệ chí mạng và các chỉ số trang bị trong Kho đồ.',
+      'Chuẩn hóa làm tròn và dấu phẩy thập phân đồng nhất cho mọi chỉ số, duyên ban đêm và bản lưu trang bị cũ.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-25-thu-du-moi-dang-thu-phong-luoi',
     ngay: '31/12/2026',
     ten: 'v2.5.25 — Đủ Mọi Hình Thái, Thu Phóng Lưới Thú',

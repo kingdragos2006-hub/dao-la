@@ -47,11 +47,11 @@ function gearSum(gears, them) {
     for (const [k, v] of gearLines(g)) s[k] = r2(s[k] + v);
     s.set[g.bo] = (s.set[g.bo] || 0) + 1;
   }
-  if (s.set.gom >= 2) s.mau += 4;
-  if (s.set.bac >= 2) s.toc += 8;
-  if (s.set.bac >= 3) s.chi += 15;
-  if (s.set.luavan >= 2) s.thu += 6;
-  if (s.set.dong >= 2) s.cong += 4;
+  if (s.set.gom >= 2) s.mau = r2(s.mau + 4);
+  if (s.set.bac >= 2) s.toc = r2(s.toc + 8);
+  if (s.set.bac >= 3) s.chi = r2(s.chi + 15);
+  if (s.set.luavan >= 2) s.thu = r2(s.thu + 6);
+  if (s.set.dong >= 2) s.cong = r2(s.cong + 4);
   return s;
 }
 // một món: {id, o, bo, q, lv, main, sub:[[dòng, trị]]}; nhân 0.4 để đồ cũ trong bản lưu cũng nhẹ lại đồng đều
@@ -72,10 +72,10 @@ function statsOf(id, lv, evo, gears = [], them, suu = null) {
 const THEM0 = () => ({ mau: 0, thu: 0, toc: 0, cong: 0, chi: 0, khien: 0, nang: 0, hoi: 0, giam: 0 });
 function themOf(ks, nen) {
   const o = Object.assign(THEM0(), nen);
-  if (ks.includes('thung')) o.khien += 8;
-  if (ks.includes('loa')) o.toc += 8;
-  if (ks.includes('rua')) o.nang += 20;
-  if (ks.includes('lac')) o.cong += 7;
+  if (ks.includes('thung')) o.khien = r2(o.khien + 8);
+  if (ks.includes('loa')) o.toc = r2(o.toc + 8);
+  if (ks.includes('rua')) o.nang = r2(o.nang + 20);
+  if (ks.includes('lac')) o.cong = r2(o.cong + 7);
   return o;
 }
 const powerOf = s => Math.round(s.hp * 0.4 + Math.max(s.atk, s.mag) * 2.4 + (s.def + s.res) * 0.8 + s.spd * 0.8 + s.crit * 1.5);
@@ -85,8 +85,15 @@ const CRIT = 1.5;
    NHIP: cứ chừng này lượt của cả trận thì luật chung và khánh đá chạy một lần. HOT: từ lượt này trời nắng gắt, cứ HOT_BUOC lượt đòn đau thêm 20% */
 const NHIP = 6, HOT = 40, HOT_BUOC = 4, HANG_DAI = 14;
 const nangGat = n => n >= HOT ? r2(1 + 0.2 * (Math.floor((n - HOT) / HOT_BUOC) + 1)) : 1;
-const r2 = v => Math.round(v * 100) / 100;
-const so = v => String(typeof v === 'number' && !Number.isInteger(v) ? Math.round(v * 1e6) / 1e6 : v).replace('.', ',');
+const r2 = v => { const n = Math.round(v * 100) / 100; return Object.is(n, -0) ? 0 : n; };
+const so = v => {
+  if (typeof v === 'number') {
+    if (!Number.isFinite(v)) return '0';
+    const n = Number.isInteger(v) ? v : Math.round(v * 1e4) / 1e4;
+    return String(Object.is(n, -0) ? 0 : n).replace('.', ',');
+  }
+  return String(v).replace('.', ',');
+};
 const xau = v => Object.keys(v.fx).some(k => FX[k].xau);
 const gocMau = v => v.max / (v.boss || 1); // phần trăm máu của trùm tính theo máu gốc
 const ptMau = (v, pc) => Math.max(1, Math.round(gocMau(v) * pc / 100));
@@ -424,7 +431,7 @@ class Battle {
     }
     if (el === 'dien' && v.fx.uot) F.push(['địch Ướt', 1.3]);
     if (u.fx.hang) F.push(['Hăng', 1.3]); if (u.fx.cay) F.push(['Cay mắt', 0.75]);
-    if (d.neu && v.fx[d.neu[0]]) F.push([`địch ${FX[d.neu[0]].ten}`, 1 + d.neu[1] / 100]); if (d.ket && v.hp < v.max * 0.5) F.push(['địch dưới nửa máu', 1 + d.ket / 100]);
+    if (d.neu && v.fx[d.neu[0]]) F.push([`địch ${FX[d.neu[0]].ten}`, r2(1 + d.neu[1] / 100)]); if (d.ket && v.hp < v.max * 0.5) F.push(['địch dưới nửa máu', r2(1 + d.ket / 100)]);
     if (u.nk.ra) { const x = u.nk.ra(this, u, v, d); if (x !== 1) F.push([NET[u.nt].ten, r2(x)]); }
     if (v.nk.vao) { const x = v.nk.vao(this, u, v, d); if (x !== 1) F.push([NET[v.nt].ten, r2(x)]); }
     if (this.live(u.side).some(x => x.nt === 'taudien2') && u.no > 80) F.push([NET.taudien2.ten, 1.12]);
