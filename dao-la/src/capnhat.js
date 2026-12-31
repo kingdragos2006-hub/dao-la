@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-23-phao-hoa-khai-xuan-dao-la',
+    ngay: '31/12/2026',
+    ten: 'v2.5.23 — Pháo Hoa Khai Xuân Đảo Lá',
+    ic: 'sao',
+    muc: [
+      'Đổi mới sảnh mở đầu đón Năm Mới 2027 với đèn trời bay, hào quang linh thú, nhạc lễ hội mới và chạm trời bắn pháo hoa ngay tại chỗ.',
+      'Thay bốn kiểu chuyển cảnh mượt mà theo từng nơi: màn lụa khai xuân, song kiếm vào trận, hoa đăng mở lối và ánh sao khải hoàn.',
+      'Thêm nút lồng đèn mở Hội Xuân 2027 để bắn 5 kiểu pháo hoa, thả đèn trời, hái 16 câu đối linh thú và nhận Bao Lì Xì Khai Xuân một lần.',
+      'Chỉnh khung hộp thoại triện vàng, ánh kim lướt nút bấm, tia sáng khi chạm và thêm công tắc bật tắt Lễ hội Năm Mới trong Cài đặt.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-22-gio-que-hoa-tau-ngan-thanh',
     ngay: '31/12/2026',
     ten: 'v2.5.22 — Gió Quê Hòa Tấu Ngàn Thanh',

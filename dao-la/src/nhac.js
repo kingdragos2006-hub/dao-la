@@ -119,6 +119,7 @@ const CHO_NGOI = { tranh: [.72, -.28, .3], nguyet: [.68, .26, .18], tram: [.5, 0
 // Bộ nhạc thu thật CC0 1.0 (14 bản đã nghe tuyển chọn, nguồn chi tiết tại am-thu/NGUON.md), tải lười từng bài từ nhac/*.mp3; khi đang tải hoặc ngoại tuyến thì tự dùng nhạc tổng hợp thay, không bao giờ im
 const NHAC_THU = {
   nha: { f: 'nha.mp3', v: .34, amb: 'ngay' },
+  lehoi: { f: 'lehoi.mp3', v: .33, amb: '' },
   suong: { f: 'suong.mp3', v: .32, amb: 'ngay' },
   suong_d: { f: 'suong_d.mp3', v: .34, amb: 'dem' },
   nom: { f: 'nom.mp3', v: .30, amb: '' },
@@ -311,12 +312,13 @@ const Nhac = {
   xuong(D, e, t) { if (e.lop && !this.lop.has(e.lop)) return; const B = D.B, le = B.lac && e.t % 4 === 2 ? B.lac * D.b.buoc * 2 : 0, h = t + le + (e.k === 'nen' ? 0 : Math.random() * .009); if (e.chinh && e.d >= 4 && e.k !== 'trung' && Math.random() < .24) this.not(D, Object.assign({}, e, { m: e.tren, d: .5, v: e.v * .5, x: '' }), Math.max(Am.gio(), h - .07)); this.not(D, e, h); },
   buoc() {
     const c = Am.ac; if (!c || c.state !== 'running') return; const t = Am.gio(); this.don(); NhacThu.don(); const im = !Am.mucNhac(), base = im ? '' : this.canGoc(), can = im ? '' : this.can(); this.muon = can;
-    AmbThu.capNhat(base, !im && this.boNhac() === 'thu');
-    if (!im && this.boNhac() === 'thu' && base && NHAC_THU[base]) {
-      NhacThu.tai(base);
-      if (NhacThu.kho.has(base)) {
+    const nyOn = typeof tetOn === 'function' && tetOn(), thuKey = base && nyOn && (scr.name === 'title' || (typeof modals !== 'undefined' && modals.some(m => m && m.nyModal))) && NHAC_THU.lehoi ? 'lehoi' : base;
+    AmbThu.capNhat(thuKey, !im && this.boNhac() === 'thu');
+    if (!im && this.boNhac() === 'thu' && thuKey && NHAC_THU[thuKey]) {
+      NhacThu.tai(thuKey);
+      if (NhacThu.kho.has(thuKey)) {
         if (this.dang) this.bo(this.dang, .8);
-        if (!NhacThu.dang || NhacThu.dang.ten !== base) { this.ten = can; NhacThu.mo(base); }
+        if (!NhacThu.dang || NhacThu.dang.ten !== thuKey) { this.ten = can; NhacThu.mo(thuKey); }
         const D = NhacThu.dang;
         if (D) {
           if (D.cfg.mot && (D.het || t >= D.tHet)) { scr.nhacX = 1; return; }
@@ -325,7 +327,7 @@ const Nhac = {
         }
         return;
       }
-      if (NhacThu.dang && NhacThu.dang.ten !== base) NhacThu.bo(NhacThu.dang, .65);
+      if (NhacThu.dang && NhacThu.dang.ten !== thuKey) NhacThu.bo(NhacThu.dang, .65);
     } else if (NhacThu.dang) NhacThu.bo(NhacThu.dang, .75);
     if (can !== this.ten || can && !this.dang) { if (!can) { if (this.dang) this.bo(this.dang, .7); this.ten = ''; } else { const b = this.dich(can), thieu = b.mau.filter(k => !Am.co(k)); if (thieu.length) Am.xep(thieu, 1); if (!b.dau.some(k => !Am.co(k))) { if (this.dang) this.bo(this.dang, BAI[can].mot || can === 'dua' ? .25 : .9); this.ten = can; this.moBai(can); } else if (this.dang && BAI[this.dang.ten].mot) this.dang = null; } }
     const D = this.dang; if (!D) return; if (D.het) { if (t > D.t0 + .6) scr.nhacX = 1; return; } const T = D.b.doan;

@@ -67,6 +67,7 @@ function panel(x, y, w, h, o = {}) {
     for (let px = x + w - 18; px >= x; px -= 26) G.quadraticCurveTo(px + 9, y + 9.5, px, y + 4.5);
     G.closePath(); G.fill();
     G.restore();
+    if (typeof veGocTrien === 'function' && (typeof tetOn !== 'function' || tetOn())) veGocTrien(x, y, w, h, r);
     veHoaTet(x + 8, y + 7, 6.2, 0);
     veHoaTet(x + w - 8, y + h - 8, 5.8, 1);
   }
@@ -244,7 +245,7 @@ function onUp(e) {
   if (p.da) return; if (p.dragging) return p.z.drag(e.type === 'pointercancel' ? 'cancel' : 'end', x, y);
   if (e.type === 'pointercancel' || p.moved && !(p.z && !p.sc && inZ(p.z, x, y))) return;
   if (!p.moved && !(p.z && p.z.fn)) { const g = goiTai(x, y); if (g) return hienBong(g); }
-  if (p.z && inZ(p.z, x, y) && p.z.fn) { if (p.z.snd !== 0) sfx(p.z.snd || NUT_KEU[p.z.id] || 'tap'); try { p.z.fn(x, y); } catch (err) { vuong(err); } }
+  if (p.z && inZ(p.z, x, y) && p.z.fn) { if (p.z.snd !== 0) { sfx(p.z.snd || NUT_KEU[p.z.id] || 'tap'); if (typeof tiaCham === 'function') tiaCham(x, y); } try { p.z.fn(x, y); } catch (err) { vuong(err); } }
 }
 
 /* o.k: khoá biểu tượng (bảng BTG trong bt.js) thay cho chữ: mới gặp thì hình kèm chữ, quen rồi chỉ còn hình, giữ tay thì đọc được chữ. o.so: dòng biểu tượng đứng cạnh hình, như giá phải trả. o.chu = 1: luôn kèm chữ */
@@ -254,7 +255,8 @@ function btn(id, x, y, w, h, label, fn, o = {}) {
   G.fillStyle = 'rgba(255,255,255,.2)'; G.beginPath(); G.roundRect(x + 7, y + dn + 4, w - 14, 4, 2); G.fill();
   if (!dis) {
     veTuyetNut(x, y + dn, w, h - lh, 13, w >= 120 ? 1 : .85);
-    if (w >= 96 && h >= 44) veHoaTet(x + w - 7, y + dn + 6, 4.8, c === RED || c === '#c98412' ? 1 : 0);
+    if (typeof veAnhKimNut === 'function' && (c === RED || c === '#c98412' || c === '#b8251e' || c === '#d99018' || o.tet)) veAnhKimNut(x, y + dn, w, h - lh, 13, x * .03 + y * .05);
+    if (w >= 96 && h >= 44) veHoaTet(x + w - 7, y + dn + 6, 4.8, c === RED || c === '#c98412' || c === '#b8251e' || c === '#d99018' ? 1 : 0);
   }
   if (o.k) {
     const cy = y + dn + (h - lh) / 2, sz0 = o.size || 16, nho = chuMin(12), col = o.col || '#fff', so = o.so || '', ss = Math.max(nho, Math.min(sz0, 14.5)), ws = so ? bhW(so, ss) + 7 : 0, z0 = o.is || clamp(h * .58, 20, 34), coTen = !!label && w >= 40;

@@ -66,10 +66,10 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
     const okBai = X._ev(`!!BAI['${b}'] && Nhac.dich('${b}').doan.length > 0`);
     T('BAI có bài ' + b + ' và Nhac.dich dịch được', okBai);
   }
-  // Kiểm tra đủ 14 tệp nhạc nền CC0 + 4 tệp tiếng thiên nhiên trong nhac/
+  // Kiểm tra đủ 15 tệp nhạc nền CC0 + 4 tệp tiếng thiên nhiên trong nhac/
   const nhacFiles = X._ev('[...Object.values(NHAC_THU).map(x => x.f), ...Object.values(AMB_THU)]');
   const thieuNhac = nhacFiles.filter(f => !fs.existsSync(path.join(__dirname, '..', 'nhac', f)));
-  T('đủ 18 tệp CC0 trong dao-la/nhac/ (14 nhạc nền + 4 tiếng thiên nhiên)', nhacFiles.length === 18 && thieuNhac.length === 0, thieuNhac.join(','));
+  T('đủ 19 tệp CC0 trong dao-la/nhac/ (15 nhạc nền + 4 tiếng thiên nhiên)', nhacFiles.length === 19 && thieuNhac.length === 0, thieuNhac.join(','));
 
   // Mở Cài đặt và bấm đổi bộ nhạc 21 lần liên tiếp (3 bộ xoay vòng: thu -> dg -> goc -> thu)
   X.settings();

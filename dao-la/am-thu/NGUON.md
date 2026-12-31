@@ -99,13 +99,14 @@ Tệp gốc lấy từ kho gương [zuujis-cc0](https://github.com/zuujis-cc0) t
 | `ky_heo` | `lavender-cc0-sounds/80-CC0-creature-SFX/grunt_02.ogg`, `lavender-cc0-sounds/80-CC0-creature-SFX/grunt_04.ogg`, `soundkit/sfx/popping-squeak.wav`, `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Ceramic Bowl 2.wav` |
 | `ky_but` | `soundkit/sfx/champagne-cork-pop.wav`, `soundkit/sfx/magic-potion-cork-pop.wav`, `soundkit/sfx/party-popper-pop-with-air-rush.wav` |
 
-## Bộ nhạc thu thật & tiếng thiên nhiên `dao-la/nhac/` (Bộ nhạc Hòa Tấu — v2.5.22)
+## Bộ nhạc thu thật & tiếng thiên nhiên `dao-la/nhac/` (Bộ nhạc Hòa Tấu — v2.5.22 & v2.5.23)
 
-18 tệp MP3 trong `dao-la/nhac/` (14 bản nhạc nền theo từng cảnh + 4 tiếng chim/dế/ếch ngoài đời) đều bản quyền **CC0 1.0 Universal (Public Domain)**, đã nghe duyệt từng bài từ kho tài nguyên dự trữ `tai-nguyen/am-thanh/` (OpenGameArt CC0 qua `zuujis-cc0` và SoundKit CC0 trong `Robj1925/free-sfx-library`), tải lười từng bài khi vào cảnh tương ứng và tự động dùng nhạc tổng hợp thay thế nếu chưa tải xong hoặc mất mạng:
+19 tệp MP3 trong `dao-la/nhac/` (15 bản nhạc nền theo từng cảnh & lễ hội Năm Mới + 4 tiếng chim/dế/ếch ngoài đời) đều bản quyền **CC0 1.0 Universal (Public Domain)**, đã nghe duyệt từng bài từ kho tài nguyên dự trữ `tai-nguyen/am-thanh/` và OpenGameArt CC0 (qua `zuujis-cc0` và SoundKit CC0 trong `Robj1925/free-sfx-library`), tải lười từng bài khi vào cảnh tương ứng và tự động dùng nhạc tổng hợp thay thế nếu chưa tải xong hoặc mất mạng:
 
 | Tệp trong `dao-la/nhac/` | Tác giả / Bộ gốc | Bản quyền | Dung lượng | Trang gốc | SHA-256 | Vai trò trong game |
 | --- | --- | --- | ---: | --- | --- | --- |
 | `nhac/nha.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 2501 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `7434c53f` | Đảo Chính / Làng Quê (đàn tranh Koto, sáo trúc, tre ngũ cung) |
+| `nhac/lehoi.mp3` | MageOnDuty / OpenGameArt CC0 (Pretty Maiden - Medieval/Fantasy Game Cheerful Opening) | CC0 1.0 | 2691 KB | [Nguồn](https://opengameart.org/content/pretty-maiden-medievalfantasy-game-cheerful-opening) | `b79f9afd` | Sảnh động Năm Mới 2027 & Hội Xuân 2027 (chuông lễ hội, đàn dây rộn ràng) |
 | `nhac/suong.mp3` | cynicmusic / OpenGameArt CC0 (Town Theme RPG) | CC0 1.0 | 1286 KB | [Nguồn](https://opengameart.org/content/town-theme-rpg) | `2657861d` | Bãi Sương ban ngày (sáo, hạc, dàn dây nắng sớm) |
 | `nhac/suong_d.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 727 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `d5c47d76` | Bãi Sương & Đảo Ban Đêm (piano ánh trăng, dây ấm) |
 | `nhac/nom.mp3` | RandomMind / OpenGameArt CC0 (Medieval: The Old Tower Inn) | CC0 1.0 | 2476 KB | [Nguồn](https://opengameart.org/content/medieval-the-old-tower-inn) | `3fe40700` | Vịnh Nồm ban ngày (đàn dây gảy dân gian, nhịp rộn ràng) |

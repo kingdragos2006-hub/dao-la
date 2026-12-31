@@ -306,6 +306,7 @@ class MapScr {
       this._v3 = null;
       drawScene(G, ar.sc + (D ? '_d' : ''), 0, 0, W, H);
     }
+    if (typeof veKhongKhiMap === 'function') veKhongKhiMap(dt, D, pts ? this._v3 : null);
     khung('map', D ? 'Đảo đêm' : 'Đảo Lá');
     // ba vùng kèm số ải đã qua (ban đêm là số ấn), rồi tab sang đêm hay về ngày. Vùng chưa tới vẫn mở ra xem được
     const moV = i => D ? demMo(S, i * 4) : S.clear >= i * 4, dem1 = i => D ? [0, 1, 2, 3].reduce((a, k) => a + [0, 1, 2].filter(q => S.dem[i * 4 + k] >> q & 1).length, 0) + '/12' : clamp(S.clear - i * 4, 0, 4) + '/4';
@@ -367,6 +368,7 @@ class MapScr {
       zone('dzm', X - 4, H - 48, 41, 41, () => Dao3D.phong(1.18), { ten: 'Thu nhỏ đảo' }); X += 40;
       nutHinh('dcur', X, H - 44, 33, 'danh', () => { this.sel = cur; this.a = STAGES[cur].a; Dao3D.toiAi(cur); }, { c: '#c98412', ten: 'Tới ải nên đánh tiếp' }); X += 42;
     }
+    if (typeof veNutHoiXuan === 'function' && X + 36 < L) { veNutHoiXuan('ny', X, H - 44, 33, () => moHoiXuan(0)); X += 40; }
     if (!moV(this.a)) { const tr = STAGES[(D ? this.a : this.a - 1) * 4 + 3]; bdChu('', X, H - 43, '{khoa}{trum}' + tr.ten + (D ? ' {ngay}' : ''), L - X, null, { cau: 'Hạ trùm ' + tr.ten + (D ? ' ban ngày' : '') + ' thì mở' }); }
     if (!pts) {
       const [z, pt] = bdRai(NODE, x0, L, 47, 93); duong(pt);
