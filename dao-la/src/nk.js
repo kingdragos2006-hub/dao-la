@@ -89,22 +89,17 @@ const LOIH = {
 };
 // thanh tin: dòng hình t nằm trong viên tối, chạm thì mở nhật ký, giữ tay thì đọc nguyên câu. f: màn trận; vang: đang báo vì sao chưa dùng được
 function veTin(t, f, y, vang, x = 8, maxW = W - 16) { if (!t || maxW < 60) return; const z = 14, w = Math.min(maxW, bhW(t, z) + 22); rr(x, y - 1, w, 23, 11.5, vang ? '#7e2b33' : 'rgba(10,28,34,.82)', vang ? GOLD : null, 2); bh(t, x + 11, y + 10.5, z, '#eef6f5', { max: w - 22, goi: 0 }); const cu = t === f.tinH && f.tin; zone('tin', x - 4, y - 7, w + 8, 34, () => { f.nk.mo = true; f.nk.day = 1; f.soi = -1; }, cu ? { ten: 'Vừa rồi', cau: cu.replace(/\[[01]([^\]]*)\]/g, '$1'), ic: 'nhatky' } : {}); }
-/* Hàng nút góc phải trên cùng của trận. ds từ phải sang trái: { id, k, ten, on, fn, so, c }. x: mép phải, y, h: khung nút; cho: bề ngang được dùng. Luôn hiện tên khi đủ chỗ cho chuMin(12). Trả về mép trái của cả hàng */
+/* Hàng nút góc phải trên cùng của trận: hình vuông chỉ hiện biểu tượng (giữ tay vẫn hiện tên). ds từ phải sang trái: { id, k, ten, on, fn, so, c }. Trả về mép trái của cả hàng */
 function nutTran(ds, x, y, h, cho) {
-  const nho = chuMin(12), z = h * .72, w0 = Math.max(38, h * 1.2), khe = 5;
-  let cs = 12.5;
-  const wt = (d, s) => z + 16 + tw_(d.ten, s) + (d.so ? tw_(d.so, nho) + 4 : 0);
-  let coTen = ds.reduce((a, d) => a + wt(d, cs) + khe, 0) <= cho;
-  if (!coTen) { cs = nho; coTen = ds.reduce((a, d) => a + wt(d, cs) + khe, 0) <= cho + 40; }
+  const z = Math.round(h * .72), w = h, khe = 6;
   const lon = Math.max(0, (44 / Math.min(1, U) - h) / 2);
   for (const d of ds) {
-    const w = coTen ? wt(d, cs) : w0 + (d.so ? tw_(d.so, nho) + 2 : 0), p = isP(d.id) ? 1.5 : 0, m = d.on ? INK : '#fff';
-    x -= w; rr(x, y + p, w, h, 9, d.on ? GOLD : d.c || '#2b5560', INK, 2.5);
-    let q = x + (w - z - (coTen ? tw_(d.ten, cs) + 4 : 0) - (d.so ? tw_(d.so, nho) + 3 : 0)) / 2;
-    ico(G, hinhBT(d.k), q, y + p + (h - z) / 2, z); q += z;
-    if (d.so) { tx(d.so, q + 3, y + p + h / 2, nho, m); q += tw_(d.so, nho) + 3; }
-    if (coTen) tx(d.ten, q + 4, y + p + h / 2, cs, m);
-    zone(d.id, x - khe / 2, y - lon, w + khe, h + lon * 2, d.fn, { ten: d.ten, cau: d.cau, ic: hinhBT(d.k) }); x -= khe;
+    const p = isP(d.id) ? 1.5 : 0;
+    x -= w;
+    rr(x, y + p, w, h, 9, d.on ? GOLD : d.c || '#2b5560', INK, 2.5);
+    ico(G, hinhBT(d.k), x + (w - z) / 2, y + p + (h - z) / 2, z);
+    zone(d.id, x - khe / 2, y - lon, w + khe, h + lon * 2, d.fn, { ten: d.ten, cau: d.cau, ic: hinhBT(d.k) });
+    x -= khe;
   }
   return x + khe;
 }

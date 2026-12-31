@@ -60,13 +60,14 @@ function khacNhau(a, b) {
     __F3.H3.ban = 1;
     __F3.H3.nong = 0;
   `);
-  // Đẩy vài nhịp để vẽ đủ lần đầu và tắt hẳn cờ nóng
-  await e.tick(260, 16);
+  // Đẩy vài nhịp để vẽ đủ lần đầu, qua hết hoạt ảnh đổi lượt (250ms) và tắt hẳn cờ nóng
+  await e.tick(340, 16);
 
   const K = f.khungKy();
+  const tdL = f.khungLuot(f.geo(), f.x.qv);
   const rectCon = [10, K.y, K.aw, K.z];
   const rectKy = [K.x0, K.y, K.dockW, K.z];
-  const rectTop = [206, 2, 260, 34];
+  const rectTop = tdL ? [tdL.x, tdL.y, tdL.w, tdL.h] : [8, 42, 66, 200];
 
   // Đo lúc đứng yên 2 giây không bấm gì, chụp 10 lần cách nhau 200ms
   const ve0 = X._ev('__F3.H3.ve');
@@ -86,7 +87,7 @@ function khacNhau(a, b) {
   T('đứng yên 2 giây không bấm gì: ô con đi đổi hình đều cả 9 khoảng chụp', doiDeu === 9, `${doiDeu}/9 khoảng đổi`);
   T('không vẽ lại cả lớp chữ trong lúc đứng yên (H3.ve giữ nguyên)', ve1 === ve0, `ve: ${ve0} -> ${ve1}`);
   T('vẽ lại ô con đi KHÔNG đè hay làm lem bộ nút kỹ năng bên cạnh', khacNhau(ky0, ky1) === 0, 'lệch ' + khacNhau(ky0, ky1) + ' px');
-  T('hàng Thứ tự đi trên cùng đứng yên (hình tĩnh anim: 0)', khacNhau(top0, top1) === 0, 'lệch ' + khacNhau(top0, top1) + ' px');
+  T('cột Thứ tự đi bên trái đứng yên khi chờ (hình tĩnh anim: 0)', khacNhau(top0, top1) === 0, 'lệch ' + khacNhau(top0, top1) + ' px');
 
   // Kiểm khi đang tung chiêu (SAN.dangDien = 1, SAN.ban = true) vẫn mượt và không vẽ lại cả lớp chữ
   X._ev('SAN.dangDien = 1; SAN.ban = true;');
@@ -128,10 +129,10 @@ function khacNhau(a, b) {
   const msTbKhung = msMoiKhung / 2;
   T('thời gian vẽ tăng mỗi khung dưới 0,5 ms', msTbKhung < 0.5, `tb=${msTbKhung.toFixed(3)} ms/khung (${msMoiKhung.toFixed(3)} ms/lần)`);
 
-  // Kiểm mã nguồn battle.js và tran_ghep.js đều dùng anim: 0 ở hàng Thứ tự đi
+  // Kiểm mã nguồn battle.js và tran_ghep.js đều dùng anim: 0 ở cột Thứ tự đi (veThanhLuot)
   const bSrc = fs.readFileSync(path.join(__dirname, '../src/battle.js'), 'utf8');
-  T('battle.js drawTop dùng anim: 0 cho hàng Thứ tự đi', /drawArt\(G,\s*u\.id,\s*u\.evo,\s*X \+ 1,\s*7,\s*z - 2,\s*\{\s*anim:\s*0/.test(bSrc));
-  T('tran_ghep.js drawTop dùng anim: 0 cho hàng Thứ tự đi', /drawArt\(G,\s*u\.id,\s*u\.evo,\s*X \+ 1,\s*6\.5,\s*z - 2,\s*\{\s*anim:\s*0/.test(tranSrc));
+  T('battle.js veThanhLuot dùng anim: 0 cho cột Thứ tự đi', /drawArt\(G,\s*u\.id,\s*u\.evo,\s*px \+ 1,\s*py \+ 1,\s*z - 2,\s*\{\s*anim:\s*0/.test(bSrc));
+  T('tran_ghep.js dùng chung veThanhLuot (anim: 0) cho cột Thứ tự đi', /this\.veThanhLuot\(/.test(tranSrc));
 
   f.quit();
   T('không phát sinh lỗi chạy mã', !e.errs.length, e.errs[0] || '');

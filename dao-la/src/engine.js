@@ -263,7 +263,7 @@ class Battle {
         const tv = this.live(1 - u.side).find(x => x.nt === 'tivi'); if (tv) { this.net(tv); this.raw(u, ptMau(u, 10), 'dien', '10% máu tối đa'); }
         this.endTurn(u); continue;
       }
-      this.cuaU = u; this.push('turn', { u }); this.trong = 0; if (u.nk.luot) u.nk.luot(this, u); this.trong = 0;
+      this.cuaU = u; this.push('turn', { u, hang: this.hang() }); this.trong = 0; if (u.nk.luot) u.nk.luot(this, u); this.trong = 0;
       return u;
     }
   }
@@ -310,7 +310,7 @@ class Battle {
   dayCuoi(v) {
     if (v === this.dang) return; if (v.daDay) { this.ghi('fx', v, `${this.goi(v)} vừa bị đẩy rồi, chưa đẩy thêm được.`); return; }
     const x = Math.max(0, ...this.units.filter(u => u.hp > 0 && u !== v && u !== this.dang).map(u => this.cho(u))); v.daDay = 1; v.themLuot = 0; v.con = Math.max(x + 1e-6, this.cho(v) + 0.3 * this.buoc(v)) / this.buoc(v);
-    this.xep(); this.ghi('fx', v, `${this.goi(v)} bị đẩy xuống cuối hàng chờ.`); this.push('delay', { v });
+    this.xep(); this.ghi('fx', v, `${this.goi(v)} bị đẩy xuống cuối hàng chờ.`); this.push('delay', { v, hang: this.hang() });
   }
   // ---- quà quê ---- i: ô trong túi. Ăn không mất lượt, mỗi lượt một món
   viAn(i) { const k = this.qua[i], u = this.cur; if (!k) return 'Ô này trống'; if (!u || u.side) return 'Chờ tới lượt đội mình'; if (this.daAn === this.luotSo) return 'Mỗi lượt chỉ dùng một món'; if (!this.anAi(i).length) return 'Chưa có đồng đội nào gục'; return ''; }
@@ -668,7 +668,7 @@ class Battle {
         if (dv.hoi) this.healU(v, dv.hoi, null, 1); if (dv.khien) this.shieldU(v, dv.khien);
         const go = u.nt === 'trau' && (dv.hoi || dv.khien); if (go && !dv.sach && xau(v)) this.net(u); if (dv.sach || go) this.clean(v);
         for (const [f, t] of dv.cho || []) this.addFx(v, f, t);
-        if (dv.nhanh && v !== u) { v.con = 0; v.daDay = 0; this.xep(); this.push('keo', { v }); this.ghi('fx', v, `${this.goi(v)} được đi ngay sau lượt này.`); }
+        if (dv.nhanh && v !== u) { v.con = 0; v.daDay = 0; this.xep(); this.push('keo', { v, hang: this.hang() }); this.ghi('fx', v, `${this.goi(v)} được đi ngay sau lượt này.`); }
       }
     }
     if (giatRn && giatRn.rn.nt === 'roinuoc2' && u.hp > 0) this.addFx(u, 'uot', 2);

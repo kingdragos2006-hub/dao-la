@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-28-cot-luot-ro-nhip',
+    ngay: '31/12/2026',
+    ten: 'v2.5.28 — Cột Lượt Rõ Nhịp',
+    ic: 'toc',
+    muc: [
+      'Thanh hành động chuyển thành cột dọc cỡ lớn bên trái sân, phóng to rõ mặt thú đang tới lượt.',
+      'Thêm hoạt ảnh vệt sáng, mũi tên và nhãn khi thú được kéo lượt lên hoặc bị đẩy lượt xuống.',
+      'Gọn góc phải trong trận: bỏ nút mức hình, gom Nhật ký, Tự đánh và Tốc độ thành nút vuông chỉ hiện biểu tượng.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-27-nho-tang-cay-da',
     ngay: '31/12/2026',
     ten: 'v2.5.27 — Ghi Nhớ Tầng Cây Đa',

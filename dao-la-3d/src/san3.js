@@ -466,8 +466,8 @@ const SAN = {
     else if (e.t === 'heal') { const v = C(e.v); if (e.h > 0) { const elH = (ctx && ctx.d && ctx.d.el) || (this.conDanh && this.conDanh.u && this.conDanh.u.el) || v.u.el; this.am('heal'); H.hoiMau(v.noi('chan'), { beo: v.diem.beo * v.to, mau: MAU_CHINH[elH] }); B.so(v, '+' + e.h, { kieu: 'hoi' }); B.hp(v, e.hp); } await wait(nhanh ? 70 : 220); }
     else if (e.t === 'shield') { const v = C(e.v), elS = (ctx && ctx.d && ctx.d.el) || (this.conDanh && this.conDanh.u && this.conDanh.u.el) || v.u.el; this.am('shield'); H.khien(v.noi('chan'), KHIEN[elS] || KHIEN[v.u.el], { beo: v.diem.beo * .82 * v.to, cao: Math.min(1.7, v.diem.cao) * .74 * v.to }); B.so(v, CHU3.khien + e.s, { kieu: 'khien' }); B.khien(v, e.shield); if (this.tt) this.tt.bat(v, 'khien', e.shield > 0); await wait(nhanh ? 70 : 220); }
     else if (e.t === 'fx') { const v = C(e.v); B.fx(v, e.id, e.off ? 0 : v.u.fx[e.id] || 1); if (this.tt) this.tt.bat(v, e.id, !e.off); if (!e.off) { B.so(v, CHU3.fx(e.id, 1), { kieu: FX[e.id].xau ? 'xau' : 'tot' }); if (!nhanh) await wait(100); } }
-    else if (e.t === 'delay') { B.so(C(e.v), CHU3.cuoi, { kieu: 'tot' }); await wait(110); }
-    else if (e.t === 'keo') { B.so(C(e.v), CHU3.dau, { kieu: 'tot' }); await wait(130); }
+    else if (e.t === 'delay') { if (this.ngoai) await this.ngoai(e); B.so(C(e.v), CHU3.cuoi, { kieu: 'xau' }); await wait(260); }
+    else if (e.t === 'keo') { if (this.ngoai) await this.ngoai(e); B.so(C(e.v), CHU3.dau, { kieu: 'tot' }); await wait(260); }
     else if (e.t === 'skip') { const v = C(e.u); this.luot(e.u); B.so(v, CHU3.mat(e.id), { kieu: 'xau' }); if (e.id === 'te') { H.no(v.noi('dinh'), 'dien', { n: 10 }); v.dong({ than: { r: [0, 0, 9] } }, 60).then(() => v.dong({ than: { r: [0, 0, -9] } }, 80)).then(() => v.dong({ than: {} }, 80)); B.fx(v, 'te', 0); if (this.tt) this.tt.bat(v, 'te', 0); } else v.nhamT = 700; await wait(620); }
     else if (e.t === 'no') { const v = C(e.u); B.no(v, e.no, this.canNo ? this.canNo(e.u) : 100); }
     else if (e.t === 'net') { const v = C(e.u); B.so(v, CHU3.net + NET[e.u.nt].ten, { kieu: 'net' }); await wait(nhanh ? 50 : 130); }

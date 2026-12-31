@@ -4,7 +4,7 @@ class Fight {
   // at: phiếu trận của NOI.tao, hoặc số ải và các kiểu trận khác thì tự lấy phiếu. Chữ, phép tính, thưởng: ở LOI và NOI (noi.js), ở đây chỉ còn vẽ và chạm
   constructor(at) {
     const T = at && at.b instanceof Battle ? at : NOI.tao(at); this.name = 'battle'; this.tran = T; this.at = T.at; this.tr = T.tr; this.i = T.tr.i; this.st = T.st; this.luat = T.luat; this.sc = T.sc; this.noise = T.noise; this.im = 0;
-    this.foes = T.foes; this.ht = T.ht; this.b = T.b; TG.sanTran(T.b.units); this.tuiMo = false; this.qs = -1; this.bn = 0; this.hien = null; this.sel = -1; this.soi = -1; this.auto = !!S.opt.auto; this.dead = false; this.input = null; this.hov = null; this.used = 0; this.t = 0; this.actU = null; this.qv = []; this.netN = new Map();
+    this.foes = T.foes; this.ht = T.ht; this.b = T.b; TG.sanTran(T.b.units); this.tuiMo = false; this.qs = -1; this.bn = 0; this.hien = null; this.sel = -1; this.soi = -1; this.auto = !!S.opt.auto; this.dead = false; this.input = null; this.hov = null; this.used = 0; this.t = 0; this.actU = null; this.qv = []; this.tdAnim = null; this.tdPos = null; this.netN = new Map();
     this.v = new Map(this.b.units.map(u => [u, { dx: u.side ? 260 : -260, dy: 0, sc: 1, rot: 0, flash: 0, hp: u.hp, ghost: u.hp, sh: u.shield, no: u.no, fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null, dk: 0, a: 1, shk: 0 }]));
     this.nk = nkMoi(); this.tin = this.tinH = ''; this.nh = null; this.the = null; this.dauM = 0; this.lan = 0; this.htk = null; BT = this;
   }
@@ -39,8 +39,10 @@ class Fight {
     return { z, w, gp, dockW, x0, y, aw, ix: i => x0 + i * (w + gp) };
   }
   geo() {
-    const g = {}, K = this.khungKy(); g.kh = K.z; g.ky = K.y; g.ty = g.ky - 10; const top = 44, free = g.ty - top; g.uh = Math.min(free - 14, ((W / 2 - 34) / 3 - 8) * 1.27); g.uw = g.uh / 1.27; const lech = clamp((free - g.uh) / 2 - 4, 3, 46), mid = top + free / 2 + 1;
-    g.pos = (s, i) => { const x = s ? W - 14 - g.uw - i * (g.uw + 8) : 14 + i * (g.uw + 8), k = s ? i : i; return [x, mid - g.uh / 2 + [-lech, lech, -lech * .2][k]]; }; g.cx = W / 2; g.cy = mid; g.top = top; return g;
+    const g = {}, K = this.khungKy(); g.kh = K.z; g.ky = K.y; g.ty = g.ky - 10; const top = 44, free = g.ty - top;
+    const tdW = clamp(Math.round(Math.min(H * .142, 58)), 48, 58) + 14, padL = 8 + tdW + 6, gapC = 28, sideW = Math.max(150, W / 2 - gapC - padL);
+    g.uh = Math.min(free - 14, ((sideW - 12) / 3) * 1.27); g.uw = g.uh / 1.27; const lech = clamp((free - g.uh) / 2 - 4, 3, 46), mid = top + free / 2 + 1;
+    g.pos = (s, i) => { const x = s ? W / 2 + gapC + (2 - i) * (g.uw + 6) : padL + i * (g.uw + 6), k = s ? i : i; return [x, mid - g.uh / 2 + [-lech, lech, -lech * .2][k]]; }; g.cx = W / 2; g.cy = mid; g.top = top; return g;
   }
   pos(u) { const g = this.geo(), [x, y] = g.pos(u.side, u.cho), v = this.v.get(u); return [x + g.uw / 2 + v.dx, y + g.uh / 2 + v.dy, g]; }
   // ---- diễn hoạt ----
@@ -69,14 +71,14 @@ class Fight {
       else if (e.t === 'heal') { const v = E(e.v); if (this.cur && e.v === this.cur.u && v.veP) { await v.veP; v.veP = null; } const [x, y] = this.pos(e.v); if (e.h > 0) { const elC = this.cur && this.cur.u && EC[this.cur.u.el] ? EC[this.cur.u.el][0] : '#5eb83e'; burst(x, y + 20, 12, { c: [elC, '#9ee07a', '#e6f9c8'], up: 120, v: 50, g: -40, k: 'dot' }); v.hT = this.t; this.noi(c, x, y); this.hpTo(e.v, e.hp); } await wait(this.multi ? 80 : 220); }
       else if (e.t === 'shield') { const v = E(e.v); if (this.cur && e.v === this.cur.u && v.veP) { await v.veP; v.veP = null; } const [x, y] = this.pos(e.v), elS = (this.cur && this.cur.u && EC[this.cur.u.el] ? EC[this.cur.u.el][0] : null) || (EC[e.v.el] ? EC[e.v.el][0] : '#4cccb5'); ring(x, y, elS, 64, 9); if (this.t - (v.hT || -9999) < 600) this.chuNho(e.v, c.s, c.c, 17); else this.noi(c, x, y - 6); const a = v.sh; tw(260, k => { v.sh = a + (e.shield - a) * k; }); await wait(this.multi ? 80 : 200); }
       else if (e.t === 'fx') { const v = E(e.v); if (this.cur && e.v === this.cur.u && !e.off && v.veP) { await v.veP; v.veP = null; } if (e.off) delete v.fx[e.id]; else { v.fx[e.id] = e.v.fx[e.id] || 1; this.nho(e.v, c); if (!this.multi) await wait(100); } }
-      else if (e.t === 'delay') { const [x, y] = this.pos(e.v); this.qv = this.b.hang(); this.nho(e.v, c); burst(x, y, 10, { c: EC.gio, an: e.v.side ? -.4 : -2.7, sp: .8, v: 240, g: 0 }); await wait(110); }
+      else if (e.t === 'delay') { const [x, y] = this.pos(e.v); this.doiLuot(e.hang || this.b.hang(), 'delay', e.v); this.nho(e.v, c); burst(x, y, 10, { c: EC.gio, an: e.v.side ? -.4 : -2.7, sp: .8, v: 240, g: 0 }); await wait(300); }
       else if (e.t === 'skip') { const [x, y] = this.pos(e.u); this.noi(c, x, y); if (e.id === 'te') { burst(x, y, 14, { c: EC.dien, v: 150 }); delete E(e.u).fx.te; } await wait(600); }
       else if (e.t === 'no') { const v = E(e.u), a = v.no; tw(220, k => { v.no = a + (e.no - a) * k; }); if (e.no >= this.b.canNo(e.u) && a < this.b.canNo(e.u)) { const [x, y] = this.pos(e.u); ring(x, y, '#ffd84a', 70, 7); this.nho(e.u, LOI.duNo); } }
       else if (e.t === 'net') { const n = (this.netN.get(e.u) || 0) + 1; this.netN.set(e.u, n); const [x, y] = this.pos(e.u); this.nho(e.u, c); if (n < 3) await wait(130); ring(x, y, '#ffe58a', 40, 4); }
       else if (e.t === 'dmg') { const [x, y] = this.pos(e.v), v = E(e.v), a = v.sh; burst(x, y, 10, { c: EC[e.el || 'x'], v: 150 }); this.noi(c, x + 12, y + 8); tw(140, k => { v.sh = a + (e.shield - a) * k; }); if (e.real) this.hpTo(e.v, e.hp); await wait(190); }
       else if (e.t === 'clean') { const [x, y] = this.pos(e.v), v = E(e.v); for (const k of Object.keys(v.fx)) if (FX[k] && FX[k].xau) delete v.fx[k]; burst(x, y, 10, { c: ['#fff', '#d9f7b8'], v: 90, up: 60, g: -30 }); this.nho(e.v, c); await wait(80); }
       else if (e.t === 'pha') { const [x, y] = this.pos(e.v), v = E(e.v), a = v.sh; burst(x, y, 18, { c: ['#a9d8ea', '#fff'], v: 220, k: 'card', s: 8 }); this.noi(c, x, y - 24); tw(120, k => { v.sh = a * (1 - k); }); await wait(160); }
-      else if (e.t === 'keo') { const [x, y] = this.pos(e.v); this.qv = this.b.hang(); this.nho(e.v, c); burst(x, y, 10, { c: EC.gio, v: 160, g: 0 }); await wait(140); }
+      else if (e.t === 'keo') { const [x, y] = this.pos(e.v); this.doiLuot(e.hang || this.b.hang(), 'keo', e.v); this.nho(e.v, c); burst(x, y, 10, { c: EC.gio, v: 160, g: 0 }); await wait(320); }
       else if (e.t === 'bau') { this.bn = e.n; this.bnT = this.t; }
       else if (e.t === 'ht') await this.htAnim(e);
       else if (e.t === 'day') { const v = E(e.v), [x, y] = this.pos(e.v); v.hp = v.ghost = 0; ring(x, y, '#ffe58a', 80, 9); burst(x, y, 20, { c: ['#ffe58a', '#fff', '#9ee07a'], up: 120, v: 90, g: -30 }); tw(320, k => { v.dk = .72 * (1 - k); v.rot = (e.v.side ? .14 : -.14) * (1 - k); v.sc = .88 + .12 * k; v.dy = 8 * (1 - k); }); this.noi(c, x, y - 10); this.hpTo(e.v, e.h); await wait(420); }
@@ -88,7 +90,7 @@ class Fight {
       else if (e.t === 'rut') { const [x, y] = this.pos(e.u); if (c) this.nho(e.u, c); ring(x, y, '#bfe9f7', 44, 5); await wait(80); }
       else if (e.t === 'suat') { if (c) this.nho(e.u, c); }
       else if (e.t === 'nghi') { const [x, y] = this.pos(e.u); if (c) this.noi(c, x, y - 8); await wait(260); }
-      else if (e.t === 'turn') { this.actU = e.u; this.qv = this.b.hang(); this.dong(); }
+      else if (e.t === 'turn') { this.actU = e.u; this.doiLuot(e.hang || this.b.hang(), 'turn', e.u); this.dong(); }
     }
     this.dong();
   }
@@ -160,7 +162,7 @@ class Fight {
     }
     if (this.shots) for (const s of this.shots) { const x = s.x0 + (s.x1 - s.x0) * s.k, y = s.y0 + (s.y1 - s.y0) * s.k - Math.sin(s.k * 3.14) * 34, z = 40; ico(G, s.el || 'phep', x - z / 2, y - z / 2, z); if (Math.random() < .8) parts.push({ x, y, vx: 0, vy: 0, g: 0, t: 0, life: 260, s: 8, c: EC[s.el || 'x'][0], k: 'dot', r: 0, vr: 0 }); }
     if (this.the) this.veThe(g); if (this.nh) this.tenKN(g); G.restore();
-    veChop(dt); this.drawGiua(g, mine); this.drawTop(g); if (this.tuiMo && !b.over) { const h = clamp(H * .24, 84, 112); this.drawTui(Object.assign({}, g, { kh: h, ky: H - h - 8, ty: H - h - 33 }), mine); } else this.drawSkills(g, mine, sel);
+    veChop(dt); this.drawGiua(g, mine); this.drawTop(g); this.veThanhLuot(g, this.qv); if (this.tuiMo && !b.over) { const h = clamp(H * .24, 84, 112); this.drawTui(Object.assign({}, g, { kh: h, ky: H - h - 8, ty: H - h - 33 }), mine); } else this.drawSkills(g, mine, sel);
     if (this.hien) { const n = this.hien, z = n.z * n.e, bH = BAU[n.k] ? bacBau(n.k) : QUA[n.k] ? bacQua(n.k) : 3, cH = BAU[n.k] ? mauBau(n.k) : QUA[n.k] ? mauQua(n.k) : GOLD, cH2 = (BAU_STYLE[n.k] || QUA_STYLE[n.k] || { c2: GOLD }).c2; G.save(); G.globalAlpha = clamp(n.a, 0, 1); veKhungVat(n.x - z / 2, n.y - z / 2, z, z, bH, cH, { c2: cH2, noi: 1, r: z * .24, seed: 2 }, (dy, sc) => { G.save(); G.translate(n.x, n.y + dy); G.scale(sc, sc); ico(G, n.k, -z * .41, -z * .41, z * .82); G.restore(); }); if (n.z > 60) (n.hep ? lines(n.ten, 100, 16, 'd') : [n.ten]).forEach((t, i) => tx(t, n.x, n.y + z / 2 + (n.hep ? 13 : 15) + i * 18, n.hep ? 16 : 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: n.hep ? 5 : 6, max: W - 40 })); G.restore(); }
     if (sel && tg && knEff(sel, b.cur.dang).suc) for (const v of tg) this.est(v, sel, g);
     if (duoc && !this.can1(this.sel) && this.soi < 0 && !this.tuiMo && !this.nk.mo) this.veNutDung(g, this.sel, sel);
@@ -210,23 +212,239 @@ class Fight {
   drawTop(g) {
     const b = this.b, n = b.luotSo; G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('bq', 8, 4, 30, 'banhrang', () => settings(this));
     const coL = this.luat && this.luat.tot, w1 = coL ? 94 : 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); const hd = this.tran.tongDot === 2, vw = bh(LOIH.dong(this.tran), 48, 29.5, chuMin(12.5), n >= HOT ? '#ffb36b' : '#dcebec', { f: 'b', max: hd ? w1 - 24 : w1 }); if (coL) { zone('lt0', 44, 0, 98, 40, () => luatSheet(this)); veLuatHai('lt', 144, 7, this.luat, () => luatSheet(this), { z: 26 }); } else if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this)); if (hd) { const dx = 48 + Math.min(vw, w1 - 24) + 9, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng cả hai đợt mới qua ải'; for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(dx + k * 11, 29.5, 3.5, 0, 7); G.fillStyle = k + 1 === this.tran.dot ? GOLD : 'rgba(255,255,255,.32)'; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } zone('dot', dx - 8, 16, 28, 24, () => toast(td + ': ' + cd), { ten: td, cau: cd }); }
-    const x = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: tocNay()[2], ten: tocNay()[1], on: S.opt.spd !== 1, fn: () => NOI.tocDo() }], W - 8, 5, 30, W - 206 - 240) - 8;
-    // thanh hành động (thứ tự đi) đẩy gọn sang phải sát cụm nút điều khiển
-    const z = 28, x0 = 206, stepX = z + 4, live = (this.qv || []).filter(u => u.hp > 0), maxN = Math.max(0, Math.floor((x - x0 - 4) / stepX)), vis = live.slice(0, maxN);
-    const tw = vis.length ? vis.length * stepX - 4 : 0, sx = Math.max(x0, x - tw - 4);
-    if (vis.length) {
-      rr(sx - 5, 2.5, tw + 10, z + 7, 10, 'rgba(6,18,24,.46)', 'rgba(240,180,46,.34)', 1.5);
-      for (let i = 0; i < vis.length; i++) {
-        const u = vis[i], X = sx + i * stepX;
-        if (!i) rr(X - 2.5, 3.5, z + 5, z + 5, 10, GOLD);
-        rr(X, 6, z, z, 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3);
-        G.save(); G.beginPath(); G.roundRect(X + 1.5, 7.5, z - 3, z - 3, 6); G.clip();
-        drawArt(G, u.id, u.evo, X + 1, 7, z - 2, { anim: 0, noFx: 1 });
+    nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: tocNay()[2], ten: tocNay()[1], on: S.opt.spd !== 1, fn: () => NOI.tocDo() }], W - 8, 4, 32, W - 206);
+    if (this.ban && this.ban.bo) zone('ban', 0, 0, W, H, () => this.ban && this.ban.bo && this.ban.bo(), { snd: 0 });
+  }
+  // ---- thanh hành động dọc bên trái: phóng to nhân vật đang đi, có hoạt ảnh rõ khi kéo lượt / đẩy lượt ----
+  _luotKey(vis) {
+    const cnt = new Map();
+    return vis.map(u => { const n = cnt.get(u) || 0; cnt.set(u, n + 1); return [u, n]; });
+  }
+  khungLuot(g, qv) {
+    const live = (qv || []).filter(u => u && u.hp > 0);
+    if (!live.length || (this.b && this.b.over)) return null;
+    const K = this.khungKy(), x = 8, y0 = 42;
+    const yBot = (this.tuiMo && !this.b.over ? H - clamp(H * .24, 84, 112) - 40 : K.y - 8);
+    const availH = Math.max(120, yBot - y0);
+    const z0 = clamp(Math.round(Math.min(H * .142, 58)), 48, 58);
+    const z1 = clamp(Math.round(Math.min(H * .098, 40)), 34, 40);
+    const pad = 5, gp0 = 8, gp = 4;
+    const maxMore = Math.max(1, Math.min(7, Math.floor((availH - pad * 2 - z0 - gp0 + gp) / (z1 + gp))));
+    const vis = live.slice(0, 1 + maxMore);
+    const pw = z0 + 14, keys = this._luotKey(vis), items = [];
+    let cy = y0 + pad;
+    for (let i = 0; i < vis.length; i++) {
+      const z = i === 0 ? z0 : z1;
+      items.push({ u: vis[i], occ: keys[i][1], i, z, x: x + (pw - z) / 2, y: cy });
+      cy += z + (i === 0 ? gp0 : gp);
+    }
+    const lastIt = items[items.length - 1];
+    const ph = (lastIt ? lastIt.y + lastIt.z : y0 + pad) - y0 + pad;
+    return { x, y: y0, w: pw, h: ph, z0, z1, gp0, gp, vis, items };
+  }
+  doiLuot(moi, loai = 'turn', muc = null) {
+    const g = this.geo(), prevL = this.khungLuot(g, this.qv);
+    const from = new Map();
+    if (this.tdPos && this.tdPos.size) {
+      this.tdPos.forEach((v, k) => from.set(k, Object.assign({}, v)));
+    } else if (prevL) {
+      for (const it of prevL.items) from.set(it.u.side + '_' + it.u.i + '_' + it.occ, { y: it.y, z: it.z, i: it.i });
+    }
+    const isShift = loai === 'keo' || loai === 'delay';
+    const mucKey = muc ? (muc.side + '_' + muc.i + '_0') : '';
+    const oldInfo = mucKey ? from.get(mucKey) : null;
+    this.qv = moi || [];
+    if (calm() || !from.size) { this.tdAnim = null; return; }
+    this.tdAnim = {
+      t0: this.t,
+      dur: isShift ? 780 : 250,
+      loai,
+      muc,
+      mucKey,
+      dir: loai === 'keo' ? -1 : loai === 'delay' ? 1 : 0,
+      from,
+      oldY: oldInfo ? oldInfo.y : (prevL ? prevL.y + prevL.h + 6 : 200),
+      oldZ: oldInfo ? oldInfo.z : (prevL ? prevL.z1 : 36),
+    };
+  }
+  veThanhLuot(g, qv, dx = 0, tapFn = null) {
+    const L = this.khungLuot(g, qv);
+    if (!L) { this.tdPos = null; return; }
+    let A = this.tdAnim, raw = A ? (this.t - A.t0) / A.dur : 1;
+    if (A && raw >= 1) { this.tdAnim = null; A = null; raw = 1; }
+    const isShift = !!(A && (A.loai === 'keo' || A.loai === 'delay'));
+    const mMove = isShift ? clamp(raw / .58, 0, 1) : clamp(raw, 0, 1);
+    const emOther = EASE.out(isShift ? clamp(raw / .48, 0, 1) : mMove);
+    const emTarget = EASE.io(mMove);
+    const posNow = new Map();
+
+    G.save();
+    if (dx) G.translate(dx, 0);
+    // khung dọc bên trái
+    rr(L.x + 1.5, L.y + 3, L.w, L.h, 13, 'rgba(6,14,20,.42)');
+    rr(L.x, L.y, L.w, L.h, 13, 'rgba(8,22,30,.64)', 'rgba(240,180,46,.46)', 1.8);
+    // nền vàng nổi bật cho ô lượt hiện tại ở đầu cột
+    rr(L.x + 2.5, L.y + 2.5, L.w - 5, L.z0 + 7, 10.5, 'rgba(247,197,46,.18)');
+    // dấu phân cách nhỏ chỉ hướng từ trên xuống dưới giữa con đang đi và hàng chờ kế tiếp
+    if (L.items.length > 1) {
+      const sy = L.items[0].y + L.items[0].z + L.gp0 / 2;
+      G.fillStyle = 'rgba(247,197,46,.55)';
+      G.fillRect(L.x + 10, sy - .8, L.w - 20, 1.6);
+      G.beginPath(); G.moveTo(L.x + L.w / 2 - 4, sy - 1.5); G.lineTo(L.x + L.w / 2 + 4, sy - 1.5); G.lineTo(L.x + L.w / 2, sy + 3); G.closePath();
+      G.fillStyle = GOLD; G.fill();
+    }
+
+    // tính vị trí hiện tại của từng ô
+    const drawn = [];
+    let targetDraw = null;
+    for (const it of L.items) {
+      const key = it.u.side + '_' + it.u.i + '_' + it.occ;
+      const prev = A ? A.from.get(key) : null;
+      const isT = !!(isShift && key === A.mucKey);
+      let y = it.y, z = it.z, ox = 0, sc = 1, al = 1;
+      if (A) {
+        if (isT) {
+          const y0 = prev ? prev.y : (A.dir < 0 ? L.y + L.h + 8 : L.y + 6);
+          const z0 = prev ? prev.z : L.z1;
+          y = y0 + (it.y - y0) * emTarget;
+          z = z0 + (it.z - z0) * emTarget;
+          ox = Math.sin(mMove * Math.PI) * (A.dir < 0 ? 18 : 15);
+          const pop = mMove >= 1 ? Math.sin(clamp((raw - .58) / .24, 0, 1) * Math.PI) * .14 : Math.sin(mMove * Math.PI) * .22;
+          sc = 1 + pop;
+        } else if (prev && !(A.loai === 'turn' && prev.i === 0 && it.i > 0)) {
+          y = prev.y + (it.y - prev.y) * emOther;
+          z = prev.z + (it.z - prev.z) * emOther;
+          if (it.i === 0 && A.loai === 'turn') sc = 1 + Math.sin(mMove * Math.PI) * .1;
+        } else {
+          const y0 = L.y + L.h + 6;
+          y = y0 + (it.y - y0) * emOther;
+          al = emOther;
+        }
+      }
+      posNow.set(key, { y, z, i: it.i });
+      const entry = { it, key, y, z, ox, sc, al, isT };
+      if (isT) targetDraw = entry; else drawn.push(entry);
+    }
+    // trường hợp con bị đẩy lượt rơi ra khỏi phần hiển thị phía dưới: vẫn diễn hoạt ảnh trượt xuống đáy
+    if (isShift && A.loai === 'delay' && !targetDraw && A.muc && A.muc.hp > 0) {
+      const y0 = A.oldY, y1 = L.y + L.h + 4, z = A.oldZ;
+      const y = y0 + (y1 - y0) * emTarget;
+      const ox = Math.sin(mMove * Math.PI) * 14;
+      const al = clamp(1 - (raw - .64) / .36, 0, 1);
+      targetDraw = { it: { u: A.muc, i: 9, z: L.z1 }, key: A.mucKey, y, z, ox, sc: 1 + Math.sin(mMove * Math.PI) * .16, al, isT: true, off: true };
+    }
+    this.tdPos = posNow;
+
+    // vệt sáng + mũi tên hướng chạy dọc thanh khi kéo lượt / đẩy lượt
+    if (isShift && targetDraw) {
+      const pull = A.loai === 'keo';
+      const col = pull ? '#45f0c5' : '#ff6b42', col2 = pull ? '#e6fff7' : '#ffe3bd';
+      const fade = clamp(1 - (raw - .68) / .32, 0, 1);
+      const cx = L.x + L.w / 2;
+      const sy = A.oldY + A.oldZ / 2, ey = targetDraw.y + targetDraw.z / 2;
+      const yMin = Math.min(sy, ey), yMax = Math.max(sy, ey);
+      G.save();
+      G.globalAlpha = .85 * fade;
+      // vệt sáng dọc giữa 2 vị trí
+      if (yMax - yMin > 6) {
+        const gr = G.createLinearGradient(0, sy, 0, ey);
+        gr.addColorStop(0, 'rgba(255,255,255,0)');
+        gr.addColorStop(.5, col);
+        gr.addColorStop(1, col2);
+        G.strokeStyle = gr; G.lineWidth = 6; G.lineCap = 'round';
+        G.beginPath(); G.moveTo(cx, sy); G.lineTo(cx, ey); G.stroke();
+      }
+      // 3 mũi tên nối tiếp chạy theo hướng kéo lên / đẩy xuống
+      for (let k = 0; k < 3; k++) {
+        const p = (raw * 2.6 + k / 3) % 1;
+        const ay = sy + (ey - sy) * p;
+        const aA = Math.sin(p * Math.PI) * fade;
+        if (aA <= .05) continue;
+        G.save();
+        G.globalAlpha = aA;
+        G.translate(cx, ay);
+        if (!pull) G.scale(1, -1);
+        G.beginPath(); G.moveTo(-7, 3.5); G.lineTo(0, -4.5); G.lineTo(7, 3.5);
+        G.lineWidth = 3.2; G.lineCap = 'round'; G.lineJoin = 'round';
+        G.strokeStyle = INK; G.stroke();
+        G.lineWidth = 2; G.strokeStyle = col2; G.stroke();
         G.restore();
       }
-      zone('td', sx - 5, 0, Math.max(30, tw + 10), 40, () => toast('Thanh hành động (từ trái sang phải). ' + TOC_CAU), { ten: 'Thanh hành động', cau: TOC_CAU, ic: 'toc' });
+      G.restore();
     }
-    if (this.ban && this.ban.bo) zone('ban', 0, 0, W, H, () => this.ban && this.ban.bo && this.ban.bo(), { snd: 0 });
+
+    const drawOne = d => {
+      const { it, y, z, ox, sc, al, isT } = d, u = it.u, act = it.i === 0;
+      const cx = L.x + L.w / 2 + ox, cy = y + z / 2;
+      G.save();
+      G.globalAlpha *= al;
+      G.translate(cx, cy);
+      if (sc !== 1) G.scale(sc, sc);
+      const px = -z / 2, py = -z / 2;
+      if (isT) {
+        const pull = A.loai === 'keo', col = pull ? '#45f0c5' : '#ff6b42';
+        const fade = clamp(1 - (raw - .72) / .28, 0, 1);
+        glowBox(px - 3, py - 3, z + 6, z + 6, col, .95 * fade);
+        // vòng nổ nhẹ khi đáp xuống vị trí mới
+        if (raw > .5) {
+          const rk = clamp((raw - .5) / .45, 0, 1);
+          G.save(); G.globalAlpha = (1 - rk) * .9;
+          G.beginPath(); G.arc(0, 0, z * .52 + rk * 18, 0, 7);
+          G.lineWidth = 3.5 * (1 - rk * .6); G.strokeStyle = col; G.stroke();
+          G.restore();
+        }
+      }
+      if (act) {
+        // khung vàng nổi bật + mũi tên chỉ nhân vật đang hành động
+        rr(px - 3.5, py - 3.5, z + 7, z + 7, 12, GOLD, INK, 2);
+        G.beginPath(); G.moveTo(px - 7, -5.5); G.lineTo(px - 1.5, 0); G.lineTo(px - 7, 5.5); G.closePath();
+        G.fillStyle = GOLD; G.fill(); G.lineWidth = 1.8; G.strokeStyle = INK; G.stroke();
+      }
+      rr(px, py, z, z, act ? 9.5 : 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', act ? 3.4 : 2.8);
+      G.save(); G.beginPath(); G.roundRect(px + 1.5, py + 1.5, z - 3, z - 3, act ? 7 : 6); G.clip();
+      drawArt(G, u.id, u.evo, px + 1, py + 1, z - 2, { anim: 0, noFx: 1 });
+      G.restore();
+      if (isT) {
+        // huy hiệu mũi tên lên / xuống ở góc phải trên của icon vừa dịch chuyển
+        const pull = A.loai === 'keo', col = pull ? '#189e78' : '#c93c24', bd = pull ? '#8cfce0' : '#ffd1b3';
+        const fade = clamp(1 - (raw - .72) / .28, 0, 1);
+        G.save(); G.globalAlpha = fade;
+        G.beginPath(); G.arc(z / 2 - 1, -z / 2 + 1, 9, 0, 7);
+        G.fillStyle = col; G.fill(); G.lineWidth = 2; G.strokeStyle = bd; G.stroke();
+        G.translate(z / 2 - 1, -z / 2 + 1);
+        if (!pull) G.scale(1, -1);
+        G.beginPath(); G.moveTo(0, -4.5); G.lineTo(4.5, 2.5); G.lineTo(-4.5, 2.5); G.closePath();
+        G.fillStyle = '#fff'; G.fill();
+        G.restore();
+      }
+      G.restore();
+    };
+
+    for (const d of drawn) drawOne(d);
+    if (targetDraw) {
+      drawOne(targetDraw);
+      // nhãn chữ rõ ràng ngay cạnh icon đang kéo lượt / đẩy lượt
+      const pull = A.loai === 'keo';
+      const label = pull ? '▲ Kéo lượt' : '▼ Đẩy lượt';
+      const bg = pull ? 'rgba(12,68,58,.94)' : 'rgba(92,28,18,.94)';
+      const bd = pull ? '#45f0c5' : '#ff784f';
+      const fg = pull ? '#d6fff4' : '#ffe4cc';
+      const popIn = EASE.back(clamp(raw / .18, 0, 1));
+      const fadeOut = clamp(1 - (raw - .72) / .28, 0, 1);
+      const lx = L.x + L.w + 8 + targetDraw.ox * .5;
+      const ly = clamp(targetDraw.y + targetDraw.z / 2, L.y + 14, L.y + L.h - 14);
+      const lw = tw_(label, 13, 'x') + 16, lh = 24;
+      G.save();
+      G.globalAlpha = fadeOut;
+      G.translate(lx, ly);
+      G.scale(popIn, popIn);
+      rr(0, -lh / 2, lw, lh, 10, bg, bd, 2.2);
+      tx(label, lw / 2, .5, 13, fg, { al: 'center', out: INK, ow: 3 });
+      G.restore();
+    }
+
+    zone('td', L.x - 4, L.y - 4, L.w + 8, L.h + 8, tapFn || (() => toast('Thanh hành động (từ trên xuống dưới). ' + TOC_CAU)), { ten: 'Thanh hành động', cau: TOC_CAU, ic: 'toc' });
+    G.restore();
   }
   veConDi(K, u, own, chiVe = 0) {
     const aw = K.aw, h = K.z, ax = 10, ay = K.y;
