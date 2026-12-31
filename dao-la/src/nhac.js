@@ -116,6 +116,152 @@ const KIEU_DEM = {
 // độ to và chỗ ngồi của từng nhạc cụ: [to, trái phải, gửi sang vang]
 const CHO_NGOI = { tranh: [.72, -.28, .3], nguyet: [.68, .26, .18], tram: [.5, 0, .05], bau: [.3, .06, .4], sao: [.2, .18, .42], ken: [.24, -.12, .3], trung: [.42, -.2, .3], chuong: [.38, .22, .45], cong: [.42, .1, .5], nen: [.11, 0, .35], t_cai: [.46, 0, .18], t_de: [.34, .3, .2], t_com: [.42, -.16, .15], mo: [.34, .34, .25], phach: [.26, -.36, .2], tang: [.3, .22, .2], senh: [.17, -.4, .25], luclac: [.2, .38, .18], chum: [.2, .36, .25], lac: [.18, .4, .12], suot: [.2, 0, .4] };
 
+// Bộ nhạc thu thật CC0 1.0 (14 bản đã nghe tuyển chọn, nguồn chi tiết tại am-thu/NGUON.md), tải lười từng bài từ nhac/*.mp3; khi đang tải hoặc ngoại tuyến thì tự dùng nhạc tổng hợp thay, không bao giờ im
+const NHAC_THU = {
+  nha: { f: 'nha.mp3', v: .34, amb: 'ngay' },
+  suong: { f: 'suong.mp3', v: .32, amb: 'ngay' },
+  suong_d: { f: 'suong_d.mp3', v: .34, amb: 'dem' },
+  nom: { f: 'nom.mp3', v: .30, amb: '' },
+  nom_d: { f: 'nom_d.mp3', v: .34, amb: 'vinh_d' },
+  sam: { f: 'sam.mp3', v: .30, amb: '' },
+  sam_d: { f: 'sam_d.mp3', v: .35, amb: 'dem' },
+  trum: { f: 'trum.mp3', v: .29, amb: '' },
+  cau: { f: 'cau.mp3', v: .33, amb: '' },
+  da: { f: 'da.mp3', v: .34, amb: '' },
+  tron: { f: 'tron.mp3', v: .32, amb: 'ngay' },
+  dua: { f: 'dua.mp3', v: .31, amb: '' },
+  thang: { f: 'thang.mp3', v: .34, mot: 1, dai: 14, amb: '' },
+  thua: { f: 'thua.mp3', v: .35, mot: 1, dai: 10, amb: '' },
+};
+const AMB_THU = { chim: 'amb_chim.mp3', de: 'amb_de.mp3', ech1: 'amb_ech1.mp3', ech2: 'amb_ech2.mp3' };
+const NhacThu = window.NhacThu = {
+  goc: 'nhac/', kho: new Map(), dangTai: new Set(), loi: new Set(), dang: null, cu: [], MAX_KHO: 5,
+  tai(k) {
+    const cfg = NHAC_THU[k];
+    if (!cfg || this.kho.has(k) || this.dangTai.has(k) || this.loi.has(k)) return;
+    if (typeof fetch !== 'function' || !Am.ac || !Am.ac.decodeAudioData) return;
+    this.dangTai.add(k);
+    fetch(this.goc + cfg.f).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(ab => new Promise((ok, hong) => {
+      const ac = Am.ac; if (!ac || ac.state === 'closed') return hong(new Error('closed'));
+      const p = ac.decodeAudioData(ab, ok, hong); if (p && p.then) p.then(ok, hong);
+    })).then(buf => {
+      this.dangTai.delete(k);
+      if (!Am.ac || Am.ac.state === 'closed') return;
+      this.kho.set(k, buf);
+      if (this.kho.size > this.MAX_KHO) {
+        for (const q of this.kho.keys()) {
+          if (this.kho.size <= this.MAX_KHO) break;
+          if (q !== k && (!this.dang || this.dang.ten !== q)) this.kho.delete(q);
+        }
+      }
+      if (Nhac.may) try { Nhac.buoc(); } catch (_) {}
+    }).catch(() => { this.dangTai.delete(k); this.loi.add(k); });
+  },
+  mo(k) {
+    const c = Am.ac, cfg = NHAC_THU[k], buf = this.kho.get(k); if (!c || !cfg || !buf) return null;
+    if (this.dang) this.bo(this.dang, cfg.mot ? .28 : .85);
+    const t = Am.gio(), s = c.createBufferSource(), g = c.createGain(), vao = cfg.mot ? .06 : .85;
+    s.buffer = buf; s.loop = !cfg.mot;
+    g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(cfg.v, t + vao);
+    s.connect(g); g.connect(Am.nhac); s.start(t);
+    const D = this.dang = { ten: k, cfg, s, g, t0: t, cang: 0, het: 0 };
+    if (cfg.mot) {
+      const dai = Math.min(cfg.dai || 14, buf.duration);
+      D.tHet = t + dai;
+      if (buf.duration > dai + .3) {
+        g.gain.setValueAtTime(cfg.v, t + Math.max(.2, dai - .75));
+        g.gain.linearRampToValueAtTime(.0001, t + dai);
+        try { s.stop(t + dai + .08); } catch (_) {}
+      }
+      s.onended = () => { D.het = 1; };
+    }
+    return D;
+  },
+  bo(D, ms = .8) {
+    if (!D || !Am.ac) return;
+    const t = Am.gio(), v = Math.max(.0001, D.g.gain.value);
+    try { D.g.gain.cancelScheduledValues(t); D.g.gain.setValueAtTime(v, t); D.g.gain.linearRampToValueAtTime(.0001, t + ms); } catch (_) {}
+    this.cu.push({ D, t: t + ms + .12 });
+    if (this.dang === D) this.dang = null;
+  },
+  don() {
+    if (!Am.ac) return;
+    const t = Am.gio();
+    this.cu = this.cu.filter(o => {
+      if (t < o.t) return true;
+      try { o.D.s.stop(); } catch (_) {}
+      try { o.D.g.disconnect(); } catch (_) {}
+      return false;
+    });
+  },
+  xoa() {
+    for (const o of [...this.cu, this.dang ? { D: this.dang } : null]) if (o) { try { o.D.s.stop(); } catch (_) {} try { o.D.g.disconnect(); } catch (_) {} }
+    this.dang = null; this.cu = []; this.kho.clear(); this.dangTai.clear(); this.loi.clear();
+  },
+};
+const AmbThu = window.AmbThu = {
+  kho: new Map(), dangTai: new Set(), loi: new Set(), kieu: '', deNode: null, nextShot: 0,
+  tai(k) {
+    const f = AMB_THU[k];
+    if (!f || this.kho.has(k) || this.dangTai.has(k) || this.loi.has(k)) return;
+    if (typeof fetch !== 'function' || !Am.ac || !Am.ac.decodeAudioData) return;
+    this.dangTai.add(k);
+    fetch(NhacThu.goc + f).then(r => { if (!r.ok) throw new Error(r.status); return r.arrayBuffer(); }).then(ab => new Promise((ok, hong) => {
+      const ac = Am.ac; if (!ac || ac.state === 'closed') return hong(new Error('closed'));
+      const p = ac.decodeAudioData(ab, ok, hong); if (p && p.then) p.then(ok, hong);
+    })).then(buf => { this.dangTai.delete(k); if (Am.ac && Am.ac.state !== 'closed') this.kho.set(k, buf); }).catch(() => { this.dangTai.delete(k); this.loi.add(k); });
+  },
+  tatDe() {
+    if (!this.deNode || !Am.ac) return;
+    const d = this.deNode, t = Am.gio(); this.deNode = null;
+    try { d.g.gain.cancelScheduledValues(t); d.g.gain.setValueAtTime(Math.max(.0001, d.g.gain.value), t); d.g.gain.linearRampToValueAtTime(.0001, t + .7); d.s.stop(t + .78); } catch (_) {}
+  },
+  capNhat(baseKey, bat) {
+    const cfg = baseKey && NHAC_THU[baseKey], kieu = bat && cfg ? (cfg.amb || '') : '';
+    if (!kieu) { this.kieu = ''; this.tatDe(); return; }
+    if (kieu !== this.kieu) { this.kieu = kieu; this.nextShot = Am.gio() + 2.5 + Math.random() * 4; if (kieu === 'ngay') this.tatDe(); }
+    const c = Am.ac, t = Am.gio(); if (!c || c.state !== 'running') return;
+    if (kieu === 'ngay') {
+      this.tai('chim');
+      const b = this.kho.get('chim');
+      if (b && t >= this.nextShot) {
+        this.nextShot = t + 9 + Math.random() * 9;
+        this.ban(b, .13, .94 + Math.random() * .12, (Math.random() - .5) * 1.2);
+      }
+    } else {
+      this.tai('de');
+      const bd = this.kho.get('de');
+      if (bd && !this.deNode) {
+        const s = c.createBufferSource(), g = c.createGain();
+        s.buffer = bd; s.loop = true;
+        g.gain.setValueAtTime(.0001, t); g.gain.linearRampToValueAtTime(.095, t + 1.2);
+        let r = g;
+        if (c.createBiquadFilter) { const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 5400; g.connect(lp); r = lp; }
+        s.connect(g); r.connect(Am.nhac); s.start(t);
+        this.deNode = { s, g };
+      }
+      if (kieu === 'vinh_d' || baseKey === 'suong_d') {
+        this.tai('ech1'); this.tai('ech2');
+        if (t >= this.nextShot) {
+          this.nextShot = t + 8 + Math.random() * 10;
+          const b = this.kho.get(Math.random() < .55 ? 'ech1' : 'ech2');
+          if (b) this.ban(b, .11, .92 + Math.random() * .16, (Math.random() - .5) * 1.3);
+        }
+      }
+    }
+  },
+  ban(buf, v, rate, pan) {
+    const c = Am.ac, t = Am.gio(); if (!c) return;
+    const s = c.createBufferSource(), g = c.createGain();
+    s.buffer = buf; s.playbackRate.value = rate; g.gain.value = v;
+    s.connect(g); let r = g;
+    if (c.createStereoPanner) { const p = c.createStereoPanner(); p.pan.value = clamp(pan, -1, 1); g.connect(p); r = p; }
+    r.connect(Am.nhac); s.start(t);
+    s.onended = () => { try { r.disconnect(); } catch (_) {} };
+  },
+  xoa() { this.tatDe(); this.kieu = ''; this.kho.clear(); this.dangTai.clear(); this.loi.clear(); },
+};
+
 const Nhac = {
   dang: null, cu: [], ten: '', muon: '', lop: new Set(), may: 0, TRUOC: .55, tom: new Map(),
   // ---- dịch bản nhạc ra nốt ---- mỗi đoạn: { dai: số bước, ds: [{ t, k, m, d, v, x, tren, lop }] } theo bước 1/16
@@ -141,10 +287,10 @@ const Nhac = {
     if (typeof S === 'undefined' || !S) return scr.name === 'start' || scr.name === 'title' ? 'nha' : ''; const n = scr.name; this.lop.clear();
     if (n === 'battle') { if (scr.ket) return scr.ket === 1 ? 'thang' : 'thua'; const a = scr.at, st = a == null ? null : a.canh || a.do ? null : STAGES[a.dem != null ? a.dem : a]; if (scr.b && scr.b.units && scr.dauM !== 0) { const p = [0, 1].map(s => { const l = scr.b.units.filter(u => u.side === s); return l.reduce((q, u) => q + Math.max(0, u.hp), 0) / l.reduce((q, u) => q + u.max, 0); }); if (Math.min(p[0], p[1]) < .34 || scr.b.luotSo >= HOT) this.lop.add('cang'); } if (a && a.canh) return a.canh % 5 ? 'da' : 'trum'; if (a && a.do) return 'cau'; if (st && st.boss) return 'trum'; return st ? AREAS[st.a].sc + (a.dem != null ? '_d' : '') : 'nha'; }
     if (n === 'tron') { if (scr.pha === 'xong') return scr.nhacX ? 'nha' : scr.up.length ? 'thang' : 'thua'; if (scr.pha === 'tim' || scr.pha === 'oa') this.lop.add('tim'); return scr.pha === 'dua' ? 'dua' : 'tron'; }
-    if (n === 'result') return scr.nhacX ? 'nha' : scr.o.win ? 'thang' : 'thua'; if (n === 'evo') return scr.done ? 'nha' : ''; if (n === 'da') return 'da'; return n === 'boot' ? '' : 'nha';
+    if (n === 'result') return scr.nhacX ? 'nha' : scr.o.win ? 'thang' : 'thua'; if (n === 'evo') return scr.done ? 'nha' : ''; if (n === 'da') return 'da'; if (n === 'map' && scr.dem) return 'suong_d'; return n === 'boot' ? '' : 'nha';
   },
-  boNhac() { return typeof S !== 'undefined' && S && S.opt && S.opt.bn === 'goc' ? 'goc' : 'dg'; },
-  can() { const t = this.canGoc(); return t && this.boNhac() === 'dg' && BAI[t + '_dg'] ? t + '_dg' : t; },
+  boNhac() { const b = typeof S !== 'undefined' && S && S.opt && S.opt.bn; return b === 'goc' ? 'goc' : b === 'dg' ? 'dg' : 'thu'; },
+  can() { const t = this.canGoc(); return t && this.boNhac() !== 'goc' && BAI[t + '_dg'] ? t + '_dg' : t; },
   // những mẫu bài đang phát và bài sắp phát cần tới
   giu() { const s = new Set(); for (const b of [this.dang && this.dang.ten, this.muon]) if (b) for (const k of this.dich(b).mau) s.add(k); return s; },
   // ---- bắt đầu, kết thúc một bài ----
@@ -164,7 +310,23 @@ const Nhac = {
   // nốt chính thỉnh thoảng thêm một nốt láy trước phách, lượt nào cũng khác một chút
   xuong(D, e, t) { if (e.lop && !this.lop.has(e.lop)) return; const B = D.B, le = B.lac && e.t % 4 === 2 ? B.lac * D.b.buoc * 2 : 0, h = t + le + (e.k === 'nen' ? 0 : Math.random() * .009); if (e.chinh && e.d >= 4 && e.k !== 'trung' && Math.random() < .24) this.not(D, Object.assign({}, e, { m: e.tren, d: .5, v: e.v * .5, x: '' }), Math.max(Am.gio(), h - .07)); this.not(D, e, h); },
   buoc() {
-    const c = Am.ac; if (!c || c.state !== 'running') return; const t = Am.gio(); this.don(); const im = !Am.mucNhac(), can = im ? '' : this.can(); this.muon = can;
+    const c = Am.ac; if (!c || c.state !== 'running') return; const t = Am.gio(); this.don(); NhacThu.don(); const im = !Am.mucNhac(), base = im ? '' : this.canGoc(), can = im ? '' : this.can(); this.muon = can;
+    AmbThu.capNhat(base, !im && this.boNhac() === 'thu');
+    if (!im && this.boNhac() === 'thu' && base && NHAC_THU[base]) {
+      NhacThu.tai(base);
+      if (NhacThu.kho.has(base)) {
+        if (this.dang) this.bo(this.dang, .8);
+        if (!NhacThu.dang || NhacThu.dang.ten !== base) { this.ten = can; NhacThu.mo(base); }
+        const D = NhacThu.dang;
+        if (D) {
+          if (D.cfg.mot && (D.het || t >= D.tHet)) { scr.nhacX = 1; return; }
+          const wantCang = this.lop.has('cang') ? 1 : 0;
+          if (!D.cfg.mot && wantCang !== D.cang) { D.cang = wantCang; try { D.s.playbackRate.setTargetAtTime(wantCang ? 1.045 : 1, t, .5); } catch (_) {} }
+        }
+        return;
+      }
+      if (NhacThu.dang && NhacThu.dang.ten !== base) NhacThu.bo(NhacThu.dang, .65);
+    } else if (NhacThu.dang) NhacThu.bo(NhacThu.dang, .75);
     if (can !== this.ten || can && !this.dang) { if (!can) { if (this.dang) this.bo(this.dang, .7); this.ten = ''; } else { const b = this.dich(can), thieu = b.mau.filter(k => !Am.co(k)); if (thieu.length) Am.xep(thieu, 1); if (!b.dau.some(k => !Am.co(k))) { if (this.dang) this.bo(this.dang, BAI[can].mot || can === 'dua' ? .25 : .9); this.ten = can; this.moBai(can); } else if (this.dang && BAI[this.dang.ten].mot) this.dang = null; } }
     const D = this.dang; if (!D) return; if (D.het) { if (t > D.t0 + .6) scr.nhacX = 1; return; } const T = D.b.doan;
     for (let dem = 0; dem < 400; dem++) { const d = T[D.i % T.length], e = d.ds[D.n]; if (!e || D.het) { if (D.het) break; D.t0 += d.dai * D.b.buoc; D.n = 0; D.i++; if (D.B.mot && D.i >= T.length) { D.het = 1; } if (D.t0 > t + this.TRUOC + 2) break; continue; } const u = D.t0 + e.t * D.b.buoc; if (u > t + this.TRUOC) break; if (u < t - .12) D.t0 += t - u + .05; this.xuong(D, e, Math.max(t, D.t0 + e.t * D.b.buoc)); D.n++; }

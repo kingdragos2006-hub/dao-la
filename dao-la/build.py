@@ -11,3 +11,6 @@ os.makedirs(R+'/dist',exist_ok=True);open(R+'/dist/index.html','w',encoding='utf
 shutil.rmtree(R+'/dist/3d',ignore_errors=True);shutil.copytree(R+'/3d',R+'/dist/3d')
 # tiếng thu thật: mười gói trong tieng/, trang tự tải lúc cần (src/tiengthu.js)
 shutil.rmtree(R+'/dist/tieng',ignore_errors=True);shutil.copytree(R+'/tieng',R+'/dist/tieng')
+# nhạc nền thu thật & tiếng thiên nhiên CC0 1.0: tải lười từng bài từ nhac/ (src/nhac.js)
+if os.path.isdir(R+'/nhac'):
+ shutil.rmtree(R+'/dist/nhac',ignore_errors=True);shutil.copytree(R+'/nhac',R+'/dist/nhac')

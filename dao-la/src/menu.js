@@ -166,10 +166,18 @@ function settings(f) {
       rr(a - 6, cy - 6, b - a + 12, 12, 6, '#a69a88', INK, 2.5); if (v) rr(a - 6, cy - 6, (b - a) * v / 10 + 12, 12, 6, '#57a84c', INK, 2.5); G.beginPath(); G.arc(a + (b - a) * v / 10, cy, 12, 0, 7); G.fillStyle = '#fff'; G.fill(); G.lineWidth = 2.5; G.strokeStyle = INK; G.stroke(); tx(v, X + rw - 21, cy, 15, v ? INK : '#8e2320', { al: 'center' });
       zone('am' + k, X, q, rw, 44, X1 => { if (X1 < a - 10) { if (v) NHO_AM[k] = v; Am.dat(k, v ? 0 : NHO_AM[k]); if (k === 'tg') sfx('chon'); } else dat(X1); commit(); }, { snd: k === 'nh' ? 'tap' : 0, ten: BTG[bt][1], cau: v ? 'Mức ' + v + ' trên 10' : 'Đang tắt', ic: hinhBT(bt), drag: (viec, X1) => { if (viec !== 'cancel') dat(X1); if (viec === 'end' || viec === 'cancel') commit(); } });
       if (coBn) {
-        const bx = X + w2 - 44, dg = !(S && S.opt && S.opt.bn === 'goc'), dn = isP('ambn') ? 1.5 : 0;
+        const bx = X + w2 - 44, bn = typeof Nhac !== 'undefined' ? Nhac.boNhac() : 'thu', dn = isP('ambn') ? 1.5 : 0;
+        const bg = bn === 'thu' ? '#c98412' : bn === 'dg' ? '#2b5d7a' : '#3d8b57';
         G.save(); if (!v) G.globalAlpha = .48;
-        rr(bx, q + dn, 44, 44, 22, dg ? '#2b5d7a' : '#3d8b57', INK, 2.5);
-        if (dg) {
+        rr(bx, q + dn, 44, 44, 22, bg, INK, 2.5);
+        if (bn === 'thu') {
+          // nốt nhạc đôi màu kem sáng (Hòa Tấu CC0)
+          const cx0 = bx + 22, cy0 = q + 22 + dn;
+          G.strokeStyle = '#fff9e6'; G.fillStyle = '#fff9e6'; G.lineWidth = 2.6; G.lineCap = 'round'; G.lineJoin = 'round';
+          G.beginPath(); G.moveTo(cx0 - 4, cy0 + 6); G.lineTo(cx0 - 4, cy0 - 7); G.lineTo(cx0 + 8, cy0 - 10); G.lineTo(cx0 + 8, cy0 + 3); G.stroke();
+          G.beginPath(); G.ellipse(cx0 - 7.5, cy0 + 6.5, 4.2, 3.1, -.3, 0, 7); G.fill();
+          G.beginPath(); G.ellipse(cx0 + 4.5, cy0 + 3.5, 4.2, 3.1, -.3, 0, 7); G.fill();
+        } else if (bn === 'dg') {
           // bông tuyết 6 cánh (Đông Ấm)
           const cx0 = bx + 22, cy0 = q + 22 + dn;
           G.strokeStyle = '#e8f7ff'; G.lineWidth = 2.4; G.lineCap = 'round';
@@ -184,11 +192,14 @@ function settings(f) {
           G.fillStyle = '#fff'; G.beginPath(); G.arc(cx0, cy0, 2.3, 0, 7); G.fill();
         } else ico(G, 'la', bx + 7, q + 7 + dn, 30);
         G.restore();
+        const ke = bn === 'thu' ? 'dg' : bn === 'dg' ? 'goc' : 'thu';
+        const tenBn = bn === 'thu' ? 'Nhạc: Hòa Tấu' : bn === 'dg' ? 'Nhạc: Đông Ấm' : 'Nhạc: Gió Đảo';
+        const cauBn = bn === 'thu' ? 'Bộ nhạc thu thật kết hợp tiếng chim dế. Chạm để đổi sang Đông Ấm' : bn === 'dg' ? 'Bộ nhạc mùa đông tự soạn. Chạm để đổi sang Gió Đảo' : 'Bộ nhạc gốc tự soạn. Chạm để đổi sang Hòa Tấu';
         zone('ambn', bx, q, 44, 44, () => {
-          S.opt.bn = dg ? 'goc' : 'dg'; commit();
+          S.opt.bn = ke; commit();
           if (typeof Nhac !== 'undefined' && Nhac.buoc) try { Nhac.buoc(); } catch (e) {}
-          toast(S.opt.bn === 'dg' ? 'Bộ nhạc: Đông Ấm' : 'Bộ nhạc: Gió Đảo');
-        }, { ten: dg ? 'Nhạc: Đông Ấm' : 'Nhạc: Gió Đảo', cau: dg ? 'Bộ nhạc mùa đông. Chạm để đổi sang Gió Đảo' : 'Bộ nhạc gốc. Chạm để đổi sang Đông Ấm', ic: dg ? 'i_nhac' : 'la' });
+          toast(ke === 'thu' ? 'Bộ nhạc: Hòa Tấu' : ke === 'dg' ? 'Bộ nhạc: Đông Ấm' : 'Bộ nhạc: Gió Đảo');
+        }, { ten: tenBn, cau: cauBn, ic: bn === 'goc' ? 'la' : 'i_nhac' });
       }
     };
     keo(0, 'nh', 'nhac', Am.mucNhac()); keo(1, 'tg', 'loa', Am.mucTieng());

@@ -143,7 +143,7 @@ const Am = {
   day() {
     if (this.tat()) return; this.hen(); if (!this.mo()) return; const c = this.ac, n = Date.now();
     // máy báo đang chạy mà đồng hồ tiếng đứng im giữa hai lần chạm: đường tiếng đã chết (hay gặp sau cuộc gọi, đổi tai nghe), dựng lại
-    if (c.state === 'closed' || c.state === 'running' && this.dh && n - this.dh[1] > 1500 && c.currentTime === this.dh[0]) { this.lai++; this.dh = null; this.ac = null; this.hoat = 0; Nhac.dang = null; Nhac.cu = []; Nhac.ten = ''; TG.cuoi = {}; try { if (c.state !== 'closed') c.close().catch(() => {}); } catch (e) {} if (!this.mo()) return; } else this.dh = c.state === 'running' ? [c.currentTime, n] : null;
+    if (c.state === 'closed' || c.state === 'running' && this.dh && n - this.dh[1] > 1500 && c.currentTime === this.dh[0]) { this.lai++; this.dh = null; this.ac = null; this.hoat = 0; Nhac.dang = null; Nhac.cu = []; Nhac.ten = ''; if (typeof NhacThu !== 'undefined') NhacThu.xoa(); if (typeof AmbThu !== 'undefined') AmbThu.xoa(); TG.cuoi = {}; try { if (c.state !== 'closed') c.close().catch(() => {}); } catch (e) {} if (!this.mo()) return; } else this.dh = c.state === 'running' ? [c.currentTime, n] : null;
     if (this.ac.state !== 'running' && !(typeof document !== 'undefined' && document.hidden)) try { this.ac.resume().catch(e => this.ghiLoi('chạy', e)); } catch (e) { this.ghiLoi('chạy', e); } Nhac.chay();
   },
   // ---- sổ tình trạng ---- vài giây sau lần chạm đầu, đo xem nhạc có thật sự ra loa không rồi ghi một dòng vào S.nk.am; không đổi thì không ghi lại

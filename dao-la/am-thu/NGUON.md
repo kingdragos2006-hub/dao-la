@@ -98,3 +98,28 @@ Tệp gốc lấy từ kho gương [zuujis-cc0](https://github.com/zuujis-cc0) t
 | `ky_luoi` | `soundkit/sfx/whoosh-for-whip-zoom.wav`, `sfx-kit/interface/click-clap-firm.wav`, `plinkfx/nature/frog-croak-1.wav` |
 | `ky_heo` | `lavender-cc0-sounds/80-CC0-creature-SFX/grunt_02.ogg`, `lavender-cc0-sounds/80-CC0-creature-SFX/grunt_04.ogg`, `soundkit/sfx/popping-squeak.wav`, `lavender-cc0-sounds/BB_Retail Therapy Sample Pack/Ceramic Bowl 2.wav` |
 | `ky_but` | `soundkit/sfx/champagne-cork-pop.wav`, `soundkit/sfx/magic-potion-cork-pop.wav`, `soundkit/sfx/party-popper-pop-with-air-rush.wav` |
+
+## Bộ nhạc thu thật & tiếng thiên nhiên `dao-la/nhac/` (Bộ nhạc Hòa Tấu — v2.5.22)
+
+18 tệp MP3 trong `dao-la/nhac/` (14 bản nhạc nền theo từng cảnh + 4 tiếng chim/dế/ếch ngoài đời) đều bản quyền **CC0 1.0 Universal (Public Domain)**, đã nghe duyệt từng bài từ kho tài nguyên dự trữ `tai-nguyen/am-thanh/` (OpenGameArt CC0 qua `zuujis-cc0` và SoundKit CC0 trong `Robj1925/free-sfx-library`), tải lười từng bài khi vào cảnh tương ứng và tự động dùng nhạc tổng hợp thay thế nếu chưa tải xong hoặc mất mạng:
+
+| Tệp trong `dao-la/nhac/` | Tác giả / Bộ gốc | Bản quyền | Dung lượng | Trang gốc | SHA-256 | Vai trò trong game |
+| --- | --- | --- | ---: | --- | --- | --- |
+| `nhac/nha.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 2501 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `7434c53f` | Đảo Chính / Làng Quê (đàn tranh Koto, sáo trúc, tre ngũ cung) |
+| `nhac/suong.mp3` | cynicmusic / OpenGameArt CC0 (Town Theme RPG) | CC0 1.0 | 1286 KB | [Nguồn](https://opengameart.org/content/town-theme-rpg) | `2657861d` | Bãi Sương ban ngày (sáo, hạc, dàn dây nắng sớm) |
+| `nhac/suong_d.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 727 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `d5c47d76` | Bãi Sương & Đảo Ban Đêm (piano ánh trăng, dây ấm) |
+| `nhac/nom.mp3` | RandomMind / OpenGameArt CC0 (Medieval: The Old Tower Inn) | CC0 1.0 | 2476 KB | [Nguồn](https://opengameart.org/content/medieval-the-old-tower-inn) | `3fe40700` | Vịnh Nồm ban ngày (đàn dây gảy dân gian, nhịp rộn ràng) |
+| `nhac/nom_d.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 1112 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `a009263f` | Vịnh Nồm ban đêm (chuông gió, mộc cầm êm dịu) |
+| `nhac/sam.mp3` | RandomMind / OpenGameArt CC0 (Medieval: Battle) | CC0 1.0 | 3085 KB | [Nguồn](https://opengameart.org/content/medieval-battle) | `0e7b681b` | Đỉnh Sấm Khan ban ngày (trống trận, đàn gảy, khí thế võ đài) |
+| `nhac/sam_d.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 1067 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `8fb4a402` | Đỉnh Sấm Khan ban đêm (mộc cầm giọt nước, sáo trúc sâu lắng) |
+| `nhac/trum.mp3` | cynicmusic / OpenGameArt CC0 (Battle Theme B for RPG) | CC0 1.0 | 1548 KB | [Nguồn](https://opengameart.org/content/battle-theme-b-for-rpg) | `8476ce29` | Trận Trùm & Cành 5 Cây Đa (giao hưởng chiến đấu RPG) |
+| `nhac/cau.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 871 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `bd610f15` | Thú Câu Đố (dàn dây tinh nghịch, chuông kỳ ảo) |
+| `nhac/da.mp3` | SoundKit CC0 (Robj1925/free-sfx-library) | CC0 1.0 | 1181 KB | [Nguồn](https://github.com/Robj1925/free-sfx-library) | `648a01f2` | Cây Đa Vô Tận (đàn hạc cổ kính, kèn gỗ trầm ấm) |
+| `nhac/tron.mp3` | OpenGameArt CC0 (Fantasy Song Pack Vol. 1 — Bells of Winter) | CC0 1.0 | 2764 KB | [Nguồn](https://opengameart.org/content/fantasy-song-pack-volume-1) | `4dd6866f` | Trốn Tìm pha rón rén (dây gảy nhón chân, chuông nhỏ) |
+| `nhac/dua.mp3` | OpenGameArt CC0 (Fantasy Song Pack Vol. 1 — Jaunt) | CC0 1.0 | 2978 KB | [Nguồn](https://opengameart.org/content/fantasy-song-pack-volume-1) | `2ae658c0` | Trốn Tìm pha chạy đua về gốc (sáo gỗ & dây gảy rượt đuổi) |
+| `nhac/thang.mp3` | RandomMind / OpenGameArt CC0 (Medieval: Victory Theme) | CC0 1.0 | 508 KB | [Nguồn](https://opengameart.org/content/medieval-victory-theme) | `2d9efe57` | Khúc khải hoàn Chiến Thắng (kèn mừng & vũ khúc dân gian) |
+| `nhac/thua.mp3` | RandomMind / OpenGameArt CC0 (Medieval: Defeat Theme) | CC0 1.0 | 710 KB | [Nguồn](https://opengameart.org/content/medieval-defeat-theme) | `fe6124d1` | Khúc lắng Thất Bại (chuông chùa ngân trầm & dàn dây) |
+| `nhac/amb_chim.mp3` | OpenGameArt CC0 (Bird chirping sounds) | CC0 1.0 | 118 KB | [Nguồn](https://opengameart.org/content/bird-chirping-sounds) | `40310829` | Tiếng chim hót buổi sáng thật trên Đảo 3D & Bãi Sương |
+| `nhac/amb_de.mp3` | OpenGameArt CC0 (Crickets Ambient Noise - loopable) | CC0 1.0 | 180 KB | [Nguồn](https://opengameart.org/content/crickets-ambient-noise-loopable) | `5b5bd1f7` | Tiếng dế kêu đồng quê thật cho Đảo Đêm & ải Đêm |
+| `nhac/amb_ech1.mp3` | OpenGameArt CC0 (Frog Croaks) | CC0 1.0 | 13 KB | [Nguồn](https://opengameart.org/content/frog-croaks) | `a514e4d5` | Tiếng ếch đồng kêu trầm cho bến nước & Vịnh Nồm ban đêm |
+| `nhac/amb_ech2.mp3` | OpenGameArt CC0 (Ribbit Frog Sounds) | CC0 1.0 | 16 KB | [Nguồn](https://opengameart.org/content/ribbit-frog-sounds) | `7945c278` | Tiếng ếch đồng kêu thanh điểm xuyết ban đêm |

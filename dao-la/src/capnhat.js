@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-22-gio-que-hoa-tau-ngan-thanh',
+    ngay: '31/12/2026',
+    ten: 'v2.5.22 — Gió Quê Hòa Tấu Ngàn Thanh',
+    ic: 'i_nhac',
+    muc: [
+      'Thêm bộ nhạc Hòa Tấu thu thật cho trọn 14 cảnh từ làng đảo, bến nước, núi đêm tới đấu trùm và khải hoàn.',
+      'Bổ sung tiếng chim sáng, dế đêm và ếch đồng ngoài đời khi dạo bản đồ đảo ngày và chuyển sang đảo ban đêm.',
+      'Nút đổi nhạc trong Cài đặt nay xoay vòng ba bộ Hòa Tấu, Đông Ấm và Gió Đảo để bạn chọn tùy ý.',
+      'Căn lại nhịp ra đòn khớp tiếng cho đủ 30 chiêu thức của sáu linh thú mới, giữ trọn kho tiếng va chạm sắc nét.',
+    ],
+  },
+  {
     ma: '2026-12-30-v2-5-21-non-xanh-ben-nuoc-duong-lang',
     ngay: '30/12/2026',
     ten: 'v2.5.21 — Non Xanh Bến Nước Đường Làng',

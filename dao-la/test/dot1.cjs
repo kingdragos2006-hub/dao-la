@@ -59,28 +59,35 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
   e.daXem(); X.modals.length = 0;
 
   T('CAP_NHAT có mục v2.5 — Cả Đảo Thức Giấc', X._ev("CAP_NHAT.some(b => b.ten === 'v2.5 — Cả Đảo Thức Giấc')"));
-  T('Mặc định chọn bộ nhạc Đông Ấm (dg)', X._ev('Nhac.boNhac()') === 'dg', X._ev('Nhac.boNhac()'));
+  T('Mặc định chọn bộ nhạc Hòa Tấu (thu)', X._ev('Nhac.boNhac()') === 'thu', X._ev('Nhac.boNhac()'));
 
   const BAI8 = ['nha_dg', 'suong_dg', 'suong_d_dg', 'nom_dg', 'nom_d_dg', 'sam_dg', 'sam_d_dg', 'trum_dg'];
   for (const b of BAI8) {
     const okBai = X._ev(`!!BAI['${b}'] && Nhac.dich('${b}').doan.length > 0`);
     T('BAI có bài ' + b + ' và Nhac.dich dịch được', okBai);
   }
+  // Kiểm tra đủ 14 tệp nhạc nền CC0 + 4 tệp tiếng thiên nhiên trong nhac/
+  const nhacFiles = X._ev('[...Object.values(NHAC_THU).map(x => x.f), ...Object.values(AMB_THU)]');
+  const thieuNhac = nhacFiles.filter(f => !fs.existsSync(path.join(__dirname, '..', 'nhac', f)));
+  T('đủ 18 tệp CC0 trong dao-la/nhac/ (14 nhạc nền + 4 tiếng thiên nhiên)', nhacFiles.length === 18 && thieuNhac.length === 0, thieuNhac.join(','));
 
-  // Mở Cài đặt và bấm đổi bộ nhạc 20 lần liên tiếp
+  // Mở Cài đặt và bấm đổi bộ nhạc 21 lần liên tiếp (3 bộ xoay vòng: thu -> dg -> goc -> thu)
   X.settings();
   await e.tick(120, 32);
   const coNut = X._ev('!!modals[modals.length-1] && zones.some(z => z.id === "ambn")');
   T('Cài đặt có nút đổi bộ nhạc ambn (tròn 44px)', coNut);
   const bn0 = X._ev('Nhac.boNhac()');
-  for (let i = 0; i < 20; i++) {
+  for (let i = 0; i < 21; i++) {
     await e.tap('ambn');
     await e.tick(40, 20);
   }
-  T('Bấm đổi bộ nhạc 20 lần liên tiếp không lỗi và trở về đúng bộ cũ', X._ev('Nhac.boNhac()') === bn0, `${bn0} -> ${X._ev('Nhac.boNhac()')}`);
+  T('Bấm đổi bộ nhạc 21 lần liên tiếp không lỗi và trở về đúng bộ cũ', X._ev('Nhac.boNhac()') === bn0, `${bn0} -> ${X._ev('Nhac.boNhac()')}`);
   await e.tap('ambn');
   await e.tick(40, 20);
-  T('Bấm 1 lần đổi sang Gió Đảo (goc)', X.S.opt.bn === 'goc' && X._ev('Nhac.boNhac()') === 'goc', X.S.opt.bn);
+  T('Bấm 1 lần đổi sang Đông Ấm (dg)', X.S.opt.bn === 'dg' && X._ev('Nhac.boNhac()') === 'dg', X.S.opt.bn);
+  await e.tap('ambn');
+  await e.tick(40, 20);
+  T('Bấm thêm 1 lần đổi sang Gió Đảo (goc)', X.S.opt.bn === 'goc' && X._ev('Nhac.boNhac()') === 'goc', X.S.opt.bn);
 
   console.log(`dot1: ${ok} đạt, ${hong} hỏng`);
   process.exit(hong ? 1 : 0);
