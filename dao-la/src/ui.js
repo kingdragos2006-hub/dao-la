@@ -183,8 +183,10 @@ function buong() { const p = P; P = null; pressed = null; if (PTS.size >= 2 && s
 function onLost(e) { PTS.delete(e.pointerId); const p = P; if (p && p.id === e.pointerId) setTimeout(() => { if (P === p) buong(); }, 80); }
 function onDown(e) {
   const [x, y] = ptr(e);
-  if (scr && scr.onPinch && !modals.length && !(fab && fab.mo)) {
-    PTS.set(e.pointerId, [x, y]);
+  if (e.pointerType !== 'mouse' && scr && scr.onPinch && !modals.length && !(fab && fab.mo)) {
+    // dọn các chạm cũ bị trình duyệt nuốt mất sự kiện pointerup để không bao giờ kẹt pinch cản kéo thả
+    for (const [pid, pt] of [...PTS]) if (now - pt[2] > 2500 || (e.isPrimary && !P)) PTS.delete(pid);
+    PTS.set(e.pointerId, [x, y, now]);
     if (PTS.size === 2) {
       if (P && P.dragging && P.z && P.z.drag) try { P.z.drag('cancel', P.x, P.y); } catch (_) {}
       P = null; pressed = null;
@@ -193,6 +195,8 @@ function onDown(e) {
       if (e.cancelable && e.preventDefault) e.preventDefault();
       return;
     }
+  } else if (e.pointerType === 'mouse' && PTS.size) {
+    PTS.clear();
   }
   if (P) { if (e.isPrimary === false) { const z = zoneAt(x, y); if (z && z.cham) try { z.cham(); } catch (err) { vuong(err); } return; } buong(); } const z = zoneAt(x, y);
   P = { id: e.pointerId, x, y, x0: x, y0: y, z, moved: false, sc: scrollers.find(s => x >= s.x0 && x <= s.x0 + s.vw && y >= s.y0 && y <= s.y0 + s.vh && s.max > 0), t: now };
@@ -202,7 +206,7 @@ function onDown(e) {
 }
 function onMove(e) {
   if (PTS.has(e.pointerId)) {
-    const [x0, y0] = ptr(e); PTS.set(e.pointerId, [x0, y0]);
+    const [x0, y0] = ptr(e); PTS.set(e.pointerId, [x0, y0, now]);
     if (PTS.size >= 2 && scr && scr.onPinch) {
       const [a, b] = [...PTS.values()];
       try { scr.onPinch('move', Math.hypot(a[0] - b[0], a[1] - b[1]), (a[0] + b[0]) / 2, (a[1] + b[1]) / 2); } catch (err) { vuong(err); }
@@ -212,9 +216,15 @@ function onMove(e) {
   if (!P || e.pointerId !== P.id) return; const [x, y] = ptr(e), dy = y - P.y; P.x = x; P.y = y;
   if (P.giu) { if (P.z && P.z.giuKeo) try { P.z.giuKeo(x, y); } catch (err) { vuong(err); } nudge(300); return; }
   const tol = P.z && P.z.giu ? 14 : 9;
-  if (!P.moved && Math.hypot(x - P.x0, y - P.y0) > tol) {
-    P.moved = true; const z = P.z, ngang = Math.abs(x - P.x0) > Math.abs(y - P.y0) * 1.15, lau = now - P.t >= 200;
+  const dx0 = x - P.x0, dy0 = y - P.y0;
+  if (!P.moved && Math.hypot(dx0, dy0) > tol) {
+    P.moved = true; const z = P.z, ngang = Math.abs(dx0) > Math.abs(dy0) * (dx0 < 0 ? .65 : .95), lau = now - P.t >= 180;
     if (z && z.drag && (!P.sc || !z.keo || ngang || lau)) { if (P.da) { P.da = 0; BONG = null; } P.dragging = true; pressed = null; z.drag('start', x, y); }
+  }
+  // nếu người dùng bắt đầu kéo dọc nhưng tiếp tục kéo sang trái ra ngoài khung cuộn để thả vào đội thì tự động chuyển mượt sang kéo thả thú!
+  if (P.moved && !P.dragging && P.z && P.z.drag && P.z.keo && P.sc && (x < P.sc.x0 - 4 || (dx0 < -28 && Math.abs(dx0) > Math.abs(dy0) * .72))) {
+    if (P.da) { P.da = 0; BONG = null; }
+    P.dragging = true; pressed = null; P.z.drag('start', x, y);
   }
   if (P.dragging) P.z.drag('move', x, y); else if (P.moved && P.sc) { P.sc.y = clamp(P.sc.y - dy, 0, P.sc.max); }
   nudge(300);

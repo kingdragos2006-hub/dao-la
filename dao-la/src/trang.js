@@ -903,6 +903,35 @@ function veChieu(c, dt, cx0, cy, as, X0, W0, Y0, H0) {
   return c;
 }
 
+// tuỳ chọn xem Ảnh 2D (tranh vẽ gốc) hay Mô hình 3D sống ngay trên sân khấu xem thú (lưu riêng trong localStorage)
+let XEM_2D = (() => { try { return localStorage.getItem('daola.xem2d') === '1' ? 1 : 0; } catch (e) { return 0; } })();
+const datXem2D = v => { XEM_2D = v ? 1 : 0; try { localStorage.setItem('daola.xem2d', XEM_2D ? '1' : '0'); } catch (e) {} };
+const xemDung3D = () => !XEM_2D && typeof Xem3D !== 'undefined' && Xem3D.duoc();
+function nutCheDoXem(xLeft, yBot, scr0) {
+  const co3 = typeof Xem3D !== 'undefined' && Xem3D.duoc();
+  const is3 = !XEM_2D && co3;
+  const w = 96, h = 30, hw = w / 2, x = xLeft, y = yBot - h, d = isP('xem2d') || isP('xem3d') ? 1.5 : 0;
+  rr(x, y + d, w, h, 11, 'rgba(18,42,52,.9)', 'rgba(248,236,210,.55)', 1.8);
+  rr(is3 ? x + hw + 2 : x + 2, y + 2 + d, hw - 4, h - 4, 9, GOLD, INK, 1.8);
+  tx('2D', x + hw / 2, y + h / 2 + d, chuMin(12.5), !is3 ? INK : '#dfeeee', { f: 'd', al: 'center' });
+  tx('3D', x + hw + hw / 2, y + h / 2 + d, chuMin(12.5), is3 ? INK : co3 ? '#dfeeee' : 'rgba(220,232,232,.4)', { f: 'd', al: 'center' });
+  zone('xem2d', x - 2, y - 4, hw + 2, h + 8, () => {
+    if (XEM_2D) return;
+    datXem2D(1);
+    if (scr0) { scr0.song3 = 0; scr0.xoayDuoc = 0; scr0.chieu = null; }
+    if (typeof Xem3D !== 'undefined') Xem3D.tha(scr0);
+    if (typeof Thu3D !== 'undefined') Thu3D.tha(scr0);
+    nudge(300);
+  }, { snd: 'lat', ten: 'Xem ảnh 2D', cau: 'Hiển thị tranh vẽ 2D gốc của thú và hiệu ứng kỹ năng 2D' });
+  zone('xem3d', x + hw, y - 4, hw + 2, h + 8, () => {
+    if (!co3) { toast('Máy này đang tắt hoặc không hỗ trợ 3D — bật lại trong Cài đặt'); return; }
+    if (!XEM_2D) return;
+    datXem2D(0);
+    if (scr0) scr0.chieu = null;
+    nudge(400);
+  }, { snd: 'lat', ten: 'Xem mô hình 3D', cau: co3 ? 'Hiển thị mô hình 3D sống xoay 360° và xem chiêu 3D thật' : '3D đang tắt hoặc máy không hỗ trợ WebGL2' });
+}
+
 // nút chỉnh tốc độ ngay trên sân khấu xem trước (Chậm 0.35× · Vừa 1× · Nhanh 1.9×)
 function nutTocXem(xRight, yBot, scr0) {
   if (typeof tocNay !== 'function') return;
@@ -930,7 +959,7 @@ class Detail {
   }
   thuChieu(idx = null) {
     const D = this.dang();
-    if (typeof Xem3D !== 'undefined' && Xem3D.duoc()) {
+    if (xemDung3D()) {
       this.chieu = null;
       Xem3D.chieu(this, this.id, D.f, D.lv, idx);
       this.lastK = Xem3D.cuoi();
@@ -973,7 +1002,7 @@ class Detail {
     // ---- NỬA TRÁI (hoặc TOÀN MÀN khi ẩn bảng phải): SÂN KHẤU XEM THÚ ----
     const bacD = bacThe(id, f, lv), pfD = petFxOf(id, f), [dc0, dc1, dc2, dc3] = pfD.c, tt = now * .001;
     G.save(); G.beginPath(); G.rect(0, 0, stageW, H); G.clip();
-    this.song3 = typeof Xem3D !== 'undefined' ? Xem3D.ve(this, id, f, lv, dt, stageW, H, 0, 48, H - day) : 0;
+    this.song3 = xemDung3D() ? Xem3D.ve(this, id, f, lv, dt, stageW, H, 0, 48, H - day) : 0;
     this.xoayDuoc = this.song3 ? 1 : 0;
     if (this.song3) {
       this.chieu = null;
@@ -1065,6 +1094,7 @@ class Detail {
       }
     }
     if (!co) hinh('chua', 10, 48, 26);
+    nutCheDoXem(10, dockY - 6, this);
     nutTocXem(stageW - 8, dockY - 6, this);
     // nhãn vai trò chủ đạo (chạm hiện giải thích) + câu vai riêng ngay dưới
     {
@@ -1141,17 +1171,17 @@ class Detail {
       G.restore();
     }
   }
-  // con thú (chỉ dùng cho chế độ 2D khi tắt hoặc không mở được 3D, hoặc khi sân 3D đang tải xong)
+  // con thú (chế độ 2D khi người chơi chọn ảnh 2D, khi tắt/không mở được 3D, hoặc lúc sân 3D đang tải xong)
   con(id, f, dt, Cx, Cw, cy, as, day, bacD = 0) {
-    const cx0 = Cx + Cw / 2, co3 = Thu3D.o(), pf = petFxOf(id, f), dong = chieuDong(this.chieu, as);
+    const cx0 = Cx + Cw / 2, ve2d = !!XEM_2D, co3 = !ve2d && Thu3D.o(), pf = petFxOf(id, f), dong = chieuDong(this.chieu, as);
     G.save();
     if (dong) {
       G.translate(cx0 + dong.dx, cy + dong.dy);
       G.rotate(dong.rot || 0);
       G.scale((dong.sc || 1) * (dong.sx || 1), (dong.sc || 1) * (dong.sy || 1));
-      drawArt(G, id, f, -as / 2, -as * .5, as, { px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
+      drawArt(G, id, f, -as / 2, -as * .5, as, { ve2d, px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
     } else {
-      drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
+      drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { ve2d, px: Math.min(as * RS(), co3 ? 380 : 1e4), bac: bacD, rim: bacD ? pf.c[3] : null });
     }
     G.restore();
     zone('xemthu', Cx + 4, 46, Cw - 8, Math.max(44, day - 46), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
@@ -1460,7 +1490,7 @@ class XemThu {
     this.chieu = null; this.lastK = -1; this.song3 = 0; this.xoayDuoc = 0; this.tapT = 0; this.tapTimer = 0;
   }
   thuChieu(idx = null) {
-    if (typeof Xem3D !== 'undefined' && Xem3D.duoc()) {
+    if (xemDung3D()) {
       this.chieu = null;
       Xem3D.chieu(this, this.id, this.f, this.lv, idx);
       this.lastK = Xem3D.cuoi();
@@ -1484,8 +1514,8 @@ class XemThu {
     const dockH = H < 330 ? 60 : 70, dockY = H - dockH - 8, stTop = 50, stH = dockY - stTop - 4;
     const cx0 = W / 2, cy = stTop + stH * .51, as = Math.min(W * .56, stH * .94, 420);
 
-    // sân khấu 3D thật (dùng đúng SAN như trong trận) hoặc 2D fallback khi tắt / không mở được 3D
-    this.song3 = typeof Xem3D !== 'undefined' ? Xem3D.ve(this, id, f, lv, dt, W, H, 0, stTop, H - dockY + 4) : 0;
+    // sân khấu 3D thật (dùng đúng SAN như trong trận) hoặc ảnh 2D khi người chơi chọn 2D / máy không mở được 3D
+    this.song3 = xemDung3D() ? Xem3D.ve(this, id, f, lv, dt, W, H, 0, stTop, H - dockY + 4) : 0;
     this.xoayDuoc = this.song3 ? 1 : 0;
     if (this.song3) {
       this.chieu = null;
@@ -1508,14 +1538,14 @@ class XemThu {
       }
       G.fillStyle = bacD ? c0 : E.c; G.globalAlpha = .68; G.beginPath(); G.ellipse(cx0, cy + as * .47, as * .74, as * .14, 0, 0, 7); G.fill(); G.globalAlpha = 1;
 
-      const dong = chieuDong(this.chieu, as), co3 = Thu3D.o();
+      const dong = chieuDong(this.chieu, as), ve2d = !!XEM_2D, co3 = !ve2d && Thu3D.o();
       G.save();
       if (dong) {
         G.translate(cx0 + dong.dx, cy + dong.dy);
         G.rotate(dong.rot || 0);
         G.scale((dong.sc || 1) * (dong.sx || 1), (dong.sc || 1) * (dong.sy || 1));
-        drawArt(G, id, f, -as / 2, -as * .5, as, { px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null });
-      } else drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null });
+        drawArt(G, id, f, -as / 2, -as * .5, as, { ve2d, px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null });
+      } else drawArt(G, id, f, cx0 - as / 2, cy - as * .5, as, { ve2d, px: Math.min(as * RS(), co3 ? 420 : 1e4), bac: bacD, rim: bacD ? c3 : null });
       G.restore();
       zone('xemthu', 12, stTop, W - 24, Math.max(44, stH), () => this.thuChieu(), { snd: 0, ten: 'Thả chiêu ngẫu nhiên', cau: 'Chạm vào thú để xem nó thả kỹ năng ngẫu nhiên' });
       if (bacD && !calm()) {
@@ -1567,6 +1597,7 @@ class XemThu {
       });
     }
 
+    nutCheDoXem(10, dockY - 6, this);
     nutTocXem(W - 10, dockY - 6, this);
     panel(10, dockY, W - 20, dockH, { r: 14, fill: 'rgba(18,44,54,.92)', bd: GOLD });
     const kn = knOf(id, f), sz = Math.min(50, dockH - 12), kg = 6, randW = clamp(W * .16, 104, 138);

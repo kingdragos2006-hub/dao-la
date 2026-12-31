@@ -42,7 +42,7 @@ class ThuScr {
     const [mn, mx] = this.cotGioi(gw), c0 = this.cotHien(gw), c1 = clamp(c0 + delta, mn, mx);
     if (c1 === c0) { sfx('khong'); return false; }
     const ti = this.o && this.o.cao > 0 ? this.sc.y / this.o.cao : 0;
-    ThuScr.cot = c1; luuThuCot(c1); this.key = '';
+    ThuScr.cot = c1; luuThuCot(c1); this.key = ''; this.keo = null;
     const o = this.xep(gw);
     this.sc.y = clamp(ti * o.cao, 0, Math.max(0, o.cao + 66 - (this._vh || 240)));
     ThuScr.y = this.sc.y;
@@ -67,9 +67,9 @@ class ThuScr {
     return true;
   }
   dichDoi(x, y) { for (let i = 0; i < this.oDoi.length; i++) { const [bx, by, bw, bh] = this.oDoi[i]; if (x >= bx - 10 && x <= bx + bw + 10 && y >= by - 10 && y <= by + bh + 10) return i; } return -1; }
-  dichLuoi(x, y) { for (const [id, bx, by, bw, bh] of this.oLuoi) if (!S.team.includes(id) && x >= bx - 4 && x <= bx + bw + 4 && y >= by - 4 && y <= by + bh + 4) return id; return null; }
-  keoThu(v, id, tu, x, y, w, h) {
-    if (v === 'start') { this.keo = { id, tu, x, y, w: Math.min(w, 88), h: Math.min(h, 108) }; sfx('chon', { v: .5 }); return; }
+  dichLuoi(x, y) { for (const [id, bx, by, bw, bh] of this.oLuoi) if (!S.team.includes(id) && x >= bx - 8 && x <= bx + bw + 8 && y >= by - 8 && y <= by + bh + 8) return id; return null; }
+  keoThu(v, id, tu, x, y, w, h, evo = null) {
+    if (v === 'start') { this.keo = { id, tu, x, y, w: Math.min(w, 88), h: Math.min(h, 108), evo }; sfx('chon', { v: .5 }); return; }
     if (v === 'move') { if (this.keo) { this.keo.x = x; this.keo.y = y; } return; }
     const k = this.keo; this.keo = null; if (v !== 'end' || !k) return;
     const j = this.dichDoi(x, y);
@@ -85,7 +85,7 @@ class ThuScr {
   veKeo() {
     const k = this.keo; if (!k || !S.own[k.id]) return; const u = S.own[k.id];
     G.save(); G.translate(k.x, k.y); G.rotate(-.04); G.globalAlpha = .95;
-    thuCard(-k.w / 2, -k.h / 2, k.w, k.h, { id: k.id, lv: u.lv, evo: u.evo }, { glow: GOLD, dong: 1 });
+    thuCard(-k.w / 2, -k.h / 2, k.w, k.h, { id: k.id, lv: u.lv, evo: k.evo != null ? k.evo : u.evo }, { glow: GOLD, dong: 1 });
     G.restore();
   }
   draw() {
@@ -278,13 +278,15 @@ class ThuScr {
         const chinh = u ? evo === u.evo : evo === 0;
         const zId = chinh ? (mot ? 'cd' : 'c') + id : 'f' + id + '_' + evo;
         const dangTxt = mot ? '' : ' · ' + tenDangNgan(evo, 0);
-        const opt = { ten: tenThu(id, evo), cau: u ? VAI_TRO[vaiTroOf(id, evo)].ten + ' · Hệ ' + EL[SPECIES[id].el].ten + dangTxt + ' · Sưu tập ' + suuCua(id).ten + ', cấp ' + u.lv + (chinh ? '. Kéo sang trái để cho vào đội nhanh' : '. Chạm để xem chi tiết dạng này') : 'Chưa có · ' + VAI_TRO[vaiTroOf(id, evo)].ten + dangTxt + ' · Sưu tập ' + suuCua(id).ten + '. ' + where(id) };
-        if (u && chinh) { opt.keo = 1; opt.drag = (v, mx, my) => this.keoThu(v, id, -1, mx, my, cw, ch); }
+        const opt = { ten: tenThu(id, evo), cau: u ? VAI_TRO[vaiTroOf(id, evo)].ten + ' · Hệ ' + EL[SPECIES[id].el].ten + dangTxt + ' · Sưu tập ' + suuCua(id).ten + ', cấp ' + u.lv + '. Kéo sang trái để cho vào đội nhanh' : 'Chưa có · ' + VAI_TRO[vaiTroOf(id, evo)].ten + dangTxt + ' · Sưu tập ' + suuCua(id).ten + '. ' + where(id) };
+        if (u) { opt.keo = 1; opt.drag = (v, mx, my) => this.keoThu(v, id, -1, mx, my, cw, ch, evo); }
         zone(zId, x, Y, cw, c.h, () => this.mo(id, evo), opt); const xong = !u && chinh && doXong(id); if (xong) zone('gap' + id, x, Y + ch - 14, cw, o.sh + 18, () => doSheet(id), { ten: 'Ra gặp nó', ic: 'i_danh' });
         if (c.y + c.h < a || c.y > b) { if (o.am <= o.the.indexOf(c) && !this.vua) { this.vua = 1; if (anhSo(id, evo, cw * 1.12 * RS()) !== 'c') { thuBase(id, evo, cw, ch, { nb: 1, lv: u ? u.lv : 0 }); o.am = o.the.indexOf(c) + 1; } } continue; } // chưa hiện: mỗi khung hình vẽ sẵn một thẻ để lúc cuộn không khựng
         if (u) {
-          if (chinh && sy + ch > y1 && sy < y1 + vh) this.oLuoi.push([id, x, Math.max(sy, y1), cw, Math.min(sy + ch, y1 + vh) - Math.max(sy, y1)]);
-          const K = this.keo, dim = K && K.tu < 0 && K.id === id && chinh, hit = chinh && K && K.tu >= 0 && !S.team.includes(id) && K.x >= x - 4 && K.x <= x + cw + 4 && K.y >= sy - 4 && K.y <= sy + ch + 4;
+          if (sy + ch > y1 && sy < y1 + vh) this.oLuoi.push([id, x, Math.max(sy, y1), cw, Math.min(sy + ch, y1 + vh) - Math.max(sy, y1)]);
+          const K = this.keo, dim = K && K.tu < 0 && K.id === id && (K.evo == null ? chinh : K.evo === evo);
+          const vy0 = Math.max(y1, sy), vy1 = Math.min(y1 + vh, sy + ch);
+          const hit = K && K.tu >= 0 && !S.team.includes(id) && K.x >= x - 8 && K.x <= x + cw + 8 && K.y >= vy0 - 8 && K.y <= vy1 + 8;
           G.save(); if (dim) G.globalAlpha *= .42;
           thuCard(x, Y, cw, ch, { id, lv: chinh ? u.lv : 0, evo }, hit ? { glow: GOLD, dong: 1, lc: c.lc } : { dong: 1, lc: c.lc, trongDoi: chinh && S.team.includes(id) });
           if (chinh && canEvo(S, id)) evoTag(x, Y, cw, ch);

@@ -650,7 +650,7 @@ function vePetFX(g, pf, t, x, y, s, sau, kEnh = 1) {
 // vẽ thú sao cho ô 200x200 nằm vừa hình vuông cạnh s, góc trên trái x,y. Ở mục Thú thì là ảnh của mô hình 3D (mo3d.js), chưa tới kịp thì chừa trống một thoáng
 // o: mode (tô một màu), flip, px (cỡ ảnh muốn lấy, bỏ trống thì vừa đúng chỗ vẽ), net (chỗ to: chụp lại cho nét), anim (0 tắt chuyển động), noFx (1 tắt hạt quanh thú), rim (màu viền sáng chạy cùng chuyển động), bac (mức tiến hoá 0..2), seed (lệch pha)
 function drawArt(g, id, evo, x, y, s, o = {}) {
-  const h = typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.mode, o.net) : null; if (h === 0) return; const c = h ? h.c : artOf(id, evo, s * RS(), o.mode), k = LE_K, off = LE / 200 * s;
+  const h = !o.ve2d && typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.mode, o.net) : null; if (h === 0) return; const c = h ? h.c : artOf(id, evo, s * RS(), o.mode), k = LE_K, off = LE / 200 * s;
   const cal = typeof calm === 'function' && calm(), tNow = typeof now === 'number' ? now * .001 : 0;
   const dong = !o.mode && o.anim !== 0 && !cal && s >= 28;
   const pf = dong || o.rim ? petFxOf(id, evo) : null;
@@ -664,7 +664,7 @@ function drawArt(g, id, evo, x, y, s, o = {}) {
     if (M.sk) g.transform(1, 0, M.sk, 1, 0, 0);
     g.scale((o.flip ? -1 : 1) * M.sx, M.sy);
     if (o.rim) {
-      const hr = typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.rim, o.net) : null;
+      const hr = !o.ve2d && typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.rim, o.net) : null;
       const cr = hr ? hr.c : hr === 0 ? null : artOf(id, evo, s * RS(), o.rim);
       if (cr) {
         const d0 = Math.max(1.5, s * .022);
@@ -676,7 +676,7 @@ function drawArt(g, id, evo, x, y, s, o = {}) {
     g.drawImage(c, -s * .5 - off, -s * M.py - off, s * k, s * k);
   } else {
     if (o.rim) {
-      const hr = typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.rim, o.net) : null;
+      const hr = !o.ve2d && typeof Thu3D !== 'undefined' ? Thu3D.hinh(id, evo, o.px || s * RS(), o.rim, o.net) : null;
       const cr = hr ? hr.c : hr === 0 ? null : artOf(id, evo, s * RS(), o.rim);
       if (cr) {
         const d0 = Math.max(1.5, s * .022);
