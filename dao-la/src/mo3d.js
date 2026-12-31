@@ -490,7 +490,8 @@ const Dao3D = window.Dao3D = {
     const them = id => {
       if (!save.own[id] || da.has(id) || out.length >= 8) return;
       da.add(id);
-      out.push({ id, evo: save.own[id].evo || 0, que: QUE[id] != null ? QUE[id] : 0 });
+      const sp = typeof SPECIES !== 'undefined' && SPECIES[id];
+      out.push({ id, evo: save.own[id].evo || 0, que: QUE[id] != null ? QUE[id] : 0, el: sp ? sp.el : 'dat' });
     };
     for (const id of (save.team || [])) them(id);
     const theo = [[], [], []];
@@ -543,10 +544,10 @@ const Dao3D = window.Dao3D = {
             }).catch(() => {});
           }
         }
-        if (T.TEP.dc && !L.dc_daurong && !this._taiDc) {
+        if (T.TEP.dc && !L.dc_chuamay && !this._taiDc) {
           this._taiDc = 1;
           T.tep('dc').then(() => {
-            if (this.B && this.B.mo_ && this.B.nangCapTet3D) this.B.nangCapTet3D();
+            if (this.B && this.B.mo_ && this.B.nangCapDaoAsset3D) this.B.nangCapDaoAsset3D();
             nudge(300);
           }).catch(() => {});
         }

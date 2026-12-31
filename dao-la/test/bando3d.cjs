@@ -64,8 +64,8 @@ function taoFakeCanvas() {
     M3.daoCao(M3.DAO_DAC.bat.x, M3.DAO_DAC.bat.z) > 0.1;
   T('12 ải, Cây Đa và Trốn Tìm đều nằm trên đất liền của đảo', tatCaTrenDat);
   T('Đỉnh Sấm (ải 11) cao vút hơn hẳn Bờ Cỏ (ải 0) và Vách Dê cao rõ rệt hơn Bãi Lầy',
-    M3.daoCao(M3.DAO_AI[11].x, M3.DAO_AI[11].z) > M3.daoCao(M3.DAO_AI[0].x, M3.DAO_AI[0].z) + 4.0 &&
-    M3.daoCao(M3.DAO_AI[8].x, M3.DAO_AI[8].z) > M3.daoCao(M3.DAO_AI[4].x, M3.DAO_AI[4].z) + 1.8);
+    M3.daoCao(M3.DAO_AI[11].x, M3.DAO_AI[11].z) > M3.daoCao(M3.DAO_AI[0].x, M3.DAO_AI[0].z) + 5.0 &&
+    M3.daoCao(M3.DAO_AI[8].x, M3.DAO_AI[8].z) > M3.daoCao(M3.DAO_AI[4].x, M3.DAO_AI[4].z) + 2.5);
 
   // Kiểm tra trời đổi theo giờ máy (sáng, trưa, chiều, tối) và chế độ Đảo Đêm
   const trSang = M3.daoTroi(7, 0), trTrua = M3.daoTroi(12, 0), trChieu = M3.daoTroi(17, 0), trToi = M3.daoTroi(22, 0), trDem = M3.daoTroi(12, 1);
@@ -79,14 +79,21 @@ function taoFakeCanvas() {
   const msMo = Date.now() - t0;
   T('Bando3D.mo() dựng cảnh WebGL thật thành công và rất nhanh (< 1500ms)', okMo && bd.mo_ === 1 && msMo < 1500, msMo + 'ms');
   T('cảnh có đủ 12 mốc ải, 12 cụm sương mù, 120 hạt thời tiết 3 vùng và 110 sao', bd.moc.length === 12 && bd.suong.length === 12 && bd.ttInfo.length === 120);
-  T('đã bỏ sạch bảng hiệu 3D và có đủ trang trí Tết 3D 3 vùng + hoa bay ngày + pháo hoa 3D đêm',
-    bd._bienMats.length === 0 && bd.tetVung.length === 3 && !!bd.hoaBay && !!bd.phao3D && !!bd.suongDa && !!bd.suongVung[1] && !!bd.suongVung[2]);
+  T('đã bỏ sạch bảng hiệu 3D và có đủ trang trí Tết 3D 3 vùng + hoa bay ngày + pháo hoa 3D đêm + bậc thang 3D',
+    bd._bienMats.length === 0 && bd.tetVung.length === 3 && !!bd.hoaBay && !!bd.phao3D && !!bd.suongDa && !!bd.suongVung[1] && !!bd.suongVung[2] && bd._bacThangPts.length >= 25);
 
-  // Đồng bộ 15 thú giả -> phải giữ tối đa đúng 8 con
-  const ds15 = Array.from({ length: 15 }, (_, k) => ({ id: 't' + k, evo: k % 3, que: k % 3 }));
+  // Đồng bộ 15 thú (đủ cả thú nước, thú bay và thú đất) -> giữ tối đa 8 con và phân đúng tập tính địa hình!
+  const ds15 = [
+    { id: 'thung', evo: 0, que: 0, el: 'nuoc' },
+    { id: 'dieu',  evo: 1, que: 0, el: 'gio' },
+    { id: 'cualo', evo: 0, que: 0, el: 'lua' },
+    ...Array.from({ length: 12 }, (_, k) => ({ id: 't' + k, evo: k % 3, que: k % 3, el: 'dat' })),
+  ];
   bd.dongBoThu(ds15, null);
-  T('số thú đi lại trên đảo tối đa đúng 8 con', bd.thuDi.length === 8, 'có ' + bd.thuDi.length);
-  bd.nhayThu('t0');
+  T('số thú đi lại trên đảo tối đa đúng 8 con và phân đúng địa hình nước/bay/đất',
+    bd.thuDi.length === 8 && bd.thuDi[0].kieu === 'nuoc' && bd.thuDi[1].kieu === 'bay' && bd.thuDi[2].kieu === 'dat',
+    'có ' + bd.thuDi.length);
+  bd.nhayThu('thung');
   T('chạm thú kích hoạt động tác nhảy', bd.thuDi[0].nhay === 1);
 
   // Kiểm tra sương mù: ải 0..3 đã mở -> sương tan, ải 4..11 chưa mở -> còn sương che

@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-31-vach-nui-bac-thang-thu-sinh-dong',
+    ngay: '31/12/2026',
+    ten: 'v2.5.31 — Vách Núi Bậc Thang, Đảo Thêm Sức Sống',
+    ic: 'v2',
+    muc: [
+      'Dựng lại vách núi và sườn đồi độ dốc cực lớn phân tầng rõ rệt: từ đồng bằng ven biển bật thẳng lên gò Cây Đa, Sân Đình, vách đá Vách Dê, Rừng Than, Đường Mây tới Đỉnh Sấm chọc trời có thớ đá vách dựng sắc nét.',
+      'Mọi đoạn đường dốc nay trở thành dãy bậc thang 3D thực thụ bằng đá phiến và đất nung có thành bậc, trụ đá bám khít từng triền núi.',
+      'Sửa hẳn tập tính thú trên bản đồ 3D theo đúng địa hình: thú hệ Nước tự do bơi lội tung gợn sóng trong Ao Làng, Đầm Sen và Sông Làng; thú hệ Gió/bay lượn chao cánh vượt vách núi; thú trên cạn tránh vách dựng và nhún nhảy leo từng nấc bậc thang.',
+      'Mang trọn bộ mô hình 3D thật đã sưu tầm lên hòn đảo: chùa nhiều tầng, đình phụ, cổng núi, dù giấy Chợ Quê, hộp quà, dưa hấu, đèn cột, đèn lồng, thuyền gỗ ra khơi, mây điêu khắc và đàn cá Koi 3D bơi lượn trong hồ.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-30-ven-may-don-xuan',
     ngay: '31/12/2026',
     ten: 'v2.5.30 — Vén Mây Đón Xuân',
