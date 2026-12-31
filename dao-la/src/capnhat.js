@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-34-ho-nuoc-tu-nhien-song-dong',
+    ngay: '31/12/2026',
+    ten: 'v2.5.34 — Hồ Nước Tự Nhiên Sống Động',
+    ic: 'b_am',
+    muc: [
+      'Gỡ bỏ hoàn toàn các tòa nhà giữa mặt hồ Ao Làng và Đầm Sen, mở rộng diện tích hồ với đường bờ cong uốn lượn tự nhiên và mặt nước chuyển sắc nông-sâu có ánh nắng lấp lánh.',
+      'Bổ sung trọn bộ mô hình 3D ven hồ sưu tầm mới: bến gỗ dân dã vươn từ bờ, thuyền chèo gỗ bập bềnh, đàn vịt nước bơi lượn, khóm lá súng, hoa sen 3D nở rộ, cỏ lau sậy đung đưa theo gió, đá tảng rêu bờ hồ cùng đàn cá Koi và cá vàng bơi khắp lòng hồ.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-33-dao-rong-phao-hoa-ruc-ro',
     ngay: '31/12/2026',
     ten: 'v2.5.33 — Đảo Rộng Công Trình Lớn, Đêm Hội Pháo Hoa',
