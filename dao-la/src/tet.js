@@ -21,13 +21,16 @@ const CAU_DOI_TET = [
   { id: 'phich', v1: 'Phích Hoa giữ ấm trà xuân sớm', v2: 'Bước sang năm mới vạn điều hên', chuc: 'Ấm áp tình thân, bứt phá ngoạn mục trong năm 2027!' },
 ];
 
-const PHAO_TEN = ['Ngẫu nhiên', 'Hoa Cúc', 'Liễu Vàng', 'Hoa Đào', 'Ngũ Sắc', 'Vòng Lửa'];
+const PHAO_TEN = ['Ngẫu nhiên', 'Hoa Cúc', 'Liễu Vàng', 'Hoa Đào', 'Nhị Tầng', 'Sao Thổ', 'Cọ Nổ Chùm', 'Xoắn Ngân Hà', 'Trái Tim Xuân'];
 const PHAO_BANG = [
-  ['#ffe78a', '#ffb830', '#fff7d4', '#ff7b38'],
-  ['#fff5c4', '#ffd86b', '#f5a623', '#ffffff'],
-  ['#ff7ca3', '#ff4757', '#ffd1e0', '#ffe478'],
-  ['#ff6b6b', '#ffd93d', '#6bcb77', '#4d96ff', '#c77dff'],
-  ['#ffd94a', '#ff5e57', '#fff2b2', '#48dbfb'],
+  ['#ffef94', '#ffaa1d', '#fff9dc', '#ff4726'],
+  ['#fff8d6', '#ffd84a', '#ff9f1c', '#ffffff'],
+  ['#ff6ba8', '#ff2e55', '#ffd1e8', '#ffe45e'],
+  ['#ff4d6d', '#ffd93d', '#38e58d', '#3cc8ff', '#c76dff'],
+  ['#ffe45e', '#00f0ff', '#fff7d4', '#ff5470'],
+  ['#ffbc2c', '#ff6420', '#fff7c4', '#ff3b5c'],
+  ['#b76eff', '#42e8ff', '#ffffff', '#ff85d8'],
+  ['#ff3864', '#ff94b8', '#ffe66d', '#4ef2d2'],
 ];
 
 // Tiếng pháo hoa tổng hợp sạch qua Web Audio (đi qua kênh Am.tieng nên tự theo thanh âm lượng, không gọi tên sfx ngoài bảng)
@@ -78,9 +81,9 @@ function tiengPhao(kieu = 0, to = 1) {
   } catch (_) {}
 }
 
-// Hệ thống Pháo Hoa & Đèn Trời dùng lại được cho Sảnh, Bản đồ đêm, Chiến thắng và Sân khấu Hội Xuân
+// Hệ thống Pháo Hoa & Đèn Trời dùng lại được cho Sảnh, Bản đồ đêm và Chiến thắng
 class PhaoSan {
-  constructor(maxH = 260) {
+  constructor(maxH = 420) {
     this.ten = []; // pháo đang bay lên
     this.hat = []; // tia pháo đang nở
     this.vong = []; // quầng sáng / vòng nổ
@@ -90,11 +93,12 @@ class PhaoSan {
   }
   reset() { this.ten = []; this.hat = []; this.vong = []; this.den = []; }
   ban(tx, ty, opts = {}) {
-    const kieu = opts.kieu != null && opts.kieu >= 0 ? opts.kieu % 5 : (Math.random() * 5 | 0);
+    const nK = PHAO_BANG.length;
+    const kieu = opts.kieu != null && opts.kieu >= 0 ? opts.kieu % nK : (Math.random() * nK | 0);
     const cols = PHAO_BANG[kieu];
     const startY = opts.startY != null ? opts.startY : H + 12;
     const startX = opts.startX != null ? opts.startX : tx + (Math.random() - 0.5) * 70;
-    const sc = opts.sc || 1;
+    const sc = (opts.sc || 1) * 1.24;
     this.daBan++;
     if (opts.ngay || calm()) {
       this.no(tx, ty, kieu, sc, opts.im);
@@ -103,67 +107,101 @@ class PhaoSan {
     const dist = Math.hypot(tx - startX, ty - startY);
     const dur = clamp(dist * 1.15, 240, 520);
     this.ten.push({ x0: startX, y0: startY, tx, ty, x: startX, y: startY, t: 0, d: dur, kieu, c: cols[0], sc, im: !!opts.im, tr: [] });
-    nudge(1200);
+    nudge(1400);
   }
-  no(x, y, kieu, sc = 1, im = false) {
-    const cols = PHAO_BANG[kieu % 5];
-    if (!im) tiengPhao(kieu, clamp(sc, 0.45, 1));
-    this.vong.push({ x, y, t: 0, d: 340, r: 58 * sc, c: cols[0], k: 'glow' });
-    if (kieu === 4) this.vong.push({ x, y, t: 0, d: 620, r: 74 * sc, c: '#ffe78a', k: 'ring', lw: 4 * sc });
+  no(x, y, kieu, sc = 1.2, im = false) {
+    const kk = kieu % PHAO_BANG.length;
+    const cols = PHAO_BANG[kk];
+    if (!im) tiengPhao(kk, clamp(sc * 0.85, 0.45, 1));
+    this.vong.push({ x, y, t: 0, d: 420, r: 82 * sc, c: cols[0], k: 'glow' });
+    this.vong.push({ x, y, t: 0, d: 560, r: 92 * sc, c: cols[1] || '#ffe78a', k: 'ring', lw: 3.6 * sc });
     const mul = calm() ? 0.35 : 1;
     const push = h => { if (this.hat.length < this.maxH) this.hat.push(h); };
-    if (kieu === 0) {
-      // Hoa Cúc Vàng: tia tỏa tròn cân đối
-      const n = Math.max(10, Math.round(28 * mul));
+    if (kk === 0) {
+      // Hoa Cúc Đại Đóa: hai lớp tia dài rực rỡ
+      const n = Math.max(14, Math.round(38 * mul));
       for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.1;
-        const sp = (92 + Math.random() * 68) * sc;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 88 * sc, drag: 0.965, t: 0, d: 780 + Math.random() * 340, s: (2.8 + Math.random() * 1.4) * sc, c: cols[i % cols.length], tw: 1 });
+        const a = (i / n) * Math.PI * 2 + (Math.random() - 0.5) * 0.08;
+        const sp = (118 + Math.random() * 72) * sc;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 82 * sc, drag: 0.966, t: 0, d: 920 + Math.random() * 380, s: (3.2 + Math.random() * 1.5) * sc, c: cols[i % cols.length], tail: 1.55, star: i % 4 === 0, tw: 1 });
       }
-    } else if (kieu === 1) {
-      // Liễu Rủ Ánh Kim: rũ mềm dài óng ánh
-      const n = Math.max(10, Math.round(24 * mul));
+    } else if (kk === 1) {
+      // Liễu Vàng Rủ: chùm tơ vàng óng rũ dài mềm mại lấp lánh
+      const n = Math.max(14, Math.round(34 * mul));
       for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2 + Math.random() * 0.12;
-        const sp = (68 + Math.random() * 58) * sc;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 16 * sc, g: 122 * sc, drag: 0.955, t: 0, d: 1120 + Math.random() * 400, s: (2.4 + Math.random() * 1.2) * sc, c: cols[i % cols.length], tail: 1.9, tw: 1 });
+        const a = (i / n) * Math.PI * 2 + Math.random() * 0.1;
+        const sp = (88 + Math.random() * 70) * sc;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 24 * sc, g: 138 * sc, drag: 0.958, t: 0, d: 1380 + Math.random() * 440, s: (2.8 + Math.random() * 1.4) * sc, c: cols[i % cols.length], tail: 2.35, tw: 1 });
       }
-    } else if (kieu === 2) {
-      // Hoa Đào Đỏ: dáng hoa 5 cánh + nhụy vàng
-      const n = Math.max(12, Math.round(30 * mul));
+    } else if (kk === 2) {
+      // Hoa Đào / Hoa Mai 5 Cánh + nhụy vàng rực
+      const n = Math.max(16, Math.round(40 * mul));
       for (let i = 0; i < n; i++) {
         const a = (i / n) * Math.PI * 2;
-        const petal = 0.62 + 0.44 * Math.cos(a * 5 - Math.PI / 2);
-        const sp = 118 * petal * sc;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 64 * sc, drag: 0.962, t: 0, d: 860 + Math.random() * 240, s: 3.1 * sc, c: cols[i % 3], tw: 0 });
+        const petal = 0.58 + 0.50 * Math.cos(a * 5 - Math.PI / 2);
+        const sp = 142 * petal * sc;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 60 * sc, drag: 0.964, t: 0, d: 980 + Math.random() * 260, s: 3.6 * sc, c: cols[i % 3], tail: 1.4, star: i % 5 === 0, tw: 1 });
       }
-      for (let i = 0; i < Math.max(4, Math.round(8 * mul)); i++) {
-        const a = (i / 8) * Math.PI * 2;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * 38 * sc, vy: Math.sin(a) * 38 * sc, g: 40 * sc, drag: 0.95, t: 0, d: 650, s: 2.6 * sc, c: '#ffe478', tw: 1 });
+      for (let i = 0; i < Math.max(6, Math.round(12 * mul)); i++) {
+        const a = (i / 12) * Math.PI * 2;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * 48 * sc, vy: Math.sin(a) * 48 * sc, g: 38 * sc, drag: 0.95, t: 0, d: 760, s: 3.0 * sc, c: '#ffe866', star: 1, tw: 1 });
       }
-    } else if (kieu === 3) {
-      // Chùm Sao Ngũ Sắc: 2 vòng đồng tâm 5 màu
-      const n1 = Math.max(8, Math.round(20 * mul)), n2 = Math.max(6, Math.round(12 * mul));
+    } else if (kk === 3) {
+      // Nhị Tầng Ngũ Sắc: 2 vòng đồng tâm sắc màu rực rỡ
+      const n1 = Math.max(12, Math.round(28 * mul)), n2 = Math.max(8, Math.round(16 * mul));
       for (let i = 0; i < n1; i++) {
         const a = (i / n1) * Math.PI * 2;
-        const sp = (115 + Math.random() * 24) * sc;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 76 * sc, drag: 0.964, t: 0, d: 880 + Math.random() * 260, s: 3.2 * sc, c: cols[i % cols.length], star: 1, tw: 1 });
+        const sp = (138 + Math.random() * 28) * sc;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 72 * sc, drag: 0.966, t: 0, d: 1020 + Math.random() * 280, s: 3.6 * sc, c: cols[i % cols.length], star: 1, tail: 1.5, tw: 1 });
       }
       for (let i = 0; i < n2; i++) {
-        const a = (i / n2) * Math.PI * 2 + 0.25;
-        const sp = 56 * sc;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 55 * sc, drag: 0.96, t: 0, d: 680, s: 2.5 * sc, c: '#fff8d4', tw: 1 });
+        const a = (i / n2) * Math.PI * 2 + 0.2;
+        const sp = 68 * sc;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 50 * sc, drag: 0.96, t: 0, d: 820, s: 3.0 * sc, c: '#fff8d4', star: 1, tw: 1 });
+      }
+    } else if (kk === 4) {
+      // Vòng Sao Thổ: vành đai nghiêng sắc nét + nhân cầu sáng rực
+      const nR = Math.max(12, Math.round(28 * mul)), nC = Math.max(8, Math.round(14 * mul));
+      const tilt = (Math.random() - 0.5) * 0.7;
+      for (let i = 0; i < nR; i++) {
+        const a = (i / nR) * Math.PI * 2;
+        const rx0 = Math.cos(a) * 145 * sc, ry0 = Math.sin(a) * 44 * sc;
+        const vx = rx0 * Math.cos(tilt) - ry0 * Math.sin(tilt), vy = rx0 * Math.sin(tilt) + ry0 * Math.cos(tilt);
+        push({ x, y, px: x, py: y, vx, vy, g: 44 * sc, drag: 0.968, t: 0, d: 1050, s: 3.4 * sc, c: cols[1], star: i % 3 === 0, tail: 1.5, tw: 1 });
+      }
+      for (let i = 0; i < nC; i++) {
+        const a = (i / nC) * Math.PI * 2;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * 62 * sc, vy: Math.sin(a) * 62 * sc, g: 48 * sc, drag: 0.96, t: 0, d: 860, s: 3.3 * sc, c: cols[0], star: 1, tw: 1 });
+      }
+    } else if (kk === 5) {
+      // Cọ Vàng Nổ Chùm: 10 nhánh dày vươn mạnh + tia lách tách nở phụ
+      const nF = Math.max(6, Math.round(10 * mul));
+      for (let i = 0; i < nF; i++) {
+        const a = (i / nF) * Math.PI * 2 + (Math.random() - 0.5) * 0.16;
+        for (let m = 0; m < 3; m++) {
+          const sp = (85 + m * 36) * sc;
+          push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp - 12 * sc, g: 112 * sc, drag: 0.962, t: 0, d: 980 + m * 140, s: (4.2 - m * 0.6) * sc, c: cols[m % cols.length], tail: 2.1, star: m === 2, tw: 1 });
+        }
+      }
+    } else if (kk === 6) {
+      // Xoắn Ốc Ngân Hà: hai cánh xoắn ánh tím - xanh lam sáng lấp lánh
+      const n = Math.max(14, Math.round(36 * mul));
+      for (let i = 0; i < n; i++) {
+        const a = (i / n) * Math.PI * 4;
+        const sp = (42 + (i / n) * 112) * sc;
+        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 54 * sc, drag: 0.968, t: 0, d: 1020 + Math.random() * 240, s: 3.4 * sc, c: cols[i % cols.length], star: i % 2 === 0, tail: 1.6, tw: 1 });
       }
     } else {
-      // Vòng Lửa 2027: vòng xoáy rực rỡ + hạt lấp lánh
-      const n = Math.max(10, Math.round(24 * mul));
+      // Trái Tim Xuân: dáng trái tim đỏ hồng rực rỡ + sao ngũ sắc
+      const n = Math.max(14, Math.round(34 * mul));
       for (let i = 0; i < n; i++) {
-        const a = (i / n) * Math.PI * 2;
-        const sp = 104 * sc;
-        push({ x, y, px: x, py: y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, g: 52 * sc, drag: 0.968, t: 0, d: 920 + Math.random() * 240, s: 3.0 * sc, c: i % 2 ? '#ffe78a' : '#ff5e57', star: i % 3 === 0, tw: 1 });
+        const t0 = (i / n) * Math.PI * 2;
+        const hx = 16 * Math.pow(Math.sin(t0), 3);
+        const hy = -(13 * Math.cos(t0) - 5 * Math.cos(2 * t0) - 2 * Math.cos(3 * t0) - Math.cos(4 * t0));
+        push({ x, y, px: x, py: y, vx: hx * 7.8 * sc, vy: hy * 7.8 * sc, g: 48 * sc, drag: 0.966, t: 0, d: 1060 + Math.random() * 220, s: 3.6 * sc, c: cols[i % 2], star: i % 3 === 0, tail: 1.45, tw: 1 });
       }
     }
-    nudge(1200);
+    nudge(1400);
   }
   themDen(x, y, s = 1, vy = 16) {
     if (this.den.length >= 16) return;

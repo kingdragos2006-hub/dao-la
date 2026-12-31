@@ -5,7 +5,7 @@
 // - Nền đất nhà dân gian có sân hiên, bậc tam cấp, lối rẽ nhỏ; bệ móng riêng khớp khít từng công trình (0 hở chân, 0 lệch trụ).
 
 const DAO_W = 2.45;
-const DAO_H = 2.25;
+const DAO_H = 2.55;
 const daoWX = x => x * DAO_W;
 const daoWZ = z => z * DAO_W;
 
@@ -2137,7 +2137,7 @@ class Bando3D {
         this._themQuang(wx, wy + 0.24, wz, 4.4, 0xffbe4a, 0.46, i, true);
       } else if (m.loai === 'ruong') {
         // Ải 1 — RUỘNG CẠN: Nhà tranh 3 gian trên nền đá ong + sân phơi thóc lát gạch tròn phẳng phiu phía trước
-        const wyN = veNhaDan(gop, M, wx, wz - 0.42, 0, 'tranh', 1.38, (fx, fy, fz, w0, h0, d0, ry) => this._themCuaSo(fx, fy, fz, w0, h0, d0, ry));
+        const wyN = veNhaDan(gop, M, wx, wz - 0.42, 0, 'tranh', 1.56, (fx, fy, fz, w0, h0, d0, ry) => this._themCuaSo(fx, fy, fz, w0, h0, d0, ry));
         veDunRom(gop, M, wx + 2.08, daoWY((wx + 2.08) / DAO_W, (wz + 0.15) / DAO_W), wz + 0.15, 1.12);
         veDunRom(gop, M, wx - 2.08, daoWY((wx - 2.08) / DAO_W, (wz + 0.18) / DAO_W), wz + 0.18, 0.92);
         // Sân gạch phơi lúa chín vàng viền gạch đỏ cắm êm xuống đất
@@ -2461,7 +2461,7 @@ class Bando3D {
     this._dangKy(wdx, wdz, 3.2, 'da');
     gop.them(M.cyl16, 0x6e6a64, wdx, wdy - mdH * 0.45, wdz + 0.15, 0, 0, 0, 4.2, mdH, 3.8, 0.1);
     gop.them(M.cyl16, 0x457d3e, wdx, wdy + 0.04, wdz + 0.15, 0, 0, 0, 3.9, 0.12, 3.5, 0.08);
-    veCayDa(gop, M, wdx, wdy + 0.08, wdz, 1.62, 11);
+    veCayDa(gop, M, wdx, wdy + 0.08, wdz, 1.88, 11);
 
     // Miếu gốc đa đặt trên bệ đá riêng phía đông nam, hoàn toàn thoáng khỏi rễ cây & biển tên!
     const mx = wdx + 2.02, mz = wdz + 1.18;
@@ -2606,14 +2606,14 @@ class Bando3D {
 
     // 1) Khu dân cư nhà tranh / nhà ngói quy hoạch thoáng đãng, mỗi ngôi nhà có nền sân đất nện & lối nhỏ nối ra đường làng!
     const NHA = [
-      [-8.05, 2.55,  0.36, 'tranh', 1.02],
-      [-5.85, 5.45, -0.14, 'tranh', 0.96],
-      [-3.55, 0.42,  0.22, 'ngoi',  1.02],
-      [-4.25, 2.05,  0.45, 'tranh', 0.96],
-      [2.75,  4.85, -0.28, 'ngoi',  1.02],
-      [4.55,  1.05,  0.24, 'ngoi',  1.02],
-      [6.65,  2.25, -0.44, 'ngoi',  1.0],
-      [1.72,  0.52, -0.2,  'tranh', 0.96],
+      [-8.05, 2.55,  0.36, 'tranh', 1.22],
+      [-5.85, 5.45, -0.14, 'tranh', 1.16],
+      [-3.55, 0.42,  0.22, 'ngoi',  1.22],
+      [-4.25, 2.05,  0.45, 'tranh', 1.16],
+      [2.75,  4.85, -0.28, 'ngoi',  1.22],
+      [4.55,  1.05,  0.24, 'ngoi',  1.22],
+      [6.65,  2.25, -0.44, 'ngoi',  1.20],
+      [1.72,  0.52, -0.2,  'tranh', 1.16],
     ];
     for (const [nx, nz, ry, kieu, sc] of NHA) {
       const wx = daoWX(nx), wz = daoWZ(nz);
@@ -3119,36 +3119,36 @@ class Bando3D {
     };
 
     // --- Vùng 0 (Bãi Sương): Bánh Chưng, Dưa Hấu, Hộp Quà Lì Xì & Đèn Lồng Kenney thật ---
-    dat(0, 'dc_banhchung', -3.02, 5.08, 0.72, 0.35, 0.36);
-    dat(0, 'dc_duahau',    -2.78, 5.18, 0.75, 0.2,  0.34);
-    dat(0, 'dc_hopqua',    -7.18, 4.02, 0.85, 0.45, 0.32);
-    dat(0, 'dc_dentre',    -4.38, 4.88, 0.92, 0.0,  0.02);
-    dat(0, 'dc_dentre',    -3.02, 4.88, 0.92, 0.0,  0.02);
-    dat(0, 'dc_dentre',    -5.82, -1.65, 0.95, 0.3, 0.02);
+    dat(0, 'dc_banhchung', -3.02, 5.08, 0.78, 0.35, 0.36);
+    dat(0, 'dc_duahau',    -2.78, 5.18, 0.80, 0.2,  0.34);
+    dat(0, 'dc_hopqua',    -7.18, 4.02, 0.92, 0.45, 0.32);
+    dat(0, 'dc_dentre',    -4.38, 4.88, 1.12, 0.0,  0.02);
+    dat(0, 'dc_dentre',    -3.02, 4.88, 1.12, 0.0,  0.02);
+    dat(0, 'dc_dentre',    -5.82, -1.65, 1.15, 0.3, 0.02);
 
     // --- Vùng 1 (Vịnh Nồm): Đình Phụ (PolyFork Temple), 2 Dù Giấy (Bangasa), Đầu Rồng, Trống Lân, Kiệu Rước, Chiêng & Hộp Quà ---
-    dat(1, 'dc_dentho',     7.55, 2.25, 0.86, -0.45, -0.06);
-    dat(1, 'dc_dugiay',     4.58, 4.35, 0.88, 0.2,   0.0);
-    dat(1, 'dc_dugiay',     7.10, 4.55, 0.88, -0.4,  0.0);
-    dat(1, 'dc_daurong',    6.35, 5.08, 0.82, -0.42, 0.38);
-    dat(1, 'dc_tronglan',   5.52, 5.12, 0.76, 0.25,  0.22);
-    dat(1, 'dc_trongle',    4.88, 4.88, 0.72, 0.12,  0.18);
-    dat(1, 'dc_kieuruoc',   6.85, 4.82, 0.74, -0.6,  0.12);
-    dat(1, 'dc_hopqua',     6.52, 4.78, 0.82, 0.3,   0.36);
-    dat(1, 'dc_duahau',     6.72, 4.88, 0.72, 0.1,   0.36);
-    dat(1, 'dc_chieng',     5.12, 4.68, 0.74, 0.3,   0.18);
+    dat(1, 'dc_dentho',     7.82, 2.52, 1.08, -0.52, -0.06);
+    dat(1, 'dc_dugiay',     4.58, 4.35, 1.14, 0.2,   0.0);
+    dat(1, 'dc_dugiay',     7.10, 4.55, 1.14, -0.4,  0.0);
+    dat(1, 'dc_daurong',    6.35, 5.08, 0.86, -0.42, 0.38);
+    dat(1, 'dc_tronglan',   5.52, 5.12, 0.82, 0.25,  0.22);
+    dat(1, 'dc_trongle',    4.88, 4.88, 0.78, 0.12,  0.18);
+    dat(1, 'dc_kieuruoc',   6.85, 4.82, 0.86, -0.6,  0.12);
+    dat(1, 'dc_hopqua',     6.52, 4.78, 0.84, 0.3,   0.36);
+    dat(1, 'dc_duahau',     6.72, 4.88, 0.76, 0.1,   0.36);
+    dat(1, 'dc_chieng',     5.12, 4.68, 0.84, 0.3,   0.18);
 
     // --- Vùng 2 (Đỉnh Sấm Khan): Cổng Núi Torii tại Vách Dê, Chùa Nhiều Tầng tại Đường Mây, Đèn Cột Andon, Đuốc & Chiêng Đỉnh Sấm ---
-    dat(2, 'dc_congnui',    5.58, -1.25, 0.96, 0.38, -0.10);
-    dat(2, 'dc_chuamay',   -3.68, -4.18, 0.96, 0.42, -0.08);
-    dat(2, 'dc_dencot',     4.55, -2.05, 0.86, 0.0,  0.0);
-    dat(2, 'dc_dencot',     5.45, -2.05, 0.86, 0.0,  0.0);
-    dat(2, 'dc_dencot',     0.72, -5.78, 0.90, 0.2,  0.0);
-    dat(2, 'dc_dencot',     2.08, -5.78, 0.90, -0.2, 0.0);
-    dat(2, 'dc_boduoc',     1.18, -3.12, 0.85, 0.0,  0.05);
-    dat(2, 'dc_boduoc',     2.42, -3.12, 0.85, 0.0,  0.05);
-    dat(2, 'dc_chieng',     2.18, -6.02, 0.78, -0.3, 0.18);
-    dat(2, 'dc_saovang',    1.40, -6.30, 0.95, 0.0,  4.45);
+    dat(2, 'dc_congnui',    5.58, -1.25, 1.36, 0.38, -0.10);
+    dat(2, 'dc_chuamay',   -3.68, -4.18, 1.48, 0.42, -0.08);
+    dat(2, 'dc_dencot',     4.55, -2.05, 1.06, 0.0,  0.0);
+    dat(2, 'dc_dencot',     5.45, -2.05, 1.06, 0.0,  0.0);
+    dat(2, 'dc_dencot',     0.72, -5.78, 1.10, 0.2,  0.0);
+    dat(2, 'dc_dencot',     2.08, -5.78, 1.10, -0.2, 0.0);
+    dat(2, 'dc_boduoc',     1.18, -3.12, 0.96, 0.0,  0.05);
+    dat(2, 'dc_boduoc',     2.42, -3.12, 0.96, 0.0,  0.05);
+    dat(2, 'dc_chieng',     2.18, -6.02, 0.88, -0.3, 0.18);
+    dat(2, 'dc_saovang',    1.40, -6.30, 1.08, 0.0,  4.45);
 
     // --- Đàn Cá Koi 3D (quaternius_Koi) bơi lượn sinh động trong lòng Ao Làng & Đầm Sen! ---
     if (LUOI.dc_cakoi) {
@@ -3162,7 +3162,7 @@ class Bando3D {
         for (let k = 0; k < h.n; k++) {
           try {
             const koi = vatDat('dc_cakoi');
-            koi.scale.setScalar(0.52 + (k % 2) * 0.12);
+            koi.scale.setScalar(0.34 + (k % 2) * 0.08);
             this.tetVung[h.v].add(koi);
             this.asset3D.push(koi);
             this.caKoi.push({
@@ -3182,7 +3182,7 @@ class Bando3D {
       for (const th of this.thuyen) {
         try {
           const ship = vatDat('dc_thuyennho');
-          ship.scale.setScalar(0.68);
+          ship.scale.setScalar(0.98);
           ship.position.set(0, -0.02, 0);
           ship.rotation.y = Math.PI * 0.5;
           // Ẩn khối hộp thuyền cơ bản (giữ nguyên đèn mũi & quầng sáng đêm!)
@@ -3619,23 +3619,33 @@ class Bando3D {
     this.hoaBay = { geo, mat, mesh, info };
   }
 
-  // Hệ thống Pháo Hoa 3D rực rỡ trên bầu trời đêm (chỉ bắn ở ban đêm phía trên các vùng đã mở khóa!)
+  // Hệ thống Đại Tiệc Pháo Hoa 3D ban đêm: 7 quả đồng thời, 8 kiểu pháo riêng biệt cỡ đại, đuôi sao rực rỡ 4 đốt + ánh sáng chớp chiếu rọi mái đình & mặt biển!
   _dungPhao3D() {
-    const N_SHELL = 4, PER_SHELL = 56, TOT = N_SHELL * PER_SHELL;
-    const pos = new Float32Array(TOT * 3), col = new Float32Array(TOT * 3), alp = new Float32Array(TOT);
+    const N_SHELL = 7, HEADS = 96, TRAIL = 4, PER_SHELL = HEADS * TRAIL, TOT = N_SHELL * PER_SHELL;
+    const pos = new Float32Array(TOT * 3), col = new Float32Array(TOT * 3);
+    const alp = new Float32Array(TOT), sz = new Float32Array(TOT);
     const geo = this._g(new THREE.BufferGeometry());
     geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
     geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     geo.setAttribute('aAl', new THREE.BufferAttribute(alp, 1));
+    geo.setAttribute('aSz', new THREE.BufferAttribute(sz, 1));
     const mat = this._m(new THREE.ShaderMaterial({
       uniforms: { uOp: { value: 0 } },
       transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
-      vertexShader: 'attribute vec3 color;attribute float aAl;varying vec3 vC;varying float vA;void main(){vC=color;vA=aAl;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp((245.+135.*vA)/max(1.,-mv.z),3.0,16.5);gl_Position=projectionMatrix*mv;}',
-      fragmentShader: 'uniform float uOp;varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-vec2(.5));if(d>.5||vA<=0.01)discard;float core=smoothstep(.26,.02,d);float glow=smoothstep(.5,.05,d)*.76;vec3 c=mix(vC,vec3(1.),core*.68);gl_FragColor=vec4(c,(glow+core*.8)*vA*uOp);}',
+      vertexShader: 'attribute vec3 color;attribute float aAl;attribute float aSz;varying vec3 vC;varying float vA;void main(){vC=color;vA=aAl;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp((285.+165.*vA)*aSz/max(1.,-mv.z),2.2,20.0);gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform float uOp;varying vec3 vC;varying float vA;void main(){vec2 p=gl_PointCoord-vec2(.5);float d=length(p);if(d>.5||vA<=0.01)discard;float core=smoothstep(.20,.015,d);float glow=smoothstep(.5,.06,d)*.72;float star=max(exp(-abs(p.x)*18.)*exp(-abs(p.y)*3.8),exp(-abs(p.y)*18.)*exp(-abs(p.x)*3.8))*.65;vec3 c=mix(vC*1.12,vec3(1.,0.98,0.92),clamp(core*.52+star*.28,0.,0.68));gl_FragColor=vec4(c,clamp(glow+core*.85+star*.75,0.,0.92)*vA*uOp);}',
     }));
     const pts = new THREE.Points(geo, mat);
+    pts.frustumCulled = false;
     pts.visible = false;
     this.s.add(pts);
+
+    // 2 đèn PointLight động chiếu bừng sắc màu pháo hoa xuống mái đình, núi đá & mặt biển mỗi khi pháo nổ!
+    const lights = [0, 1].map(() => {
+      const l = new THREE.PointLight(0xffd860, 0, 44, 1.35);
+      this.s.add(l);
+      return l;
+    });
 
     const shells = [];
     for (let s0 = 0; s0 < N_SHELL; s0++) {
@@ -3644,32 +3654,33 @@ class Bando3D {
         blending: THREE.AdditiveBlending, depthWrite: false,
       }));
       const flash = new THREE.Sprite(flMat);
-      flash.scale.set(9.5, 9.5, 1);
+      flash.scale.set(16, 16, 1);
       flash.visible = false;
       this.s.add(flash);
       const rkMat = this._m(new THREE.SpriteMaterial({
-        map: this.quangTex, color: 0xfff0b0, transparent: true, opacity: 0,
+        map: this.quangTex, color: 0xfff4c2, transparent: true, opacity: 0,
         blending: THREE.AdditiveBlending, depthWrite: false,
       }));
       const rocket = new THREE.Sprite(rkMat);
-      rocket.scale.set(2.2, 2.2, 1);
+      rocket.scale.set(3.4, 3.4, 1);
       rocket.visible = false;
       this.s.add(rocket);
       shells.push({
         base: s0 * PER_SHELL,
         st: 'wait',
-        wait: 0.35 + s0 * 0.95,
-        t: 0, dur: 1.5,
+        wait: 0.12 + s0 * 0.42,
+        t: 0, dur: 1.9,
         x0: 0, y0: 0, z0: 0,
-        tx: 0, ty: 12, tz: 0,
-        pal: 0,
+        tx: 0, ty: 15, tz: 0,
+        pal: 0, kieu: s0 % 8, grav: 3.8, drag: 0.96, crk: 0,
         flash, flMat, rocket, rkMat,
-        vx: new Float32Array(PER_SHELL),
-        vy: new Float32Array(PER_SHELL),
-        vz: new Float32Array(PER_SHELL),
+        hx: new Float32Array(HEADS), hy: new Float32Array(HEADS), hz: new Float32Array(HEADS),
+        vx: new Float32Array(HEADS), vy: new Float32Array(HEADS), vz: new Float32Array(HEADS),
+        hsz: new Float32Array(HEADS),
+        cr: new Float32Array(HEADS), cg: new Float32Array(HEADS), cb: new Float32Array(HEADS),
       });
     }
-    this.phao3D = { geo, mat, pts, shells, per: PER_SHELL };
+    this.phao3D = { geo, mat, pts, shells, lights, heads: HEADS, trail: TRAIL, per: PER_SHELL };
   }
 
   _buocPhao3D(s, nf) {
@@ -3677,25 +3688,35 @@ class Bando3D {
     if (!P) return;
     const on = nf > 0.22;
     P.pts.visible = on;
-    P.mat.uniforms.uOp.value = on ? Math.min(1, (nf - 0.22) / 0.35) : 0;
+    P.mat.uniforms.uOp.value = on ? Math.min(1, (nf - 0.22) / 0.32) : 0;
     if (!on) {
       for (const sh of P.shells) { sh.flash.visible = false; sh.rocket.visible = false; }
+      for (const l of P.lights) l.intensity = 0;
       return;
     }
+    // 8 bảng màu độ bão hòa siêu cao rực rỡ trên nền trời đêm sâu
     const PALS = [
-      [[1.0, 0.86, 0.32], [1.0, 0.42, 0.22], [1.0, 0.96, 0.72]], // Vàng Kim - Đỏ Tết
-      [[1.0, 0.48, 0.70], [1.0, 0.84, 0.42], [1.0, 0.80, 0.92]], // Hoa Đào Phấn
-      [[0.36, 0.96, 0.84], [1.0, 0.88, 0.38], [0.56, 0.76, 1.0]], // Ngọc Lam - Sao Vàng
-      [[1.0, 0.36, 0.32], [1.0, 0.85, 0.24], [0.44, 0.94, 0.48]], // Ngũ Sắc Khai Xuân
+      [[1.0, 0.90, 0.26], [1.0, 0.30, 0.14], [1.0, 0.98, 0.78]], // 0: Hoàng Kim - Đỏ Son Tết
+      [[1.0, 0.88, 0.42], [1.0, 0.72, 0.20], [1.0, 0.98, 0.86]], // 1: Liễu Vàng Ánh Kim Kamuro
+      [[1.0, 0.32, 0.62], [1.0, 0.72, 0.88], [1.0, 0.90, 0.34]], // 2: Hoa Đào Phấn - Nhụy Vàng
+      [[0.14, 1.0, 0.88], [1.0, 0.28, 0.76], [1.0, 0.92, 0.36]], // 3: Ngọc Lam - Hồng Sen Nhị Tầng
+      [[0.26, 0.82, 1.0], [1.0, 0.84, 0.22], [1.0, 1.0, 0.95]],  // 4: Sao Thổ Thiên Thanh - Vàng Chói
+      [[1.0, 0.56, 0.14], [1.0, 0.94, 0.42], [1.0, 0.24, 0.38]], // 5: Cọ Lửa Cam Đỏ - Nổ Chùm
+      [[0.74, 0.36, 1.0], [0.22, 0.96, 1.0], [1.0, 0.62, 0.94]], // 6: Ngân Hà Tím Điện - Lam Ngọc
+      [[1.0, 0.22, 0.36], [1.0, 0.88, 0.22], [0.26, 1.0, 0.48], [0.26, 0.76, 1.0], [0.92, 0.42, 1.0]], // 7: Ngũ Sắc Khai Xuân
     ];
     const SPOTS = [
-      [-5.2, 3.2, 0], [-3.7, 4.6, 0], [-2.0, 1.1, 0],
-      [5.9, 4.1, 1],  [3.4, 1.6, 1],  [7.8, 0.6, 1],
-      [1.4, -6.3, 2], [-2.5, -4.6, 2],[4.8, -2.6, 2],
+      [-5.6, 3.2, 0], [-3.7, 4.6, 0], [-2.0, 1.1, 0], [-6.8, -1.6, 0],
+      [5.9, 4.1, 1],  [3.4, 1.6, 1],  [7.8, 0.6, 1],  [4.8, 5.2, 1],
+      [1.4, -6.3, 2], [-2.5, -4.6, 2],[4.8, -2.6, 2], [0.2, -3.8, 2],
     ];
     const openSpots = SPOTS.filter(sp => this._moVung[sp[2]]);
     const poolSpots = openSpots.length ? openSpots : [SPOTS[0]];
-    const pos = P.geo.attributes.position, col = P.geo.attributes.color, alp = P.geo.attributes.aAl;
+    const pos = P.geo.attributes.position, col = P.geo.attributes.color;
+    const alp = P.geo.attributes.aAl, sz = P.geo.attributes.aSz;
+    const H = P.heads, TR = P.trail;
+    for (const l of P.lights) l.intensity = 0;
+    let lightIdx = 0;
 
     for (let si = 0; si < P.shells.length; si++) {
       const sh = P.shells[si];
@@ -3704,16 +3725,17 @@ class Bando3D {
         sh.flash.visible = false; sh.rocket.visible = false;
         for (let k = 0; k < P.per; k++) alp.setX(sh.base + k, 0);
         if (sh.wait <= 0) {
-          const sp = poolSpots[(Math.floor(this.t * 17) + si * 3) % poolSpots.length];
-          const lx = sp[0] + (Math.random() - 0.5) * 2.4;
-          const lz = sp[1] + (Math.random() - 0.5) * 2.0;
-          const gnd = Math.max(0.5, daoWY(lx, lz));
-          sh.x0 = daoWX(lx); sh.y0 = gnd + 1.2; sh.z0 = daoWZ(lz);
-          sh.tx = sh.x0 + (Math.random() - 0.5) * 2.0;
-          sh.ty = gnd + (sp[2] === 2 ? 4.2 : 5.6) + Math.random() * 2.2;
-          sh.tz = sh.z0 + (Math.random() - 0.5) * 1.6;
-          sh.t = 0; sh.dur = 0.52 + Math.random() * 0.2;
-          sh.pal = (si + Math.floor(Math.random() * 4)) % PALS.length;
+          const sp = poolSpots[(Math.floor(this.t * 13) + si * 5) % poolSpots.length];
+          const lx = sp[0] + (Math.random() - 0.5) * 3.0;
+          const lz = sp[1] + (Math.random() - 0.5) * 2.4;
+          const gnd = Math.max(0.6, daoWY(lx, lz));
+          sh.x0 = daoWX(lx); sh.y0 = gnd + 1.4; sh.z0 = daoWZ(lz);
+          sh.tx = sh.x0 + (Math.random() - 0.5) * 2.8;
+          sh.ty = gnd + (sp[2] === 2 ? 5.8 : 7.6) + Math.random() * 3.4;
+          sh.tz = sh.z0 + (Math.random() - 0.5) * 2.2;
+          sh.t = 0; sh.dur = 0.54 + Math.random() * 0.22;
+          sh.kieu = (si + Math.floor(this.t * 3 + Math.random() * 8)) % 8;
+          sh.pal = (sh.kieu === 1 ? 1 : sh.kieu === 2 ? 2 : sh.kieu === 4 ? 4 : sh.kieu === 6 ? 6 : sh.kieu === 7 ? 7 : Math.floor(Math.random() * PALS.length));
           sh.st = 'rise';
         }
       } else if (sh.st === 'rise') {
@@ -3725,69 +3747,213 @@ class Bando3D {
         const rz = sh.z0 + (sh.tz - sh.z0) * e;
         sh.rocket.visible = true;
         sh.rocket.position.set(rx, ry, rz);
-        sh.rkMat.opacity = 0.95 * nf;
-        // 6 hạt đuôi lửa bay theo tên pháo
+        sh.rkMat.opacity = 1.0 * nf;
+        // Đuôi sao sáng rực dài 14 đốt bay vút lên trời đêm
         for (let k = 0; k < P.per; k++) {
-          if (k < 6) {
-            const back = k * 0.045;
+          if (k < 14) {
+            const back = k * 0.032;
             const pb = Math.max(0, p - back), eb = 1 - Math.pow(1 - pb, 2);
             pos.setXYZ(sh.base + k, sh.x0 + (sh.tx - sh.x0) * eb, sh.y0 + (sh.ty - sh.y0) * eb, sh.z0 + (sh.tz - sh.z0) * eb);
-            col.setXYZ(sh.base + k, 1.0, 0.86, 0.42);
-            alp.setX(sh.base + k, (1 - k / 6) * 0.9);
+            col.setXYZ(sh.base + k, 1.0, 0.90 - k * 0.03, 0.45);
+            alp.setX(sh.base + k, (1 - k / 14) * 0.96);
+            sz.setX(sh.base + k, 1.15 - k * 0.05);
           } else {
             alp.setX(sh.base + k, 0);
           }
         }
         if (p >= 1) {
-          sh.st = 'burst'; sh.t = 0; sh.dur = 1.45 + Math.random() * 0.4;
+          const kk = sh.kieu;
+          sh.st = 'burst'; sh.t = 0; sh.crk = 0;
+          sh.dur = kk === 1 ? 2.55 : kk === 5 ? 2.15 : (1.78 + Math.random() * 0.42);
+          sh.grav = kk === 1 ? 5.2 : kk === 5 ? 4.4 : 3.4;
+          sh.drag = kk === 1 ? 0.952 : 0.962;
           sh.rocket.visible = false;
           sh.flash.visible = true;
           sh.flash.position.set(sh.tx, sh.ty, sh.tz);
           const pal = PALS[sh.pal];
           sh.flMat.color.setRGB(pal[0][0], pal[0][1], pal[0][2]);
-          const kieu = si % 3; // 0: cầu hoa cúc, 1: vòng hoa đào 5 cánh, 2: liễu vàng 2 tầng
-          for (let k = 0; k < P.per; k++) {
-            const c = pal[k % pal.length];
-            col.setXYZ(sh.base + k, c[0], c[1], c[2]);
-            pos.setXYZ(sh.base + k, sh.tx, sh.ty, sh.tz);
-            const phi = Math.acos(1 - 2 * ((k + 0.5) / P.per));
-            const th = Math.PI * (1 + Math.sqrt(5)) * k;
-            let spd = 5.4 + (k % 5) * 0.48;
-            if (kieu === 1) {
-              const pet = 0.65 + 0.45 * Math.cos(th * 5);
-              spd = 6.2 * pet;
-            } else if (kieu === 2 && k >= P.per * 0.55) {
-              spd = 3.2 + (k % 4) * 0.35;
+
+          const tiltA = (Math.random() - 0.5) * 0.85;
+          const ct = Math.cos(tiltA), stA = Math.sin(tiltA);
+          const rotY = Math.random() * Math.PI * 2;
+          const cy = Math.cos(rotY), sy = Math.sin(rotY);
+
+          for (let h = 0; h < H; h++) {
+            sh.hx[h] = sh.tx; sh.hy[h] = sh.ty; sh.hz[h] = sh.tz;
+            let vx = 0, vy = 0, vz = 0, scH = 1.25;
+            let c = pal[h % pal.length];
+
+            if (kk === 0) {
+              // 0. Cúc Đại Đóa: quả cầu khổng lồ nhiều lớp tia dài cực sáng
+              const phi = Math.acos(1 - 2 * ((h + 0.5) / H));
+              const th = Math.PI * (1 + Math.sqrt(5)) * h;
+              const spd = (h < H * 0.25 ? 6.8 : 11.4 + (h % 5) * 0.75);
+              vx = Math.sin(phi) * Math.cos(th) * spd;
+              vy = Math.cos(phi) * spd + 1.2;
+              vz = Math.sin(phi) * Math.sin(th) * spd;
+              scH = h < H * 0.25 ? 1.45 : 1.28;
+            } else if (kk === 1) {
+              // 1. Liễu Vàng Rủ Kamuro: vòm liễu rủ khổng lồ óng ánh vàng kim kéo dài
+              const phi = Math.acos(1 - 2 * ((h + 0.5) / H));
+              const th = Math.PI * (1 + Math.sqrt(5)) * h;
+              const spd = 9.2 + (h % 7) * 0.55;
+              vx = Math.sin(phi) * Math.cos(th) * spd;
+              vy = Math.cos(phi) * spd + 2.4;
+              vz = Math.sin(phi) * Math.sin(th) * spd;
+              scH = 1.22;
+            } else if (kk === 2) {
+              // 2. Hoa Mai / Hoa Đào 5 Cánh + nhụy vàng rực nghiêng về phía người xem
+              if (h < 22) {
+                const a = (h / 22) * Math.PI * 2;
+                const sp = 3.2 + (h % 3) * 0.7;
+                vx = Math.cos(a) * sp; vy = Math.sin(a) * sp; vz = (Math.random() - 0.5) * 1.4;
+                c = [1.0, 0.94, 0.34]; scH = 1.45;
+              } else {
+                const u = (h - 22) / (H - 22);
+                const a = u * Math.PI * 2;
+                const pet = 0.56 + 0.54 * Math.cos(a * 5 - Math.PI * 0.5);
+                const sp = 12.2 * pet;
+                const lx = Math.cos(a) * sp, ly = Math.sin(a) * sp, lz = (Math.random() - 0.5) * 0.9;
+                vx = lx; vy = ly * ct - lz * stA + 0.9; vz = ly * stA + lz * ct;
+                scH = 1.38;
+              }
+            } else if (kk === 3) {
+              // 3. Nhị Tầng Đồng Tâm: cầu ngoài cực đại ngọc lam + cầu trong tương phản hồng vàng
+              const outer = h < H * 0.64;
+              const cnt = outer ? Math.floor(H * 0.64) : (H - Math.floor(H * 0.64));
+              const idx0 = outer ? h : (h - Math.floor(H * 0.64));
+              const phi = Math.acos(1 - 2 * ((idx0 + 0.5) / cnt));
+              const th = Math.PI * (1 + Math.sqrt(5)) * idx0;
+              const spd = outer ? (12.4 + (idx0 % 4) * 0.55) : (6.0 + (idx0 % 3) * 0.45);
+              vx = Math.sin(phi) * Math.cos(th) * spd;
+              vy = Math.cos(phi) * spd + 1.0;
+              vz = Math.sin(phi) * Math.sin(th) * spd;
+              c = outer ? pal[0] : pal[1];
+              scH = outer ? 1.34 : 1.48;
+            } else if (kk === 4) {
+              // 4. Vòng Sao Thổ: vành đai nghiêng sắc nét 56 tia + nhân cầu 40 tia tương phản
+              if (h < 56) {
+                const a = (h / 56) * Math.PI * 2;
+                const rx0 = Math.cos(a) * 12.8, rz0 = Math.sin(a) * 12.8, ry0 = (Math.random() - 0.5) * 0.5;
+                vx = rx0; vy = ry0 * ct - rz0 * stA + 1.0; vz = ry0 * stA + rz0 * ct;
+                c = pal[0]; scH = 1.38;
+              } else {
+                const idx0 = h - 56, cnt = H - 56;
+                const phi = Math.acos(1 - 2 * ((idx0 + 0.5) / cnt));
+                const th = Math.PI * (1 + Math.sqrt(5)) * idx0;
+                const spd = 5.4 + (idx0 % 3) * 0.4;
+                vx = Math.sin(phi) * Math.cos(th) * spd;
+                vy = Math.cos(phi) * spd + 1.0;
+                vz = Math.sin(phi) * Math.sin(th) * spd;
+                c = pal[1]; scH = 1.44;
+              }
+            } else if (kk === 5) {
+              // 5. Cọ Vàng Nổ Chùm: 12 nhánh cọ rực lửa vươn mạnh rồi nổ chùm lấp lánh giữa chừng!
+              const frond = h % 12, tier = Math.floor(h / 12);
+              const phi = 0.25 + (frond % 4) * 0.48;
+              const th = (frond / 12) * Math.PI * 2 + (frond % 2) * 0.22;
+              const spd = 6.2 + tier * 1.15;
+              vx = Math.sin(phi) * Math.cos(th) * spd;
+              vy = Math.cos(phi) * spd + 2.2;
+              vz = Math.sin(phi) * Math.sin(th) * spd;
+              scH = 1.55 - tier * 0.06;
+            } else if (kk === 6) {
+              // 6. Xoắn Ốc Ngân Hà: 2 dải thiên hà xoắn kép tím - lam - trắng tỏa rộng 3D
+              const arm = h % 2, u = Math.floor(h / 2) / (H / 2);
+              const a = u * Math.PI * 4.5 + arm * Math.PI;
+              const sp = 2.8 + u * 10.6;
+              const lx = Math.cos(a) * sp, ly = Math.sin(a) * sp, lz = (u - 0.5) * 4.5;
+              vx = lx * cy - lz * sy; vy = ly * ct + 1.1; vz = lx * sy + lz * cy;
+              scH = 1.15 + u * 0.45;
+            } else {
+              // 7. Trái Tim Ngũ Sắc Khai Xuân: dáng trái tim đỏ rực + hào quang sao ngũ sắc
+              if (h < 60) {
+                const t0 = (h / 60) * Math.PI * 2;
+                const hx = 16 * Math.pow(Math.sin(t0), 3);
+                const hy = 13 * Math.cos(t0) - 5 * Math.cos(2 * t0) - 2 * Math.cos(3 * t0) - Math.cos(4 * t0);
+                vx = hx * 0.72; vy = hy * 0.72 + 1.2; vz = (Math.random() - 0.5) * 1.0;
+                c = h % 2 === 0 ? [1.0, 0.22, 0.42] : [1.0, 0.72, 0.84];
+                scH = 1.48;
+              } else {
+                const idx0 = h - 60, cnt = H - 60;
+                const phi = Math.acos(1 - 2 * ((idx0 + 0.5) / cnt));
+                const th = Math.PI * (1 + Math.sqrt(5)) * idx0;
+                const spd = 12.6 + (idx0 % 4) * 0.6;
+                vx = Math.sin(phi) * Math.cos(th) * spd;
+                vy = Math.cos(phi) * spd + 1.0;
+                vz = Math.sin(phi) * Math.sin(th) * spd;
+                c = pal[idx0 % pal.length];
+                scH = 1.24;
+              }
             }
-            sh.vx[k] = Math.sin(phi) * Math.cos(th) * spd;
-            sh.vy[k] = Math.cos(phi) * spd + 0.8;
-            sh.vz[k] = Math.sin(phi) * Math.sin(th) * spd;
-            alp.setX(sh.base + k, 1.0);
+            sh.vx[h] = vx; sh.vy[h] = vy; sh.vz[h] = vz;
+            sh.hsz[h] = scH;
+            sh.cr[h] = c[0]; sh.cg[h] = c[1]; sh.cb[h] = c[2];
+            for (let tr = 0; tr < TR; tr++) {
+              const idx = sh.base + h * TR + tr;
+              pos.setXYZ(idx, sh.tx, sh.ty, sh.tz);
+              col.setXYZ(idx, c[0], c[1], c[2]);
+              alp.setX(idx, tr === 0 ? 1.0 : 0.0);
+              sz.setX(idx, scH * (1 - tr * 0.22));
+            }
           }
         }
       } else {
         sh.t += s;
         const p = Math.min(1, sh.t / sh.dur);
-        const drag = Math.pow(0.955, s * 60);
-        const fade = p < 0.55 ? 1 : Math.max(0, (1 - p) / 0.45);
-        sh.flash.visible = p < 0.32;
-        if (sh.flash.visible) {
-          const fk = 1 - p / 0.32;
-          sh.flMat.opacity = fk * 0.92 * nf;
-          sh.flash.scale.setScalar(6.5 + (1 - fk) * 6.5);
+        const drag = Math.pow(sh.drag, s * 60);
+        const fade = p < 0.52 ? 1 : Math.max(0, (1 - p) / 0.48);
+
+        // Nổ phụ lách tách ở giữa chừng cho pháo Cọ Vàng (kieu === 5)
+        if (sh.kieu === 5 && !sh.crk && p > 0.46) {
+          sh.crk = 1;
+          for (let h = 0; h < H; h++) {
+            const a1 = h * 2.39996, a2 = (h % 7) * 0.9;
+            sh.vx[h] += Math.cos(a1) * Math.sin(a2) * 5.2;
+            sh.vy[h] += Math.cos(a2) * 4.6 + 0.8;
+            sh.vz[h] += Math.sin(a1) * Math.sin(a2) * 5.2;
+            sh.cr[h] = 1.0; sh.cg[h] = 0.95; sh.cb[h] = 0.65;
+          }
         }
-        for (let k = 0; k < P.per; k++) {
-          const idx = sh.base + k;
-          sh.vx[k] *= drag;
-          sh.vy[k] = sh.vy[k] * drag - 3.6 * s;
-          sh.vz[k] *= drag;
-          pos.setXYZ(idx, pos.getX(idx) + sh.vx[k] * s, pos.getY(idx) + sh.vy[k] * s, pos.getZ(idx) + sh.vz[k] * s);
-          const tw = p > 0.45 ? (0.55 + 0.45 * Math.sin(this.t * 24 + k * 2.1)) : 1;
-          alp.setX(idx, fade * tw);
+
+        sh.flash.visible = p < 0.36;
+        if (sh.flash.visible) {
+          const fk = 1 - p / 0.36;
+          sh.flMat.opacity = fk * 0.68 * nf;
+          sh.flash.scale.setScalar(9.5 + (1 - fk) * 10.5);
+          if (lightIdx < P.lights.length) {
+            const l = P.lights[lightIdx++];
+            l.position.set(sh.tx, sh.ty, sh.tz);
+            l.color.copy(sh.flMat.color);
+            l.intensity = fk * 14.0 * nf;
+          }
+        }
+
+        const dtTrail = sh.kieu === 1 ? 0.068 : 0.044;
+        for (let h = 0; h < H; h++) {
+          sh.vx[h] *= drag;
+          sh.vy[h] = sh.vy[h] * drag - sh.grav * s;
+          sh.vz[h] *= drag;
+          sh.hx[h] += sh.vx[h] * s;
+          sh.hy[h] += sh.vy[h] * s;
+          sh.hz[h] += sh.vz[h] * s;
+          const tw = (sh.kieu === 5 && p > 0.45)
+            ? (0.25 + 0.75 * Math.pow(0.5 + 0.5 * Math.sin(this.t * 42 + h * 3.7), 2))
+            : (p > 0.38 ? (0.52 + 0.48 * Math.sin(this.t * 26 + h * 2.3)) : 1.0);
+          const cr = sh.cr[h], cg = sh.cg[h], cb = sh.cb[h];
+          for (let tr = 0; tr < TR; tr++) {
+            const idx = sh.base + h * TR + tr;
+            const lag = tr * dtTrail;
+            pos.setXYZ(idx, sh.hx[h] - sh.vx[h] * lag, sh.hy[h] - sh.vy[h] * lag + 0.5 * sh.grav * lag * lag, sh.hz[h] - sh.vz[h] * lag);
+            const tK = 1 - tr / TR;
+            col.setXYZ(idx, cr, cg * (0.85 + 0.15 * tK), cb * (0.7 + 0.3 * tK));
+            alp.setX(idx, fade * tw * tK * (tr === 0 ? 1.0 : 0.78));
+            sz.setX(idx, sh.hsz[h] * (1 - tr * 0.22));
+          }
         }
         if (p >= 1) {
           sh.st = 'wait';
-          sh.wait = 1.1 + Math.random() * 1.6;
+          sh.wait = 0.42 + Math.random() * 0.85;
           sh.flash.visible = false;
         }
       }
@@ -3795,6 +3961,7 @@ class Bando3D {
     pos.needsUpdate = true;
     col.needsUpdate = true;
     alp.needsUpdate = true;
+    sz.needsUpdate = true;
   }
 
   _dungThoiTiet() {
@@ -3878,12 +4045,12 @@ class Bando3D {
     const cols = [0xe8643c, 0x3eb0d4, 0x5cb848, 0xf2c238, 0x9b6ed8, 0xd98448];
     const mBody = this._matClay(cols[idx % cols.length], 0.78);
     const mEye = this._matClay(0x281c22, 0.3);
-    const body = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.42, 12, 10)), mBody);
+    const body = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.24, 12, 10)), mBody);
     body.scale.set(1.0, 0.92, 1.05);
-    body.position.y = 0.38;
+    body.position.y = 0.22;
     body.castShadow = true; body.receiveShadow = true;
-    const e1 = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.075, 8, 6)), mEye); e1.position.set(-0.15, 0.48, 0.36);
-    const e2 = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.075, 8, 6)), mEye); e2.position.set(0.15, 0.48, 0.36);
+    const e1 = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.044, 8, 6)), mEye); e1.position.set(-0.085, 0.28, 0.20);
+    const e2 = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.044, 8, 6)), mEye); e2.position.set(0.085, 0.28, 0.20);
     g.add(body, e1, e2);
     return g;
   }
@@ -3898,7 +4065,7 @@ class Bando3D {
       con.yaw = p.yaw;
       con.apTu();
       p.con = con;
-      p.holder.scale.setScalar(1.16);
+      p.holder.scale.setScalar(0.54);
       return true;
     } catch (e) {
       console.warn('thu3d map', k, e);
@@ -4056,18 +4223,18 @@ class Bando3D {
       const grp = new THREE.Group();
       grp.position.set(wx, wy, wz);
 
-      // Thú thủy có vòng gợn sóng nước dưới thân; thú đất & thú bay có bóng tiếp đất mềm
+      // Thú thủy có vòng gợn sóng nước dưới thân; thú đất & thú bay có bóng tiếp đất mềm tỉ lệ gọn gàng theo đảo lớn
       let bong = null, vongNuoc = null;
       if (kieu === 'nuoc') {
         const vMat = this._m(new THREE.MeshBasicMaterial({ color: 0xe6ffff, transparent: true, opacity: 0.58, side: THREE.DoubleSide, depthWrite: false }));
-        vongNuoc = new THREE.Mesh(this._g(new THREE.RingGeometry(0.45, 0.64, 24)), vMat);
+        vongNuoc = new THREE.Mesh(this._g(new THREE.RingGeometry(0.24, 0.36, 24)), vMat);
         vongNuoc.rotation.x = -Math.PI / 2;
         vongNuoc.position.y = 0.03;
         grp.add(vongNuoc);
       } else {
         bong = new THREE.Mesh(
-          this._g(new THREE.PlaneGeometry(1.38, 1.38)),
-          this._m(new THREE.MeshBasicMaterial({ map: this.bongTex, transparent: true, opacity: kieu === 'bay' ? 0.58 : 0.88, depthWrite: false }))
+          this._g(new THREE.PlaneGeometry(0.72, 0.72)),
+          this._m(new THREE.MeshBasicMaterial({ map: this.bongTex, transparent: true, opacity: kieu === 'bay' ? 0.54 : 0.86, depthWrite: false }))
         );
         bong.rotation.x = -Math.PI / 2;
         bong.position.y = 0.05;
@@ -4075,7 +4242,7 @@ class Bando3D {
       }
 
       const holder = new THREE.Group();
-      holder.position.y = kieu === 'bay' ? 1.65 : 0;
+      holder.position.y = kieu === 'bay' ? 1.15 : 0;
       grp.add(holder);
       this.s.add(grp);
 
@@ -4197,7 +4364,7 @@ class Bando3D {
     const pitch = 0.78;
     const txW = daoWX(this.c.tx), tzW = daoWZ(this.c.tz);
     const tyW = Math.max(0.3, daoWY(this.c.tx, this.c.tz)) * 0.82 + 0.45;
-    const camD = this.c.dist * 1.92;
+    const camD = this.c.dist * 1.58;
     this.cam.position.set(
       txW,
       tyW + Math.sin(pitch) * camD,
@@ -4626,7 +4793,7 @@ class Bando3D {
       let hop = 0, nghieng = 0, pitchT = 0;
 
       if (d > 0.08) {
-        const sp = (p.kieu === 'bay' ? 1.05 : p.kieu === 'nuoc' ? 0.52 : 0.62) * s;
+        const sp = (p.kieu === 'bay' ? 0.85 : p.kieu === 'nuoc' ? 0.42 : 0.48) * s;
         const k = Math.min(1, sp / d);
         const nx = p.x + dx * k, nz = p.z + dz * k;
         if (this._viTriThuTot(nx, nz, p.id, false, p.kieu)) {
@@ -4635,18 +4802,18 @@ class Bando3D {
           const tgtYaw = Math.atan2(dx, dz) * (180 / Math.PI);
           const diff = ((tgtYaw - p.yaw + 540) % 360) - 180;
           p.yaw += diff * Math.min(1, s * 6.5);
-          p.buoc += s * (p.kieu === 'bay' ? 4.5 : p.kieu === 'nuoc' ? 5.2 : 8.5);
+          p.buoc += s * (p.kieu === 'bay' ? 4.5 : p.kieu === 'nuoc' ? 5.2 : 9.2);
 
           if (p.kieu === 'bay') {
             nghieng = Math.max(-18, Math.min(18, -diff * 0.35)); // nghiêng cánh khi lượn vòng
           } else if (p.kieu === 'nuoc') {
-            hop = Math.sin(p.buoc) * 0.06; // bồng bềnh trên sóng nước
+            hop = Math.sin(p.buoc) * 0.04; // bồng bềnh trên sóng nước
             nghieng = Math.sin(p.buoc * 0.8) * 5.0;
           } else {
             const onStairs = this._ganBacThang(daoWX(nx), daoWZ(nz));
             const newY = Math.max(0.24, daoWY(nx, nz));
             const dh = newY - prevY;
-            hop = Math.abs(Math.sin(p.buoc)) * (onStairs ? 0.24 : 0.14);
+            hop = Math.abs(Math.sin(p.buoc)) * (onStairs ? 0.16 : 0.09);
             nghieng = Math.sin(p.buoc) * (onStairs ? 6.5 : 4.2);
             pitchT = Math.max(-18, Math.min(18, -dh * 110));
           }
@@ -4669,17 +4836,17 @@ class Bando3D {
           p.cho = p.kieu === 'bay' ? (0.5 + Math.random() * 1.1) : (1.5 + Math.random() * 2.2);
         }
       }
-      const nhayH = p.nhay > 0 ? Math.sin(p.nhay * Math.PI) * (p.kieu === 'nuoc' ? 1.15 : 0.98) : 0;
+      const nhayH = p.nhay > 0 ? Math.sin(p.nhay * Math.PI) * (p.kieu === 'nuoc' ? 0.72 : 0.62) : 0;
       p.wx = daoWX(p.x); p.wz = daoWZ(p.z);
       p.wy = p.kieu === 'nuoc' ? this._caoMatNuoc(p.x, p.z) : Math.max(0.24, daoWY(p.x, p.z));
       p.grp.position.set(p.wx, p.wy, p.wz);
 
       if (p.kieu === 'bay') {
-        const hoverH = 1.68 + Math.sin(this.t * 2.4 + p.buoc * 0.4) * 0.34;
+        const hoverH = 1.15 + Math.sin(this.t * 2.4 + p.buoc * 0.4) * 0.24;
         p.holder.position.y = hoverH + nhayH;
         if (p.bong) p.bong.scale.setScalar(0.85 - Math.sin(this.t * 2.4 + p.buoc * 0.4) * 0.12);
       } else if (p.kieu === 'nuoc') {
-        p.holder.position.y = -0.06 + hop + nhayH;
+        p.holder.position.y = -0.04 + hop + nhayH;
         if (p.vongNuoc) {
           const rp = (this.t * 0.65 + p.buoc * 0.15) % 1;
           p.vongNuoc.scale.setScalar(0.75 + rp * 0.95);
@@ -4718,7 +4885,7 @@ class Bando3D {
     const ai = this.moc.map(m => Object.assign({ i: m.i, boss: m.boss }, this.chieu(m.wx, m.wy + 2.35, m.wz, vw, vh)));
     const da = Object.assign({ id: 'da' }, this.chieu(this.daPos.wx, this.daPos.wy + 3.5, this.daPos.wz, vw, vh));
     const bat = Object.assign({ id: 'bat' }, this.chieu(this.batPos.wx, this.batPos.wy + 1.45, this.batPos.wz, vw, vh));
-    const thu = this.thuDi.map(p => Object.assign({ id: p.id, evo: p.evo, que: p.que }, this.chieu(p.wx, p.wy + (p.kieu === 'bay' ? 2.4 : 1.15), p.wz, vw, vh)));
+    const thu = this.thuDi.map(p => Object.assign({ id: p.id, evo: p.evo, que: p.que }, this.chieu(p.wx, p.wy + (p.kieu === 'bay' ? 1.55 : 0.58), p.wz, vw, vh)));
     return { ai, da, bat, thu };
   }
 

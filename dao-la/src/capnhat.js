@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-33-dao-rong-phao-hoa-ruc-ro',
+    ngay: '31/12/2026',
+    ten: 'v2.5.33 — Đảo Rộng Công Trình Lớn, Đêm Hội Pháo Hoa',
+    ic: 'sao',
+    muc: [
+      'Tăng mạnh tỉ lệ toàn đảo và mọi công trình kiến trúc (chùa nhiều tầng, đình phụ, cổng núi, nhà dân, Cây Đa, thuyền buồm) so với sinh vật đi lại trên đảo, cho cảm giác thế giới rộng lớn, hoành tráng và chân thực hơn hẳn.',
+      'Lược bỏ nút Hội Xuân 2027 ở sảnh và bản đồ để giao diện gọn gàng, tập trung trọn vẹn vào hòn đảo.',
+      'Nâng cấp lớn pháo hoa ban đêm với 8 kiểu dáng riêng biệt (Cúc Đại Đóa, Liễu Vàng Rủ, Hoa Đào 5 Cánh, Nhị Tầng Đồng Tâm, Vòng Sao Thổ, Cọ Vàng Nổ Chùm, Xoắn Ốc Ngân Hà, Trái Tim Xuân), kích thước lớn gấp đôi, có vệt sao đuôi dài rực rỡ và ánh sáng chiếu bừng lên mái đình và mặt biển.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-32-bao-vat-chuan-nhip',
     ngay: '31/12/2026',
     ten: 'v2.5.32 — Bảo Vật Chuẩn Nhịp',
