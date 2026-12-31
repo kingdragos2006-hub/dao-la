@@ -4,7 +4,7 @@ class Fight {
   // at: phiếu trận của NOI.tao, hoặc số ải và các kiểu trận khác thì tự lấy phiếu. Chữ, phép tính, thưởng: ở LOI và NOI (noi.js), ở đây chỉ còn vẽ và chạm
   constructor(at) {
     const T = at && at.b instanceof Battle ? at : NOI.tao(at); this.name = 'battle'; this.tran = T; this.at = T.at; this.tr = T.tr; this.i = T.tr.i; this.st = T.st; this.luat = T.luat; this.sc = T.sc; this.noise = T.noise; this.im = 0;
-    this.foes = T.foes; this.ht = T.ht; this.b = T.b; TG.sanTran(T.b.units); this.tuiMo = false; this.qs = -1; this.bn = 0; this.hien = null; this.sel = -1; this.soi = -1; this.auto = !!S.opt.auto; this.dead = false; this.input = null; this.hov = null; this.used = 0; this.t = 0; this.actU = null; this.qv = []; this.tdAnim = null; this.tdPos = null; this.netN = new Map();
+    this.foes = T.foes; this.ht = T.ht; this.b = T.b; this.mySide = T.pvp ? T.pvp.mySide : 0; this.pvpWait = false; this.pvpSec = 0; TG.sanTran(T.b.units); this.tuiMo = false; this.qs = -1; this.bn = 0; this.hien = null; this.sel = -1; this.soi = -1; this.auto = T.pvp ? false : !!S.opt.auto; this.dead = false; this.input = null; this.hov = null; this.used = 0; this.t = 0; this.actU = null; this.qv = []; this.tdAnim = null; this.tdPos = null; this.netN = new Map();
     this.v = new Map(this.b.units.map(u => [u, { dx: u.side ? 260 : -260, dy: 0, sc: 1, rot: 0, flash: 0, hp: u.hp, ghost: u.hp, sh: u.shield, no: u.no, fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null, dk: 0, a: 1, shk: 0 }]));
     this.nk = nkMoi(); this.tin = this.tinH = ''; this.nh = null; this.the = null; this.dauM = 0; this.lan = 0; this.htk = null; BT = this;
   }
@@ -22,9 +22,79 @@ class Fight {
       for (;;) {
         await this.choBang(); if (this.dead) return;
         const u = b.next(); this.bao(); await this.play(b.take()); if (this.dead) return; if (!u) break;
-        const mine = u.side === 0; if (mine) say(`Lượt của ${u.ten}`);
+        const mine = u.side === this.mySide, pvp = this.tran.pvp; if (mine) say(`Lượt của ${u.ten}`);
+        if (pvp) {
+          if (mine) {
+            if (!this.auto) {
+              let k;
+              const han = Date.now() + 30000;
+              do {
+                this.pvpSec = Math.max(0, (han - Date.now()) / 1000);
+                let tm = 0;
+                k = await new Promise(r => {
+                  this.input = r;
+                  const tick = () => {
+                    if (this.dead || this.input !== r) return;
+                    this.pvpSec = Math.max(0, (han - Date.now()) / 1000);
+                    nudge(200);
+                    if (this.pvpSec <= 0) {
+                      this.input = null; this.sel = -1; this.soi = -1; this.qs = -1; this.tuiMo = false;
+                      const m = b.think(0);
+                      try { b.play(m.i, m.v); } catch (e) { return vuong(e); }
+                      pvp.sendAct('play', m.i, m.v ? b.units.indexOf(m.v) : -1);
+                      r('auto');
+                      return;
+                    }
+                    tm = setTimeout(tick, 250);
+                  };
+                  tm = setTimeout(tick, 250);
+                });
+                clearTimeout(tm); this.pvpSec = 0;
+                if (this.dead) return;
+                if (k === 'qua') {
+                  await this.play(b.take()); if (this.dead) return;
+                  if (!b.over && this.auto) { await wait(200); const m = b.think(0); b.play(m.i, m.v); pvp.sendAct('play', m.i, m.v ? b.units.indexOf(m.v) : -1); break; }
+                }
+              } while (k === 'qua' && !b.over);
+            } else {
+              await wait(320); await this.choBang(); if (this.dead) return;
+              const q = b.thinkQua(this.mySide);
+              if (q && b.an(q[0], q[1], this.mySide)) { pvp.sendAct('qua', q[0], q[1] ? b.units.indexOf(q[1]) : -1); await this.play(b.take()); if (this.dead || b.over) continue; await wait(160); }
+              const m = b.think(0); b.play(m.i, m.v); pvp.sendAct('play', m.i, m.v ? b.units.indexOf(m.v) : -1);
+            }
+          } else if (pvp.vsAi) {
+            await wait(360); await this.choBang(); if (this.dead) return;
+            const q = b.thinkQua(u.side);
+            if (q && b.an(q[0], q[1], u.side)) { await this.play(b.take()); if (this.dead || b.over) continue; await wait(180); }
+            const m = b.think(0); b.play(m.i, m.v);
+          } else {
+            this.pvpWait = true;
+            const han = Date.now() + 34000;
+            try {
+              for (;;) {
+                const act = await pvp.waitAct(s => { this.pvpSec = Math.max(0, (han - Date.now()) / 1000); nudge(200); }, () => this.dead);
+                if (this.dead) return;
+                if (!act || act.kind === 'forfeit') {
+                  b.over = this.mySide === 0 ? 1 : 2;
+                  pvp.forfeitWin = 1;
+                  toast('Đối thủ đã rời trận — Bạn thắng!');
+                  break;
+                }
+                const tv = act.ti >= 0 ? b.units[act.ti] : null;
+                if (act.kind === 'qua') {
+                  b.an(act.i, tv, u.side);
+                  await this.play(b.take());
+                  if (this.dead || b.over) break;
+                  continue;
+                }
+                b.play(act.i, tv);
+                break;
+              }
+            } finally { this.pvpWait = false; this.pvpSec = 0; }
+          }
+        }
         // chờ người chơi; dùng quà thì chưa hết lượt, diễn xong lại chờ tiếp
-        if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); await this.choBang(); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
+        else if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); await this.choBang(); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
         else { await wait(mine ? 380 : 320); await this.choBang(); if (this.dead) return; if (mine) { await this.tuAn(); await this.choBang(); if (this.dead) return; if (b.over) continue; } NOI.may(this.tran); }
         this.sel = -1; this.soi = -1; if (this.dead) return; this.bao(); await this.play(b.take()); if (this.dead) return; await wait(150);
       }
@@ -186,7 +256,7 @@ class Fight {
       await tw(250, k => { n.x = x0 + (x - x0) * k; n.y = y0 + (y - y0) * k - Math.sin(k * 3.14) * 46; n.z = 78 - 36 * k; }, 'io');
       ring(x, y, cMain, 78, 9); burst(x, y, 16, { c: [cMain, cSub, '#fff'], v: 190, s: 7 });
     } else if (d) {
-      const phe = d.to === 'E' || d.to === 'e' ? 1 : 0;
+      const s0 = e.side != null ? e.side : 0, phe = d.to === 'E' || d.to === 'e' ? 1 - s0 : s0;
       for (const u of this.b.live(phe)) {
         const [x, y] = this.pos(u);
         ring(x, y, cMain, qua ? 64 : 88, qua ? 8 : 11);
@@ -216,7 +286,7 @@ class Fight {
   }
   async koAnim(v) { const V = this.v.get(v), [x, y] = this.pos(v); await wait(130); if (this.dead) return; burst(x, y, 22, { c: ['#f8ecd2', EL[v.el].c, '#5a4a48'], v: 200, k: 'card', s: 9 }); V.fx = {}; await tw(320, k => { V.dk = .72 * k; V.rot = (v.side ? .14 : -.14) * k; V.sc = 1 - .12 * k; V.dy = 8 * k; }); say(`${v.ten} gục`); }
   // ---- thao tác của người chơi ----
-  get mine() { return this.input && this.b.cur && this.b.cur.side === 0; }
+  get mine() { return this.input && this.b.cur && this.b.cur.side === this.mySide; }
   can1(i) { return LOI.mot(this.b.cur.kn[i], this.b.cur.dang); }
   khac(u, k) { return LOI.khac(this.b, u, k); } // bản 3D (nap.js) hỏi qua đây
   pick(i) {
@@ -224,28 +294,28 @@ class Fight {
     const c = this.b.cur, vi = this.b.vi(c, i); if (vi) { sfx('khong'); this.sel = -1; toast(vi); return; }
     if (this.sel === i) { if (!this.can1(i)) return this.commit(i, null); this.sel = -1; return; } this.sel = i; sfx('chon'); say(LOI.doc(c.kn[i], c, i));
   }
-  commit(i, v) { const r = this.input; if (!r || !this.mine || (i >= 0 && this.b.vi(this.b.cur, i))) return; this.input = null; this.sel = -1; this.soi = -1; this.used++; sfx('dongy', { v: .5 }); try { NOI.danh(this.tran, i, v); } catch (e) { return vuong(e); } r(); }
+  commit(i, v) { const r = this.input; if (!r || !this.mine || (i >= 0 && this.b.vi(this.b.cur, i))) return; this.input = null; this.sel = -1; this.soi = -1; this.used++; sfx('dongy', { v: .5 }); try { NOI.danh(this.tran, i, v); if (this.tran.pvp) this.tran.pvp.sendAct('play', i, v ? this.b.units.indexOf(v) : -1); } catch (e) { return vuong(e); } r(); }
   // ---- quà quê ----
   moTui() { if (!this.b.qua.some(Boolean)) return toast(LOI.tuiRong(this.tran)); this.tuiMo = !this.tuiMo; this.sel = -1; this.soi = -1; this.qs = -1; sfx(this.tuiMo ? 'mo' : 'dong'); }
-  chonQua(i) { const b = this.b, k = b.qua[i]; if (!k) return; const vi = !this.mine ? 'Chờ tới lượt đội mình' : b.viAn(i); if (vi) { sfx('khong'); return toast(vi); } const d = QUA[k]; if (this.qs === i) { if (!LOI.mot(k)) return this.an(i, null); this.qs = -1; return; } this.qs = i; sfx('chon'); say(d.ten + '. ' + moHT(d)); }
-  an(i, v) { const r = this.input; if (!r || !this.mine || this.b.viAn(i)) return; this.input = null; this.qs = -1; this.tuiMo = false; try { if (!NOI.an(this.tran, i, v)) { this.input = r; return; } } catch (e) { return vuong(e); } r('qua'); }
+  chonQua(i) { const b = this.b, k = b.qua[i]; if (!k) return; const vi = !this.mine ? 'Chờ tới lượt đội mình' : b.viAn(i, this.mySide); if (vi) { sfx('khong'); return toast(vi); } const d = QUA[k]; if (this.qs === i) { if (!LOI.mot(k)) return this.an(i, null); this.qs = -1; return; } this.qs = i; sfx('chon'); say(d.ten + '. ' + moHT(d)); }
+  an(i, v) { const r = this.input; if (!r || !this.mine || this.b.viAn(i, this.mySide)) return; this.input = null; this.qs = -1; this.tuiMo = false; try { if (!NOI.an(this.tran, i, v)) { this.input = r; return; } if (this.tran.pvp) this.tran.pvp.sendAct('qua', i, v ? this.b.units.indexOf(v) : -1); } catch (e) { return vuong(e); } r('qua'); }
   // tự đánh có dùng quà không: bật tắt ở Hành trang
   async tuAn() { if (!NOI.tuAn(this.tran)) return; await this.play(this.b.take()); if (!this.dead) await wait(200); }
   tapUnit(u) {
-    if (this.mine && this.qs >= 0) { const l = this.b.anAi(this.qs), k = this.b.qua[this.qs], p = LOI.phi(k, u); if (l.includes(u)) return p ? (sfx('khong'), toast(p)) : this.an(this.qs, LOI.mot(k) ? u : null); this.qs = -1; return; }
+    if (this.mine && this.qs >= 0) { const l = this.b.anAi(this.qs, this.mySide), k = this.b.qua[this.qs], p = LOI.phi(k, u); if (l.includes(u)) return p ? (sfx('khong'), toast(p)) : this.an(this.qs, LOI.mot(k) ? u : null); this.qs = -1; return; }
     if (this.mine && this.sel >= 0) { const c = this.b.cur, k = c.kn[this.sel], t = this.b.targets(c, k); if (this.b.vi(c, this.sel)) { this.sel = -1; return; } if (t.includes(u)) return this.commit(this.sel, this.can1(this.sel) ? u : null); const p = LOI.chan(k, u, c.dang); if (p) { sfx('khong'); return toast(p); } this.sel = -1; return; }
     if (u.hp > 0) openUnit(this, u);
   }
-  toggleAuto() { this.auto = !this.auto; this.tuiMo = false; this.qs = -1; NOI.tuDanh(this.auto); if (this.auto && this.input) { const r = this.input; this.input = null; this.sel = -1; try { NOI.may(this.tran); } catch (e) { return vuong(e); } r(); } }
+  toggleAuto() { this.auto = !this.auto; this.tuiMo = false; this.qs = -1; if (!this.tran.pvp) NOI.tuDanh(this.auto); if (this.auto && this.input) { const r = this.input; this.input = null; this.sel = -1; try { const m = NOI.may(this.tran); if (this.tran.pvp && m) this.tran.pvp.sendAct('play', m.i, m.v ? this.b.units.indexOf(m.v) : -1); } catch (e) { return vuong(e); } r(); } }
   // ---- vẽ ----
   draw(dt) {
     this.t += dt; const g = this.geo(), b = this.b;
     // canh chừng: không chờ ai, không có gì chạy mà trận chưa xong thì là đứng
-    if (this.dead || this.input || anims.length || modals.length || trans) this.im = 0; else if ((this.im += dt) > 6000) { this.im = -1e9; vuong(new Error('dung tran')); }
+    if (this.dead || this.input || this.pvpWait || anims.length || modals.length || trans) this.im = 0; else if ((this.im += dt) > 6000) { this.im = -1e9; vuong(new Error('dung tran')); }
     const cur = this.actU; drawScene(G, this.sc, 0, 0, W, H); G.fillStyle = grad(G, g.ty - 50, H, ['rgba(12,47,58,0)', 'rgba(12,47,58,.86)']); G.fillRect(0, g.ty - 50, W, H);
     if (this.toi > .02) { G.fillStyle = `rgba(10,14,22,${this.toi})`; G.fillRect(0, 0, W, H); }
     G.save(); if (shk > .2) { G.translate((Math.random() - .5) * shk, (Math.random() - .5) * shk); shk *= Math.pow(.86, dt / 16); } else shk = 0;
-    const mine = this.mine, sel = this.sel >= 0 && mine ? b.cur.kn[this.sel] : null, duoc = sel && !b.vi(b.cur, this.sel), qk = mine && this.qs >= 0 ? b.qua[this.qs] : null, tg = duoc ? b.targets(cur, sel) : qk ? b.anAi(this.qs) : null;
+    const mine = this.mine, sel = this.sel >= 0 && mine ? b.cur.kn[this.sel] : null, duoc = sel && !b.vi(b.cur, this.sel), qk = mine && this.qs >= 0 ? b.qua[this.qs] : null, tg = duoc ? b.targets(cur, sel) : qk ? b.anAi(this.qs, this.mySide) : null;
     const order = b.units.slice().sort((p, q) => Math.abs(this.v.get(p).dx) - Math.abs(this.v.get(q).dx) || (p === cur) - (q === cur));
     for (const u of order) {
       const v = this.v.get(u), [x0, y0] = g.pos(u.side, u.cho), isT = tg && tg.includes(u), isC = cur === u && u.hp > 0 && !b.over; let x = x0 + v.dx, y = y0 + v.dy; if (v.shk) x += Math.sin(this.t * .09) * 8 * v.shk;
@@ -306,7 +376,18 @@ class Fight {
     const b = this.b, n = b.luotSo; G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('bq', 8, 4, 30, 'banhrang', () => settings(this));
     const coL = this.luat && this.luat.tot, w1 = coL ? 94 : 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); const hd = this.tran.tongDot === 2, vw = bh(LOIH.dong(this.tran), 48, 29.5, chuMin(12.5), n >= HOT ? '#ffb36b' : '#dcebec', { f: 'b', max: hd ? w1 - 24 : w1 }); if (coL) { zone('lt0', 44, 0, 98, 40, () => luatSheet(this)); veLuatHai('lt', 144, 7, this.luat, () => luatSheet(this), { z: 26 }); } else if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this)); if (hd) { const dx = 48 + Math.min(vw, w1 - 24) + 9, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng cả hai đợt mới qua ải'; for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(dx + k * 11, 29.5, 3.5, 0, 7); G.fillStyle = k + 1 === this.tran.dot ? GOLD : 'rgba(255,255,255,.32)'; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } zone('dot', dx - 8, 16, 28, 24, () => toast(td + ': ' + cd), { ten: td, cau: cd }); }
     nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: tocNay()[2], ten: tocNay()[1], on: S.opt.spd !== 1, fn: () => NOI.tocDo() }], W - 8, 4, 32, W - 206);
+    if (this.tran.pvp) this.veThanhPvp();
     if (this.ban && this.ban.bo) zone('ban', 0, 0, W, H, () => this.ban && this.ban.bo && this.ban.bo(), { snd: 0 });
+  }
+  veThanhPvp() {
+    const p = this.tran.pvp; if (!p) return;
+    const sec = Math.ceil(this.pvpSec || 0);
+    const txt = this.pvpWait ? `Đợi ${p.oppName} (${sec}s)` : this.mine ? `Lượt bạn (${sec}s)` : `${p.myName} vs ${p.oppName}`;
+    const bg = this.pvpWait ? 'rgba(90,34,42,.92)' : this.mine ? 'rgba(26,88,68,.94)' : 'rgba(22,42,56,.88)';
+    const bd = this.mine ? GOLD : this.pvpWait ? '#ff9a7a' : '#8fd4ea';
+    const w = clamp(tw_(txt, 13.5) + 28, 136, Math.max(150, W - 360));
+    rr(W / 2 - w / 2, 5, w, 28, 14, bg, bd, 2.2);
+    tx(txt, W / 2, 19, 13.5, this.mine ? '#ffe9a3' : '#fff', { al: 'center', max: w - 16 });
   }
   // ---- thanh hành động dọc bên trái: phóng to nhân vật đang đi, có hoạt ảnh rõ khi kéo lượt / đẩy lượt ----
   _luotKey(vis) {
@@ -607,7 +688,7 @@ class Fight {
   drawSkills(g, mine, sel) {
     const b = this.b, u = this.actU, K = this.khungKy(), tx0 = u && !b.over ? 10 + K.aw + 10 : 10, maxTin = Math.max(80, K.x0 - 18 - tx0);
     veTin(LOIH.nhac(b, { mine, i: this.sel, tin: this.tinH, moi: this.used < 1 && !S.tut.kn, auto: this.auto }), this, H - 34, 0, tx0, maxTin);
-    if (!u || b.over) return; const own = u.side === 0;
+    if (!u || b.over) return; const own = u.side === this.mySide;
     this.veConDi(K, u, own);
     rr(K.x0 - 8, K.y - 6, K.dockW + 16, K.z + 12, 16, 'rgba(10,26,34,.58)', 'rgba(248,236,210,.24)', 1.5);
     zone('kbar', K.x0 - 12, K.y - 10, K.dockW + 24, K.z + 24, null, { snd: 0 });

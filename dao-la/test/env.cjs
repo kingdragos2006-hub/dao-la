@@ -2,7 +2,7 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');const {createCanvas,Path2D,GlobalFonts}=require('@napi-rs/canvas');
 const S0=process.env.SRC?path.resolve(process.env.SRC)+'/':path.join(__dirname,'../src/'),F=path.join(__dirname,'../fonts/');
 GlobalFonts.registerFromPath(F+'DelaGothicOne-Regular.sub.ttf','Dela');GlobalFonts.registerFromPath(F+'BeVietnamPro-SemiBold.sub.ttf','Be Vi');GlobalFonts.registerFromPath(F+'BeVietnamPro-ExtraBold.sub.ttf','Be Vi');
-const FILES=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','icons6','art4','scenes','ui','tet','bt','save','cards','nk','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','nhac_dg','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','capnhat','game'];
+const FILES=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','engine','progress','art','art2','art3','icons','icons2','icons3','icons4','icons5','icons6','art4','scenes','ui','tet','bt','save','cards','nk','noi','battle','nap','mo3d','am','tiengthu','tieng','nhac','nhac_dg','bat','fab','menu','map','thu','trang','do','kq','duyen','hanh','pvp','capnhat','game'];
 // nhe: bút vẽ giả, chỉ giữ phép biến đổi và đo chữ (đo bằng bút thật, nhớ lại). Nhanh hơn cả chục lần, dùng cho các phép thử chỉ đọc chữ và bấm nút; không chụp ảnh được.
 // Chữ vẽ vào ảnh đệm được nhớ theo ảnh, lúc dán ảnh lên màn thì e.docAnh báo lại, nên nhãn vẽ sẵn trên thẻ cũng đọc được
 const THAT=createCanvas(4,4).getContext('2d'),DO=new Map();
@@ -27,7 +27,7 @@ function env({w=780,h=360,dpr=2,save=null,claude=null,seed=null,diu=0,nhe=0}={})
   const document={hidden:false,getElementById:id=>id==='game'?main:id==='live'?live:null,createElement:()=>mk(),addEventListener(){},fonts:{load:()=>Promise.resolve([])}};
   const win={};const g={window:win,document,innerWidth:w,innerHeight:h,console:{...console,error:(...a)=>{errs.push(a.map(x=>x&&x.stack||x).join(' '))}},Path2D,Math:Object.create(Math),JSON,Date:Object.assign(function(...a){return new Date(...a)},{now:()=>1.8e12+T}),performance:{now:()=>T},
     localStorage:{getItem:k=>k in store?store[k]:null,setItem:(k,v)=>{store[k]=String(v)},removeItem:k=>{delete store[k]}},requestAnimationFrame:f=>{raf=f;return 1},addEventListener:(k,f)=>{L['win:'+k]=f},
-    setTimeout:(f,ms=0)=>{timers.set(tid,{at:T+ms,f});return tid++},clearTimeout:i=>timers.delete(i),setInterval:(f,ms)=>{const i=tid++,q=()=>timers.set(i,{at:T+ms,f:()=>{q();f()}});q();return i},clearInterval:i=>timers.delete(i),matchMedia:q=>({matches:!!diu&&/reduced-motion/.test(q)}),Promise,Map,Set,Object,Array,Number,String,parseInt,isFinite,WeakMap};
+    setTimeout:(f,ms=0)=>{timers.set(tid,{at:T+ms,f});return tid++},clearTimeout:i=>timers.delete(i),setInterval:(f,ms)=>{const i=tid++,q=()=>timers.set(i,{at:T+ms,f:()=>{q();f()}});q();return i},clearInterval:i=>timers.delete(i),matchMedia:q=>({matches:!!diu&&/reduced-motion/.test(q)}),Promise,Map,Set,Object,Array,Uint8Array,Number,String,parseInt,isFinite,WeakMap};
   for(const k of Object.getOwnPropertyNames(Math))try{g.Math[k]=Math[k]}catch(e){}
   if(seed!=null){let s=seed;g.Math.random=()=>{s=(s*1664525+1013904223)>>>0;return s/4294967296}}
   Object.assign(win,{devicePixelRatio:dpr,claude});win.requestAnimationFrame=g.requestAnimationFrame;

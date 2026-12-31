@@ -136,6 +136,16 @@ Object.assign(ICON, {
     a.e(32, 22, 11, 11, '#b854ff', { lw: 4.5 });
     a.e(74, 76, 11, 11, '#a6f536', { lw: 4.5 });
   },
+  // Đấu trường Online: song kiếm giao nhau trên nền khiên vàng đỏ
+  pvp_dau: a => {
+    a.p('M14 14L30 10L78 58L66 70L18 22Z', '#eaf2f8', { lw: 5.5, sh: [['M20 20L72 64L66 70L18 22Z', '#9cb2c4']] });
+    a.p('M86 14L70 10L22 58L34 70L82 22Z', '#eaf2f8', { lw: 5.5, sh: [['M80 20L28 64L34 70L82 22Z', '#9cb2c4']] });
+    a.p('M60 76L76 60L84 68L68 84Z', '#f0b42e', { lw: 4.5 });
+    a.p('M40 76L24 60L16 68L32 84Z', '#f0b42e', { lw: 4.5 });
+    a.l('M74 74L88 88M26 74L12 88', 11);
+    a.l('M74 74L88 88M26 74L12 88', 5.5, '#c8362c');
+    a.e(50, 44, 12, 12, '#e2452b', { lw: 4.5, sh: [[a.E(50, 44, 5, 5), '#ffe47a']] });
+  },
 });
 Object.assign(FXI, {
   bong: 'fx_bong', uot: 'fx_uot', te: 'fx_te', ngu: 'fx_ngu', cham: 'fx_cham',

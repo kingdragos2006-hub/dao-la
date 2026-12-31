@@ -398,6 +398,11 @@ class MapScr {
       zone('dzm', X - 4, H - 48, 41, 41, () => Dao3D.phong(1.18), { ten: 'Thu nhỏ đảo' }); X += 40;
       nutHinh('dcur', X, H - 44, 33, 'danh', () => { this.sel = cur; this.a = STAGES[cur].a; Dao3D.toiAi(cur); }, { c: '#c98412', ten: 'Tới ải nên đánh tiếp' }); X += 42;
     }
+    if (typeof PvpScr === 'function' && L - X >= 112) {
+      const pw = Math.min(138, L - X - 6);
+      btn('pvp', X, H - 44, pw, 35, pw >= 122 ? 'Đấu Online' : 'Online', () => go(new PvpScr()), { k: 'pvp_dau', c: '#8e2320', size: 13.5, is: 20, chu: 1 });
+      X += pw + 8;
+    }
     if (!moV(this.a)) { const tr = STAGES[(D ? this.a : this.a - 1) * 4 + 3]; bdChu('', X, H - 43, '{khoa}{trum}' + tr.ten + (D ? ' {ngay}' : ''), L - X, null, { cau: 'Hạ trùm ' + tr.ten + (D ? ' ban ngày' : '') + ' thì mở' }); }
     if (!pts) {
       const [z, pt] = bdRai(NODE, x0, L, 47, 93); duong(pt);

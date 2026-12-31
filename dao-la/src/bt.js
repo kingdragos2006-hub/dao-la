@@ -26,7 +26,7 @@ const BTG = {
   thi: ['i_thi', 'Thì được', 'Đạt điều kiện bên trái sẽ nhận phần thưởng bên phải'],
 };
 for (const e of HE_IDS) { BTG['he_' + e] = [e, 'Hệ ' + EL[e].ten, EL[e].vi]; if (!BTG[e]) BTG[e] = BTG['he_' + e]; } for (const f in FX) BTG['f_' + f] = [FXI[f], FX[f].ten, FX[f].mo]; for (const k of VT_IDS) BTG['vt_' + k] = ['vt_' + k, VAI_TRO[k].ten, VAI_TRO[k].mo];
-BTG.xuongcuoi = ['i_xuongcuoi', 'Xuống mới nhất']; BTG.hoso = ['i_hoso', 'Hồ sơ', 'Hai nhánh, chiêu cuối và duyên của nó'];
+BTG.xuongcuoi = ['i_xuongcuoi', 'Xuống mới nhất']; BTG.hoso = ['i_hoso', 'Hồ sơ', 'Hai nhánh, chiêu cuối và duyên của nó']; BTG.pvp_dau = ['pvp_dau', 'Đấu Online', 'Thi đấu trực tuyến 3v3 có Cấm/Chọn, toàn bộ thú & đồ tối đa ngang nhau'];
 const tenBT = k => (BTG[k] || [0, ''])[1], hinhBT = k => BTG[k] ? BTG[k][0] : k[0] === 'k' && k[1] === '_' ? k.slice(2) : k;
 // [hình, tên, câu] của một khoá: ngoài bảng BTG còn {k_<kỹ năng>}, {m0_<thú>_<dáng>} mặt thú phe mình, {m1_...} mặt thú phe địch, quà quê, bảo vật
 function nghiaBT(k) { if (BTG[k]) return BTG[k]; if (k[0] === 'k' && KN[k.slice(2)]) return [k.slice(2), KN[k.slice(2)].ten]; const m = /^m([01])_(\w+)_(\d)$/.exec(k); if (m) return [null, tenThu(m[2], +m[3]), m[1] === '1' ? 'Phe địch' : 'Đội mình']; const h = QUA[k] || BAU[k]; return h ? [k, h.ten, moHT(h) + '.'] : null; }

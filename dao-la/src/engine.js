@@ -154,13 +154,18 @@ class Battle {
   constructor(teams, rnd = Math.random, luat = null, ht = null) {
     ht = this.ht = ht || {}; const mg = ht.mang || null; this.luat = luat;
     const ks = teams.map(t => t.map(u => netK(u.id, u.evo))), rg = ht.rieng || {}, co0 = { them: THEM0(), ds: [] };
-    this.bau = BAU[ht.bau] ? { k: ht.bau, n: mg ? mg.bauN || 0 : 0 } : null; this.qua = (ht.qua || []).slice(); this.an_ = mg ? mg.an_ || 0 : 0; this.luotSo = 0; this.daAn = -1;
+    this.pvp = ht.pvp ? 1 : 0; this.mySide = ht.mySide ? 1 : 0;
+    this.bau2 = [BAU[ht.bau] ? { k: ht.bau, n: mg ? mg.bauN || 0 : 0 } : null, BAU[ht.bau1] ? { k: ht.bau1, n: 0 } : null];
+    this.bau = this.bau2[this.mySide];
+    this.qua2 = [(ht.qua || []).slice(), (ht.qua1 || []).slice()];
+    this.qua = this.qua2[this.mySide];
+    this.an_ = mg ? mg.an_ || 0 : 0; this.luotSo = 0; this.daAn = -1;
     this.tk = Object.assign({ day: 0, koBong: 0, vong: 0, cuoi: 0, te: 0, guc: 0 }, mg && mg.tk, { vong: 0 }); // sổ của bên người chơi, để xét câu đố và ấn
     this.rnd = rnd; this.dang = null; this.vuaDi = [null, null]; this.q = []; this.over = 0; this.ev = []; this.log = []; this.cuaU = null; this.moi = new Set(); this.vuaDanh = [null, null]; this.inBay = 0; this.nuaCuoi = 0; this.inGiatDay = 0; this.inDocDu = 0; this.noPool = [0, 0];
     this.units = [];
     const giua = t => t.length === 1 ? 0 : t.findIndex(u => u.boss), choCua = (t, i) => { const g = giua(t); return g < 0 ? i : i === g ? 1 : i === 1 ? g : i; };
     teams.forEach((t, side) => t.forEach((u, i) => {
-      const bo = side ? Object.assign({}, co0, { them: ht.dich || co0.them }) : rg[u.id] || co0, th = themOf(ks[side], bo.them), fSuu = side ? (ht.dichSuu || null) : (ht.suu || null), s = statsOf(u.id, u.lv, u.evo, u.gears || [], th, fSuu), nt = netK(u.id, u.evo), hp = Math.round(s.hp * (u.hpm || 1));
+      const bo = side ? ((ht.rieng1 && ht.rieng1[u.id]) || Object.assign({}, co0, { them: ht.dich || co0.them })) : rg[u.id] || co0, th = themOf(ks[side], bo.them), fSuu = side ? (ht.dichSuu || null) : (ht.suu || null), s = statsOf(u.id, u.lv, u.evo, u.gears || [], th, fSuu), nt = netK(u.id, u.evo), hp = Math.round(s.hp * (u.hpm || 1));
       const x = { side, i: choCua(t, i), cho: choCua(t, i), id: u.id, lv: u.lv, evo: u.evo ? +u.evo : 0, nt, luot: u.luot || 1, el: SPECIES[u.id].el, el2: SPECIES[u.id].el2 || null, boss: u.boss ? u.hpm : 0, max: hp, hp, atk: Math.round(s.atk * (u.manh || 1)), mag: Math.round(s.mag * (u.manh || 1)), mag0: Math.round(s.mag * (u.manh || 1)), nk: NET_HK[nt] || {}, giam: th.giam, them: th, bo, def: s.def, res: s.res, spd: s.spd, crit: s.crit, set: s.set,
         kn: knOf(u.id, u.evo), cd: [0, 0, 0, 0], no: 0, shield: 0, fx: {}, docLop: 0, soLuot: 0, con: nt === 'phoi' ? 0 : 1, daDay: 0, themLuot: 0, laThem: 0, immune: 0, jit: rnd(), ten: tenThu(u.id, u.evo), dang: 1, dau: {}, bay: null, truoc: null, gioThuan: 0, vuaHoi: null, giatLuot: -1, docLuot: -1 };
       x.suat = x.kn.map(k => KN[k] && KN[k].suat ? { co: KN[k].suat.co, max: KN[k].suat.co, nap: KN[k].suat.nap, dem: 0 } : null);
@@ -292,14 +297,25 @@ class Battle {
     for (const s of [0, 1]) { const t = this.live(s).sort((p, q) => q.hp - p.hp)[0]; if (t) this.matLuat(t, l.cuoiMat, 'dat', l.cuoiMat + '% máu tối đa'); }
   }
   // ---- bảo vật làng ---- cach: việc vừa xảy ra; đầy thì đợi hết hành động rồi mới nổi lên
-  nap(cach) { const b = this.bau; if (!b || BAU[b.k].nap !== cach || b.n >= BAU[b.k].du) return; b.n++; this.push('bau', { n: b.n }); }
+  nap(cach, side) {
+    const sides = this.pvp ? (side == null ? [0, 1] : [side]) : [0];
+    for (const s of sides) {
+      const b = this.bau2[s]; if (!b || BAU[b.k].nap !== cach || b.n >= BAU[b.k].du) continue;
+      b.n++; if (s === this.mySide) this.push('bau', { n: b.n, side: s });
+    }
+  }
   bauNo() {
-    const b = this.bau; if (!b || b.n < BAU[b.k].du || !this.live(0).length || !this.live(1).length) return; const B = BAU[b.k]; b.n = 0; b.lan = (b.lan || 0) + 1; const tr = this.trong; this.trong = 0;
-    this.push('ht', { k: b.k, ten: B.ten, n: 0 }); this.ghi('ht', null, `Bảo vật ${B.ten} đủ ${B.du} ${B.dv}: ${lc(moHT(B))}.`); this.trong = 1; this.giup(B, B.to === 'E' ? this.live(1) : this.live(0), B.ten); this.trong = tr;
+    for (const s of (this.pvp ? [0, 1] : [0])) {
+      const b = this.bau2[s]; if (!b || b.n < BAU[b.k].du || !this.live(0).length || !this.live(1).length) continue;
+      const B = BAU[b.k]; b.n = 0; b.lan = (b.lan || 0) + 1; const tr = this.trong; this.trong = 0;
+      const evO = { k: b.k, ten: B.ten, side: s }; if (s === this.mySide) evO.n = 0;
+      this.push('ht', evO); this.ghi('ht', null, `${this.pvp ? (s === this.mySide ? 'Bên bạn: ' : 'Đối thủ: ') : ''}Bảo vật ${B.ten} đủ ${B.du} ${B.dv}: ${lc(moHT(B))}.`); this.trong = 1;
+      this.giup(B, B.to === 'E' ? this.live(1 - s) : this.live(s), B.ten, s); this.trong = tr;
+    }
   }
   // tác dụng chung của quà và bảo vật lên từng con
-  giup(d, ds, ten) {
-    if (d.no && d.to === 'A') this.noDoi(0, d.no);
+  giup(d, ds, ten, side = 0) {
+    if (d.no && d.to === 'A') this.noDoi(side, d.no);
     for (const v of ds) {
       if (d.dung) { v.hp = ptMau(v, d.dung); v.fx = {}; v.shield = 0; v.con = 1; this.push('day', { v, h: v.hp }); this.ghi('hoi', v, `${this.goi(v)} đứng dậy với ${v.hp} máu, vào lại hàng chờ.`); continue; }
       if (v.hp <= 0) continue; if (d.sach) this.clean(v); if (d.hoi) this.healU(v, d.hoi); if (d.khien) this.shieldU(v, d.khien); if (d.no && d.to !== 'A') this.addNo(v, d.no);
@@ -314,17 +330,17 @@ class Battle {
     this.xep(); this.ghi('fx', v, `${this.goi(v)} bị đẩy xuống cuối hàng chờ.`); this.push('delay', { v, hang: this.hang() });
   }
   // ---- quà quê ---- i: ô trong túi. Ăn không mất lượt, mỗi lượt một món
-  viAn(i) { const k = this.qua[i], u = this.cur; if (!k) return 'Ô này trống'; if (!u || u.side) return 'Chờ tới lượt đội mình'; if (this.daAn === this.luotSo) return 'Mỗi lượt chỉ dùng một món'; if (!this.anAi(i).length) return 'Chưa có đồng đội nào gục'; return ''; }
-  anAi(i) { const d = QUA[this.qua[i]]; return d.to === 'g' ? this.units.filter(u => !u.side && u.hp <= 0) : d.to === 'e' || d.to === 'E' ? this.live(1) : this.live(0); }
-  an(i, v) {
-    if (this.viAn(i)) return false; const k = this.qua[i], d = QUA[k], l = this.anAi(i), mot = d.to === 'a' || d.to === 'e' || d.to === 'g'; if (mot && !l.includes(v)) v = l[0];
-    this.qua[i] = null; this.daAn = this.luotSo; this.an_++; this.trong = 0; this.ghi('ht', null, `Đội mình dùng ${d.ten}${mot ? (d.to === 'e' ? ' lên ' : ' cho ') + this.goi(v) : ''}: ${lc(moHT(d))}.`); this.trong = 1; this.push('ht', { k, ten: d.ten, v: mot ? v : null }); this.giup(d, mot ? [v] : l, d.ten); this.trong = 0; this.check(); return true;
+  viAn(i, side = this.mySide) { const Q = this.qua2[side] || [], k = Q[i], u = this.cur; if (!k) return 'Ô này trống'; if (!u || u.side !== side) return 'Chờ tới lượt đội mình'; if (this.daAn === this.luotSo) return 'Mỗi lượt chỉ dùng một món'; if (!this.anAi(i, side).length) return 'Chưa có đồng đội nào gục'; return ''; }
+  anAi(i, side = this.mySide) { const Q = this.qua2[side] || [], d = QUA[Q[i]]; if (!d) return []; return d.to === 'g' ? this.units.filter(u => u.side === side && u.hp <= 0) : d.to === 'e' || d.to === 'E' ? this.live(1 - side) : this.live(side); }
+  an(i, v, side = this.mySide) {
+    if (this.viAn(i, side)) return false; const Q = this.qua2[side], k = Q[i], d = QUA[k], l = this.anAi(i, side), mot = d.to === 'a' || d.to === 'e' || d.to === 'g'; if (mot && !l.includes(v)) v = l[0];
+    Q[i] = null; this.daAn = this.luotSo; if (side === this.mySide) this.an_++; this.trong = 0; this.ghi('ht', null, `${side === this.mySide ? 'Đội mình' : 'Đối thủ'} dùng ${d.ten}${mot ? (d.to === 'e' ? ' lên ' : ' cho ') + this.goi(v) : ''}: ${lc(moHT(d))}.`); this.trong = 1; this.push('ht', { k, ten: d.ten, v: mot ? v : null, side }); this.giup(d, mot ? [v] : l, d.ten, side); this.trong = 0; this.check(); return true;
   }
   // tự đánh thì lấy quà lúc nào: chỉ khi đáng dùng. Trả về [ô, con] hoặc null
-  thinkQua() {
-    const u = this.cur, me = this.live(0), yeu = me.slice().sort((p, q) => p.hp / p.max - q.hp / q.max)[0], dich = this.live(1);
-    for (let i = 0; i < this.qua.length; i++) {
-      const k = this.qua[i]; if (!k || this.viAn(i)) continue; const d = QUA[k], l = this.anAi(i);
+  thinkQua(side = this.mySide) {
+    const u = this.cur, me = this.live(side), yeu = me.slice().sort((p, q) => p.hp / p.max - q.hp / q.max)[0], dich = this.live(1 - side), Q = this.qua2[side] || [];
+    for (let i = 0; i < Q.length; i++) {
+      const k = Q[i]; if (!k || this.viAn(i, side)) continue; const d = QUA[k], l = this.anAi(i, side);
       if (d.to === 'g') return [i, l[0]]; if (d.to === 'a' && (d.hoi || d.khien)) { if (yeu.hp < yeu.max * 0.5 && yeu.shield < yeu.max * 0.2) return [i, yeu]; continue; }
       if (d.to === 'a' && d.no) { if (u.no < this.canNo(u) && u.no + d.no >= this.canNo(u)) return [i, u]; continue; } if (d.to === 'a') { if (!u.fx.hang && this.luotSo > NHIP && (this.can(u, 3) || this.can(u, 2))) return [i, u]; continue; }
       if (d.to === 'A') { if (me.filter(v => v.hp < v.max * 0.75 || xau(v)).length > 1) return [i, null]; continue; } if (d.to === 'E') { if (dich.length > 1 && this.luotSo > NHIP) return [i, null]; continue; }
@@ -505,7 +521,9 @@ class Battle {
     this.ghi('hit', u, `${G0(v)} nhận ${this.ketQua(dg, o, v, hp0)}${crit ? ', chí mạng' : ''}${chia.length ? `, chia từ ${dg0} nhờ ${NET[pd.nt].ten}` : ''}.`, { v, d: dg, dGoc: dg0, sh: o.sh, real: o.real, hp0, hp1: v.hp, goc, F, crit, pc,
       ct: `${d.k === 'c' ? 'Công' : 'Phép'} ${d.k === 'c' ? u.atk : u.mag} × ${d.suc}% = ${goc}` + F.map(([t, x]) => ` × ${so(x)} (${t})`).join('') + ` = ${dg0}` });
     if (chia.length) { this.net(pd); for (const [x, cho] of chia) if (x.hp > 0) this.raw(x, cho, el, `chia đòn nhờ ${NET[pd.nt].ten}`); }
-    if (!v.side) this.nap('trung'); else if (mul > 1) this.nap('khac'); this.sau(v, o.day);
+    if (this.pvp) { this.nap('trung', v.side); if (mul > 1) this.nap('khac', u.side); }
+    else { if (!v.side) this.nap('trung'); else if (mul > 1) this.nap('khac'); }
+    this.sau(v, o.day);
     if (d.hut && o.real > 0) this.healV(u, o.real * d.hut / 100, `hút ${d.hut}% của ${o.real}`, 1);
     if (v.hp <= 0 && u.set.dong >= 3) this.healU(u, 12, 'bộ Đồng Đen');
     if (v.fx.gai && u.hp > 0) this.raw(u, Math.max(1, Math.round(dg * 0.3)), null, `Dội đòn 30% của ${dg}`);
@@ -627,7 +645,7 @@ class Battle {
       if (d.gia && d.gia.no) this.addNo(u, -d.gia.no);
     }
     if (d.gia && d.gia.mau) { const mat = Math.min(Math.max(0, u.hp - 1), ptMau(u, d.gia.mau)); if (mat > 0) { const hp0 = u.hp; u.hp -= mat; this.push('gia_mau', { u, d: mat, hp: u.hp }); this.ghi('dmg', u, `${this.goi(u)} tự mất ${mat} máu (${hp0} còn ${u.hp}), trả ${d.gia.mau}% máu tối đa.`); } }
-    if (!u.side) this.nap('kn');
+    if (this.pvp) this.nap('kn', u.side); else if (!u.side) this.nap('kn');
     // Rối Nước: đòn đơn của địch có 20% bị giật dây chệch hướng trúng sang một con khác bên phe địch, tối đa 1 lần sau mỗi lượt của Rối
     let giatRn = null;
     if (d.to === 'e' && d.suc && mot && mot.side !== u.side && !this.inGiatDay) {
@@ -783,7 +801,7 @@ class Battle {
         if (d0.sau && d0.sau[0] !== 'khac' && !this.duSau(u, k, v) && !haDuoc) s -= 1.5;
         if (u.kn.some((k2, j) => { const dj = knEff(k2, u.dang); return dj && dj.sau && dj.sau[0] === k && u.cd[j] <= 1 && (!u.truoc || u.truoc.k !== k); })) s += 0.85;
         if (voHet) s -= 6; // tránh lãng phí lượt vào đòn x0 vô hiệu
-        if (s > 0) s *= 1 + (this.rnd() - 0.5) * (0.12 + noise * 1.6);
+        if (s > 0) s *= 1 + ((this.pvp ? Math.random() : this.rnd()) - 0.5) * (0.12 + noise * 1.6);
         if (!best || s > best.s) best = { s, i, v };
       }
     });

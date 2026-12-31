@@ -14,7 +14,7 @@ const NOI = {
       sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [], dot: 1, tongDot: hd ? 2 : 1, dich2: hd ? foes : null };
   },
   // người chơi vừa vào trận / đánh xong / bỏ trận. Gọi mấy lần cũng chỉ tính một lần
-  vao(T) { if (T.vaoRoi) return; T.vaoRoi = 1; S.nk.vao++; commit(); },
+  vao(T) { if (T.vaoRoi) return; T.vaoRoi = 1; if (T.pvp) return; S.nk.vao++; commit(); },
   xong(T) {
     if (T.dong) return; if (!T.b.over) return vuong(new Error('bao xong ma tran chua xong'), T.at);
     NOI.chia(T);
@@ -32,22 +32,22 @@ const NOI = {
     Object.assign(T, { ht, b, dot: 2, dong: 0, vaoRoi: 1 });
     return { b, gains };
   },
-  chia(T) { if (T.dong) return; T.dong = 1; const win = T.b.over === 1; if (win && T.dot === 1 && T.tongDot === 2) { const { b } = NOI.sangDot2(T); return go(tranMoi(Object.assign({}, T, { b, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
-  bo(T) { if (T.dong) return; T.dong = 1; TS = 1; S.nk.roi++; commit(); go(veScr(T.at)); },
+  chia(T) { if (T.dong) return; T.dong = 1; if (T.pvp) { TS = 1; if (typeof pvpKetThuc === 'function') return pvpKetThuc(T); return go(new MapScr()); } const win = T.b.over === 1; if (win && T.dot === 1 && T.tongDot === 2) { const { b } = NOI.sangDot2(T); return go(tranMoi(Object.assign({}, T, { b, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
+  bo(T) { if (T.dong) return; T.dong = 1; TS = 1; if (T.pvp) { if (typeof pvpBoTran === 'function') return pvpBoTran(T); return go(new MapScr()); } S.nk.roi++; commit(); go(veScr(T.at)); },
   // ---- việc trong trận có đụng tới bản lưu ----
   // người chơi dùng kỹ năng ô i lên v; máy tự chọn rồi đánh (cho địch, và cho đội mình lúc tự đánh)
-  danh(T, i, v) { S.tut.kn = 1; T.b.play(i, v); },
+  danh(T, i, v) { if (!T.pvp) S.tut.kn = 1; T.b.play(i, v); },
   may(T) { const b = T.b, m = b.think(b.cur.side ? T.noise : 0); b.play(m.i, m.v); return m; },
   // lấy món quà ở ô i ra dùng cho v: trừ kho, con được cho ăn thì thân hơn. Chưa hết lượt. Trả về false nếu chưa dùng được
-  an(T, i, v) { const k = T.b.qua[i]; if (!T.b.an(i, v)) return false; T.quaDung.push(k); S.qua[k] = Math.max(0, (S.qua[k] || 0) - 1); if (v && !v.side) addThan(S, v.id, THAN_DUOC.qua); commit(); return true; },
+  an(T, i, v) { const side = T.pvp ? T.pvp.mySide : 0, k = (T.b.qua2 ? T.b.qua2[side] : T.b.qua)[i]; if (!T.b.an(i, v, side)) return false; if (T.pvp) return true; T.quaDung.push(k); S.qua[k] = Math.max(0, (S.qua[k] || 0) - 1); if (v && !v.side) addThan(S, v.id, THAN_DUOC.qua); commit(); return true; },
   // lúc tự đánh có nên dùng quà không, nên thì dùng luôn: bật tắt ở Hành trang
-  tuAn(T) { const b = T.b, q = S.opt.tq !== 0 && !b.over && b.cur && !b.cur.side && b.thinkQua(); if (!q) return false; NOI.an(T, q[0], q[1]); return true; },
+  tuAn(T) { const b = T.b, side = T.pvp ? T.pvp.mySide : 0, q = S.opt.tq !== 0 && !b.over && b.cur && b.cur.side === side && b.thinkQua(side); if (!q) return false; NOI.an(T, q[0], q[1]); return true; },
   // trận hỏng, không có kết quả: trả lại quà đã dùng
-  tra(T) { if (!T.quaDung.length) return; for (const k of T.quaDung) themQua(S, k); T.quaDung = []; commit(); },
+  tra(T) { if (T.pvp || !T.quaDung.length) return; for (const k of T.quaDung) themQua(S, k); T.quaDung = []; commit(); },
   // hai nút trên thanh: đánh nhanh, tự đánh. Nhớ vào bản lưu nên trận sau vẫn vậy
   tocDo() { tocKe(); TS = tocNay()[0]; },
   tuDanh(on) { S.opt.auto = on ? 1 : 0; commit(); },
-  hoiBo(T, f) { ask('Bỏ trận này?', T.b.an_ ? 'Không có thưởng, mấy món quà đã dùng cũng không lấy lại được.' : 'Không mất gì, chỉ là không có thưởng.', 'Bỏ trận', f); },
+  hoiBo(T, f) { if (T.pvp) return ask('Rời trận Đấu Online?', 'Nếu rời trận bây giờ, đối thủ sẽ được xử thắng.', 'Rời trận', f); ask('Bỏ trận này?', T.b.an_ ? 'Không có thưởng, mấy món quà đã dùng cũng không lấy lại được.' : 'Không mất gì, chỉ là không có thưởng.', 'Bỏ trận', f); },
 
   // chọn màn đánh: 3D nếu máy chạy nổi và không bị tắt trong Cài đặt, còn lại là bản 2D. Màn 3D (nap.js, Fight3) là chính Fight này đổi phần nhìn, nên NOI không cần biết đang là bản nào
   man: at => tranMoi(NOI.tao(at)),

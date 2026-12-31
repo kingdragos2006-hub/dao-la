@@ -19,6 +19,14 @@ async function boot(hot) {
   addEventListener('orientationchange', () => setTimeout(resize, 150)); // lật ngang sang phía bên kia: khung không đổi cỡ nhưng tai thỏ đổi bên
   try { await Promise.race([Promise.all([document.fonts.load('20px Dela', 'Đảo Lá ạ'), document.fonts.load('600 20px "Be Vi"', 'Đảo ạ'), document.fonts.load('800 20px "Be Vi"', 'Đảo ạ')]), new Promise(r => setTimeout(r, 2500))]); } catch (e) {}
   cloudInit(); try { const h = window.claude && window.claude.hot; if (h && h.snapshot) h.snapshot(() => ({ s: S ? packSave(S) : null })); } catch (e) {}
-  scr = new Title(); raf = requestAnimationFrame.bind(window); last = performance.now(); const b = document.getElementById('boot'); if (b) b.remove(); raf(frame);
+  scr = new Title();
+  try {
+    const q = typeof location !== 'undefined' && location.search ? new URLSearchParams(location.search).get('pvp') : '';
+    if (q && typeof PvpScr === 'function') {
+      if (!S) { S = newSave(); S.tut.v2 = S.tut.v3 = S.tut.v4 = S.tut.v5 = S.tut.v6 = S.tut.v7 = S.tut.v8 = 1; ['cualo', 'mang', 'dieu'].forEach(id => { addThu(S, id, 1); S.team.push(id); }); }
+      scr = new PvpScr({ joinCode: q });
+    }
+  } catch (e) {}
+  raf = requestAnimationFrame.bind(window); last = performance.now(); const b = document.getElementById('boot'); if (b) b.remove(); raf(frame);
 }
 { const h = window.claude && window.claude.hot; if (h && h.ready) { try { h.ready(d => boot(d || {})); } catch (e) { boot({}); } setTimeout(() => boot((h && h.data) || {}), 1800); } else boot((h && h.data) || {}); }

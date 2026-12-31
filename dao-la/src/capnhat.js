@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-40-dau-online-ban-pick-cong-bang',
+    ngay: '31/12/2026',
+    ten: 'v2.5.40 — Chế Độ Đấu Online 3v3 Cấm/Chọn (Ban/Pick)',
+    ic: 'pvp_dau',
+    muc: [
+      'Mở chế độ Đấu Online 3v3 ngay từ màn hình chính và bản đồ Đảo Lá: tạo phòng lấy mã 6 ký tự hoặc link mời để thi đấu trực tuyến với bạn bè qua mạng, hoặc bấm Tập Ban/Pick Với Máy để luyện đấu ngay lập tức.',
+      'Thể thức Cấm/Chọn (Ban/Pick) chuẩn giải đấu: hai bên luân phiên cấm 2 thú (ABBA) và chọn 3 thú không trùng (ABBAAB) kèm bộ lọc hệ, đồng hồ đếm ngược 30 giây mỗi lượt và xem chi tiết kỹ năng trực tiếp.',
+      'Công bằng tuyệt đối — mặc định mở toàn bộ 36/36 thú cấp tối đa 30 (tự do chọn nhánh tiến hoá 1 hoặc 2), trang bị Bậc 4 Gia Truyền +12 với đủ 6 bộ đồ và chỉ số tối đa ngang nhau, Duyên & Sưu tập tối đa cùng kho Hành trang (5 Bảo vật, 8 Quà quê) ngang bằng cho cả hai bên, đồng bộ từng lượt đánh và hoàn toàn không ảnh hưởng bản lưu PvE.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-39-hieu-ung-trang-thai-3d-2d-doc-nhat',
     ngay: '31/12/2026',
     ten: 'v2.5.39 — Hiệu Ứng Trạng Thái 3D & 2D Độc Nhất, Rõ Nét',

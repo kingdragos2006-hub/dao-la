@@ -289,6 +289,7 @@ class Title {
     // nút Bắt đầu đặt CHÍNH GIỮA màn hình
     btn('go', cx - bw / 2, btnY, bw, 62, this.wait ? 'Đang tìm bản lưu' : S ? 'Chơi tiếp' : 'Chơi', () => { if (!this.wait) this.start(); }, { size: 22, f: 'd', k: 'choi', chu: 1, is: 26, tet: 1 });
     if (typeof moCapNhat === 'function') nutHinh('cn', 12, 10, 34, 'nk', () => moCapNhat(CAP_NHAT[0], 1), { c: '#8e2320', ten: 'Nhật ký cập nhật', cau: 'Xem bản cập nhật mới nhất và các bản trước' });
+    if (typeof PvpScr === 'function' && S) btn('pvp_t', 54, 10, 128, 36, 'Đấu Online', () => go(new PvpScr()), { k: 'pvp_dau', c: '#8e2320', size: 13.5, is: 20, chu: 1 });
     if (toan) nutHinh('fs', W - 46, 10, 34, 'man', async () => { if (!await toanMan()) toast('Chỗ này không cho mở toàn màn hình, chơi luôn vẫn được'); }, { c: '#2b6a78', ten: 'Toàn màn hình', cau: 'Mở rộng game đầy màn hình' });
     if (S) { const t = `{cup}${S.clear}/${STAGES.length}  {thu}${Object.keys(S.own).length}/${SP_IDS.length}`, tw0 = bhW(t, 17); rr(cx - tw0 / 2 - 13, btnY + 70, tw0 + 26, 30, 15, 'rgba(18,40,46,.78)', 'rgba(240,180,46,.65)', 1.8); bh(t, cx, btnY + 85, 17, '#fff', { al: 'center', cau: 'Qua ' + S.clear + ' trên ' + STAGES.length + ' ải, có ' + Object.keys(S.own).length + ' trên ' + SP_IDS.length + ' thú' }); }
     if (S) tx(saveNote(), W - 14, H - 14, 12.5, '#e6f3f0', { f: 'b', al: 'right', max: W * .46, out: 'rgba(18,40,46,.7)', ow: 3 });
