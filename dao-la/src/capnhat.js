@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-38-ban-do-sach-thoang-0-chong-lan',
+    ngay: '31/12/2026',
+    ten: 'v2.5.38 — Bản Đồ 3D Sạch Thoáng Tuyệt Đối',
+    ic: 'v2',
+    muc: [
+      'Gỡ sạch mọi vật thể chồng lấn, chạm mái, chạm bậc thang và chạm bờ hồ trên toàn đảo: bỏ cổng đèn chắn cầu và sân đình, bỏ cổng núi đè bậc đá Vách Dê, bỏ khối đá trùng bến gỗ tại Ao Làng và Đầm Sen, bỏ cọc đen vách núi lửa và Đỉnh Đồng vướng vách đá.',
+      'Chống chồng bậc thang tại toàn bộ các ngã ba (Ruộng Cạn, Cầu Gió, Rừng Than) và cho bậc thang dừng gọn ngoài bệ móng từng công trình, đồng thời nắn nhánh lên Cây Đa tránh mái nhà Ruộng Cạn và mở thoáng lối vào Trốn Tìm.',
+      'Nới rộng khoảng thở và giới hạn độ dốc cho mọi cây cối, hoa Tết và mô hình 3D để toàn bộ bản đồ đảo đạt trạng thái sạch đẹp, rõ nét và 0 chồng lấn.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-37-toc-do-luot-tuyen-tinh',
     ngay: '31/12/2026',
     ten: 'v2.5.37 — Tốc Độ & Lượt Tuyến Tính',
