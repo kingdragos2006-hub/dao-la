@@ -2,7 +2,7 @@
    Luật trận (engine.js, class Battle) không biết gì về màn hình. Màn đánh chỉ làm hai việc: diễn các sự kiện b.take() trả về, và hỏi người chơi chọn gì.
    NOI: dựng trận, ghi sổ, chia thưởng, nạp và canh màn 3D. LOI: chữ và phép tính mà màn đánh nào cũng cần. Cả hai không vẽ gì và không biết class Fight vẽ ra sao,
    nên bản 2D (class Fight) và bản 3D dùng chung, không bản nào tự tính. Cách gắn bản 3D: xem GHEP3D.md */
-const TOC_CAU = 'Tốc cao thì lượt tới nhanh, nên xuất hiện nhiều lần hơn.';
+const TOC_CAU = 'Tốc cao thì lượt tới nhanh tỉ lệ thuận (Tốc gấp đôi thì số lượt gấp đôi).';
 // tốc độ diễn: Chậm (0.35× để soi rõ từng động tác), Vừa (1×), Nhanh (1.9×)
 const TOC_DO = [[.35, 'Chậm', 'f_cham'], [1, 'Vừa', 'vua'], [1.9, 'Nhanh', 'nhanh']], tocNay = () => TOC_DO.find(t => t[0] === S.opt.spd) || (S.opt.spd > 0 && S.opt.spd < 1 ? TOC_DO[0] : TOC_DO[1]), tocKe = () => { S.opt.spd = TOC_DO[(TOC_DO.indexOf(tocNay()) + 1) % 3][0]; commit(); };
 const NOI = {

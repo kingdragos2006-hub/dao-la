@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-37-toc-do-luot-tuyen-tinh',
+    ngay: '31/12/2026',
+    ten: 'v2.5.37 — Tốc Độ & Lượt Tuyến Tính',
+    ic: 'toc',
+    muc: [
+      'Làm lại toàn bộ công thức nhịp lượt theo tỉ lệ tuyến tính trực tiếp với Tốc hiệu dụng: Tốc gấp đôi thì khoảng chờ giảm một nửa và số lượt đi gấp đôi (thay vì căn bậc hai ~41% trước đây).',
+      'Hiệu ứng Lộng gió (+30% Tốc) và Chậm (−35% Tốc) tác động trọn vẹn đúng tỉ lệ lên nhịp lượt và cập nhật chuyển động mượt ngay lập tức trên thanh hành động dọc bên trái; luật Gió ngược đảo ngược đối xứng hoàn toàn.',
+      'Chuẩn hoá sai số so sánh thời điểm chờ giúp thứ tự dự báo trên thanh hành động khớp 100% với lượt đánh thật kể cả khi các thú chạm cùng thời điểm, đồng thời bảo đảm kỹ năng kéo lượt luôn cho đồng đội đi ngay lập tức.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-36-quy-hoach-dao-chuan-logic',
     ngay: '31/12/2026',
     ten: 'v2.5.36 — Quy Hoạch Đảo Chuẩn Logic, Sạch Chồng Lấn',

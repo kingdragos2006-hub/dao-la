@@ -50,7 +50,7 @@ const T1={
  lac:k=>{const b=mk(k,1,{giu:1});ok(k,b.units[0].them.cong>=7&&b.units.slice(0,3).every(u=>u.atk===statsOf(u.id,20,u.evo,[],{cong:u.them.cong}).atk),b.units[0].them.cong)}, lac2:k=>{const b=mk(k,1),u=b.units[0],a=u.atk,t=u.spd;u.hp=Math.round(u.max*.51);b.units[3].atk=Math.round(u.def*.6);b.hit(b.units[3],u,C);ok(k,u.atk===Math.round(a*1.25)&&u.spd===Math.round(t*1.25),u.atk/a);b.hit(b.units[3],u,C);ok(k,u.atk===Math.round(a*1.25),'2 lần')},
  gieng:k=>{const g=[];for(const r of [0,1,2,3]){const b=vong(k,1,r);g.push(b.units[1].no)}ok(k,g.join()==='0,15,0,15',g)}, phich:k=>{const b=mk(k,1),e=b.units[3];e.fx.bong=2;const h=e.hp;b.endTurn(e);ok(k,h-e.hp===Math.round(e.max*.09),(h-e.hp)/e.max);b.units[0].hp=0;const h2=e.hp;b.endTurn(e);ok(k,h2-e.hp===Math.round(e.max*.06),'gục rồi vẫn 9%')},
  rom:k=>{for(const [r,x] of [[3,1],[4,1.25],[7,1.25]]){const b=mk(k,1,{r});ok(k,co(danh(b),k)===x,r)}}, voi:k=>{const b=mk(k,1);ok(k,co(danh(b,0),k)===1.35,'ô 1');const c=mk(k,1);const [id,e]=CHU[k],i=knOf(id,e).findIndex((q,j)=>j&&KN[q].suc);c.units[0].no=100;ok(k,co(danh(c,i),k)===1,'ô khác')},
- tivi:k=>{const b=mk(k,1),e=b.units[3];e.fx.te=1;const h=e.hp;toiLuot(b,e);ok(k,h-e.hp===Math.round(e.max*.1),(h-e.hp)/e.max)}, phoi:k=>{const c=mk(k,1,{giu:1});ok(k,c.next()===c.units[0],'không mở màn');const b=mk(k,1),u=b.units[0],g=[];for(let r=0;r<6;r++){u.soLuot=r;g.push(+(b.speed(u)/100).toFixed(4)&&Math.round(1/(b.buoc(u)*Math.sqrt(b.speed(u)/100))*100)/100)}ok(k,g.join()==='1.25,1.25,1.25,1.25,1,1',g)},
+ tivi:k=>{const b=mk(k,1),e=b.units[3];e.fx.te=1;const h=e.hp;toiLuot(b,e);ok(k,h-e.hp===Math.round(e.max*.1),(h-e.hp)/e.max)}, phoi:k=>{const c=mk(k,1,{giu:1});ok(k,c.next()===c.units[0],'không mở màn');const b=mk(k,1),u=b.units[0],g=[];for(let r=0;r<6;r++){u.soLuot=r;g.push(+(b.speed(u)/100).toFixed(4)&&Math.round(1/(b.buoc(u)*(b.speed(u)/100))*100)/100)}ok(k,g.join()==='1.25,1.25,1.25,1.25,1,1',g)},
  taudien:k=>{const b=mk(k,1),[u,a1,a2]=b.units;b.noDoi(0,15);ok(k,u.no===15&&a1.no===15&&a2.no===15,'nộ đội chỉ cộng 1 lần: '+[u.no,a1.no,a2.no]);b.addNo(a1,20);ok(k,u.no===35&&a2.no===35,'đồng bộ cả đội: '+u.no);b.syncNo(0,100);b.play(3,b.units[3]);const con=KN.taudien_chayngang.no||0;ok(k,u.no===con&&a1.no===con&&a2.no===con,'xài chiêu cuối trừ 100 rồi hồi chung: '+[u.no,a1.no,a2.no])},
  taudien2:k=>{const b=mk(k,1),[u,a1]=b.units;b.addNo(u,140);ok(k,u.no===140&&a1.no===140,'trần 150: '+u.no);ok(k,co(danh(b),k)===1.12,'trên 80 nộ +12%');b.dang=u;b.xep();b.cuaU=u;b.syncNo(0,120);b.play(3,b.units[3]);ok(k,u.no===20&&a1.no===20,'còn dư 20 sau chiêu cuối: '+u.no);b.dang=u;b.xep();b.cuaU=u;ok(k,co(danh(b),k)===1,'dưới 80 không +12%')},
  phongdat:k=>{const b=mk(k,1),[u,a1,a2,e]=b.units;const h0=[u.hp,a1.hp,a2.hp];e.atk=1200;b.hit(e,a1,C);ok(k,u.hp<h0[0]&&a1.hp<h0[1]&&a2.hp<h0[2],'phải chia cho cả 3 con');a2.hp=1;a2.shield=0;b.hit(e,a1,C);ok(k,a2.hp===1,'luật bên mình không được tự làm gục đồng đội')},
@@ -65,4 +65,29 @@ const T1={
  matna2:k=>{const b=mk(k,1),u=b.units[0];u.soLuot=1;ok(k,co(danh(b),k)===1,'lượt lẻ không +25%');b.dang=u;b.xep();b.cuaU=u;u.soLuot=2;ok(k,co(danh(b),k)===1.25,'lượt chẵn +25%')},
 };
 for(const k of Object.keys(CHU)){if(!T1[k]){ok(k,0,'chưa có bài thử');continue}try{T1[k](k)}catch(e){ok(k,0,e.stack.slice(0,200))}}
+// Kiểm tra cơ chế lượt và tốc độ tuyến tính: Tốc gấp đôi => số lượt gấp đôi, Gió ngược đối xứng, thanh dự báo hang() khớp 100% next(), kéo lượt luôn đi ngay!
+{
+  const demLuot=(sA,sB,nLuot,luat=null)=>{
+    const b=new Battle([[{id:'cualo',lv:20,evo:1}],[{id:'nghe',lv:20,evo:1}]],rngFrom(7),luat);
+    const [A,B]=b.units;A.nt=B.nt='khong';A.nk=B.nk={};A.fx={};B.fx={};A.spd=sA;B.spd=sB;A.max=A.hp=B.max=B.hp=1e7;
+    const h0=b.hang(nLuot),thuc=[];
+    for(let i=0;i<nLuot;i++){const u=b.next();thuc.push(u);b.endTurn(u)}
+    const cA=thuc.filter(x=>x===A).length,cB=thuc.filter(x=>x===B).length;
+    return{cA,cB,khop:h0.every((x,i)=>x===thuc[i]),b,A,B};
+  };
+  const r2=demLuot(200,100,60);ok('toc_x2',r2.cA===40&&r2.cB===20&&r2.khop,`200 vs 100 -> ${r2.cA}:${r2.cB}, khop=${r2.khop}`);
+  const r2b=demLuot(210,105,60);ok('toc_x2_le',r2b.cA===40&&r2b.cB===20&&r2b.khop,`210 vs 105 -> ${r2b.cA}:${r2b.cB}, khop=${r2b.khop}`);
+  const r3=demLuot(300,100,40);ok('toc_x3',r3.cA===30&&r3.cB===10&&r3.khop,`300 vs 100 -> ${r3.cA}:${r3.cB}, khop=${r3.khop}`);
+  const r15=demLuot(150,100,50);ok('toc_x15',r15.cA===30&&r15.cB===20&&r15.khop,`150 vs 100 -> ${r15.cA}:${r15.cB}, khop=${r15.khop}`);
+  const rn=demLuot(100,200,60,{ten:'Gió ngược',nguoc:1});ok('toc_nguoc',rn.cA===40&&rn.cB===20&&rn.khop,`Gió ngược 100 vs 200 -> ${rn.cA}:${rn.cB}, khop=${rn.khop}`);
+  const bFx=new Battle([[{id:'cualo',lv:20,evo:1}],[{id:'nghe',lv:20,evo:1}]],rngFrom(9));
+  const uFx=bFx.units[0];uFx.spd=100;const b0=bFx.buoc(uFx);
+  uFx.fx.nhanh=2;const bNh=bFx.buoc(uFx);delete uFx.fx.nhanh;uFx.fx.cham=2;const bCh=bFx.buoc(uFx);
+  ok('toc_fx',Math.abs(b0/bNh-1.3)<1e-9&&Math.abs(b0/bCh-0.65)<1e-9,`nhanh=${b0/bNh}, cham=${b0/bCh}`);
+  // Kéo lượt (dv.nhanh) luôn đi ngay kể cả khi địch nhanh hơn đang con === 0
+  const bK=new Battle([[{id:'mocau',lv:20,evo:1},{id:'rua',lv:20,evo:1}],[{id:'dieu',lv:20,evo:1}]],rngFrom(11));
+  const [mc,ru,di]=bK.units;mc.spd=180;ru.spd=90;di.spd=300;di.con=0;ru.con=0.9;bK.dang=mc;bK.xep();bK.cuaU=mc;
+  const idxK=mc.kn.indexOf('keomo');bK.play(idxK,ru);
+  ok('keo_ngay',bK.next()===ru,'đồng đội được kéo phải đi ngay cả khi địch nhanh hơn đang con=0');
+}
 const m=Object.keys(NET).filter(k=>!CHU[k]);console.log('đã thử',Object.keys(CHU).length,'bị động,',n,'phép so, sai',sai,m.length?'không ai dùng: '+m:'');process.exit(sai?1:0);
