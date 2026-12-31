@@ -1,8 +1,8 @@
 // ===== Các màn ngoài trận và vòng lặp chính: khung ngang, thanh kho ở trên =====
 let scr = { name: 'boot', draw() {} }, modals = [], trans = null;
-function go(next) { if (trans && !trans.done) { trans.next = next; return; } modals = []; trans = { t: 0, next, done: false }; sfx('trang'); nudge(1200); }
-function openModal(m) { m.k = 0; modals.push(m); sfx('mo'); tw(170, e => { m.k = e; }, 'back', true); }
-const closeModal = () => { modals.pop(); sfx('dong'); nudge(); };
+function go(next) { if (typeof Nhac !== 'undefined' && Nhac.sanSang) try { Nhac.sanSang(next); } catch (_) {} if (trans && !trans.done) { trans.next = next; return; } modals = []; trans = { t: 0, next, done: false }; sfx('trang'); nudge(1200); }
+function openModal(m) { m.k = 0; modals.push(m); sfx('mo'); tw(170, e => { m.k = e; }, 'back', true); if (m && m.nyModal && typeof Nhac !== 'undefined' && Nhac.may) try { Nhac.buoc(); } catch (_) {} }
+const closeModal = () => { const m = modals.pop(); sfx('dong'); nudge(); if (m && m.nyModal && typeof Nhac !== 'undefined' && Nhac.may) try { Nhac.buoc(); } catch (_) {} };
 // cảnh nền và màn quay về của từng loại trận
 const scOf = at => at.canh ? daSc(at.canh) : at.do ? 'dao_d' : AREAS[STAGES[at.dem != null ? at.dem : at].a].sc + (at.dem != null ? '_d' : '');
 const veScr = at => at.canh ? new DaScr() : at.do ? new ThuScr() : at.dem != null ? new MapScr(at.dem, 1) : new MapScr(at);
@@ -197,7 +197,7 @@ function settings(f) {
         const cauBn = bn === 'thu' ? 'Bộ nhạc thu thật kết hợp tiếng chim dế. Chạm để đổi sang Đông Ấm' : bn === 'dg' ? 'Bộ nhạc mùa đông tự soạn. Chạm để đổi sang Gió Đảo' : 'Bộ nhạc gốc tự soạn. Chạm để đổi sang Hòa Tấu';
         zone('ambn', bx, q, 44, 44, () => {
           S.opt.bn = ke; commit();
-          if (typeof Nhac !== 'undefined' && Nhac.buoc) try { Nhac.buoc(); } catch (e) {}
+          if (typeof Nhac !== 'undefined' && Nhac.doiBo) try { Nhac.doiBo(); } catch (e) {}
           toast(ke === 'thu' ? 'Bộ nhạc: Hòa Tấu' : ke === 'dg' ? 'Bộ nhạc: Đông Ấm' : 'Bộ nhạc: Gió Đảo');
         }, { ten: tenBn, cau: cauBn, ic: bn === 'goc' ? 'la' : 'i_nhac' });
       }
@@ -216,7 +216,7 @@ function settings(f) {
     cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Bản đồ đảo, trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = Dao3D.hong = 0; if (S.opt.b3 === 0) Dao3D.dong(); commit(); }, !d3 ? Tran3D.chu() : f ? 'Đang đánh dở, ra khỏi trận rồi mới đổi được' : 0);
     cong(3, 'st4', 'so', 'Nhật ký có cách tính', 'Mỗi dòng nhật ký kèm phép tính', S.opt.ct !== 0, () => { S.opt.ct = S.opt.ct === 0 ? 1 : 0; commit(); });
     cong(4, 'st5', 'xoay', 'Tự nằm ngang', 'Khi máy không tự xoay', XOAYV, () => datXoay(!XOAYV));
-    cong(5, 'stny', 'sao', 'Lễ hội Năm Mới', 'Pháo hoa, đèn trời và khung xuân 2027', typeof tetOn === 'function' ? tetOn() : true, () => { S.opt.ny = (typeof tetOn === 'function' && tetOn()) ? 0 : 1; commit(); if (typeof Nhac !== 'undefined' && Nhac.buoc) try { Nhac.buoc(); } catch (e) {} });
+    cong(5, 'stny', 'sao', 'Lễ hội Năm Mới', 'Pháo hoa, đèn trời và khung xuân 2027', typeof tetOn === 'function' ? tetOn() : true, () => { S.opt.ny = (typeof tetOn === 'function' && tetOn()) ? 0 : 1; commit(); if (typeof Nhac !== 'undefined' && Nhac.doiBo) try { Nhac.doiBo(); } catch (e) {} });
     const am = Am.hong > 2, coLog = !f && typeof moCapNhat === 'function'; ico(G, am ? 'i_loa' : 'i_luu', x + 20, y + 210, 18); tx(am ? 'Máy này không mở được tiếng, thử tải lại trang.' : saveNote(), x + 43, y + 219, 12.5, am ? '#8e2320' : '#5d4a48', { f: 'b', max: w - (coLog ? 196 : 66) });
     if (coLog) {
       const lw0 = 122, lx0 = x + w - 18 - lw0, ly0 = y + 205, d0 = isP('cnlog') ? 1.5 : 0;

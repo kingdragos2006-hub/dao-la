@@ -389,6 +389,7 @@ function veChuyenCanh(tr, dt) {
     scr = x;
     if (cu.huy) try { cu.huy(); } catch (e) { console.error(e); }
     parts = []; floats = []; shk = dungMs = 0; chopS = null;
+    if (typeof Nhac !== 'undefined' && Nhac.may) try { Nhac.buoc(); } catch (_) {}
     if (x.tran) x.run();
   }
   if (tr.t > T * 2.05) { trans = null; return; }
