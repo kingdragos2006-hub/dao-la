@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-30-ven-may-don-xuan',
+    ngay: '31/12/2026',
+    ten: 'v2.5.30 — Vén Mây Đón Xuân',
+    ic: 'sao',
+    muc: [
+      'Nâng mạnh chênh lệch độ cao trên đảo 3D đúng từng tên gọi: từ Bờ Cỏ, Bãi Lầy ven biển lên Ruộng Cạn, Sân Đình, Gò Cây Đa tới vách đá Vách Dê, Đường Mây và Đỉnh Sấm chọc trời; bỏ toàn bộ bảng hiệu rườm rà.',
+      'Vùng đất, ải đấu và Cây Đa chưa mở khóa nay chìm trọn trong biển mây mù 3D và không thể chạm tới; mỗi khi qua ải mở vùng mới sẽ có hoạt ảnh vén mây, tỏa nắng vàng đầy khí thế.',
+      'Đưa không khí Tết 3D trực tiếp lên từng miền đảo và phân biệt rõ ngày – đêm: Hoa Đào, Cây Nêu, mâm Bánh Chưng ở Bãi Sương; Hoa Mai vàng, cổng đèn lồng, dù giấy, trống lân và hoa đăng ở Vịnh Nồm; đèn cột cung đình, cờ phướn, đèn trời và pháo hoa 3D rực rỡ trên Đỉnh Sấm về đêm.',
+      'Áp dụng đồng nhất một phiên bản Lễ hội Xuân rực rỡ trên toàn đảo và lược bỏ nút bật tắt trong Cài đặt cho gọn gàng.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-29-hanh-trang-day-song',
     ngay: '31/12/2026',
     ten: 'v2.5.29 — Hành Trang Dậy Sóng',

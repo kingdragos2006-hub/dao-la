@@ -63,7 +63,9 @@ function taoFakeCanvas() {
     M3.daoCao(M3.DAO_DAC.da.x, M3.DAO_DAC.da.z) > 0.1 &&
     M3.daoCao(M3.DAO_DAC.bat.x, M3.DAO_DAC.bat.z) > 0.1;
   T('12 ải, Cây Đa và Trốn Tìm đều nằm trên đất liền của đảo', tatCaTrenDat);
-  T('Đỉnh Sấm (ải 11) cao rõ rệt hơn Bờ Cỏ (ải 0)', M3.daoCao(M3.DAO_AI[11].x, M3.DAO_AI[11].z) > M3.daoCao(M3.DAO_AI[0].x, M3.DAO_AI[0].z) + 1.5);
+  T('Đỉnh Sấm (ải 11) cao vút hơn hẳn Bờ Cỏ (ải 0) và Vách Dê cao rõ rệt hơn Bãi Lầy',
+    M3.daoCao(M3.DAO_AI[11].x, M3.DAO_AI[11].z) > M3.daoCao(M3.DAO_AI[0].x, M3.DAO_AI[0].z) + 4.0 &&
+    M3.daoCao(M3.DAO_AI[8].x, M3.DAO_AI[8].z) > M3.daoCao(M3.DAO_AI[4].x, M3.DAO_AI[4].z) + 1.8);
 
   // Kiểm tra trời đổi theo giờ máy (sáng, trưa, chiều, tối) và chế độ Đảo Đêm
   const trSang = M3.daoTroi(7, 0), trTrua = M3.daoTroi(12, 0), trChieu = M3.daoTroi(17, 0), trToi = M3.daoTroi(22, 0), trDem = M3.daoTroi(12, 1);
@@ -77,6 +79,8 @@ function taoFakeCanvas() {
   const msMo = Date.now() - t0;
   T('Bando3D.mo() dựng cảnh WebGL thật thành công và rất nhanh (< 1500ms)', okMo && bd.mo_ === 1 && msMo < 1500, msMo + 'ms');
   T('cảnh có đủ 12 mốc ải, 12 cụm sương mù, 120 hạt thời tiết 3 vùng và 110 sao', bd.moc.length === 12 && bd.suong.length === 12 && bd.ttInfo.length === 120);
+  T('đã bỏ sạch bảng hiệu 3D và có đủ trang trí Tết 3D 3 vùng + hoa bay ngày + pháo hoa 3D đêm',
+    bd._bienMats.length === 0 && bd.tetVung.length === 3 && !!bd.hoaBay && !!bd.phao3D && !!bd.suongDa && !!bd.suongVung[1] && !!bd.suongVung[2]);
 
   // Đồng bộ 15 thú giả -> phải giữ tối đa đúng 8 con
   const ds15 = Array.from({ length: 15 }, (_, k) => ({ id: 't' + k, evo: k % 3, que: k % 3 }));
@@ -101,7 +105,16 @@ function taoFakeCanvas() {
   glCtx.readPixels(0, 0, 400, 320, glCtx.RGBA, glCtx.UNSIGNED_BYTE, pxDem);
   let sumDem = 0; for (let k = 0; k < pxDem.length; k += 16) sumDem += pxDem[k] + pxDem[k + 1] + pxDem[k + 2];
   T('WebGL2 vẽ ra ảnh đảo sống thật (không đen trắng rỗng) và ban đêm tối hơn ban ngày rõ rệt', sumNgay > 100000 && sumDem < sumNgay * 0.72, `ngày=${sumNgay}, đêm=${sumDem}`);
-  T('ải đã mở tan sương (visible=false), ải chưa mở còn sương che (visible=true)', !bd.suong[0].visible && !bd.suong[3].visible && bd.suong[4].visible && bd.suong[11].visible);
+  T('ải đã mở tan sương (visible=false), ải chưa mở còn sương che (visible=true)', !bd.suong[0].visible && !bd.suong[3].visible && bd.suong[4].visible && bd.suong[11].visible && bd.suongDa.visible && bd.suongVung[1].visible && bd.suongVung[2].visible);
+  // Kiểm tra hoạt ảnh xua mây mù 3D khi mở khóa ải 4 + Vùng 1
+  const moL2 = Array.from({ length: 12 }, (_, i) => i <= 4);
+  bd.xuaMay({ ais: [4], vungs: [1] });
+  T('xuaMay() kích hoạt hoạt ảnh xua mây mù và luồng sáng 3D', bd.xuaList.length === 2 && bd.xuaFx.length === 2);
+  for (let k = 0; k < 75; k++) bd.buoc(35, { sel: 4, cur: 4, dem: 0, gio: 12, mo: moL2, qua: quaL, daMo: 1 });
+  T('sau khi xua mây xong, mây ở ải 4 và Vùng 1 tan sạch', bd.xuaList.length === 0 && !bd.suong[4].visible && !bd.suongVung[1].visible && bd.suongVung[2].visible);
+  // Đặt lại góc nhìn về ải 3 để kiểm tra khung nhìn
+  bd.ngay(M3.DAO_AI[3].x, M3.DAO_AI[3].z, 15.5);
+  bd.buoc(16, { sel: 3, cur: 3, dem: 0, gio: 12, mo: moL, qua: quaL, daMo: 0 });
   T('ải nên đánh tiếp (ải 3) hiện ngay giữa khung nhìn', (() => {
     const d = bd.diem(400, 320), a3 = d.ai[3];
     return a3.ok && Math.abs(a3.x - 200) < 60 && Math.abs(a3.y - 160) < 60;
@@ -179,7 +192,11 @@ function taoFakeCanvas() {
 
   X.go(new X.MapScr()); await e.tick(650, 40);
   T('bản đồ 3D bật thành công trên MapScr', !!X.scr._v3 && X._ev('!!Dao3D.B && Dao3D.B.mo_ === 1'));
-  T('đủ 12 nút ải + Cây Đa (moc_da) + Trốn Tìm (moc_bat) trên đảo', [0,1,2,3,4,5,6,7,8,9,10,11].every(i => !!e.zone('nd' + i)) && !!e.zone('moc_da') && !!e.zone('moc_bat'));
+  // S.clear = 5 -> chỉ ải 0..5 + Cây Đa + Trốn Tìm hiện và tương tác được; ải 6..11 phủ mây mù và không tương tác
+  T('chỉ các ải đã mở (nd0..5) + Cây Đa + Trốn Tìm tương tác được; ải chưa mở (nd6..11) không tương tác',
+    [0,1,2,3,4,5].every(i => !!e.zone('nd' + i)) &&
+    [6,7,8,9,10,11].every(i => !e.zone('nd' + i)) &&
+    !!e.zone('moc_da') && !!e.zone('moc_bat'));
   T('ải nên đánh tiếp (nd5) sẵn sàng ngay lập tức', X.scr.sel === 5 && !!e.zone('nd5'));
 
   // Chạm thú đang đi trên đảo -> kêu tiếng của nó + nhảy lên

@@ -213,8 +213,10 @@ function bdDot(at, foes, x, y, dem) {
   for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(x + 10 + k * 12, y + 9, 3.5, 0, 7); G.fillStyle = k ? GOLD : 'rgba(255,216,74,.55)'; G.fill(); }
   zone('dot1', x - 6, y - 6, 44, 30, () => dot1Sheet(at, foes, dem), { ten: 'Ải hai đợt', cau: 'Chạm để xem hai thú của đội bên kia ở đợt 1. Đội mình thắng cả hai đợt mới qua ải.' });
 }
+const docMayMo = () => { try { const r = JSON.parse(localStorage.getItem('daola.maymo')); return r && typeof r.clear === 'number' ? r : null; } catch (e) { return null; } };
+const luuMayMo = o => { try { localStorage.setItem('daola.maymo', JSON.stringify(o)); } catch (e) {} };
 class MapScr {
-  constructor(sel, dem) { this.name = 'map'; this.dem = dem ? 1 : 0; if (!S.tut.v8) { const cu = S.tut.v2 || S.wins, { v4, v6, v7 } = S.tut, moi = () => { for (const k of ['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8']) S.tut[k] = 1; if (!v4) S.opt.auto = 0; commit(); }; if (cu) setTimeout(() => { if (scr === this && !trans && !modals.length && S && !S.tut.v8) { moi(); coGiMoi(v4, v6, v7); } }, 650); else moi(); } const n = Math.min(S.clear, STAGES.length - 1); this.sel = sel == null ? n : sel; this.a = STAGES[this.sel].a; this.t = 0; this.yen = 0; this.song3 = typeof Dao3D !== 'undefined' && Dao3D.duoc() ? 1 : 0; this._p0 = 0; this._v3 = null; }
+  constructor(sel, dem) { this.name = 'map'; this.dem = dem ? 1 : 0; if (!S.tut.v8) { const cu = S.tut.v2 || S.wins, { v4, v6, v7 } = S.tut, moi = () => { for (const k of ['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8']) S.tut[k] = 1; if (!v4) S.opt.auto = 0; commit(); }; if (cu) setTimeout(() => { if (scr === this && !trans && !modals.length && S && !S.tut.v8) { moi(); coGiMoi(v4, v6, v7); } }, 650); else moi(); } const n = Math.min(S.clear, STAGES.length - 1); this.sel = sel == null ? n : sel; this.a = STAGES[this.sel].a; this.t = 0; this.yen = 0; this.song3 = typeof Dao3D !== 'undefined' && Dao3D.duoc() ? 1 : 0; this._p0 = 0; this._v3 = null; this._mayCheck = 0; }
   huy() { if (typeof Dao3D !== 'undefined') Dao3D.dong(this); }
   onWheel(x, y, dy) {
     if (!this._v3 || x < this._v3.x || x > this._v3.x + this._v3.w || y < this._v3.y || y > this._v3.y + this._v3.h) return false;
@@ -288,6 +290,34 @@ class MapScr {
       const vx = 0, vy = 40, vw = K.x - 2, vh = H - 40;
       this._v3 = { x: vx, y: vy, w: vw, h: vh };
       pts = Dao3D.ve(this, dt, vx, vy, vw, vh, { sel: this.sel, cur, dem: D, mo: moL, qua: quaL, daMo: S.clear >= DA_MO });
+      if (pts && !this._mayCheck) {
+        this._mayCheck = 1;
+        const demMask = STAGES.reduce((m, _, i) => m | (demMo(S, i) ? 1 << i : 0), 0);
+        const curSt = { clear: S.clear, da: S.clear >= DA_MO ? 1 : 0, dem: demMask };
+        const prev = docMayMo();
+        if (!prev) {
+          luuMayMo(curSt);
+        } else if (S.clear < prev.clear) {
+          luuMayMo(curSt);
+        } else {
+          const ais = [], vungs = [];
+          let daMoi = false;
+          if (!D && S.clear > prev.clear) {
+            for (let k = prev.clear + 1; k <= Math.min(S.clear, STAGES.length - 1); k++) ais.push(k);
+            if (S.clear >= 4 && prev.clear < 4) vungs.push(1);
+            if (S.clear >= 8 && prev.clear < 8) vungs.push(2);
+            if (curSt.da && !prev.da) daMoi = true;
+          } else if (D && (demMask & ~prev.dem)) {
+            for (let k = 0; k < STAGES.length; k++) if ((demMask >> k & 1) && !(prev.dem >> k & 1)) ais.push(k);
+            if (demMo(S, 4) && !(prev.dem & (1 << 4))) vungs.push(1);
+            if (demMo(S, 8) && !(prev.dem & (1 << 8))) vungs.push(2);
+          }
+          if (ais.length || vungs.length || daMoi) {
+            Dao3D.xuaMay({ ais, vungs, da: daMoi });
+            luuMayMo({ clear: Math.max(prev.clear, curSt.clear), da: prev.da || curSt.da, dem: prev.dem | curSt.dem });
+          }
+        }
+      }
       if (pts) {
         G.save();
         if (D) {
@@ -305,12 +335,12 @@ class MapScr {
     if (!pts) {
       this._v3 = null;
       drawScene(G, ar.sc + (D ? '_d' : ''), 0, 0, W, H);
+      if (typeof veKhongKhiMap === 'function') veKhongKhiMap(dt, D, null);
     }
-    if (typeof veKhongKhiMap === 'function') veKhongKhiMap(dt, D, pts ? this._v3 : null);
     khung('map', D ? 'Đảo đêm' : 'Đảo Lá');
-    // ba vùng kèm số ải đã qua (ban đêm là số ấn), rồi tab sang đêm hay về ngày. Vùng chưa tới vẫn mở ra xem được
+    // ba vùng kèm số ải đã qua (ban đêm là số ấn), rồi tab sang đêm hay về ngày. Trên bản đồ 3D vùng chưa mở phủ mây mù và không tương tác vào vùng khóa
     const moV = i => D ? demMo(S, i * 4) : S.clear >= i * 4, dem1 = i => D ? [0, 1, 2, 3].reduce((a, k) => a + [0, 1, 2].filter(q => S.dem[i * 4 + k] >> q & 1).length, 0) + '/12' : clamp(S.clear - i * 4, 0, 4) + '/4';
-    const ds = AREAS.map((a, i) => ({ id: 'ar' + i, k: 'v' + i, ten: i === 2 ? 'Đỉnh Sấm' : a.ten, tat: i === 2 ? 'Đỉnh Sấm' : a.ten, on: i === this.a, khoa: !moV(i), dis: !moV(i) && i !== this.a, so: moV(i) ? dem1(i) : '', cau: moV(i) ? null : 'Hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' thì mở', fn: () => { this.a = i; this.sel = D ? this.demSel(i) : clamp(S.clear, i * 4, i * 4 + 3); if (pts) Dao3D.toiVung(i); } }));
+    const ds = AREAS.map((a, i) => ({ id: 'ar' + i, k: 'v' + i, ten: i === 2 ? 'Đỉnh Sấm' : a.ten, tat: i === 2 ? 'Đỉnh Sấm' : a.ten, on: i === this.a, khoa: !moV(i), dis: !moV(i) && i !== this.a, so: moV(i) ? dem1(i) : '', cau: moV(i) ? null : 'Hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' thì mở', fn: () => { if (pts && !moV(i)) { toast('Vùng này còn phủ mây mù — hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' để mở'); return; } this.a = i; this.sel = D ? this.demSel(i) : clamp(S.clear, i * 4, i * 4 + 3); if (pts) Dao3D.toiVung(i); } }));
     ds.push({ id: 'dem', k: D ? 'ngay' : 'dem', ten: D ? 'Ngày' : 'Đêm', tat: D ? 'Ngày' : 'Đêm', nen: D ? '#c98412' : '#37326b', khoa: !D && !mo, dis: !D && !mo, cau: !D && !mo ? 'Hạ trùm ' + STAGES[3].ten + ' thì mở' : null, fn: () => { if (pts) { this.dem = D ? 0 : 1; this.sel = this.dem ? this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a) : this.sel; this.a = STAGES[this.sel].a; Dao3D.toiAi(this.sel); if (typeof Nhac !== 'undefined' && Nhac.may) try { Nhac.buoc(); } catch (_) {} } else go(new MapScr(D ? this.sel : this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a), !D)); } });
     if (pts) {
       const vx = this._v3.x, vy = this._v3.y, vw = this._v3.w, vh = this._v3.h;
@@ -323,9 +353,9 @@ class MapScr {
           else { Dao3D.thaKeo(); }
         },
       });
-      // Thú của người chơi đi lại quanh quê: chạm vào thì nhảy và kêu
+      // Thú của người chơi đi lại quanh quê (chỉ hiện và tương tác ở vùng đã mở khóa)
       for (const p of pts.thu) {
-        if (!p.ok) continue;
+        if (!p.ok || !moV(p.que)) continue;
         const sx = vx + p.x, sy = vy + p.y;
         if (sx < vx + 16 || sx > vx + vw - 16 || sy < vy + 46 || sy > H - 48) continue;
         zone('td_' + p.id, sx - 18, sy - 18, 36, 36, () => {
@@ -335,11 +365,11 @@ class MapScr {
           float(sx, sy - 18, '♪', GOLD, 20, { life: 680 });
         }, { snd: 0, ten: tenThu(p.id, p.evo), cau: 'Chạm để gọi ' + tenThu(p.id, p.evo) });
       }
-      // Cây Đa & Trốn Tìm là hai chỗ thật trên đảo
-      if (pts.da.ok) {
+      // Cây Đa (chỉ hiện & tương tác khi đã mở khóa; khi chưa mở phủ kín mây mù) & Trốn Tìm
+      if (pts.da.ok && S.clear >= DA_MO) {
         const sx = vx + pts.da.x, sy = vy + pts.da.y;
         if (sx > vx + 18 && sx < vx + vw - 18 && sy > vy + 48 && sy < H - 48) {
-          this._pinDac('moc_da', sx, sy, 'da', 'Cây Đa', S.clear >= DA_MO, () => go(new DaScr()));
+          this._pinDac('moc_da', sx, sy, 'da', 'Cây Đa', true, () => go(new DaScr()));
         }
       }
       if (pts.bat.ok) {
@@ -348,13 +378,13 @@ class MapScr {
           this._pinDac('moc_bat', sx, sy, 'tron', 'Trốn Tìm', true, () => go(new BatScr()));
         }
       }
-      // 12 chỗ thật trên đảo = 12 ải (vẽ ải đang chọn sau cùng để luôn nổi lên trên)
-      const thuTu = pts.ai.slice().sort((a, b) => (a.i === this.sel ? 1 : b.i === this.sel ? -1 : a.y - b.y));
+      // Chỉ hiển thị & cho phép tương tác các ải đã mở khóa (ải chưa mở được mây mù 3D che phủ hoàn toàn!)
+      const thuTu = pts.ai.filter(a => moL[a.i]).sort((a, b) => (a.i === this.sel ? 1 : b.i === this.sel ? -1 : a.y - b.y));
       for (const a of thuTu) {
         if (!a.ok) continue;
         const sx = vx + a.x, sy = vy + a.y;
         if (sx < vx + 16 || sx > vx + vw - 16 || sy < vy + 46 || sy > H - 48) continue;
-        this._pinAi(a.i, sx, sy, D, a.i === cur, moL[a.i], quaL[a.i]);
+        this._pinAi(a.i, sx, sy, D, a.i === cur, true, quaL[a.i]);
       }
     }
     hangTab(x0, 47, ds, { h: 35, max: L - x0, deu: 1 }); ds.forEach(d => d.khoa && bdKhoaTab(d.id));

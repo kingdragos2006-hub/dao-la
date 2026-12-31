@@ -480,7 +480,7 @@ const XemHT3D = window.XemHT3D = {
 };
 // ===== Bản đồ sống 3D (4.2): hòn đảo đất nặn nhìn từ trên chéo xuống, kéo & phóng to, thú đi lại quanh quê, rời màn trả sạch GPU =====
 const Dao3D = window.Dao3D = {
-  B: null, chu: null, hong: 0, tai: 0, gio: null, taiThu: new Set(),
+  B: null, chu: null, hong: 0, tai: 0, _taiDc: 0, gio: null, taiThu: new Set(),
   duoc() { return Tran3D.duoc() && this.hong <= 1; },
   gioMay() { return typeof this.gio === 'number' ? this.gio : new Date().getHours(); },
   // chọn tối đa 8 con thú đang có, ưu tiên đội đang đánh rồi rải đều ba vùng quê
@@ -543,6 +543,13 @@ const Dao3D = window.Dao3D = {
             }).catch(() => {});
           }
         }
+        if (T.TEP.dc && !L.dc_daurong && !this._taiDc) {
+          this._taiDc = 1;
+          T.tep('dc').then(() => {
+            if (this.B && this.B.mo_ && this.B.nangCapTet3D) this.B.nangCapTet3D();
+            nudge(300);
+          }).catch(() => {});
+        }
       }
       b.dongBoThu(ds, (id, evo) => artOf(id, evo, 96));
       const dung = Thu3D.cheKin(x0, y0, w, h);
@@ -563,6 +570,7 @@ const Dao3D = window.Dao3D = {
   toiAi(i) { const M = Tran3D.M; if (this.B && this.B.mo_ && M && M.DAO_AI && M.DAO_AI[i]) { const m = M.DAO_AI[i]; this.B.toi(m.x, m.z); nudge(400); } },
   toiVung(a) { const M = Tran3D.M; if (this.B && this.B.mo_ && M && M.DAO_VUNG && M.DAO_VUNG[a]) { const v = M.DAO_VUNG[a]; this.B.toi(v.x, v.z, v.dist); nudge(400); } },
   nhay(id) { if (this.B && this.B.mo_) { this.B.nhayThu(id); nudge(600); } },
+  xuaMay(req) { if (this.B && this.B.mo_ && this.B.xuaMay) { this.B.xuaMay(req); nudge(2400); } },
   dong(chu) {
     if (chu && this.chu && this.chu !== chu) return;
     if (this.B) { try { this.B.dong(); } catch (e) { console.warn(e); } this.B = null; }

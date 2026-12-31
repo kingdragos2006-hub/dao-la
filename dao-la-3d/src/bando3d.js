@@ -5,7 +5,7 @@
 // - Nền đất nhà dân gian có sân hiên, bậc tam cấp, lối rẽ nhỏ; bệ móng riêng khớp khít từng công trình (0 hở chân, 0 lệch trụ).
 
 const DAO_W = 2.45;
-const DAO_H = 1.48;
+const DAO_H = 1.92;
 const daoWX = x => x * DAO_W;
 const daoWZ = z => z * DAO_W;
 
@@ -50,7 +50,7 @@ function daoKenhX(z) {
   return 8.05 + Math.sin(z * 0.85) * 0.22;
 }
 
-// Hình dáng đảo hữu cơ tự nhiên: bán đảo tây nam, vịnh đông nam, bãi bồi cửa sông, mũi Cầu Gió và cánh cung núi bắc
+// Hình dáng đảo hữu cơ tự nhiên: phân bậc cao độ mạnh rõ rệt theo từng tên địa danh (bờ cỏ & bãi lầy thấp ven biển -> ruộng bậc thang & sân đình -> gò Cây Đa -> vách đá Vách Dê -> cao nguyên Rừng Than -> sống núi Đường Mây -> ĐỈNH SẤM chọc trời!)
 function daoCao(x, z) {
   const g = (cx, cz, rx, rz) => {
     const dx = (x - cx) / rx, dz = (z - cz) / rz;
@@ -59,7 +59,7 @@ function daoCao(x, z) {
   let m =
     g(-6.3, 3.3,  4.4, 3.7) * 1.18 +
     g(-3.4, 3.1,  3.7, 3.6) * 1.05 +
-    g(-6.5, -2.1, 3.1, 2.7) * 1.12 +
+    g(-6.5, -2.1, 3.1, 2.7) * 1.15 +
     g(-1.0, 5.2,  2.15, 1.92) * 0.8 +
     g(4.6,  3.1,  4.55, 3.55) * 1.19 +
     g(1.6,  4.2,  2.4, 2.2) * 0.88 +
@@ -77,36 +77,52 @@ function daoCao(x, z) {
   m += Math.sin(x * 0.68 + z * 0.52) * 0.042 + Math.cos(x * 0.44 - z * 0.74) * 0.032;
 
   if (m < 0.34) return -0.95 + (Math.max(0, m) / 0.34) * 0.9;
-  let h = (m - 0.34) * 1.08;
+  let h = (m - 0.34) * 0.48;
 
-  // Dãy núi phía bắc phân tầng êm mượt
-  const nenNui = g(1.1, -5.1, 6.2, 3.5);
-  h += nenNui * 1.88;
-  h += g(1.4,  -6.3, 2.3, 2.0) * 1.42;
-  h += g(-2.5, -4.6, 2.15, 1.85) * 0.78;
-  h += g(5.0,  -2.4, 1.95, 1.75) * 0.52;
-  h += g(-5.4, -6.2, 2.3, 2.0) * 2.45;
-  h += g(-1.2, -7.8, 2.5, 1.9) * 2.7;
-  h += g(4.8,  -6.6, 2.6, 2.1) * 2.85;
-  h += g(7.1,  -4.4, 2.1, 1.9) * 2.05;
+  // Vùng đồng bằng thấp ven biển & cửa sông: Bờ Cỏ, Bãi Lầy, bãi cát Trốn Tìm
+  h -= g(-8.1, 4.5, 1.75, 1.65) * 0.14;
+  h -= g(1.4,  4.6, 1.65, 1.55) * 0.52;
+  h -= g(-0.9, 5.3, 1.55, 1.45) * 0.42;
+
+  // Vùng bậc trung phân rõ thế đất: sườn Ruộng Cạn, gò Cổng Gạch, đại sân Sân Đình, mũi đất Cầu Gió
+  h += g(-6.0, 1.9, 2.25, 1.85) * 0.38;
+  h += g(-3.7, 4.6, 1.85, 1.65) * 0.16;
+  h += g(5.9,  4.1, 2.35, 2.00) * 0.64;
+  h += g(8.1,  0.4, 1.95, 1.60) * 0.55;
+
+  // Gò Cây Đa cổ thụ nhô cao nổi bật phía tây bắc Bãi Sương
+  h += g(-6.5, -2.1, 2.40, 2.05) * 0.92;
+
+  // Cánh cung núi đá Đỉnh Sấm Khan phân tầng cao vút: Vách Dê -> Rừng Than -> Đường Mây -> ĐỈNH SẤM
+  const nenNui = g(1.0, -5.2, 6.2, 3.35);
+  h += nenNui * 1.55;
+  h += g(5.0,  -2.4, 1.85, 1.65) * 0.88; // Vách Dê: vách đá dựng
+  h += g(1.8,  -3.5, 2.05, 1.75) * 0.95; // Rừng Than: cao nguyên than núi lửa
+  h += g(-2.5, -4.6, 2.25, 1.85) * 1.58; // Đường Mây: sống núi xuyên mây
+  h += g(1.4,  -6.3, 2.45, 2.05) * 2.15; // ĐỈNH SẤM: đỉnh núi cao nhất toàn đảo
+  // Dãy đỉnh núi phông nền hùng vĩ phía sau
+  h += g(-5.4, -6.2, 2.3, 2.0) * 2.55;
+  h += g(-1.2, -7.8, 2.5, 1.9) * 2.95;
+  h += g(4.8,  -6.6, 2.6, 2.1) * 3.05;
+  h += g(7.1,  -4.4, 2.1, 1.9) * 2.15;
 
   // Ruộng bậc thang mượt mà (dùng hàm trơn thay vì Math.floor gãy bậc răng cưa!)
   const ruongW = g(-6.2, 1.9, 2.1, 1.7);
   if (ruongW > 0.2) {
-    const u = h * 3.8;
+    const u = h * 4.2;
     const fl = Math.floor(u), fr = u - fl;
     const sm = fl + (fr < 0.72 ? fr * 0.16 : 0.1152 + ((fr - 0.72) / 0.28) * 0.8848);
-    const bac = sm / 3.8;
-    const w = Math.min(1, (ruongW - 0.2) / 0.65) * 0.52;
+    const bac = sm / 4.2;
+    const w = Math.min(1, (ruongW - 0.2) / 0.65) * 0.56;
     h = h * (1 - w) + bac * w;
   }
 
   // Gợn đồi đất nặn mềm mại
-  h += Math.sin(x * 0.5 + z * 0.36) * 0.048 + Math.cos(x * 0.32 - z * 0.58) * 0.036;
+  h += Math.sin(x * 0.5 + z * 0.36) * 0.044 + Math.cos(x * 0.32 - z * 0.58) * 0.034;
 
-  // Khoét lòng hồ Ao Làng & Đầm Sen (đáy vẫn > 0.14 cho phép thử địa hình, bờ thoải tròn mịn)
-  h -= g(-2.0, 1.1, 1.16, 0.96) * 0.52;
-  h -= g(3.4,  1.6, 1.22, 1.0) * 0.5;
+  // Khoét lòng hồ Ao Làng & Đầm Sen (đáy vẫn > 0.24 cho phép thử địa hình, bờ thoải tròn mịn)
+  h -= g(-2.0, 1.1, 1.18, 0.98) * 0.46;
+  h -= g(3.4,  1.6, 1.24, 1.02) * 0.48;
 
   // Khoét lòng Sông Làng êm từ hồ chân thác đầu nguồn (z = -2.05) tới cửa biển phía nam
   if (z > -2.15 && z < 7.0) {
@@ -115,7 +131,7 @@ function daoCao(x, z) {
     const rong = 0.58 + (z > 4.2 ? (z - 4.2) * 0.22 : 0);
     if (ds < rong) {
       const t = 1 - ds / rong;
-      h -= t * t * (3 - 2 * t) * 0.38 * fadeIn;
+      h -= t * t * (3 - 2 * t) * 0.32 * fadeIn;
     }
   }
   // Khoét lạch nước tự nhiên dưới chân Cầu Gió nối thông ra biển hai đầu
@@ -123,7 +139,7 @@ function daoCao(x, z) {
     const dk = Math.abs(x - daoKenhX(z));
     if (dk < 0.58) {
       const t = 1 - dk / 0.58;
-      h -= t * t * (3 - 2 * t) * 0.38;
+      h -= t * t * (3 - 2 * t) * 0.36;
     }
   }
   return Math.max(-0.95, h);
@@ -589,8 +605,8 @@ function caoNenDat(wx, wz, w = 2.0, d = 1.6) {
     daoWY((wx + hw) / DAO_W, (wz + hd) / DAO_W),
   ];
   const wy = Math.max(0.24, Math.max(...hs) - 0.03);
-  const minY = Math.min(...hs) - 0.6;
-  return { wy, mongH: Math.max(0.48, wy - minY) };
+  const minY = Math.min(...hs) - 1.45;
+  return { wy, mongH: Math.max(0.75, wy - minY) };
 }
 
 // Bệ thềm chữ nhật giật cấp đá ong / gạch Bát Tràng / đá xanh cắm sâu vào nền dốc, có bậc tam cấp mặt tiền khớp khít (0 hở chân, 0 tràn trụ!)
@@ -934,6 +950,21 @@ class Bando3D {
     this.datU = null;
     this.songVenU = null;
     this.thacU = null;
+    // Hệ thống mây mù 3D che vùng/ải chưa mở & hiệu ứng xua tan mây mù + trang trí Tết 3D theo vùng và ngày/đêm
+    this.suongDa = null;
+    this.suongVung = [null, null, null];
+    this.suongMat = null;
+    this.xuaList = [];
+    this.xuaFx = [];
+    this.tetVung = [null, null, null];
+    this.tetHoat = [];
+    this.tetDenMat = [];
+    this.tetHero = null;
+    this.hoaBay = null;
+    this.phao3D = null;
+    this._moVung = [true, true, true];
+    this._moAi = new Array(12).fill(true);
+    this._daMo = true;
   }
 
   _g(geo) { this.geos.push(geo); return geo; }
@@ -1072,7 +1103,9 @@ class Bando3D {
       mesh.position.set(wx, wy, wz);
     }
     this.s.add(mesh);
-    this.quangDem.push({ mesh, mat: mesh.material, sz, opNight, opDay, ph, flat });
+    const qV = (wz < -1.2 * DAO_W && wx > -4.5 * DAO_W) ? 2 : (wx > 0.5 * DAO_W ? 1 : 0);
+    const qDa = Math.hypot(wx - daoWX(-6.5), wz - daoWZ(-2.1)) < 4.5;
+    this.quangDem.push({ mesh, mat: mesh.material, sz, opNight, opDay, ph, flat, v: qV, da: qDa });
     return mesh;
   }
 
@@ -1175,7 +1208,7 @@ class Bando3D {
     if (r.shadowMap.enabled) {
       this.sun.castShadow = true;
       this.sun.shadow.mapSize.set(2048, 2048);
-      Object.assign(this.sun.shadow.camera, { left: -34, right: 34, top: 32, bottom: -32, near: 2, far: 115 });
+      Object.assign(this.sun.shadow.camera, { left: -34, right: 34, top: 34, bottom: -34, near: 2, far: 145 });
       this.sun.shadow.bias = -0.0006;
       this.sun.shadow.normalBias = 0.04;
       this.sun.shadow.radius = 2.2;
@@ -1185,12 +1218,12 @@ class Bando3D {
     s.add(this.hemi, this.sun, this.sun.target, this.rim);
 
     const DEN_VUNG = [
-      { x: -3.7, z: 4.6,  dy: 3.0, col: 0xffa836, dist: 16, dayI: 0.0, nightI: 7.6, spd: 3.1, amp: 0.14 },
-      { x: -2.0, z: 1.1,  dy: 2.6, col: 0xffc04c, dist: 15, dayI: 0.0, nightI: 6.4, spd: 2.5, amp: 0.12 },
-      { x: 5.9,  z: 4.1,  dy: 3.4, col: 0xff8228, dist: 19, dayI: 0.0, nightI: 9.0, spd: 4.6, amp: 0.18 },
-      { x: 3.4,  z: 1.6,  dy: 2.4, col: 0x54f4de, dist: 15, dayI: 0.0, nightI: 6.6, spd: 2.2, amp: 0.16 },
-      { x: 1.8,  z: -3.5, dy: 2.8, col: 0xff4a16, dist: 18, dayI: 1.8, nightI: 9.4, spd: 5.2, amp: 0.22 },
-      { x: -6.5, z: -2.1, dy: 3.6, col: 0x80ffa6, dist: 16, dayI: 0.0, nightI: 7.4, spd: 2.4, amp: 0.16 },
+      { x: -3.7, z: 4.6,  dy: 3.0, col: 0xffa836, dist: 16, dayI: 0.0, nightI: 7.6, spd: 3.1, amp: 0.14, v: 0 },
+      { x: -2.0, z: 1.1,  dy: 2.6, col: 0xffc04c, dist: 15, dayI: 0.0, nightI: 6.4, spd: 2.5, amp: 0.12, v: 0 },
+      { x: 5.9,  z: 4.1,  dy: 3.4, col: 0xff8228, dist: 19, dayI: 0.0, nightI: 9.0, spd: 4.6, amp: 0.18, v: 1 },
+      { x: 3.4,  z: 1.6,  dy: 2.4, col: 0x54f4de, dist: 15, dayI: 0.0, nightI: 6.6, spd: 2.2, amp: 0.16, v: 1 },
+      { x: 1.8,  z: -3.5, dy: 2.8, col: 0xff4a16, dist: 18, dayI: 1.8, nightI: 9.4, spd: 5.2, amp: 0.22, v: 2 },
+      { x: -6.5, z: -2.1, dy: 3.6, col: 0x80ffa6, dist: 16, dayI: 0.0, nightI: 7.4, spd: 2.4, amp: 0.16, v: 0, da: true },
     ];
     for (const d of DEN_VUNG) {
       const l = new THREE.PointLight(d.col, d.dayI, d.dist, 1.4);
@@ -1218,6 +1251,8 @@ class Bando3D {
     this._dungSongHoVaThac(gop, gopSon, M);
     this._dungBoBien(gop, M);
     this._dungLangVaThucVat(gop, M);
+    this._dungTet(M);
+    this._dungSuongVung();
     this._dungDat(nhe);
 
     const matGop = this._m(new THREE.MeshStandardMaterial({
@@ -1250,6 +1285,8 @@ class Bando3D {
     this._dungDenTroi();
     this._dungThoiTiet();
     this._dungDomDomDem();
+    this._dungHoaTetBay();
+    this._dungPhao3D();
 
     this.troiCur = Object.assign({}, daoTroi(12, 0));
     this.nightF = 0;
@@ -1585,18 +1622,18 @@ class Bando3D {
           float wNui = (1.0 - smoothstep(nuiLine - 0.54, nuiLine + 0.54, lp.y)) * smoothstep(1.55, 3.05, dDa);
           float lavaGlow = 0.0;
           if (wNui > 0.005) {
-            float hN = clamp((vCao - 0.32) / 2.8, 0.0, 1.0);
-            float strata = 0.5 + 0.5 * sin(vCao * 15.5 + n1 * 4.6 + lp.x * 0.8);
-            float ridge = smoothstep(0.62, 0.92, strata);
-            float mossPatch = smoothstep(0.56, 0.82, n1) * (1.0 - smoothstep(0.45, 0.85, hN));
+            float hN = clamp((vCao - 0.36) / 3.95, 0.0, 1.0);
+            float strata = 0.5 + 0.5 * sin(vCao * 11.5 + n1 * 4.6 + lp.x * 0.8);
+            float ridge = smoothstep(0.60, 0.90, strata);
+            float mossPatch = smoothstep(0.56, 0.82, n1) * (1.0 - smoothstep(0.42, 0.80, hN));
             vec3 cFoot = mix(vec3(0.20, 0.46, 0.26), vec3(0.31, 0.56, 0.34), n2);
-            vec3 cRock = mix(vec3(0.31, 0.29, 0.42), vec3(0.48, 0.46, 0.60), strata * 0.55 + n2 * 0.45);
-            cRock = mix(cRock, vec3(0.58, 0.56, 0.70), ridge * 0.32);
-            cRock = mix(cRock, vec3(0.28, 0.47, 0.33), mossPatch * 0.55);
-            vec3 cPeak = mix(vec3(0.44, 0.42, 0.58), vec3(0.64, 0.63, 0.78), n1 * 0.6 + strata * 0.4);
-            cPeak = mix(cPeak, vec3(0.73, 0.72, 0.86), ridge * 0.25 + n3 * 0.12);
-            vec3 cMtn = mix(cFoot, cRock, smoothstep(0.06, 0.36, hN));
-            cMtn = mix(cMtn, cPeak, smoothstep(0.46, 0.86, hN));
+            vec3 cRock = mix(vec3(0.31, 0.29, 0.43), vec3(0.50, 0.48, 0.64), strata * 0.55 + n2 * 0.45);
+            cRock = mix(cRock, vec3(0.62, 0.60, 0.75), ridge * 0.34);
+            cRock = mix(cRock, vec3(0.28, 0.47, 0.33), mossPatch * 0.52);
+            vec3 cPeak = mix(vec3(0.46, 0.45, 0.63), vec3(0.72, 0.72, 0.86), n1 * 0.55 + strata * 0.45);
+            cPeak = mix(cPeak, vec3(0.86, 0.86, 0.95), smoothstep(0.72, 0.98, hN) * 0.45 + ridge * 0.25);
+            vec3 cMtn = mix(cFoot, cRock, smoothstep(0.05, 0.32, hN));
+            cMtn = mix(cMtn, cPeak, smoothstep(0.44, 0.84, hN));
 
             // Quanh Chùa Đường Mây: ánh đá xanh sương lam thanh tịnh
             float dMay = length(lp - vec2(-2.5, -4.6));
@@ -1841,27 +1878,28 @@ class Bando3D {
     {
       const tz = -1.78, tx = daoSuoiX(tz);
       const wtx = daoWX(tx), wtz = daoWZ(tz), wty = daoWY(tx, tz) + 0.14;
+      const topDrop = Math.max(1.65, daoWY(tx, tz - 0.58) - wty + 0.42);
       this._dangKy(wtx, wtz - 0.25, 1.75, 'thac', true);
       for (const [dx, dy, dz, sx, sy, sz, col] of [
-        [-1.12, 0.54, -0.28, 1.28, 1.65, 1.2,  0x524e64],
-        [ 1.10, 0.52, -0.25, 1.26, 1.60, 1.18, 0x5c576e],
-        [-0.86, 0.95, -0.82, 1.18, 1.82, 1.12, 0x66617a],
-        [ 0.88, 0.92, -0.80, 1.15, 1.76, 1.10, 0x605b74],
+        [-1.12, topDrop * 0.35, -0.28, 1.28, topDrop * 1.12, 1.2,  0x524e64],
+        [ 1.10, topDrop * 0.34, -0.25, 1.26, topDrop * 1.08, 1.18, 0x5c576e],
+        [-0.86, topDrop * 0.62, -0.82, 1.18, topDrop * 1.24, 1.12, 0x66617a],
+        [ 0.88, topDrop * 0.60, -0.80, 1.15, topDrop * 1.20, 1.10, 0x605b74],
       ]) {
         gop.them(M.cone6, col, wtx + dx, wty + dy, wtz + dz, 0.1, dx * 1.4, -dx * 0.08, sx, sy, sz, 0.18);
       }
       // Gờ đá bậc thác đầu nguồn che kín mép khởi phát dòng nước (0 mép ngang cắt cứng!)
-      gop.them(M.rock, 0x3f3b50, wtx - 0.35, wty + 1.38, wtz - 0.96, 0.2, 0.7, 0.1, 1.05, 0.65, 0.82, 0.18);
-      gop.them(M.rock, 0x454156, wtx + 0.38, wty + 1.35, wtz - 0.94, -0.15, 1.8, -0.1, 1.02, 0.62, 0.80, 0.18);
+      gop.them(M.rock, 0x3f3b50, wtx - 0.35, wty + topDrop - 0.12, wtz - 0.96, 0.2, 0.7, 0.1, 1.05, 0.68, 0.82, 0.18);
+      gop.them(M.rock, 0x454156, wtx + 0.38, wty + topDrop - 0.15, wtz - 0.94, -0.15, 1.8, -0.1, 1.02, 0.66, 0.80, 0.18);
       gop.them(M.rock, 0x4b475c, wtx - 0.84, wty + 0.24, wtz + 0.22, 0.2, 0.5, 0.1, 0.84, 0.52, 0.76, 0.16);
       gop.them(M.rock, 0x4e4a5f, wtx + 0.82, wty + 0.22, wtz + 0.24, -0.15, 1.2, 0.1, 0.80, 0.50, 0.74, 0.16);
       gop.them(M.oct, 0x3e8244, wtx - 1.04, wty + 0.32, wtz + 0.12, 0, 0.3, 0, 0.72, 0.28, 0.65, 0.14);
       gop.them(M.oct, 0x468d48, wtx + 1.02, wty + 0.30, wtz + 0.14, 0, 1.1, 0, 0.70, 0.26, 0.62, 0.14);
 
       const wfCurve = new THREE.CatmullRomCurve3([
-        new THREE.Vector3(wtx, wty + 1.52, wtz - 0.92),
-        new THREE.Vector3(wtx, wty + 1.05, wtz - 0.56),
-        new THREE.Vector3(wtx, wty + 0.44, wtz - 0.20),
+        new THREE.Vector3(wtx, wty + topDrop, wtz - 0.92),
+        new THREE.Vector3(wtx, wty + topDrop * 0.68, wtz - 0.56),
+        new THREE.Vector3(wtx, wty + topDrop * 0.28, wtz - 0.20),
         new THREE.Vector3(wtx, wty + 0.04, wtz + 0.18),
       ]);
       const wfSteps = 14, wfVs = [], wfUvs = [], wfIs = [];
@@ -1951,36 +1989,78 @@ class Bando3D {
     }
     this._themQuang(wxC, wyC + 0.38, wzC, 4.6, 0xffaa38, 0.46, 3.1, true);
 
-    // 5) Đèn hoa đăng trôi êm trong lòng Ao Làng & Đầm Sen
-    const gHoaDang = this._g(new THREE.ConeGeometry(0.19, 0.18, 6));
-    for (const [cx, cz, rad, n, col, yH] of [[-2.0, 1.1, 1.55, 5, 0xffd258, yAo], [3.4, 1.6, 1.65, 6, 0xff9ec8, ySen]]) {
+    // 5) Đèn hoa đăng trôi êm trong lòng Ao Làng, Đầm Sen & xuôi dòng Sông Làng về đêm (tách theo vùng đã mở)
+    const gHoaDang = this._g(new THREE.ConeGeometry(0.21, 0.19, 6));
+    const gLoiDang = this._g(new THREE.SphereGeometry(0.09, 6, 5));
+    for (const [cx, cz, rad, n, col, yH, v] of [
+      [-2.0, 1.1, 1.55, 6, 0xffd258, yAo, 0],
+      [3.4, 1.6, 1.68, 8, 0xff9ec8, ySen, 1],
+    ]) {
       const y0 = yH + 0.08;
       for (let k = 0; k < n; k++) {
         const grp = new THREE.Group();
-        const canh = new THREE.Mesh(gHoaDang, this._m(new THREE.MeshBasicMaterial({ color: col })));
+        const canh = new THREE.Mesh(gHoaDang, this._m(new THREE.MeshBasicMaterial({ color: k % 2 ? col : 0xffe47a })));
         canh.rotation.x = Math.PI;
-        const loi = new THREE.Mesh(this._g(new THREE.SphereGeometry(0.09, 6, 5)), this._m(new THREE.MeshBasicMaterial({ color: 0xfff8d6 })));
+        const loi = new THREE.Mesh(gLoiDang, this._m(new THREE.MeshBasicMaterial({ color: 0xfff8d6 })));
         loi.position.y = 0.06;
         const hal = new THREE.Sprite(this._m(new THREE.SpriteMaterial({
-          map: this.quangTex, color: col, transparent: true, opacity: 0.75, blending: THREE.AdditiveBlending, depthWrite: false,
+          map: this.quangTex, color: col, transparent: true, opacity: 0.78, blending: THREE.AdditiveBlending, depthWrite: false,
         })));
-        hal.scale.set(1.1, 1.1, 1); hal.position.y = 0.08;
+        hal.scale.set(1.18, 1.18, 1); hal.position.y = 0.08;
         grp.add(canh, loi, hal);
         grp.position.set(daoWX(cx), y0, daoWZ(cz));
         grp.visible = false;
         this.s.add(grp);
-        this.hoaDang.push({ grp, cx: daoWX(cx), cz: daoWZ(cz), y0, rad: rad * (0.68 + (k % 2) * 0.16), ang: k * Math.PI * 2 / n, spd: (k % 2 ? 1 : -1) * (0.28 + (k % 3) * 0.08) });
+        this.hoaDang.push({ grp, v, kieu: 'ho', cx: daoWX(cx), cz: daoWZ(cz), y0, rad: rad * (0.68 + (k % 2) * 0.16), ang: k * Math.PI * 2 / n, spd: (k % 2 ? 1 : -1) * (0.28 + (k % 3) * 0.08) });
       }
+    }
+    // Hoa đăng thả trôi dọc Sông Làng lễ hội Tết ban đêm
+    for (let k = 0; k < 7; k++) {
+      const grp = new THREE.Group();
+      const cH = k % 3 === 0 ? 0xff7fa8 : k % 3 === 1 ? 0xffd248 : 0xff6238;
+      const canh = new THREE.Mesh(gHoaDang, this._m(new THREE.MeshBasicMaterial({ color: cH })));
+      canh.rotation.x = Math.PI;
+      const loi = new THREE.Mesh(gLoiDang, this._m(new THREE.MeshBasicMaterial({ color: 0xfff9da })));
+      loi.position.y = 0.06;
+      const hal = new THREE.Sprite(this._m(new THREE.SpriteMaterial({
+        map: this.quangTex, color: cH, transparent: true, opacity: 0.8, blending: THREE.AdditiveBlending, depthWrite: false,
+      })));
+      hal.scale.set(1.15, 1.15, 1); hal.position.y = 0.08;
+      grp.add(canh, loi, hal);
+      grp.visible = false;
+      this.s.add(grp);
+      this.hoaDang.push({ grp, v: 0, kieu: 'song', ph: k / 7, spd: 0.055 + (k % 3) * 0.01, off: ((k % 3) - 1) * 0.34 });
     }
   }
 
-  // 12 cửa vào ải với bệ móng thiết kế riêng vừa khít từng công trình (0 bệ tròn thừa thãi, 0 trụ lơ lửng, 0 chồng lấn!)
+  // Dựng cụm mây 3D bồng bềnh nhiều tầng (lấy dáng từ polypizza_cloud_*.glb) che kín hoàn toàn công trình/vùng chưa mở
+  _taoCumMay3D(gPuff, mat, puffs) {
+    const grp = new THREE.Group();
+    const list = [];
+    for (let k = 0; k < puffs.length; k++) {
+      const [px, py, pz, sx, sy, sz] = puffs[k];
+      const mesh = new THREE.Mesh(gPuff, mat);
+      mesh.position.set(px, py, pz);
+      mesh.scale.set(sx, sy, sz);
+      mesh.rotation.y = k * 0.9;
+      grp.add(mesh);
+      const ang = Math.atan2(pz, px) + (k % 2 ? 0.35 : -0.35);
+      const rad = Math.hypot(px, pz) + 0.5;
+      list.push({ mesh, x0: px, y0: py, z0: pz, sx, sy, sz, ang, rad, ph: k * 1.13 });
+    }
+    grp.userData.puffs = list;
+    return grp;
+  }
+
+  // 12 cửa vào ải (đã bỏ hoàn toàn bảng hiệu chữ, thay bằng mây mù 3D dày đặc che kín khi chưa mở!)
   _dungCacMoc(gop, gopSon, M) {
     const mDo = this._matClay(0xd93628), mVang = this._matClay(0xe8b948), mGo = this._matClay(0x6e3d20),
       mLa = this._matClay(0x45a342), mMay = this._matClay(0xf3f7fc, 0.92),
-      mSuong = this._m(new THREE.MeshLambertMaterial({ color: 0xe3eef4, transparent: true, opacity: 0.86 }));
+      mSuong = this._m(new THREE.MeshLambertMaterial({ color: 0xf0f6fc, transparent: true, opacity: 0.96 }));
+    this.suongMat = mSuong;
     const gDen = this._g(new THREE.SphereGeometry(0.18, 10, 8));
-    const gFog = this._g(new THREE.IcosahedronGeometry(0.86, 1));
+    const gFog = this._g(new THREE.IcosahedronGeometry(1.0, 2));
+    this._gFogPuff = gFog;
 
     DAO_AI.forEach((m, i) => {
       const wx = daoWX(m.x), wz = daoWZ(m.z);
@@ -2052,7 +2132,6 @@ class Bando3D {
         co.position.set(0.28, 3.68, 0);
         this.hoatVat.push({ k: 'co', obj: co, ph: 1.2 });
         prop.add(co);
-        this._themBien(wx, wy, wz, m.ten, m.cd, { sc: 1.04, hy: 2.04, hz: 0.78, cdX: 0.94, cdY: 1.08, cdZ: 0.7, yChan: 0.18 });
         this._themQuang(wx, wy + 0.24, wz + 0.3, 6.4, 0xff9e32, 0.68, i, true);
       } else if (m.loai === 'ao') {
         // Ải 3 (TRÙM) — AO LÀNG: Thủy Đình 2 tầng trên đài đá bát giác viền vàng + cầu son đáp lên bến gạch bờ nam!
@@ -2072,7 +2151,6 @@ class Bando3D {
         for (const dz of [1.25, 2.15]) gop.them(M.cyl6, 0x5c341d, wx, wy + 0.05, wz + dz, 0, 0, 0, 0.18, 0.98, 0.18, 0.1);
         for (const dx of [-0.47, 0.47]) gopSon.them(M.box, 0xcf3c26, wx + dx, wy + 0.76, wz + 1.82, 0, 0, 0, 0.08, 0.26, 2.08, 0.1);
         this._themCuaSo(wx, wy + 1.2, wz, 0.82, 0.68, 0.82, 0, 0xffd65c);
-        this._themBien(wx, wy, wz, m.ten, null, { sc: 0.98, hy: 1.88, hz: 1.56, khongCD: 1, yChan: 0.54 });
         this._themQuang(wx, wy + 1.38, wz, 4.0, 0xffc64a, 0.85, i, false);
         this._themQuang(wx, wy + 0.42, wz, 6.4, 0xffb236, 0.58, i, true);
       } else if (m.loai === 'lay') {
@@ -2139,7 +2217,6 @@ class Bando3D {
           prop.add(la, dai, bup, nhuy);
         }
         this._themCuaSo(wx, wy + 1.74, wz + 0.72, 0.56, 0.46, 0.06, 0, 0xffd268);
-        this._themBien(wx, wy, wz, m.ten, null, { sc: 0.96, hy: 1.92, hz: 1.58, khongCD: 1, yChan: 0.58 });
         this._themQuang(wx, wy + 0.4, wz, 6.8, 0x52f2dc, 0.64, i, true);
         this._themQuang(wx, wy + 1.38, wz, 3.6, 0xff82cf, 0.74, i + 1, false);
       } else if (m.loai === 'dinh') {
@@ -2172,7 +2249,6 @@ class Bando3D {
             this._dangKy(gx, gz, 0.86, 'cho');
           }
         }
-        this._themBien(wx - 1.85, wy, wz + 3.55, 'CHỢ QUÊ', null, { sc: 0.7, hy: 1.28, hz: 0.1, rotY: 0.08, khongCD: 1, nen: '#6b2814' });
         for (const dx of [-2.05, 2.05]) {
           gop.them(M.cyl6, 0x6b3a1e, wx + dx, wy + 1.18, wz + 0.72, 0, 0, 0, 0.08, 2.45, 0.08, 0.1);
           const laC = new THREE.Mesh(this._g(new THREE.BoxGeometry(0.38, 0.88, 0.05)), dx < 0 ? mDo : mVang);
@@ -2185,7 +2261,6 @@ class Bando3D {
         gop.them(M.cyl8, 0x6e645c, wx, wy + 0.12, wz + 2.05, 0, 0, 0, 0.76, 0.16, 0.76, 0.1);
         this.hoatVat.push({ k: 'lua', obj: lua, ph: 0.7 });
         prop.add(lua);
-        this._themBien(wx, wy, wz, m.ten, m.cd, { sc: 1.12, hy: 1.98, hz: 0.72, cdX: 1.56, cdY: 1.12, cdZ: 0.64, yChan: 0.28 });
         this._themQuang(wx, wy + 0.75, wz + 2.05, 4.0, 0xff8424, 0.92, i, false, 0.18);
         this._themQuang(wx, wy + 0.26, wz + 0.8, 8.6, 0xff8c28, 0.74, i, true);
       } else if (m.loai === 'cau') {
@@ -2207,7 +2282,6 @@ class Bando3D {
           }
         }
         gop.maiCong(wx, wy + 1.72, wz, 4.62, 2.04, 1.06, 0xd84226, 0xf2c846, 0, true);
-        this._themBien(wx, wy, wz, m.ten, null, { sc: 0.98, hy: 1.84, hz: 1.08, khongCD: 1, khongTru: 1 });
         this._themQuang(wx, wy + 1.18, wz, 3.8, 0xffc64a, 0.84, i, false);
         this._themQuang(wx, wy + 0.34, wz, 6.2, 0xffb438, 0.56, i, true);
       } else if (m.loai === 'vach') {
@@ -2265,7 +2339,6 @@ class Bando3D {
           prop.add(cu);
         }
         this._themCuaSo(wx, wy + 0.96, wz + 0.64, 0.56, 0.48, 0.06, 0, 0xffe07a);
-        this._themBien(wx, wy, wz, m.ten, null, { sc: 0.94, hy: 1.58, hz: 1.22, cdZ: 1.16, yChan: 0.18, khongCD: 1, nen: '#263f66' });
         this._themQuang(wx, wy + 1.0, wz, 5.0, 0x8cc8ff, 0.68, i, false);
       } else if (m.loai === 'sam') {
         // Ải 11 (TRÙM) — ĐỈNH SẤM: Đàn tế bát giác 2 tầng viền vàng kim + bậc thềm đá đón thẳng đường núi + Đền Thượng uy nghi!
@@ -2304,7 +2377,6 @@ class Bando3D {
         this.setTia = new THREE.Mesh(boltGeo, boltMat);
         grp.add(this.setTia);
 
-        this._themBien(wx, wy, wz, m.ten, m.cd, { sc: 1.12, hy: 2.08, hz: 1.28, cdX: 1.36, cdY: 1.18, cdZ: 1.18, yChan: 0.34, nen: '#2a1d4f' });
         this._themQuang(wx, wy + 1.68, wz + 0.5, 6.2, 0x7cd8ff, 0.9, i, false, 0.22);
         this._themQuang(wx, wy + 0.38, wz, 7.8, 0x64b8ff, 0.68, i, true, 0.12);
       }
@@ -2324,19 +2396,26 @@ class Bando3D {
       grp.add(den, hal);
       this.denMoc.push({ mesh: den, mat: denMat, hal, halMat });
 
-      const fogG = new THREE.Group();
-      for (let k = 0; k < 5; k++) {
-        const ag = k * Math.PI * 0.4 + i * 0.6;
-        const puff = new THREE.Mesh(gFog, mSuong);
-        puff.position.set(Math.cos(ag) * 1.05, 1.25 + (k % 2) * 0.45, Math.sin(ag) * 1.05);
-        puff.scale.set(1.4, 0.82, 1.4);
-        fogG.add(puff);
-      }
+      // Cụm mây mù 3D dày đặc 2 tầng ôm trọn toàn bộ công trình ải chưa mở (bồng bềnh kiểu polypizza_cloud)
+      const fMat = this._m(new THREE.MeshLambertMaterial({ color: 0xf0f6fc, transparent: true, opacity: 0.97 }));
+      const scF = m.loai === 'dinh' ? 1.32 : m.loai === 'sam' ? 1.28 : m.boss ? 1.18 : 1.06;
+      const fogPuffs = [
+        [0, 2.35, 0, 2.45 * scF, 1.48 * scF, 2.25 * scF],
+        [-1.75 * scF, 1.48,  0.75 * scF, 1.92 * scF, 1.26 * scF, 1.80 * scF],
+        [ 1.78 * scF, 1.54,  0.65 * scF, 1.95 * scF, 1.28 * scF, 1.82 * scF],
+        [ 0.15 * scF, 1.42,  1.65 * scF, 1.88 * scF, 1.22 * scF, 1.76 * scF],
+        [-1.45 * scF, 1.52, -1.25 * scF, 1.85 * scF, 1.24 * scF, 1.78 * scF],
+        [ 1.42 * scF, 1.48, -1.28 * scF, 1.82 * scF, 1.22 * scF, 1.75 * scF],
+        [-0.72 * scF, 2.75, -0.35 * scF, 1.55 * scF, 1.18 * scF, 1.48 * scF],
+        [ 0.88 * scF, 2.68,  0.32 * scF, 1.52 * scF, 1.15 * scF, 1.45 * scF],
+      ];
+      const fogG = this._taoCumMay3D(gFog, fMat, fogPuffs);
+      fogG.userData.mat = fMat;
       grp.add(fogG);
       this.suong.push(fogG);
 
       this.s.add(grp);
-      this.moc.push({ i, x: m.x, z: m.z, wx, wy, wz, yRing, grp, prop, boss: !!m.boss });
+      this.moc.push({ i, a: m.a, x: m.x, z: m.z, wx, wy, wz, yRing, grp, prop, boss: !!m.boss });
     });
   }
 
@@ -2354,7 +2433,6 @@ class Bando3D {
     gop.them(M.box, 0x827c74, mx, wdy + 0.02, mz, 0, -0.35, 0, 1.28, 0.42, 1.18, 0.1);
     gop.them(M.box, 0xcf3c26, mx, wdy + 0.56, mz, 0, -0.35, 0, 0.92, 0.84, 0.8, 0.1);
     gop.maiCong(mx, wdy + 1.0, mz, 1.38, 1.24, 0.56, 0xe8b944, 0x9c3218, -0.35, true);
-    this._themBien(wdx + 0.18, wdy, wdz + 0.1, da.ten, null, { sc: 0.86, hy: 1.68, hz: 2.38, yChan: 0.05, khongCD: 1, nen: '#215428' });
 
     const gDa = new THREE.Group();
     gDa.position.set(wdx, wdy, wdz);
@@ -2386,6 +2464,25 @@ class Bando3D {
     denG.add(bauDen, napDen);
     this.daDen = denG;
     gDa.add(denG);
+
+    // Cụm mây mù 3D che kín hoàn toàn cả tán Cây Đa Cổ Thụ khi chưa mở khóa (S.clear < DA_MO)
+    const fDaMat = this._m(new THREE.MeshLambertMaterial({ color: 0xf0f6fc, transparent: true, opacity: 0.98 }));
+    const fogDa = this._taoCumMay3D(this._gFogPuff, fDaMat, [
+      [0, 3.6, 0, 3.8, 2.5, 3.5],
+      [0, 6.0, 0, 3.4, 2.2, 3.2],
+      [-2.4, 2.4,  1.2, 2.6, 1.8, 2.4],
+      [ 2.5, 2.4,  1.1, 2.7, 1.8, 2.5],
+      [ 0.2, 2.2,  2.4, 2.5, 1.7, 2.3],
+      [-2.1, 2.6, -1.8, 2.5, 1.8, 2.4],
+      [ 2.2, 2.6, -1.7, 2.5, 1.8, 2.4],
+      [-1.4, 5.2, -0.5, 2.6, 1.9, 2.4],
+      [ 1.5, 5.1,  0.5, 2.5, 1.8, 2.3],
+      [ 0.0, 4.9,  1.4, 2.4, 1.7, 2.2],
+    ]);
+    fogDa.userData.mat = fDaMat;
+    gDa.add(fogDa);
+    this.suongDa = fogDa;
+
     this.s.add(gDa);
     this.daPos = { x: da.x, z: da.z, wx: wdx, wy: wdy, wz: wdz, grp: gDa };
 
@@ -2592,7 +2689,7 @@ class Bando3D {
     for (let tr = 0; tr < 900 && (nCo < 185 || nBui < 44); tr++) {
       const x = -9.8 + R() * 19.6, z = -6.2 + R() * 12.6;
       const h = daoCao(x, z);
-      if (h < 0.28 || h > 2.25) continue;
+      if (h < 0.28 || h > 2.4) continue;
       if (z < -1.5 && Math.hypot(x - 1.8, z + 3.5) < 2.35) continue;
       if (Math.hypot(x - 5.9, z - 4.4) < 2.85) continue;
       const wx = daoWX(x), wz = daoWZ(z);
@@ -2609,6 +2706,498 @@ class Bando3D {
         const cCo = isBac ? 0x4e7e48 : x < 0 ? (R() < 0.5 ? 0x4cb845 : 0x66cc50) : (R() < 0.5 ? 0x6cc248 : 0x86d054);
         veKhomCo(gop, M, wx, h * DAO_H, wz, 0.82 + R() * 0.55, cCo, (!isBac && R() < 0.28) ? HOA[(R() * HOA.length) | 0] : 0);
         nCo++;
+      }
+    }
+  }
+
+  // Trang trí Tết 3D đặc trưng cho từng vùng trên bản đồ đảo sống (luôn bật 1 kiểu đồng nhất, khác biệt rõ theo vùng và ngày/đêm!)
+  _dungTet(M) {
+    const gops = [new GopDat(), new GopDat(), new GopDat()];
+    const gopsSon = [new GopDat(), new GopDat(), new GopDat()];
+    const grpV = [new THREE.Group(), new THREE.Group(), new THREE.Group()];
+    this.tetVung = grpV;
+
+    const gLan = this._g(new THREE.SphereGeometry(0.18, 10, 8));
+    const gCap = this._g(new THREE.CylinderGeometry(0.12, 0.14, 0.08, 8));
+    const gTass = this._g(new THREE.CylinderGeometry(0.025, 0.04, 0.22, 6));
+    const gFlag = this._g(new THREE.BoxGeometry(0.54, 0.28, 0.04));
+    const gPhuon = this._g(new THREE.BoxGeometry(0.24, 1.05, 0.04));
+    const mVang = this._matClay(0xf5c842, 0.35);
+    const mDo = this._matClay(0xd92b24, 0.55);
+    const mVangCo = this._matClay(0xffc938, 0.45);
+
+    const mkDenMat = (col, em) => {
+      const mat = this._m(new THREE.MeshStandardMaterial({
+        color: col, emissive: em, emissiveIntensity: 0.12, roughness: 0.38, metalness: 0.06,
+      }));
+      this.tetDenMat.push({ mat, dayI: 0.12, nightI: 1.75 });
+      return mat;
+    };
+    const mDenDo = mkDenMat(0xe83224, 0xff5a1f);
+    const mDenVang = mkDenMat(0xffc942, 0xffa61c);
+    const mDenAndon = mkDenMat(0xffe6a8, 0xffb236);
+
+    // Tạo cây hoa Tết 3D (Hoa Đào hồng / Hoa Mai vàng / Đào Rừng tuyết) dáng đất nặn nhiều tầng cánh rực rỡ
+    const veCayHoa = (v, lx, lz, sc, c1, c2, c3) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      if (!datLienAnToan(wx, wz, 0.65, 0.20)) return;
+      const wy = daoWY(lx, lz);
+      const g = gops[v];
+      g.doan(wx, wy - 0.18 * sc, wz, wx + 0.14 * sc, wy + 0.88 * sc, wz - 0.06 * sc, 0.20 * sc, 0.12 * sc, 0x4e2d1d, 7);
+      g.doan(wx + 0.14 * sc, wy + 0.88 * sc, wz - 0.06 * sc, wx - 0.16 * sc, wy + 1.56 * sc, wz + 0.12 * sc, 0.12 * sc, 0.06 * sc, 0x4e2d1d, 6);
+      g.doan(wx + 0.12 * sc, wy + 0.92 * sc, wz - 0.04 * sc, wx + 0.56 * sc, wy + 1.48 * sc, wz - 0.24 * sc, 0.10 * sc, 0.05 * sc, 0x5c3724, 6);
+      g.doan(wx + 0.04 * sc, wy + 1.05 * sc, wz + 0.04 * sc, wx - 0.48 * sc, wy + 1.42 * sc, wz - 0.26 * sc, 0.09 * sc, 0.04 * sc, 0x5c3724, 6);
+      const blobs = [
+        [0.0, 1.88, 0.02, 1.12, 0.72, 1.06, c1],
+        [-0.56, 1.56, 0.22, 0.86, 0.62, 0.82, c2],
+        [ 0.62, 1.62, -0.18, 0.88, 0.64, 0.84, c1],
+        [-0.42, 1.52, -0.42, 0.78, 0.56, 0.76, c3],
+        [ 0.28, 1.68,  0.46, 0.76, 0.54, 0.74, c2],
+        [ 0.06, 2.24, -0.04, 0.72, 0.52, 0.70, c3],
+      ];
+      for (const [dx, dy, dz, sx, sy, sz, hex] of blobs) {
+        g.them(M.ico1, hex, wx + dx * sc, wy + dy * sc, wz + dz * sc, 0, dx * 3, 0, sx * sc, sy * sc, sz * sc, 0.12);
+      }
+      // Chậu gốm đỏ viền vàng dưới gốc cho cây đặt gần cổng/đình
+      g.them(M.cyl8, 0xb83024, wx, wy + 0.12 * sc, wz, 0, 0, 0, 0.54 * sc, 0.32 * sc, 0.54 * sc, 0.08);
+      gopsSon[v].them(M.cyl8, 0xf2c846, wx, wy + 0.28 * sc, wz, 0, 0, 0, 0.58 * sc, 0.06 * sc, 0.58 * sc, 0.06);
+    };
+
+    // Tạo lồng đèn treo 3D có chóp vàng & tua rua đung đưa
+    const themDenTreo = (v, wx, wy, wz, sc = 1.0, vang = false, ph = 0) => {
+      const dg = new THREE.Group();
+      dg.position.set(wx, wy, wz);
+      const bau = new THREE.Mesh(gLan, vang ? mDenVang : mDenDo);
+      bau.scale.set(0.92 * sc, 1.18 * sc, 0.92 * sc);
+      const c1 = new THREE.Mesh(gCap, mVang); c1.position.y = 0.20 * sc; c1.scale.setScalar(sc);
+      const c2 = new THREE.Mesh(gCap, mVang); c2.position.y = -0.20 * sc; c2.scale.setScalar(sc);
+      const tua = new THREE.Mesh(gTass, mVang); tua.position.y = -0.34 * sc; tua.scale.setScalar(sc);
+      const halMat = this._m(new THREE.SpriteMaterial({
+        map: this.quangTex, color: vang ? 0xffcc42 : 0xff6b2e, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      }));
+      const hal = new THREE.Sprite(halMat);
+      hal.scale.set(2.2 * sc, 2.2 * sc, 1);
+      dg.add(bau, c1, c2, tua, hal);
+      grpV[v].add(dg);
+      this.tetHoat.push({ k: 'den', obj: dg, hal, halMat, ph, v });
+    };
+
+    // Tạo dây đèn lồng vắt cong 2 đầu trụ
+    const veCongDen = (v, wx, wy, wz, w, h, rotY = 0, soDen = 5) => {
+      const g = gops[v], gs = gopsSon[v];
+      const ca = Math.cos(rotY), sa = Math.sin(rotY);
+      const toW = (lx, ly, lz) => [wx + lx * ca + lz * sa, wy + ly, wz - lx * sa + lz * ca];
+      for (const sgn of [-1, 1]) {
+        const [px, py, pz] = toW(sgn * w * 0.5, 0, 0);
+        g.doan(px, py - 0.35, pz, px, py + h, pz, 0.12, 0.09, 0x9e221b, 8);
+        gs.them(M.ico0, 0xffd24a, px, py + h + 0.14, pz, 0, 0, 0, 0.24, 0.24, 0.24, 0.08);
+      }
+      const [a1, a2, a3] = toW(-w * 0.5, h - 0.12, 0);
+      const [b1, b2, b3] = toW(w * 0.5, h - 0.12, 0);
+      gs.doan(a1, a2, a3, b1, b2, b3, 0.055, 0.055, 0xf2c242, 6);
+      for (let k = 0; k < soDen; k++) {
+        const u = (k + 0.5) / soDen - 0.5;
+        const sag = (1 - 4 * u * u) * 0.28;
+        const [dx, dy, dz] = toW(u * w * 0.88, h - 0.34 - sag, 0);
+        themDenTreo(v, dx, dy, dz, 0.86, k % 2 === 1, k * 1.1 + wx);
+      }
+    };
+
+    // Tạo Cây Nêu ngày Tết 3D (thân tre vươn cao, vòng khánh vàng, phướn đỏ phấp phới & lồng đèn treo ngọn)
+    const veCayNeu = (v, lx, lz) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      if (!datLienAnToan(wx, wz, 0.5, 0.20)) return;
+      const wy = daoWY(lx, lz);
+      const g = gops[v], gs = gopsSon[v];
+      g.doan(wx, wy - 0.2, wz, wx + 0.08, wy + 4.45, wz, 0.11, 0.045, 0x589a3c, 7);
+      gs.them(M.cyl10, 0xf5cc46, wx + 0.08, wy + 4.35, wz, 0, 0, 0, 0.72, 0.06, 0.72, 0.06);
+      g.them(M.ico0, 0x3b8c36, wx + 0.08, wy + 4.68, wz, 0, 0, 0, 0.62, 0.44, 0.62, 0.1);
+      const phuon = new THREE.Mesh(gPhuon, mDo);
+      phuon.position.set(wx + 0.24, wy + 3.62, wz);
+      const vienV = new THREE.Mesh(this._g(new THREE.BoxGeometry(0.28, 0.10, 0.05)), mVang);
+      vienV.position.y = -0.52;
+      phuon.add(vienV);
+      grpV[v].add(phuon);
+      this.tetHoat.push({ k: 'co', obj: phuon, ph: lx * 1.7, v });
+      themDenTreo(v, wx - 0.28, wy + 3.85, wz, 0.92, false, lx);
+    };
+
+    // Tạo Mâm Bánh Chưng, Dưa Hấu & Hộp Quà Lì Xì Tết 3D (dáng kenney_present & kenney_watermelon)
+    const veMamTet = (v, lx, lz, rotY = 0) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      if (!datLienAnToan(wx, wz, 0.55, 0.20)) return;
+      const wy = daoWY(lx, lz);
+      const g = gops[v], gs = gopsSon[v];
+      g.them(M.box, 0x8f241c, wx, wy + 0.22, wz, 0, rotY, 0, 1.18, 0.44, 0.88, 0.08);
+      gs.them(M.box, 0xd83226, wx, wy + 0.45, wz, 0, rotY, 0, 1.24, 0.06, 0.94, 0.06);
+      // 2 chiếc Bánh Chưng xanh vuông buộc lạt trắng
+      g.them(M.box, 0x2f8a36, wx - 0.28, wy + 0.62, wz - 0.08, 0, rotY + 0.2, 0, 0.36, 0.24, 0.36, 0.08);
+      g.them(M.box, 0xe8d898, wx - 0.28, wy + 0.62, wz - 0.08, 0, rotY + 0.2, 0, 0.38, 0.05, 0.05, 0.04);
+      g.them(M.box, 0xe8d898, wx - 0.28, wy + 0.62, wz - 0.08, 0, rotY + 0.2, 0, 0.05, 0.05, 0.38, 0.04);
+      // Quả Dưa Hấu tròn xanh đậm
+      g.them(M.ico1, 0x1e6e2b, wx + 0.26, wy + 0.66, wz - 0.1, 0, 0, 0, 0.34, 0.38, 0.34, 0.1);
+      // Hộp Quà / Bao Lì Xì đỏ thắt nơ vàng đặt cạnh
+      gs.them(M.box, 0xe62e24, wx + 0.04, wy + 0.62, wz + 0.22, 0, rotY - 0.15, 0, 0.30, 0.26, 0.30, 0.06);
+      gs.them(M.box, 0xffd646, wx + 0.04, wy + 0.62, wz + 0.22, 0, rotY - 0.15, 0, 0.32, 0.28, 0.06, 0.04);
+      gs.them(M.box, 0xffd646, wx + 0.04, wy + 0.62, wz + 0.22, 0, rotY - 0.15, 0, 0.06, 0.28, 0.32, 0.04);
+    };
+
+    // Tạo Dù Giấy Hội Xuân 3D (dáng polyfork_bangasa-paper-umbrella)
+    const veDuGiay = (v, lx, lz, cMai) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      if (!datLienAnToan(wx, wz, 0.45, 0.20)) return;
+      const wy = daoWY(lx, lz);
+      const g = gops[v], gs = gopsSon[v];
+      g.doan(wx, wy - 0.12, wz, wx, wy + 1.48, wz, 0.06, 0.045, 0x6e3a1e, 6);
+      gs.them(M.cone6, cMai, wx, wy + 1.54, wz, 0, lx, 0, 1.48, 0.44, 1.48, 0.1);
+      gs.them(M.ico0, 0xffd64a, wx, wy + 1.78, wz, 0, 0, 0, 0.16, 0.16, 0.16, 0.06);
+    };
+
+    // Tạo Đèn Cột Cung Đình 3D (dáng polyfork_andon-floor-lantern) cho vùng núi Đỉnh Sấm Khan
+    const veDenCot = (v, lx, lz) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      if (!datLienAnToan(wx, wz, 0.42, 0.20)) return;
+      const wy = daoWY(lx, lz);
+      const g = gops[v], gs = gopsSon[v];
+      g.them(M.box, 0x4d2616, wx, wy + 0.22, wz, 0, 0, 0, 0.56, 0.46, 0.56, 0.1);
+      g.doan(wx, wy + 0.4, wz, wx, wy + 1.42, wz, 0.11, 0.09, 0x5c2c18, 8);
+      gs.them(M.cone4, 0xc83222, wx, wy + 2.02, wz, 0, Math.PI * 0.25, 0, 0.82, 0.34, 0.82, 0.08);
+      gs.them(M.ico0, 0xffd64a, wx, wy + 2.22, wz, 0, 0, 0, 0.16, 0.22, 0.16, 0.06);
+      const core = new THREE.Mesh(this._g(new THREE.BoxGeometry(0.36, 0.48, 0.36)), mDenAndon);
+      core.position.set(wx, wy + 1.62, wz);
+      const halMat = this._m(new THREE.SpriteMaterial({
+        map: this.quangTex, color: 0xffb838, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      }));
+      const hal = new THREE.Sprite(halMat);
+      hal.scale.set(2.5, 2.5, 1);
+      hal.position.set(wx, wy + 1.62, wz);
+      grpV[v].add(core, hal);
+      this.tetHoat.push({ k: 'den', obj: core, hal, halMat, ph: lx * 2.1 + lz, v, fixed: true });
+    };
+
+    // Tạo Cờ Phướn Đền Thượng 3D phấp phới trên gió núi
+    const veCoPhuon = (v, lx, lz, vang = false) => {
+      const wx = daoWX(lx), wz = daoWZ(lz);
+      if (!datLienAnToan(wx, wz, 0.35, 0.20)) return;
+      const wy = daoWY(lx, lz);
+      gops[v].doan(wx, wy - 0.18, wz, wx, wy + 2.85, wz, 0.07, 0.04, 0x6b2814, 6);
+      gopsSon[v].them(M.ico0, 0xffd446, wx, wy + 2.94, wz, 0, 0, 0, 0.16, 0.24, 0.16, 0.06);
+      const co = new THREE.Mesh(gFlag, vang ? mVangCo : mDo);
+      co.position.set(wx + 0.30, wy + 2.48, wz);
+      grpV[v].add(co);
+      this.tetHoat.push({ k: 'co', obj: co, ph: lx + lz * 1.5, v });
+    };
+
+    // ===== VÙNG 0 — BÃI SƯƠNG (Tết Quê Hoa Đào, Cây Nêu, Mâm Bánh Chưng & Dây Đèn Lồng) =====
+    for (const [lx, lz, sc] of [
+      [-7.2, 4.9, 1.05], [-5.2, 3.8, 0.96], [-4.6, 5.2, 1.02], [-2.7, 4.8, 1.08],
+      [-5.1, 1.4, 0.98], [-3.2, 1.9, 0.95], [-5.3, -1.6, 1.06],
+    ]) veCayHoa(0, lx, lz, sc, 0xff7aa8, 0xffa8c6, 0xffd4e4);
+    veCayNeu(0, -4.55, 4.05);
+    veCayNeu(0, -7.6, -1.4);
+    veMamTet(0, -2.95, 5.15, -0.25);
+    veMamTet(0, -7.25, 3.95, 0.38);
+    // Dây đèn lồng vắt ngang trước Cổng Gạch & trên Cầu Sông Làng
+    veCongDen(0, daoWX(-3.7), daoWY(-3.7, 5.42), daoWZ(5.42), 3.4, 2.5, 0, 5);
+    const czC = 3.1, cxC = daoSuoiX(czC);
+    veCongDen(0, daoWX(cxC), Math.max(0.32, daoWY(cxC, czC)) + 0.45, daoWZ(czC), 3.3, 2.05, 0, 4);
+
+    // ===== VÙNG 1 — VỊNH NỒM (Tết Hội Làng Hoa Mai Vàng, Cổng Đèn Lồng, Dù Giấy & Đài Trống Lân) =====
+    for (const [lx, lz, sc] of [
+      [2.6, 4.5, 1.02], [4.6, 4.9, 1.08], [7.2, 4.2, 1.05], [6.6, 2.8, 0.96],
+      [4.9, 2.2, 1.00], [2.4, 2.3, 0.95], [7.0, 0.2, 1.02],
+    ]) veCayHoa(1, lx, lz, sc, 0xffcf1f, 0xffe454, 0xfff29c);
+    // Cổng vòm đèn lồng rực rỡ trước Sân Đình & trên lối lên Cầu Gió
+    veCongDen(1, daoWX(5.9), daoWY(5.9, 5.25), daoWZ(5.25), 4.2, 2.85, 0, 6);
+    veCongDen(1, daoWX(7.15), daoWY(7.15, 0.42), daoWZ(0.42), 2.9, 2.45, Math.PI * 0.5, 4);
+    // 4 Dù Giấy Hội Xuân nhiều sắc màu tô điểm Chợ Quê
+    for (const [lx, lz, col] of [
+      [4.2, 4.1, 0xe83228], [4.3, 5.2, 0xffc82e], [7.35, 3.85, 0x2ca87a], [7.15, 5.05, 0xff6b9c],
+    ]) veDuGiay(1, lx, lz, col);
+    // Đài Trống Lân & Chiêng Đồng Hội Xuân ngay góc đông quảng trường Sân Đình
+    {
+      const tx = daoWX(5.25), tz = daoWZ(4.82), ty = daoWY(5.25, 4.82);
+      gops[1].them(M.box, 0x7a3418, tx, ty + 0.16, tz, 0, 0.2, 0, 1.25, 0.34, 1.1, 0.08);
+      gopsSon[1].them(M.cyl10, 0xd9261e, tx - 0.12, ty + 0.72, tz, 0, 0.2, Math.PI * 0.5, 0.68, 0.62, 0.68, 0.08);
+      gops[1].them(M.cyl10, 0xf7e6b8, tx - 0.12, ty + 0.72, tz, 0, 0.2, Math.PI * 0.5, 0.56, 0.66, 0.56, 0.04);
+      // Giá treo Chiêng Đồng vàng rực bên cạnh
+      gops[1].doan(tx + 0.55, ty + 0.2, tz - 0.35, tx + 0.55, ty + 1.48, tz - 0.35, 0.06, 0.05, 0x6b2814, 6);
+      gops[1].doan(tx + 0.55, ty + 0.2, tz + 0.35, tx + 0.55, ty + 1.48, tz + 0.35, 0.06, 0.05, 0x6b2814, 6);
+      gops[1].doan(tx + 0.55, ty + 1.45, tz - 0.42, tx + 0.55, ty + 1.45, tz + 0.42, 0.06, 0.06, 0x9e241c, 6);
+      gopsSon[1].them(M.cyl10, 0xffd23a, tx + 0.55, ty + 0.94, tz, 0, 0, Math.PI * 0.5, 0.56, 0.10, 0.56, 0.08);
+      veMamTet(1, 6.62, 4.82, -0.3);
+    }
+
+    // ===== VÙNG 2 — ĐỈNH SẤM KHAN (Đào Rừng Tuyết, Đèn Cột Cung Đình, Cờ Phướn Đền Thượng & Đỉnh Đồng Giao Thừa) =====
+    for (const [lx, lz, sc] of [
+      [4.2, -1.8, 0.98], [5.8, -2.1, 0.94], [-1.5, -4.1, 1.02], [-3.4, -4.2, 0.98],
+      [0.3, -5.8, 0.95], [2.5, -5.9, 0.95],
+    ]) veCayHoa(2, lx, lz, sc, 0xffc6d8, 0xffe6ee, 0xfff8e2);
+    // 8 Đèn Cột Cung Đình soi sáng đường núi lên Đỉnh Sấm
+    for (const [lx, lz] of [
+      [4.35, -2.05], [5.65, -2.05], [1.15, -3.15], [2.45, -3.15],
+      [-1.75, -4.15], [-3.25, -4.15], [0.55, -5.55], [2.25, -5.55],
+    ]) veDenCot(2, lx, lz);
+    // 6 Cờ Phướn Đền Thượng đỏ vàng đón gió đỉnh núi
+    for (const [lx, lz, vg] of [
+      [4.1, -2.6, false], [5.9, -2.6, true], [-1.5, -4.9, true], [-3.5, -4.9, false],
+      [0.2, -6.5, false], [2.6, -6.5, true],
+    ]) veCoPhuon(2, lx, lz, vg);
+    // Đỉnh Đồng Giao Thừa trên đàn tế Đỉnh Sấm (tỏa ánh vàng rực về đêm)
+    {
+      const sx = daoWX(1.4), sz = daoWZ(-5.35), sy = daoWY(1.4, -5.35);
+      gopsSon[2].them(M.cyl10, 0xe8b434, sx, sy + 0.56, sz, 0, 0, 0, 0.88, 0.62, 0.88, 0.1);
+      gopsSon[2].them(M.cyl10, 0xffd858, sx, sy + 0.88, sz, 0, 0, 0, 0.98, 0.12, 0.98, 0.08);
+      const emMat = this._m(new THREE.MeshBasicMaterial({ color: 0xffb832 }));
+      const em = new THREE.Mesh(this._g(new THREE.ConeGeometry(0.32, 0.68, 6)), emMat);
+      em.position.set(sx, sy + 1.18, sz);
+      grpV[2].add(em);
+      this.tetHoat.push({ k: 'lua', obj: em, ph: 1.4, v: 2 });
+    }
+
+    // Xuất 3 lưới tĩnh siêu nhẹ theo từng vùng (vùng chưa mở khóa tự động ẩn gọn trong mây!)
+    const matTetClay = this._m(new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.78, metalness: 0.04, bumpMap: this.clayTex, bumpScale: 0.025,
+    }));
+    const matTetSon = this._m(new THREE.MeshStandardMaterial({
+      vertexColors: true, roughness: 0.28, metalness: 0.24, bumpMap: this.clayTex, bumpScale: 0.014,
+    }));
+    for (let v = 0; v < 3; v++) {
+      if (gops[v].P.length > 0) {
+        const m1 = new THREE.Mesh(this._g(gops[v].xuat()), matTetClay);
+        m1.castShadow = true; m1.receiveShadow = true;
+        grpV[v].add(m1);
+      }
+      if (gopsSon[v].P.length > 0) {
+        const m2 = new THREE.Mesh(this._g(gopsSon[v].xuat()), matTetSon);
+        m2.castShadow = true; m2.receiveShadow = true;
+        grpV[v].add(m2);
+      }
+      this.s.add(grpV[v]);
+    }
+  }
+
+  // Nâng cấp thêm các đạo cụ 3D tinh xảo từ gói dc.js (Đầu Rồng, Trống Lân, Bánh Chưng, Đèn Cột, Chiêng) khi dc.js tải xong
+  nangCapTet3D() {
+    if (!this.mo_ || this.tetHero || typeof LUOI === 'undefined' || typeof taoMeshDC !== 'function') return;
+    if (!LUOI.dc_daurong && !LUOI.dc_tronglan && !LUOI.dc_banhchung) return;
+    this.tetHero = [];
+    const dat = (v, ten, lx, lz, sc, ry, dy = 0) => {
+      if (!LUOI[ten] || !this.tetVung[v]) return;
+      try {
+        const m = taoMeshDC(ten);
+        if (!m) return;
+        const wx = daoWX(lx), wz = daoWZ(lz), wy = daoWY(lx, lz);
+        m.position.set(wx, wy + dy, wz);
+        m.scale.setScalar(sc);
+        m.rotation.y = ry;
+        this.tetVung[v].add(m);
+        this.tetHero.push(m);
+      } catch (_) {}
+    };
+    dat(0, 'dc_banhchung', -3.15, 4.95, 0.72, 0.35, 0.32);
+    dat(1, 'dc_daurong',    6.35, 5.15, 0.85, -0.45, 0.45);
+    dat(1, 'dc_tronglan',   5.55, 5.18, 0.75, 0.25, 0.35);
+    dat(2, 'dc_dencot',     0.72, -5.85, 0.78, 0.15, 0.2);
+    dat(2, 'dc_chieng',     2.08, -5.85, 0.75, -0.25, 0.3);
+  }
+
+  // Biển mây 3D dày đặc bao phủ trọn vẹn vùng chưa mở khóa (Vùng 1 Vịnh Nồm & Vùng 2 Đỉnh Sấm Khan)
+  _dungSuongVung() {
+    const gPuff = this._gFogPuff || this._g(new THREE.IcosahedronGeometry(1.0, 2));
+    const VUNG_MAY = [
+      null,
+      // Vùng 1 — Vịnh Nồm: biển mây che phủ trọn vẹn từ Bãi Lầy, Đầm Sen, Sân Đình & Chợ Quê tới Cầu Gió
+      {
+        cx: 4.6, cz: 2.8,
+        puffs: [
+          [daoWX(1.6),  daoWY(1.6, 4.3) + 2.6,  daoWZ(4.3),  5.2, 2.6, 4.6],
+          [daoWX(3.6),  daoWY(3.6, 1.7) + 2.8,  daoWZ(1.7),  5.6, 2.8, 5.0],
+          [daoWX(5.8),  daoWY(5.8, 4.1) + 3.0,  daoWZ(4.1),  6.2, 3.1, 5.4],
+          [daoWX(6.8),  daoWY(6.8, 5.0) + 2.7,  daoWZ(5.0),  5.2, 2.7, 4.6],
+          [daoWX(7.9),  daoWY(7.9, 0.6) + 2.8,  daoWZ(0.6),  5.2, 2.7, 4.8],
+          [daoWX(4.4),  daoWY(4.4, 3.2) + 3.8,  daoWZ(3.2),  6.2, 2.8, 5.2],
+          [daoWX(6.6),  daoWY(6.6, 2.2) + 3.4,  daoWZ(2.2),  5.0, 2.6, 4.6],
+          [daoWX(2.4),  daoWY(2.4, 3.0) + 3.1,  daoWZ(3.0),  4.8, 2.5, 4.4],
+          [daoWX(4.2),  daoWY(4.2, 5.1) + 2.6,  daoWZ(5.1),  4.8, 2.5, 4.2],
+        ],
+      },
+      // Vùng 2 — Đỉnh Sấm Khan: biển mây núi cao phủ kín toàn bộ dãy núi Vách Dê -> Rừng Than -> Đường Mây -> Đỉnh Sấm
+      {
+        cx: 1.2, cz: -4.2,
+        puffs: [
+          [daoWX(5.0),  daoWY(5.0, -2.4) + 3.1, daoWZ(-2.4), 5.2, 2.8, 4.6],
+          [daoWX(1.8),  daoWY(1.8, -3.5) + 3.3, daoWZ(-3.5), 5.6, 3.0, 4.8],
+          [daoWX(-2.5), daoWY(-2.5,-4.6) + 3.4, daoWZ(-4.6), 5.6, 3.0, 4.8],
+          [daoWX(1.4),  daoWY(1.4, -6.3) + 3.8, daoWZ(-6.3), 6.2, 3.4, 5.2],
+          [daoWX(-0.5), daoWY(-0.5,-3.6) + 3.6, daoWZ(-3.6), 5.4, 2.8, 4.6],
+          [daoWX(3.6),  daoWY(3.6, -4.4) + 3.6, daoWZ(-4.4), 5.4, 2.9, 4.6],
+          [daoWX(-4.2), daoWY(-4.2,-5.6) + 3.6, daoWZ(-5.6), 5.2, 3.0, 4.6],
+          [daoWX(4.4),  daoWY(4.4, -6.0) + 3.8, daoWZ(-6.0), 5.4, 3.0, 4.6],
+        ],
+      },
+    ];
+    for (let v = 1; v <= 2; v++) {
+      const info = VUNG_MAY[v];
+      const mat = this._m(new THREE.MeshLambertMaterial({ color: 0xedf4fb, transparent: true, opacity: 0.96 }));
+      const cxW = daoWX(info.cx), czW = daoWZ(info.cz);
+      const relPuffs = info.puffs.map(([px, py, pz, sx, sy, sz]) => [px - cxW, py, pz - czW, sx, sy, sz]);
+      const grp = this._taoCumMay3D(gPuff, mat, relPuffs);
+      grp.position.set(cxW, 0, czW);
+      grp.userData.mat = mat;
+      grp.userData.v = v;
+      grp.visible = false;
+      this.s.add(grp);
+      this.suongVung[v] = grp;
+    }
+  }
+
+  // Kích hoạt hoạt ảnh xua tan mây mù 3D hoành tráng khi vừa mở khóa ải mới / vùng mới / Cây Đa
+  xuaMay(req = {}) {
+    if (!this.mo_) return;
+    const ais = Array.isArray(req.ais) ? req.ais : [];
+    const vungs = Array.isArray(req.vungs) ? req.vungs : [];
+    const themXua = (k, id, grp, wx, wy, wz, big = false) => {
+      if (!grp || this.xuaList.some(x => x.k === k && x.id === id)) return;
+      grp.visible = true;
+      grp.scale.setScalar(1);
+      if (grp.userData.mat) grp.userData.mat.opacity = 0.97;
+      for (const pf of (grp.userData.puffs || [])) {
+        pf.mesh.position.set(pf.x0, pf.y0, pf.z0);
+        pf.mesh.scale.set(pf.sx, pf.sy, pf.sz);
+      }
+      this.xuaList.push({ k, id, grp, t: 0, dur: big ? 2.15 : 1.75, wx, wy, wz, big });
+      this._taoPhatXuaMay(wx, wy, wz, big);
+    };
+
+    let focusX = null, focusZ = null, focusDist = 15.2;
+    for (const v of vungs) {
+      const vg = this.suongVung[v];
+      if (vg && DAO_VUNG[v]) {
+        const dv = DAO_VUNG[v];
+        themXua('vung', v, vg, daoWX(dv.x), Math.max(0.6, daoWY(dv.x, dv.z)), daoWZ(dv.z), true);
+        focusX = dv.x; focusZ = dv.z; focusDist = 17.5;
+      }
+    }
+    for (const i of ais) {
+      const mc = this.moc[i], fg = this.suong[i];
+      if (mc && fg) {
+        themXua('ai', i, fg, mc.wx, mc.wy, mc.wz, false);
+        if (focusX == null) { focusX = mc.x; focusZ = mc.z; }
+      }
+    }
+    if (req.da && this.suongDa && this.daPos) {
+      themXua('da', 'da', this.suongDa, this.daPos.wx, this.daPos.wy, this.daPos.wz, false);
+      if (focusX == null) { focusX = this.daPos.x; focusZ = this.daPos.z; }
+    }
+    if (focusX != null) this.toi(focusX, focusZ, focusDist);
+  }
+
+  // Luồng sáng vàng, vòng gió & cánh hoa xoáy bung ra ngay khi mây mù xua tan (dịu mắt, ấm áp, không lóa trắng!)
+  _taoPhatXuaMay(wx, wy, wz, big = false) {
+    const grp = new THREE.Group();
+    grp.position.set(wx, wy + 0.35, wz);
+    const sc0 = big ? 1.55 : 1.05;
+    const rMat = this._m(new THREE.MeshBasicMaterial({
+      color: 0xffd248, transparent: true, opacity: 0.46, side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending, depthWrite: false,
+    }));
+    const ring = new THREE.Mesh(this._g(new THREE.RingGeometry(0.95, 1.24, 32)), rMat);
+    ring.rotation.x = -Math.PI / 2;
+    const bMat = this._m(new THREE.MeshBasicMaterial({
+      map: this.tiaTex, color: 0xffe484, transparent: true, opacity: 0.38,
+      blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide,
+    }));
+    const beam1 = new THREE.Mesh(this._g(new THREE.PlaneGeometry(2.6 * sc0, 10.5)), bMat);
+    beam1.position.y = 4.8;
+    const beam2 = new THREE.Mesh(this._g(new THREE.PlaneGeometry(2.6 * sc0, 10.5)), bMat);
+    beam2.position.y = 4.8; beam2.rotation.y = Math.PI * 0.5;
+    const N = 26, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), vel = [];
+    for (let k = 0; k < N; k++) {
+      const a = (k / N) * Math.PI * 2 + (k % 3) * 0.14;
+      const spd = (2.6 + (k % 5) * 0.85) * sc0;
+      pos[k * 3] = Math.cos(a) * 0.4; pos[k * 3 + 1] = 0.5 + (k % 4) * 0.35; pos[k * 3 + 2] = Math.sin(a) * 0.4;
+      const vang = k % 2 === 0;
+      col[k * 3] = 1.0; col[k * 3 + 1] = vang ? 0.88 : 0.62; col[k * 3 + 2] = vang ? 0.38 : 0.78;
+      vel.push({ a, spd, vy: 1.8 + (k % 4) * 0.65 });
+    }
+    const pGeo = this._g(new THREE.BufferGeometry());
+    pGeo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    pGeo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const pMat = this._m(new THREE.ShaderMaterial({
+      uniforms: { uOp: { value: 1 } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'attribute vec3 color;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp(220./max(1.,-mv.z),3.5,14.);gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform float uOp;varying vec3 vC;void main(){float d=length(gl_PointCoord-vec2(.5));if(d>.5)discard;float a=smoothstep(.5,.08,d)*uOp;gl_FragColor=vec4(vC,a);}',
+    }));
+    const pts = new THREE.Points(pGeo, pMat);
+    grp.add(ring, beam1, beam2, pts);
+    this.s.add(grp);
+    this.xuaFx.push({ grp, ring, rMat, beam1, beam2, bMat, pGeo, pMat, vel, t: 0, dur: big ? 2.1 : 1.7, sc0 });
+  }
+
+  _buocXuaMay(s) {
+    // Cập nhật các cụm mây đang cuộn xoáy tản ra hai bên & tan biến
+    for (let idx = this.xuaList.length - 1; idx >= 0; idx--) {
+      const x = this.xuaList[idx];
+      x.t += s;
+      const p = Math.min(1, x.t / x.dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      const puffs = x.grp.userData.puffs || [];
+      const spread = x.big ? 11.5 : 5.6;
+      const lift = x.big ? 5.2 : 3.4;
+      for (const pf of puffs) {
+        const ang = pf.ang + e * 0.95;
+        const dist = e * spread;
+        pf.mesh.position.set(
+          pf.x0 + Math.cos(ang) * dist,
+          pf.y0 + e * lift + Math.sin(p * Math.PI) * 0.7,
+          pf.z0 + Math.sin(ang) * dist
+        );
+        const scK = Math.max(0.05, 1 + Math.sin(p * Math.PI * 0.5) * 0.25 - e * 0.88);
+        pf.mesh.scale.set(pf.sx * scK, pf.sy * scK, pf.sz * scK);
+        pf.mesh.rotation.y += s * 1.4;
+      }
+      if (x.grp.userData.mat) x.grp.userData.mat.opacity = Math.max(0, (1 - p * p) * 0.96);
+      x.grp.visible = p < 0.99;
+      if (p >= 1) {
+        x.grp.visible = false;
+        x.grp.scale.setScalar(0);
+        // Khôi phục vị trí gốc cho mỗi đám mây phòng khi trạng thái đổi lại
+        for (const pf of puffs) {
+          pf.mesh.position.set(pf.x0, pf.y0, pf.z0);
+          pf.mesh.scale.set(pf.sx, pf.sy, pf.sz);
+        }
+        if (x.grp.userData.mat) x.grp.userData.mat.opacity = 0.96;
+        this.xuaList.splice(idx, 1);
+      }
+    }
+    // Cập nhật luồng nắng vàng, vòng sóng gió & cánh hoa xoáy khi mở vùng
+    for (let idx = this.xuaFx.length - 1; idx >= 0; idx--) {
+      const fx = this.xuaFx[idx];
+      fx.t += s;
+      const p = Math.min(1, fx.t / fx.dur);
+      const e = 1 - Math.pow(1 - p, 3);
+      fx.ring.scale.setScalar((0.6 + e * 3.1) * fx.sc0);
+      fx.rMat.opacity = (1 - p) * 0.46;
+      const bOp = Math.sin(p * Math.PI) * 0.38;
+      fx.bMat.opacity = bOp;
+      fx.beam1.rotation.y += s * 0.8;
+      fx.beam2.rotation.y += s * 0.8;
+      fx.pMat.uniforms.uOp.value = Math.max(0, 1 - p * p);
+      const pa = fx.pGeo.attributes.position;
+      for (let k = 0; k < fx.vel.length; k++) {
+        const v = fx.vel[k];
+        const a = v.a + e * 2.2;
+        const r = (0.4 + e * v.spd * 1.45);
+        pa.setXYZ(k, Math.cos(a) * r, 0.4 + e * v.vy * 2.1, Math.sin(a) * r);
+      }
+      pa.needsUpdate = true;
+      if (p >= 1) {
+        this.s.remove(fx.grp);
+        this.xuaFx.splice(idx, 1);
       }
     }
   }
@@ -2711,8 +3300,8 @@ class Bando3D {
     const mat = this._m(new THREE.MeshLambertMaterial({ color: 0xffffff, transparent: true, opacity: 0.34 }));
     this.mayMat = mat;
     const MAY = [
-      [-30, 18.5, -24, 1.25, 0.4], [-12, 20.2, -30, 1.4, 0.34], [10, 19.6, -29, 1.35, 0.46],
-      [30, 18.0, -23, 1.2, 0.38],  [-22, 17.5, -34, 1.1, 0.42], [20, 18.6, -33, 1.15, 0.4],
+      [-30, 22.5, -24, 1.25, 0.4], [-12, 24.8, -30, 1.4, 0.34], [10, 24.2, -29, 1.35, 0.46],
+      [30, 22.0, -23, 1.2, 0.38],  [-22, 21.8, -34, 1.1, 0.42], [20, 22.8, -33, 1.15, 0.4],
     ];
     for (const [x, y, z, sc, spd] of MAY) {
       const grp = new THREE.Group();
@@ -2756,26 +3345,251 @@ class Bando3D {
   }
 
   _dungDenTroi() {
-    const gDen = this._g(new THREE.CylinderGeometry(0.24, 0.17, 0.42, 8));
-    const mDen = this._m(new THREE.MeshBasicMaterial({ color: 0xffc648 }));
+    const gDen = this._g(new THREE.CylinderGeometry(0.28, 0.16, 0.48, 8));
+    const gVien = this._g(new THREE.CylinderGeometry(0.18, 0.18, 0.06, 8));
+    const mDenDo = this._m(new THREE.MeshBasicMaterial({ color: 0xff6e2a }));
+    const mDenVang = this._m(new THREE.MeshBasicMaterial({ color: 0xffcf48 }));
+    const mVien = this._m(new THREE.MeshBasicMaterial({ color: 0xffe994 }));
+    // Đèn trời 3D phân theo 3 vùng (chỉ thả ở những vùng đã mở khóa vào ban đêm!)
     const DIEM = [
-      [-6.5, 3.0], [-3.7, 4.6], [-2.5, 2.2], [-5.4, 0.2], [-3.8, 4.8], [-2.0, 1.1], [-6.5, -1.6],
-      [5.9, 4.1],  [4.4, 3.0],  [7.4, 1.2],  [5.4, 4.8],  [2.5, 3.8],  [6.8, 2.6],  [3.4, 1.6],
+      [-6.5, 3.0, 0], [-3.7, 4.6, 0], [-2.5, 2.2, 0], [-5.4, 0.2, 0], [-3.8, 4.8, 0], [-2.0, 1.1, 0], [-6.5, -1.6, 0],
+      [5.9, 4.1, 1],  [4.4, 3.0, 1],  [7.4, 1.2, 1],  [5.4, 4.8, 1],  [2.5, 3.8, 1],  [6.8, 2.6, 1],  [3.4, 1.6, 1],
+      [5.0, -2.4, 2], [1.8, -3.5, 2], [-2.5, -4.6, 2], [1.4, -6.3, 2], [0.2, -5.2, 2], [2.8, -4.8, 2],
     ];
     for (let i = 0; i < DIEM.length; i++) {
-      const [x, z] = DIEM[i], wx = daoWX(x), wz = daoWZ(z), yBase = Math.max(0.6, daoWY(x, z)) + 1.6;
+      const [x, z, v] = DIEM[i], wx = daoWX(x), wz = daoWZ(z), yBase = Math.max(0.6, daoWY(x, z)) + 1.8;
       const grp = new THREE.Group();
-      const body = new THREE.Mesh(gDen, mDen);
+      const body = new THREE.Mesh(gDen, i % 3 === 0 ? mDenDo : mDenVang);
+      const vien = new THREE.Mesh(gVien, mVien);
+      vien.position.y = -0.22;
       const halMat = this._m(new THREE.SpriteMaterial({
-        map: this.quangTex, color: 0xff9a28, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
+        map: this.quangTex, color: i % 3 === 0 ? 0xff7a28 : 0xffaa30, transparent: true, opacity: 0.9, blending: THREE.AdditiveBlending, depthWrite: false,
       }));
       const hal = new THREE.Sprite(halMat);
-      hal.scale.set(2.3, 2.3, 1);
-      grp.add(body, hal);
+      hal.scale.set(2.5, 2.5, 1);
+      grp.add(body, vien, hal);
       grp.visible = false;
       this.s.add(grp);
-      this.denTroi.push({ grp, halMat, x0: wx, z0: wz, yBase, ph: i / DIEM.length, spd: 0.085 + (i % 4) * 0.018 });
+      this.denTroi.push({ grp, halMat, v, x0: wx, z0: wz, yBase, ph: i / DIEM.length, spd: 0.08 + (i % 4) * 0.016 });
     }
+  }
+
+  // Cánh hoa Đào (Vùng 0), hoa Mai vàng (Vùng 1) & Đào Rừng ánh kim (Vùng 2) bay trong nắng ngày 3D!
+  _dungHoaTetBay() {
+    const N = 120, pos = new Float32Array(N * 3), col = new Float32Array(N * 3), info = [];
+    let sd = 202701;
+    const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
+    for (let i = 0; i < N; i++) {
+      const v = i < 42 ? 0 : i < 84 ? 1 : 2;
+      const b = DAO_BAI[v];
+      const x = b.x0 + R() * (b.x1 - b.x0), z = b.z0 + R() * (b.z1 - b.z0);
+      const y = Math.max(0.4, daoWY(x, z)) + 1.2 + R() * 5.2;
+      pos[i * 3] = daoWX(x); pos[i * 3 + 1] = y; pos[i * 3 + 2] = daoWZ(z);
+      if (v === 0) {
+        // Hoa Đào hồng thắm / hồng phấn
+        const dam = i % 2 === 0;
+        col[i * 3] = 1.0; col[i * 3 + 1] = dam ? 0.50 : 0.74; col[i * 3 + 2] = dam ? 0.68 : 0.84;
+      } else if (v === 1) {
+        // Hoa Mai vàng rực rỡ
+        const sang = i % 2 === 0;
+        col[i * 3] = 1.0; col[i * 3 + 1] = sang ? 0.86 : 0.74; col[i * 3 + 2] = sang ? 0.24 : 0.12;
+      } else {
+        // Đào Rừng hồng trắng & hạt vàng kim đỉnh núi
+        const kim = i % 3 === 0;
+        col[i * 3] = 1.0; col[i * 3 + 1] = kim ? 0.90 : 0.84; col[i * 3 + 2] = kim ? 0.45 : 0.90;
+      }
+      info.push({ v, ph: R() * 6.28, sp: 0.45 + R() * 0.55 });
+    }
+    const geo = this._g(new THREE.BufferGeometry());
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const mat = this._m(new THREE.ShaderMaterial({
+      uniforms: { uOp: { value: 0.9 } },
+      transparent: true, depthWrite: false,
+      vertexShader: 'attribute vec3 color;varying vec3 vC;void main(){vC=color;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp(175./max(1.,-mv.z),3.2,11.5);gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform float uOp;varying vec3 vC;void main(){vec2 p=gl_PointCoord-vec2(.5);float r=length(p*vec2(1.0,1.45));if(r>.5)discard;float a=smoothstep(.5,.14,r)*uOp;gl_FragColor=vec4(vC,a);}',
+    }));
+    const mesh = new THREE.Points(geo, mat);
+    this.s.add(mesh);
+    this.hoaBay = { geo, mat, mesh, info };
+  }
+
+  // Hệ thống Pháo Hoa 3D rực rỡ trên bầu trời đêm (chỉ bắn ở ban đêm phía trên các vùng đã mở khóa!)
+  _dungPhao3D() {
+    const N_SHELL = 4, PER_SHELL = 56, TOT = N_SHELL * PER_SHELL;
+    const pos = new Float32Array(TOT * 3), col = new Float32Array(TOT * 3), alp = new Float32Array(TOT);
+    const geo = this._g(new THREE.BufferGeometry());
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3));
+    geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    geo.setAttribute('aAl', new THREE.BufferAttribute(alp, 1));
+    const mat = this._m(new THREE.ShaderMaterial({
+      uniforms: { uOp: { value: 0 } },
+      transparent: true, depthWrite: false, blending: THREE.AdditiveBlending,
+      vertexShader: 'attribute vec3 color;attribute float aAl;varying vec3 vC;varying float vA;void main(){vC=color;vA=aAl;vec4 mv=modelViewMatrix*vec4(position,1.);gl_PointSize=clamp((245.+135.*vA)/max(1.,-mv.z),3.0,16.5);gl_Position=projectionMatrix*mv;}',
+      fragmentShader: 'uniform float uOp;varying vec3 vC;varying float vA;void main(){float d=length(gl_PointCoord-vec2(.5));if(d>.5||vA<=0.01)discard;float core=smoothstep(.26,.02,d);float glow=smoothstep(.5,.05,d)*.76;vec3 c=mix(vC,vec3(1.),core*.68);gl_FragColor=vec4(c,(glow+core*.8)*vA*uOp);}',
+    }));
+    const pts = new THREE.Points(geo, mat);
+    pts.visible = false;
+    this.s.add(pts);
+
+    const shells = [];
+    for (let s0 = 0; s0 < N_SHELL; s0++) {
+      const flMat = this._m(new THREE.SpriteMaterial({
+        map: this.quangTex, color: 0xffe488, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      }));
+      const flash = new THREE.Sprite(flMat);
+      flash.scale.set(9.5, 9.5, 1);
+      flash.visible = false;
+      this.s.add(flash);
+      const rkMat = this._m(new THREE.SpriteMaterial({
+        map: this.quangTex, color: 0xfff0b0, transparent: true, opacity: 0,
+        blending: THREE.AdditiveBlending, depthWrite: false,
+      }));
+      const rocket = new THREE.Sprite(rkMat);
+      rocket.scale.set(2.2, 2.2, 1);
+      rocket.visible = false;
+      this.s.add(rocket);
+      shells.push({
+        base: s0 * PER_SHELL,
+        st: 'wait',
+        wait: 0.35 + s0 * 0.95,
+        t: 0, dur: 1.5,
+        x0: 0, y0: 0, z0: 0,
+        tx: 0, ty: 12, tz: 0,
+        pal: 0,
+        flash, flMat, rocket, rkMat,
+        vx: new Float32Array(PER_SHELL),
+        vy: new Float32Array(PER_SHELL),
+        vz: new Float32Array(PER_SHELL),
+      });
+    }
+    this.phao3D = { geo, mat, pts, shells, per: PER_SHELL };
+  }
+
+  _buocPhao3D(s, nf) {
+    const P = this.phao3D;
+    if (!P) return;
+    const on = nf > 0.22;
+    P.pts.visible = on;
+    P.mat.uniforms.uOp.value = on ? Math.min(1, (nf - 0.22) / 0.35) : 0;
+    if (!on) {
+      for (const sh of P.shells) { sh.flash.visible = false; sh.rocket.visible = false; }
+      return;
+    }
+    const PALS = [
+      [[1.0, 0.86, 0.32], [1.0, 0.42, 0.22], [1.0, 0.96, 0.72]], // Vàng Kim - Đỏ Tết
+      [[1.0, 0.48, 0.70], [1.0, 0.84, 0.42], [1.0, 0.80, 0.92]], // Hoa Đào Phấn
+      [[0.36, 0.96, 0.84], [1.0, 0.88, 0.38], [0.56, 0.76, 1.0]], // Ngọc Lam - Sao Vàng
+      [[1.0, 0.36, 0.32], [1.0, 0.85, 0.24], [0.44, 0.94, 0.48]], // Ngũ Sắc Khai Xuân
+    ];
+    const SPOTS = [
+      [-5.2, 3.2, 0], [-3.7, 4.6, 0], [-2.0, 1.1, 0],
+      [5.9, 4.1, 1],  [3.4, 1.6, 1],  [7.8, 0.6, 1],
+      [1.4, -6.3, 2], [-2.5, -4.6, 2],[4.8, -2.6, 2],
+    ];
+    const openSpots = SPOTS.filter(sp => this._moVung[sp[2]]);
+    const poolSpots = openSpots.length ? openSpots : [SPOTS[0]];
+    const pos = P.geo.attributes.position, col = P.geo.attributes.color, alp = P.geo.attributes.aAl;
+
+    for (let si = 0; si < P.shells.length; si++) {
+      const sh = P.shells[si];
+      if (sh.st === 'wait') {
+        sh.wait -= s;
+        sh.flash.visible = false; sh.rocket.visible = false;
+        for (let k = 0; k < P.per; k++) alp.setX(sh.base + k, 0);
+        if (sh.wait <= 0) {
+          const sp = poolSpots[(Math.floor(this.t * 17) + si * 3) % poolSpots.length];
+          const lx = sp[0] + (Math.random() - 0.5) * 2.4;
+          const lz = sp[1] + (Math.random() - 0.5) * 2.0;
+          const gnd = Math.max(0.5, daoWY(lx, lz));
+          sh.x0 = daoWX(lx); sh.y0 = gnd + 1.2; sh.z0 = daoWZ(lz);
+          sh.tx = sh.x0 + (Math.random() - 0.5) * 2.0;
+          sh.ty = gnd + (sp[2] === 2 ? 4.2 : 5.6) + Math.random() * 2.2;
+          sh.tz = sh.z0 + (Math.random() - 0.5) * 1.6;
+          sh.t = 0; sh.dur = 0.52 + Math.random() * 0.2;
+          sh.pal = (si + Math.floor(Math.random() * 4)) % PALS.length;
+          sh.st = 'rise';
+        }
+      } else if (sh.st === 'rise') {
+        sh.t += s;
+        const p = Math.min(1, sh.t / sh.dur);
+        const e = 1 - Math.pow(1 - p, 2);
+        const rx = sh.x0 + (sh.tx - sh.x0) * e;
+        const ry = sh.y0 + (sh.ty - sh.y0) * e;
+        const rz = sh.z0 + (sh.tz - sh.z0) * e;
+        sh.rocket.visible = true;
+        sh.rocket.position.set(rx, ry, rz);
+        sh.rkMat.opacity = 0.95 * nf;
+        // 6 hạt đuôi lửa bay theo tên pháo
+        for (let k = 0; k < P.per; k++) {
+          if (k < 6) {
+            const back = k * 0.045;
+            const pb = Math.max(0, p - back), eb = 1 - Math.pow(1 - pb, 2);
+            pos.setXYZ(sh.base + k, sh.x0 + (sh.tx - sh.x0) * eb, sh.y0 + (sh.ty - sh.y0) * eb, sh.z0 + (sh.tz - sh.z0) * eb);
+            col.setXYZ(sh.base + k, 1.0, 0.86, 0.42);
+            alp.setX(sh.base + k, (1 - k / 6) * 0.9);
+          } else {
+            alp.setX(sh.base + k, 0);
+          }
+        }
+        if (p >= 1) {
+          sh.st = 'burst'; sh.t = 0; sh.dur = 1.45 + Math.random() * 0.4;
+          sh.rocket.visible = false;
+          sh.flash.visible = true;
+          sh.flash.position.set(sh.tx, sh.ty, sh.tz);
+          const pal = PALS[sh.pal];
+          sh.flMat.color.setRGB(pal[0][0], pal[0][1], pal[0][2]);
+          const kieu = si % 3; // 0: cầu hoa cúc, 1: vòng hoa đào 5 cánh, 2: liễu vàng 2 tầng
+          for (let k = 0; k < P.per; k++) {
+            const c = pal[k % pal.length];
+            col.setXYZ(sh.base + k, c[0], c[1], c[2]);
+            pos.setXYZ(sh.base + k, sh.tx, sh.ty, sh.tz);
+            const phi = Math.acos(1 - 2 * ((k + 0.5) / P.per));
+            const th = Math.PI * (1 + Math.sqrt(5)) * k;
+            let spd = 5.4 + (k % 5) * 0.48;
+            if (kieu === 1) {
+              const pet = 0.65 + 0.45 * Math.cos(th * 5);
+              spd = 6.2 * pet;
+            } else if (kieu === 2 && k >= P.per * 0.55) {
+              spd = 3.2 + (k % 4) * 0.35;
+            }
+            sh.vx[k] = Math.sin(phi) * Math.cos(th) * spd;
+            sh.vy[k] = Math.cos(phi) * spd + 0.8;
+            sh.vz[k] = Math.sin(phi) * Math.sin(th) * spd;
+            alp.setX(sh.base + k, 1.0);
+          }
+        }
+      } else {
+        sh.t += s;
+        const p = Math.min(1, sh.t / sh.dur);
+        const drag = Math.pow(0.955, s * 60);
+        const fade = p < 0.55 ? 1 : Math.max(0, (1 - p) / 0.45);
+        sh.flash.visible = p < 0.32;
+        if (sh.flash.visible) {
+          const fk = 1 - p / 0.32;
+          sh.flMat.opacity = fk * 0.92 * nf;
+          sh.flash.scale.setScalar(6.5 + (1 - fk) * 6.5);
+        }
+        for (let k = 0; k < P.per; k++) {
+          const idx = sh.base + k;
+          sh.vx[k] *= drag;
+          sh.vy[k] = sh.vy[k] * drag - 3.6 * s;
+          sh.vz[k] *= drag;
+          pos.setXYZ(idx, pos.getX(idx) + sh.vx[k] * s, pos.getY(idx) + sh.vy[k] * s, pos.getZ(idx) + sh.vz[k] * s);
+          const tw = p > 0.45 ? (0.55 + 0.45 * Math.sin(this.t * 24 + k * 2.1)) : 1;
+          alp.setX(idx, fade * tw);
+        }
+        if (p >= 1) {
+          sh.st = 'wait';
+          sh.wait = 1.1 + Math.random() * 1.6;
+          sh.flash.visible = false;
+        }
+      }
+    }
+    pos.needsUpdate = true;
+    col.needsUpdate = true;
+    alp.needsUpdate = true;
   }
 
   _dungThoiTiet() {
@@ -3092,7 +3906,7 @@ class Bando3D {
 
     const pitch = 0.78;
     const txW = daoWX(this.c.tx), tzW = daoWZ(this.c.tz);
-    const tyW = Math.max(0.3, daoWY(this.c.tx, this.c.tz)) * 0.55 + 0.45;
+    const tyW = Math.max(0.3, daoWY(this.c.tx, this.c.tz)) * 0.82 + 0.45;
     const camD = this.c.dist * 1.92;
     this.cam.position.set(
       txW,
@@ -3105,6 +3919,15 @@ class Bando3D {
     const tr = daoTroi(this.gio, this.dem);
     this._apTroi(tr, false);
     const nf = this.nightF, df = 1 - nf;
+
+    const moL = st.mo || [];
+    const quaL = st.qua || [];
+    const hasMo = Array.isArray(st.mo) && st.mo.length >= 12;
+    for (let i = 0; i < 12; i++) this._moAi[i] = hasMo ? !!moL[i] : true;
+    this._moVung[0] = true;
+    this._moVung[1] = hasMo ? !!(moL[4] || moL[5] || moL[6] || moL[7]) : true;
+    this._moVung[2] = hasMo ? !!(moL[8] || moL[9] || moL[10] || moL[11]) : true;
+    this._daMo = st.daMo != null ? !!st.daMo : true;
 
     if (this.datU) {
       this.datU.uT.value = this.t;
@@ -3124,11 +3947,13 @@ class Bando3D {
     }
 
     for (const d of this.denVung) {
+      const okL = (d.da ? this._daMo : this._moVung[d.v != null ? d.v : 0]);
       const flk = 1 + Math.sin(this.t * d.spd + d.ph) * d.amp + Math.sin(this.t * d.spd * 1.9 + d.ph) * (d.amp * 0.45);
-      d.light.intensity = (d.dayI * df + d.nightI * nf) * flk;
+      d.light.intensity = okL ? (d.dayI * df + d.nightI * nf) * flk : 0;
     }
     for (const q of this.quangDem) {
-      const op = q.opDay * df + q.opNight * nf;
+      const okQ = q.da ? this._daMo : this._moVung[q.v != null ? q.v : 0];
+      const op = okQ ? (q.opDay * df + q.opNight * nf) : 0;
       q.mesh.visible = op > 0.02;
       if (q.mesh.visible) {
         const pul = 0.88 + 0.14 * Math.sin(this.t * 3.4 + q.ph);
@@ -3141,7 +3966,7 @@ class Bando3D {
     for (const hs of this.hoaSenDem) hs.emissiveIntensity = 0.06 + nf * (1.28 + 0.24 * Math.sin(this.t * 2.4));
     for (const lv of this.dungNham) lv.emissiveIntensity = (0.85 + nf * 1.55) * (0.88 + 0.18 * Math.sin(this.t * 5.2));
     if (this.daVongDem) {
-      this.daVongDem.visible = nf > 0.05;
+      this.daVongDem.visible = nf > 0.05 && this._daMo;
       if (this.daVongDem.visible) {
         this.daVongDem.material.opacity = nf * (0.45 + 0.25 * Math.sin(this.t * 2.5));
         this.daVongDem.scale.setScalar(0.94 + 0.08 * Math.sin(this.t * 2.0));
@@ -3200,17 +4025,17 @@ class Bando3D {
     }
 
     for (const dt0 of this.denTroi) {
-      dt0.grp.visible = nf > 0.12;
+      dt0.grp.visible = nf > 0.12 && !!this._moVung[dt0.v];
       if (!dt0.grp.visible) continue;
       const p = (this.t * dt0.spd + dt0.ph) % 1;
       const al = Math.sin(p * Math.PI) * nf;
       dt0.grp.position.set(
         dt0.x0 + Math.sin(this.t * 0.9 + dt0.ph * 12) * 0.9,
-        dt0.yBase + p * 12.5,
+        dt0.yBase + p * 13.5,
         dt0.z0 + Math.cos(this.t * 0.7 + dt0.ph * 9) * 0.7
       );
-      dt0.grp.scale.setScalar(Math.max(0.05, al * 1.05));
-      dt0.halMat.opacity = al * 0.92;
+      dt0.grp.scale.setScalar(Math.max(0.05, al * 1.08));
+      dt0.halMat.opacity = al * 0.94;
     }
 
     for (const th of this.thuyen) {
@@ -3226,11 +4051,20 @@ class Bando3D {
     }
 
     for (const hd of this.hoaDang) {
-      hd.grp.visible = nf > 0.15;
+      hd.grp.visible = nf > 0.15 && !!this._moVung[hd.v];
       if (!hd.grp.visible) continue;
-      const a = this.t * hd.spd + hd.ang;
-      hd.grp.position.set(hd.cx + Math.cos(a) * hd.rad, hd.y0 + Math.sin(this.t * 2.5 + hd.ang) * 0.03, hd.cz + Math.sin(a) * hd.rad * 0.78);
-      hd.grp.scale.setScalar(0.85 + 0.25 * nf);
+      if (hd.kieu === 'song') {
+        const p = (this.t * hd.spd + hd.ph) % 1;
+        const zl = -1.2 + p * 7.2;
+        const xl = daoSuoiX(zl) + hd.off * 0.35;
+        const yw = Math.max(-0.04, daoWY(xl, zl) + 0.24);
+        hd.grp.position.set(daoWX(xl), yw + Math.sin(this.t * 2.8 + hd.ph * 9) * 0.03, daoWZ(zl));
+        hd.grp.scale.setScalar((0.78 + 0.24 * nf) * Math.sin(p * Math.PI));
+      } else {
+        const a = this.t * hd.spd + hd.ang;
+        hd.grp.position.set(hd.cx + Math.cos(a) * hd.rad, hd.y0 + Math.sin(this.t * 2.5 + hd.ang) * 0.03, hd.cz + Math.sin(a) * hd.rad * 0.78);
+        hd.grp.scale.setScalar(0.85 + 0.25 * nf);
+      }
     }
 
     for (const h of this.hoatVat) {
@@ -3277,19 +4111,27 @@ class Bando3D {
       }
     }
 
-    const moL = st.mo || [];
-    const quaL = st.qua || [];
+    // Màu mây mù 3D thay đổi theo ngày/đêm (trắng kem nắng ấm ban ngày, lam bạc huyền ảo ban đêm)
+    const fogHex = nf > 0.5 ? 0x455888 : 0xf2f7fc;
+    const isXua = (k, id) => this.xuaList.some(x => x.k === k && x.id === id);
+
     for (let i = 0; i < this.moc.length; i++) {
       const open = !!moL[i], done = !!quaL[i];
       const fg = this.suong[i];
-      const want = open ? 0 : 1;
-      const cur = fg.scale.x + (want - fg.scale.x) * Math.min(1, s * 6);
-      fg.scale.setScalar(cur);
-      fg.visible = cur > 0.03;
-      if (fg.visible) {
-        fg.rotation.y = this.t * 0.24 + i;
-        fg.position.y = Math.sin(this.t * 1.5 + i) * 0.1;
+      const xuaI = isXua('ai', i);
+      if (fg.userData.mat) fg.userData.mat.color.lerp(new THREE.Color(fogHex), 0.12);
+      if (!xuaI) {
+        const want = open ? 0 : 1;
+        const cur = fg.scale.x + (want - fg.scale.x) * Math.min(1, s * 6);
+        fg.scale.setScalar(cur);
+        fg.visible = cur > 0.03;
+        if (fg.visible) {
+          fg.rotation.y = this.t * 0.16 + i;
+          fg.position.y = Math.sin(this.t * 1.3 + i) * 0.12;
+        }
       }
+      // Ẩn đạo cụ động của ải khi đang nằm kín trong mây mù chưa mở
+      this.moc[i].prop.visible = open || xuaI;
       const dm = this.denMoc[i];
       dm.mesh.visible = open || done;
       dm.hal.visible = dm.mesh.visible && nf > 0.12;
@@ -3303,6 +4145,90 @@ class Bando3D {
         }
       }
     }
+
+    // Mây mù che Cây Đa khi chưa mở khóa (S.clear < DA_MO)
+    if (this.suongDa) {
+      if (this.suongDa.userData.mat) this.suongDa.userData.mat.color.lerp(new THREE.Color(fogHex), 0.12);
+      if (!isXua('da', 'da')) {
+        const wantD = this._daMo ? 0 : 1;
+        const curD = this.suongDa.scale.x + (wantD - this.suongDa.scale.x) * Math.min(1, s * 6);
+        this.suongDa.scale.setScalar(curD);
+        this.suongDa.visible = curD > 0.03;
+        if (this.suongDa.visible) {
+          this.suongDa.rotation.y = this.t * 0.14;
+          this.suongDa.position.y = Math.sin(this.t * 1.2) * 0.14;
+        }
+      }
+    }
+    // Biển mây mù 3D bao phủ trọn vùng chưa mở khóa (Vùng 1 Vịnh Nồm & Vùng 2 Đỉnh Sấm Khan)
+    for (let v = 1; v <= 2; v++) {
+      const vg = this.suongVung[v];
+      if (!vg) continue;
+      if (vg.userData.mat) vg.userData.mat.color.lerp(new THREE.Color(fogHex), 0.12);
+      if (!isXua('vung', v)) {
+        const wantV = this._moVung[v] ? 0 : 1;
+        const curV = vg.scale.x + (wantV - vg.scale.x) * Math.min(1, s * 5);
+        vg.scale.setScalar(curV);
+        vg.visible = curV > 0.03;
+        if (vg.visible) {
+          vg.position.y = Math.sin(this.t * 0.9 + v * 2.1) * 0.18;
+        }
+      }
+    }
+    // Chạy hoạt ảnh xua tan mây mù 3D & luồng nắng mở vùng
+    this._buocXuaMay(s);
+
+    // Trang trí Tết 3D theo từng vùng (chỉ hiện vùng đã mở, ánh đèn lồng & pháo hoa rực sáng về đêm, cánh hoa bay rợp trời ban ngày!)
+    for (let v = 0; v < 3; v++) {
+      if (this.tetVung[v]) this.tetVung[v].visible = !!this._moVung[v] || isXua('vung', v);
+    }
+    this.nangCapTet3D();
+    for (const dm of this.tetDenMat) {
+      dm.mat.emissiveIntensity = dm.dayI * df + dm.nightI * nf * (0.9 + 0.12 * Math.sin(this.t * 3.8));
+    }
+    for (const th of this.tetHoat) {
+      if (!this._moVung[th.v]) continue;
+      if (th.k === 'den') {
+        if (!th.fixed) th.obj.rotation.z = Math.sin(this.t * 2.3 + th.ph) * 0.15;
+        if (th.hal) {
+          th.hal.visible = nf > 0.12;
+          if (th.hal.visible) th.halMat.opacity = nf * (0.82 + 0.16 * Math.sin(this.t * 3.6 + th.ph));
+        }
+      } else if (th.k === 'co') {
+        th.obj.rotation.y = Math.sin(this.t * 4.8 + th.ph) * 0.36;
+        th.obj.rotation.z = Math.cos(this.t * 3.6 + th.ph) * 0.12;
+      } else if (th.k === 'lua') {
+        const sc = (0.72 + nf * 0.65) * (0.86 + 0.22 * Math.sin(this.t * 11 + th.ph));
+        th.obj.scale.set(0.92 + 0.12 * Math.cos(this.t * 8 + th.ph), sc, 0.92);
+      }
+    }
+    // Cánh hoa Đào / Hoa Mai / Đào Rừng bay nhẹ trong nắng ban ngày theo từng vùng đã mở
+    if (this.hoaBay) {
+      const H = this.hoaBay;
+      H.mesh.visible = df > 0.12;
+      H.mat.uniforms.uOp.value = df * 0.92;
+      if (H.mesh.visible) {
+        const hp = H.geo.attributes.position;
+        for (let i = 0; i < H.info.length; i++) {
+          const inf = H.info[i], b = DAO_BAI[inf.v];
+          if (!this._moVung[inf.v]) { hp.setY(i, -50); continue; }
+          let x = hp.getX(i) / DAO_W, y = hp.getY(i), z = hp.getZ(i) / DAO_W;
+          x += (Math.sin(this.t * 1.1 + inf.ph) * 0.38 + (inf.v === 1 ? -0.22 : 0.18)) * s * inf.sp;
+          z += Math.cos(this.t * 0.9 + inf.ph * 1.4) * 0.28 * s * inf.sp;
+          y -= s * (0.58 + (inf.v === 2 ? 0.22 : 0)) * inf.sp;
+          const gnd = Math.max(0.3, daoWY(x, z));
+          if (y < gnd + 0.2 || y > gnd + 7.5 || x < b.x0 || x > b.x1 || z < b.z0 || z > b.z1) {
+            x = b.x0 + ((i * 61 + this.t * 9) % 100) / 100 * (b.x1 - b.x0);
+            z = b.z0 + ((i * 37 + this.t * 7) % 100) / 100 * (b.z1 - b.z0);
+            y = Math.max(0.4, daoWY(x, z)) + 4.8 + (i % 5) * 0.45;
+          }
+          hp.setXYZ(i, daoWX(x), y, daoWZ(z));
+        }
+        hp.needsUpdate = true;
+      }
+    }
+    // Pháo Hoa 3D đa sắc bắn rực rỡ trên bầu trời đêm (chỉ hiện ở ban đêm!)
+    this._buocPhao3D(s, nf);
 
     const curI = st.cur != null ? st.cur : 0;
     const mc = this.moc[curI];
@@ -3370,23 +4296,31 @@ class Bando3D {
       dp0.needsUpdate = true;
     }
 
-    this.setT -= s;
-    if (this.setT <= 0) {
-      this.setT = (this.dem ? 2.4 : 4.4) + Math.random() * 2.8;
-      this.setLoe = 1;
-      if (this.setTia) this.setTia.rotation.y = Math.random() * Math.PI * 2;
-    }
-    if (this.setLoe > 0) {
-      this.setLoe = Math.max(0, this.setLoe - s * 4.8);
-      this.setDen.intensity = this.setLoe * (this.dem ? 20 : 9.5);
-      if (this.setTia) this.setTia.material.opacity = Math.min(1, this.setLoe * 1.35);
+    if (this._moVung[2]) {
+      this.setT -= s;
+      if (this.setT <= 0) {
+        this.setT = (this.dem ? 2.4 : 4.4) + Math.random() * 2.8;
+        this.setLoe = 1;
+        if (this.setTia) this.setTia.rotation.y = Math.random() * Math.PI * 2;
+      }
+      if (this.setLoe > 0) {
+        this.setLoe = Math.max(0, this.setLoe - s * 4.8);
+        this.setDen.intensity = this.setLoe * (this.dem ? 20 : 9.5);
+        if (this.setTia) this.setTia.material.opacity = Math.min(1, this.setLoe * 1.35);
+      } else {
+        this.setDen.intensity = 0;
+        if (this.setTia) this.setTia.material.opacity = 0;
+      }
     } else {
+      this.setLoe = 0;
       this.setDen.intensity = 0;
       if (this.setTia) this.setTia.material.opacity = 0;
     }
 
     this.nangCapThu3D();
     for (const p of this.thuDi) {
+      p.grp.visible = !!this._moVung[p.que];
+      if (!p.grp.visible) continue;
       if (p.nhay > 0) p.nhay = Math.max(0, p.nhay - s * 2.1);
       const dx = p.gx - p.x, dz = p.gz - p.z, d = Math.hypot(dx, dz);
       let hop = 0, nghieng = 0;
@@ -3486,5 +4420,9 @@ class Bando3D {
     this._bienMats = []; this.vatDat = []; this._duongPts = []; this._tuyenDuong = [];
     this._sanNha = []; this._sanGach = []; this._senPts = [];
     this.datU = null; this.songVenU = null; this.thacU = null;
+    this.suongDa = null; this.suongVung = [null, null, null]; this.suongMat = null;
+    this.xuaList = []; this.xuaFx = []; this.tetVung = [null, null, null];
+    this.tetHoat = []; this.tetDenMat = []; this.tetHero = null;
+    this.hoaBay = null; this.phao3D = null;
   }
 }

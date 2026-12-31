@@ -1,5 +1,5 @@
 // ===== Phiên bản Happy New Year 2027: chuyển cảnh mượt, sảnh động, pháo hoa, đèn trời và Hội Xuân 2027 =====
-const tetOn = () => !(typeof S !== 'undefined' && S && S.opt && S.opt.ny === 0);
+const tetOn = () => true;
 
 // 16 câu đối & lời chúc đầu năm gắn với linh thú Đảo Lá
 const CAU_DOI_TET = [
