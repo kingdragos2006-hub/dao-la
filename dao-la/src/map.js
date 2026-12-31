@@ -433,16 +433,26 @@ function demSheet() {
 // ===== Cây Đa: xem theo cụm 5 cành, cụm nào cũng kết bằng một chủ cành và có một kiểu trời =====
 const daSc = n => n <= 10 ? 'da0' : n <= 25 ? 'da1' : 'da2';
 const DA_CUM = 3; // xem trước được mấy cụm phía trên cụm đang leo
+const docDaSel = () => { try { const v = Math.floor(+localStorage.getItem('daola.dasel')); return v >= 1 ? v : 0; } catch (e) { return 0; } };
+const luuDaSel = v => { try { if (v >= 1) localStorage.setItem('daola.dasel', String(Math.floor(v))); else localStorage.removeItem('daola.dasel'); } catch (e) {} };
 class DaScr {
-  constructor(sel) { this.name = 'da'; this.t = 0; this.sel = sel || S.tang + 1; this.g = Math.floor((this.sel - 1) / 5); if (S.clear >= DA_MO && !S.tut.da) { S.tut.da = 1; commit(); } }
+  constructor(sel) {
+    this.name = 'da'; this.t = 0;
+    const nx = S.tang + 1, maxSel = (Math.floor((nx - 1) / 5) + DA_CUM + 1) * 5;
+    const s = sel ? Math.floor(+sel) : docDaSel();
+    this.sel = s >= 1 ? Math.min(s, maxSel) : nx;
+    this.g = Math.floor((this.sel - 1) / 5);
+    if (sel) luuDaSel(this.sel);
+    if (S.clear >= DA_MO && !S.tut.da) { S.tut.da = 1; commit(); }
+  }
   draw(dt) {
     this.t += dt; const nx = S.tang + 1, open = S.clear >= DA_MO, g = this.g, lo = g * 5 + 1, gx = Math.floor((nx - 1) / 5), lt = canhOf(lo).luat; drawScene(G, daSc(lo), 0, 0, W, H); khung('da', 'Cây Đa'); const K = bdKhung(), { x0, L } = K, ty = 47, th = 35;
     // đổi cụm: về cụm đang leo thì chọn cành đang leo, không thì chọn cành đầu cụm
-    const doi = k => { this.g = g + k; this.sel = this.g === gx ? nx : this.g * 5 + (k < 0 ? 5 : 1); }, mui = (id, x, k, co) => { rr(x, ty, 48, th, 11, co ? '#2b5560' : '#3d4a50', INK, 2.5); G.save(); if (!co) G.globalAlpha = .4; G.beginPath(); G.moveTo(x + 24 - 4 * k, ty + 9.5); G.lineTo(x + 24 + 5 * k, ty + 17.5); G.lineTo(x + 24 - 4 * k, ty + 25.5); G.lineWidth = 4.5; G.lineCap = 'round'; G.lineJoin = 'round'; G.strokeStyle = '#fff'; G.stroke(); G.restore(); zone(id, x - 2, ty - 5, 52, 46, () => co ? doi(k) : toast(k < 0 ? 'Đây là gốc cây rồi' : 'Cây leo mãi không hết, xem trước tới đây thôi'), { ten: 'Cụm cành ' + (k < 0 ? 'dưới' : 'trên') }); };
+    const doi = k => { this.g = g + k; this.sel = this.g === gx ? nx : this.g * 5 + (k < 0 ? 5 : 1); luuDaSel(this.sel); }, mui = (id, x, k, co) => { rr(x, ty, 48, th, 11, co ? '#2b5560' : '#3d4a50', INK, 2.5); G.save(); if (!co) G.globalAlpha = .4; G.beginPath(); G.moveTo(x + 24 - 4 * k, ty + 9.5); G.lineTo(x + 24 + 5 * k, ty + 17.5); G.lineTo(x + 24 - 4 * k, ty + 25.5); G.lineWidth = 4.5; G.lineCap = 'round'; G.lineJoin = 'round'; G.strokeStyle = '#fff'; G.stroke(); G.restore(); zone(id, x - 2, ty - 5, 52, 46, () => co ? doi(k) : toast(k < 0 ? 'Đây là gốc cây rồi' : 'Cây leo mãi không hết, xem trước tới đây thôi'), { ten: 'Cụm cành ' + (k < 0 ? 'dưới' : 'trên') }); };
     mui('cx0', x0, -1, g > 0); mui('cx1', L - 48, 1, g < gx + DA_CUM); rr(x0 + 53, ty, L - x0 - 106, th, 11, '#7a4a1e', INK, 2.5); bh('{da}' + lo + '–' + (lo + 4) + '  {' + bdTroi(lt) + '}' + lt.ten, (x0 + L) / 2 - 8, ty + th / 2, 15, '#fff', { al: 'center', max: L - x0 - 138, cau: 'Cành ' + lo + ' đến ' + (lo + 4) + '. Áp dụng: ' + apInfo(lt).ten + '. ' + lt.ten + ': ' + lc(lt.mo) }); veDauAp(L - 68, ty + th / 2, apInfo(lt).phe, 4);
     if (!open) bdChu('', x0, 90, '{khoa}{dat_}' + S.clear + '/' + DA_MO, 200, null, { cau: 'Mở sau ải ' + STAGES[DA_MO - 1].ten + ', giờ qua ' + S.clear + '/' + DA_MO + ' ải' });
     B_IDS.filter(k => BAU[k].canh).forEach((k, i) => bdChu('cxk', x0, H - 43 - i * 38, '{' + k + '}' + BAU[k].ten + (bauMo(S, k) ? '  {tich}' : '  {khoa}{da}' + BAU[k].canh), L - x0, () => bdBau(k), { cau: bauMo(S, k) ? 'Đã có ' + BAU[k].ten : bauDk(k) + ' thì có ' + BAU[k].ten }));
-    const [z, pt] = bdRai(NODE_DA, x0, L, 52, 93); duong(pt); pt.forEach(([x, y], k) => { const n = lo + k, st = canhOf(n), f = st.foe[st.boss ? 1 : 0]; oAi('cn' + n, x, y, z, st.boss ? 'Chủ cành ' + n : 'Cành ' + n, [f[0], f[2]], { boss: st.boss, so: String(n), open: open && n <= nx, done: n <= S.tang, on: n === this.sel, cur: n === nx && open, vat: B_IDS.find(b => BAU[b].canh === n) }, () => { this.sel = n; }); });
+    const [z, pt] = bdRai(NODE_DA, x0, L, 52, 93); duong(pt); pt.forEach(([x, y], k) => { const n = lo + k, st = canhOf(n), f = st.foe[st.boss ? 1 : 0]; oAi('cn' + n, x, y, z, st.boss ? 'Chủ cành ' + n : 'Cành ' + n, [f[0], f[2]], { boss: st.boss, so: String(n), open: open && n <= nx, done: n <= S.tang, on: n === this.sel, cur: n === nx && open, vat: B_IDS.find(b => BAU[b].canh === n) }, () => { this.sel = n; luuDaSel(n); }); });
     this.info(K);
   }
   info(K) {

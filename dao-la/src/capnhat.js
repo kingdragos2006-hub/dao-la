@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-27-nho-tang-cay-da',
+    ngay: '31/12/2026',
+    ten: 'v2.5.27 — Ghi Nhớ Tầng Cây Đa',
+    ic: 'da',
+    muc: [
+      'Cây Đa tự động ghi nhớ cành và cụm cành bạn vừa chọn gần nhất: thoát game vào lại vẫn mở đúng ngay tại tầng đó thay vì nhảy lên tầng cao nhất.',
+      'Khi chọn cụm khác bằng mũi tên hoặc xoá dữ liệu chơi lại, vị trí ghi nhớ cũng được cập nhật và làm mới tương ứng.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-26-lam-tron-chi-so-chi-mang-trang-bi',
     ngay: '31/12/2026',
     ten: 'v2.5.26 — Sửa Lỗi Hiển Thị Số Lẻ Chỉ Số Trang Bị',
