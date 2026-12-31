@@ -25,7 +25,16 @@ const PVP_SEQ = [
   { s: 1, act: 'pick', ten: 'Chọn 3' },
 ];
 const PVP_SET_IDS = Object.keys(SETS);
-const PVP_BAN_SEC = 30, PVP_PREP_SEC = 45;
+const PVP_SLOTS = ['vong', 'ao', 'guoc'];
+const PVP_SUB_PTS = 3; // 3 mốc cường hoá dòng phụ (+6, +9, +12) trên đồ Bậc 4 Gia Truyền +12
+const PVP_BAN_SEC = 30, PVP_PREP_SEC = 75;
+const PVP_LINE_IC = { cong: 'cong', mau: 'tim', thu: 'giap', toc: 'toc', chi: 'sao' };
+const PVP_PRESETS = [
+  { id: 'spd', ten: 'Tốc tối đa', c: '#2b7a72', bo: 'bac', ao: 'thu', uu: ['toc', 'chi', 'cong', 'thu', 'mau'] },
+  { id: 'atk', ten: 'Sát thương', c: '#b83c24', bo: 'rom', ao: 'mau', uu: ['cong', 'chi', 'toc', 'mau', 'thu'] },
+  { id: 'tnk', ten: 'Chống chịu', c: '#8b5a2b', bo: 'gom', ao: 'thu', uu: ['mau', 'thu', 'toc', 'cong', 'chi'] },
+  { id: 'eff', ten: 'Hiệu ứng',   c: '#4e6fa8', bo: 'suong', ao: 'mau', uu: ['toc', 'cong', 'mau', 'thu', 'chi'] },
+];
 
 // ---- Tạo tên & mã phòng ngắn ----
 function pvpMyName() {
@@ -60,27 +69,102 @@ function pvpMaxSave() {
   }
   return _pvpMaxSave = s;
 }
-// Tạo món đồ Bậc 4 Gia Truyền +12 với 4 dòng phụ tối đa hoàn toàn xác định (0 chênh lệch RNG giữa 2 người chơi)
-function pvpMaxGear(o, bo, mainOpt) {
+// Tạo món đồ Bậc 4 Gia Truyền +12 với 4 dòng phụ tối đa + phân bổ 3 điểm cường hoá xác định (0 chênh lệch RNG)
+function pvpSubKeys(main) {
+  return Object.keys(LINE).filter(k => k !== main).slice(0, SUB_CAP);
+}
+function pvpNormPt(main, ptObj) {
+  const ks = pvpSubKeys(main), out = {};
+  for (const k of ks) out[k] = 0;
+  let used = 0;
+  if (ptObj) {
+    for (const k of ks) {
+      const n = Math.max(0, Math.min(PVP_SUB_PTS - used, Math.floor(+ptObj[k] || 0)));
+      out[k] = n; used += n;
+    }
+  }
+  return out;
+}
+function pvpMakePt(main, uu) {
+  const ks = pvpSubKeys(main), out = {};
+  for (const k of ks) out[k] = 0;
+  const order = (uu || ['toc', 'cong', 'chi', 'mau', 'thu']).filter(k => ks.includes(k));
+  if (order.length >= 2) { out[order[0]] = 2; out[order[1]] = 1; }
+  else if (order.length === 1) out[order[0]] = PVP_SUB_PTS;
+  return out;
+}
+function pvpMaxGear(o, bo, mainOpt, ptObj) {
   const mains = SLOT[o].mains;
   const main = mains.includes(mainOpt) ? mainOpt : mains[0];
-  const subKeys = Object.keys(LINE).filter(k => k !== main).slice(0, SUB_CAP);
-  const sub = subKeys.map(k => [k, Math.round(LINE[k].b * 1.3 * 10) / 10]);
+  const ks = pvpSubKeys(main);
+  const pt = pvpNormPt(main, ptObj);
+  // Bậc 4 +0 khởi đầu tối đa 0.8 * b cho mỗi dòng phụ; mỗi điểm cường hoá (+6/+9/+12) cộng thêm đúng 0.5 * b
+  const sub = ks.map(k => [k, Math.round(LINE[k].b * (0.8 + 0.5 * (pt[k] || 0)) * 10) / 10]);
   return { id: 0, o, bo: SETS[bo] ? bo : 'rom', q: 4, lv: GEAR_CAP, main, sub, m: Math.floor(GEAR_CAP / GEAR_MOC) };
 }
-function pvpGearsOf(bo, aoMain) {
+function pvpEnsurePickGear(pk) {
+  const bo = SETS[pk.bo] ? pk.bo : 'rom';
+  const aoMain = pk.aoMain === 'thu' ? 'thu' : 'mau';
+  if (!pk.g || typeof pk.g !== 'object') {
+    const vt = vaiTroOf(pk.id, pk.evo);
+    const uu = vt === 'lachan' ? ['mau', 'thu', 'toc'] : vt === 'tieplua' ? ['toc', 'mau', 'thu'] : vt === 'chamdan' ? ['mau', 'thu', 'cong'] : ['cong', 'chi', 'toc'];
+    pk.g = {
+      vong: { bo, main: 'cong', pt: pvpMakePt('cong', uu) },
+      ao:   { bo, main: aoMain, pt: pvpMakePt(aoMain, uu) },
+      guoc: { bo, main: 'toc',  pt: pvpMakePt('toc', uu) },
+    };
+  }
+  for (const o of PVP_SLOTS) {
+    const cur = pk.g[o] && typeof pk.g[o] === 'object' ? pk.g[o] : (pk.g[o] = {});
+    const mains = SLOT[o].mains;
+    cur.bo = SETS[cur.bo] ? cur.bo : bo;
+    cur.main = mains.includes(cur.main) ? cur.main : (o === 'ao' ? aoMain : mains[0]);
+    if (!cur.pt || typeof cur.pt !== 'object') cur.pt = pvpNormPt(cur.main, null);
+    else {
+      const norm = pvpNormPt(cur.main, cur.pt);
+      for (const k of Object.keys(cur.pt)) if (!(k in norm)) delete cur.pt[k];
+      for (const k of Object.keys(norm)) cur.pt[k] = norm[k];
+    }
+  }
+  pk.bo = pk.g.vong.bo;
+  pk.aoMain = pk.g.ao.main;
+  return pk.g;
+}
+function pvpGearsOf(boOrPk, aoMain) {
+  if (boOrPk && typeof boOrPk === 'object') {
+    const g = pvpEnsurePickGear(boOrPk);
+    return PVP_SLOTS.map(o => pvpMaxGear(o, g[o].bo, g[o].main, g[o].pt));
+  }
   return [
-    pvpMaxGear('vong', bo, 'cong'),
-    pvpMaxGear('ao', bo, aoMain || 'mau'),
-    pvpMaxGear('guoc', bo, 'toc'),
+    pvpMaxGear('vong', boOrPk, 'cong', { toc: 1, chi: 2 }),
+    pvpMaxGear('ao', boOrPk, aoMain || 'mau', { cong: 1, toc: 1, chi: 1 }),
+    pvpMaxGear('guoc', boOrPk, 'toc', { cong: 1, chi: 2 }),
   ];
+}
+function pvpApplyPreset(pk, pre) {
+  const g = pvpEnsurePickGear(pk);
+  for (const o of PVP_SLOTS) {
+    const main = o === 'ao' ? pre.ao : SLOT[o].mains[0];
+    g[o] = { bo: pre.bo, main, pt: pvpMakePt(main, pre.uu) };
+  }
+  pk.bo = pre.bo; pk.aoMain = pre.ao;
+}
+function pvpSetSummary(pk) {
+  const g = pvpEnsurePickGear(pk), cnt = {};
+  for (const o of PVP_SLOTS) cnt[g[o].bo] = (cnt[g[o].bo] || 0) + 1;
+  const ent = Object.entries(cnt).sort((a, b) => b[1] - a[1]);
+  if (ent[0][1] === 3) return `3/3 ${SETS[ent[0][0]].ten}`;
+  if (ent[0][1] === 2) return `2 ${SETS[ent[0][0]].ten} + 1 ${SETS[ent[1][0]].ten}`;
+  return '3 món khác bộ';
 }
 function pvpDefaultPick(id) {
   const sp = SPECIES[id], evo = sp.mot ? 0 : 1;
   const vt = vaiTroOf(id, evo);
   const bo = vt === 'lachan' ? 'gom' : vt === 'phadam' ? 'suong' : vt === 'chamdan' ? 'luavan' : vt === 'tieplua' ? 'bac' : 'rom';
   const aoMain = vt === 'lachan' ? 'thu' : 'mau';
-  return { id, evo, bo, aoMain };
+  const pk = { id, evo, bo, aoMain };
+  pvpEnsurePickGear(pk);
+  return pk;
 }
 function pvpDefaultLoad(ids) {
   return {
@@ -90,7 +174,7 @@ function pvpDefaultLoad(ids) {
   };
 }
 function pvpUnitSpec(pk) {
-  return { id: pk.id, lv: LV_CAP, evo: SPECIES[pk.id].mot ? 0 : (pk.evo === 2 ? 2 : 1), gears: pvpGearsOf(pk.bo, pk.aoMain) };
+  return { id: pk.id, lv: LV_CAP, evo: SPECIES[pk.id].mot ? 0 : (pk.evo === 2 ? 2 : 1), gears: pvpGearsOf(pk) };
 }
 const _pvpPow = new Map();
 function pvpCardPower(id, evo) {
@@ -615,6 +699,7 @@ class PvpScr {
     this._enterBattle(seed, this.sess.sc, this.sess.luatIdx, load0, load1);
   }
   _enterBattle(seed, sc, luatIdx, load0, load1) {
+    if (modals.length) modals.length = 0;
     const T = pvpTaoTran(this.sess, seed, sc, luatIdx, load0, load1);
     go(tranMoi(T));
   }
@@ -908,53 +993,54 @@ class PvpScr {
     const rw = clamp(Math.round(W * .30), 236, 290), lw = W - rw - pad * 3;
     const cw = (lw - 16) / 3;
 
-    // 3 thẻ thú của bạn: chọn Nhánh 1/2, Bộ đồ +12, Áo chính, Đổi chỗ
+    // 3 thẻ thú của bạn: chọn Nhánh 1/2, xem 3 món đồ +12, mở Xưởng Chỉnh Đồ Chi Tiết, Đổi chỗ
     this.myLoad.picks.forEach((pk, idx) => {
       const cx = pad + idx * (cw + 8), cy = top;
       panel(cx, cy, cw, h);
-      const sp = SPECIES[pk.id], gs = pvpGearsOf(pk.bo, pk.aoMain);
+      const sp = SPECIES[pk.id], gs = pvpGearsOf(pk);
       const st = statsOf(pk.id, LV_CAP, pk.evo, gs, sucCua(pvpMaxSave(), pk.id, 1).them, suuTong(pvpMaxSave()));
       const lc = lucChien(pvpUnitSpec(pk), sucCua(pvpMaxSave(), pk.id, 1).them, suuTong(pvpMaxSave()));
       tx(CHO_TEN[idx], cx + 10, cy + 12, 12, '#5d4a48');
-      const th = Math.min(112, Math.max(82, h - 174)), tw = Math.min(cw - 24, th / 1.15);
-      const tx0 = cx + (cw - tw) / 2, ty0 = cy + 32;
+      const th = Math.min(104, Math.max(76, h - 186)), tw = Math.min(cw - 24, th / 1.15);
+      const tx0 = cx + (cw - tw) / 2, ty0 = cy + 28;
       thuCard(tx0, ty0, tw, th, { id: pk.id, lv: LV_CAP, evo: pk.evo }, { dong: 1, lc });
       zone('pinfo' + idx, tx0, ty0, tw, th, () => this._moChiTiet(pk.id, pk.evo), { ten: tenThu(pk.id, pk.evo), cau: 'Chạm xem chiêu thức nhánh này' });
-      tx(`HP ${st.hp} · Tốc ${st.spd}`, cx + cw / 2, ty0 + th + 13, 11.5, '#2d6b4f', { al: 'center', max: cw - 12 });
+      tx(`HP ${st.hp} · Tốc ${st.spd} · Chí ${so(st.crit)}%`, cx + cw / 2, ty0 + th + 12, 11, '#2d6b4f', { al: 'center', max: cw - 10 });
 
-      let q = ty0 + th + 24;
+      let q = ty0 + th + 22;
       const bw = cw - 20;
       // Nút đổi nhánh tiến hoá (nếu có 2 nhánh)
       if (!sp.mot) {
-        btn('pev' + idx, cx + 10, q, bw, 28, `Nhánh ${pk.evo} · Đổi nhánh ⇄`, () => {
-          if (this.myReady) return;
+        btn('pev' + idx, cx + 10, q, bw, 26, `Nhánh ${pk.evo} · Đổi nhánh ⇄`, () => {
+          if (this.myReady) return toast('Bỏ Sẵn Sàng để chỉnh tiếp');
           pk.evo = pk.evo === 1 ? 2 : 1; this._syncPrep(); sfx('chon');
         }, { c: pk.evo === 1 ? '#2b6a78' : '#7a3c8c', size: 11.5 });
       } else {
-        rr(cx + 10, q, bw, 28, 8, '#e3d8be', '#b5a27a', 1.5);
-        tx('1 dạng tối đa (Lv 30)', cx + cw / 2, q + 14, 11.5, '#6b5a4e', { al: 'center' });
+        rr(cx + 10, q, bw, 26, 8, '#e3d8be', '#b5a27a', 1.5);
+        tx('1 dạng tối đa (Lv 30)', cx + cw / 2, q + 13, 11, '#6b5a4e', { al: 'center' });
       }
-      q += 33;
-      // Nút chọn Bộ Trang Bị Gia Truyền +12
-      const setObj = SETS[pk.bo];
-      btn('pbo' + idx, cx + 10, q, bw, 30, `Bộ ${setObj.ten} +12`, () => {
-        if (this.myReady) return;
-        const ni = (PVP_SET_IDS.indexOf(pk.bo) + 1) % PVP_SET_IDS.length;
-        pk.bo = PVP_SET_IDS[ni]; this._syncPrep(); sfx('deo');
-      }, { c: setObj.c, size: 12 });
-      q += 35;
-      // Nút đổi dòng chính Áo (Máu vs Giáp/Kháng) + đổi vị trí
-      const half = (bw - 6) / 2;
-      btn('pao' + idx, cx + 10, q, half, 26, pk.aoMain === 'mau' ? 'Áo: Máu' : 'Áo: Thủ', () => {
-        if (this.myReady) return;
-        pk.aoMain = pk.aoMain === 'mau' ? 'thu' : 'mau'; this._syncPrep(); sfx('tap');
-      }, { c: '#6e523a', size: 11.5 });
-      btn('psw' + idx, cx + 16 + half, q, half, 26, idx < 2 ? 'Đổi phải ▶' : '◀ Đổi giữa', () => {
-        if (this.myReady) return;
+      q += 30;
+      // 3 ô trang bị Vòng / Áo / Guốc +12 trực quan — chạm từng món để mở thẳng Xưởng Chỉnh Đồ Chi Tiết!
+      const gz = Math.min(36, Math.floor((bw - 12) / 3)), gGap = Math.max(4, Math.floor((bw - gz * 3) / 2));
+      const gx0 = cx + 10 + Math.floor((bw - (gz * 3 + gGap * 2)) / 2);
+      gs.forEach((gObj, gi) => {
+        const ix = gx0 + gi * (gz + gGap);
+        if (typeof oDo === 'function') oDo(gObj, ix, q, gz, 0, { mat: 0, sao: 0, r: 8 });
+        else rr(ix, q, gz, gz, 8, SETS[gObj.bo].c, INK, 1.8);
+        zone('pgs' + idx + '_' + gi, ix, q, gz, gz, () => this._moChinhDo(idx, PVP_SLOTS[gi]), { ten: SLOT[gObj.o].ten + ' ' + SETS[gObj.bo].ten + ' +12', cau: 'Chạm để chỉnh bộ đồ, dòng chính và dòng phụ' });
+      });
+      q += gz + 12;
+      tx(pvpSetSummary(pk), cx + cw / 2, q, 11.5, SETS[pk.g.vong.bo].c, { f: 'b', al: 'center', max: bw });
+      q += 11;
+      // Nút mở Xưởng Chỉnh Đồ Chi Tiết + Đổi vị trí
+      const swW = Math.min(62, Math.floor(bw * .36)), edW = bw - swW - 5;
+      btn('pgear' + idx, cx + 10, q, edW, 28, 'Chỉnh Đồ', () => this._moChinhDo(idx, 'vong'), { c: '#c97a16', k: 'bua', size: 11.5, is: 16, chu: 1 });
+      btn('psw' + idx, cx + 15 + edW, q, swW, 28, idx < 2 ? 'Đổi ▶' : '◀ Đổi', () => {
+        if (this.myReady) return toast('Bỏ Sẵn Sàng để chỉnh tiếp');
         const j = idx < 2 ? idx + 1 : 1;
         [this.myLoad.picks[idx], this.myLoad.picks[j]] = [this.myLoad.picks[j], this.myLoad.picks[idx]];
         this._syncPrep(); sfx('chon');
-      }, { c: '#4b5c66', size: 11.5 });
+      }, { c: '#4b5c66', size: 11 });
     });
 
     // Cột phải: Hành Trang (1 Bảo Vật + 3 Quà Quê) + Đội hình Đối thủ
@@ -1003,8 +1089,212 @@ class PvpScr {
     // Thanh đáy: nút Sẵn Sàng
     const by = H - botH;
     G.fillStyle = 'rgba(12,26,34,.94)'; G.fillRect(0, by, W, botH);
-    tx(this.myReady ? (this.oppReady ? 'Đang vào sân đấu...' : 'Đã sẵn sàng! Chờ đối thủ bấm Sẵn Sàng...') : 'Chỉnh nhánh, bộ đồ +12 & hành trang rồi bấm Sẵn Sàng!', 16, by + botH / 2, 13.5, '#ffe9a3', { max: W - 230 });
+    tx(this.myReady ? (this.oppReady ? 'Đang vào sân đấu...' : 'Đã sẵn sàng! Chờ đối thủ bấm Sẵn Sàng...') : 'Chạm Chỉnh Đồ hoặc từng món đồ để phối bộ 2/3 món & chia điểm dòng phụ!', 16, by + botH / 2, 13.5, '#ffe9a3', { max: W - 230 });
     btn('p_ready', W - 208, by + 6, 196, 42, this.myReady ? 'Huỷ Sẵn Sàng' : 'SẴN SÀNG!', () => this.toggleReady(), { c: this.myReady ? '#7b6a5c' : '#2d8a57', size: 16, f: 'd' });
+  }
+
+  // ===== Xưởng Chỉnh Đồ Chi Tiết khi Ban/Pick (phối bộ 2/3 món, dòng chính Áo, chia 3 điểm dòng phụ/món, xem chỉ số & kích bộ trực tiếp) =====
+  _moChinhDo(initIdx = 0, initSlot = 'vong') {
+    let curIdx = initIdx, curSlot = PVP_SLOTS.includes(initSlot) ? initSlot : 'vong';
+    const mw = Math.min(860, W - 16), mh = Math.min(396, H - 14);
+    const guard = () => { if (this.myReady) { toast('Hãy bấm Huỷ Sẵn Sàng để chỉnh tiếp'); return false; } return true; };
+
+    openModal(sheet(mw, mh, 'Chỉnh Đồ Chi Tiết · Bậc 4 Gia Truyền +12', (x, y, w, h) => {
+      const pk = this.myLoad.picks[curIdx];
+      if (!pk) return;
+      const gMap = pvpEnsurePickGear(pk), sp = SPECIES[pk.id];
+      const gs = pvpGearsOf(pk);
+      const st = statsOf(pk.id, LV_CAP, pk.evo, gs, sucCua(pvpMaxSave(), pk.id, 1).them, suuTong(pvpMaxSave()));
+      const lc = lucChien(pvpUnitSpec(pk), sucCua(pvpMaxSave(), pk.id, 1).them, suuTong(pvpMaxSave()));
+      const sec = Math.max(0, Math.ceil((this.prepDeadline - Date.now()) / 1000));
+
+      // ---- Hàng 1: Chuyển nhanh 3 thú trong đội + Đổi nhánh + Đồng hồ đếm ngược ----
+      const ty = y + 40, tabH = 28;
+      let txX = x + 14;
+      const tabW = Math.min(138, Math.floor((w - 220) / 3));
+      this.myLoad.picks.forEach((p, i) => {
+        const on = i === curIdx;
+        rr(txX, ty, tabW, tabH, 8, on ? RED : '#e7dac0', on ? GOLD : INK, on ? 2.2 : 1.5);
+        tx(`${i + 1}. ${tenThu(p.id, p.evo)}`, txX + tabW / 2, ty + tabH / 2, 12, on ? '#ffe9a3' : INK, { al: 'center', max: tabW - 10 });
+        zone('cd_pet' + i, txX, ty, tabW, tabH, () => { curIdx = i; sfx('tap', { v: .5 }); });
+        txX += tabW + 6;
+      });
+      if (!sp.mot) {
+        const evW = 122;
+        btn('cd_evo', x + w - 76 - evW, ty, evW, tabH, `Nhánh ${pk.evo} ⇄ Đổi`, () => {
+          if (!guard()) return;
+          pk.evo = pk.evo === 1 ? 2 : 1; this._syncPrep(); sfx('chon');
+        }, { c: pk.evo === 1 ? '#2b6a78' : '#7a3c8c', size: 11.5 });
+      }
+      rr(x + w - 68, ty, 54, tabH, 8, '#1e3a46', GOLD, 1.8);
+      tx(sec + 's', x + w - 41, ty + tabH / 2, 12.5, '#ffe9a3', { f: 'd', al: 'center' });
+
+      // ---- 2 cột chính: Trái (Chỉ số + Bộ kích hoạt + Preset) | Phải (3 Món + 6 Bộ + Dòng chính & 4 Dòng phụ) ----
+      const y0 = ty + tabH + 8, ch = y + h - y0 - 10;
+      const lw = clamp(Math.round(w * .31), 226, 266), lx = x + 14;
+      const rx = lx + lw + 10, rw = x + w - 14 - rx;
+
+      // === CỘT TRÁI ===
+      // 1) Thẻ thú + bảng chỉ số cuối cùng trực tiếp
+      rr(lx, y0, lw, 102, 10, '#f9f1dc', '#b8a27a', 1.6);
+      thuCard(lx + 6, y0 + 12, 68, 79, { id: pk.id, lv: LV_CAP, evo: pk.evo }, { dong: 1, lc });
+      const sx0 = lx + 92, sw0 = lw - 98;
+      tx(`Máu: ${st.hp}`, sx0, y0 + 16, 12, '#b82a24', { f: 'b', max: sw0 });
+      tx(`Công: ${st.atk}`, sx0, y0 + 34, 11.5, INK, { max: sw0 });
+      tx(`Phép: ${st.mag}`, sx0, y0 + 50, 11.5, '#5b3f8c', { max: sw0 });
+      tx(`Giáp ${st.def} · Kháng ${st.res}`, sx0, y0 + 67, 11, '#2b6a78', { max: sw0 });
+      tx(`Tốc ${st.spd} · Chí ${so(st.crit)}%`, sx0, y0 + 85, 11.5, '#1e6e43', { f: 'b', max: sw0 });
+
+      // 2) Bộ đồ đang kích hoạt
+      const actY = y0 + 108, actH = Math.max(88, ch - 208);
+      rr(lx, actY, lw, actH, 10, '#f4ebd4', '#b8a27a', 1.6);
+      const actSets = Object.entries(st.set).filter(([, n]) => n >= 2).sort((a, b) => b[1] - a[1]);
+      if (actSets.length) {
+        const [ab, an] = actSets[0], S0 = SETS[ab];
+        tx(`Kích bộ ${S0.ten} (${an}/3)`, lx + 10, actY + 14, 12, S0.c, { f: 'd', max: lw - 20 });
+        let ay = actY + 29;
+        const l2 = lines('✓ 2 món: ' + S0.h2, lw - 20, 10.5).slice(0, 2);
+        l2.forEach(ln => { tx(ln, lx + 10, ay, 10.5, '#1e6e43', { max: lw - 20 }); ay += 13; });
+        ay += 2;
+        const l3 = lines((an >= 3 ? '✓' : '○') + ' 3 món: ' + S0.h3, lw - 20, 10.5).slice(0, 2);
+        l3.forEach(ln => { tx(ln, lx + 10, ay, 10.5, an >= 3 ? '#1e6e43' : '#7b6a5c', { max: lw - 20 }); ay += 13; });
+      } else {
+        tx('Chưa kích hiệu ứng bộ', lx + 10, actY + 16, 12, '#8e2320', { f: 'd' });
+        para('Đeo ít nhất 2 món cùng bộ để kích dòng 2 món, hoặc đủ 3 món để kích cả 2 dòng thưởng!', lx + 10, actY + 34, lw - 20, 11, '#5d4a48');
+      }
+
+      // 3) 4 nút Build Nhanh 1 Chạm
+      const preY = actY + actH + 8;
+      tx('Build nhanh 1 chạm:', lx + 2, preY + 7, 11.5, RED, { f: 'b' });
+      const pw = (lw - 6) / 2, ph = 30;
+      PVP_PRESETS.forEach((pr, pi) => {
+        const px = lx + (pi % 2) * (pw + 6), py = preY + 18 + Math.floor(pi / 2) * (ph + 6);
+        btn('cd_pre' + pi, px, py, pw, ph, pr.ten, () => {
+          if (!guard()) return;
+          pvpApplyPreset(pk, pr); this._syncPrep(); sfx('deo');
+        }, { c: pr.c, size: 11.5 });
+      });
+
+      // === CỘT PHẢI ===
+      const curCfg = gMap[curSlot], curGear = gs[PVP_SLOTS.indexOf(curSlot)];
+      const curLines = gearLines(curGear);
+
+      // 1) Chọn món (Vòng / Áo / Guốc) + nút Đeo cả bộ
+      const syncW = 92, sw = (rw - syncW - 14) / 3, sh = 58;
+      PVP_SLOTS.forEach((o, si) => {
+        const sx = rx + si * (sw + 5), gObj = gs[si], on = o === curSlot;
+        const mLine = gearLines(gObj)[0];
+        rr(sx, y0, sw, sh, 10, on ? '#fff3cc' : '#f4ebd4', on ? RED : INK, on ? 2.6 : 1.6);
+        if (typeof oDo === 'function') oDo(gObj, sx + 5, y0 + 5, 46, on ? 1 : 0, { mat: 0, sao: 0, r: 8 });
+        tx(SLOT[o].ten, sx + 56, y0 + 14, 12.5, INK, { f: 'd', max: sw - 60 });
+        tx(SETS[gObj.bo].ten, sx + 56, y0 + 30, 11, SETS[gObj.bo].c, { f: 'b', max: sw - 60 });
+        tx(`${LINE[mLine[0]].ten.split(' ')[0]} +${so(mLine[1])}%`, sx + 56, y0 + 45, 10.5, '#2d6b4f', { max: sw - 60 });
+        zone('cd_sl' + o, sx, y0, sw, sh, () => { curSlot = o; sfx('tap', { v: .5 }); });
+      });
+      btn('cd_all', rx + rw - syncW, y0 + 8, syncW, sh - 16, 'Đeo cả bộ', () => {
+        if (!guard()) return;
+        const bo0 = pk.g[curSlot].bo;
+        for (const o of PVP_SLOTS) pk.g[o].bo = bo0;
+        pk.bo = bo0; this._syncPrep(); sfx('deo');
+        toast('Đã chuyển cả 3 món sang Bộ ' + SETS[bo0].ten);
+      }, { c: SETS[curCfg.bo].c, size: 12 });
+
+      // 2) Chọn Bộ trang bị cho món đang chọn (6 Bộ) + giải thích tác dụng 2 món & 3 món
+      const setY = y0 + sh + 8;
+      rr(rx, setY, rw, 84, 10, '#f9f1dc', '#b8a27a', 1.6);
+      tx(`Chọn Bộ cho ${SLOT[curSlot].ten}:`, rx + 10, setY + 13, 11.5, RED, { f: 'b' });
+      const bbw = (rw - 20 - 5 * 5) / 6, bby = setY + 23;
+      PVP_SET_IDS.forEach((bo, bi) => {
+        const bx = rx + 10 + bi * (bbw + 5), on = curCfg.bo === bo;
+        rr(bx, bby, bbw, 26, 7, on ? SETS[bo].c : '#e7dac0', on ? GOLD : INK, on ? 2.4 : 1.4);
+        if (typeof doIco === 'function') ico(G, doIco(curSlot, bo), bx + 3, bby + 4, 18, on ? '#fff' : SETS[bo].c);
+        tx(SETS[bo].ten, bx + 22, bby + 13, 10.5, on ? '#fff' : INK, { max: bbw - 25 });
+        zone('cd_bo' + bi, bx, bby, bbw, 26, () => {
+          if (!guard()) return;
+          pk.g[curSlot].bo = bo; if (curSlot === 'vong') pk.bo = bo;
+          this._syncPrep(); sfx('deo');
+        });
+      });
+      const selSet = SETS[curCfg.bo];
+      tx(`2 món: ${selSet.h2}`, rx + 10, setY + 59, 10.5, '#2d6b4f', { max: rw - 20 });
+      tx(`3 món: ${selSet.h3}`, rx + 10, setY + 74, 10.5, '#4b3a3c', { max: rw - 20 });
+
+      // 3) Dòng chính & Chia 3 điểm cường hoá cho 4 Dòng phụ
+      const subY = setY + 90, subH = y0 + ch - subY;
+      rr(rx, subY, rw, subH, 10, '#f9f1dc', '#b8a27a', 1.6);
+      const usedPts = Object.values(curCfg.pt).reduce((a, b) => a + b, 0);
+      const remPts = PVP_SUB_PTS - usedPts;
+      // Hàng tiêu đề dòng chính + bộ đếm điểm phụ
+      const mainTop = subY + 8;
+      if (curSlot === 'ao') {
+        tx('Dòng chính Áo:', rx + 10, mainTop + 12, 11.5, INK, { f: 'b' });
+        const m1 = gearLines(pvpMaxGear('ao', curCfg.bo, 'mau', curCfg.pt))[0][1];
+        const m2 = gearLines(pvpMaxGear('ao', curCfg.bo, 'thu', curCfg.pt))[0][1];
+        const mkMainBtn = (id, bx, key, lbl) => {
+          const on = curCfg.main === key;
+          rr(bx, mainTop, 94, 24, 7, on ? '#2d7a47' : '#e7dac0', on ? GOLD : INK, on ? 2.2 : 1.4);
+          tx(lbl, bx + 47, mainTop + 12, 10.5, on ? '#fff' : INK, { al: 'center', max: 88 });
+          zone(id, bx, mainTop, 94, 24, () => {
+            const c = pk.g.ao;
+            if (!guard() || c.main === key) return;
+            const prevKey = c.main, oldPt = c.pt[key] || 0;
+            c.main = key; pk.aoMain = key;
+            const nextPt = pvpNormPt(key, c.pt);
+            if (oldPt > 0 && prevKey !== key) nextPt[prevKey] = Math.min(PVP_SUB_PTS, oldPt);
+            c.pt = pvpNormPt(key, nextPt);
+            this._syncPrep(); sfx('chon');
+          });
+        };
+        mkMainBtn('cd_m_mau', rx + 102, 'mau', `Máu +${so(m1)}%`);
+        mkMainBtn('cd_m_thu', rx + 200, 'thu', `Thủ +${so(m2)}%`);
+      } else {
+        tx(`Dòng chính ${SLOT[curSlot].ten}: ${LINE[curLines[0][0]].ten} +${so(curLines[0][1])}%`, rx + 10, mainTop + 12, 12, '#7a3a10', { f: 'b', max: rw - 210 });
+      }
+      rr(rx + rw - 196, mainTop, 130, 24, 7, remPts > 0 ? '#8e2320' : '#2d7a47', '#fff', 1.4);
+      tx(`Điểm phụ: ${remPts}/${PVP_SUB_PTS}`, rx + rw - 131, mainTop + 12, 11, '#fff', { f: 'b', al: 'center' });
+      btn('cd_rst', rx + rw - 62, mainTop, 52, 24, 'Đặt lại', () => {
+        if (!guard()) return;
+        pk.g[curSlot].pt = pvpNormPt(pk.g[curSlot].main, null); this._syncPrep(); sfx('tap');
+      }, { c: '#6e523a', size: 10.5 });
+
+      // Lưới 2×2 cho 4 dòng phụ (nút − / + chỉnh từng mốc cường hoá!)
+      const gridY = mainTop + 32, gridH = subY + subH - gridY - 8;
+      const cellW = (rw - 26) / 2, cellH = Math.min(48, Math.floor((gridH - 6) / 2));
+      const subKeys = pvpSubKeys(curCfg.main);
+      subKeys.forEach((sk, ki) => {
+        const col = ki % 2, row = Math.floor(ki / 2);
+        const cx = rx + 10 + col * (cellW + 6), cy = gridY + row * (cellH + 6);
+        const pts = curCfg.pt[sk] || 0;
+        const val = curLines.find(x => x[0] === sk)[1];
+        rr(cx, cy, cellW, cellH, 9, pts > 0 ? '#fff5d4' : '#f1e7cc', pts > 0 ? '#c98412' : '#c2ae88', pts > 0 ? 2 : 1.4);
+        ico(G, PVP_LINE_IC[sk] || 'sao', cx + 8, cy + (cellH - 20) / 2, 20);
+        tx(LINE[sk].ten, cx + 33, cy + cellH * .32, 11.5, INK, { f: 'b', max: cellW - 108 });
+        tx(`+${so(val)}%`, cx + 33, cy + cellH * .70, 12, pts > 0 ? '#a84a10' : '#2d6b4f', { f: 'd' });
+        // 3 chấm tiến độ cường hoá (+6, +9, +12)
+        for (let p = 0; p < PVP_SUB_PTS; p++) {
+          G.beginPath(); G.arc(cx + 88 + p * 11, cy + cellH * .70, 3.6, 0, 7);
+          G.fillStyle = p < pts ? '#d98a12' : '#cbb992'; G.fill();
+          G.lineWidth = 1.2; G.strokeStyle = INK; G.stroke();
+        }
+        // Nút − và +
+        const bSz = Math.min(28, cellH - 10), byB = cy + (cellH - bSz) / 2;
+        const canM = pts > 0, canP = remPts > 0;
+        rr(cx + cellW - bSz * 2 - 12, byB, bSz, bSz, 7, canM ? '#7b5044' : '#cfc3aa', INK, 1.5);
+        tx('−', cx + cellW - bSz * 1.5 - 12, byB + bSz / 2, 16, canM ? '#fff' : '#8a7d68', { f: 'd', al: 'center' });
+        zone('cd_subm_' + sk, cx + cellW - bSz * 2 - 12, byB, bSz, bSz, () => {
+          const c = pk.g[curSlot];
+          if (!guard() || !(c.pt[sk] > 0)) return;
+          c.pt[sk]--; this._syncPrep(); sfx('tap', { v: .5 });
+        });
+        rr(cx + cellW - bSz - 6, byB, bSz, bSz, 7, canP ? '#2d8a57' : '#cfc3aa', INK, 1.5);
+        tx('+', cx + cellW - bSz * .5 - 6, byB + bSz / 2, 16, canP ? '#fff' : '#8a7d68', { f: 'd', al: 'center' });
+        zone('cd_subp_' + sk, cx + cellW - bSz - 6, byB, bSz, bSz, () => {
+          const c = pk.g[curSlot], u = Object.values(c.pt).reduce((a, b) => a + b, 0);
+          if (!guard() || u >= PVP_SUB_PTS) return;
+          c.pt[sk] = (c.pt[sk] || 0) + 1; this._syncPrep(); sfx('chon', { v: .6 });
+        });
+      });
+    }));
   }
 }
 
