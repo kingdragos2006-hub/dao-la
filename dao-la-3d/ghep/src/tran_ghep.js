@@ -102,6 +102,12 @@ class Fight3 extends Fight {
     if (e.t === 'turn') { this.actU = e.u; this.qv = this.b.hang(); this.chup(); return; } await super.play([e]); this.chup();
   }
   async htAnim(e) {
+    this.htk = e.k; this.lan = 0; this.multi = !e.v;
+    if (typeof dienHanhTrang === 'function' && SAN.mo_ && !SAN.dong_) {
+      const da = await dienHanhTrang(e, this);
+      shk = 0;
+      if (da || this.dead || !(this instanceof Fight3)) return;
+    }
     const lon = !!BAU[e.k], s = SAN; if (lon) s.toi(.42, 180); await super.htAnim(e); shk = 0; if (this.dead || !(this instanceof Fight3)) return; const l = e.v ? [e.v] : lon ? this.b.live(BAU[e.k].to === 'E' ? 1 : 0) : []; for (const u of l) { const c = s.con(u); if (c) s.hieu.no(c.noi('tam'), 'la', { n: e.v ? 9 : 6, luc: .8, len: 1.4 }); } if (lon) { s.cam.rung(.1); s.toi(0, 520); }
   }
   finish() {
@@ -196,8 +202,25 @@ class Fight3 extends Fight {
   }
   // báo cho lớp biển tên biết nút nào đang chiếm chỗ trên sân (px)
   vatChu(g, xoay) { const l = [], o = (x, y, w, h) => { const [a, b] = pxNgang(x, y); l.push([a, b, a + w * U, b + h * U]); }; if (this.b.bau) o(W - 62, g.top, 62 + OX, 62); if (this.ht.qua.some(Boolean)) o(W - 62, g.top + 84, 62 + OX, 62); if (xoay) o(W - 110, g.top, 46, 46); SAN.vatChu = l; }
-  // quà, bảo vật, sức vùng hiện to giữa sân
-  veHien() { const n = this.hien, z = n.z * n.e; G.save(); G.globalAlpha = clamp(n.a, 0, 1); glowBox(n.x - z / 2, n.y - z / 2, z, z, '#ffe58a', .9); rr(n.x - z / 2, n.y - z / 2, z, z, z * .26, '#fff6dd', INK, 3.5); ico(G, n.k, n.x - z * .41, n.y - z * .41, z * .82); if (n.z > 60) tx(n.ten, n.x, n.y + z / 2 + 15, 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 6, max: W - 40 }); G.restore(); }
+  // quà, bảo vật, sức vùng: khi diễn 3D thì hiện băng tên gọn ở trên cao để nhường trọn sân khấu cho đạo cụ 3D
+  veHien() {
+    const n = this.hien, e = clamp(n.e, 0, 1.15);
+    G.save(); G.globalAlpha = clamp(n.a, 0, 1);
+    if (n.tren3d) {
+      const lon = !!BAU[n.k], ic = lon ? 34 : 30, zT = lon ? 18 : 16.5;
+      const w = clamp(tw_(n.ten, zT, 'd') + ic + 38, 160, W - 40), h = ic + 12;
+      G.translate(n.x, n.y); G.scale(.86 + .14 * e, Math.max(.01, e));
+      glowBox(-w / 2, -h / 2, w, h, lon ? '#ffd84a' : '#ffe99c', .85);
+      rr(-w / 2, -h / 2, w, h, h / 2, lon ? 'rgba(42,18,16,.92)' : 'rgba(14,32,38,.9)', lon ? GOLD : '#ffe28a', lon ? 3 : 2.5);
+      rr(-w / 2 + 6, -ic / 2, ic, ic, ic * .35, '#fff6dd', INK, 2);
+      ico(G, n.k, -w / 2 + 6 + ic * .1, -ic * .4, ic * .8);
+      tx(n.ten, -w / 2 + ic + 18, .5, zT, '#ffe9a3', { f: 'd', out: INK, ow: 4.5, max: w - ic - 28 });
+      G.restore();
+      return;
+    }
+    const z = n.z * n.e;
+    glowBox(n.x - z / 2, n.y - z / 2, z, z, '#ffe58a', .9); rr(n.x - z / 2, n.y - z / 2, z, z, z * .26, '#fff6dd', INK, 3.5); ico(G, n.k, n.x - z * .41, n.y - z * .41, z * .82); if (n.z > 60) tx(n.ten, n.x, n.y + z / 2 + 15, 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 6, max: W - 40 }); G.restore();
+  }
   veBan(g) { G.save(); G.translate(W / 2, g.cy); this.veBang(W + 2 * OX + 120, 'rgba(18,16,24,.86)'); G.restore(); if (this.ban && this.ban.bo) zone('ban', -OX, -OY, W + 2 * OX, H + 2 * OY, () => { this.ban && this.ban.bo && this.ban.bo(); H3.ban = 1; }, { snd: 0 }); }
   // việc của các nút trên cùng: mượn đúng hàm của bản 2D (vẽ thử một lần vào chỗ không ai thấy rồi nhặt vùng chạm ra)
   nut2D(id) { if (!this.fn3) { const z0 = zones; zones = []; G.save(); G.beginPath(); G.rect(0, 0, 0, 0); G.clip(); try { super.drawTop(this.geo()); } finally { G.restore(); this.fn3 = {}; for (const z of zones) this.fn3[z.id] = z.fn; zones = z0; } } return this.fn3[id]; }
@@ -207,8 +230,22 @@ class Fight3 extends Fight {
     // mức hình: đang bị máy hạ nét thì nút nâu kèm số nấc đã hạ
     const nhe = SAN.chat === 'nhe', ha = !nhe && SAN.nac > 0 && (SAN.haMuc || 0) > H3.muc, td = tocNay();
     const x = this.xTd = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: vao('nk') }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: vao('ba') }, { id: 'bs', k: td[2], ten: td[1], on: td[0] !== 1, fn: vao('bs') }, { id: 'ch', k: nhe ? 'nhehinh' : 'dep', ten: nhe ? 'Hình nhẹ' : 'Hình đẹp', so: ha ? '−' + SAN.nac : '', c: ha ? '#9a5426' : null, cau: ha ? 'Máy vừa tự hạ nét cho mượt, chạm để lên lại' : 'Chạm để đổi', fn: () => this.doiMuc() }], W - 8, 4, 28, W - w1 - 63 - 190) - 5;
-    // thứ tự đi
-    const z = 25, xa = 49 + w1 + 14, all = X0.qv; let X = xa; for (let i = 0; i < all.length; i++) { const u = all[i], w = z + 4; if (X + w > x) break; if (!i) rr(X - 3, 2.5, z + 6, z + 6, 10, GOLD, INK, 1.5); rr(X, 5.5, z, z, 7.5, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7, z - 3, z - 3, 6); G.clip(); drawArt(G, u.id, u.evo, X + 1, 6.5, z - 2, { anim: 0, noFx: 1 }); G.restore(); X += w; } zone('td', xa - 4, -4, Math.max(30, X - xa), 42, vao('td'), { ten: 'Các lượt sắp tới', cau: TOC_CAU, ic: 'toc' }); G.restore();
+    // thanh hành động (thứ tự đi) đẩy gọn sang phải sát cụm nút điều khiển
+    const z = 25, xa = 49 + w1 + 14, stepX = z + 4, all = X0.qv || [], maxN = Math.max(0, Math.floor((x - xa - 4) / stepX)), vis = all.slice(0, maxN);
+    const tw = vis.length ? vis.length * stepX - 4 : 0, sx = Math.max(xa, x - tw - 4);
+    if (vis.length) {
+      rr(sx - 5, 2, tw + 10, z + 7, 9.5, 'rgba(6,18,24,.48)', 'rgba(240,180,46,.34)', 1.5);
+      for (let i = 0; i < vis.length; i++) {
+        const u = vis[i], X = sx + i * stepX;
+        if (!i) rr(X - 3, 2.5, z + 6, z + 6, 10, GOLD, INK, 1.5);
+        rr(X, 5.5, z, z, 7.5, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3);
+        G.save(); G.beginPath(); G.roundRect(X + 1.5, 7, z - 3, z - 3, 6); G.clip();
+        drawArt(G, u.id, u.evo, X + 1, 6.5, z - 2, { anim: 0, noFx: 1 });
+        G.restore();
+      }
+      zone('td', sx - 5, -4, Math.max(30, tw + 10), 42, vao('td'), { ten: 'Thanh hành động', cau: TOC_CAU, ic: 'toc' });
+    }
+    G.restore();
   }
   // mức hình: chạm là đổi, đang bị máy hạ nét thì chạm để lên lại. Nhớ cho các trận sau
   doiMuc() { const ha = SAN.chat !== 'nhe' && SAN.nac > 0; SAN.datChat(ha || SAN.chat === 'nhe' ? 'dep' : 'nhe'); H3.muc = SAN.haMuc || 0; S.opt.c3 = SAN.chat; commit(); H3.ban = 1; }

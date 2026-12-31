@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-24-bau-vat-ra-san-qua-que-khai-tiec',
+    ngay: '31/12/2026',
+    ten: 'v2.5.24 — Báu Vật Ra Sân, Quà Quê Khai Tiệc',
+    ic: 'tui',
+    muc: [
+      'Đẩy thanh thứ tự hành động gọn sang bên phải sát cụm nút điều khiển ở cả trận 3D và 2D, dễ quan sát giữa sân hơn.',
+      'Tất cả tám món Quà Quê nay hiện hình 3D sống động ngay trên sân đấu đúng từng món: khoai lùi bếp than, bát chè đậu ván cắm thìa đứng, bánh đa ớt bùng lửa, ca nước vối chuyền tay, hũ mạch nha dính chặt, ống nổ bỏng gạo bắn rào rào tới bát cháo hành tỏa khói ấm.',
+      'Năm Bảo Vật Làng ra sân bằng đại cảnh 3D riêng đầy khí thế: Mõ Cá Gỗ gõ vang cùng đèn lồng và nốt nhạc, Ấm Chè Đầu Đình rót trà vào chén sứ, Bó Đuốc Rước Đêm vây vòng lửa, Khánh Đá ngân sóng ngọc dựng khiên và Kiệu Rước Làng rộn ràng trống chiêng sao vàng.',
+      'Đổi biển báo tên vật phẩm lên gọn phía trên khi xuất hiện trên sân 3D để ngắm trọn hiệu ứng không bị che khuất.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-23-phao-hoa-khai-xuan-dao-la',
     ngay: '31/12/2026',
     ten: 'v2.5.23 — Pháo Hoa Khai Xuân Đảo Lá',

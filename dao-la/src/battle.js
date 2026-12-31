@@ -210,9 +210,22 @@ class Fight {
   drawTop(g) {
     const b = this.b, n = b.luotSo; G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('bq', 8, 4, 30, 'banhrang', () => settings(this));
     const coL = this.luat && this.luat.tot, w1 = coL ? 94 : 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); const hd = this.tran.tongDot === 2, vw = bh(LOIH.dong(this.tran), 48, 29.5, chuMin(12.5), n >= HOT ? '#ffb36b' : '#dcebec', { f: 'b', max: hd ? w1 - 24 : w1 }); if (coL) { zone('lt0', 44, 0, 98, 40, () => luatSheet(this)); veLuatHai('lt', 144, 7, this.luat, () => luatSheet(this), { z: 26 }); } else if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this)); if (hd) { const dx = 48 + Math.min(vw, w1 - 24) + 9, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng cả hai đợt mới qua ải'; for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(dx + k * 11, 29.5, 3.5, 0, 7); G.fillStyle = k + 1 === this.tran.dot ? GOLD : 'rgba(255,255,255,.32)'; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } zone('dot', dx - 8, 16, 28, 24, () => toast(td + ': ' + cd), { ten: td, cau: cd }); }
-    const x = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: tocNay()[2], ten: tocNay()[1], on: S.opt.spd !== 1, fn: () => NOI.tocDo() }], W - 8, 5, 30, W - 206 - 240) - 6;
-    // thứ tự đi
-    const z = 28, x0 = 206, room = x - x0 - 4, all = this.qv || []; let X = x0; for (let i = 0; i < all.length; i++) { const u = all[i], w = z + 4; if (u.hp <= 0) continue; if (X + w > x0 + room) break; if (X === x0) rr(X - 2.5, 3.5, z + 5, z + 5, 10, GOLD); rr(X, 6, z, z, 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3); G.save(); G.beginPath(); G.roundRect(X + 1.5, 7.5, z - 3, z - 3, 6); G.clip(); drawArt(G, u.id, u.evo, X + 1, 7, z - 2, { anim: 0, noFx: 1 }); G.restore(); X += w; } zone('td', x0 - 4, 0, Math.max(30, X - x0), 40, () => toast('Các lượt sắp tới, từ trái sang. ' + TOC_CAU), { ten: 'Các lượt sắp tới', cau: TOC_CAU, ic: 'toc' });
+    const x = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: tocNay()[2], ten: tocNay()[1], on: S.opt.spd !== 1, fn: () => NOI.tocDo() }], W - 8, 5, 30, W - 206 - 240) - 8;
+    // thanh hành động (thứ tự đi) đẩy gọn sang phải sát cụm nút điều khiển
+    const z = 28, x0 = 206, stepX = z + 4, live = (this.qv || []).filter(u => u.hp > 0), maxN = Math.max(0, Math.floor((x - x0 - 4) / stepX)), vis = live.slice(0, maxN);
+    const tw = vis.length ? vis.length * stepX - 4 : 0, sx = Math.max(x0, x - tw - 4);
+    if (vis.length) {
+      rr(sx - 5, 2.5, tw + 10, z + 7, 10, 'rgba(6,18,24,.46)', 'rgba(240,180,46,.34)', 1.5);
+      for (let i = 0; i < vis.length; i++) {
+        const u = vis[i], X = sx + i * stepX;
+        if (!i) rr(X - 2.5, 3.5, z + 5, z + 5, 10, GOLD);
+        rr(X, 6, z, z, 8, EL[u.el].l, u.side ? '#d8573f' : '#3f8fd0', 3);
+        G.save(); G.beginPath(); G.roundRect(X + 1.5, 7.5, z - 3, z - 3, 6); G.clip();
+        drawArt(G, u.id, u.evo, X + 1, 7, z - 2, { anim: 0, noFx: 1 });
+        G.restore();
+      }
+      zone('td', sx - 5, 0, Math.max(30, tw + 10), 40, () => toast('Thanh hành động (từ trái sang phải). ' + TOC_CAU), { ten: 'Thanh hành động', cau: TOC_CAU, ic: 'toc' });
+    }
     if (this.ban && this.ban.bo) zone('ban', 0, 0, W, H, () => this.ban && this.ban.bo && this.ban.bo(), { snd: 0 });
   }
   veConDi(K, u, own, chiVe = 0) {
