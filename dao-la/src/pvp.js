@@ -92,6 +92,15 @@ function pvpDefaultLoad(ids) {
 function pvpUnitSpec(pk) {
   return { id: pk.id, lv: LV_CAP, evo: SPECIES[pk.id].mot ? 0 : (pk.evo === 2 ? 2 : 1), gears: pvpGearsOf(pk.bo, pk.aoMain) };
 }
+const _pvpPow = new Map();
+function pvpCardPower(id, evo) {
+  const e = SPECIES[id].mot ? 0 : (evo === 2 ? 2 : 1), k = id + '_' + e;
+  if (_pvpPow.has(k)) return _pvpPow.get(k);
+  const pk = pvpDefaultPick(id); pk.evo = e;
+  const v = lucChien(pvpUnitSpec(pk), sucCua(pvpMaxSave(), id, 1).them, suuTong(pvpMaxSave()));
+  _pvpPow.set(k, v);
+  return v;
+}
 function pvpDuyenMap(ids) {
   const s = pvpMaxSave(), o = {};
   for (const id of ids) o[id] = sucCua(s, id, 1);
@@ -775,18 +784,24 @@ class PvpScr {
           G.strokeStyle = '#ff4050'; G.lineWidth = 2.6; G.beginPath(); G.moveTo(bx + 3, by + 3); G.lineTo(bx + bz - 3, by + bz - 3); G.moveTo(bx + bz - 3, by + 3); G.lineTo(bx + 3, by + bz - 3); G.stroke();
         }
       }
-      // 3 ô Chọn lớn
+      // 3 ô Chọn lớn (dùng khung thẻ thú chuẩn thuCard)
       const py0 = top + 56, ph = (mainH - 64) / 3 - 4;
       for (let i = 0; i < 3; i++) {
         const py = py0 + i * (ph + 4), pid = d.picks[side][i];
         const activeSlot = st.act === 'pick' && st.s === side && d.picks[side].length === i;
-        rr(sx + 6, py, sideW - 12, ph, 10, pid ? '#f5ead0' : activeSlot ? 'rgba(240,180,46,.22)' : 'rgba(255,255,255,.08)', activeSlot ? GOLD : pid ? col : 'rgba(255,255,255,.22)', activeSlot ? 2.8 : 1.8);
+        rr(sx + 6, py, sideW - 12, ph, 10, pid ? 'rgba(24,48,58,.92)' : activeSlot ? 'rgba(240,180,46,.22)' : 'rgba(255,255,255,.08)', activeSlot ? GOLD : pid ? col : 'rgba(255,255,255,.22)', activeSlot ? 2.8 : 1.8);
         if (pid) {
-          const z = Math.min(ph - 10, 44);
-          mat(pid, SPECIES[pid].mot ? 0 : 1, sx + 10, py + (ph - z) / 2, z, { lw: 2 });
-          tx(tenThu(pid, SPECIES[pid].mot ? 0 : 1), sx + 14 + z, py + ph * .34, 12.5, INK, { max: sideW - z - 24 });
-          ico(G, SPECIES[pid].el, sx + 14 + z, py + ph * .54, 16);
-          if (SPECIES[pid].el2) ico(G, SPECIES[pid].el2, sx + 32 + z, py + ph * .54, 16);
+          const evo = SPECIES[pid].mot ? 0 : 1;
+          const th = Math.min(ph - 14, 66), tw = Math.min(sideW * .46, th / 1.15);
+          const cx = sx + 12, cy = py + (ph - th) / 2 + 4;
+          thuCard(cx, cy, tw, th, { id: pid, lv: LV_CAP, evo }, { dong: 1, lc: 0, vt: 0 });
+          const tx0 = cx + tw + 8, trw = sx + sideW - 10 - tx0;
+          const vt = VAI_TRO[vaiTroOf(pid, evo)];
+          if (vt && trw >= 34) {
+            ico(G, vtBT(vaiTroOf(pid, evo)), tx0, py + ph * .22, 16);
+            tx(vt.ten, tx0 + 18, py + ph * .22 + 8, 11, '#f3e2b8', { max: Math.max(18, trw - 18) });
+          }
+          bh('{luc}' + pvpCardPower(pid, evo), tx0, py + ph * .68, 11.5, '#ffe9a3', { max: Math.max(24, trw), goi: 0 });
         } else {
           tx(activeSlot ? 'Đang chọn...' : `Vị trí ${i + 1}`, sx + sideW / 2, py + ph / 2, 12, activeSlot ? '#ffe9a3' : 'rgba(255,255,255,.45)', { al: 'center' });
         }
@@ -805,37 +820,43 @@ class PvpScr {
       zone('pf' + i, fx, top, fw, fH, () => { this.filterEl = e; this.scGrid.y = 0; });
     });
 
-    // Lưới 36 thú ở giữa (dùng ảnh 3D thật qua drawArt / mat!)
+    // Lưới 36 thú ở giữa — dùng đúng khung thẻ thú chuẩn thuCard như mục Thú!
     const gy = top + fH + 6, gh = mainH - fH - 6;
     const list = SP_IDS.filter(id => !this.filterEl || SPECIES[id].el === this.filterEl || SPECIES[id].el2 === this.filterEl);
-    const cols = Math.max(4, Math.floor((gw + 6) / 76)), cz = (gw - (cols - 1) * 6) / cols, ch = cz * 1.12;
-    const fullH = Math.ceil(list.length / cols) * (ch + 6) + 6;
+    const padX = 10, padTop = 14, gp = 10;
+    const cols = clamp(Math.floor((gw - padX * 2 + gp) / 106), 4, 6);
+    const cw = (gw - padX * 2 - (cols - 1) * gp) / cols, ch = cw * 1.16;
+    const rg = Math.max(16, Math.round(cw * .12));
+    const fullH = padTop + Math.ceil(list.length / cols) * (ch + rg) + 12;
     const bansAll = new Set([...d.bans[0], ...d.bans[1]]);
     const p0Set = new Set(d.picks[ms]), p1Set = new Set(d.picks[os]);
     scrollBox(this.scGrid, gx, gy, gw, gh, fullH, () => {
+      const vyA = this.scGrid.y - 24, vyB = this.scGrid.y + gh + 24;
       list.forEach((id, idx) => {
-        const cx = gx + (idx % cols) * (cz + 6), cy = gy + Math.floor(idx / cols) * (ch + 6);
+        const rx = padX + (idx % cols) * (cw + gp), ry = padTop + Math.floor(idx / cols) * (ch + rg);
+        const cx = gx + rx, cy = gy + ry;
         const banned = bansAll.has(id), isMy = p0Set.has(id), isOpp = p1Set.has(id), taken = banned || isMy || isOpp;
         const on = this.selId === id && !taken;
         const evo0 = SPECIES[id].mot ? 0 : 1;
-        rr(cx, cy, cz, ch, 10, taken ? '#28363e' : on ? '#ffe9a3' : PAPER, on ? GOLD : isMy ? '#52b8f5' : isOpp ? '#ff7a66' : INK, on ? 3 : 2);
-        const az = cz - 10;
-        mat(id, evo0, cx + 5, cy + 4, az, { lw: 1.5, toi: taken ? 1 : 0 });
-        ico(G, SPECIES[id].el, cx + cz - 19, cy + 3, 16);
-        if (SPECIES[id].el2) ico(G, SPECIES[id].el2, cx + cz - 19, cy + 19, 14);
-        tx(tenThu(id, evo0), cx + cz / 2, cy + ch - 9, 11, taken ? '#aab4ba' : INK, { al: 'center', max: cz - 6 });
-        if (banned) {
-          rr(cx + 4, cy + ch * .34, cz - 8, 20, 6, 'rgba(142,35,32,.92)', '#fff', 1.5);
-          tx('CẤM', cx + cz / 2, cy + ch * .34 + 10, 11.5, '#fff', { al: 'center' });
-        } else if (isMy || isOpp) {
-          rr(cx + 4, cy + ch * .34, cz - 8, 20, 6, isMy ? 'rgba(38,118,176,.92)' : 'rgba(176,54,42,.92)', '#fff', 1.5);
-          tx(isMy ? 'BẠN' : 'ĐỊCH', cx + cz / 2, cy + ch * .34 + 10, 11.5, '#fff', { al: 'center' });
-        }
-        zone('pg_' + id, cx, cy, cz, ch, () => {
+        zone('pg_' + id, cx, cy, cw, ch, () => {
           if (taken) return;
           if (this.selId === id && myTurn) return this._applyStep(id, true);
           this.selId = id; sfx('tap', { v: .4 });
         });
+        if (ry + ch < vyA || ry > vyB) return;
+        thuCard(cx, cy, cw, ch, { id, lv: LV_CAP, evo: evo0 }, {
+          dong: !taken,
+          lc: pvpCardPower(id, evo0),
+          glow: on ? GOLD : null,
+          dark: taken ? .58 : 0,
+        });
+        if (banned) {
+          rr(cx + 8, cy + ch * .36, cw - 16, 22, 7, 'rgba(142,35,32,.94)', '#fff', 1.8);
+          tx('CẤM', cx + cw / 2, cy + ch * .36 + 11, 12.5, '#fff', { f: 'd', al: 'center' });
+        } else if (isMy || isOpp) {
+          rr(cx + 8, cy + ch * .36, cw - 16, 22, 7, isMy ? 'rgba(38,118,176,.94)' : 'rgba(176,54,42,.94)', '#fff', 1.8);
+          tx(isMy ? 'BẠN' : 'ĐỊCH', cx + cw / 2, cy + ch * .36 + 11, 12.5, '#fff', { f: 'd', al: 'center' });
+        }
       });
     });
 
@@ -844,7 +865,7 @@ class PvpScr {
     G.fillStyle = 'rgba(12,26,34,.94)'; G.fillRect(0, by, W, botH);
     const sid = this.selId, sp = SPECIES[sid], sevo = sp ? (sp.mot ? 0 : 1) : 0;
     if (sp) {
-      mat(sid, sevo, 12, by + 5, 44, { lw: 2 });
+      thuCard(12, by + 4, 42, 46, { id: sid, lv: 0, evo: sevo }, { bare: 1, lc: 0, vt: 0, el: 0 });
       tx(tenThu(sid, sevo), 64, by + 18, 15.5, '#ffe9a3', { f: 'd', max: 200 });
       const vt = VAI_TRO[vaiTroOf(sid, sevo)];
       tx(`${EL[sp.el].ten}${sp.el2 ? '/' + EL[sp.el2].ten : ''} · ${vt ? vt.ten : ''} · Lv 30`, 64, by + 37, 12.5, '#cde8e6', { max: 260 });
@@ -859,7 +880,7 @@ class PvpScr {
   _moChiTiet(id, evoOpt) {
     const sp = SPECIES[id], evo = evoOpt != null ? evoOpt : (sp.mot ? 0 : 1), nt = netOf(id, evo), kn = knOf(id, evo), s = statsOf(id, LV_CAP, evo, pvpGearsOf(pvpDefaultPick(id).bo, pvpDefaultPick(id).aoMain), sucCua(pvpMaxSave(), id, 1).them, suuTong(pvpMaxSave()));
     openModal(sheet(Math.min(720, W - 24), 340, tenThu(id, evo) + ' (Lv 30 · Đồ +12)', (x, y, w, h) => {
-      mat(id, evo, x + 16, y + 52, 84);
+      thuCard(x + 18, y + 52, 82, 95, { id, lv: LV_CAP, evo }, { dong: 1, lc: pvpCardPower(id, evo) });
       tx(`Máu ${s.hp} · Công ${s.atk} · Phép ${s.mag}`, x + 112, y + 66, 14, INK);
       tx(`Giáp ${s.def} · Kháng ${s.res} · Tốc ${s.spd} · Chí ${s.crit}%`, x + 112, y + 88, 14, '#2d6b4f');
       para(`Bị động ${nt.ten}: ${lc(netMo(id, evo, 0))}`, x + 112, y + 104, w - 128, 13, '#4b3a3c');
@@ -894,15 +915,14 @@ class PvpScr {
       const sp = SPECIES[pk.id], gs = pvpGearsOf(pk.bo, pk.aoMain);
       const st = statsOf(pk.id, LV_CAP, pk.evo, gs, sucCua(pvpMaxSave(), pk.id, 1).them, suuTong(pvpMaxSave()));
       const lc = lucChien(pvpUnitSpec(pk), sucCua(pvpMaxSave(), pk.id, 1).them, suuTong(pvpMaxSave()));
-      tx(CHO_TEN[idx], cx + 10, cy + 14, 12, '#5d4a48');
-      bh('{luc}' + lc, cx + cw - 10, cy + 14, 12.5, RED, { al: 'right', goi: 0 });
-      const az = Math.min(cw * .46, h * .34, 78);
-      mat(pk.id, pk.evo, cx + (cw - az) / 2, cy + 24, az, { lw: 2.2 });
-      zone('pinfo' + idx, cx + (cw - az) / 2, cy + 24, az, az, () => this._moChiTiet(pk.id, pk.evo), { ten: tenThu(pk.id, pk.evo), cau: 'Chạm xem chiêu thức nhánh này' });
-      tx(tenThu(pk.id, pk.evo), cx + cw / 2, cy + 28 + az + 8, 13.5, INK, { f: 'd', al: 'center', max: cw - 12 });
-      tx(`HP ${st.hp} · Tốc ${st.spd}`, cx + cw / 2, cy + 28 + az + 24, 11.5, '#2d6b4f', { al: 'center', max: cw - 12 });
+      tx(CHO_TEN[idx], cx + 10, cy + 12, 12, '#5d4a48');
+      const th = Math.min(112, Math.max(82, h - 174)), tw = Math.min(cw - 24, th / 1.15);
+      const tx0 = cx + (cw - tw) / 2, ty0 = cy + 32;
+      thuCard(tx0, ty0, tw, th, { id: pk.id, lv: LV_CAP, evo: pk.evo }, { dong: 1, lc });
+      zone('pinfo' + idx, tx0, ty0, tw, th, () => this._moChiTiet(pk.id, pk.evo), { ten: tenThu(pk.id, pk.evo), cau: 'Chạm xem chiêu thức nhánh này' });
+      tx(`HP ${st.hp} · Tốc ${st.spd}`, cx + cw / 2, ty0 + th + 13, 11.5, '#2d6b4f', { al: 'center', max: cw - 12 });
 
-      let q = cy + 28 + az + 36;
+      let q = ty0 + th + 24;
       const bw = cw - 20;
       // Nút đổi nhánh tiến hoá (nếu có 2 nhánh)
       if (!sp.mot) {
@@ -971,13 +991,13 @@ class PvpScr {
     }
     q += 58;
 
-    // Đội hình đối thủ
+    // Đội hình đối thủ (dùng khung thẻ thú chuẩn)
     tx(`Đối thủ: ${this.sess.oppName} (${this.oppReady ? 'Đã sẵn sàng' : 'Đang chỉnh...'})`, rx + 12, q + 7, 12, this.oppReady ? '#2d7a47' : '#8e2320', { max: rw - 24 });
-    q += 18;
-    const oz = Math.min(44, (rw - 40) / 3, Math.max(28, top + h - q - 10));
+    q += 22;
+    const oh = Math.min(58, Math.max(38, top + h - q - 10)), ow = Math.min((rw - 44) / 3, oh / 1.15);
     this.draft.picks[1 - this.sess.mySide].forEach((oid, i) => {
-      const ox = rx + 14 + i * (oz + 10);
-      mat(oid, SPECIES[oid].mot ? 0 : 1, ox, q, oz, { lw: 2 });
+      const ox = rx + 16 + i * (ow + 12);
+      thuCard(ox, q + 4, ow, oh, { id: oid, lv: 0, evo: SPECIES[oid].mot ? 0 : 1 }, { lc: 0, vt: 0 });
     });
 
     // Thanh đáy: nút Sẵn Sàng
@@ -1033,13 +1053,12 @@ class PvpResult {
     panel(x, y, w, h);
     tx(`${this.sess.myName}  vs  ${this.sess.oppName}  ·  ${this.b.luotSo} lượt`, x + w / 2, y + 24, 15.5, RED, { f: 'd', al: 'center' });
     const drawTeam = (side, tx0, tw1, label, col) => {
-      tx(label, tx0 + tw1 / 2, y + 52, 13.5, col, { al: 'center' });
-      const us = this.b.units.filter(u => u.side === side), z = Math.min(68, (tw1 - 24) / 3);
+      tx(label, tx0 + tw1 / 2, y + 50, 13.5, col, { al: 'center' });
+      const us = this.b.units.filter(u => u.side === side), cw = Math.min(82, (tw1 - 28) / 3), ch = cw * 1.16;
       us.forEach((u, i) => {
-        const ux = tx0 + (tw1 - us.length * (z + 8) + 8) / 2 + i * (z + 8), uy = y + 66;
-        mat(u.id, u.evo, ux, uy, z, { toi: u.hp <= 0 ? 1 : 0, lw: 2.2 });
-        tx(u.hp > 0 ? `${u.hp}/${u.max}` : 'Gục', ux + z / 2, uy + z + 14, 11.5, u.hp > 0 ? '#2d6b4f' : '#8e2320', { al: 'center' });
-        tx(tenThu(u.id, u.evo), ux + z / 2, uy + z + 29, 11.5, INK, { al: 'center', max: z + 6 });
+        const ux = tx0 + (tw1 - us.length * (cw + 10) + 10) / 2 + i * (cw + 10), uy = y + 66;
+        thuCard(ux, uy, cw, ch, { id: u.id, lv: LV_CAP, evo: u.evo }, { dong: u.hp > 0, lc: 0, vt: 0, dark: u.hp <= 0 ? .58 : 0 });
+        tx(u.hp > 0 ? `${u.hp}/${u.max}` : 'Gục', ux + cw / 2, uy + ch + 14, 11.5, u.hp > 0 ? '#2d6b4f' : '#8e2320', { al: 'center' });
       });
     };
     const hw = w / 2 - 12;
