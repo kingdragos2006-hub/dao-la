@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-35-dao-la-bach-canh-3d',
+    ngay: '31/12/2026',
+    ten: 'v2.5.35 — Đảo Lá Bách Cảnh 3D',
+    ic: 'v2',
+    muc: [
+      'Bổ sung thêm 22 bộ mô hình 3D sưu tầm mới phủ kín cả 3 miền đảo, nâng tổng cộng lên hơn 185 chi tiết 3D sống động trên bản đồ.',
+      'Vùng Bãi Sương thêm Giếng Làng cổ, ruộng ngô lúa vàng, Chòi nghỉ ven hồ Ao Làng, đụn rơm vàng, xe thồ, cây cổ thụ, chuối quê, bụi tre xanh và khóm nấm rừng quanh gốc Cây Đa.',
+      'Vùng Vịnh Nồm thêm Ngọn Hải Đăng sáng đèn ngoài mũi biển, Chòi ngắm Đầm Sen, gian hàng & quầy ẩm thực Chợ Quê chạm khắc, đống lửa trại lễ hội, dừa biển và đàn thiên nga trắng, rùa hồ, cá xanh bơi cùng cá Koi & cá vàng.',
+      'Vùng Đỉnh Sấm Khan thêm Miếu Núi Hoàng Kim, 3 Tháp Đá Cổ trên chóp núi, dãy 8 Đèn Đá Cổ dọc lối bậc thang, lửa trại Rừng Than và đàn Chim Hải Âu 3D sải cánh trên bầu trời đảo.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-34-ho-nuoc-tu-nhien-song-dong',
     ngay: '31/12/2026',
     ten: 'v2.5.34 — Hồ Nước Tự Nhiên Sống Động',

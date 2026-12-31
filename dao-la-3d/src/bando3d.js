@@ -3154,16 +3154,52 @@ class Bando3D {
       } catch (_) { return null; }
     };
 
-    // --- Vùng 0 (Bãi Sương): Bánh Chưng, Dưa Hấu, Hộp Quà Lì Xì & Đèn Lồng Kenney thật ---
+    // --- Vùng 0 (Bãi Sương): Giếng Làng, Cối Xay Gió, Chòi Nghỉ Ven Hồ, Đụn Rơm, Xe Thồ, Chuối Quê, Tre Làng, Cây Mưa, Nấm Rừng, Đèn Đá & Bonsai ---
     dat(0, 'dc_banhchung', -3.02, 5.08, 0.78, 0.35, 0.36);
     dat(0, 'dc_duahau',    -2.78, 5.18, 0.80, 0.2,  0.34);
     dat(0, 'dc_hopqua',    -7.18, 4.02, 0.92, 0.45, 0.32);
     dat(0, 'dc_dentre',    -4.38, 4.88, 1.12, 0.0,  0.02);
     dat(0, 'dc_dentre',    -3.02, 4.88, 1.12, 0.0,  0.02);
     dat(0, 'dc_dentre',    -5.82, -1.65, 1.15, 0.3, 0.02);
+    // Giếng Làng cổ, Khóm Ngô Lúa đồng quê & Chòi nghỉ ven hồ Ao Làng
+    dat(0, 'dc_gienglang', -5.42, -0.92, 0.96, 0.35, -0.04);
+    dat(0, 'dc_gienglang', -7.25,  3.62, 0.92, -0.4, -0.04);
+    for (const [lx, lz, sc, ry] of [
+      [-7.25, 1.38, 1.05, 0.3], [-7.55, 1.62, 0.98, 1.4], [-6.92, 1.15, 0.95, 2.5], [-5.02, 1.85, 0.96, 0.8],
+    ]) dat(0, 'dc_coixay', lx, lz, sc, ry, -0.04);
+    dat(0, 'dc_choigo',    -4.18,  0.18, 0.92, 0.45, -0.05);
+    dat(0, 'dc_xetho',     -6.85,  2.85, 0.92, 0.65, 0.0);
+    dat(0, 'dc_dongrom',   -5.15,  1.32, 0.96, 0.2,  0.0);
+    dat(0, 'dc_dongrom',   -7.65,  3.08, 0.88, 1.4,  0.0);
+    dat(0, 'dc_dongrom',   -6.62,  3.42, 0.84, 2.3,  0.0);
+    dat(0, 'dc_bonsai',    -4.28,  4.42, 0.78, 0.3,  0.04);
+    dat(0, 'dc_bonsai',    -3.12,  4.42, 0.78, -0.3, 0.04);
+    dat(0, 'dc_denda',     -5.65, -0.58, 0.88, 0.1,  -0.02);
+    dat(0, 'dc_denda',     -6.35, -0.42, 0.88, -0.2, -0.02);
+    // Thực vật 3D thật Bãi Sương: Cây Mưa cổ thụ, Chuối Quê, Tre Làng & Khóm Nấm Đỏ quanh gốc Đa
+    dat(0, 'dc_caymua',    -8.45,  3.25, 1.05, 0.4,  -0.08);
+    dat(0, 'dc_caymua',    -4.78,  5.68, 0.96, 2.1,  -0.08);
+    for (const [lx, lz, sc, ry] of [
+      [-8.65, 4.95, 0.92, 0.2], [-7.85, 1.95, 0.88, 1.5], [-4.65, 3.85, 0.85, 2.6],
+      [-3.25, 5.55, 0.88, 0.9], [-1.45, 4.95, 0.84, 3.4],
+    ]) dat(0, 'dc_caychuoi', lx, lz, sc, ry, -0.04);
+    for (const [lx, lz, sc, ry] of [
+      [-8.15, -0.85, 1.05, 0.3], [-5.25, -2.55, 1.02, 1.7], [-7.65, -2.95, 1.08, 2.9], [-3.65, -1.25, 0.96, 0.8],
+    ]) dat(0, 'dc_buitre', lx, lz, sc, ry, -0.05);
+    for (const [lx, lz, sc, ry] of [
+      [-7.05, -1.35, 0.86, 0.4], [-5.88, -2.62, 0.82, 1.9], [-7.25, -2.42, 0.90, 3.1], [-4.52, 0.62, 0.78, 2.2],
+    ]) dat(0, 'dc_namdo', lx, lz, sc, ry, 0.0);
 
-    // --- Vùng 1 (Vịnh Nồm): Đình Phụ (PolyFork Temple), 2 Dù Giấy (Bangasa), Đầu Rồng, Trống Lân, Kiệu Rước, Chiêng & Hộp Quà ---
+    // --- Vùng 1 (Vịnh Nồm): Ngọn Hải Đăng ven biển, Đình Phụ, Chòi Ven Đầm Sen, Gian Hàng & Quầy Chợ Quê, Lửa Trại, Dừa Biển, Chuối Quê & Lễ Hội ---
     dat(1, 'dc_dentho',     7.82, 2.52, 1.08, -0.52, -0.06);
+    dat(1, 'dc_haidang',    9.22, 0.78, 1.15, -0.35, -0.10);
+    dat(1, 'dc_choigo',     5.28, 0.98, 0.94, -0.55, -0.05);
+    dat(1, 'dc_gianhang',   4.38, 5.12, 0.96,  0.22, -0.04);
+    dat(1, 'dc_quayan',     7.32, 4.92, 0.96, -0.38, -0.04);
+    dat(1, 'dc_xetho',      3.82, 4.65, 0.92, -0.45, 0.0);
+    dat(1, 'dc_luatrai',    5.88, 5.42, 0.88,  0.3,  0.02);
+    dat(1, 'dc_bonsai',     4.95, 3.88, 0.82,  0.2,  0.04);
+    dat(1, 'dc_bonsai',     6.85, 3.88, 0.82, -0.2,  0.04);
     dat(1, 'dc_dugiay',     4.58, 4.35, 1.14, 0.2,   0.0);
     dat(1, 'dc_dugiay',     7.10, 4.55, 1.14, -0.4,  0.0);
     dat(1, 'dc_daurong',    6.35, 5.08, 0.86, -0.42, 0.38);
@@ -3173,10 +3209,34 @@ class Bando3D {
     dat(1, 'dc_hopqua',     6.52, 4.78, 0.84, 0.3,   0.36);
     dat(1, 'dc_duahau',     6.72, 4.88, 0.76, 0.1,   0.36);
     dat(1, 'dc_chieng',     5.12, 4.68, 0.84, 0.3,   0.18);
+    // Dừa Biển, Cây Mưa & Chuối Quê ven Vịnh Nồm
+    dat(1, 'dc_caymua',     6.82, 1.68, 0.98, 1.2,  -0.08);
+    for (const [lx, lz, sc, ry] of [
+      [2.15, 5.45, 1.05, 0.4], [3.55, 5.52, 1.00, 1.9], [7.88, 4.55, 1.08, -0.6],
+      [8.65, 1.95, 1.04, 2.5], [9.45, 0.18, 0.98, 1.1], [1.18, 5.35, 0.94, 3.2],
+    ]) dat(1, 'dc_duabien', lx, lz, sc, ry, -0.08);
+    for (const [lx, lz, sc, ry] of [
+      [1.05, 3.92, 0.88, 0.5], [2.25, 3.72, 0.86, 2.2], [5.85, 0.35, 0.85, 1.4], [7.45, 3.45, 0.84, 3.0],
+    ]) dat(1, 'dc_caychuoi', lx, lz, sc, ry, -0.04);
+    // Ánh sáng hải đăng & lửa trại lễ hội ban đêm
+    if (LUOI.dc_haidang) {
+      const yHd = Math.max(0.3, daoWY(9.22, 0.78)) + 4.35;
+      this._themQuang(daoWX(9.22), yHd, daoWZ(0.78), 7.8, 0xfff08a, 0.96, 1, false, 0.15);
+    }
+    if (LUOI.dc_luatrai) {
+      const yLt = Math.max(0.3, daoWY(5.88, 5.42)) + 0.55;
+      this._themQuang(daoWX(5.88), yLt, daoWZ(5.42), 5.2, 0xff6e20, 0.92, 1, false, 0.25);
+    }
 
-    // --- Vùng 2 (Đỉnh Sấm Khan): Cổng Núi Torii tại Vách Dê, Chùa Nhiều Tầng tại Đường Mây, Đèn Cột Andon, Đuốc & Chiêng Đỉnh Sấm ---
+    // --- Vùng 2 (Đỉnh Sấm Khan): Cổng Núi Torii, Chùa Nhiều Tầng, Miếu Núi Hoàng Kim, 3 Tháp Đá Cổ, Dãy 8 Đèn Đá Cổ, Lửa Trại Rừng Than & Bonsai ---
     dat(2, 'dc_congnui',    5.58, -1.25, 1.36, 0.38, -0.10);
     dat(2, 'dc_chuamay',   -3.68, -4.18, 1.48, 0.42, -0.08);
+    dat(2, 'dc_mieuhoa',   -0.82, -5.28, 1.04, 0.15, -0.08);
+    dat(2, 'dc_thapda',    -3.85, -5.22, 1.08, 0.4,  -0.06);
+    dat(2, 'dc_thapda',     3.18, -5.65, 1.12, -0.3, -0.06);
+    dat(2, 'dc_thapda',     6.08, -2.85, 0.96, 0.2,  -0.06);
+    dat(2, 'dc_luatrai',    0.78, -3.55, 0.92, 0.4,  0.02);
+    dat(2, 'dc_luatrai',    2.72, -3.28, 0.90, 1.8,  0.02);
     dat(2, 'dc_dencot',     4.55, -2.05, 1.06, 0.0,  0.0);
     dat(2, 'dc_dencot',     5.45, -2.05, 1.06, 0.0,  0.0);
     dat(2, 'dc_dencot',     0.72, -5.78, 1.10, 0.2,  0.0);
@@ -3185,10 +3245,23 @@ class Bando3D {
     dat(2, 'dc_boduoc',     2.42, -3.12, 0.96, 0.0,  0.05);
     dat(2, 'dc_chieng',     2.18, -6.02, 0.88, -0.3, 0.18);
     dat(2, 'dc_saovang',    1.40, -6.30, 1.08, 0.0,  4.45);
+    // Dãy 8 Đèn Đá Cổ dọc đường bậc thang núi cao + Bonsai & Tre Núi & Nấm Đỏ
+    for (const [lx, lz, ry] of [
+      [5.35, -1.78, 0.2], [4.22, -2.25, -0.3], [2.58, -2.62, 0.1], [0.65, -2.88, -0.2],
+      [-1.55, -3.65, 0.3], [-2.15, -4.18, -0.1], [0.35, -5.45, 0.2], [2.45, -5.52, -0.2],
+    ]) dat(2, 'dc_denda', lx, lz, 0.92, ry, -0.02);
+    dat(2, 'dc_bonsai',    -1.65, -4.75, 0.82, 0.5,  0.02);
+    dat(2, 'dc_bonsai',     0.52, -6.08, 0.84, -0.4, 0.02);
+    for (const [lx, lz, sc, ry] of [
+      [4.12, -1.35, 0.96, 0.6], [-4.55, -3.55, 1.02, 2.1], [6.42, -1.65, 0.94, 1.3],
+    ]) dat(2, 'dc_buitre', lx, lz, sc, ry, -0.05);
+    for (const [lx, lz, sc, ry] of [
+      [3.72, -2.15, 0.82, 0.8], [-1.95, -3.22, 0.84, 2.4], [0.15, -4.78, 0.80, 1.5],
+    ]) dat(2, 'dc_namdo', lx, lz, sc, ry, 0.0);
 
-    // --- Trọn bộ chi tiết hồ nước tự nhiên 3D thật (Poly Pizza + Quaternius + Kenney CC0): cầu tàu gỗ, thuyền chèo, vịt bơi, lá súng, hoa sen, cỏ lau sậy, đá bờ hồ & đàn cá Koi + Cá Vàng! ---
-    const yAo = this._yAo || Math.max(0.42, daoWY(-2.25, 1.05) + 0.38);
-    const ySen = this._ySen || Math.max(0.42, daoWY(3.25, 1.55) + 0.38);
+    // --- Trọn bộ chi tiết hồ nước tự nhiên 3D thật (Poly Pizza + Quaternius + Kenney CC0): cầu tàu gỗ, thuyền chèo, vịt bơi, thiên nga, rùa hồ, lá súng, hoa sen, cỏ lau sậy, đá bờ hồ & đàn 3 loài cá! ---
+    const yAo = this._yAo || Math.max(0.54, daoWY(-2.30, 1.00) + 0.56);
+    const ySen = this._ySen || Math.max(0.54, daoWY(3.30, 1.48) + 0.56);
     const datHo = (v, ten, lx, lz, yAbs, sc, ry = 0) => {
       if (!LUOI[ten] || !this.tetVung[v]) return null;
       try {
@@ -3271,34 +3344,37 @@ class Bando3D {
       }
     }
 
-    // 5. Đàn Vịt Nước 3D (dc_vitnuoc) bơi lội thong thả trên 2 hồ lớn
-    if (LUOI.dc_vitnuoc) {
-      for (const [v, cxL, czL, radW, yH, ang, spd] of [
-        [0, -2.15, 0.95, 1.45, yAo - 0.03,  0.4,  0.34],
-        [0, -2.35, 1.12, 1.10, yAo - 0.03,  3.5, -0.30],
-        [1,  3.15, 1.45, 1.65, ySen - 0.03, 1.2,  0.32],
-        [1,  3.45, 1.62, 1.18, ySen - 0.03, 4.4, -0.28],
-      ]) {
-        try {
-          const duck = vatDat('dc_vitnuoc');
-          duck.scale.setScalar(0.56);
-          this.tetVung[v].add(duck);
-          this.asset3D.push(duck);
-          this.vitHo.push({ mesh: duck, v, cx: daoWX(cxL), cz: daoWZ(czL), y0: yH, rad: radW, ang, spd, ph: ang * 2 });
-        } catch (_) {}
-      }
+    // 5. Đàn Vịt Nước (dc_vitnuoc), Thiên Nga Trắng (dc_thiennga) & Rùa Hồ (dc_ruanuoc) bơi lội thong thả trên 2 hồ lớn!
+    for (const [ten, v, cxL, czL, radW, yH, ang, spd, sc] of [
+      ['dc_vitnuoc',  0, -2.15, 0.95, 1.45, yAo - 0.03,  0.4,  0.34, 0.56],
+      ['dc_vitnuoc',  0, -2.35, 1.12, 1.10, yAo - 0.03,  3.5, -0.30, 0.54],
+      ['dc_thiennga', 0, -2.28, 0.85, 1.65, yAo - 0.02,  1.8,  0.24, 0.78],
+      ['dc_ruanuoc',  0, -1.78, 1.42, 0.85, yAo - 0.04,  4.8,  0.14, 0.64],
+      ['dc_vitnuoc',  1,  3.15, 1.45, 1.65, ySen - 0.03, 1.2,  0.32, 0.56],
+      ['dc_vitnuoc',  1,  3.45, 1.62, 1.18, ySen - 0.03, 4.4, -0.28, 0.54],
+      ['dc_thiennga', 1,  3.28, 1.38, 1.80, ySen - 0.02, 2.6, -0.22, 0.80],
+      ['dc_ruanuoc',  1,  2.85, 1.82, 0.92, ySen - 0.04, 0.7, -0.15, 0.64],
+    ]) {
+      if (!LUOI[ten]) continue;
+      try {
+        const mob = vatDat(ten);
+        mob.scale.setScalar(sc);
+        this.tetVung[v].add(mob);
+        this.asset3D.push(mob);
+        this.vitHo.push({ mesh: mob, v, cx: daoWX(cxL), cz: daoWZ(czL), y0: yH, rad: radW, ang, spd, ph: ang * 2 });
+      } catch (_) {}
     }
 
-    // 6. Đàn Cá Koi (dc_cakoi) & Cá Vàng (dc_cavang) bơi lượn tung tăng khắp lòng hồ rộng!
-    if (LUOI.dc_cakoi || LUOI.dc_cavang) {
+    // 6. Đàn 3 loài cá: Cá Koi (dc_cakoi), Cá Vàng (dc_cavang) & Cá Xanh (dc_caxanh) bơi lượn tung tăng khắp lòng hồ rộng!
+    const caPool = ['dc_cakoi', 'dc_cavang', 'dc_caxanh'].filter(k => !!LUOI[k]);
+    if (caPool.length) {
       const HO_KOI = [
-        { v: 0, cx: daoWX(-2.25), cz: daoWZ(1.05), y: yAo - 0.09,  rad: 2.05, n: 6 },
-        { v: 1, cx: daoWX(3.25),  cz: daoWZ(1.55), y: ySen - 0.09, rad: 2.25, n: 6 },
+        { v: 0, cx: daoWX(-2.30), cz: daoWZ(1.00), y: yAo - 0.09,  rad: 2.25, n: 8 },
+        { v: 1, cx: daoWX(3.30),  cz: daoWZ(1.48), y: ySen - 0.09, rad: 2.45, n: 8 },
       ];
       for (const h of HO_KOI) {
         for (let k = 0; k < h.n; k++) {
-          const tenCa = (k % 2 === 1 && LUOI.dc_cavang) ? 'dc_cavang' : (LUOI.dc_cakoi ? 'dc_cakoi' : 'dc_cavang');
-          if (!LUOI[tenCa]) continue;
+          const tenCa = caPool[k % caPool.length];
           try {
             const koi = vatDat(tenCa);
             koi.scale.setScalar(0.32 + (k % 2) * 0.08);
@@ -3306,13 +3382,26 @@ class Bando3D {
             this.asset3D.push(koi);
             this.caKoi.push({
               mesh: koi, v: h.v, cx: h.cx, cz: h.cz, y0: h.y,
-              rad: h.rad * (0.44 + (k % 3) * 0.22),
+              rad: h.rad * (0.38 + (k % 4) * 0.19),
               ang: (k / h.n) * Math.PI * 2,
-              spd: (k % 2 ? 0.52 : -0.44) + k * 0.03,
+              spd: (k % 2 ? 0.50 : -0.44) + k * 0.025,
               ph: k * 1.7,
             });
           } catch (_) {}
         }
+      }
+    }
+
+    // --- Nâng cấp đàn chim bay bằng Chim Hải Âu 3D thật (dc_haiau) ---
+    if (LUOI.dc_haiau) {
+      for (const ch0 of this.chimBay) {
+        try {
+          const gull = vatDat('dc_haiau');
+          gull.scale.setScalar(0.95);
+          for (const ch of ch0.grp.children) ch.visible = false;
+          ch0.grp.add(gull);
+          this.asset3D.push(gull);
+        } catch (_) {}
       }
     }
 
