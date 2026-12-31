@@ -493,401 +493,596 @@ const dienHanhTrang = (() => {
   }
 
   // =========================================================================
-  // 5 BẢO VẬT LÀNG (BAU): ĐẠI CẢNH 3D ĐIỆN ẢNH HOÀNH TRÁNG!
+  // 5 BẢO VẬT LÀNG (BAU): ĐẠI CẢNH 3D CHUẨN VỊ TRÍ, ĐÚNG KHỚP ĐỒ VẬT & ĐỘNG TÁC!
   // =========================================================================
 
-  // 9. Mõ Cá Gỗ — "Treo ở đầu đình, bụng rỗng nên kêu to." (Cả đội mình +25 nộ)
-  async function b_mo(S, H, ds) {
-    const [tx0, tz0] = tamSan(), cen = v3(tx0, 1.78, tz0), vat = [];
-    const mo = datVat('dc_moca', .001), dui = datVat('dc_duigo', .001);
-    const dencots = [-1.95, 1.95].map(() => datVat('dc_dencot', .001));
-    const dens = [-1.45, 1.45].map(() => datVat('dc_denlong', .001));
-    const trong = datVat('dc_trongle', .001);
-    const nots = [...Array(12)].map(() => datVat('dc_notnhac', .001));
-    vat.push(mo, dui, trong, ...dencots, ...dens, ...nots);
+  // Điểm đặt lễ đài chuẩn phía trước đội hình (không đè lên thú, không lệch khỏi sân dù còn 1 thú!)
+  const diemTruocDoi = (ds, dx = 1.45) => {
+    const [tx, tz] = tamSan(), ch = chanDoi(ds), s = ds.length ? ds[0].s : 1;
+    return v3(
+      Math.max(tx - 1.35, Math.min(tx + 1.35, ch.x + s * dx)),
+      0,
+      Math.max(tz - 1.25, Math.min(tz + 1.25, ch.z))
+    );
+  };
 
-    S.toi(.58, 220);
-    if (!calm()) S.cam.canh({ nhin: [cen.x, 1.3, cen.z], xa: 9.6, goc: -42, cao: 18, tranh: 0 }, 340);
-    if (H.luoiSan) H.luoiSan([cen.x, .04, cen.z], 2.9, 1.6, { mau: '#ffd238', mau2: '#fffbe0' });
+  // 9. Mõ Cá Gỗ — "Treo ở đầu đình, bụng rỗng nên kêu to." (Cả đội mình +25 nộ)
+  // Treo Mõ Cá Gỗ thật dưới vòm Cổng Đình (dc_congnui) đặt ngay trước đội mình, 2 lồng đèn đỏ treo dưới mái cổng, trống lân & chiêng đồng hai bên;
+  // dùi gỗ đặt phía trước-phải vung rõ nét đập CHÍNH XÁC vào thân mõ khiến mõ đung đưa rung sóng vàng truyền nộ!
+  async function b_mo(S, H, ds) {
+    const base = ds.length ? diemTruocDoi(ds, 1.55) : v3(...tamSan(), 0);
+    const vat = [];
+    const cong = datVat('dc_congnui', .001);
+    const mo = datVat('dc_moca', .001);
+    const dui = datVat('dc_duigo', .001);
+    const dens = [0, 1].map(() => datVat('dc_denlong', .001));
+    const trong = datVat('dc_tronglan', .001);
+    const chieng = datVat('dc_chieng', .001);
+    const nots = [...Array(12)].map(() => datVat('dc_notnhac', .001));
+    vat.push(cong, mo, dui, trong, chieng, ...dens, ...nots);
+
+    // Góc quay hướng thẳng về mặt trước giữa đội hình và camera
+    const faceY = -PI * .22, cF = cos(faceY), sF = sin(faceY);
+    const toW = (lx, ly, lz) => [base.x + lx * cF + lz * sF, ly, base.z - lx * sF + lz * cF];
+    const moSc = 1.16, moY = 1.18; // treo gọn ngay dưới xà ngang cổng đình (cổng cao ~2.8m)
+    const moTam = toW(.12, moY + .64 * moSc, .18); // điểm chạm thực tế trên bụng mõ
+
+    S.toi(.52, 220);
+    if (!calm()) S.cam.canh({ nhin: [base.x - .35, 1.32, base.z], xa: 10.4, goc: -50, cao: 21, tranh: 0 }, 340);
+    if (H.luoiSan) H.luoiSan([base.x, .04, base.z], 2.7, 1.55, { mau: '#ffd238', mau2: '#fffbe0' });
 
     await tw(300, k => {
       const e = EASE.back(k);
-      if (mo) { mo.position.set(cen.x, cen.y + .5 * (1 - e), cen.z); mo.scale.setScalar(max(.001, 1.62 * e)); mo.rotation.y = -PI * .35; }
-      if (dui) { dui.position.set(cen.x + 1.05, cen.y + .82, cen.z + .5); dui.scale.setScalar(max(.001, 1.35 * e)); dui.rotation.set(0, 0, -1.1); }
-      if (trong) { trong.position.set(cen.x, .32, cen.z - 1.15); trong.scale.setScalar(max(.001, 1.15 * e)); trong.rotation.y = PI * .2; }
-      dencots.forEach((d, i) => {
-        if (!d) return;
-        d.position.set(cen.x + (i ? 2.05 : -2.05), 0, cen.z - .65);
-        d.scale.setScalar(max(.001, 1.15 * e));
-      });
+      if (cong) {
+        cong.position.set(base.x, 0, base.z);
+        cong.rotation.y = faceY;
+        cong.scale.setScalar(max(.001, 1.06 * e));
+      }
+      if (mo) {
+        mo.position.set(base.x, moY + .24 * (1 - e), base.z);
+        mo.rotation.set(0, faceY, 0);
+        mo.scale.setScalar(max(.001, moSc * e));
+      }
+      // Dùi gỗ đặt phía trước-phải mõ (không bị cột cổng che!), khi rotation.z dương (+0.78) & rotation.x (-0.22) đầu dùi đập TRÚNG ĐÍCH vào bụng mõ!
+      if (dui) {
+        const dp = toW(.94, moY + .12, .68);
+        dui.position.set(dp[0], dp[1], dp[2]);
+        dui.rotation.set(.12, faceY, -.38);
+        dui.scale.setScalar(max(.001, 1.12 * e));
+      }
+      if (trong) {
+        const tp = toW(-1.48, 0, .42);
+        trong.position.set(tp[0], 0, tp[2]);
+        trong.rotation.y = faceY + .38;
+        trong.scale.setScalar(max(.001, .92 * e));
+      }
+      if (chieng) {
+        const cp = toW(1.56, 0, -.32);
+        chieng.position.set(cp[0], 0, cp[2]);
+        chieng.rotation.y = faceY - .32;
+        chieng.scale.setScalar(max(.001, .68 * e));
+      }
       dens.forEach((d, i) => {
         if (!d) return;
-        d.position.set(cen.x + (i ? 1.55 : -1.55), 2.35 + sin(k * PI) * .18, cen.z - .35);
-        d.scale.setScalar(max(.001, 1.05 * e));
+        // Hai lồng đèn đỏ treo gọn dưới hai đầu mái cổng đình
+        const p = toW(i ? 1.32 : -1.32, 1.56, .04);
+        d.position.set(p[0], p[1], p[2]);
+        d.rotation.y = faceY;
+        d.scale.setScalar(max(.001, .46 * e));
       });
     });
 
-    // BA NHỊP GÕ MÕ DỒN DẬP TĂNG TỐC — mỗi nhịp bùng sóng âm vàng kim & chớp sáng cả sân đình!
+    // BA NHỊP GÕ MÕ CHÍNH XÁC: dùi gỗ vung ra sau-phải rồi quất thẳng vào bụng mõ -> mõ đung đưa bật nảy, sóng âm vàng kim bùng tại đúng điểm gõ!
     for (let hit = 0; hit < 3; hit++) {
-      const spd = hit === 2 ? .8 : 1;
-      await tw(Math.round(95 * spd), k => { if (dui) dui.rotation.z = -1.1 - k * .72; }, 'out');
-      await tw(Math.round(80 * spd), k => { if (dui) dui.rotation.z = -1.82 + k * 1.55; }, 'in');
+      const spd = hit === 2 ? .82 : 1;
+      await tw(Math.round(95 * spd), k => {
+        if (dui) { dui.rotation.x = .12 + k * .1; dui.rotation.z = -.38 - k * .32; }
+      }, 'out');
+      await tw(Math.round(75 * spd), k => {
+        if (dui) { dui.rotation.x = .22 - k * .44; dui.rotation.z = -.70 + k * 1.48; }
+      }, 'in');
       S.am(hit === 2 ? 'big' : 'card');
-      S.cam.rung(hit === 2 ? .2 : .11);
-      chopD(H, cen, '#ffd84a', hit === 2 ? 28 : 18, 340);
+      S.cam.rung(hit === 2 ? .18 : .1);
+      chopD(H, moTam, '#ffd84a', hit === 2 ? 22 : 14, 300);
       if (H.vong) {
-        H.vong(pArr(cen), hit === 2 ? '#fff08a' : '#ffd84a', 2.2 + hit * .85, { dung: 1, ms: 460 });
-        H.vong([cen.x, .08, cen.z], '#ff9c28', 2.4 + hit * .95, { ms: 480 });
+        H.vong(moTam, hit === 2 ? '#fff08a' : '#ffd84a', 1.85 + hit * .7, { dung: 1, ms: 440 });
+        H.vong([base.x, .08, base.z], '#ff9c28', 2.2 + hit * .8, { ms: 460 });
       }
-      if (H.loa) H.loa(pArr(cen), ['#ffae28', '#fff8cc'], 1.4 + hit * .38, 340);
-      banTia(H, cen, ['#ffca28', '#fff5b8'], 22 + hit * 6, 6.4);
-      if (mo) tw(160, k => { const s = 1.62 * (1 + .22 * sin(k * PI)); mo.scale.set(s * 1.1, s * .9, s * 1.1); });
-      await wait(hit === 2 ? 60 : 95);
+      if (H.loa) H.loa(moTam, ['#ffae28', '#fff8cc'], 1.1 + hit * .26, 300);
+      banTia(H, moTam, ['#ffca28', '#fff5b8'], 18 + hit * 6, 5.6);
+      // Mõ cá gỗ đung đưa bật nảy + dùi gỗ nảy nhẹ lại sau khi chạm
+      if (mo) tw(180, k => {
+        const sw = sin(k * PI * 2) * (1 - k) * (.22 + hit * .06);
+        mo.rotation.z = sw;
+        const s = moSc * (1 + .14 * sin(k * PI));
+        mo.scale.set(s * 1.08, s * .94, s * 1.08);
+      });
+      if (dui) tw(90, k => {
+        dui.rotation.x = -.22 + k * .34;
+        dui.rotation.z = .78 - k * .56;
+      }, 'out');
+      await wait(hit === 2 ? 55 : 90);
     }
 
-    // Sóng nốt nhạc 3D + tia năng lượng vàng kim bắn thẳng truyền nộ cho từng đồng đội!
+    // Sóng nốt nhạc 3D + tia năng lượng vàng kim từ tâm mõ bay thẳng sang từng đồng đội!
     for (const c of ds) {
-      if (H.set2) H.set2(pArr(cen), pArr(c.noi('tam')), { ms: 320, day: .18, mau: ['#ffd238', '#fffce0'] });
+      if (H.set2) H.set2(moTam, pArr(c.noi('tam')), { ms: 320, day: .17, mau: ['#ffd238', '#fffce0'] });
     }
     await tw(380, k => {
       nots.forEach((m, i) => {
         if (!m || !ds.length) return;
         const c = ds[i % ds.length], dst = pArr(c.noi('tam'));
-        const p = cung(pArr(cen), dst, k, .85 + (i % 3) * .38);
+        const p = cung(moTam, dst, k, .8 + (i % 3) * .35);
         m.position.set(p[0], p[1], p[2]);
-        m.rotation.set(k * 4, k * 6 + i, sin(k * PI) * .5);
-        m.scale.setScalar(max(.001, .76 * sin(k * PI)));
+        m.rotation.set(k * 3.5, k * 5.5 + i, sin(k * PI) * .4);
+        m.scale.setScalar(max(.001, .68 * sin(k * PI)));
       });
       const shrink = max(.001, 1 - k);
-      if (mo) mo.scale.setScalar(1.62 * shrink);
-      if (dui) dui.scale.setScalar(1.35 * shrink);
-      if (trong) trong.scale.setScalar(1.15 * shrink);
-      dencots.forEach(d => d && d.scale.setScalar(1.15 * shrink));
-      dens.forEach(d => d && d.scale.setScalar(1.05 * shrink));
+      if (cong) cong.scale.setScalar(1.06 * shrink);
+      if (mo) mo.scale.setScalar(moSc * shrink);
+      if (dui) dui.scale.setScalar(1.12 * shrink);
+      if (trong) trong.scale.setScalar(.92 * shrink);
+      if (chieng) chieng.scale.setScalar(.68 * shrink);
+      dens.forEach(d => d && d.scale.setScalar(.46 * shrink));
     });
 
     for (const c of ds) {
       chopD(H, c.noi('tam'), '#ffd84a', 18, 280);
-      if (H.loa) H.loa(pArr(c.noi('tam')), ['#ffbb28', '#fff7cc'], 1.5, 320);
-      banTan(H, c.noi('tam'), ['#ffd84a', '#ff7b28'], 22, .8, 2.1);
+      if (H.loa) H.loa(pArr(c.noi('tam')), ['#ffbb28', '#fff7cc'], 1.45, 300);
+      banTan(H, c.noi('tam'), ['#ffd84a', '#ff7b28'], 20, .8, 2.0);
       if (c.song) c.nhay(.42, 280);
     }
     boDS(vat);
-    S.toi(0, 380);
+    S.toi(0, 360);
     if (!calm()) await S.cam.ve(340);
   }
 
   // 10. Ấm Chè Đầu Đình — "Ai đi qua cũng được mời một chén, không cần quen." (Cả đội hồi 10% máu + gỡ xấu)
+  // Dựng bàn trà đầu đình (dc_banchu) + dù giấy (dc_dugiay) che mát, bày ngay hàng các chén trà (dc_chentra) NGAY TRÊN MẶT BÀN;
+  // Ấm Chè (vòi hướng +X!) lướt qua từng chén trên mặt bàn, nghiêng rót dòng trà ngọc chuẩn ngay tâm miệng chén rồi mời từng chén nóng bay tới đồng đội!
   async function b_am(S, H, ds) {
     if (!ds.length) return;
-    const tam = tamDoi(ds), chan = chanDoi(ds), vat = [];
+    const tam = tamDoi(ds), chan = chanDoi(ds), base = diemTruocDoi(ds, 1.45), vat = [];
+    const ban = datVat('dc_banchu', .001);
+    const du = datVat('dc_dugiay', .001);
     const am = datVat('dc_amche', .001);
     const chens = ds.map(() => datVat('dc_chentra', .001));
     const vuongs = ds.map(() => datVat('dc_vuongnuoc', .001));
-    vat.push(am, ...chens, ...vuongs);
+    vat.push(ban, du, am, ...chens, ...vuongs);
 
-    S.toi(.48, 220);
-    if (!calm()) S.cam.canh({ nhin: [tam.x, 1.2, tam.z], xa: 9.2, goc: -52, cao: 20, tranh: 0 }, 340);
-    if (H.vung) H.vung([chan.x, .03, chan.z], 3.1, 1.65, { mau: '#28a878', mau2: '#d8fff0' });
+    const faceY = -PI * .22, cF = cos(faceY), sF = sin(faceY);
+    const toW = (lx, ly, lz) => [base.x + lx * cF + lz * sF, ly, base.z - lx * sF + lz * cF];
+    const banSc = 1.14, banTop = .82 * banSc; // mặt bàn đá cao chính xác 0.935m
+    const amSc = .98, cupSc = .90;
+    const nC = ds.length;
+    // Bày toàn bộ chén trà thẳng hàng gọn gàng NGAY TRÊN MẶT BÀN (không lơ lửng, không cắt xuyên thân bàn!)
+    const cupLocalX = ds.map((_, i) => nC === 1 ? 0 : (i - (nC - 1) / 2) * .56);
+    const cupPos = cupLocalX.map(lx => toW(lx, banTop, .06));
 
-    const amP = [tam.x + .25, 2.48, tam.z];
-    await tw(320, k => {
+    S.toi(.44, 220);
+    if (!calm()) S.cam.canh({ nhin: [base.x - .15, 1.18, base.z], xa: 9.2, goc: -50, cao: 21, tranh: 0 }, 340);
+    if (H.vung) H.vung([chan.x, .03, chan.z], 3.0, 1.75, { mau: '#28a878', mau2: '#d8fff0' });
+
+    // 1. Dựng quán nước đầu đình (bàn đá + dù giấy che mát phía sau) & đặt từng chén trà ngay ngắn trên mặt bàn
+    await tw(280, k => {
       const e = EASE.back(k);
-      if (am) { am.position.set(amP[0], amP[1] + .55 * (1 - e), amP[2]); am.scale.setScalar(max(.001, 1.52 * e)); am.rotation.y = k * 2.6; }
+      if (ban) { ban.position.set(base.x, 0, base.z); ban.scale.setScalar(max(.001, banSc * e)); ban.rotation.y = faceY; }
+      if (du) {
+        const dp = toW(-.52, 0, -.76);
+        du.position.set(dp[0], 0, dp[2]);
+        du.rotation.set(.10, faceY + .35, -.08);
+        du.scale.setScalar(max(.001, 1.24 * e));
+      }
+      if (am) {
+        const ap = toW(.62, banTop + .02, -.16);
+        am.position.set(ap[0], ap[1], ap[2]);
+        am.scale.setScalar(max(.001, amSc * e));
+        am.rotation.set(0, faceY + PI, 0);
+      }
       chens.forEach((m, i) => {
         if (!m) return;
-        const p = ds[i].noi('tam');
-        m.position.set(p.x + ds[i].s * .72, p.y + .28, p.z + .28);
-        m.scale.setScalar(max(.001, 1.28 * e));
+        const cp = cupPos[i];
+        m.position.set(cp[0], cp[1] + .18 * (1 - e), cp[2]);
+        m.rotation.y = faceY;
+        m.scale.setScalar(max(.001, cupSc * e));
       });
     });
 
-    // Rót 3 dòng trà ngọc óng ả đồng thời vào 3 chén trà CC0 cùng cột hơi thơm thanh tẩy!
-    const giots = [...Array(24)].map(() => H._m('giot', '#6ee8a4', 1.45));
-    await tw(480, k => {
-      if (am) {
-        am.rotation.set(0, 2.6 + k * 2.5, -sin(k * PI) * .56);
-        am.position.set(amP[0], amP[1] + sin(k * PI * 2) * .09, amP[2]);
-      }
-      giots.forEach((g, i) => {
-        const c = ds[i % ds.length], dst = c.noi('tam');
-        const u = (k * 2.4 + (i / 8) * .33) % 1;
-        const p = cung([amP[0], amP[1] + .18, amP[2]], [dst.x + c.s * .72, dst.y + .42, dst.z + .28], u, .38);
-        g.x = p[0]; g.y = p[1]; g.z = p[2];
-        const sz = .22 * sin(u * PI);
-        g.a = g.c = sz; g.b = sz * 1.75;
+    // 2. Ấm chè lướt qua từng chén trên mặt bàn, hướng VÒI (+X) thẳng sang trái (-tableX) ngay trên miệng chén rồi nghiêng rót dòng trà ngọc!
+    const giots = [...Array(12)].map(() => H._m('giot', '#5cf0a8', 1.35));
+    const anGiot = () => { for (const g of giots) { g.a = g.b = g.c = .001; } };
+    anGiot();
+
+    const yawPour = faceY + PI; // trục +X của ấm quay đúng hướng -tableX (hướng thẳng vào chén bên trái ấm!)
+    const cY = cos(yawPour), sY = sin(yawPour);
+    let cur = toW(.62, banTop + .02, -.16);
+
+    for (let i = 0; i < nC; i++) {
+      const lx = cupLocalX[i], cp = cupPos[i];
+      // Tâm ấm đặt cách tâm chén 0.90m về bên phải (+tableX) và cao hơn mặt bàn 0.56m -> khi nghiêng 0.52 rad, đầu vòi ấm nằm ĐÚNG CHÍNH GIỮA miệng chén!
+      const tgt = toW(lx + .90, banTop + .56, .06);
+      const s0 = cur;
+
+      await tw(115, k => {
+        if (!am) return;
+        am.position.set(s0[0] + (tgt[0] - s0[0]) * k, s0[1] + (tgt[1] - s0[1]) * k + sin(k * PI) * .16, s0[2] + (tgt[2] - s0[2]) * k);
+        am.rotation.set(0, yawPour, 0);
+      }, 'io');
+      cur = tgt;
+
+      await tw(210, k => {
+        const tilt = sin(k * PI) * .52;
+        if (am) {
+          am.position.set(tgt[0], tgt[1], tgt[2]);
+          am.rotation.set(0, yawPour, -tilt);
+        }
+        // Tọa độ chính xác của đầu vòi ấm (+0.78, +0.62, 0)*amSc sau khi nghiêng -tilt quanh Z và xoay yawPour quanh Y
+        const slx = .78 * amSc, sly = .62 * amSc;
+        const rx = slx * cos(-tilt) - sly * sin(-tilt);
+        const ry = slx * sin(-tilt) + sly * cos(-tilt);
+        const spX = tgt[0] + rx * cY, spY = tgt[1] + ry, spZ = tgt[2] - rx * sY;
+        const rim = [cp[0], banTop + .34 * cupSc, cp[2]];
+
+        giots.forEach((g, j) => {
+          const u = (k * 2.4 + j / giots.length) % 1;
+          const p = cung([spX, spY, spZ], rim, u, .03);
+          g.x = p[0]; g.y = p[1]; g.z = p[2];
+          const sz0 = .14 * sin(u * PI) * (tilt > .08 ? 1 : .01);
+          g.a = g.c = sz0; g.b = sz0 * 2.1;
+        });
       });
-      chens.forEach((m, i) => {
-        if (!m) return;
-        const c = ds[i], p = c.noi('tam'), a = k * PI * 2.8 + i * 2.1;
-        m.position.set(p.x + cos(a) * .76, p.y + .22 + k * .38, p.z + sin(a) * .76);
-        m.rotation.y = -a;
-      });
-    });
+      anGiot();
+      if (H.khoi2) H.khoi2([cp[0], banTop + .38, cp[2]], 4, { mau: '#c8ffe4', mau2: '#ffffff', r: .22, to: .62, op: .58 });
+    }
     H._bo(giots);
 
-    // Hương trà ngọc bích bùng vương miện nước 3D + sóng thanh tẩy rực rỡ quanh từng đồng đội!
+    // 3. Các chén trà nóng vừa rót đầy trên bàn đồng loạt bay nhẹ sang mời từng đồng đội -> hương trà thanh tẩy & hồi máu!
+    const amRest = toW(.55, banTop + .02, -.16);
+    await tw(230, k => {
+      chens.forEach((m, i) => {
+        if (!m) return;
+        const cp = cupPos[i], dst = ds[i].noi('tam');
+        const p = cung(cp, [dst.x, dst.y, dst.z], k, .42);
+        m.position.set(p[0], p[1], p[2]);
+        m.scale.setScalar(max(.001, cupSc * (1 - k * .65)));
+      });
+      if (am) {
+        am.position.set(cur[0] + (amRest[0] - cur[0]) * k, cur[1] + (amRest[1] - cur[1]) * k, cur[2] + (amRest[2] - cur[2]) * k);
+        am.rotation.z = 0;
+      }
+    }, 'in');
+
     S.am('heal');
-    chopD(H, tam, '#62f2b0', 24, 420);
-    if (H.vong) H.vong([chan.x, .08, chan.z], '#5ce8a8', 3.4, { ms: 500 });
+    chopD(H, tam, '#62f2b0', 20, 380);
+    if (H.vong) H.vong([chan.x, .08, chan.z], '#5ce8a8', 3.2, { ms: 480 });
     for (let i = 0; i < ds.length; i++) {
       const c = ds[i], pC = c.noi('chan'), pT = c.noi('tam');
-      if (H.nuocVo) H.nuocVo(pArr(pC), 1.25, 1);
-      H.hoiMau(pC, { beo: c.diem.beo * c.to * 1.38, mau: '#5ce098' });
-      if (H.loa) H.loa(pArr(pT), ['#68e8a8', '#fff8d4'], 1.55, 340);
-      banTan(H, pT, ['#6ee8a8', '#ffe994'], 24, .9, 2.1);
+      if (H.nuocVo) H.nuocVo(pArr(pC), 1.05, 1);
+      H.hoiMau(pC, { beo: c.diem.beo * c.to * 1.32, mau: '#5ce098' });
+      if (H.loa) H.loa(pArr(pT), ['#68e8a8', '#fff8d4'], 1.35, 300);
+      banTan(H, pT, ['#6ee8a8', '#ffe994'], 22, .85, 2.0);
       if (vuongs[i]) {
-        vuongs[i].position.set(pC.x, .05, pC.z);
+        vuongs[i].position.set(pC.x, .02, pC.z);
         tw(320, k => {
-          vuongs[i].scale.setScalar(max(.001, 1.3 * sin(k * PI)));
-          vuongs[i].rotation.y = k * 3.8;
+          vuongs[i].scale.setScalar(max(.001, .88 * sin(k * PI)));
+          vuongs[i].rotation.y = k * 3.6;
         });
       }
       if (c.song) c.nhay(.38, 280);
     }
-    await tw(240, k => {
-      if (am) am.scale.setScalar(max(.001, 1.52 * (1 - k)));
-      chens.forEach(m => m && m.scale.setScalar(max(.001, 1.28 * (1 - k))));
+    await tw(220, k => {
+      const sh = max(.001, 1 - k);
+      if (am) am.scale.setScalar(amSc * sh);
+      if (ban) ban.scale.setScalar(banSc * sh);
+      if (du) du.scale.setScalar(1.24 * sh);
+      chens.forEach(m => m && m.scale.setScalar(.35 * sh));
     });
     boDS(vat);
-    S.toi(0, 380);
+    S.toi(0, 360);
     if (!calm()) await S.cam.ve(340);
   }
 
   // 11. Bó Đuốc Rước Đêm — "Rước một vòng quanh đảo, tới sáng mới tàn." (Cả phe địch mất 8% máu + Cay mắt 2 lượt)
+  // Vòng đá lửa (dc_daulua) ôm gọn vừa khít đội hình địch; 6 bó đuốc cầm thẳng đứng rước vòng quanh vành ngoài (không kẹt vào đá!),
+  // lửa & khói cay mắt phun ra ĐÚNG TỪ ĐẦU NGỌN ĐUỐC trên cao kèm 2 lồng đèn đỏ treo cao rực rỡ đêm hội rồi chụm lại nổ cột lửa!
   async function b_duoc(S, H, ds) {
     if (!ds.length) return;
     const tam = tamDoi(ds), chan = chanDoi(ds), vat = [];
-    const duocs = [0, 1, 2, 3, 4].map(() => datVat('dc_boduoc', .001));
+    const duocs = [0, 1, 2, 3, 4, 5].map(() => datVat('dc_boduoc', .001));
     const daLua = datVat('dc_daulua', .001);
-    const dencots = [0, 1].map(() => datVat('dc_dencot', .001));
-    vat.push(daLua, ...duocs, ...dencots);
+    const dens = [0, 1].map(() => datVat('dc_denlong', .001));
+    vat.push(daLua, ...duocs, ...dens);
 
-    S.toi(.68, 220);
-    if (!calm()) S.cam.canh({ nhin: [tam.x, 1.05, tam.z], xa: 9.8, goc: -55, cao: 24, tranh: 0 }, 340);
+    const duocSc = .94;
+    S.toi(.64, 220);
+    if (!calm()) S.cam.canh({ nhin: [tam.x, 1.05, tam.z], xa: 10.2, goc: -58, cao: 24, tranh: 0 }, 340);
     if (daLua) daLua.position.set(chan.x, 0, chan.z);
-    if (H.luoiSan) H.luoiSan([chan.x, .04, chan.z], 3.1, 1.55, { mau: '#ff4214', mau2: '#ffe478' });
+    if (H.luoiSan) H.luoiSan([chan.x, .04, chan.z], 2.75, 1.55, { mau: '#ff4214', mau2: '#ffe478' });
 
-    // 5 bó đuốc rước đêm quay cuồng tạo lốc lửa & khói cay mắt bao vây cả phe địch!
     let tickFx = 0;
-    await tw(640, k => {
-      const r = 2.9 - k * 1.65, sc = 1.38 * min(1, EASE.back(min(1, k * 3)));
-      if (daLua) daLua.scale.setScalar(max(.001, 1.65 * min(1, k * 2.5)));
-      dencots.forEach((d, i) => {
+    await tw(620, k => {
+      const r = 2.6 - k * 1.05; // kết thúc ở bán kính 1.55m ôm vừa đẹp quanh vành đá lửa, không cắm xuyên đá!
+      const sc = duocSc * min(1, EASE.back(min(1, k * 3)));
+      if (daLua) daLua.scale.setScalar(max(.001, .92 * min(1, k * 2.6)));
+      dens.forEach((d, i) => {
         if (!d) return;
-        d.position.set(chan.x + (i ? 2.1 : -2.1), 0, chan.z - 1.2);
-        d.scale.setScalar(max(.001, 1.1 * min(1, k * 3)));
+        // Hai lồng đèn đỏ treo cao trên không phía sau vòng lửa, hòa sắc đêm rước đuốc!
+        d.position.set(chan.x + 1.45, 2.25 + sin(k * PI * 3 + i) * .12, chan.z + (i ? 1.75 : -1.75));
+        d.rotation.y = k * 1.4;
+        d.scale.setScalar(max(.001, .46 * min(1, k * 3)));
       });
       duocs.forEach((m, i) => {
         if (!m) return;
-        const a = i * PI * 2 / 5 + k * PI * 4.2;
+        const a = i * PI * 2 / 6 + k * PI * 3.6;
         const x = chan.x + cos(a) * r, z = chan.z + sin(a) * r;
-        m.position.set(x, .48 + sin(k * PI * 3 + i) * .26, z);
-        m.rotation.set(.3, -a, .24);
+        const y0 = .14 + Math.abs(sin(k * PI * 4 + i)) * .16;
+        const tilt = .20 + k * .24;
+        const yawIn = atan2(chan.x - x, chan.z - z);
+        m.position.set(x, y0, z);
+        m.rotation.set(tilt, yawIn, 0);
         m.scale.setScalar(max(.001, sc));
-        if (k * 20 > tickFx) {
+
+        // Tọa độ chính xác của NGỌN ĐUỐC đang cháy (đỉnh local y = 1.56 * sc nghiêng vào tâm!)
+        const tipL = 1.56 * sc;
+        const tipX = x + sin(yawIn) * sin(tilt) * tipL;
+        const tipY = y0 + cos(tilt) * tipL;
+        const tipZ = z + cos(yawIn) * sin(tilt) * tipL;
+        if (k * 22 > tickFx) {
           tickFx++;
-          if (H.luaLen) H.luaLen([x, .2, z], 4, { r: .35, to: 1.05, len: 1.5 });
-          if (H.khoi2) H.khoi2([x, 1.2, z], 2, { mau: '#4a3538', mau2: '#c9a68a', r: .4, to: .95, op: .58 });
+          if (H.luaLen) H.luaLen([tipX, tipY - .12, tipZ], 4, { r: .22, to: .90, len: 1.25 });
+          if (H.khoi2) H.khoi2([tipX, tipY + .18, tipZ], 2, { mau: '#4a3538', mau2: '#c9a68a', r: .32, to: .84, op: .54 });
         }
       });
     }, 'io');
 
-    // CAO TRÀO: ĐẠI CỘT LỬA + CHỚP HỎA NGỤC + MÀN KHÓI CAY MẮT BÙNG NỔ!
+    // CAO TRÀO: 6 ngọn đuốc chụm tụ bùng cột lửa rực rỡ + khói cay mắt bao trùm từng đối phương!
     S.am('big');
-    S.cam.rung(.22);
-    chopD(H, [chan.x, 1.2, chan.z], '#ff4818', 30, 480);
-    if (H.cotLua) H.cotLua([chan.x, .05, chan.z], { to: 1.45 });
+    S.cam.rung(.2);
+    chopD(H, [chan.x, 1.2, chan.z], '#ff4818', 26, 440);
+    if (H.cotLua) H.cotLua([chan.x, .05, chan.z], { to: 1.32 });
     if (H.vong) {
-      H.vong([chan.x, 1.0, chan.z], '#ff581c', 3.4, { dung: 1, ms: 480 });
-      H.vong([chan.x, .08, chan.z], '#ffaa28', 3.8, { ms: 520 });
+      H.vong([chan.x, 1.0, chan.z], '#ff581c', 3.1, { dung: 1, ms: 460 });
+      H.vong([chan.x, .08, chan.z], '#ffaa28', 3.4, { ms: 500 });
     }
-    if (H.loa) H.loa([chan.x, 1.15, chan.z], ['#ff5218', '#fff0a8'], 2.4, 420);
-    if (H.luaLen) H.luaLen([chan.x, .1, chan.z], 24, { r: 1.9, to: 1.45, len: 2.0 });
-    if (H.khoi2) H.khoi2([chan.x, 1.0, chan.z], 16, { mau: '#382a30', mau2: '#b8947a', r: 1.75, to: 1.4, op: .72 });
+    if (H.loa) H.loa([chan.x, 1.15, chan.z], ['#ff5218', '#fff0a8'], 2.0, 380);
+    if (H.luaLen) H.luaLen([chan.x, .1, chan.z], 20, { r: 1.65, to: 1.32, len: 1.85 });
+    if (H.khoi2) H.khoi2([chan.x, 1.0, chan.z], 14, { mau: '#382a30', mau2: '#b8947a', r: 1.6, to: 1.3, op: .7 });
     for (const c of ds) {
-      H.no(c.noi('tam'), 'lua', { n: 20, luc: 1.5, len: 1.5 });
-      banTia(H, c.noi('tam'), ['#ff581c', '#ffe262'], 20, 5.8);
-      if (c.song) c.trungDon(1.45);
+      H.no(c.noi('tam'), 'lua', { n: 18, luc: 1.4, len: 1.4 });
+      banTia(H, c.noi('tam'), ['#ff581c', '#ffe262'], 18, 5.4);
+      if (c.song) c.trungDon(1.38);
     }
     await tw(220, k => {
       const sh = max(.001, 1 - k);
-      duocs.forEach(m => m && m.scale.setScalar(1.38 * sh));
-      if (daLua) daLua.scale.setScalar(1.65 * sh);
-      dencots.forEach(d => d && d.scale.setScalar(1.1 * sh));
+      duocs.forEach(m => m && m.scale.setScalar(duocSc * sh));
+      if (daLua) daLua.scale.setScalar(.92 * sh);
+      dens.forEach(d => d && d.scale.setScalar(.46 * sh));
     });
     boDS(vat);
-    S.toi(0, 420);
+    S.toi(0, 400);
     if (!calm()) await S.cam.ve(360);
   }
 
   // 12. Khánh Đá — "Đá mà biết hát, gõ nhẹ thôi là đủ." (Cả đội mình khiên 12% máu)
+  // Đặt bệ đá (dc_banchu) NGAY TRƯỚC đội hình, Khánh Đá ngồi khớp khít trên mặt bệ, 2 lồng đèn đỏ dịu hai bên;
+  // dùi gỗ vung gõ nhẹ chuẩn giữa mặt đá -> 4 tầng sóng ngọc bích trong trẻo (không lóa trắng) lan tỏa dựng khiên quanh cả đội!
   async function b_khanh(S, H, ds) {
     if (!ds.length) return;
-    const tam = tamDoi(ds), chan = chanDoi(ds), vat = [];
-    const ban = datVat('dc_banchu', .001), khanh = datVat('dc_khanhda', .001), dui = datVat('dc_duigo', .001);
+    const tam = tamDoi(ds), base = diemTruocDoi(ds, 1.45), vat = [];
+    const ban = datVat('dc_banchu', .001);
+    const khanh = datVat('dc_khanhda', .001);
+    const dui = datVat('dc_duigo', .001);
+    const dens = [0, 1].map(() => datVat('dc_denlong', .001));
     const saos = [...Array(8)].map(() => datVat('dc_saovang', .001));
     const nots = [...Array(8)].map(() => datVat('dc_notnhac', .001));
-    vat.push(ban, khanh, dui, ...saos, ...nots);
+    vat.push(ban, khanh, dui, ...dens, ...saos, ...nots);
 
-    S.toi(.52, 220);
-    const khP = [chan.x - .65, .36, chan.z - .35];
-    if (!calm()) S.cam.canh({ nhin: [tam.x, 1.2, tam.z], xa: 9.6, goc: -46, cao: 18, tranh: 0 }, 340);
-    if (H.luoiSan) H.luoiSan([khP[0], .04, khP[2]], 3.2, 1.65, { mau: '#36e0cc', mau2: '#e8fffc' });
+    const faceY = -PI * .22, cF = cos(faceY), sF = sin(faceY);
+    const toW = (lx, ly, lz) => [base.x + lx * cF + lz * sF, ly, base.z - lx * sF + lz * cF];
+    const banSc = 1.05, banTop = .82 * banSc; // mặt bàn cao đúng 0.86m -> Khánh Đá ngồi khớp lên y = 0.84!
+    const khSc = 1.15;
+    const tamKh = toW(0, banTop + .82 * khSc, 0); // đúng tâm phiến Khánh Đá
 
-    await tw(320, k => {
+    S.toi(.48, 220);
+    if (!calm()) S.cam.canh({ nhin: [tam.x + .5, 1.25, tam.z], xa: 10.0, goc: -48, cao: 20, tranh: 0 }, 340);
+    if (H.luoiSan) H.luoiSan([base.x, .04, base.z], 2.9, 1.65, { mau: '#36e0cc', mau2: '#e8fffc' });
+
+    await tw(300, k => {
       const e = EASE.back(k);
-      if (ban) { ban.position.set(khP[0], -.35 + e * .38, khP[2]); ban.scale.setScalar(max(.001, 1.35 * e)); }
-      if (khanh) { khanh.position.set(khP[0], khP[1] - .4 * (1 - e), khP[2]); khanh.scale.setScalar(max(.001, 1.6 * e)); khanh.rotation.y = PI * .34; }
-      if (dui) { dui.position.set(khP[0] + .75, 1.85, khP[2] + .58); dui.scale.setScalar(max(.001, 1.2 * e)); dui.rotation.set(.4, 0, -1.05); }
+      if (ban) {
+        ban.position.set(base.x, -.25 * (1 - e), base.z);
+        ban.rotation.y = faceY;
+        ban.scale.setScalar(max(.001, banSc * e));
+      }
+      if (khanh) {
+        khanh.position.set(base.x, banTop - .02 + .22 * (1 - e), base.z);
+        khanh.rotation.set(0, faceY, 0);
+        khanh.scale.setScalar(max(.001, khSc * e));
+      }
+      // Dùi gỗ đặt ngay trước mặt phiến đá (+Z cục bộ), khi rotation.x âm (-0.65) đầu dùi gõ thẳng vào đúng mặt Khánh Đá!
+      if (dui) {
+        const dp = toW(.18, banTop + .38, .86);
+        dui.position.set(dp[0], dp[1], dp[2]);
+        dui.rotation.set(.32, faceY, 0);
+        dui.scale.setScalar(max(.001, .98 * e));
+      }
+      dens.forEach((d, i) => {
+        if (!d) return;
+        const p = toW(i ? 1.48 : -1.48, 1.22, -.12);
+        d.position.set(p[0], p[1], p[2]);
+        d.rotation.y = faceY;
+        d.scale.setScalar(max(.001, .42 * e));
+      });
     });
 
-    // Gõ thanh tao một tiếng: 4 tầng sóng ngọc bích + tia cộng hưởng nối thẳng từng đồng đội!
-    await tw(140, k => { if (dui) dui.rotation.z = -1.05 + k * 1.25; }, 'io');
+    // Một nhịp gõ nhẹ thanh tao: dùi gỗ ngả nhẹ về sau rồi chạm chuẩn giữa mặt Khánh Đá!
+    await tw(100, k => { if (dui) dui.rotation.x = .32 + k * .35; }, 'out');
+    await tw(95, k => { if (dui) dui.rotation.x = .67 - k * 1.32; }, 'in');
     S.am('shield');
-    S.cam.rung(.12);
-    const tamKh = [khP[0], 1.55, khP[2]];
-    chopD(H, tamKh, '#52f5e0', 26, 460);
+    S.cam.rung(.1);
+    chopD(H, tamKh, '#52f5e0', 14, 380);
+    if (khanh) tw(260, k => { khanh.rotation.x = sin(k * PI * 3) * (1 - k) * .12; });
+    if (dui) tw(120, k => { dui.rotation.x = -.65 + k * .82; }, 'out');
+
     for (let w = 0; w < 4; w++) {
-      if (H.vong) H.vong(tamKh, w % 2 ? '#b8fff6' : '#3ee0cc', 2.0 + w * .95, { dung: 1, ms: 440 + w * 110 });
+      if (H.vong) H.vong(tamKh, w % 2 ? '#a8fff2' : '#28d8c2', 1.7 + w * .85, { dung: 1, ms: 440 + w * 105 });
     }
-    if (H.vong) H.vong([khP[0], .08, khP[2]], '#4ae8d4', 3.6, { ms: 540 });
-    if (H.loa) H.loa(tamKh, ['#52ebd6', '#ffffff'], 2.1, 400);
-    banTia(H, tamKh, ['#52ebd6', '#ffe994'], 30, 6.0);
+    if (H.vong) H.vong([base.x, .08, base.z], '#4ae8d4', 3.4, { ms: 520 });
+    if (H.loa) H.loa(tamKh, ['#40e4ce', '#d8fff8'], 1.3, 320);
+    banTia(H, tamKh, ['#52ebd6', '#ffe994'], 24, 5.4);
     for (const c of ds) {
-      if (H.set2) H.set2(tamKh, pArr(c.noi('tam')), { ms: 340, day: .17, mau: ['#48ead6', '#ffffff'] });
+      if (H.set2) H.set2(tamKh, pArr(c.noi('tam')), { ms: 340, day: .16, mau: ['#48ead6', '#ffffff'] });
     }
 
-    await tw(420, k => {
+    await tw(400, k => {
       nots.forEach((m, i) => {
         if (!m) return;
-        const c = ds[i % ds.length], p = cung(tamKh, pArr(c.noi('tam')), k, .85);
+        const c = ds[i % ds.length], p = cung(tamKh, pArr(c.noi('tam')), k, .8);
         m.position.set(p[0], p[1], p[2]);
-        m.rotation.set(k * 3.5, k * 5.5 + i, 0);
-        m.scale.setScalar(max(.001, .66 * sin(k * PI)));
+        m.rotation.set(k * 3.5, k * 5.2 + i, 0);
+        m.scale.setScalar(max(.001, .64 * sin(k * PI)));
       });
       saos.forEach((m, i) => {
         if (!m) return;
-        const c = ds[i % ds.length], p = c.noi('tam'), a = i * .785 + k * PI * 3.4;
-        m.position.set(p.x + cos(a) * .98, p.y + sin(k * PI + i) * .48, p.z + sin(a) * .98);
+        const c = ds[i % ds.length], p = c.noi('tam'), a = i * .785 + k * PI * 3.2;
+        m.position.set(p.x + cos(a) * .95, p.y + sin(k * PI + i) * .45, p.z + sin(a) * .95);
         m.rotation.set(k * 5, a, k * 5);
-        m.scale.setScalar(max(.001, .52 * sin(k * PI)));
+        m.scale.setScalar(max(.001, .48 * sin(k * PI)));
       });
     });
 
     for (const c of ds) {
       chopD(H, c.noi('tam'), '#52f5e0', 14, 280);
       H.khien(c.noi('chan'), '#4ae6d0', { beo: c.diem.beo * 1.0 * c.to, cao: Math.min(1.9, c.diem.cao) * .9 * c.to });
-      banTan(H, c.noi('tam'), ['#62f2df', '#fff8d4'], 22, .9, 1.9);
+      banTan(H, c.noi('tam'), ['#62f2df', '#fff8d4'], 20, .85, 1.85);
       if (c.song) c.nhun(1.12, 120).then(() => c.nhun(1, 180, 'back'));
     }
     await tw(220, k => {
       const sh = max(.001, 1 - k);
-      if (ban) ban.scale.setScalar(1.35 * sh);
-      if (khanh) khanh.scale.setScalar(1.6 * sh);
-      if (dui) dui.scale.setScalar(1.2 * sh);
+      if (ban) ban.scale.setScalar(banSc * sh);
+      if (khanh) khanh.scale.setScalar(khSc * sh);
+      if (dui) dui.scale.setScalar(.98 * sh);
+      dens.forEach(d => d && d.scale.setScalar(.42 * sh));
     });
     boDS(vat);
-    S.toi(0, 380);
+    S.toi(0, 360);
     if (!calm()) await S.cam.ve(340);
   }
 
   // 13. Kiệu Rước Làng — "Tám người khiêng, cả làng đi theo hò." (Cả đội Hăng 2 lượt + +15 nộ)
+  // Đoàn rước đi dọc đại lộ thoáng chính giữa trước đội hình (KHÔNG xuyên qua thú, KHÔNG đâm vào trụ đèn!):
+  // Đầu Rồng múa mở đường (z + 2.15) -> Kiệu Rước Làng nhún nhịp 8 người khiêng kèm 2 lọng Dù Giấy hai bên -> Trống Lân & Chiêng Đồng theo sau (z - 2.18), 4 lồng đèn đỏ treo cao dọc đại lộ!
   async function b_kieu(S, H, ds) {
     if (!ds.length) return;
-    const tam = tamDoi(ds), chan = chanDoi(ds), vat = [];
+    const tam = tamDoi(ds), chan = chanDoi(ds), [tx, tz] = tamSan(), vat = [];
+    const dauRong = datVat('dc_daurong', .001);
     const kieu = datVat('dc_kieuruoc', .001);
+    const dus = [0, 1].map(() => datVat('dc_dugiay', .001));
+    const trong = datVat('dc_tronglan', .001);
     const chieng = datVat('dc_chieng', .001);
-    const trongLe = datVat('dc_trongle', .001);
-    const trong = datVat('dc_tronglan', .001) || datVat('dc_trongdong', .001);
-    const dencots = [0, 1].map(() => datVat('dc_dencot', .001));
-    const dens = [0, 1].map(() => datVat('dc_denlong', .001));
+    const dens = [0, 1, 2, 3].map(() => datVat('dc_denlong', .001));
     const saos = [...Array(8)].map(() => datVat('dc_saovang', .001));
     const xus = [...Array(12)].map(() => datVat('dc_dongxu', .001));
-    vat.push(kieu, chieng, trongLe, trong, ...dencots, ...dens, ...saos, ...xus);
+    vat.push(dauRong, kieu, trong, chieng, ...dus, ...dens, ...saos, ...xus);
 
-    S.toi(.54, 220);
-    if (!calm()) S.cam.canh({ nhin: [tam.x, 1.2, tam.z], xa: 10.2, goc: -44, cao: 20, tranh: 0 }, 340);
-    if (H.luoiSan) H.luoiSan([chan.x, .04, chan.z], 3.5, 1.75, { mau: '#ff4220', mau2: '#ffe96e' });
+    // Đại lộ rước kiệu đặt gọn ở khoảng trống giữa sân phía trước đội mình (x ≈ -0.42), tuyệt đối không đâm vào đội mình hay phe địch!
+    const s = ds[0].s;
+    const kx = tx - s * .42;
+    const z0 = tz - 2.9, z1 = tz + 2.5;
 
-    const z0 = chan.z - 3.2, z1 = chan.z + 2.8, kx = chan.x + .55;
+    S.toi(.48, 220);
+    if (!calm()) S.cam.canh({ nhin: [(tam.x + kx) * .5, 1.25, tz], xa: 11.2, goc: -46, cao: 21, tranh: 0 }, 340);
+    if (H.luoiSan) H.luoiSan([kx, .04, tz], 3.3, 1.85, { mau: '#ff4220', mau2: '#ffe96e' });
+
     let tickFx = 0;
-    await tw(780, k => {
+    await tw(820, k => {
       const z = z0 + (z1 - z0) * k;
-      const nhun = Math.abs(sin(k * PI * 4.5)) * .42;
-      const sc = 1.38 * min(1, k * 4) * (k > .86 ? (1 - k) / .14 : 1);
+      const nhun = Math.abs(sin(k * PI * 5)) * .30;
+      const env = min(1, k * 4.5) * (k > .85 ? (1 - k) / .15 : 1);
+
+      // 1. Đầu Rồng múa lượn dẫn đầu đoàn rước (đi trước kiệu +2.18m theo hướng +Z, thoáng hẳn khỏi đầu đòn khiêng!)
+      if (dauRong) {
+        const wag = sin(k * PI * 6) * .40;
+        dauRong.position.set(kx + wag, .62 + Math.abs(sin(k * PI * 5 + .6)) * .32, z + 2.18);
+        dauRong.rotation.set(sin(k * PI * 5) * .12, sin(k * PI * 6) * .32, -wag * .24);
+        dauRong.scale.setScalar(max(.001, .96 * env));
+      }
+      // 2. Kiệu Rước Làng ở giữa đoàn (đòn khiêng dọc theo trục Z đúng hướng di chuyển!)
       if (kieu) {
-        kieu.position.set(kx, .3 + nhun, z);
-        kieu.rotation.set(sin(k * PI * 4.5) * .09, sin(k * PI * 2) * .14, cos(k * PI * 4.5) * .12);
-        kieu.scale.setScalar(max(.001, sc));
+        kieu.position.set(kx, .18 + nhun, z);
+        kieu.rotation.set(sin(k * PI * 5) * .06, 0, cos(k * PI * 5) * .08);
+        kieu.scale.setScalar(max(.001, 1.02 * env));
+      }
+      // 3. Hai lọng Dù Giấy lễ hội nghiêng che hai bên kiệu rước (thoáng rộng kx ± 1.38m, không chạm thân kiệu hay trống lân!)
+      dus.forEach((d, i) => {
+        if (!d) return;
+        const sgn = i ? 1 : -1;
+        d.position.set(kx + sgn * 1.38, .16 + nhun * .55, z - .10);
+        d.rotation.set(0, k * 1.8 * sgn, -sgn * .16);
+        d.scale.setScalar(max(.001, .86 * env));
+      });
+      // 4. Trống Lân & Chiêng Đồng theo sau cuối đoàn (z - 2.18m, tách gọn hai bên thoáng khỏi đòn sau của kiệu!)
+      if (trong) {
+        trong.position.set(kx - .78, .05 + nhun * .35, z - 2.18);
+        trong.rotation.y = .35 + sin(k * PI * 5) * .18;
+        trong.scale.setScalar(max(.001, .88 * env));
       }
       if (chieng) {
-        chieng.position.set(kx - 1.55, .32 + nhun * .65, z - .65);
-        chieng.rotation.y = PI * .35 + sin(k * PI * 4.5) * .28;
-        chieng.scale.setScalar(max(.001, 1.08 * sc));
+        chieng.position.set(kx + .84, .05 + nhun * .35, z - 2.22);
+        chieng.rotation.y = -.35 - sin(k * PI * 5) * .2;
+        chieng.scale.setScalar(max(.001, .68 * env));
       }
-      if (trongLe) {
-        trongLe.position.set(kx + 1.48, .28 + nhun * .65, z - .55);
-        trongLe.rotation.y = -PI * .3 + k * 2.5;
-        trongLe.scale.setScalar(max(.001, 1.05 * sc));
-      }
-      if (trong) {
-        trong.position.set(kx, .24 + nhun * .5, z - 1.55);
-        trong.rotation.y = k * 2.4;
-        trong.scale.setScalar(max(.001, .95 * sc));
-      }
-      dencots.forEach((d, i) => {
-        if (!d) return;
-        d.position.set(kx + (i ? 1.8 : -1.8), 0, chan.z + (i ? 1.1 : -1.1));
-        d.scale.setScalar(max(.001, 1.05 * sc));
-      });
+      // 5. Bốn lồng đèn đỏ treo cao hai bên đại lộ rước hội (thoáng mặt đất, không bao giờ cản đầu rồng!)
       dens.forEach((d, i) => {
         if (!d) return;
-        d.position.set(kx + (i ? 1.18 : -1.18), 2.1 + sin(k * PI * 4.5 + i) * .22, z + .9);
-        d.scale.setScalar(max(.001, .95 * sc));
+        const side = i % 2 ? 1 : -1, end = i < 2 ? -1 : 1;
+        d.position.set(kx + side * 1.85, 2.25 + sin(k * PI * 3 + i) * .1, tz + end * 1.85);
+        d.rotation.y = k * 1.6 * side;
+        d.scale.setScalar(max(.001, .44 * env));
       });
+      // 6. Sao vàng & xu hội tung bay rộn ràng quanh kiệu rước
       saos.forEach((m, i) => {
         if (!m) return;
-        const a = i * .785 + k * PI * 4.4, r = 1.65 + sin(k * PI + i) * .45;
-        m.position.set(kx + cos(a) * r, 1.4 + sin(k * PI * 2 + i) * .8, z + sin(a) * r);
-        m.rotation.set(k * 6, a, k * 5);
-        m.scale.setScalar(max(.001, .54 * sin(k * PI)));
+        const a = i * .785 + k * PI * 4.2, r = 1.45 + sin(k * PI + i) * .35;
+        m.position.set(kx + cos(a) * r, 1.35 + sin(k * PI * 2 + i) * .65, z + sin(a) * r);
+        m.rotation.set(k * 5.5, a, k * 4.5);
+        m.scale.setScalar(max(.001, .48 * sin(k * PI)));
       });
       xus.forEach((m, i) => {
         if (!m) return;
-        const a = i * .52 + k * 5.4, r = .75 + k * 1.7;
-        m.position.set(kx + cos(a) * r, 2.7 - k * 2.25 + (i % 3) * .38, z + sin(a) * r);
-        m.rotation.set(k * 9, a, k * 7);
-        m.scale.setScalar(max(.001, .4 * sin(k * PI)));
+        const a = i * .52 + k * 5.2, r = .7 + k * 1.5;
+        m.position.set(kx + cos(a) * r, 2.5 - k * 2.0 + (i % 3) * .32, z + sin(a) * r);
+        m.rotation.set(k * 8.5, a, k * 6.5);
+        m.scale.setScalar(max(.001, .36 * sin(k * PI)));
       });
       if (k * 9 > tickFx) {
         tickFx++;
-        S.cam.rung(.085);
-        chopD(H, [kx, 1.35, z], '#ffaa28', 16, 220);
-        banTia(H, [kx, 1.3, z], ['#ff4228', '#ffe45e'], 16, 5.8);
+        S.cam.rung(.075);
+        chopD(H, [kx, 1.35, z], '#ffaa28', 15, 220);
+        banTia(H, [kx, 1.3, z], ['#ff4228', '#ffe45e'], 14, 5.2);
       }
     }, 'io');
 
-    // CAO TRÀO LỄ HỘI: song cột lửa vàng đỏ + chiêng trống vang dội + cả đội bùng khí thế Hăng & Nộ!
+    // CAO TRÀO LỄ HỘI: song cột lửa vàng đỏ hai đầu đại lộ + chiêng trống vang dội + cả đội hò reo nhận Hăng & Nộ!
     S.am('big');
-    S.cam.rung(.2);
-    chopD(H, tam, '#ffd84a', 30, 480);
+    S.cam.rung(.18);
+    chopD(H, tam, '#ffd84a', 28, 460);
     if (H.cotLua) {
-      H.cotLua([chan.x, .05, chan.z - 1.35], { to: .95 });
-      H.cotLua([chan.x, .05, chan.z + 1.35], { to: .95 });
+      H.cotLua([kx, .05, tz - 1.45], { to: .9 });
+      H.cotLua([kx, .05, tz + 1.45], { to: .9 });
     }
     if (H.vong) {
-      H.vong(pArr(tam), '#ffd84a', 3.8, { dung: 1, ms: 520 });
-      H.vong([chan.x, .08, chan.z], '#ff4824', 4.1, { ms: 540 });
+      H.vong(pArr(tam), '#ffd84a', 3.6, { dung: 1, ms: 500 });
+      H.vong([chan.x, .08, chan.z], '#ff4824', 3.8, { ms: 520 });
     }
-    if (H.loa) H.loa(pArr(tam), ['#ff4824', '#fff5b0'], 2.4, 440);
+    if (H.loa) H.loa(pArr(tam), ['#ff4824', '#fff5b0'], 2.2, 420);
     for (const c of ds) {
-      if (H.luaLen) H.luaLen(pArr(c.noi('chan')), 14, { r: .85, to: 1.25, len: 1.75, mau: '#ff4222', mau2: '#ffe45e' });
-      banTan(H, c.noi('tam'), ['#ffd84a', '#ff5430'], 24, .95, 2.2);
+      if (H.luaLen) H.luaLen(pArr(c.noi('chan')), 14, { r: .8, to: 1.2, len: 1.65, mau: '#ff4222', mau2: '#ffe45e' });
+      banTan(H, c.noi('tam'), ['#ffd84a', '#ff5430'], 22, .9, 2.1);
       if (c.song) c.nhay(.5, 320);
     }
     boDS(vat);
-    S.toi(0, 420);
+    S.toi(0, 400);
     if (!calm()) await S.cam.ve(360);
   }
 

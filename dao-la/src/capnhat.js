@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2026-12-31-v2-5-32-bao-vat-chuan-nhip',
+    ngay: '31/12/2026',
+    ten: 'v2.5.32 — Bảo Vật Chuẩn Nhịp',
+    ic: 'b_kieu',
+    muc: [
+      'Căn lại toàn bộ vị trí, tỉ lệ và hướng của 5 Bảo vật làng ngay trước đội hình, không còn lơ lửng, chìm bệ hay đâm xuyên qua thú trên sân.',
+      'Mõ Cá Gỗ nay treo dưới vòm cổng đình đầu sân kèm đèn lồng, trống lân và chiêng đồng; dùi gỗ vung gõ đúng vào thân mõ khiến mõ đung đưa bật nảy từng nhịp.',
+      'Ấm Chè Đầu Đình dựng bàn trà có dù giấy che mát, bày chén trà thẳng hàng trên mặt bàn, ấm quay đúng đầu vòi nghiêng rót dòng trà ngọc vào từng chén rồi mời bay tới từng đồng đội.',
+      'Bó Đuốc Rước Đêm thu gọn vòng đá lửa vừa khít phe địch với 6 bó đuốc phun lửa, khói cay mắt đúng từ đầu ngọn đuốc; Khánh Đá ngồi khớp trên bệ bàn và dùi gõ chuẩn giữa mặt đá; Kiệu Rước Làng đi thành hàng dọc đại lộ giữa sân có Đầu Rồng dẫn đầu, hai dù giấy che kiệu, lồng đèn treo cao cùng trống lân và chiêng đồng theo sau.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-31-vach-nui-bac-thang-thu-sinh-dong',
     ngay: '31/12/2026',
     ten: 'v2.5.31 — Vách Núi Bậc Thang, Đảo Thêm Sức Sống',
