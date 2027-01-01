@@ -1,7 +1,7 @@
 // Hai dáng tiến hoá của Cua Lò: cualo1 Cua Nung (cõng lò nung gốm vòm tròn), cualo2 Cua Bánh Mì (cõng ổ bánh mì vừa ra lò).
 // Theo hình vẽ cualo(a, 1) trong art.js và DRAWB.cualo trong art3.js. Cách nặn mượn của models/cualo.mjs; chép tay chứ không import, vì nạp file đó là nó ghi đè luoi/cualo.js.
 // node models/cualo_tien.mjs [khoá...]   Khớp trùng tên dáng gốc: lo = lò hoặc ổ bánh, lua = ngọn lửa hoặc hơi nóng, càng to là tayP/kepP.
-import { Mo, xuat, cau, que, tien, day, khoet, tuy, chi } from '../tools/nan.mjs';
+import { Mo, xuat, cau, que, tru, vong, tien, day, khoet, tuy, chi } from '../tools/nan.mjs';
 const { hypot, max, min, abs, sqrt, atan2, cos, sin, PI } = Math;
 const TO = 1.04; // cả con to hơn dáng gốc chừng này, phóng lúc xuất
 const smax = (a, b, k) => { const h = max(k - abs(a - b), 0) / k; return max(a, b) + h * h * k * .25; }, smin = (a, b, k) => -smax(-a, -b, k);
@@ -53,7 +53,7 @@ function cua(id, { mau, RB, LUA, RM, cang, chan, mieng, nhanMat, ho = [] }) {
 }
 // xuất: tối ở khe chỉ tính giữa các phần không rời nhau (như dáng gốc), rồi phóng to cả con
 async function ra(m, diem) {
-  const het = m.mieng_, nhom = p => { const t = m.xuong_[p.kh].ten; return /^(tay|kep)/.test(t) ? 'tay' : t === 'lo' && p.c.sang > .4 ? 'ruc' : t === 'lo' || t === 'lua' || t === 'nham' ? t : 'minh'; }, KY = { tay: ['lo', 'lua', 'ruc'], lo: ['tay', 'lua', 'ruc'], ruc: ['tay', 'lua', 'lo', 'minh', 'nham'], lua: ['tay', 'lo', 'ruc'], minh: ['lua', 'nham', 'ruc'], nham: ['lua', 'ruc'] }, chungGoc = m.chung; // ruc: than lửa trong lò tự sáng, không bị lòng lò làm tối
+  const het = m.mieng_, nhom = p => { const t = m.xuong_[p.kh].ten; return /^(tay|kep)/.test(t) ? 'tay' : t === 'lo' && p.c.sang > .4 ? 'ruc' : t === 'nap' || t === 'lo' || t === 'lua' || t === 'nham' ? t : 'minh'; }, KY = { nap: ['tay', 'lo', 'lua', 'ruc', 'minh', 'nham'], tay: ['lo', 'lua', 'ruc'], lo: ['tay', 'lua', 'ruc'], ruc: ['tay', 'lua', 'lo', 'minh', 'nham'], lua: ['tay', 'lo', 'ruc'], minh: ['lua', 'nham', 'ruc', 'nap'], nham: ['lua', 'ruc'] }, chungGoc = m.chung; // ruc: than lửa trong lò tự sáng, không bị lòng lò làm tối
   let nay = 'minh'; const nh = het.map(nhom), ds = Object.fromEntries(Object.entries(KY).map(([k, bo]) => [k, het.filter((p, i) => !bo.includes(nh[i]))])); het.forEach((p, i) => { const c = p.c; Object.defineProperty(p, 'c', { get() { nay = nh[i]; return c; } }); });
   m.chung = function (x, y, z) { this.mieng_ = ds[nay]; const d = chungGoc.call(this, x, y, z); this.mieng_ = het; return d; };
   const goi = m.goi, tron = v => +(v * TO).toFixed(4); m.goi = function (V, T, dem) { for (const v of V) for (let i = 0; i < 3; i++) v[i] *= TO; this.xuong_.forEach(x => { x.at = x.at.map(tron); }); return goi.call(this, V, T, dem); };
@@ -92,6 +92,8 @@ async function cuaNung() {
   m.mieng('lo', 'datDam', [tuy((x, y, z) => { const q = (hypot(x / (A + .012), (z - LZ) / (C + .012)) - 1) * .46; return hypot(q, (y - .745) * .72) - .034; }, [-A - .06, .69, LZ - C - .06], [A + .06, .80, LZ + C + .06])], { non: .004, o: .036, sai: .0075 });
   // ống khói
   m.mieng('lo', 'datDam', [tien([0, 0, LZ], [[.105, 1.34], [.16, 1.34], [.148, 1.5], [.105, 1.5]], .012), tien([0, 0, LZ], [[.108, 1.49], [.18, 1.485], [.185, 1.545], [.108, 1.55]], .014)], { k: .02, o: .03, non: .005 });
+  { const Q = [.15, 1.56, LZ], A = -115, a = A * PI / 180, P = (x, y, z = 0) => [Q[0] + x * cos(a) - y * sin(a), Q[1] + x * sin(a) + y * cos(a), LZ + z], X = { xoay: [0, 0, A] }; m.khop('nap', 'lo', Q); // nắp ống khói, mở hất sang bên
+    m.mieng('nap', 'datDam', [tru(P(-.16, .025), .185, .024, .02, X), cau(P(-.16, .05), [.15, .06, .15], X), que(P(-.16, .09), P(-.16, .14), .035, .04)], { k: .02, o: .024, non: .006 }); m.mieng('nap', 'datKhe', [vong(P(-.16, .05), .165, .015, X), que(P(0, 0, -.06), P(0, 0, .06), .03)], { k: 0, o: .02, non: .003 }); }
   m.mieng('lo', 'toi', [cau([0, 1.47, LZ], [.125, .05, .125]), cat(phong(vom, -.13), (x, y, z) => max(abs(x) - .22, y - 1.14, .05 - z)), cat(phong(vom, -.075), (x, y, z) => max(hypot(x - CS[0], y - CS[1]) - .15, z + .2))], { k: 0, o: .036, non: 0, bong: .15 });
   // gạch vòm cửa: từng viên đất vuông dán quanh, chừa khe
   const vien = []; for (let i = 0; i < 7; i++) { const a = PI * (i + .5) / 7, x = -cos(a) * .213, y = .925 + sin(a) * .222, z = matTruoc(vom, x, y); vien.push([x, y, z, a]); }
@@ -144,9 +146,10 @@ async function cuaBanhMi() {
   // vết rạch: theo đường chéo vắt qua sống bánh, từ mặt trước lên nóc rồi xuống sau, nên đứng phía nào cũng thấy
   const rach = [-.44, -.03, .36].map(x0 => { const P = []; for (let i = 0; i <= 8; i++) { const f = (24 + i * 15.5) * PI / 180, x = x0 - .15 + i * .0375, k = g(x); P.push([x, nen(x) + sin(f) * .45 * k, BZ + cos(f) * .335 * k]); } return P; }), ong = r => rach.map(P => day(P, P.map((_, i) => r * (i === 0 || i === 8 ? .55 : i === 1 || i === 7 ? .85 : 1)), { thang: 1 })), O1 = ong(.056), O2 = ong(.094), gan = (O, x, y, z) => { let d = 1e9; for (const o of O) d = min(d, o.d(x, y, z)); return d; };
   const hetBanh = (x, y, z) => x - .60; // phần nằm trong giấy thì bỏ
-  m.mieng('lo', 'banh', [cat(tren, hetBanh), cat(duoi, hetBanh)], { k: 0, o: .036, non: .008, bong: .5 });
+  m.khop('nap', 'lo', [0, 1.06, BZ - .34]); // nửa ổ bánh trên là cái nắp, bản lề ở mép sau
+  m.mieng('lo', 'banh', [cat(duoi, hetBanh)], { k: 0, o: .036, non: .008, bong: .5 }); m.mieng('nap', 'banh', [cat(tren, hetBanh)], { k: 0, o: .036, non: .008, bong: .5 });
   const quanh = (O, t, k) => tuy((x, y, z) => { const d = tren.d(x, y, z); return smax(abs(d - t + .03) - .03, gan(O, x, y, z), k); }, [-.75, 1, BZ - .4], [.62, 1.54, BZ + .4]);
-  m.mieng('lo', 'banhDam', [quanh(O2, .014, .012)], { o: .03, non: .002, bong: .45 }); m.mieng('lo', 'ruot', [quanh(O1, .034, .03)], { o: .028, non: .005, sang: .2 });
+  m.mieng('nap', 'banhDam', [quanh(O2, .014, .012)], { o: .03, non: .002, bong: .45 }); m.mieng('nap', 'ruot', [quanh(O1, .034, .03)], { o: .028, non: .005, sang: .2 });
   // xà lách: một tấm lượn sóng thò ra quanh mép
   m.mieng('lo', 'xanh', [tuy((x, y, z) => { const k = g(x), w = abs(z - BZ), r = w / (.36 * max(k, .05)), song = .034 * sin(x * 21 + (z > BZ ? 0 : 1.7)) * min(1, r * r), e = w - .37 * k - .014 * sin(x * 21 + 1); return smax(e, abs(y - nen(x) + .045 - song + .03 * max(0, r - .8)) - .026, .02) * .75; }, [-.9, .87, BZ - .42], [.62, 1.2, BZ + .42])].map(p => cat(p, hetBanh)), { o: .032, non: 0, bong: .45, sang: .08 });
   // đồ chua: cà rốt, củ cải thái sợi, chĩa ra hai bên

@@ -731,7 +731,7 @@ class Battle {
         this.net(rn, `giật dây chệch hướng sang ${this.goi(lac)}`);
         hits = hits.map(() => lac);
         // cảnh diễn: giật dây trước, rồi chiêu đánh thẳng vào con bị giật trúng
-        const evNet = this.ev.pop(); this.ev[oCard].v = [lac]; this.ev.splice(oCard, 0, { t: 'giat', u: rn, v: u, x: lac }, evNet); if (rn.nk.bay) rn.nk.bay(this, rn, u);
+        if (this.ev[oCard]) { const evNet = this.ev.pop(); this.ev[oCard].v = [lac]; this.ev.splice(oCard, 0, { t: 'giat', u: rn, v: u, x: lac }, evNet); } if (rn.nk.bay) rn.nk.bay(this, rn, u);
       }
     }
     const sauMap = new Map(hits.map(v => [v, this.duSau(u, k, v)])), khiMap = new Map(hits.map(v => [v, this.duKhi(u, k, v)]));

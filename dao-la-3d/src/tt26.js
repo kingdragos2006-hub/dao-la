@@ -252,7 +252,8 @@ class TT26 extends TrangThai {
   // HẸN NỔ: quả bom than đeo trên vai, ngòi cháy, sắp nổ thì phồng nhanh
   vao_hen(c) { this.tung(c, 'than', 5, null, 1.6); }
   ra_hen(c, x) { this.roiRa(c, x, ['b']); }
-  hen(L, H, c, x, p, r, cao, t, dt, S) { const z = this.cz(c), con = Math.max(1, c.u.fx.hen || 1), nh = con > 1 ? 4 : 11, pul = Math.pow(.5 + .5 * Math.sin(t * nh), 2), s0 = this.vr(x), g = this.huongCam(p), B = this.manh(x, 'b', 1, this.mk('bom')), F = this.manh(x, 'f', 1, () => { const m = H._m('lua'); m.soi = .1; return m; }), s = .6 * z * s0 * (1 + .16 * pul), X = p.x - Math.cos(g) * r * .78, Y = p.y + cao * .96, Z = p.z + Math.sin(g) * r * .78; this.datM(B[0], X, Y, Z, g, .12 * Math.sin(t * 3), s); this.datM(F[0], X + .15 * s * Math.cos(g), Y + .68 * s, Z - .15 * s * Math.sin(g), g, .2 * Math.sin(t * 9), .24 * z * s0, .3 * z * s0 * (1 + .25 * Math.sin(t * 21)));
+  hen(L, H, c, x, p, r, cao, t, dt, S) { const z = this.cz(c), con = Math.max(1, c.u.fx.hen || 1), nh = con > 1 ? 4 : 11, pul = Math.pow(.5 + .5 * Math.sin(t * nh), 2), s0 = this.vr(x), g = this.huongCam(p), B = this.manh(x, 'b', 1, this.mk('bom')), F = this.manh(x, 'f', 1, () => { const m = H._m('lua'); m.soi = .1; return m; }), s = .78 * z * s0 * (1 + .16 * pul), X = p.x, Y = p.y + cao + .42 * s + .05 * Math.sin(t * 3) * z, Z = p.z; // bom nằm thẳng trên đỉnh đầu
+    this.datM(B[0], X, Y, Z, g, .12 * Math.sin(t * 3), s); this.datM(F[0], X + .15 * s * Math.cos(g), Y + .68 * s, Z - .15 * s * Math.sin(g), g, .2 * Math.sin(t * 9), .24 * z * s0, .3 * z * s0 * (1 + .25 * Math.sin(t * 21)));
     L.o(SK.quang, X, Y, Z, 0, 0, 0, 0, .6 * z, .6 * z, 0, 0, sM('#ff5a14'), sM('#ffd94a'), .7 * pul, 1); x.n = (x.n || 0) + dt; if (x.n > .11 && !x.tat) { x.n = 0; H._h('vien', X, Y + .7 * s, Z, TTG(-1, 1), 1.5, TTG(-1, 1), .05, '#ffb52a', { l: .4, g: 6, sang: 1.3 }); } }
 
   // hồi máu tức thì: hoa lá dưới đất cuộn lên, nhập vào ngực, dải sáng quét từ chân tới đầu, hoa nở

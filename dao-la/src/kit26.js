@@ -18,8 +18,8 @@ KIT26.cualo = { y: ['Mồi Bỏng rồi đánh kẻ đang Bỏng để rút lư�
     cualo_donthan: { ten: 'Dồn Than', g: 'monaplo', t: 'Nén toàn bộ than trong bụng vào một gọng càng rồi đấm nổ', k: 'c', suc: 335, to: 'e', no_xau: 40, xuyen: 25, cd: 3 },
     nungchay: { ten: 'Nung Chảy', t: 'Nghiêng lò đổ dòng đất nung chảy trùm kín', k: 'c', suc: 565, to: 'e', gay: [['nut', 100, 2]], neu: ['bong', 25] },
     kepthan_2: { ten: 'Kẹp Than Ấm', g: 'kepthan', t: 'Gắp viên than ấm quệt ngang rồi hơ nóng chiếc bánh cho bạn', k: 'c', suc: 130, to: 'e', gay: [['bong', 50, 2]], hoiY: 5, hoiT: { cong: 18 } },
-    cualo_chiabanh: { ten: 'Chia Bánh Nóng', g: 'cangdo', t: 'Mở nắp lưng gắp ổ bánh mì vàng ruộm tung tận tay', to: 'a', hoi: 15, hoiT: { cong: 44 }, cho: [['hang', 2]], rutB: 1, cd: 3 },
-    monaplo_2: { ten: 'Mẻ Lửa Sáng Sớm', g: 'monaplo', t: 'Hé nắp lò thổi dàn lửa mỏng chạy dọc chân cả đám', k: 'c', th: 'cong50 mau50', suc: 190, to: 'E', gay: [['bong', 65, 2]], khien: 10, cd: 3 },
+    cualo_chiabanh: { ten: 'Chia Bánh Nóng', g: 'cangdo', t: 'Mở ổ bánh trên lưng, gắp ra ổ nhỏ vàng ruộm tung tận tay', to: 'a', hoi: 15, hoiT: { cong: 44 }, cho: [['hang', 2]], rutB: 1, cd: 3 },
+    monaplo_2: { ten: 'Mẻ Lửa Sáng Sớm', g: 'monaplo', t: 'Hé nửa ổ bánh trên lưng, thổi dàn lửa mỏng chạy dọc chân cả đám', k: 'c', th: 'cong50 mau50', suc: 190, to: 'E', gay: [['bong', 65, 2]], khien: 10, cd: 3 },
     ralo: { ten: 'Mẻ Bánh Ra Lò', t: 'Khui cả mẻ bánh thơm lừng, bánh bay thành vòng chia khắp đội', to: 'A', hoi: 22, hoiT: { cong: 51 }, cho: [['hang', 2]], sach: 1 },
   } };
 
@@ -34,9 +34,9 @@ KIT26.thoiloi = { y: ['Nối Quẫy Bùn, Phóng Vây, Nhảy Triều để vồ
     quaybun_1: { ten: 'Quẫy Bùn Lan', g: 'quaybun', t: 'Xoay tròn cái đuôi, bùn văng thành vòng loang ra cả đám', k: 'c', suc: 110, to: 'e', gay: [['cay', 45, 2]], lan_xau: 1 },
     thoiloi_luotsong: { ten: 'Lướt Sóng Buồm', g: 'nhaytrieu', t: 'Dựng vây lưng làm buồm, lướt một vệt sóng trắng qua trước mặt cả đám', k: 'c', th: 'cong50 toc50', suc: 120, to: 'E', gay: [['uot', 80, 2]], tu: [['nhanh', 2]], sau: ['phongvay', { suc: 35 }], cd: 3 },
     songbuom: { ten: 'Sóng Dựng Buồm', t: 'Gọi bức tường nước cao quá đầu, cưỡi trên ngọn rồi đổ ụp xuống', k: 'c', suc: 220, to: 'E', gay: [['uot', 100, 3]], tu: [['ne', 2]] },
-    quaybun_2: { ten: 'Quẫy Bùn Dày', g: 'quaybun', t: 'Lăn một vòng cho bùn bết đầy người rồi quăng cả tảng', k: 'c', th: 'cong80 mau20', suc: 120, to: 'e', gay: [['cham', 35, 1]] },
-    thoiloi_giangvo: { ten: 'Giăng Vó Ngầm', g: 'phongvay', t: 'Thả chiếc vó tre chìm dưới chân, bốn góc phao nổi lập lờ', k: 'c', suc: 85, to: 'e', gay: [['cham', 80, 2]], hen: [2, { suc: 75, gay: [['cham', 100, 1]] }], cd: 2 },
-    nhaytrieu_2: { ten: 'Nhảy Triều Vồ', g: 'nhaytrieu', t: 'Nhún trên sợi dây lưới căng rồi bật vồ từ trên đầu', k: 'c', th: 'cong70 toc30', suc: 155, to: 'e', khi: ['dich_hen', { suc: 50 }], sau: ['thoiloi_giangvo', { suc: 50 }], cd: 3 },
+    quaybun_2: { ten: 'Quẫy Bùn Dày', g: 'quaybun', t: 'Vốc bùn đặc vắt thành một tảng to bằng mình rồi quăng thẳng', k: 'c', th: 'cong80 mau20', suc: 120, to: 'e', gay: [['cham', 35, 1]] },
+    thoiloi_giangvo: { ten: 'Giăng Vó Ngầm', g: 'phongvay', t: 'Thả chiếc vó lớn chìm dưới chân, bốn góc phao nổi lập lờ', k: 'c', suc: 85, to: 'e', gay: [['cham', 80, 2]], hen: [2, { suc: 75, gay: [['cham', 100, 1]] }], cd: 2 },
+    nhaytrieu_2: { ten: 'Nhảy Triều Vồ', g: 'nhaytrieu', t: 'Nhún trên tấm lưới đánh cá căng rồi bật vồ từ trên đầu', k: 'c', th: 'cong70 toc30', suc: 155, to: 'e', khi: ['dich_hen', { suc: 50 }], sau: ['thoiloi_giangvo', { suc: 50 }], cd: 3 },
     quangluoi: { ten: 'Quăng Lưới', t: 'Vung tay quăng tấm lưới chài xoè tròn phủ kín sân', k: 'c', suc: 205, to: 'E', gay: [['cham', 100, 2]] },
   } };
 
@@ -63,16 +63,16 @@ KIT26.vere = { y: ['Đốt nộ thay lượt chờ, rền vang liên tục.', 'D
   kn: {
     rere: { ten: 'Rè Rè', t: 'Rung đôi cánh mỏng sát tai, tiếng rè xoáy thành mũi khoan', k: 'p', th: 'phep80 toc20', suc: 110, to: 'e', gay: [['cham', 30, 2]], noM: 8 },
     nhieusong: { ten: 'Nhiễu Sóng', t: 'Chập hai cánh bắn chùm sóng điện gãy khúc', k: 'p', suc: 150, to: 'e', gay: [['te', 30, 1]], gia: { no: 30 } },
-    ranhe: { ten: 'Ran Hè', t: 'Bám thân cây kêu ran, vòng âm chồng vòng âm lan khắp sân', k: 'p', th: 'phep70 toc30', suc: 140, to: 'E', gia: { no: 40 } },
-    vere_cuoi: { ten: 'Rền Vang Bụi Phượng', t: 'Lắc rung tán phượng, cánh hoa đỏ cuốn theo sóng âm ập xuống', k: 'p', suc: 235, to: '2', cuop: 15, gay: [['cham', 60, 2]] },
+    ranhe: { ten: 'Ran Hè', t: 'Bò lên bám thân cây cổ thụ kêu ran, vòng âm chồng vòng âm lan khắp sân', k: 'p', th: 'phep70 toc30', suc: 140, to: 'E', gia: { no: 40 } },
+    vere_cuoi: { ten: 'Rền Vang Bụi Phượng', t: 'Bám thân cây phượng lắc rung cả tán, cánh hoa đỏ cuốn theo sóng âm ập xuống', k: 'p', suc: 235, to: '2', cuop: 15, gay: [['cham', 60, 2]] },
     rere_1: { ten: 'Rè Rè Dồn Hơi', g: 'rere', t: 'Phồng bụng nén hơi rồi xì một luồng rè đanh như dùi điện', k: 'p', th: 'phep70 toc30', suc: 130, to: 'e', chi: 15, noM: 10 },
     nhieusong_1: { ten: 'Nhiễu Sóng Xuyên', g: 'nhieusong', t: 'Ghép hai cánh thành ăng ten sắt, phóng tia nhọn xuyên thẳng qua giáp', k: 'p', suc: 155, to: 'e', gay: [['te', 30, 1]], xuyen: 30, gia: { no: 30 } },
     vere_setngon: { ten: 'Sét Rút Ngọn', g: 'ranhe', t: 'Vọt lên ngọn cây rút liền hai tia sét ném xuống', k: 'p', th: 'phep60 toc40', suc: 110, to: 'e', lan: 2, chi: 30, gia: { no: 40 } },
     samdau: { ten: 'Sấm Đầu Mùa', t: 'Bay vào đám mây đen rồi kéo cột sấm đầu mùa giáng thẳng đỉnh đầu', k: 'p', suc: 550, to: 'e', gay: [['te', 50, 1]] },
     rere_2: { ten: 'Rè Rè Lan Xóm', g: 'rere', t: 'Vặn loa kẹo kéo, tiếng rè vọng từ nhà này sang nhà khác', k: 'p', suc: 105, to: 'e', gay: [['cham', 30, 2]], noM: 8, lan_xau: 1 },
-    vere_keodinh: { ten: 'Kéo Kẹo Dính', g: 'nhieusong', t: 'Kéo sợi kẹo mạch nha dài ngoẵng quấn dính tay chân', k: 'p', suc: 140, to: 'e', gay: [['cham', 70, 2]], khoa: 30, gia: { no: 30 } },
+    vere_keodinh: { ten: 'Hú Micro', g: 'nhieusong', t: 'Dí micro sát loa cho hú rít, vòng âm gai góc dồn vào một kẻ địch rồi quất dây micro cái chát', k: 'p', suc: 140, to: 'e', gay: [['cham', 70, 2]], khoa: 30, gia: { no: 30 } },
     ranhe_2: { ten: 'Ran Hè Râm Ran', g: 'ranhe', t: 'Bắt nhịp hát karaoke giữa trưa, nốt nhạc nhét kín họng cả đám', k: 'p', suc: 115, to: 'E', gay: [['nghen', 45, 2]], gia: { no: 40 } },
-    hatkhuya: { ten: 'Hát Tới Khuya', t: 'Đứng trên loa kéo hát tới khuya, đèn màu quay tít, cả xóm mờ mắt buồn ngủ', k: 'p', suc: 135, to: 'E', gay: [['cay', 70, 2], ['ngu', 20, 1]] },
+    hatkhuya: { ten: 'Hát Tới Khuya', t: 'Ngồi trên loa kéo hát tới khuya, quả cầu đèn màu quay tít, cả xóm mờ mắt buồn ngủ', k: 'p', suc: 135, to: 'E', gay: [['cay', 70, 2], ['ngu', 20, 1]] },
   } };
 
 KIT26.nghe = { y: ['Chắn đòn, gài bẫy phạt kẻ dám đánh mình.', 'Trấn cổng, chịu đòn thay và phản theo Giáp.', 'Đánh bằng lớp men cứng, cướp hiệu ứng tốt.'],
@@ -571,7 +571,7 @@ const HE_CHIEU = {
   dat: 'nungchay quaybun quaybun_1 quaybun_2 thoiloi_cuoi dambun hucnhe_1 ngheo_phabo cayruong de_cuoi chintrau phongdat_daptay phongdat_cuoi phongdat_daptay_1 phongdat_tuongdat phongdat_quyenphap sieuthuoc_tanba',
   gio: 'mang_vutneu chung_cuontron upthung_2 quatla quatla_1 canhphuong loa_cuoi caphuong taudien_chayngang kemdao_bopken kemdao_giolanh kemdao_giolanh_2',
   via: 'mang_treobua dungneu ranhe_2 trungmat trungmat_1 nghe_ranmen dieu_noinhip khacten khacten_1 rua_ghidanh bangvang den_xoaybong thung_matthuyen xinchu xinchu_1 trongdong trongdong_1 tiengvong matna_cuoimim matna_cuoimim_1 matna_hoadia matna_tuongco',
-  co: 'vere_cuoi vere_keodinh ganhgao xoicom xoicom_1 daynieu gionrum xepgiay thung_raohang chonoi banhkhuc coi_giadeu keomo keomo_1 mocau_khoactoi modong_2 kepphoi sieuthuoc_rotnuoc sieuthuoc_xonghoi',
+  co: 'vere_cuoi ganhgao xoicom xoicom_1 daynieu gionrum xepgiay thung_raohang chonoi banhkhuc coi_giadeu keomo keomo_1 mocau_khoactoi modong_2 kepphoi sieuthuoc_rotnuoc sieuthuoc_xonghoi',
   dem: 'hatkhuya culi_lankhoi khoimu de_laomu demram muc_cuoi muc_habut aloalo_2 giatoi phephay vottrang dutsong',
   sat: 'nhieusong_1 cangom_2 govung boong boong_1 heo_cuoi heo_dosach xuban modong danchim giunhiet mimmieng',
   doc: 'vongkhoi vongkhoi_2 phahoi_2 quetvoi quetvoi_2 trau_nhaicot ramrom voianda',
