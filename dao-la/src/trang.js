@@ -937,12 +937,12 @@ function nutTocXem(xRight, yBot, scr0, xLeft = null) {
   if (typeof tocNay !== 'function') return;
   const t = tocNay(), on = t[0] !== 1;
   const lbl = t[1] + ' ' + (t[0] === 1 ? '1×' : t[0] + '×');
-  const z = chuMin(12.2), w = Math.max(88, Math.ceil(tw_(lbl, z, 'x') + 36)), h = 30;
+  const so = (t[0] === 1 ? '1' : String(t[0]).replace('.', ',')) + '×', z = chuMin(12.5), w = 78, h = 30; // chỉ hình và số, tên đọc ở nhãn khi giữ tay
   const x = xLeft == null ? xRight - w : xLeft, y = yBot - h, d = isP('xemt') ? 1.5 : 0;
   const bg = t[0] < 1 ? '#256c8a' : t[0] > 1 ? '#b85b18' : 'rgba(20,48,58,.88)';
   rr(x, y + d, w, h, 11, bg, on ? GOLD : 'rgba(248,236,210,.55)', on ? 2.4 : 1.8);
   ico(G, hinhBT(t[2]), x + 7, y + (h - 18) / 2 + d, 18);
-  tx(lbl, x + 28, y + h / 2 + d, z, on ? '#fffdf0' : '#f2e6cc', { max: w - 34 });
+  tx(so, x + 28 + (w - 34) / 2, y + h / 2 + d, z, on ? '#fffdf0' : '#f2e6cc', { al: 'center', max: w - 34 });
   zone('xemt', x - 3, y - 4, w + 6, h + 8, () => {
     tocKe();
     if ((scr0 && scr0.song3 && typeof Xem3D !== 'undefined' && Xem3D.dangDien()) || (scr0 && scr0.chieu)) TS = tocNay()[0];
