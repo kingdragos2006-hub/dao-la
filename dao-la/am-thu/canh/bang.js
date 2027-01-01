@@ -379,7 +379,7 @@ sieuthuoc_hamthuoc_1: moc=giay_lat vat1=rom_keo*1.2!.4 vat2=nuoc_giot!.7 vat4=nu
 sieuthuoc_xonghoi_1: card1=vai_phat card2=vai_trum suoi1=hoi_am+gom_go!.5 suoi2=hoi_xi*.8!.6 0=tho_phu!.6@1000 0=tho_phu*.95!.6@1400 0=tho_phu*1.05!.6@1750 hit1=am_ap hit2=vai_phat*.9
 sieuthuoc_sacba: vat1=khay suoi1=rot*1.1 card2=khay*1.1!.6 suoi2=rot*1.02 card3=khay*.95!.6 suoi3=rot*.96 card4=gom_go hit1=nuoc_soi 0=nuoc_soi*1.15@3300 vat:giotvang5=nuoc_giot*.9 hit2=vut!.7 ko1=nuoc_toe*1.2+chuong_khanh!.6 ban1=mua_mai!.9 ban3=mua_mai*1.1!.8 @fx1=am_ap+tranh_len!.6
 sieuthuoc_rotnuoc_2: 0=da_nhe!.5@200 card2=gom_go!.6 suoi1=bun_nhao+rot*.8!.5 hit1=bun_bep!.7 hit2=bun_bep*.95!.75 hit3=bun_bep*.9!.8 hit4=bun_vung suoi2=bun_nhao*.85!.8
-sieuthuoc_tanba: vat1=sat_vua*.8!.6 hit1=sat_nhe*.8 hit2=sat_lan*1.2 card2=nghien*.9 card3=sat_lan*1.25!.8 card4=nghien*.95 card5=sat_lan*1.2!.8 card6=nghien card7=nghien*1.05 gio=tho_phu suoi1=khoi_phu*1.2 ban1=hat_nhieu*.7!.4 @hit1=khoi_phu+da_vun*1.3!.4
+sieuthuoc_tanba: vat1=sat_vua*.8!.6 hit1=sat_nhe*.8 hit2=sat_lan*1.2 card2=nghien*.9 card3=sat_lan*1.25!.8 card4=nghien*.95 card5=sat_lan*1.2!.8 card6=nghien card7=nghien*1.05 gio=tho_phu suoi1=khoi_phu*1.2 ban1=hat_nhieu*.7!.4 @hit1=khoi_phu+da_vun*1.3!.4 @hit2=da_vun*1.1!.35
 sieuthuoc_epno: card1=nap_lach card3=nap_lach*1.1+hoi_xi!.4 card5=nap_lach*1.2+hoi_xi*1.1!.5 card7=nap_lach*1.3+hoi_xi*1.2!.6 card9=nap_lach*1.4 ko1=no_lon!.9+gom_vo+nuoc_am!.5 card10=gom_go!.7
 sieuthuoc_doba: 0=tho_phu*.7 0=tho_phu*.6@400 hit1=gom_cham*.8!.6 hit2=da_vua!.5 hit3=gom_cham*.7!.6 ko1=gom_nang+vu_to!.6 suoi=bun_nhao*.7+nuoc_do*.8!.6 lo1=song_dang!.8 no1=song_ap+bun_bep*.8 no2=bun_bep*.72+nuoc_am!.8 no2=bun_nhao*.75!.7@260`,
 kemdao: `
