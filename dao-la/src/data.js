@@ -219,18 +219,18 @@ const AREAS = [
   { ten: 'Bãi Sương', tat: 'Bãi Sương', sc: 'suong', ic: 'v_suong' }, { ten: 'Vịnh Nồm', tat: 'Vịnh Nồm', sc: 'nom', ic: 'v_nuoc' }, { ten: 'Đỉnh Sấm Khan', tat: 'Sấm Khan', sc: 'sam', ic: 'v_sam' },
 ];
 const STAGES = [
-  { ten: 'Bờ Cỏ', a: 0, day: 1.09, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },
-  { ten: 'Ruộng Cạn', a: 0, day: 1.05, foe: [['thoiloi', 2, 0, 0.85], ['nghe', 2, 0, 0.85], ['cualo', 2, 0, 0.85]], them: ['chuoi'] },
+  { ten: 'Bờ Cỏ', a: 0, day: 1.04, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },
+  { ten: 'Ruộng Cạn', a: 0, day: 1, foe: [['thoiloi', 2, 0, 0.85], ['nghe', 2, 0, 0.85], ['cualo', 2, 0, 0.85]], them: ['chuoi'] },
   { ten: 'Cổng Gạch', a: 0, day: 1.15, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
-  { ten: 'Ao Làng', a: 0, boss: 1, day: 0.88, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
-  { ten: 'Bãi Lầy', a: 1, day: 1.03, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
-  { ten: 'Đầm Sen', a: 1, day: 1.07, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
-  { ten: 'Sân Đình', a: 1, day: 0.87, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
-  { ten: 'Cầu Gió', a: 1, boss: 1, day: 1.07, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
-  { ten: 'Vách Dê', a: 2, day: 1.1, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
-  { ten: 'Rừng Than', a: 2, day: 1.04, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
-  { ten: 'Đường Mây', a: 2, day: 1.18, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
-  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.88, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
+  { ten: 'Ao Làng', a: 0, boss: 1, day: 0.9, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
+  { ten: 'Bãi Lầy', a: 1, day: 1, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
+  { ten: 'Đầm Sen', a: 1, day: 1.08, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
+  { ten: 'Sân Đình', a: 1, day: 0.84, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
+  { ten: 'Cầu Gió', a: 1, boss: 1, day: 1.06, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
+  { ten: 'Vách Dê', a: 2, day: 1.05, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
+  { ten: 'Rừng Than', a: 2, day: 0.96, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
+  { ten: 'Đường Mây', a: 2, day: 0.93, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
+  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.86, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
 ];
 const expNeed = lv => Math.round(16 * Math.pow(lv, 1.35) / 2) * 2;
 const LA_GIA = 40; // giá một lá trắng
