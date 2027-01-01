@@ -937,13 +937,13 @@ function nutTocXem(xRight, yBot, scr0, xLeft = null) {
   if (typeof tocNay !== 'function') return;
   const t = tocNay(), on = t[0] !== 1;
   const lbl = t[1] + ' ' + (t[0] === 1 ? '1×' : t[0] + '×');
-  const so = (t[0] === 1 ? '1' : String(t[0]).replace('.', ',')) + '×', z = chuMin(12.5), w = 78, h = 30; // chỉ hình và số, tên đọc ở nhãn khi giữ tay
-  const x = xLeft == null ? xRight - w : xLeft, y = yBot - h, d = isP('xemt') ? 1.5 : 0;
+  const so = (t[0] === 1 ? '1' : String(t[0]).replace('.', ',')) + '×', z = chuMin(12), w = Math.ceil(tw_(so, z, 'x')) + 29, h = 24; // chỉ hình và số, tên đọc ở nhãn khi giữ tay
+  const x = xLeft == null ? xRight - w : xLeft, y = yBot - 27, d = isP('xemt') ? 1.5 : 0;
   const bg = t[0] < 1 ? '#256c8a' : t[0] > 1 ? '#b85b18' : 'rgba(20,48,58,.88)';
-  rr(x, y + d, w, h, 11, bg, on ? GOLD : 'rgba(248,236,210,.55)', on ? 2.4 : 1.8);
-  ico(G, hinhBT(t[2]), x + 7, y + (h - 18) / 2 + d, 18);
-  tx(so, x + 28 + (w - 34) / 2, y + h / 2 + d, z, on ? '#fffdf0' : '#f2e6cc', { al: 'center', max: w - 34 });
-  zone('xemt', x - 3, y - 4, w + 6, h + 8, () => {
+  rr(x, y + d, w, h, 9, bg, on ? GOLD : 'rgba(248,236,210,.55)', on ? 2 : 1.6);
+  ico(G, hinhBT(t[2]), x + 5, y + (h - 14) / 2 + d, 14);
+  tx(so, x + 22, y + h / 2 + d, z, on ? '#fffdf0' : '#f2e6cc', { max: w - 27 });
+  zone('xemt', x - 4, y - 8, Math.max(44, w + 8), h + 16, () => {
     tocKe();
     if ((scr0 && scr0.song3 && typeof Xem3D !== 'undefined' && Xem3D.dangDien()) || (scr0 && scr0.chieu)) TS = tocNay()[0];
   }, { snd: 'lat', ten: 'Tốc độ xem chiêu: ' + lbl, cau: 'Chạm đổi Chậm (0.35×), Vừa (1×) hoặc Nhanh (1.9×) để nhìn rõ động tác và hiệu ứng', ic: hinhBT(t[2]) });
