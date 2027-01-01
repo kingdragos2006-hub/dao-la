@@ -348,13 +348,13 @@ KIT26.coc = { truc: ['cong50 mau50', 'cong50 mau50', 'cong'], y: ['Mọc gai cho
     luoidai: { ten: 'Lưỡi Dài', t: 'Phóng chiếc lưỡi dài dính nhớp quất trúng rồi cuộn về', k: 'c', suc: 250, to: 'e' },
     nghienrang: { ten: 'Nghiến Răng', t: 'Phồng má nghiến răng ken két, mụn cóc dựng thành gai', to: 's', khienS: 122, tu: [['gai', 2, 30]], noM: 10, gia: { mau: 8 } },
     trongtroi: { ten: 'Gõ Trống Trời', t: 'Nhảy lên mặt trống trời giậm ba hồi, sấm dội xuống', k: 'c', suc: 176, to: 'E', gia: { mau: 12 } },
-    coc_cuoi: { ten: 'Nghiến Răng Kêu Sấm', t: 'Phồng to gấp đôi ngoạm địch vào miệng nghiến ken két, trời trả lời bằng hai cột sét', k: 'c', suc: 351, to: '2', tu: [['gai', 2, 30]] },
+    coc_cuoi: { ten: 'Nghiến Răng Kêu Sấm', t: 'Nghiến răng gọi mây giông, vọt lên tận mây phình to gấp đôi rồi giậm xuống, hai cột sét giáng theo', k: 'c', suc: 351, to: '2', tu: [['gai', 2, 30]] },
     nghienrang_1: { ten: 'Nghiến Răng Hầu Toà', g: 'nghienrang', t: 'Đội mũ cánh chuồn ngồi chễm chệ, ai đụng vào là sét đánh', to: 's', tu: [['gai', 2]], noM: 12, bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 180, gay: [['te', 30, 1]] }, hut_han: { noM: 10 } }, cd: 3 },
     coc_donkien: { ten: 'Đập Đơn Kiện', g: 'trongtroi', t: 'Vung cuộn đơn kiện to bằng cột đình đập thẳng mặt bị cáo', k: 'c', suc: 355, to: 'e', gia: { mau: 10 } },
     kientroi: { ten: 'Kiện Trời', t: 'Nhảy lên tận cửa trời đánh trống kêu oan, thiên lôi vung búa xuống', k: 'c', suc: 578, to: 'e', them: { mat: 22 }, hen: [1, { suc: 194, gay: [['te', 100, 1]] }] },
     luoidai_2: { ten: 'Lưỡi Dài Liếm Mưa', g: 'luoidai', t: 'Che lá khoai, thè lưỡi hứng mưa rồi quất', k: 'c', suc: 187, to: 'e', gay: [['uot', 70, 2]], khi: ['dich_uot', { noM: 10 }] },
     coc_goimay: { ten: 'Gọi Mây Đen', g: 'nghienrang', t: 'Ngửa cổ gọi, trên đầu mỗi kẻ địch hiện một đám mây đen', k: 'c', suc: 112, to: 'E', gay: [['uot', 100, 2]], hen: [2, { suc: 89, gay: [['te', 30, 1]] }], cd: 3 },
-    trongtroi_2: { ten: 'Gõ Trống Cầu Mưa', g: 'trongtroi', t: 'Gõ trống bằng hai tàu lá khoai, mỗi nhịp mặt trống bật ra một tia chớp phóng sang cả đám', k: 'c', suc: 192, to: 'E', neu: ['uot', 15], cd: 2 },
+    trongtroi_2: { ten: 'Gõ Trống Cầu Mưa', g: 'trongtroi', t: 'Gõ trống bằng hai tàu lá khoai gọi mây giông kéo kín trời, mưa vừa xuống thì sét giáng cả đám', k: 'c', suc: 192, to: 'E', neu: ['uot', 15], cd: 2 },
     muatrut: { ten: 'Mưa Như Trút', t: 'Gõ trống gọi cả trời mưa đổ xuống, nước dâng ngập tới cổ', k: 'c', suc: 290, to: 'E', gay: [['uot', 100, 3]] },
   } };
 
