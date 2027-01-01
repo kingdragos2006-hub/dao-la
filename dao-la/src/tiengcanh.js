@@ -4,8 +4,8 @@
    Gói tiếng của cảnh chưa tải xong, hoặc trận 2D, thì TG (tieng.js) kêu như cũ. Nút tắt tiếng và thanh âm lượng dùng chung, không đổi.
    Phần này chỉ bọc quanh TiengThu, TG và sân 3D; không sửa luật trận, không đụng cảnh. */
 const TC = {
-  MUC: 1.5, // đưa tiếng cảnh về ngang mặt bằng của TG, đo ở am-thu/canh/do_to.cjs
-  VANG: .3, L: null, xoay: {}, cuoi: {}, du: null, sau: 0, trongMot: 0, tach: new Map(), daMoc: new WeakSet(),
+  MUC: 2.8, // đưa tiếng cảnh về ngang mặt bằng của TG, đo ở am-thu/canh/do_to.cjs
+  VANG: .3, L: null, xoay: {}, cuoi: {}, du: null, sau: 0, trongMot: 0, cham: -9, tach: new Map(), daMoc: new WeakSet(),
   CUE: 'no nem roi moc hien vat vanh set loc songNuoc lo voi suoi hangLua tia songAm chem hut tich lao vo len bonhao chui luon lon hat ban bong chum ao re vanhN songTrieu'.split(' '),
   // vật kim loại, trống chiêng, sấm ngân lâu hơn; tiếng sát tai thì gần như khô
   vang(t) { return /^(trong_|chieng|dong_boong|chuong|set_|sam_|bua_lon|trau_rong|nghe_gam|loa_|a_lo|coi_|tranh|sao_|no_lon|da_nang|go_sap|dat_rung)/.test(t) ? .5 : /^(nhai|giay|but|nut|khay|vai|la_|rom_|re_|xu_|day_|muc|gion|kep)/.test(t) ? .16 : this.VANG; },
@@ -13,12 +13,12 @@ const TC = {
   chieu(c) { return TIENG_CANH.BANG[c]; },
   // 'mốc=tiếng+tiếng ...' thành bảng tra theo tên mốc, làm một lần cho mỗi chiêu
   doc(c) {
-    let T = this.tach.get(c); if (T) return T; const s = this.chieu(c); if (!s) return null; T = { m: {}, ten: [] }; const da = new Set();
-    for (const r of s.split(' ')) { const q = r.indexOf('='), a = /^(@?[a-zA-Z]+(?::[a-z]+\d?)?|0)(?:#?(\d+)(?:-(\d+)|(\+))?)?$/.exec(r.slice(0, q)); if (!a) continue; const tu = +a[2] || 0, l = r.slice(q + 1).split('+').map(t => { const x = /^(~?)([a-z_]+)(?:\*([\d.]+))?(?:!([\d.]+))?(?:@(-?\d+))?$/.exec(t); da.add(x[2]); return { ten: x[2], dau: !!x[1], nh: +x[3] || 1, v: +x[4] || 1, tre: +x[5] || 0 }; }); (T.m[a[1]] = T.m[a[1]] || []).push({ tu, den: a[3] ? +a[3] : a[4] ? 1e3 : tu, l }); }
+    let T = this.tach.get(c); if (T) return T; const s = this.chieu(c); if (!s) return null; T = { m: {}, ten: [], g: 1 }; const da = new Set();
+    for (const r of s.split(' ')) { if (r[0] === '%') { T.g = +r.slice(1) || 1; continue; } const q = r.indexOf('='), a = /^(@?[a-zA-Z]+(?::[a-z]+\d?)?|0)(?:#?(\d+)(?:-(\d+)|(\+))?)?$/.exec(r.slice(0, q)); if (!a) continue; const tu = +a[2] || 0, l = r.slice(q + 1).split('+').map(t => { const x = /^(~?)([a-z_]+)(?:\*([\d.]+))?(?:!([\d.]+))?(?:@(-?\d+))?$/.exec(t); da.add(x[2]); return { ten: x[2], dau: !!x[1], nh: +x[3] || 1, v: +x[4] || 1, tre: +x[5] || 0 }; }); (T.m[a[1]] = T.m[a[1]] || []).push({ tu, den: a[3] ? +a[3] : a[4] ? 1e3 : tu, l }); }
     T.ten = [...da]; this.tach.set(c, T); return T;
   },
   // mọi bản thu mà chiêu này cần
-  mau(c) { const T = this.doc(c), l = []; if (T) for (const t of T.ten.concat('dat_phich')) for (let i = 1; i <= TIENG_CANH.DO[t]; i++) l.push('c_' + t + i); return l; },
+  mau(c) { const T = this.doc(c), l = []; if (T) for (const t of T.ten.concat('dat_phich', 'dat_vo')) for (let i = 1; i <= TIENG_CANH.DO[t]; i++) l.push('c_' + t + i); return l; },
   goiCua(us) { const g = new Set(), ten = new Set(); for (const u of us) for (const k of u.kn || knOf(u.id, u.evo)) for (const t of this.mau(k)) ten.add(t); for (const u of us) if (TiengThu.TEP['canh_' + u.id]) g.add('canh_' + u.id); for (const t of ten) if (/^canh__/.test(TiengThu.cua[t])) g.add(TiengThu.cua[t]); return { g: [...g], ten: [...ten] }; },
   // tải gói rồi mở sẵn mẫu cho các con này; mẫu của trận trước không dùng nữa thì bỏ cho nhẹ máy
   san(us) {
@@ -35,10 +35,10 @@ const TC = {
   },
   // kêu một tiếng ở mốc vừa tới. ben: bên nào của sân, -1 tới 1
   keu(x, ben, uu) {
-    const n = TIENG_CANH.DO[x.ten]; if (!n) return; const g = Am.gio(), t = g + x.tre / 1e3 / TS; if (Math.abs(t - (this.cuoi[x.ten] == null ? -9 : this.cuoi[x.ten])) < .045) return; this.cuoi[x.ten] = t;
+    const n = TIENG_CANH.DO[x.ten]; if (!n) return; const g = Am.gio(), t = g + x.tre / 1e3 / TS; if (Math.abs(t - (this.cuoi[x.ten] == null ? -9 : this.cuoi[x.ten])) < .045) return; this.cuoi[x.ten] = t; if (!x.dau) this.cham = t;
     const i = this.xoay[x.ten] = ((this.xoay[x.ten] || 0) + 1) % n, b = Am.kho.get('tt c_' + x.ten + (i + 1)) || Am.kho.get('tt c_' + x.ten + '1'); if (!b) return;
     const nh = x.nh * (1 + (Math.random() - .5) * .05), dau = b.dau || 0, s = x.dau ? t : t - (b.moc || 0) / nh, bo = Math.max(0, g - s); if (dau + bo * nh > b.duration) return;
-    Am.keu(b, { v: x.v * this.MUC * (.94 + Math.random() * .12), pan: ben, nhanh: nh, t: Math.max(s, g), tu: dau + bo * nh, vao: bo > .004 ? .004 : 0, vang: this.vang(x.ten), uu });
+    Am.keu(b, { v: x.v * this.MUC * (this.L ? this.L.T.g : 1) * (.94 + Math.random() * .12), pan: ben, nhanh: nh, t: Math.max(s, g), tu: dau + bo * nh, vao: bo > .004 ? .004 : 0, vang: this.vang(x.ten), uu });
   },
   // cảnh vừa làm việc ten (đạo cụ id): tra bảng, mốc nào khớp thì kêu
   moc(ten, id, phia) {
@@ -64,7 +64,7 @@ const TC = {
   noi(N) {
     const d = N.dienKN, m = N.mot, am = N.am;
     N.am = function (k) { if (TC.L && !TC.trongMot) TC.an(() => TC.moc(k)); return am.call(this, k); };
-    N.mot = function (e, o) { if (TC.L) TC.an(() => { if (e.t === 'hit' || e.t === 'fx' || e.t === 'shield') TC.moc('@' + e.t, '', e.v ? TG.ben(e.v) / .42 : null); }); TC.trongMot++; try { return m.call(this, e, o); } finally { TC.trongMot--; } };
+    N.mot = function (e, o) { if (TC.L) TC.an(() => { if (e.t === 'hit' || e.t === 'fx' || e.t === 'shield' || e.t === 'keo') TC.moc('@' + e.t, '', e.v ? TG.ben(e.v) / .42 : null); }); TC.trongMot++; try { return m.call(this, e, o); } finally { TC.trongMot--; } };
     const vao = N.vao; if (vao) N.vao = function (us, o) { if (this.xemThu) TC.an(() => { const u = (us || []).find(u => !u.side); if (u) TC.san([{ id: u.id, evo: u.evo }]); }); return vao.call(this, us, o); }; // màn xem trước chiêu: mở sẵn tiếng của con đang xem
     N.dienKN = function (e, s) {
       TC.an(() => { TC.bocCanh(N, e.u.id); TC.L = null; if (Am.ac && Am.ac.state === 'running' && Am.mucTieng() && TC.chieu(e.c) && TC.sanSang(e.c, e.u)) { const k = KN[e.c]; TC.L = { T: TC.doc(e.c), dem: {}, c: e.c, ult: !!k.ult, ben: TG.ben(e.u) }; } });
@@ -83,6 +83,7 @@ Object.assign(TiengThu.TEP, TIENG_CANH.TEP); TiengThu.dung();
   TG.dau = function (L, u) { if (L && L.canh) { L.xong = 1; return; } return dau.call(this, L, u); };
   TG.trung = function (e) {
     const L = this.L; if (!(L && L.canh)) return trung.call(this, e); const n = L.n++, v = e.v; if (e.mul === 0) { if (!n) this.f('khong', v, { den: 0, v: .8 }); return; }
+    if (Math.abs(Am.gio() - TC.cham) > .07) TC.keu({ ten: 'dat_vo', nh: 1, v: .65 / (TC.L ? TC.L.T.g : 1), tre: 0 }, this.ben(v) * 1.3, 0); // máu trừ mà cảnh chưa có tiếng chạm nào sát lúc đó thì bù một cú
     if (!n) Am.nho(e.big || e.crit || e.mul > 1 ? .4 : .66, e.big || e.crit ? .5 : .24, .014, .24);
     if (!e.real && e.sh) this.f('do', v, { uu: 1, v: n ? .5 : .7 }); if (e.crit) this.f('chi', v, { tre: .03, uu: 1, pan: this.ben(v) * .58, v: n ? .42 : .58, vang: .5 }); if (e.mul > 1 && !L.da.khac) { L.da.khac = 1; this.f('khac', v, { tre: .06, uu: 1, pan: -this.ben(v) * .28, v: .5, vang: .45 }); }
   };

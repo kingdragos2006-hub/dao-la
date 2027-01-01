@@ -112,7 +112,7 @@ napsung: moc=da_keo!.6 hit1=da_duc*.9 hit2=da_duc hit3=da_duc*.95 hit4=da_duc*1.
 de_cuoi: moc=dat_troi*.8+da_keo!.8 0=mong_nhe@500 0=mong_nhe@700 ^no2=bay_vut no1=dat_phich+da_vun!.7 no2=da_vo+da_nang!.9+dien_no!.5 no2=mua_da@180 no2=mua_da*.9!.8@900
 vachda_1: 0=sam_ri!.7 card2=vut_nhe+mong_nhe!.4 card3=vut_nhe*1.08+mong_nhe!.4 card4=vut_nhe*1.16+mong_nhe!.4 card5=vut_nhe*1.24+mong_nhe!.4 hit1=dien_xet!.5 hit3=dien_ri!.7 bonhao=roi_vut*1.1 set=set_danh+dien_no!.5 no1=da_nang!.7
 napsung_1: moc=dat_troi!.8 len=vut!.8 hien1=sam_ri!.7 no1=set_danh*1.05!.85 no1=dien_ri!.7@250 len2=mong_nhe+da_nhe!.6
-setsung: 0=dien_ri!.7 card4=dien_ri*1.1!.7 tich=dien_ri*1.25!.8 ko1=dien_no*.9 vat1=dien_ri*.9!.8 card9=dien_xet!.6 card13=dien_xet*1.1!.6 card17=dien_xet*.9!.6 card22=dien_xet!.7 no1=set_danh+dien_no!.5 no2=set_danh*1.1+sam_ren!.5@40
+setsung: 0=dien_ri!.7 vat:rongset=sam_ri+bay_vut!.7 card4=dien_ri*1.1!.7 tich=dien_ri*1.25!.8 ko1=dien_no*.9 vat1=dien_ri*.9!.8 card9=dien_xet!.6 card13=dien_xet*1.1!.6 card17=dien_xet*.9!.6 no1=set_danh+dien_no!.5 no2=set_danh*1.1+sam_ren!.5@40
 huccuon_2: lao1=mong_nhe lao1=vut@200 lao1=vut*1.1@560 ^no1=vut_nang no1=go_nang!.8+dat_vo set=dien_xet!.6
 de_laomu: lao1=mong_nhe+vut!.7 lao2=mong_nhe+vut!.7 no1=da_vua+dien_xet!.5 lon1=lo_xo*.9!.6 lao3=mong_nhe+vut!.7 lao4=mong_nhe!.8 no2=da_vua*1.1+dien_xet!.5 lon2=lo_xo!.6 lao5=vut*1.1!.7 no3=da_nang!.9+dien_no!.5 lon3=lo_xo*1.1!.5
 de_chayloan: luon=mong_nhe luon=mong_nhe@200 luon=mong_nhe@380 luon=mong_nhe@540 luon=mong_nhe@690 luon=mong_nhe@820 luon=vai_phat!.6@250 luon=vai_phat*1.1!.6@700 loc=xoay_tit loc=dien_ri!.6@100
@@ -302,7 +302,7 @@ danchim: moc=dat_troi!.5 hit1=trong_dong*1.1!.7 hit2=trong_dong*1.06!.75 hit3=tr
 modong_2: vat1=giay_gap!.5 hit1=gion*1.25+nut_bop*1.2!.6 no1=da_nhe*1.2+dat_vo!.6 hit2=gion*1.3+nut_bop*1.25!.6 no2=da_nhe*1.25+dat_vo!.6 hit3=gion*1.1+nut_bop!.8 ko1=da_vua*1.15+dat_vo+lach_tach!.6
 luonvong_2: moc=sat_vua*.7!.6+lua_phut!.6 card2=xeng_cao!.6 card5=xeng_cao*1.08!.6 card8=xeng_cao*1.15!.6 card11=xeng_cao*1.22!.6 card14=xeng_cao*1.3!.6 card2=lua_chay!.5 hit1=chao_go+vut_nang ko1=dat_vo+da_vua+xeo!.5
 lac_rangnong: moc=sat_vua*.7!.6+lua_phut!.6 hit1=chao_go hit2=xeng_cao hit3=xeng_cao*1.08+lach_tach!.6 hit4=xeng_cao*.95 hit5=xeng_cao*1.1+lach_tach*1.1!.7 no1=lach_tach nem1=no_lac*1.1!.7 nem6=no_lac*1.2!.6 no2=lach_tach*.9+dat_vo!.7 no3=lach_tach*.95+dat_vo!.7
-rangno: moc=sat_vua*.65!.7+lua_phut!.7 hit1=chao_go*.9 vo=vut!.5 card2=xeng_cao card3=xeng_cao*1.06+lach_tach!.5 card4=xeng_cao*.95+lach_tach*1.05!.6 card5=xeng_cao*1.1+lach_tach!.8 ko1=no_lac!1.1+chao_go*.8+no_vua!.7 nem4=no_lac*1.1!.8 nem10=no_lac*1.18!.8 nem16=no_lac*1.06!.8 no1=da_vua*1.2+dat_vo!.6 no2=da_vua*1.25+dat_vo!.6 no3+=da_vua*1.2+lach_tach!.7`,
+rangno: moc=sat_nang*1.1!.5+lua_phun*1.2!.6 hit1=chao_go*.9 vo=vut!.5 card2=xeng_cao card3=xeng_cao*1.06+lach_tach!.5 card4=xeng_cao*.95+lach_tach*1.05!.6 card5=xeng_cao*1.1+lach_tach!.8 ko1=no_lac!1.1+chao_go*.8+no_vua!.7 nem4=no_lac*1.1!.8 nem10=no_lac*1.18!.8 nem16=no_lac*1.06!.8 no1=da_vua*1.2+dat_vo!.6 no2=da_vua*1.25+dat_vo!.6 no3+=da_vua*1.2+lach_tach!.7`,
 gieng: `
 thagau: vo=go_nhe!.6 0=gau_tom@300 card2=day_cang!.8 card3=day_cang*1.06!.8 card4=day_cang*.95!.8 card5=go_ket!.7 card6=vu_to!.7 ko1=nuoc_am+go_nhe no1=nuoc_toe+dat_vo!.5
 gautrong: 0=gau_tom*1.06@280 card2=day_cang!.7 card3=day_cang*1.06!.7 card4=go_ket*1.1!.6 suoi1=rot suoi3=nuoc_do card6=nuoc_giot card8=nuoc_giot*1.1 card8=am_ap!.5

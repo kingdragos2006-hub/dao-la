@@ -4,7 +4,7 @@
 const fs=require('fs'),path=require('path'),crypto=require('crypto');const [,,MO,MP]=process.argv,D=__dirname,GOC=D+'/../../';
 const B=new Function(fs.readFileSync(D+'/bang.js','utf8')+';return BANG_CANH')(),DO=JSON.parse(fs.readFileSync(MP+'/do.json')),V={};
 for(const f of fs.readdirSync(MO).filter(f=>/\.json$/.test(f)))for(const v of JSON.parse(fs.readFileSync(MO+'/'+f)))V[v.k]=V[v.k]||v;
-const BAN={};for(const k in DO){const [t,i]=k.split('.');(BAN[t]=BAN[t]||[])[i-1]=DO[k]}
+const MUC=fs.existsSync(D+'/muc.json')?JSON.parse(fs.readFileSync(D+'/muc.json')):{};const BAN={};for(const k in DO){const [t,i]=k.split('.');(BAN[t]=BAN[t]||[])[i-1]=DO[k]}
 // tiếng vút, gió: đặt ở mốc thường thì kêu từ đầu; đứng sau dấu ^ thì lúc mạnh nhất rơi đúng mốc. Còn lại là tiếng chạm: cú chạm rơi đúng mốc
 const DA=new Set('song_dang vut_nhe gio_giat tre_vut trong_don vu_to bay_vut gio_quat luoi_tung roi_vut vut canh_to vut_nang'.split(' '));
 const KHONG=/^(@|rung$|nut$|may$|ve$|vung$|xoay$|LOI)/; // những mốc trò chơi không móc vào được hoặc đổi theo số địch
@@ -22,14 +22,14 @@ for(const con in B)for(const d of B[con].trim().split('\n')){const i=d.indexOf('
    if(m[1]){const x=hop[0],mo=(BAN[s][0][1]||BAN[s][0][3]*800)/nhN,s0=x.t-mo,g=neo(Math.max(0,s0));ghi(g.ten+(g.n||''),1,s0-g.t);nVut++}
    else if(tre>250||ten==='0'&&tre){for(const x of hop){const t1=x.t+ +tre,g=neo(t1);ghi(g.ten+(g.n||''),DA.has(s),t1-g.t)}nCho++}
    else{ghi(ten+(a?(m[3]?'#':'')+(a===b?a:b===999?a+'+':a+'-'+b):''),DA.has(s),+tre||0);nMoc++}}}
- ra[k]=Object.entries(R).map(([a,l])=>a+'='+l.join('+')).join(' ')}
+ ra[k]=(MUC[k]&&MUC[k]!==1?'%'+r2(MUC[k])+' ':'')+Object.entries(R).map(([a,l])=>a+'='+l.join('+')).join(' ')}
 // gói: tiếng từ CHUNG con trở lên dùng thì nằm gói theo chất, còn lại nằm gói riêng của con
 const CHUNG=4,NHOM=[['nuoc',/^(nuoc|song|bot|cheo|rot|phun|xeo|mua_|bun|loi_bun|nhai|can$|gion)/],['dat',/^(da_|dat_|gom|ngoi|nghien|con_lan|xoay|than)/],['go',/^(go_|tre_|la_|rom_|cay|mo_tre|day_|keo|giay|vai|but)/],['lua',/^(lua|no_|dien|hoi_|khoi|tho|gio|tia|sam|set|loc|lo_xo)/],['nhip',/./]];
 const G={};for(const s in dung){if(dung[s].size>=CHUNG||s==='dat_phich'){const n='canh__'+(/^(vut|vut_nhe|vut_nang|vu_to|roi_vut|bay_vut|dat_vo|dat_phich|no_vua|da_nang|am_ap|mong_nhe)$/.test(s)?'chung':NHOM.find(x=>x[1].test(s))[0]);(G[n]=G[n]||[]).push(s)}else for(const c of dung[s]){const n='canh_'+c;(G[n]=G[n]||[]).push(s)}}
 for(const f of fs.readdirSync(GOC+'tieng'))if(/^canh_/.test(f))fs.unlinkSync(GOC+'tieng/'+f);
 const TEP={};let tong=0;for(const g of Object.keys(G).sort()){const o=[];for(const s of G[g].sort())BAN[s].forEach((x,i)=>o.push(`c_${s}${i+1}:[${x[0]},${x[1]},'${fs.readFileSync(`${MP}/${s}.${i+1}.mp3`).toString('base64')}']`));const th='{'+o.join(',')+'}',ma=crypto.createHash('sha256').update(th).digest('hex').slice(0,8),s=`TiengThu.them('${g}','${ma}',${th});\n`;fs.writeFileSync(GOC+'tieng/'+g+'.js',s);TEP[g]=[s.length,ma,o.map(x=>x.split(':')[0]).join(' ')];tong+=s.length}
 fs.writeFileSync(GOC+'src/tiengcanh_bang.js',`// Bảng tiếng từng cảnh chiêu, do am-thu/canh/dong_canh.cjs dịch từ am-thu/canh/bang.js. Đừng sửa tay.
-// Mỗi chiêu: mốc=tiếng+tiếng. Mốc là tên mốc trong cảnh 3D kèm lần thứ mấy; tiếng: tên*cao độ!to nhỏ@trễ phần nghìn giây, có ~ thì kêu từ đầu, không thì cú chạm rơi đúng mốc
+// Mỗi chiêu: mốc=tiếng+tiếng. Mốc là tên mốc trong cảnh 3D kèm lần thứ mấy; tiếng: tên*cao độ!to nhỏ@trễ phần nghìn giây, có ~ thì kêu từ đầu, không thì cú chạm rơi đúng mốc. Số sau % là mức to nhỏ chung của chiêu
 const TIENG_CANH = {
   TEP: ${JSON.stringify(TEP)},
   DO: ${JSON.stringify(Object.fromEntries(Object.entries(BAN).filter(([s])=>dung[s]).map(([s,l])=>[s,l.length])))},
