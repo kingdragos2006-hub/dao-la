@@ -29,7 +29,18 @@ const dienHanhTrang = (() => {
   const vun = (p, mau, n = 4, k = 'vien', o = {}) => { const H = SAN.hieu; for (let i = 0; i < n; i++) H._h(k, p[0] + ngau(-.06, .06), p[1], p[2] + ngau(-.06, .06), ngau(-.8, .8), ngau(.6, 1.9), ngau(-.8, .8), ngau(.05, .09) * (o.to || 1), mau[i % mau.length], { g: 8, l: .55, ...o }); };
   const hoi = (p, n = 2, to = .3, o = {}) => SAN.hieu.khoi2(p, n, { mau: '#f3eee4', mau2: '#ffffff', r: .1, to, len: .7, l: .9, ...o }); // hơi nóng
   // máy quay tới chỗ nhìn rõ cả mặt người dùng lẫn món đồ, tránh bạn đứng chắn; hết cảnh tự về đúng góc người chơi đang chọn
-  const may = (nhin, c, xa = 5, o = {}) => SAN.cam.canh({ nhin, xa, goc: !c ? 0 : c.side ? (c.i === 2 ? 0 : -24) : c.i === 0 ? 48 : 24, cao: 17, bo: c ? [c] : [], ...o }, 380);
+  // một con dùng đồ: thử vài chỗ đặt khung, lấy chỗ mà các con khác đứng gần máy choán ít bề ngang nhất, để món đồ với mặt người dùng là thứ nổi nhất
+  const may = (nhin, c, xa = 5, o = {}) => {
+    const cam = SAN.cam, k = { nhin, xa, goc: 0, cao: 17, bo: c ? [c] : [], ...o }; if (!c) return cam.canh(k, 380);
+    const tl = cam.c.aspect || 1.5, q = v3(...nhin), xa0 = xa * kep(1.5 / tl, 1, 2), g0 = cam.gocTrong(q, xa0, c.side ? (c.i === 0 ? -30 : -40) : c.i === 2 ? 24 : 40, k.cao, [c]), F = Math.atan(Math.tan((cam.c.fov || 40) / 2 * RAD) * tl);
+    let hay = [1e9, g0, 0]; for (const dg of [0, -12, 12]) for (const l of [0, .3, -.3, .55, -.55]) {
+      const g = g0 + dg, sg = sin(g * RAD), cg = cos(g * RAD); let gia = Math.abs(l) * .12 + Math.abs(dg) * .002;
+      for (const b of SAN.cons) { if (b === c || !b.song) continue; const dx = b.g.position.x - q.x, dz = b.g.position.z - q.z, d = xa0 - (dx * sg + dz * cg), n = dx * cg - dz * sg - l, r = beo(b) * 1.15; if (d < -r || d > xa0 + 2.2) continue; const t = atan2(n, max(d, .2)), h = atan2(r, max(d, .2)); gia += max(0, min(F, t + h) - max(-F, t - h)) / (2 * F); }
+      if (gia < hay[0] - 1e-4) hay = [gia, g, l]; }
+    const [, g, l] = hay; return cam.canh({ ...k, nhin: [q.x + cos(g * RAD) * l, q.y, q.z - sin(g * RAD) * l], goc: g, tranh: 0 }, 380);
+  };
+  // mép thân phía trước của con c, đo trên lưới thật (con có mõm dài thì beo không đủ), để người và đồ không đứng lẫn vào thân
+  const mepTruoc = c => { const [x, z] = mat(c), p = c.g.position, P = than26(c).P; let m = beo(c); for (let i = 0; i < P.length; i += 3) { const a = P[i] - p.x, b = P[i + 2] - p.z; if (P[i + 1] < 2 && Math.abs(a * z - b * x) < .55) m = max(m, a * x + b * z); } return m; };
   const giuaDoi = ds => { const p = v3(); for (const c of ds) p.add(c.g.position); return p.multiplyScalar(1 / max(1, ds.length)); };
 
   // ---- người làng ----
@@ -51,7 +62,7 @@ const dienHanhTrang = (() => {
   async function q_khoai(S, H, ds) {
     const t = ds[0]; if (!t) return; const pB = truoc(t, .95, .1), pK = truoc(t, .42), yaw = t.yaw + 90;
     const tro = dat('dc_dongtro', pB, .78, t.yaw), cu = dat('dc_khoai', [pB[0], .05, pB[2]], .62, yaw), n1 = dat('dc_khoainua', pK, .62, yaw), n2 = dat('dc_khoainua', pK, .62, yaw + 180);
-    may([pK[0], .6, pK[2]], t, 5); await ray(260, tro); H.khoi2([pB[0], .4, pB[2]], 2, { to: .5, r: .2, len: .8 }); cu.scale.setScalar(cu.cS);
+    may([pK[0], .55, pK[2]], t, 3.9); await ray(260, tro); H.khoi2([pB[0], .4, pB[2]], 2, { to: .5, r: .2, len: .8 }); cu.scale.setScalar(cu.cS);
     the(t, 'cui', 1, 170); await wait(150);
     for (let i = 0; i < 2; i++) { vun([pB[0], .3, pB[2]], ['#a9a29b', '#8a837d', '#ff7a2c'], 6); H.khoi2([pB[0], .25, pB[2]], 2, { mau: '#8f8882', mau2: '#c9c3bc', r: .25, to: .5, len: .5 }); t.nhun(.95, 70); await wait(90); t.nhun(1, 90); await wait(80); }
     S.am('card'); const a = [pB[0], .12, pB[2]], b = [pK[0], .02, pK[2]]; await tw(300, k => { de(cu, cung(a, b, k, .32)); cu.rotation.x = -k * 2 * PI; }, 'out'); vun([b[0], .1, b[2]], ['#8a837d', '#a9a29b'], 5); // lăn khỏi tro
@@ -67,7 +78,7 @@ const dienHanhTrang = (() => {
   async function q_che(S, H, ds) {
     const t = ds[0]; if (!t) return; const pC = truoc(t, .48), co = .4, yB = .535 * .42, tay = buong(t, .3, yB);
     const chong = dat('dc_chongtre', pC, .42, t.yaw), bat = dat('dc_che', [pC[0], yB, pC[2]], co), thia = dat('dc_thiasu', [pC[0], 1.3, pC[2]], .5, t.yaw + 180);
-    may([pC[0], .6, pC[2]], t, 4.8); await ray(260, chong, bat); const day = [pC[0], yB + .1, pC[2]]; thia.scale.setScalar(.5);
+    may([pC[0], .5, pC[2]], t, 3.7); await ray(260, chong, bat); const day = [pC[0], yB + .1, pC[2]]; thia.scale.setScalar(.5);
     await tw(200, k => de(thia, [day[0], 1.15 + (day[1] - 1.15) * k, day[2]]), 'in'); S.am('card'); vun([day[0], yB + .22, day[2]], ['#a9742f', '#c98d3e'], 3, 'giot'); bat.scale.set(co * 1.05, co * .93, co * 1.05); // cắm phập xuống
     await tw(460, k => { const e = (1 - k); thia.rotation.z = sin(k * 22) * .13 * e; bat.scale.set(co * (1 + .05 * e), co * (1 - .07 * e), co * (1 + .05 * e)); }, 'lin'); await wait(160); // rung rồi đứng im: chè sánh giữ thìa
     const len = tay ? .0 : -.02, q = tay ? mieng(t, .36, -.34) : [pC[0], yB, pC[2]]; the(t, tay ? 'bo' : 'cui', tay ? .8 : .5, 180); const b0 = [pC[0], yB, pC[2]]; await tw(240, k => { const p = cung(b0, q, k, .06); de(bat, p); de(thia, [p[0], p[1] + .1, p[2]]); });
@@ -79,7 +90,7 @@ const dienHanhTrang = (() => {
   async function q_omai(S, H, ds) {
     const t = ds[0]; if (!t) return; const bx = phiaXa(t), pC = truoc(t, .42, .3 * bx), y = .535 * .42, co = .56, [mx, mz] = mat(t);
     const chong = dat('dc_chongtre', pC, .46, t.yaw), L = [pC[0] + mz * .16 * bx, y, pC[2] - mx * .16 * bx], lo = dat('dc_omai', L, co, 12), vo = kinh('dc_lokinh', L, co), nap = kinh('dc_napkinh', [L[0], y + .92 * co, L[2]], co), qua = dat('dc_omaivien', [L[0], y + .74 * co, L[2]], .62, 30);
-    may([pC[0], .65, pC[2]], t, 4.8); await ray(260, chong, lo, vo, nap); the(t, 'day', .35, 180);
+    may([pC[0], .5, pC[2]], t, 3.7); await ray(260, chong, lo, vo, nap); the(t, 'day', .35, 180);
     const n0 = A3(nap.position.clone()), n1 = [pC[0] - mz * .24 * bx, y + .01, pC[2] + mx * .24 * bx]; S.am('card'); await tw(300, k => { de(nap, cung(n0, n1, k, .22)); nap.rotation.z = -.5 * sin(k * PI); }); // nắp đặt xuống chõng, bên cạnh lọ
     qua.scale.setScalar(.62); const q0 = A3(qua.position.clone()), q1 = mieng(t, .08); await tw(320, k => { de(qua, cung(q0, q1, k, .28)); if (k > .85) qua.scale.setScalar(.62 * max(.001, (1 - k) / .15)); }, 'io'); vun(q1, ['#ecd9ae', '#e8b648'], 5); S.am('hit'); S.boVat(qua);
     t.nham(1); await nhai(t, 2); the(t, 'thup', .7, 110); t.nhuom('#d8402a', .26, 260); for (let i = 0; i < 4; i++) { await t.nhun(i % 2 ? 1.03 : .96, 55); } // cay dồn lên mũi, rúm người
@@ -91,7 +102,7 @@ const dienHanhTrang = (() => {
   async function q_ot(S, H, ds) {
     const t = ds[0]; if (!t) return; const pB = truoc(t, .5, .62 * phiaXa(t)), [mx, mz] = mat(t), y = .62, co = .62;
     const bep = dat('dc_bepthan', pB, .78, t.yaw), banh = dat('dc_banhda', [pB[0], y, pB[2]], co), can = dat('dc_banhdacan', [pB[0], y, pB[2]], co); banh.rotation.set(-PI / 2, 0, 0);
-    may([pB[0], .75, pB[2]], t, 5); await ray(260, bep, banh); H.khoi2([pB[0], y, pB[2]], 2, { to: .35, r: .25, len: .8 }); vun([pB[0], .5, pB[2]], ['#ff8a2c', '#ffb54a'], 4, 'vien', { g: 1.5, to: .6, sang: .8 });
+    may([pB[0], .65, pB[2]], t, 4.1); await ray(260, bep, banh); H.khoi2([pB[0], y, pB[2]], 2, { to: .35, r: .25, len: .8 }); vun([pB[0], .5, pB[2]], ['#ff8a2c', '#ffb54a'], 4, 'vien', { g: 1.5, to: .6, sang: .8 });
     await tw(260, k => { banh.position.y = y + sin(k * 26) * .01; }, 'lin'); S.am('card'); await tw(280, k => { banh.position.y = y + .42 * sin(k * PI); banh.rotation.x = -PI / 2 + PI * mem(k); }, 'lin'); // lật mặt
     vun([pB[0], .5, pB[2]], ['#ff8a2c', '#8a837d'], 4, 'vien', { g: 1.5, to: .6 }); H.khoi2([pB[0], y, pB[2]], 2, { to: .35, r: .25, len: .8 }); await wait(160);
     the(t, coTay(t) ? 'bo' : 'cui', .35, 160); const r1 = atan2(mz, -mx), q1 = mieng(t, .62 * co * .9); q1[1] = max(q1[1], .64 * co); const p0 = [pB[0], y, pB[2]], Q0 = banh.quaternion.clone(), Q1 = new THREE.Quaternion().setFromEuler(new THREE.Euler(0, r1, -36 * RAD)); // cầm dựng bánh, mép quay vào miệng
@@ -153,7 +164,7 @@ const dienHanhTrang = (() => {
   async function q_chao(S, H, ds) {
     const t = ds[0]; if (!t) return; const m0 = mieng(t, .05), pT = A3(t.noi('chan')), vx = m0[0] - pT[0], vz = m0[2] - pT[2], l = hypot(vx, vz) || 1, [ux, uz] = l > .25 ? [vx / l, vz / l] : mat(t); // ngồi phía đầu bạn
     const ngang = t.s * .62, pB = [m0[0] + ux * .25 + ngang * .45, 0, m0[2] - .62], pC = [pB[0] + ngang, 0, pB[2] + .42], yB = .535 * .5, chong = dat('dc_chongtre', pC, .5, 90), bat = dat('dc_chaohanh', [pC[0], yB, pC[2]], .46), thia = dat('dc_thiasu', [pC[0], yB + .1, pC[2]], .46), [ba, tay] = nguoi('dc_bacu', 'dc_taybacu', pB, m0, .95); ba.rotation.order = 'YXZ'; ba.rotation.x = .2; 
-    may([m0[0] + t.s * .2, .6, m0[2]], t, 5, { cao: 34 }); const g = [pC[0], yB + .1, pC[2]], canTay = () => { const c = v3(0, .58, 0).applyEuler(thia.rotation).multiplyScalar(.46).add(thia.position); voiTay(ba, tay, A3(c)); }; canTay(); await moc(280, pB, chong, bat, ba, thia, tay); hoi([pC[0], yB + .3, pC[2]], 3, .32);
+    may([m0[0] + t.s * .2, .6, m0[2]], t, 4, { cao: 32 }); const g = [pC[0], yB + .1, pC[2]], canTay = () => { const c = v3(0, .58, 0).applyEuler(thia.rotation).multiplyScalar(.46).add(thia.position); voiTay(ba, tay, A3(c)); }; canTay(); await moc(280, pB, chong, bat, ba, thia, tay); hoi([pC[0], yB + .3, pC[2]], 3, .32);
     for (let i = 0; i < 2; i++) {
       const m = mieng(t, .1); await tw(150, k => { thia.rotation.x = .5 * sin(k * PI); canTay(); }); hoi([pC[0], yB + .3, pC[2]], 1, .28); const nc = H._m('vien', '#f4ecd6'); // múc
       await tw(360, k => { const p = cung(g, [m[0], m[1] + .02, m[2]], k, .22); de(thia, p); thia.rotation.set(-.9 * k * .6, quay(p, [pB[0], 0, pB[2]]) * RAD * k, 0); nc.x = p[0]; nc.y = p[1] + .06; nc.z = p[2]; nc.a = nc.c = .05; nc.b = .035; canTay(); }); S.am('card'); H._bo(nc);
@@ -195,7 +206,7 @@ const dienHanhTrang = (() => {
 
   // 11. Bó đuốc rước đêm: ba người rước đuốc đi hàng một tới trước mặt địch, khói lửa hắt vào mắt
   async function b_duoc(S, H, ds) {
-    ds = ds.filter(c => c.song); if (!ds.length) return; const h = ds[0].s, s = .92, T = ds.map(c => { const q = truoc(c, .62); return { c, den: q, tu: [q[0] + h * 2.3, 0, q[2] - .1] }; }); S.toi(.38, 320); may([giuaDoi(ds).x + h * 1.3, .8, giuaDoi(ds).z], null, 8, { goc: h * 8, cao: 16 }); // địch quay mặt về phía h
+    ds = ds.filter(c => c.song); if (!ds.length) return; const h = ds[0].s, s = .92, T = ds.map(c => { const q = truoc(c, mepTruoc(c) - beo(c) + 1.2); return { c, den: q, tu: [q[0] + h * 1.9, 0, q[2] - .1] }; }); S.toi(.38, 320); may([giuaDoi(ds).x + h * 1.3, .8, giuaDoi(ds).z], null, 8, { goc: h * 8, cao: 16 }); // địch quay mặt về phía h
     for (const o of T) { o.n = diBo(['dc_ruocduoc1', 'dc_ruocduoc2'], o.tu, s, quay(o.tu, o.den)); for (const m of o.n.ds) m.rotation.order = 'YXZ'; o.lua = [0, 1].map(() => H._m('lua', '#ffffff', .6)); }
     let tk = 0; const chay = (t, to = 1) => { const th = t > tk; if (th) tk = t + 130; for (const o of T) { const m = o.n.ds[0]; m.updateMatrixWorld(); const q = m.localToWorld(v3(0, 1.8, .32)); o.ngon = A3(q); o.lua.forEach((l, i) => { const e = to * (1 - i * .24) * (1 + .16 * sin(t / 47 + i * 2.1 + q.z)); l.x = q.x + sin(t / 90 + i * 2) * .03; l.y = q.y + .16 * e; l.z = q.z + cos(t / 80 + i) * .03; l.a = l.c = .3 * e; l.b = .46 * e; l.q.setFromEuler(new THREE.Euler(0, i * 1.1, sin(t / 110 + i) * .14)); }); if (th) H.khoi2([q.x, q.y + .5, q.z], 1, { mau: '#4a4040', mau2: '#8a7f78', r: .05, to: .34, len: 1 }); } }; // lửa liếm ở đầu bó, khói bay lên
     tw(240, k => chay(k * 240, max(.01, k)), 'lin'); await ray(240, ...T.flatMap(o => o.n.ds)); S.am('up'); tk = 0;
