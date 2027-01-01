@@ -388,7 +388,7 @@ KIT26.coi = { truc: ['cong60 giap40', 'cong60 giap40', 'giap'], y: ['Bám một 
     xaytoiben: { ten: 'Xay Tới Bến', t: 'Tay quay quay tít thành lốc đá, nghiền bốn vòng không nghỉ', k: 'c', suc: 175, to: 'e', lan: 4, them: { mauD: 3 } },
     nghienhat_2: { ten: 'Giã Nhịp Đơn', g: 'nghienhat', t: 'Chày trái giã một nhịp chắc nịch', k: 'c', suc: 165, to: 'e', gay: [['nut', 30, 2]] },
     coi_giadeu: { ten: 'Giã Đều Tay', g: 'xayhai', t: 'Hai chày thay nhau giã cắc cùm cum, cốm xanh bay về miệng cối', k: 'c', suc: 190, to: 'e', hoiMS: 42, tu: [['hang', 1]], cd: 2 },
-    coi_dapchay: { ten: 'Đập Chày Vang', g: 'dethot', t: 'Hai chày dang rộng đập xuống hai bên, chấn động xé nền', k: 'c', suc: 185, to: '2', gay: [['nut', 60, 2]], day: 1, cd: 3 },
+    coi_dapchay: { ten: 'Đập Chày Vang', g: 'dethot', t: 'Hai chày gõ ngang vào nhau rồi gõ thành cối, tiếng vang hoá sóng đất xé nền', k: 'c', suc: 185, to: '2', gay: [['nut', 60, 2]], day: 1, cd: 3 },
     giatoi: { ten: 'Giã Tới Khuya', t: 'Trăng lên, hai chày khổng lồ giã thình thịch tới khuya', k: 'c', suc: 215, to: 'e', lan: 2, gay: [['nut', 70, 2]], hoiMS: 60 },
   } };
 
