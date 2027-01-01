@@ -84,7 +84,7 @@ class Con {
   // sang đứng chỗ khác (0, 1, 2) cùng phe
   doiCho(i, ms = 420) { this.u.i = this.i = i; this.nha = choDung(i, this.side, this.tong); this.nhun(.85, 70).then(() => this.nhun(1, 200, 'back')); return this.veNha(ms, .55); }
   aoSat(q, cach, ms, cao, ease = 'in') { return this.di(this.truoc(q, cach), ms, { cao, ease }); }
-  veNha(ms = 320, cao = .25, ease = 'io') { return this.di({ x: this.nha.x, z: this.nha.z, y: 0, yaw: this.nha.yaw }, ms, { cao, ease }); }
+  veNha(ms = 320, cao = .25, ease = 'io') { this.yaw = this.nha.yaw + leGoc(this.yaw - this.nha.yaw); /* vừa xoay mấy vòng xong thì quay về theo đường ngắn, không tháo ngược lại cả mấy vòng */ return this.di({ x: this.nha.x, z: this.nha.z, y: 0, yaw: this.nha.yaw }, ms, { cao, ease }); }
   // vị trí thật trên sân của một điểm: 'mieng' 'tay' 'tam' 'dinh' 'chan', tên khớp, hoặc [x,y,z] trong toạ độ con thú
   noi(d = 'tam') { if (d === 'chan') return this.g.position.clone(); if (d === 'dinh') d = [0, this.diem.cao, 0]; if (typeof d === 'string' && this.diem[d] == null && this.k[d] != null) { this.g.updateMatrixWorld(true); return this.B[this.k[d]].getWorldPosition(v3()); } const q = typeof d === 'string' ? this.diem[d] : d; this.g.updateMatrixWorld(); return this.lat.localToWorld(v3(...q)); }
   // ---- phản ứng chung ----
