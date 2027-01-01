@@ -1,3 +1,15 @@
+// ---- chỗ từng đỉnh của thân đang cử động ---- cảnh diễn hỏi "mặt con này nằm ở đâu" hàng trăm lần một khung (lưới, dây, vệt trườn bám vào thân). Bản gốc của three tính lại xương cho từng đỉnh mỗi lần hỏi: 1.300 đỉnh, 100 lần là 250 ms một khung, máy khựng. Ở đây mỗi đỉnh chỉ tính một lần mỗi khung, xương cũng nhân sẵn một lần.
+let KHUNG26 = 1; const M26a = new THREE.Matrix4();
+THREE.Mesh.prototype.dinh26 = THREE.Mesh.prototype.getVertexPosition;
+THREE.SkinnedMesh.prototype.dinh26 = function (i, v) {
+  const g = this.geometry; let K = this._d26;
+  if (!K || K.g !== g) { const n = g.attributes.position.count; K = this._d26 = { g, p: new Float32Array(n * 3), d: new Uint32Array(n), t: 0, B: new Float32Array(this.skeleton.bones.length * 16) }; }
+  if (K.t !== KHUNG26) { K.t = KHUNG26; const S = this.skeleton; for (let j = 0; j < S.bones.length; j++) M26a.multiplyMatrices(S.bones[j].matrixWorld, S.boneInverses[j]).premultiply(this.bindMatrixInverse).multiply(this.bindMatrix).toArray(K.B, j * 16); }
+  const o = i * 3, p = K.p; if (K.d[i] === KHUNG26) return v.set(p[o], p[o + 1], p[o + 2]);
+  const A = g.attributes.position, I = g.attributes.skinIndex, W = g.attributes.skinWeight, x = A.getX(i), y = A.getY(i), z = A.getZ(i), B = K.B; let a = 0, b = 0, c = 0;
+  for (let k = 0; k < 4; k++) { const w = W.getComponent(i, k); if (!w) continue; const e = I.getComponent(i, k) * 16; a += w * (B[e] * x + B[e + 4] * y + B[e + 8] * z + B[e + 12]); b += w * (B[e + 1] * x + B[e + 5] * y + B[e + 9] * z + B[e + 13]); c += w * (B[e + 2] * x + B[e + 6] * y + B[e + 10] * z + B[e + 14]); }
+  p[o] = a; p[o + 1] = b; p[o + 2] = c; K.d[i] = KHUNG26; return v.set(a, b, c);
+};
 // ===== MEM: lớp chuyển động mềm cho MỌI con thú (rút từ mẫu Diều Bão được duyệt) =====
 // 1. clip dựng tay (CLIP26) trộn vào lớp nghỉ; 2. lọc mềm mọi tư thế diễn; 3. quán tính: phần mềm trễ theo vận tốc thật; 4. dáng đi tự chạy theo quãng đường;
 // 5. trúng đòn giật nhẹ không đổi hướng mặt; 6. gục ngã theo trọng lực và chỗ chạm; 7. bay theo đà.

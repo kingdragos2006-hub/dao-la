@@ -27,7 +27,7 @@ const TET_SAN = {
     b0.call(this, dt); const t = this.tetB; if (!!t !== !!(bat() && this.vung !== 'xem') && !this.tetCho && this.mo_ && !this.dong_ && !this.xemThu) { if (t) this.boTet(); else this.datTet(); return; } if (!t) return; t.g.visible = !this.xemThu; t.man.value = this.h / 418 * (this.dpr || 1);
     if (t.ph) { const s = Math.min(dt, 50) * .001; t.cho -= s; if (t.cho < 0 && !calm()) { t.cho = this.dangDien ? 2.5 : 5.5 + Math.random() * 4; if (!this.dangDien) t.ph.ban(13 + Math.random() * 4, 3.4 + Math.random() * 1.8, -8 + Math.random() * 13, { R: 1.5 + Math.random() * .8, cao: 3.5, song: 1.7 }); } t.ph.u.man.value.set(this.w * (this.dpr || 1), this.h * (this.dpr || 1)); t.ph.buoc(s);
       // pháo nổ trên trời thì hắt màu xuống sân qua ngọn đèn viền sẵn có, diễn chiêu thì thôi
-      const D = this.den && this.den.lung, e = this.dangDien ? 0 : Math.min(1, t.ph.den[0].w); if (D) { if (!t.l0) t.l0 = D.color.clone(); if (e > .02) { const m = t.ph.denMau[0]; D.color.setRGB(t.l0.r + (m.x - t.l0.r) * e * .7, t.l0.g + (m.y - t.l0.g) * e * .7, t.l0.b + (m.z - t.l0.b) * e * .7); D.intensity = this.den0.lung * (1 + e * 1.1); t.sg = 1; } else if (t.sg) { t.sg = 0; D.color.copy(t.l0); D.intensity = this.den0.lung; } } }
+      const D = this.den && this.den.lung, e = this.dangDien || this.dem26 ? 0 : Math.min(1, t.ph.den[0].w); if (D) { if (!t.l0) t.l0 = D.color.clone(); if (e > .02) { const m = t.ph.denMau[0]; D.color.setRGB(t.l0.r + (m.x - t.l0.r) * e * .7, t.l0.g + (m.y - t.l0.g) * e * .7, t.l0.b + (m.z - t.l0.b) * e * .7); D.intensity = this.den0.lung * (1 + e * 1.1); t.sg = 1; } else if (t.sg) { t.sg = 0; D.color.copy(t.l0); D.intensity = this.den0.lung; } } }
   };
   SAN.cat = function () { this.boTet(); return c0.call(this); };
 }

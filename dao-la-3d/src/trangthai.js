@@ -205,7 +205,7 @@ class TrangThai {
           nhanh: ['#28dec0', .1],
           nghen: ['#c82238', .12],
           hoi: ['#28d868', .1],
-          dang2: c.id === 'ngheo' ? ['#e6501c', .18 + .05 * Math.sin(t * 7)] : c.id === 'thung' ? ['#29a4e0', .14] : ['#7e2ec4', .16 + .05 * Math.sin(t * 6)],
+          dang2: c.id === 'ngheo' ? ['#e6501c', .18 + .05 * Math.sin(t * 7)] : c.id === 'thung' ? ['#29a4e0', 0] : ['#7e2ec4', .16 + .05 * Math.sin(t * 6)],
           khoa: ['#c9a24a', .12], hen: ['#ff7a2a', .1 + .08 * Math.max(0, Math.sin(t * 6))], che: ['#f0d8a0', .08], ngu: ['#8f9ce8', .12], cay: ['#ff6a3a', .1], gai: ['#b88a3a', .08],
         }[k]; if (mk && !x.tat && !(x.ro < .5) && !(typeof TT26 === 'function' && TT26.BO_NHUOM.includes(k))) NH.push([mk[0], mk[1], k]);
       }
@@ -806,10 +806,7 @@ class TrangThai {
         L.h('sao', [p.x + Math.cos(a) * r * .9, cao * h2R(.35, .95), p.z + Math.sin(a) * r * .9], [0, .55, 0], { w: .18, l: .52, mau: '#d46aff', mau2: '#ffe98a', cong: .85 });
       }
     } else if (c.id === 'thung') {
-      // Dáng Úp: vầng khiên nước ngọc bích bao bọc mai thúng úp + bọt sóng vờn quanh mép vành
-      const R = Math.max(r * 1.25, .95);
-      L.o(SK.bong, p.x, cao * .36 + p.y, p.z, 0, 0, 0, 0, R, cao * .52, 0, .42, sM('#34bce8'), sM('#e0fcff'), .72 * S, .5);
-      L.o(SK.vung, p.x, .048, p.z, 2, t * .4 + c.ph, 0, 0, r * 1.75, r * 1.7, .15, .31, sM('#1c7ec2'), sM('#a8ecff'), S * .72, .2);
+      // Dáng Úp: chiếc thúng hay mái mui đội trên đầu là món nặn thật (nghi_thung.js), ở đây chỉ còn vài giọt nước nhỏ từ vành mái xuống, không phủ bầu xanh che mất thân và mặt
       x.n = (x.n || 0) + dt;
       if (x.n > .25) {
         x.n = 0;

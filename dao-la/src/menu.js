@@ -216,7 +216,7 @@ function settings(f) {
     cong(2, 'st6', 'dep', 'Hình 3D', d3 && Tran3D.loi > 1 ? Tran3D.chu() : 'Bản đồ đảo, trận đánh và mục Thú, tắt nếu máy nóng', d3 && S.opt.b3 !== 0, () => { S.opt.b3 = S.opt.b3 === 0 ? 1 : 0; Tran3D.loi = Thu3D.hong = Xem3D.hong = Dao3D.hong = 0; if (S.opt.b3 === 0) Dao3D.dong(); commit(); }, !d3 ? Tran3D.chu() : f ? 'Đang đánh dở, ra khỏi trận rồi mới đổi được' : 0);
     cong(3, 'st4', 'so', 'Nhật ký có cách tính', 'Mỗi dòng nhật ký kèm phép tính', S.opt.ct !== 0, () => { S.opt.ct = S.opt.ct === 0 ? 1 : 0; commit(); });
     cong(4, 'st5', 'xoay', 'Tự nằm ngang', 'Khi máy không tự xoay', XOAYV, () => datXoay(!XOAYV));
-    cong(5, 'st7', 'tet_', 'Không khí Tết', 'Hoa đào, đèn lồng, pháo hoa trên đảo và các màn. Tắt thì game như thường, không đổi luật', tetOn(), () => { S.opt.tet = tetOn() ? 0 : 1; commit(); });
+    cong(5, 'st9', 'tet_', 'Không khí Tết', 'Hoa đào, đèn lồng, pháo hoa trên đảo và các màn. Tắt thì game như thường, không đổi luật', tetOn(), () => { S.opt.tet = tetOn() ? 0 : 1; commit(); });
     const am = Am.hong > 2, coLog = !f && typeof moCapNhat === 'function'; ico(G, am ? 'i_loa' : 'i_luu', x + 20, y + 210, 18); tx(am ? 'Máy này không mở được tiếng, thử tải lại trang.' : saveNote(), x + 43, y + 219, 12.5, am ? '#8e2320' : '#5d4a48', { f: 'b', max: w - (coLog ? 196 : 66) });
     if (coLog) {
       const lw0 = 122, lx0 = x + w - 18 - lw0, ly0 = y + 205, d0 = isP('cnlog') ? 1.5 : 0;
