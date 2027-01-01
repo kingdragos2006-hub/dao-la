@@ -213,7 +213,7 @@ const docMayMo = () => { try { const r = JSON.parse(localStorage.getItem('daola.
 const luuMayMo = o => { try { localStorage.setItem('daola.maymo', JSON.stringify(o)); } catch (e) {} };
 class MapScr {
   constructor(sel, dem) { this.name = 'map'; this.dem = dem ? 1 : 0; if (!S.tut.v8) { const cu = S.tut.v2 || S.wins, { v4, v6, v7 } = S.tut, moi = () => { for (const k of ['v2', 'v3', 'v4', 'v5', 'v6', 'v7', 'v8']) S.tut[k] = 1; if (!v4) S.opt.auto = 0; commit(); }; if (cu) setTimeout(() => { if (scr === this && !trans && !modals.length && S && !S.tut.v8) { moi(); coGiMoi(v4, v6, v7); } }, 650); else moi(); } const n = Math.min(S.clear, STAGES.length - 1); this.sel = sel == null ? n : sel; this.a = STAGES[this.sel].a; this.t = 0; this.yen = 0; this.song3 = typeof Dao3D !== 'undefined' && Dao3D.duoc() ? 1 : 0; this._p0 = 0; this._v3 = null; this._mayCheck = 0; }
-  huy() { if (typeof Dao3D !== 'undefined') Dao3D.dong(this); }
+  huy() { if (typeof Dao3D !== 'undefined') Dao3D.nhuong(this); }
   onWheel(x, y, dy) {
     if (!this._v3 || x < this._v3.x || x > this._v3.x + this._v3.w || y < this._v3.y || y > this._v3.y + this._v3.h) return false;
     Dao3D.phong(dy > 0 ? 1.12 : 0.89); return true;
@@ -229,7 +229,7 @@ class MapScr {
   // vẽ 1 mốc ải gọn bằng hình trên hòn đảo 3D (chỉ ải đang chọn kèm tên nhỏ; ải nên đánh tiếp có mũi tên vàng nảy ngay)
   _pinAi(i, sx, sy, D, cur, open, done) {
     const st = STAGES[i], on = i === this.sel, boss = !!st.boss, f = D ? DEM[i].foe[boss ? 1 : 0] : st.foe[boss ? 1 : 0];
-    const r = (boss ? 21 : on ? 19 : 16.5) * (cur && !calm() ? 1 + .07 * Math.sin(now * .006) : 1);
+    const r = (boss ? 21 : on ? 19 : 16.5) * (1 - .42 * (this._xa || 0)) * (cur && !calm() ? 1 + .07 * Math.sin(now * .006) : 1);
     if (cur && !calm()) {
       const p = (now * .0014) % 1;
       G.save(); G.globalAlpha = (1 - p) * .85; G.beginPath(); G.arc(sx, sy, r + 4 + p * 14, 0, 7); G.strokeStyle = GOLD; G.lineWidth = 3; G.stroke(); G.restore();
@@ -253,7 +253,7 @@ class MapScr {
     G.beginPath(); G.arc(sx, sy, r, 0, 7); G.lineWidth = on ? 3 : 2.5; G.strokeStyle = boss ? GOLD : done ? '#57a84c' : INK; G.stroke();
     if (boss) ico(G, 'i_trum', sx - 9, sy - r - 11, 18);
     if (done) { rr(sx + r * .42 - 7, sy - r * .72 - 7, 15, 15, 4, RED, INK, 1.8); G.strokeStyle = '#fff'; G.lineWidth = 2.5; G.beginPath(); G.moveTo(sx + r * .42 - 3.5, sy - r * .72); G.lineTo(sx + r * .42 - .5, sy - r * .72 + 3); G.lineTo(sx + r * .42 + 4, sy - r * .72 - 3); G.stroke(); }
-    if (D && open) anRow(sx - 19, sy + r - 3, 12, S.dem[i]);
+    if (D && open && !(this._xa > .25)) anRow(sx - 19, sy + r - 3, 12, S.dem[i]);
     if (cur) {
       const by = sy - r - (boss ? 19 : 10) + (calm() ? 0 : Math.sin(now * .007) * 3.5);
       G.save(); G.beginPath(); G.moveTo(sx, by + 8); G.lineTo(sx - 7, by - 4); G.lineTo(sx + 7, by - 4); G.closePath(); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); G.restore();
@@ -266,10 +266,10 @@ class MapScr {
     zone('nd' + i, sx - r - 6, sy - r - 6, r * 2 + 12, r * 2 + 16, () => { this.sel = i; this.a = st.a; Dao3D.toiAi(i); }, { ten: st.ten, cau: (boss ? 'Có trùm. ' : '') + (!open ? 'Chưa mở' : done ? 'Đã qua' : 'Nên đánh tiếp') });
   }
   _pinDac(id, sx, sy, ic, ten, mo, fn) {
-    const r = 17.5;
+    const r = 17.5 * (1 - .42 * (this._xa || 0));
     G.beginPath(); G.arc(sx, sy + 2.5, r, 0, 7); G.fillStyle = 'rgba(10,18,24,.48)'; G.fill();
     G.beginPath(); G.arc(sx, sy, r, 0, 7); G.fillStyle = mo ? '#fff4d4' : '#58666e'; G.fill(); G.lineWidth = 2.6; G.strokeStyle = mo ? GOLD : INK; G.stroke();
-    ico(G, hinhBT(ic), sx - 12.5, sy - 12.5, 25);
+    ico(G, hinhBT(ic), sx - r * .714, sy - r * .714, r * 1.43);
     if (!mo) ico(G, 'khoa', sx + 5, sy - 16, 14);
     zone(id, sx - r - 6, sy - r - 6, r * 2 + 12, r * 2 + 12, fn, { ten, cau: mo ? 'Chạm để mở ' + ten : 'Qua ải ' + STAGES[DA_MO - 1].ten + ' để mở ' + ten, ic: hinhBT(ic) });
   }
@@ -339,6 +339,7 @@ class MapScr {
     const ds = AREAS.map((a, i) => ({ id: 'ar' + i, k: 'v' + i, ten: i === 2 ? 'Đỉnh Sấm' : a.ten, tat: i === 2 ? 'Đỉnh Sấm' : a.ten, on: i === this.a, khoa: !moV(i), dis: !moV(i) && i !== this.a, so: moV(i) ? dem1(i) : '', cau: moV(i) ? null : 'Hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' thì mở', fn: () => { if (pts && !moV(i)) { toast('Vùng này còn phủ mây mù — hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' để mở'); return; } this.a = i; this.sel = D ? this.demSel(i) : clamp(S.clear, i * 4, i * 4 + 3); if (pts) Dao3D.toiVung(i); } }));
     ds.push({ id: 'dem', k: D ? 'ngay' : 'dem', ten: D ? 'Ngày' : 'Đêm', tat: D ? 'Ngày' : 'Đêm', nen: D ? '#c98412' : '#37326b', khoa: !D && !mo, dis: !D && !mo, cau: !D && !mo ? 'Hạ trùm ' + STAGES[3].ten + ' thì mở' : null, fn: () => { if (pts) { this.dem = D ? 0 : 1; this.sel = this.dem ? this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a) : this.sel; this.a = STAGES[this.sel].a; Dao3D.toiAi(this.sel); if (typeof Nhac !== 'undefined' && Nhac.may) try { Nhac.buoc(); } catch (_) {} } else go(new MapScr(D ? this.sel : this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a), !D)); } });
     if (pts) {
+      this._xa = pts.xa || 0; // nhìn từ xa thì mốc nhỏ lại cho khỏi chen nhau
       const vx = this._v3.x, vy = this._v3.y, vw = this._v3.w, vh = this._v3.h;
       let px = 0, py = 0;
       zone('dao3d', vx, vy, vw, vh, null, {
@@ -465,7 +466,9 @@ const daSc = n => n <= 10 ? 'da0' : n <= 25 ? 'da1' : 'da2';
 const DA_CUM = 3; // xem trước được mấy cụm phía trên cụm đang leo
 const docDaSel = () => { try { const v = Math.floor(+localStorage.getItem('daola.dasel')); return v >= 1 ? v : 0; } catch (e) { return 0; } };
 const luuDaSel = v => { try { if (v >= 1) localStorage.setItem('daola.dasel', String(Math.floor(v))); else localStorage.removeItem('daola.dasel'); } catch (e) {} };
+const DA_MOHET = new Array(12).fill(true);
 class DaScr {
+  huy() { if (typeof Dao3D !== 'undefined') Dao3D.nhuong(this); }
   constructor(sel) {
     this.name = 'da'; this.t = 0;
     const nx = S.tang + 1, maxSel = (Math.floor((nx - 1) / 5) + DA_CUM + 1) * 5;
@@ -476,13 +479,17 @@ class DaScr {
     if (S.clear >= DA_MO && !S.tut.da) { S.tut.da = 1; commit(); }
   }
   draw(dt) {
-    this.t += dt; const nx = S.tang + 1, open = S.clear >= DA_MO, g = this.g, lo = g * 5 + 1, gx = Math.floor((nx - 1) / 5), lt = canhOf(lo).luat; drawScene(G, daSc(lo), 0, 0, W, H); khung('da', 'Cây Đa'); const K = bdKhung(), { x0, L } = K, ty = 47, th = 35;
+    this.t += dt; const nx = S.tang + 1, open = S.clear >= DA_MO, g = this.g, lo = g * 5 + 1, gx = Math.floor((nx - 1) / 5), lt = canhOf(lo).luat, K = bdKhung(), { x0, L } = K, ty = 47, th = 35, gd = (g + 1) % 3, vw = K.x - 2; // mỗi cụm một buổi: chiều, đêm, sáng
+    const d3 = Dao3D.ve(this, dt, 0, 40, vw, H - 40, { leo: g, luat: lt.ten, buoi: g % 3, sel: -1, cur: 0 }); if (d3) { G.fillStyle = gd === 2 ? '#101c40' : '#1b3d4a'; G.fillRect(0, 0, W, 40); G.fillRect(vw, 0, W - vw, H); } else drawScene(G, daSc(lo), 0, 0, W, H);
+    khung('da', 'Cây Đa');
     // đổi cụm: về cụm đang leo thì chọn cành đang leo, không thì chọn cành đầu cụm
     const doi = k => { this.g = g + k; this.sel = this.g === gx ? nx : this.g * 5 + (k < 0 ? 5 : 1); luuDaSel(this.sel); }, mui = (id, x, k, co) => { rr(x, ty, 48, th, 11, co ? '#2b5560' : '#3d4a50', INK, 2.5); G.save(); if (!co) G.globalAlpha = .4; G.beginPath(); G.moveTo(x + 24 - 4 * k, ty + 9.5); G.lineTo(x + 24 + 5 * k, ty + 17.5); G.lineTo(x + 24 - 4 * k, ty + 25.5); G.lineWidth = 4.5; G.lineCap = 'round'; G.lineJoin = 'round'; G.strokeStyle = '#fff'; G.stroke(); G.restore(); zone(id, x - 2, ty - 5, 52, 46, () => co ? doi(k) : toast(k < 0 ? 'Đây là gốc cây rồi' : 'Cây leo mãi không hết, xem trước tới đây thôi'), { ten: 'Cụm cành ' + (k < 0 ? 'dưới' : 'trên') }); };
     mui('cx0', x0, -1, g > 0); mui('cx1', L - 48, 1, g < gx + DA_CUM); rr(x0 + 53, ty, L - x0 - 106, th, 11, '#7a4a1e', INK, 2.5); bh('{da}' + lo + '–' + (lo + 4) + '  {' + bdTroi(lt) + '}' + lt.ten, (x0 + L) / 2 - 8, ty + th / 2, 15, '#fff', { al: 'center', max: L - x0 - 138, cau: 'Cành ' + lo + ' đến ' + (lo + 4) + '. Áp dụng: ' + apInfo(lt).ten + '. ' + lt.ten + ': ' + lc(lt.mo) }); veDauAp(L - 68, ty + th / 2, apInfo(lt).phe, 4);
     if (!open) bdChu('', x0, 90, '{khoa}{dat_}' + S.clear + '/' + DA_MO, 200, null, { cau: 'Mở sau ải ' + STAGES[DA_MO - 1].ten + ', giờ qua ' + S.clear + '/' + DA_MO + ' ải' });
     B_IDS.filter(k => BAU[k].canh).forEach((k, i) => bdChu('cxk', x0, H - 43 - i * 38, '{' + k + '}' + BAU[k].ten + (bauMo(S, k) ? '  {tich}' : '  {khoa}{da}' + BAU[k].canh), L - x0, () => bdBau(k), { cau: bauMo(S, k) ? 'Đã có ' + BAU[k].ten : bauDk(k) + ' thì có ' + BAU[k].ten }));
-    const [z, pt] = bdRai(NODE_DA, x0, L, 52, 93); duong(pt); pt.forEach(([x, y], k) => { const n = lo + k, st = canhOf(n), f = st.foe[st.boss ? 1 : 0]; oAi('cn' + n, x, y, z, st.boss ? 'Chủ cành ' + n : 'Cành ' + n, [f[0], f[2]], { boss: st.boss, so: String(n), open: open && n <= nx, done: n <= S.tang, on: n === this.sel, cur: n === nx && open, vat: B_IDS.find(b => BAU[b].canh === n) }, () => { this.sel = n; luuDaSel(n); }); });
+    const [z0, p2] = bdRai(NODE_DA, x0, L, 52, 93), q3 = d3 && d3.leo, z = q3 ? Math.max(54, z0 * .74) : z0; if (!q3) duong(p2);
+    // có cây 3D: mỗi ô cắm đúng đầu nhánh nhỏ của nó, bấm vào đâu cũng là nhánh ấy
+    const pt = q3 ? q3.p.map(p => [clamp(p.x, x0 + z / 2, L - z / 2), clamp(p.y + 40, 93 + z / 2, H - 52 - z / 2)]) : p2; pt.forEach(([x, y], k) => { const n = lo + k, st = canhOf(n), f = st.foe[st.boss ? 1 : 0]; oAi('cn' + n, x, y, z, st.boss ? 'Chủ cành ' + n : 'Cành ' + n, [f[0], f[2]], { boss: st.boss, so: String(n), open: open && n <= nx, done: n <= S.tang, on: n === this.sel, cur: n === nx && open, vat: B_IDS.find(b => BAU[b].canh === n) }, () => { this.sel = n; luuDaSel(n); }); });
     this.info(K);
   }
   info(K) {

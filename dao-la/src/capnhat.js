@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-6-5-phao-no-dau-ngon-da',
+    ngay: '02/01/2027',
+    ten: 'v2.6.5 — Pháo Nở Đầu Ngọn Đa',
+    ic: 'i_tet',
+    muc: [
+      'Hòn đảo rộng gấp khoảng 12 lần. Nhìn đất là nhận ra tên ải: cầu ngói bắc qua nước ở Cầu Gió, dê đứng vách đá ở Vách Dê, lò than ở Rừng Than. Đất chưa mở nằm dưới biển mây.',
+      'Cây Đa 3D: cứ 5 ải là một cành lớn, mỗi ải một nhánh nhỏ. Trời quanh cành đổi theo thời tiết của cành đó.',
+      'Trong trận, cả 31 kiểu thời tiết có cảnh 3D: mưa rơi, lá cuốn, đá lăn, mây trôi, cỏ cháy.',
+      'Tết về từng màn: đào, mai, quất, nêu, đèn lồng, đêm có pháo hoa.',
+      'Muốn bỏ trang trí thì vào Cài đặt, tắt Không khí Tết. Luật và chỉ số không đổi.',
+    ],
+  },
+  {
     ma: '2027-01-01-v2-6-gio-noi-san-dinh',
     ngay: '01/01/2027',
     ten: 'v2.6 — Gió Nổi Sân Đình',

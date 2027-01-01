@@ -1,7 +1,13 @@
 // ===== Đất nặn: nạp lưới đã nướng, vật liệu đất, vân tay =====
 const LUOI = {}; // các file luoi/*.js tự ghi vào đây
 const b64 = s => { const t = atob(s), n = t.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = t.charCodeAt(i); return a.buffer; };
-const CL = { dep: { value: 1 }, gio: { value: 0 }, anh: { value: null }, nh: { value: null } }; // số chung cho mọi vật liệu đất: dep 1 có vân tay, 0 thì phẳng
+const CL = { dep: { value: 1 }, gio: { value: 0 }, lo: { value: null }, anh: { value: null }, nh: { value: null } }; // số chung cho mọi vật liệu đất: dep 1 có vân tay, 0 thì phẳng
+/* Gió của thời tiết trong trận. CL.lo: xy là hướng (ghi *.5+.5), z sức gió lúc này, w là pha. gioL đẩy vật theo chiều gió, k là độ mềm ở chỗ đó; gioN làm sẫm và gợn từng vạt mặt nước theo chiều gió (ảnh tham khảo: The Natural Navigator, 24/11/2017). */
+CL.lo.value = new THREE.Vector4(.5, .5, 0, 0);
+const GIO_L = `
+uniform vec4 loC; vec3 gioL(vec3 p, float k) { if (loC.z < .004 || k < .0005) return p; vec2 w = loC.xy * 2. - 1.; float S = loC.z * (.74 + .2 * sin(loC.w * 2.1 - dot(p.xz, w) * .8) + .1 * sin(loC.w * 8.3 + p.x * 3.1 + p.y * 3.7 + p.z * 2.3)), x = S * k; p.xz += w * x; p.y -= min(x * x * .32, .8); return p; }`;
+const GIO_N = `
+uniform vec4 loC; vec3 gioN(vec3 c, vec2 p, float g) { if (loC.z < .03) return c; vec2 w = loC.xy * 2. - 1., q = vec2(dot(p, w), dot(p, vec2(-w.y, w.x))); float S = min(1., loC.z * 1.1), n = texture2D(anhVan, vec2(q.x * .028 - loC.w * .05, q.y * .05)).b * .7 + texture2D(anhVan, vec2(q.x * .07 - loC.w * .09, q.y * .12 + .4)).b * .3, m = smoothstep(.56, .68, n) * S * g; c *= 1. - .46 * m; float r = sin(q.x * 7. - loC.w * 4.5 + sin(q.y * 1.7) * 1.4) * .5 + .5; return mix(c, c * 1.9 + .05, m * smoothstep(.72, .96, r) * smoothstep(.2, .6, sin(q.y * 2.3 + floor(q.x * 1.1)) * .5 + .5)); }`;
 const TOI = new THREE.Color('#3a2a4a'); // màu của chỗ tối
 
 // lưới gói gọn cho bản ghép vào game (tools/goi.cjs): deflate các lớp byte đã trừ dần. Giải nén viết tay vì cần xong ngay, không chờ

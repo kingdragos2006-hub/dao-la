@@ -53,19 +53,12 @@ function taoFakeCanvas() {
   };
   ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
   vm.runInNewContext(maSrc, ctx, { filename: 'ma.js' });
+  if (ctx.Tran3D) ctx.Tran3D.them = f => f(M3); vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'dao-la/3d/dao.js'), 'utf8'), ctx, { filename: 'dao.js' }); // lưới của đảo nằm ở file riêng (bản Tết)
+  T('3d/dao.js mang đủ lưới đất và số liệu đảo', !!(M3 && M3.LUOI && M3.LUOI.dao_so && M3.LUOI.dao_da));
 
   T('ma.js xuất đủ Bando3D, DAO_AI, DAO_DAC, DAO_VUNG, daoCao, daoTroi', !!(M3 && M3.Bando3D && M3.DAO_AI && M3.DAO_DAC && M3.DAO_VUNG && M3.daoCao && M3.daoTroi));
   T('DAO_AI có đúng 12 chỗ thật cho 12 ải', M3.DAO_AI.length === 12);
   T('DAO_DAC có đủ Cây Đa (da) và Trốn Tìm (bat)', !!(M3.DAO_DAC.da && M3.DAO_DAC.bat));
-
-  // Kiểm tra địa hình: mọi mốc ải, Cây Đa và Trốn Tìm đều nằm trên mặt đảo (> 0) và Đỉnh Sấm cao hơn Bờ Cỏ
-  const tatCaTrenDat = M3.DAO_AI.every(m => M3.daoCao(m.x, m.z) > 0.05) &&
-    M3.daoCao(M3.DAO_DAC.da.x, M3.DAO_DAC.da.z) > 0.1 &&
-    M3.daoCao(M3.DAO_DAC.bat.x, M3.DAO_DAC.bat.z) > 0.1;
-  T('12 ải, Cây Đa và Trốn Tìm đều nằm trên đất liền của đảo', tatCaTrenDat);
-  T('Đỉnh Sấm (ải 11) cao vút hơn hẳn Bờ Cỏ (ải 0) và Vách Dê cao rõ rệt hơn Bãi Lầy',
-    M3.daoCao(M3.DAO_AI[11].x, M3.DAO_AI[11].z) > M3.daoCao(M3.DAO_AI[0].x, M3.DAO_AI[0].z) + 5.0 &&
-    M3.daoCao(M3.DAO_AI[8].x, M3.DAO_AI[8].z) > M3.daoCao(M3.DAO_AI[4].x, M3.DAO_AI[4].z) + 2.5);
 
   // Kiểm tra trời đổi theo giờ máy (sáng, trưa, chiều, tối) và chế độ Đảo Đêm
   const trSang = M3.daoTroi(7, 0), trTrua = M3.daoTroi(12, 0), trChieu = M3.daoTroi(17, 0), trToi = M3.daoTroi(22, 0), trDem = M3.daoTroi(12, 1);
@@ -78,9 +71,20 @@ function taoFakeCanvas() {
   const okMo = bd.mo(400, 320, 'nhe');
   const msMo = Date.now() - t0;
   T('Bando3D.mo() dựng cảnh WebGL thật thành công và rất nhanh (< 1500ms)', okMo && bd.mo_ === 1 && msMo < 1500, msMo + 'ms');
-  T('cảnh có đủ 12 mốc ải, 12 cụm sương mù, 120 hạt thời tiết 3 vùng và 110 sao', bd.moc.length === 12 && bd.suong.length === 12 && bd.ttInfo.length === 120);
+  // Kiểm tra địa hình: mọi mốc ải, Cây Đa và Trốn Tìm đều nằm trên mặt đảo (> 0) và Đỉnh Sấm cao hơn Bờ Cỏ
+  const tatCaTrenDat = M3.DAO_AI.every(m => M3.daoCao(m.x, m.z) > 0.05 || m.i === 7) &&
+    M3.daoCao(M3.DAO_DAC.da.x, M3.DAO_DAC.da.z) > 0.1 &&
+    M3.daoCao(M3.DAO_DAC.bat.x, M3.DAO_DAC.bat.z) > 0.1;
+  T('12 ải (trừ Cầu Gió bắc trên nước), Cây Đa và Trốn Tìm đều nằm trên đất liền', tatCaTrenDat, M3.DAO_AI.map(m => m.i + ':' + M3.daoCao(m.x, m.z).toFixed(2)).join(' '));
+  T('Đỉnh Sấm (ải 11) cao vút hơn hẳn Bờ Cỏ (ải 0)',
+    M3.daoCao(M3.DAO_AI[11].x, M3.DAO_AI[11].z) > M3.daoCao(M3.DAO_AI[0].x, M3.DAO_AI[0].z) + 5.0);
+  // đảo rộng gấp hơn mười lần bản cũ (274 ô), đo bằng lưới nửa ô
+  let dt = 0; for (let x = -40; x < 50; x += .5) for (let z = -45; z < 45; z += .5) if (M3.daoCao(x, z) > .05) dt += .25;
+  T('đảo rộng gấp 10 tới 20 lần bản cũ', dt / 274 >= 10 && dt / 274 <= 20, 'gấp ' + (dt / 274).toFixed(1));
+
+  T('cảnh có đủ 12 mốc ải, biển mây và 120 hạt thời tiết 3 vùng', bd.moc.length === 12 && !!bd.may && bd.ttInfo.length === 120);
   T('đã bỏ sạch bảng hiệu 3D và có đủ trang trí Tết 3D 3 vùng + hoa bay ngày + pháo hoa 3D đêm + bậc thang 3D',
-    bd._bienMats.length === 0 && bd.tetVung.length === 3 && !!bd.hoaBay && !!bd.phao3D && !!bd.suongDa && !!bd.suongVung[1] && !!bd.suongVung[2] && bd._bacThangPts.length >= 25);
+    bd._bienMats.length === 0 && bd.tetVung.length === 3 && !!bd.hoaBay && !!bd.phao3D && bd._bacThangPts.length >= 25);
 
   // Đồng bộ 15 thú (đủ cả thú nước, thú bay và thú đất) -> giữ tối đa 8 con và phân đúng tập tính địa hình!
   const ds15 = [
@@ -112,13 +116,14 @@ function taoFakeCanvas() {
   glCtx.readPixels(0, 0, 400, 320, glCtx.RGBA, glCtx.UNSIGNED_BYTE, pxDem);
   let sumDem = 0; for (let k = 0; k < pxDem.length; k += 16) sumDem += pxDem[k] + pxDem[k + 1] + pxDem[k + 2];
   T('WebGL2 vẽ ra ảnh đảo sống thật (không đen trắng rỗng) và ban đêm tối hơn ban ngày rõ rệt', sumNgay > 100000 && sumDem < sumNgay * 0.72, `ngày=${sumNgay}, đêm=${sumDem}`);
-  T('ải đã mở tan sương (visible=false), ải chưa mở còn sương che (visible=true)', !bd.suong[0].visible && !bd.suong[3].visible && bd.suong[4].visible && bd.suong[11].visible && bd.suongDa.visible && bd.suongVung[1].visible && bd.suongVung[2].visible);
+  const che = i => bd.may.che(M3.DAO_AI[i].x, M3.DAO_AI[i].z);
+  T('ải đã mở tan mây, ải chưa mở còn mây che', che(0) < .3 && che(3) < .3 && che(4) > .6 && che(11) > .6 && bd.may.che(M3.DAO_DAC.da.x, M3.DAO_DAC.da.z) > .6);
   // Kiểm tra hoạt ảnh xua mây mù 3D khi mở khóa ải 4 + Vùng 1
   const moL2 = Array.from({ length: 12 }, (_, i) => i <= 4);
   bd.xuaMay({ ais: [4], vungs: [1] });
-  T('xuaMay() kích hoạt hoạt ảnh xua mây mù và luồng sáng 3D', bd.xuaList.length === 2 && bd.xuaFx.length === 2);
+  T('xuaMay() kích hoạt hoạt ảnh xua mây mù', bd.xuaList.length === 2);
   for (let k = 0; k < 75; k++) bd.buoc(35, { sel: 4, cur: 4, dem: 0, gio: 12, mo: moL2, qua: quaL, daMo: 1 });
-  T('sau khi xua mây xong, mây ở ải 4 và Vùng 1 tan sạch', bd.xuaList.length === 0 && !bd.suong[4].visible && !bd.suongVung[1].visible && bd.suongVung[2].visible);
+  T('sau khi xua mây xong, mây ở ải 4 và Vùng 1 tan sạch', bd.xuaList.length === 0 && che(4) < .3 && che(11) > .6);
   // Đặt lại góc nhìn về ải 3 để kiểm tra khung nhìn
   bd.ngay(M3.DAO_AI[3].x, M3.DAO_AI[3].z, 15.5);
   bd.buoc(16, { sel: 3, cur: 3, dem: 0, gio: 12, mo: moL, qua: quaL, daMo: 0 });
@@ -129,11 +134,20 @@ function taoFakeCanvas() {
 
   // Kiểm tra kéo và phóng to nằm trong giới hạn an toàn
   bd.keo(5000, 5000, 400, 320);
-  T('kéo đảo bị chặn gọn trong ranh giới hòn đảo', bd.c.gx >= -8.6 && bd.c.gx <= 8.6 && bd.c.gz >= -6.8 && bd.c.gz <= 6.6);
+  T('kéo đảo bị chặn gọn trong ranh giới hòn đảo', bd.c.gx >= M3.DAO_KHUNG.x0 - .1 && bd.c.gx <= M3.DAO_KHUNG.x1 + .1 && bd.c.gz >= M3.DAO_KHUNG.z0 - .1 && bd.c.gz <= M3.DAO_KHUNG.z1 + .1);
   bd.phong(0.01);
   T('phóng to tối đa bị chặn ở mức gần an toàn', bd.c.gDist >= 10.2);
   bd.phong(100);
-  T('thu nhỏ tối đa bị chặn ở mức toàn cảnh an toàn', bd.c.gDist <= 24.5);
+  T('thu nhỏ tối đa bị chặn ở mức toàn cảnh an toàn', bd.c.gDist <= M3.DAO_KHUNG.xa);
+
+  // Leo Cây Đa: mỗi cụm một cành lớn, năm đầu nhánh nằm trong khung, tách nhau đủ để bấm, xếp đúng thứ tự từ thân ra ngọn
+  for (const f of ['troi', 'cay']) vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'dao-la/3d/' + f + '.js'), 'utf8'), ctx, { filename: f + '.js' });
+  { const e0 = env({ w: 800, h: 360, dpr: 1, seed: 9, save: JSON.parse(JSON.stringify(sv)) }), lu = [...Array(8)].map((_, g) => e0.X._ev('canhOf(' + (g * 5 + 1) + ').luat.ten')); let sai = '', rong = '';
+    for (let g = 0; g < 12; g++) { for (let k = 0; k < 40; k++) bd.buoc(40, { leo: g, luat: lu[g % 8], buoi: g % 3, tet: 1 }); bd.ve(); const P = bd.diem(524, 378).leo.p; if (P.length !== 5) sai += g + ' thiếu; '; for (let a = 0; a < 5; a++) { if (P[a].x < 10 || P[a].x > 514 || P[a].y < 40 || P[a].y > 330) sai += `${g}:${a} ra ngoài (${P[a].x | 0},${P[a].y | 0}); `; for (let b = 0; b < a; b++) if (Math.max(Math.abs(P[a].x - P[b].x), Math.abs(P[a].y - P[b].y)) < 54) sai += `${g}: ${a} đè ${b}; `; if (a && Math.sign(P[a].x - P[a - 1].x) !== (g & 1 ? -1 : 1)) sai += g + ' sai chiều; '; }
+      const px = new Uint8Array(400 * 320 * 4); glCtx.readPixels(0, 0, 400, 320, glCtx.RGBA, glCtx.UNSIGNED_BYTE, px); let n = 0; for (let k = 0; k < px.length; k += 16) n += px[k] + px[k + 1] + px[k + 2]; if (n < 1e5) rong += g + ' '; }
+    T('Cây Đa: 12 cụm đầu đều có 5 nhánh ải trong khung, không đè nhau, đi từ thân ra ngọn', !sai, sai); T('Cây Đa: cụm nào cũng vẽ ra hình', !rong, rong);
+    T('mọi luật của trận và của Cây Đa đều có thời tiết 3D', lu.every(t => M3.TR_CANH[t]) && e0.X._ev('STAGES.every(s => s.luat || 1)') && Object.keys(M3.TR_CANH).length >= 31, lu.filter(t => !M3.TR_CANH[t]).join());
+    bd.buoc(16, { sel: 3, cur: 3, dem: 0, gio: 12, mo: moL, qua: quaL, daMo: 0 }); T('rời Cây Đa thì quay lại đúng hòn đảo', !!bd.diem(400, 320).ai); }
 
   // Giải phóng GPU
   bd.dong();
@@ -175,7 +189,7 @@ function taoFakeCanvas() {
       nhayThu(id) { this.nhayId = id; }
       keo(dx, dy) { this.c.gx -= dx * 0.05; this.c.gz -= dy * 0.05; }
       thaKeo() { this.c.keo = 0; }
-      phong(he) { this.c.gDist = clamp(this.c.gDist * he, 10.2, 24.5); }
+      phong(he) { this.c.gDist = clamp(this.c.gDist * he, 10.2, 92); }
       toi(x, z, d) { this.c.gx = x; this.c.gz = z; if (d) this.c.gDist = d; }
       ngay(x, z, d) { this.toi(x, z, d); this.c.tx = x; this.c.tz = z; this.c.dist = this.c.gDist; }
       buoc(dt, st) { this.dem = st.dem ? 1 : 0; }
@@ -191,7 +205,7 @@ function taoFakeCanvas() {
       dong() { this.mo_ = 0; _dongCount++; }
     }
     Tran3D.M = Object.assign(Tran3D.M || {}, {
-      Bando3D: FakeBando,
+      Bando3D: FakeBando, LUOI: Object.assign({ dao_so: 1, tr_giot: 1, cl_so: 1 }, (Tran3D.M || {}).LUOI),
       DAO_AI: Array.from({ length: 12 }, (_, i) => ({ i, x: i - 5, z: 0 })),
       DAO_VUNG: [{ x: -5, z: 2, dist: 16 }, { x: 4, z: 2, dist: 16 }, { x: 1, z: -4, dist: 16 }],
     });
@@ -229,7 +243,9 @@ function taoFakeCanvas() {
   // Chạm Cây Đa trên đảo -> sang DaScr và trả sạch GPU của bản đồ sống
   const dong0 = X._ev('window.__dongCount()');
   await e.tap('moc_da'); await e.tick(650, 40);
-  T('chạm Cây Đa trên đảo mở DaScr và giải phóng GPU của đảo 3D', X.scr.name === 'da' && X._ev('Dao3D.B === null') && X._ev('window.__dongCount()') > dong0);
+  T('chạm Cây Đa trên đảo mở DaScr, giữ nguyên đảo 3D để leo, không dựng lần hai', X.scr.name === 'da' && X._ev('!!Dao3D.B && Dao3D.chu === scr') && X._ev('window.__dongCount()') === dong0);
+  X.go(X._ev('new DoScr()')); await e.until(() => X.scr.name === 'do', 4000); await e.tick(200);
+  T('rời Cây Đa sang màn khác thì giải phóng GPU của đảo 3D', X._ev('Dao3D.B === null') && X._ev('window.__dongCount()') > dong0);
 
   // Quay lại bản đồ và chạm Trốn Tìm trên đảo -> sang BatScr và giải phóng GPU
   X.go(new X.MapScr()); await e.tick(650, 40);

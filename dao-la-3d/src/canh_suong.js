@@ -1,7 +1,7 @@
 // ===== Bãi Sương: bãi cỏ ven làng lúc sáng sớm, đêm thì trăng tròn và đom đóm. Lưới nướng sẵn: luoi/san_suong_*.js =====
 // Năm lượt vẽ: mặt đất, đồ gần, đồ lặt vặt, phần xa (ghép luôn vòm trời), sương (ghép luôn đom đóm).
 SAN_VUNG.suong = (scene, o = {}) => {
-  const dem = o.dem ? 1 : 0, U = { gioC: { value: 0 }, toiC: { value: 0 }, roiC: { value: 1 }, demC: { value: dem }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) }, khoiMau: { value: new THREE.Color(dem ? '#7198c4' : '#e3ebd2') }, coDep: CL.dep }, nhom = new THREE.Group(); nhom.name = 'canh';
+  const dem = o.dem ? 1 : 0, U = { loC: CL.lo, gioC: { value: 0 }, toiC: { value: 0 }, roiC: { value: 1 }, demC: { value: dem }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) }, khoiMau: { value: new THREE.Color(dem ? '#7198c4' : '#e3ebd2') }, coDep: CL.dep }, nhom = new THREE.Group(); nhom.name = 'canh';
   scene.background = new THREE.Color(dem ? '#24345c' : '#cfe3c8'); scene.fog = null;
   const bo = []; // lưới và vật liệu tự dựng, bỏ đi khi rời sân
 
@@ -24,9 +24,9 @@ vec3 layC(vec3 p, out vec3 np, vec3 n) { float g = skinIndex.x; np = n; vDen = 0
   const vatLieu = (q) => { const m = matDat(q), goc = m.onBeforeCompile; m.onBeforeCompile = s => {
       goc(s); Object.assign(s.uniforms, U);
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + (q.nen ? `
-attribute vec4 skinIndex; attribute vec4 skinWeight; varying float vNang, vSong; varying vec2 vDat;${SONG}` : LAY)).replace('#include <beginnormal_vertex>', q.nen ? `#include <beginnormal_vertex>
+attribute vec4 skinIndex; attribute vec4 skinWeight; varying float vNang, vSong; varying vec2 vDat;${SONG}` : LAY + GIO_L)).replace('#include <beginnormal_vertex>', q.nen ? `#include <beginnormal_vertex>
 { float h0 = nhunS(position.xz); objectNormal = normalize(objectNormal + vec3(h0 - nhunS(position.xz + vec2(.2, 0.)), 0., h0 - nhunS(position.xz + vec2(0., .2))) * 9.); }` : '#include <beginnormal_vertex>').replace('#include <begin_vertex>', `#include <begin_vertex>
-${q.nen ? 'vNang = skinWeight.y; vDat = vec2(skinIndex.x, skinIndex.y / 255. * 2. - 1.5); vSong = nhunS(position.xz); transformed.y += vSong; vSong = nhunS(position.xz * .97) - nhunS(position.xz * 1.03) * .6 - max(-vSong, 0.) * 2.;' : 'vNang = skinWeight.y; vec3 npC; transformed = layC(transformed, npC, normal);'}`);
+${q.nen ? 'vNang = skinWeight.y; vDat = vec2(skinIndex.x, skinIndex.y / 255. * 2. - 1.5); vSong = nhunS(position.xz); transformed.y += vSong; vSong = nhunS(position.xz * .97) - nhunS(position.xz * 1.03) * .6 - max(-vSong, 0.) * 2.;' : 'vNang = skinWeight.y; vec3 npC; transformed = layC(transformed, npC, normal); float gk = skinIndex.x > 2.5 && skinIndex.x < 3.5 ? pow(max(position.y - .6, 0.), 1.7) * .1 : skinIndex.x > 3.5 && skinIndex.x < 4.5 ? min(pow(max(position.y + .02, 0.), 2.) * 1.5, .7) : 0.; transformed = gioL(transformed, gk);'}`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying float vNang; uniform float toiC, gioC, demC; uniform vec3 khoiMau; ${q.nen ? 'varying vec2 vDat; varying float vSong;' : 'varying float vDen;'}
 const vec3 DEN1 = vec3(.92, 1.25, -5.2), DEN2 = vec3(3.68, 1.25, -5.2);`)
@@ -59,7 +59,7 @@ void main() { vec3 p = position, n = normalize(normal); float g = skinIndex.x; v
     vec3 as = demC > .5 ? mix(vec3(.05, .08, .14), vec3(.1, .16, .27), n.y * .5 + .5) + vec3(.16, .24, .4) * l : mix(vec3(.42, .5, .46), vec3(.6, .74, .74), n.y * .5 + .5) * .85 + vec3(.86, .76, .54) * l * .74;
     vC = c * as; if (g > 5.5) vC = demC > .5 ? c * vec3(.13, .18, .3) : mix(vC, c, .6); float r = length(p.xz); vX.y = smoothstep(13., 90., r); }
   gl_Position = projectionMatrix * modelViewMatrix * vec4(p, 1.); gl_Position.z = min(gl_Position.z, gl_Position.w * .99999); }`, fragmentShader: `
-varying vec3 vC, vP; varying vec4 vX; ${TROI}
+varying vec3 vC, vP; varying vec4 vX; ${TROI}${GIO_N}
 float saoS(vec3 d) { vec2 q = vec2(atan(d.x, -d.z) * 26., d.y * 30.), i = floor(q), f = fract(q) - .5; float h = fract(sin(dot(i, vec2(12.99, 78.23))) * 43758.5), k = fract(h * 57.3); vec2 o = vec2(k - .5, fract(h * 91.7) - .5) * .6; return step(.72, h) * smoothstep(.09 + .07 * k, .02, length(f - o)) * (.7 + .3 * sin(gioC * (1. + k * 2.) + h * 40.)); }
 void main() { vec3 c = vC; float dem = demC;
   if (vX.w > 1.5) { vec3 d = normalize(vP); c = troiS(d); if (dem > .5) { c += vec3(.8, .86, 1.) * saoS(d) * smoothstep(.04, .2, d.y); c = trangS(d, TRANG, .07, c); } else c = mix(c, vec3(1., .95, .76), .5 * exp(-pow(distance(d, TRANG) * 1.7, 2.) * 2.)); }
@@ -67,7 +67,7 @@ void main() { vec3 c = vC; float dem = demC;
     vec3 v = normalize(vP - cameraPosition); vec2 s = vec2(0.); float ca = .5; if (coDep > .5) { vec3 a = texture2D(anhVan, vP.xz * .13 + vec2(gioC * .006, gioC * .004)).rgb, b = texture2D(anhVan, vP.zx * .19 + vec2(-gioC * .005, gioC * .007)).rgb; s = a.xy + b.yx - 1.; ca = a.b; }
     vec3 n = normalize(vec3(s.x * .045, 1., s.y * .045)), r = reflect(v, n); r.y = abs(r.y); float f = .22 + .78 * pow(1. - max(dot(-v, n), 0.), 3.); vec3 t = troiS(r); c *= mix(.86, 1.12, ca); 
     if (dem > .5) { c = mix(c, t * 1.5, f * .8); c = trangS(normalize(r + vec3(0., s.x * .05, 0.)), TRANG2, .07, c); } else c = mix(c, t, f * .62);
-    float w = sin(vP.z * 2.6 + sin(vP.x * 1.4 + gioC * .3) * 1.3 + gioC * .35) * .5 + .5; c = mix(c, dem > .5 ? vec3(.24, .36, .58) : vec3(.93, .97, .82), smoothstep(.9, 1., w) * (dem > .5 ? .35 : .5)); }
+    float w = sin(vP.z * 2.6 + sin(vP.x * 1.4 + gioC * .3) * 1.3 + gioC * .35) * .5 + .5; c = mix(c, dem > .5 ? vec3(.24, .36, .58) : vec3(.93, .97, .82), smoothstep(.9, 1., w) * (dem > .5 ? .35 : .5)); if (coDep > .5) c = gioN(c, vP.xz, 1.); }
   else { if (coDep > .5) { vec3 t = texture2D(anhVan, vX.x > .5 ? vP.xz * .13 : vP.xy * .06 + vP.z * .017).rgb; c *= mix(1., .84 + .32 * t.b + (t.r - t.g) * .26, vX.w > .5 ? .45 : 1. - vX.y * .5); }
     if (vX.w < .5) { float chan = exp(-max(vP.y, 0.) * mix(.55, .13, vX.y)); c = mix(c, khoiMau * mix(.78, .42, dem), clamp(vX.y * .42 + chan * .42, 0., .85)); } }
   c *= mix(vec3(1.), vec3(.2, .24, .38), toiC); gl_FragColor = vec4(c, 1.);

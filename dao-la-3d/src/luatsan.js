@@ -29,7 +29,7 @@ const lsVienLua = (S, L, V, dt, n, to) => V.tha('lua', n, dt, () => { const p = 
 const CANH_LUAT = {
   // ---- ban ngày ----
   'Nắng hanh': { rai(S, L, dt, V) { V.tha('a', 9, dt, () => lsTan(L, ls.san(), '#ffb52a', { mau2: '#fff3c4' })); V.tha('b', 1.1, dt, () => lsSuong(L, ls.san(), [0, .5, 0], '#ffdf9a', '#fff6dc', { op: .16 })); } },
-  'Gió lùa cổng': { vat: S => [['dc_congnui', 5.4, -4.6, .9, -40]], rai(S, L, dt, V) { lsGio(S, L, V, dt, { n: 11, v: 7.5 }); } },
+  'Gió lùa cổng': { vat: S => [['dc_tamquan', 5.4, -4.6, .5, -40]], rai(S, L, dt, V) { lsGio(S, L, V, dt, { n: 11, v: 7.5 }); } },
   'Bùn níu chân': { rai(S, L, dt, V) { lsBun(S, L, V, dt, '#6b4526', '#a67a48'); }, kich: (S, c) => lsNiu(S, c) },
   'Hương sen': { rai(S, L, dt, V) { V.tha('a', 10, dt, () => lsTan(L, ls.san(), '#ff8fb8', { mau2: '#ffe6f0', to: 1.2 })); V.tha('b', 1.3, dt, () => lsSuong(L, ls.mep(), [0, .25, 0], '#ffd0e0', '#fff2f7', { op: .18 })); }, kich: (S, c) => S.hieu.tan(HI_V(c.noi('chan')), '#ff8fb8', 12, { r: .6, len: 1.8 }) },
   'Trống hội': { vat: S => [['dc_trongdong', -6, -1.2, 1.1, 0], ['dc_trongle', 6, -1.6, 1.15, 0]], rai(S, L, dt, V) { lsGiay(L, V, dt, 5); } },
@@ -41,7 +41,7 @@ const CANH_LUAT = {
   // ---- ban đêm ----
   'Hụt hơi': { rai(S, L, dt, V) { V.tha('a', 4.5, dt, () => lsSuong(L, ls.san(), [0, .06, 0], '#7d86a0', '#dfe3f0', { op: .4, to: 1.15, l: 3.6 })); lsChan(S, (c, p, r) => V.tha('h' + c.u.i + c.side, 4, dt, () => L.h('quang', [p.x + ls.r(-r, r), ls.r(.9, 1.6), p.z + ls.r(-r, r)], [0, -.75, 0], { w: .1, l: 1.6, vao: .2, mau: '#ff7a5c', mau2: '#ffd0b0', op: .9, gioK: 0 }))); } },
   'Đất khát': { rai(S, L, dt, V) { V.tha('a', 2.6, dt, () => { const p = ls.san(); lsVet(L, 'luoi', p, ls.r(.9, 1.7), '#4a2c16', '#8e5a2c', { l: 6.5, op: .95 }); }); V.tha('b', 5, dt, () => lsSuong(L, ls.san(), [.3, .2, 0], '#c79a5e', '#f0d8a8', { op: .2, to: .7, l: 1.8 })); } },
-  'Cổng khoá': { vat: S => [['dc_congnui', 5.4, -4.6, .9, -40]], rai(S, L, dt, V) { V.tha('a', 9, dt, () => { const [x, z] = ls.tam(), c = S.cons.find(u => u.side && u.song && u.u.fx.gong) || S.cons.find(u => u.side && u.song); if (!c) return; const p = c.g.position, a = ls.r(0, 6.28), r = c.diem.beo * c.to + .35; L.h('tinh', [p.x + Math.cos(a) * r, .1, p.z + Math.sin(a) * r], [0, 1.1, 0], { w: .07, h: .13, r: 0, l: 1.4, vao: .2, mau: '#e8b64a', mau2: '#fff3c4', op: .95, cong: .4, gioK: 0 }); void x; void z; }); }, kich(S, c) { const p = HI_V(c.noi('tam')); S.hieu.khien(p, '#e8b64a', { beo: c.diem.beo * c.to * 1.15, cao: c.diem.cao * c.to }); S.hieu.tia(p, '#ffd94a', 12, { v: 4 }); S.am('hit'); } },
+  'Cổng khoá': { vat: S => [['dc_tamquan', 5.4, -4.6, .5, -40]], rai(S, L, dt, V) { V.tha('a', 9, dt, () => { const [x, z] = ls.tam(), c = S.cons.find(u => u.side && u.song && u.u.fx.gong) || S.cons.find(u => u.side && u.song); if (!c) return; const p = c.g.position, a = ls.r(0, 6.28), r = c.diem.beo * c.to + .35; L.h('tinh', [p.x + Math.cos(a) * r, .1, p.z + Math.sin(a) * r], [0, 1.1, 0], { w: .07, h: .13, r: 0, l: 1.4, vao: .2, mau: '#e8b64a', mau2: '#fff3c4', op: .95, cong: .4, gioK: 0 }); void x; void z; }); }, kich(S, c) { const p = HI_V(c.noi('tam')); S.hieu.khien(p, '#e8b64a', { beo: c.diem.beo * c.to * 1.15, cao: c.diem.cao * c.to }); S.hieu.tia(p, '#ffd94a', 12, { v: 4 }); S.am('hit'); } },
   'Lún chân': { rai(S, L, dt, V) { lsBun(S, L, V, dt, '#4b3222', '#8a6844'); V.tha('s', 1.2, dt, () => lsSuong(L, ls.san(), [.1, .05, 0], '#7a7468', '#c4bca8', { op: .2 })); }, kich: (S, c) => lsNiu(S, c) },
   'Trăng tròn': { vat: S => lsTrang(S, 1), rai(S, L, dt, V) { lsAnhTrang(S, L, V, dt, '#9a86ff', '#efeaff'); } },
   'Trăng khuyết': { vat: S => lsTrang(S, 0), rai(S, L, dt, V) { lsAnhTrang(S, L, V, dt, '#ff5a4a', '#ffd6b8'); V.tha('k', 1.6, dt, () => { const p = ls.san(); L.h('liem', [p[0], ls.r(.5, 1.5), p[2]], [.5, .1, 0], { w: ls.r(.3, .5), l: .8, mau: '#ff6b57', mau2: '#fff0e0', op: .5, gioK: 0 }); }); } },
@@ -86,7 +86,7 @@ function anhTrang(tron) {
 }
 const lsTrang = (S, tron) => [['trang', tron]];
 // dây đèn lồng giăng phía sau sân
-const lsDen = S => { const g = S.gocCD() * RAD, n = 7; return [...Array(n)].map((_, i) => { const k = (i - 3) * 1.45, lui = 4.3; return ['dc_denlong', -Math.sin(g) * lui + Math.cos(g) * k, -Math.cos(g) * lui - Math.sin(g) * k, .55, i * 40, 1.05 + .5 * Math.abs(i - 3) / 3 + (i % 2 ? .1 : 0), 1]; }); };
+const lsDen = S => { const g = gocCD() * RAD, n = 7; return [...Array(n)].map((_, i) => { const k = (i - 3) * 1.45, lui = 4.3; return ['dc_denlong', -Math.sin(g) * lui + Math.cos(g) * k, -Math.cos(g) * lui - Math.sin(g) * k, .55, i * 40, 1.05 + .5 * Math.abs(i - 3) / 3 + (i % 2 ? .1 : 0), 1]; }); };
 
 class LuatSan {
   constructor(S, L) { this.S = S; this.nuoc = new LuatNuoc(S, L); this.L = L; this.ten = ''; this.C = null; this.V = new Voi(); this.vat = []; this.trang = null; this.t = 0; }
