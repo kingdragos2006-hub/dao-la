@@ -159,7 +159,7 @@ const DS = [
   ['dc_banhkhuc',  'loa2',   { giu: ['banhT', 'banhP', 'banhS'], tam: 2000 }],
   ['dc_quatmo',    'mocau1', { giu: ['quatT'], tam: 1800 }],
   ['dc_aotoi',     'mocau2', { giu: ['non', 'ao1', 'ao2', 'ao3'], tam: 2400 }],
-  ['dc_thot',      'coi1',   { giu: ['thot'], tam: 1800 }],
+  ['dc_thot',      'coi',    { giu: ['thot', 'can'], tam: 1800 }],
   ['dc_chay',      'coi2',   { giu: ['chayT'], tam: 1600 }],
   ['dc_banhchung', 'chung',  { giu: ['than', 'no'], tam: 2000 }],
   ['dc_khoanh',    'chung2', { giu: ['than'], tam: 1800 }],
@@ -175,5 +175,6 @@ const DS = [
 ];
 
 await MS.ready;
-for (const [ra, ng, o] of DS) await tach(ra, ng, o);
+const CHON = process.argv.slice(2);
+for (const [ra, ng, o] of DS) if (!CHON.length || CHON.includes(ra)) await tach(ra, ng, o);
 console.log('Xong tách', DS.length, 'đạo cụ đất nặn.');

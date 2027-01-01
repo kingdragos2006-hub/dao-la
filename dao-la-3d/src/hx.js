@@ -215,5 +215,5 @@ fragmentShader: `uniform vec3 c1; uniform vec3 c2; uniform float a; uniform floa
   }
   const hex = c => Array.isArray(c) ? '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('') : c;
   const tuc = (oi, a) => { if (TUC.length < 260) TUC.push([oi, a]); };
-  return { dat: 1, tuc, hex, lapLanh, lapLanhTheo, mo, buoc, ham, xoa, mot, no, vet, vong, chem, phap, loc, cot, set, may, den, chop: chop_, phat, them, bo, CL, get so() { return SANG ? SANG.L.length + DAC.L.length + MEMK.L.length : 0; }, V, R };
+  return { dat: 1, tuc, hex, lapLanh, lapLanhTheo, mo, buoc, ham, xoa, mot, no, vet, vong, chem, phap, loc, cot, set, may, den, chop: chop_, phat, them, bo, CL, get diem() { return SANG ? [SANG, DAC, MEMK].flatMap(x => x.L) : []; }, get so() { return SANG ? SANG.L.length + DAC.L.length + MEMK.L.length : 0; }, V, R };
 })();

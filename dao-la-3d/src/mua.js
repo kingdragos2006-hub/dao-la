@@ -21,7 +21,7 @@ const VUN_CHIEU = {
 };
 const R26 = (a, b) => a + Math.random() * (b - a), ngau = l => l[Math.random() * l.length | 0];
 const vatCo = {}; // cỡ thật của từng đạo cụ để quy về cùng thước
-function vat26(id) { const k = LUOI[id] ? id : LUOI['dc_' + id] ? 'dc_' + id : LUOI['do_' + id] ? 'do_' + id : null; if (!k) return null; const m = vatDat(k), g = m.geometry; if (!vatCo[k]) { if (!g.boundingBox) g.computeBoundingBox(); const s = g.boundingBox.getSize(v3()), c = g.boundingBox.getCenter(v3()); vatCo[k] = { s: Math.max(s.x, s.y, s.z) || 1, c, y: g.boundingBox.min.y }; } m.co26 = vatCo[k]; return m; }
+function vat26(id) { const k = LUOI[id] ? id : LUOI['dc_' + id] ? 'dc_' + id : LUOI['do_' + id] ? 'do_' + id : null; if (!k) return null; const m = vatDat(k), g = m.geometry; if (!vatCo[k]) { if (!g.boundingBox) g.computeBoundingBox(); const s = g.boundingBox.getSize(v3()), c = g.boundingBox.getCenter(v3()); vatCo[k] = { s: Math.max(s.x, s.y, s.z) || 1, c, y: g.boundingBox.min.y }; } m.co26 = vatCo[k]; m.name = k; return m; }
 // tư thế theo dáng: tên -> khớp. x âm là đưa tay (chân trước) ra trước
 function tuThe(a, ten, k = 1) {
   const d = MEM.gan(a).dang, chim = d === 'bay' || d === 'chim', bon = d === 'bon' || d === 'ech', T = (x, y, z) => ({ tayT: { r: [x * k, y * k, z * k] }, tayP: { r: [x * k, -y * k, -z * k] } }), C = (x, x2 = x) => ({ chanT: { r: [x * k, 0, 0] }, chanP: { r: [x2 * k, 0, 0] } }), th = (x, y = 0, z = 0) => ({ than: { r: [x * k, y * k, z * k] } }), dau = (x, y = 0, z = 0) => ({ dau: { r: [x * k, y * k, z * k] } });

@@ -126,9 +126,9 @@ if (lam('coi1')) await xay('coi1', { to: 1, giam: 1.3, R: .72, y0: .96, y1: 1.46
 // ===== cối gỗ giã gạo: coi2 =====
 async function gia() {
   const m = new Mo('coi2', { o: .036, k: .03, non: .006, bong: .3, sai: .0052, mau: { go: '#a9713c', goDam: '#6c4320', goSang: '#d9a868', gao: '#fdf8e6', gaoDam: '#c9ba8c', chay: '#caa06a', chayDam: '#87602f', muc: '#2a1820', tron: '#fff3d0', trang: '#ffffff', mom: '#4d1e16', luoi: '#d9606a' } });
-  const CO = .36, CX = .74, CY = .97, CZ = .1; // cổ bệ; nắm tay
+  const CO = .36, CX = .93, CY = .97, CZ = .02; // cổ bệ; nắm tay (đứng ngoài vành cối để chày thẳng đứng không đâm vào thân)
   m.khop('goc', null, [0, 0, 0]).khop('than', 'goc', [0, .3, 0]).khop('dau', 'than', [0, CO + .06, 0]).khop('mat', 'dau', [0, 1.06, .7]).khop('nham', 'dau', [0, 1.06, .7]).khop('gao', 'dau', [0, 1.3, 0]);
-  for (const [s, t] of [[1, 'T'], [-1, 'P']]) m.khop('tay' + t, 'dau', [s * .6, .97, .02]).khop('chay' + t, 'tay' + t, [s * CX, CY, CZ]).khop('chan' + t, 'goc', [s * .24, .2, .06]);
+  for (const [s, t] of [[1, 'T'], [-1, 'P']]) m.khop('tay' + t, 'dau', [s * .6, .97, .02]).khop('canh' + t, 'dau', [s * .6, .97, .02]).khop('cang' + t, 'dau', [s * .765, .97, .02]).khop('khuyu' + t, 'dau', [s * .765, .97, .02]).khop('chay' + t, 'tay' + t, [s * CX, CY, CZ]).khop('chan' + t, 'goc', [s * .24, .2, .06]);
 
   // lòng cối: thành dày, phình bụng, thắt cổ
   const VO = [[0, CO - .06], [.3, CO - .06], [.35, CO], [.52, .52], [.625, .7], [.68, .9], [.7, 1.12], [.71, 1.3], [0, 1.3]], to = tien([0, 0, 0], VO, .022), rong = y => { for (let i = 2; i < 7; i++) if (y <= VO[i + 1][1]) { const [a, b] = VO[i], [c, d] = VO[i + 1]; return a + (c - a) * (y - b) / (d - b); } return .71; };
@@ -154,18 +154,23 @@ async function gia() {
   const HAT = []; for (let i = 0; i < 15; i++) { const g = i * 137.5, r = .1 + .37 * sqrt((i + .5) / 15), [x, , z] = quanh(g, r, 0); let y = 1.75; for (let j = 0; j < 60; j++) { const d = gop.d(x, y, z); if (d < .003) break; y -= d * .8; } const t = i * 71; HAT.push(que([x - cos(t) * .035, y, z - sin(t) * .035], [x + cos(t) * .035, y, z + sin(t) * .035], .021)); }
   m.mieng('gao', 'gaoDam', HAT, { k: 0, o: .021, non: 0, sang: .16, sai: .005, vet: 0 });
 
-  // hai nắm tay gỗ, hai chày
+  // hai tay, hai chày. Chày thật (ảnh người Seediq, Dogon, Tây Nguyên): cây gỗ dài thẳng, giữa thon khắc vòng để nắm, hai đầu to; nắm GIỮA thân, nhấc thẳng lên rồi dộng ĐẦU DƯỚI xuống.
+  // canh (vai tới khuỷu), cang (khuỷu tới nắm tay): NGHI.coi đặt theo nắm tay, khuỷu chìa ra ngoài cho khỏi xuyên vành cối. Chày dài 1.56, đầu dưới cách nắm tay .78
   for (const [s, t] of [[1, 'T'], [-1, 'P']]) {
-    const X = v => s * v; m.mieng('tay' + t, 'go', [que([X(.58), .96, .02], [X(CX), CY, CZ], .1, .11), cau([X(CX + .02), CY, CZ + .01], [.15, .14, .15]), ...[-.045, .045].map(d => khoet(que([X(CX - .06), CY + d, CZ + .17], [X(CX + .2), CY + d, CZ + .12], .016)))], { o: .032, k: .05 });
-    m.mieng('chay' + t, 'chay', [que([X(CX - .035), CY - .24, CZ + .03], [X(CX + .11), 1.52, CZ - .04], .066, .07)], { o: .03, non: .005 });
-    m.mieng('chay' + t, 'chayDam', [que([X(CX + .115), 1.53, CZ - .042], [X(CX + .165), 1.76, CZ - .066], .118, .124), vong([X(CX + .098), 1.45, CZ - .032], .075, .022, { xoay: [-8, 0, s * -13] })], { o: .034, k: .02, non: .007 });
+    const X = v => s * v, Q = (y0, y1, r0, r1) => que([X(CX), CY + y0, CZ], [X(CX), CY + y1, CZ], r0, r1);
+    const ong1 = (x0, x1, r) => { const q = que([X(x0 - .2), CY, CZ], [X(x1 + .2), CY, CZ], r, r), g = (x0 + x1) / 2, l = (x1 - x0) / 2; return tuy((x, y, z) => max(q.d(x, y, z), abs(s * x - g) - l), [min(X(x0), X(x1)) - .01, CY - r - .01, CZ - r - .01], [max(X(x0), X(x1)) + .01, CY + r + .01, CZ + r + .01]); }; // ống cụt hai đầu, kéo dài không mọc gai
+    m.mieng('canh' + t, 'go', [ong1(.6, .765, .1)], { o: .03, k: 0, non: 0 }); m.mieng('cang' + t, 'go', [ong1(.765, .93, .1)], { o: .03, k: 0, non: 0 }); m.mieng('khuyu' + t, 'go', [cau([X(.765), CY, CZ], [.102, .102, .102])], { o: .03, non: .003 });
+    m.mieng('tay' + t, 'go', [cau([X(CX), CY, CZ], [.155, .135, .155]), ...[-.045, .045].map(d => khoet(que([X(CX - .14), CY + d, CZ + .12], [X(CX + .14), CY + d, CZ + .12], .016)))], { o: .032, k: .05 });
+    m.mieng('chay' + t, 'chay', [Q(-.3, .3, .07, .07), Q(-.3, -.5, .07, .112), Q(-.5, -.67, .112, .112), Q(.3, .5, .07, .104), Q(.5, .68, .104, .1)], { o: .03, k: .05, non: .005, sai: .0048 });
+    m.mieng('chay' + t, 'chayDam', [-.34, -.27, .27, .34].map(d => vong([X(CX), CY + d, CZ], .078, .019)), { o: .026, k: 0, non: .003 });
+    m.mieng('chay' + t, 'gaoDam', [que([X(CX), CY - .655, CZ], [X(CX), CY - .665, CZ], .119, .119)], { o: .03, non: .005, sai: .006 });
   }
   // bệ loe có rãnh, hai bàn chân lùn thò ra
   m.mieng('goc', 'go', [tien([0, 0, 0], [[0, .07], [.52, .07], [.54, .12], [.43, .27], [.33, CO + .03], [0, CO + .05]], .025)], { o: .036, non: .006 });
   m.mieng('goc', 'goDam', [vong([0, .165, 0], .525, .034)], { o: .032, non: .003, sai: .006 });
   for (const [s, t] of [[1, 'T'], [-1, 'P']]) m.mieng('chan' + t, 'goDam', [cau([s * .27, .07, .34], [.17, .11, .26]), que([s * .25, .1, .1], [s * .25, .16, .06], .1), khoet(hop([s * .27, -.1, .3], [.4, .1, .5], .01))], { o: .034, k: .05 });
 
-  khe(m, (a, b) => b === 'nham' || (/^(tay|chay|gao)/.test(b) && a !== b && !(a.slice(0, 3) === 'tay' && b.slice(0, 4) === 'chay')) || (/^chan/.test(a) && b !== a));
-  m.diem = { cao: 1.88, tam: [0, .85, 0], mieng: [0, .74, .68], tay: [-.9, 1.66, .04], beo: .62, dinh: [0, 1.6, 0] }; return xuat(m);
+  khe(m, (a, b) => b === 'nham' || (/^(tay|chay|canh|cang|khuyu|gao)/.test(b) && a !== b && !(a.slice(0, 3) === 'tay' && b.slice(0, 4) === 'chay')) || (/^chan/.test(a) && b !== a));
+  m.diem = { cao: 1.88, tam: [0, .85, 0], mieng: [0, .74, .68], tay: [-.93, .97, .3], beo: .62, dinh: [0, 1.6, 0] }; return xuat(m);
 }
 if (lam('coi2')) await gia();
