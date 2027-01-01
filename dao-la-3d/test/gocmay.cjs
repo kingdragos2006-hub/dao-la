@@ -11,7 +11,8 @@ const R = process.env.GOC || require('path').resolve(__dirname, '../..'), [, , p
    S.cons.forEach((c,i)=>q('con '+(c.u?c.u.id:'')+'#'+i+'_',c.lat));let i=0;for(const m of S.vatTam||[])if(m.visible!==false&&!m.isLight)q('vat '+(m.name||m.userData&&m.userData.ten||m.type)+i++,m);
    const H=S.hieu;for(const k in H.kho){const im=H.kho[k];for(let j=0;j<im.n&&j<60;j++)r.push(['hieu '+k+j,...[12,13,14,0,1,2,4,5,6].map(x=>f(im.instanceMatrix.array[j*16+x]))])}
    if(typeof HX!=='undefined')HX.diem.forEach((h,i)=>r.push(['hat '+(h.oi||0)+'.'+i,f(h.p.x),f(h.p.y),f(h.p.z)]));return r}`);
-  const KIEU = process.env.NEN ? Array(6).fill([0, 0, 1, 0]) : [[0, 0, 1, 0], [0, 0, 1, 0], [0, 0, 1, 0], [75, 18, 1, 0], [130, -18, 1.9, 0], [30, 0, 1.3, 1]]; let hong = 0, so = 0; const bao = [];
+  const DUNG = [0, 0, 1, 0], XOAY = [[75, 18, 1, 0], [130, -18, 1.9, 0], [30, 0, 1.3, 1]], MOT = process.env.MOT; // MOT=i: chỉ diễn riêng kiểu máy thứ i
+  const KIEU = process.env.NEN ? Array(6).fill(DUNG) : [DUNG, DUNG, DUNG, ...(MOT ? [XOAY[MOT]] : XOAY)]; let hong = 0, so = 0; const bao = [];
   for (const id of ids) for (const evo of (t.lay(`!!SPECIES['${id}'].mot`) ? [0] : [0, 1, 2])) {
     t.lay(`S.own['${id}'].evo=${evo};S.team=['${id}',${id === 'mang' ? "'cualo'" : "'mang'"},${id === 'nieu' ? "'heo'" : "'nieu'"}];vaoTran(1)`); await t.doi('scr instanceof Fight&&!trans', 30000); await t.doi('scr.mine||scr.het3', 40000); await t.nhip(500);
     for (const k of J(`scr.b.units.find(u=>u.side===0&&u.id==='${id}').kn`)) {
@@ -32,8 +33,10 @@ const R = process.env.GOC || require('path').resolve(__dirname, '../..'), [, , p
     }
     t.lay('scr.quit&&scr.quit()'); await t.nhip(700);
   }
-  // đối chứng: cảnh bị báo thì diễn lại y hệt mà máy đứng yên cả sáu lần. Món nào đứng yên cũng lệch (hạt bùn rơi theo nhịp khung) thì không phải do máy; còn một món chỉ lệch khi xoay là hỏng
-  if (hong && !process.env.NEN) { const r = require('child_process').spawnSync(process.execPath, [__filename, 0, 1, [...new Set(bao.map(b => b.id))].join(',')], { env: { ...process.env, NEN: '1' }, encoding: 'utf8' }), D = r.stdout.split('\n').filter(x => x.startsWith('THEO MÁY'));
-    for (const b of bao) { const d = D.find(x => x.startsWith(`THEO MÁY ${b.id}${b.evo} ${b.k} `)), con = b.ten.filter(n => !d || !d.slice(`THEO MÁY ${b.id}${b.evo} ${b.k} `.length).split(' | ').some(x => x.startsWith(n + ' '))); if (!con.length) hong--; console.log(con.length ? 'HỎNG THẬT' : 'nhiễu, máy đứng yên cũng vậy:', b.id + b.evo, b.k, con.join(', ')); } }
+  // xác nhận: con bị báo thì diễn lại, một lượt máy đứng yên cả sáu lần và ba lượt mỗi lượt riêng một kiểu máy. Lỗi theo máy thật thì diễn riêng kiểu đó vẫn lộ; món nào đứng yên cũng lệch, hoặc chỉ lệch khi diễn nhiều lần nối nhau (dây mềm, đá rơi trôi pha) thì không phải do máy
+  if (hong && !process.env.NEN && !MOT) { const cp = require('child_process'), ai = [...new Set(bao.map(b => b.id))].join(','), chay = e => new Promise(r => cp.execFile(process.execPath, [__filename, 0, 1, ai], { env: { ...process.env, ...e }, maxBuffer: 1e8 }, (_, o) => r(String(o)))), KQ = [];
+    for (const e of [[{ NEN: '1' }, { MOT: '0' }], [{ MOT: '1' }, { MOT: '2' }]]) KQ.push(...await Promise.all(e.map(chay))); if (KQ.some(o => !/^xong \d+ cảnh/m.test(o))) { console.log('xác nhận không chạy hết'); process.exit(1); }
+    const co = (o, b) => { const dau = `THEO MÁY ${b.id}${b.evo} ${b.k} `, d = o.split('\n').find(x => x.startsWith(dau)); return d ? d.slice(dau.length).split(' | ').map(x => x.split(' ').slice(0, 2).join(' ')) : []; };
+    for (const b of bao) { const yen = co(KQ[0], b), con = [...new Set(KQ.slice(1).flatMap(o => co(o, b)))].filter(n => !yen.includes(n)); if (!con.length) hong--; console.log(con.length ? 'HỎNG THẬT' : 'không do máy:', b.id + b.evo, b.k, con.join(', ')); } }
   console.log('xong', so, 'cảnh, lệch theo máy', hong); process.exit(hong || doi ? 1 : 0);
 })().catch(e => { console.log('ĐỔ', e.stack.slice(0, 900)); process.exit(1); });
