@@ -96,7 +96,7 @@ for (const [act, ds] of Object.entries({
   khien: 'luytre giucua upthung goila trumrom mimmieng dambun chemua giunhiet phongdat_dungtan phongdat_tuongdat',
   gong:  'trungmat napsung omthan nghienrang boong nghiengnon thapnen',
 })) for (const k of ds.split(' ')) CHIEU_ACT[k] = act;
-const actCua = k => CHIEU_ACT[k] || (KN[k] && KN[k].hoi ? 'hoi' : KN[k] && KN[k].khien ? 'khien' : 'ban');
+const actCua = k => CHIEU_ACT[k] || CHIEU_ACT[muonKN(k)] || (KN[k] && KN[k].hoi ? 'hoi' : KN[k] && KN[k].khien ? 'khien' : 'ban');
 const nhatCua = k => { const d = KN[k]; if (!d) return 1; if (d.lan) return d.lan; if (d.to && d.to[0] === 'r') return +d.to[1] || 3; if (d.to === '2') return 2; return 1; };
 // nội suy mượt theo mốc thời gian [[t0, v0], [t1, v1], ...]
 function noiSuy(p, pts) {
@@ -1136,7 +1136,7 @@ class Detail {
         btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14, c: '#c98412' });
         const iw = Math.max(80, sk0X - dx0 - 20), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
         tx(tenThu(id, f), dx0 + 12, dockY + dockH * .34, 19, '#fffdf4', { f: 'd', max: iw });
-        tx(dangTen + ' · Cấp ' + lv + (f && sp.vai ? ' · ' + sp.vai[f - 1] : ''), dx0 + 12, dockY + dockH * .73, chuMin(12.2), '#ffe9a3', { f: 'b', max: iw });
+        { const nc = nhanCap(dx0 + 12, dockY + dockH * .73 - 9.5, lv, 11, { goi: 0 }) + 6; tx(dangTen + (f && sp.vai ? ' · ' + sp.vai[f - 1] : ''), dx0 + 12 + nc, dockY + dockH * .73, chuMin(12.2), '#ffe9a3', { f: 'b', max: iw - nc }); }
       } else {
         // chế độ chia đôi: tên + thanh cấp/EXP bên trái, nút Thả chiêu có chữ rõ bên phải (nút Cho ăn nằm trong tab Bồi dưỡng để tránh trùng)
         const bh1 = dockH - 12, by1 = dockY + 6;
@@ -1612,7 +1612,7 @@ class XemThu {
     const infoW = Math.max(80, sk0X - 28), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
     const vai = f && sp.vai ? sp.vai[f - 1] : sp.vai ? sp.vai[0] : '';
     tx(tenThu(id, f), 22, dockY + dockH * .34, 20, '#fffdf4', { f: 'd', max: infoW });
-    tx(dangTen + ' · Cấp ' + lv + (vai ? ' · ' + vai : ''), 22, dockY + dockH * .72, chuMin(12.2), '#ffe9a3', { f: 'b', max: infoW });
+    { const nc = nhanCap(22, dockY + dockH * .72 - 9.5, lv, 11, { goi: 0 }) + 6; tx(dangTen + (vai ? ' · ' + vai : ''), 22 + nc, dockY + dockH * .72, chuMin(12.2), '#ffe9a3', { f: 'b', max: infoW - nc }); }
   }
 }
 
@@ -1628,7 +1628,7 @@ class Nhanh {
     const a = rong ? 138 : clamp((by - y0 - 122) / 1.24, 80, W < 860 ? 90 : 108), ys = y0 + 11 + a * 1.24 + 9, dg = Math.min(36, (by - 8 - ys) / 5), f = clamp(dg * .7, chuMin(12.5), 19), wc = f * 1.34 + 6 + tw_('9999', f) + 5 + tw_('+99%', chuMin(f * .84)), cl = Math.max(a, wc), x2 = 12 + cl + 13, wd = cw - x2 - 12, wv = wd - tz * 2 - 18, yt = y0 + 10;
     const zv = [14.5, 13.5, 13, 12.2].map(chuMin).find(z => sp.vai.every(t => tenDoc(t, wv, z).every(l => tw_(l, z) <= wv))) || chuMin(12);
     const vMaxL = Math.max(...sp.vai.map(t => tenDoc(t, wv, zv).length)), headH = Math.max(tz, 24 + vMaxL * zv * 1.22), yd = yt + headH + 8, hd = by - 7 - yd;
-    if (this.xem == null) this.xem = 3; const ut = [1, 2].map(n => ({ atk: st[n - 1].atk, mag: st[n - 1].mag, nt: netK(id, n) })), DOC = [1, 2].map((n, k) => { const o = this.xem < 0 ? docNet(id, n) : docKN(ultOf(id, n), sp.el, 3, ut[k]); o.nhan = o.nhan.filter(t => !/^Hệ /.test(t)); if (rong && this.xem > 0) o.y = bhKN(ultOf(id, n)).map(t => [t]); return o; }), xg = DOC.some(o => tw_(o.ten, rong ? 15.5 : 12.5, 'd') + 8 + nhanW(o.nhan) > wd - LE_VAN * 2), size = coVan(DOC.map(o => Object.assign(o, { xg })).map(o => [o, wd - LE_VAN * 2, hd - dauDoc(o, wd - LE_VAN * 2) - 8])); // hệ thì thẻ đã có rồi; một bên phải xuống hàng nhãn thì cả hai cùng xuống cho thẳng
+    if (this.xem == null) this.xem = 3; const ut = [1, 2].map(n => ({ atk: st[n - 1].atk, mag: st[n - 1].mag, nt: netK(id, n) })), DOC = [1, 2].map((n, k) => { const o = this.xem < 0 ? docNet(id, n) : docKN(ultOf(id, n), sp.el, 3, ut[k]); if (rong && this.xem > 0) o.y = bhKN(ultOf(id, n)).map(t => [t]); return o; }), xg = DOC.some(o => tw_(o.ten, rong ? 15.5 : 12.5, 'd') + 8 + nhanW(o.nhan) > wd - LE_VAN * 2), size = coVan(DOC.map(o => Object.assign(o, { xg })).map(o => [o, wd - LE_VAN * 2, hd - dauDoc(o, wd - LE_VAN * 2) - 8])); // hệ thì thẻ đã có rồi; một bên phải xuống hàng nhãn thì cả hai cùng xuống cho thẳng
     [1, 2].forEach((n, k) => {
       const x = 10 + k * (cw + 10), on = o.evo === n, X2 = x + x2, xt = x + 12 + (cl - a) / 2; panel(x, y0, cw, h, { fill: on ? '#fff6dd' : PAPER }); if (on) rr(x, y0, cw, h, 14, null, GOLD, 5); thuCard(xt, y0 + 11, a, a * 1.24, { id, evo: n, lv }, { dong: 1, lc: lucChien({ id, lv, evo: n, gears: gs }, them, suu) }); zone('nx' + n, xt, y0 + 12, a, a * 1.24, () => go(new XemThu(id, () => this, { f: n, lv })), { ten: 'Xem trước ' + tenThu(id, n), cau: 'Chạm mở khung xem lớn, ngắm tiến hoá và xem thả chiêu' });
       S2.forEach(([ic, key], i) => { const v = st[k][key], v2 = st[1 - k][key], d = Math.round((v / v2 - 1) * 100), co = Math.abs(v / v2 - 1) > .02, X = x + 12 + (cl - wc) / 2, Y = ys + dg * (i + .5), m = co ? d > 0 ? '#2d6b4f' : '#b0331f' : '#5d4a48', z = f * 1.34; ico(G, hinhBT(ic), X, Y - z / 2, z); tx(v, X + z + 6, Y, f, co ? m : INK); if (co) tx((d > 0 ? '+' : '−') + Math.abs(d) + '%', X + wc, Y, chuMin(f * .84), m, { al: 'right' }); goi(X - 4, Y - dg / 2, wc + 8, dg, tenBT(ic) + ' ' + v, co ? (d > 0 ? 'Hơn' : 'Kém') + ' nhánh kia ' + Math.abs(d) + '%' : 'Ngang nhánh kia', hinhBT(ic)); });

@@ -46,7 +46,8 @@ const T = (ten, d, ct = '') => { if (d) ok++; else { hong++; console.log('HỎNG
       }
 
       // Chờ chiêu cuối cùng trong loạt spam diễn xong hoàn toàn (tối đa 4.5s)
-      await t.doi('SAN_.dangDien === 0 && !SAN_.hieu.ban', 6000);
+      // con còn dính trạng thái (Lộng gió, Ướt...) thì vẫn thả hạt đều: đó là cảnh của trạng thái, không phải đồ sót của chiêu
+      await t.doi('SAN_.dangDien === 0 && (!SAN_.hieu.ban || SAN_.hieu.nong <= 0 && SAN_.hieu.so === 0 && SAN_.cons.some(c => Object.keys(c.u.fx).length))', 6000);
       await t.nhip(700); // chờ luôn timer thu hình nhân rơm về idle
 
       const kq = t.lay(`(() => {

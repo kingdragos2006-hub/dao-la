@@ -91,9 +91,9 @@ class Tran3 {
   toggleAuto() { this.auto = !this.auto; S.opt.auto = this.auto ? 1 : 0; khungBan(); if (this.auto && this.input) { const b = this.b, r = this.input; this.input = null; this.bo(); try { const m = b.think(0); b.play(m.i, m.v); } catch (e) { return vuong(e); } r(); } }
   moNK(on) { const K = this.nk; if (on) { this.bo(); K.mo = true; K.day = 1; twH(200, e => { K.e = e; }); } else if (K.mo) { K.dong = 1; twH(150, e => { K.e = 1 - e; }).then(() => { K.mo = false; K.dong = 0; khungBan(); }); } }
   // kỹ năng này gặp địch đang đứng thì sao: 1 có con bị khắc, -1 không con nào bị khắc mà có con kháng, 0 bình thường
-  khac(u, k) { const d = KN[k]; if (!d.suc || d.n) return 0; const l = this.b.targets(u, k).map(v => elMul(u.el, v.el)); return l.some(m => m > 1) ? 1 : l.some(m => m < 1) ? -1 : 0; }
+  khac(u, k) { const d = KN[k]; if (!d.suc || !heKN(d, u)) return 0; const l = this.b.targets(u, k).map(v => elMul(heKN(d, u), v.el)); return l.some(m => m > 1) ? 1 : l.some(m => m < 1) ? -1 : 0; }
   // ước lượng sát thương lên một mục tiêu
-  est(v, k) { const u = this.b.cur, d = KN[k], n = Math.round(this.b.calc(u, v, k)) * (d.lan || 1), m = elMul(d.n ? null : u.el, v.el), rand = d.to[0] === 'r' || d.to === '2', kill = !rand && n >= v.hp + v.shield; return { u: v, t: 'khoảng ' + n + (d.to[0] === 'r' ? ' mỗi nhát' : ''), s: v.fx.ne ? 'Đang Né' : kill ? 'Hạ được' : m > 1 ? 'Khắc hệ' : m < 1 ? 'Bị kháng' : '', c: v.fx.ne ? '#8fa0a6' : kill ? GOLD : m > 1 ? '#ff9a6b' : '#8fa0a6' }; }
+  est(v, k) { const u = this.b.cur, d = KN[k], n = Math.round(this.b.calc(u, v, k)) * (d.lan || 1), m = elMul(heKN(d, u), v.el), rand = d.to[0] === 'r' || d.to === '2', kill = !rand && n >= v.hp + v.shield; return { u: v, t: 'khoảng ' + n + (d.to[0] === 'r' ? ' mỗi nhát' : ''), s: v.fx.ne ? 'Đang Né' : kill ? 'Hạ được' : m > 1 ? 'Khắc hệ' : m < 1 ? 'Bị kháng' : '', c: v.fx.ne ? '#8fa0a6' : kill ? GOLD : m > 1 ? '#ff9a6b' : '#8fa0a6' }; }
 
   // ---- vẽ ----
   draw() {

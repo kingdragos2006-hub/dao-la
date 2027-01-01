@@ -21,7 +21,7 @@ for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[0,1,2])knOf(id,evo)
   const goc=d.suc?phanSuc(d).reduce((a,[c,p])=>a+cs[c]*p/100,0):0,them=o=>{let t=0;for(const c in o||{})t+=cs[c]*o[c]/100;return Math.round(t)};const giaM=d.gia&&d.gia.mau?Math.round(u.max*d.gia.mau/100):0;
   b.play(i,ban?a1:d.to==='s'||d.to==='A'?u:e0);const H=b.log.filter(e=>e.t==='hit'&&e.u===u),can=d.suc?d.lan||{e:1,E:3,2:2}[d.to]||+d.to[1]:0;
   if(H.length!==can){N(`số nhát ${H.length} ≠ ${can}`);break}
-  for(const h of H){if(!d.theo||!d.theo.mat)if(!mot(h.goc,goc,2+goc*.004))N(`gốc ${h.goc} ≠ ${goc.toFixed(0)}`);const el=d.el||u.el;if((d.n?1:elMul(el,h.v.el,h.v.el2))===0&&h.d)N('vô hiệu vẫn gây sát thương');if(d.pha&&h.sh)N('không phá khiên')}
+  for(const h of H){if(!d.theo||!d.theo.mat)if(!mot(h.goc,goc,2+goc*.004))N(`gốc ${h.goc} ≠ ${goc.toFixed(0)}`);const el=d.el||u.el;if((d.n&&!d.el?1:elMul(el,h.v.el,h.v.el2))===0&&h.d)N('vô hiệu vẫn gây sát thương');if(d.pha&&h.sh)N('không phá khiên')}
   const H1=H.filter(h=>h.d>0);if(d.to==='E'&&d.suc&&new Set(H.map(h=>h.v)).size!==3)N('phải cả 3');if(d.to==='2'&&d.suc&&new Set(H.map(h=>h.v)).size!==2)N('phải 2 con khác nhau');if(d.to==='e'&&H.some(h=>h.v!==e0))N('sai mục tiêu');
   for(const g of G)for(const v of E){const l=H1.filter(h=>h.v===v).length;if(!l)continue;g.t++;g.q+=1-(1-g.p)**l;if(v.fx[g.f]){g.c++;if(v.fx[g.f]>g.n+(d.keo||0)||v.fx[g.f]<g.n)N(`${g.f} ${v.fx[g.f]} lượt ≠ ${g.n}`)}}
   // hồi và khiên: tính lại từ đúng các con số trong chữ

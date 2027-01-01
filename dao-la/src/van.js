@@ -78,7 +78,7 @@ const NOI_VAN = (k, x) => dongKN(k, 'lua', 0, x).slice(0, -1).map(l => l[1]).joi
 function nhanKN(k, el, o = 0, nt, dang = 1) {
   const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k];
   return [
-    d.n ? 'Không tính hệ' : d.suc ? 'Hệ ' + EL[el].ten : '',
+    d.el ? 'Hệ ' + EL[d.el].ten : d.n ? 'Không tính hệ' : d.suc ? 'Hệ ' + EL[el].ten : '',
     d.ult ? 'Cần ' + (nt === 'muc2' ? 75 : NO_MAX) + ' nộ' : d.suat ? 'Có ' + d.suat.co + ' suất, nạp ' + d.suat.nap + ' lượt' : d.cd ? 'Hồi ' + d.cd + ' lượt' : d.gia ? '' : 'Lượt nào cũng dùng được',
     d.gia && d.gia.mau ? 'Trả ' + d.gia.mau + '% máu' : '',
     d.gia && d.gia.no ? 'Tốn ' + d.gia.no + ' nộ' : '',

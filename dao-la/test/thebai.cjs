@@ -101,10 +101,10 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   T('chạm vào ô thuộc tính mới hiện Bảng khắc hệ (12 hệ)', X.modals.length === 1 && X.modals[0].title === 'Bảng khắc hệ (12 hệ)');
   await e.tap('mx'); await e.tick(200);
 
-  // kiểm tra đủ 144 kỹ năng đều có động tác riêng trong CHIEU_ACT và tạo dáng xương 3D/2D thực sự khác biệt nhau (không còn chỉ 2 động tác giống hệt)
+  // kiểm tra mọi kỹ năng (chiêu tiến hoá chưa có bản riêng thì theo chiêu gốc) đều có động tác riêng trong CHIEU_ACT và tạo dáng xương 3D/2D thực sự khác biệt nhau (không còn chỉ 2 động tác giống hệt)
   const ktChieu = X._ev(`(() => {
-    const ks = Object.keys(KN), thieu = ks.filter(k => !CHIEU_ACT[k]);
-    const acts = new Set(ks.map(k => CHIEU_ACT[k]));
+    const ks = Object.keys(KN), thieu = ks.filter(k => !CHIEU_ACT[k] && !CHIEU_ACT[muonKN(k)]);
+    const acts = new Set(ks.map(actCua));
     const poses = new Set();
     for (const k of ['kepthan', 'monaplo', 'nungchay', 'luoidai', 'lanlongloc', 'baove', 'samdau', 'tiengsao', 'luytre', 'nhumam', 'xuban', 'muabut']) {
       const c = { id: 'cualo', k, i: 0, f: 0, el: 'lua', d: KN[k], act: actCua(k), nhat: nhatCua(k), ult: !!KN[k].ult, t: 560, dur: 1200, seed: 1 };
@@ -113,7 +113,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
     }
     return { tong: ks.length, thieu: thieu.length, acts: acts.size, poses: poses.size };
   })()`);
-  T('đủ 177 kỹ năng có phân loại động tác riêng', ktChieu.tong === 177 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
+  T('đủ 356 kỹ năng có phân loại động tác riêng', ktChieu.tong === 356 && ktChieu.thieu === 0 && ktChieu.acts >= 18, JSON.stringify(ktChieu));
   T('các kỹ năng khác nhau sinh ra chuyển động xương 3D & 2D khác biệt rõ rệt', ktChieu.poses >= 10, JSON.stringify(ktChieu));
 
   // chạm thú để thả chiêu ngẫu nhiên & xem trước nhánh tiến hoá 2

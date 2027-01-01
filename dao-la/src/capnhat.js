@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-01-v2-6-gio-noi-san-dinh',
+    ngay: '01/01/2027',
+    ten: 'v2.6 — Gió Nổi Sân Đình',
+    ic: 'gio',
+    muc: [
+      'Cả 36 con có bộ kỹ năng mới. Tiến hoá nhánh nào cũng đổi hẳn chiêu và tuyệt kỹ, hai nhánh chơi khác hẳn nhau.',
+      'Chiêu ăn theo bất kỳ chỉ số nào, có khi hai thứ cộng lại như Công và Giáp. Mỗi chiêu có hệ riêng, ghi ngay trên ô kỹ năng.',
+      'Ải giờ đánh nhiều đợt, tối đa ba đợt, trùm đứng ở đợt cuối. Máu địch các ải đã chỉnh lại theo bộ kỹ năng mới.',
+      'Luật của từng ải hiện thành cảnh trên sân 3D: lửa cháy, nước dâng, mây đen, sét đánh.',
+      'Thắng có nút sang ải tiếp và nút đánh lại. Biển tung chiêu gọn còn tên thú và tên chiêu, thú dính bao nhiêu hiệu ứng hiện đủ bấy nhiêu.',
+    ],
+  },
+  {
     ma: '2026-12-31-v2-5-40-dau-online-ban-pick-cong-bang',
     ngay: '31/12/2026',
     ten: 'v2.5.40 — Chế Độ Đấu Online 3v3 Cấm/Chọn (Ban/Pick)',

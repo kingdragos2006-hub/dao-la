@@ -228,6 +228,11 @@ for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; if (s.bo2 &
    hoiT, khienT: { phep: 40 } cộng thẳng 40% Phép của con dùng kỹ năng vào phần hồi máu, phần khiên */
 const CS = { cong: { ten: 'Công', ic: 'cong' }, phep: { ten: 'Phép', ic: 'phep' }, giap: { ten: 'Giáp', ic: 'giap' }, khang: { ten: 'Kháng', ic: 'khang' }, toc: { ten: 'Tốc', ic: 'toc' }, mau: { ten: 'máu tối đa', ic: 'mau' }, mat: { ten: 'máu đã mất', ic: 'mau' }, khien: { ten: 'khiên đang có', ic: 'khien' } };
 // mọi khối tác dụng của một chiêu: chính nó, phần có điều kiện, nối chuỗi, bẫy, hẹn nổ (đang đổi dáng thì thêm cả dáng hai)
+// hệ của một chiêu: chiêu có hệ riêng (d.el), không ghi thì theo hệ con dùng nó; elKN cho chỗ vẽ, chỉ biết mã chiêu và hệ của con
+const heKN = (d, u) => d.el || (d.n ? null : u.el), elKN = (k, el) => KN[k] && KN[k].el || el;
+// các hệ mà một dạng đánh ra (mỗi chiêu có đòn đánh góp một), và dạng đó có từ hai chiêu trở lên khắc con kia không: để gợi ý đội, chọn đối thủ
+const heDanh = (id, evo) => knOf(id, evo).filter(k => khoiCua(KN[k]).some(x => x.suc)).map(k => elKN(k, SPECIES[id].el));
+const khacTot = (id, evo, f) => { const s = SPECIES[f], l = heDanh(id, evo), n = l.filter(h => elMul(h, s.el, s.el2) > 1).length; return n >= Math.min(2, l.length) && n > 0; };
 const khoiCua = (d, hai = 1) => d ? [d, ...(hai && d.dang2 ? khoiCua(d.dang2, 0) : []), d.sau && d.sau[1], d.khi && d.khi[1], d.bay && d.bay.lam, d.hen && d.hen[1]].filter(Boolean) : [];
 const fxCua = (d, hai = 1) => [...new Set(khoiCua(d, hai).flatMap(p => [...[...p.gay || [], ...p.cho || [], ...p.tu || []].map(l => l[0]), p.neu && p.neu[0], p.xa_luot && p.xa_luot[0], p.hen && 'hen', p.khoa && 'khoa', p.che && 'che'].filter(Boolean)))];
 // chỉ số mà chiêu này dựa vào, mạnh trước yếu sau: lấy cả phần đánh, phần hồi, phần khiên
@@ -348,7 +353,7 @@ function dongKN(k, el, o = 0, x) {
   L.push(['Mục tiêu', aiTo(d) + '.']);
   if (d.suc) {
     const A = x ? d.k === 'c' ? x.atk : x.mag : 0;
-    L.push(['Sát thương', `${d.suc}% ${cs}${d.lan || d.to[0] === 'r' ? ' mỗi nhát' : ''}${A ? ` (${cs} ${A}, gốc ${Math.round(A * d.suc / 100)})` : ''}, trừ theo ${d.k === 'c' ? 'Giáp' : 'Kháng'} của địch. ${d.n ? 'Không tính hệ.' : 'Hệ ' + EL[el].ten + '.'}`]);
+    L.push(['Sát thương', `${d.suc}% ${cs}${d.lan || d.to[0] === 'r' ? ' mỗi nhát' : ''}${A ? ` (${cs} ${A}, gốc ${Math.round(A * d.suc / 100)})` : ''}, trừ theo ${d.k === 'c' ? 'Giáp' : 'Kháng'} của địch. ${d.n && !d.el ? 'Không tính hệ.' : 'Hệ ' + EL[d.el || el].ten + '.'}`]);
     const t = []; if (d.chi) t.push(`Tỉ lệ chí mạng +${d.chi}%.`); if (d.neu) t.push(`Địch đang ${FX[d.neu[0]].ten} thì sát thương +${d.neu[1]}%.`); if (d.ket) t.push(`Địch còn dưới 50% máu thì sát thương +${d.ket}%.`); if (d.xuyen) t.push(`Bỏ qua ${d.xuyen}% ${d.k === 'c' ? 'Giáp' : 'Kháng'}.`); if (d.pha) t.push('Phá hết khiên của địch trước khi đánh.'); if (d.tan) t.push('Xoá hết hiệu ứng tốt của địch.'); if (t.length) L.push(['Khi đánh', t.join(' ')]);
   }
   for (const [f, p, n] of d.gay || []) L.push(['Gây', `${p < 100 ? p + '% làm' : 'Chắc chắn làm'} địch trúng đòn bị ${fxMo(f, n)}.`]);

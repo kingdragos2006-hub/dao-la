@@ -99,7 +99,7 @@ function veBangHe(x, y, w, h, st) {
     } else {
       tx('Vô hiệu (×0):', rx + 11, q + 8, zN, '#6e2c4a'); tx('Không có', rx + 11 + tw_('Vô hiệu (×0): ', zN), q + 8, zN, '#7b6a5c', { f: 'b' }); q += 19;
     }
-    const lu = 'Song hệ khi đỡ: khắc cả 2 hệ ×2, kháng cả 2 hệ ×0,5, 1 khắc 1 kháng ×1, chỉ cần 1 hệ vô hiệu là ×0. Đòn không hệ (ô 1) luôn ×1.';
+    const lu = 'Song hệ khi đỡ: khắc cả 2 hệ ×2, kháng cả 2 hệ ×0,5, 1 khắc 1 kháng ×1, chỉ cần 1 hệ vô hiệu là ×0. Tính theo hệ ghi trên chiêu: một con có thể có chiêu thuộc nhiều hệ.';
     const lh = lines(lu, rw - 32, zN, 'b').length * (zN * 1.32) + 10;
     rr(rx + 10, q + 2, rw - 20, lh, 9, '#ecdcb8', '#c9b07c', 1.5);
     para(lu, rx + 16, q + 7, rw - 32, zN, '#4b3a3c', { lh: zN * 1.32 });

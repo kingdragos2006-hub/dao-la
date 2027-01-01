@@ -703,7 +703,12 @@ function thuCard(x, y, w, h, u, o = {}) {
     tx(Math.ceil(o.hp) + (o.sh > .5 ? ' +' + Math.ceil(o.sh) : ''), x + w / 2, by + bh / 2, Math.max(bh * .84, Math.min(chuMin(12), bh * .95)), '#fff', { al: 'center', out: INK, ow: 3.5, max: bw - 6 });
     if (o.no != null) { const ny = by + bh + 1.5, nh = w * .062, pn = clamp(o.no / (o.noMax || 100), 0, 1); rr(bx, ny, bw, nh, nh / 2, INK); if (pn > 0) rr(bx + 1.5, ny + 1.5, Math.max(nh - 3, (bw - 3) * pn), nh - 3, nh / 2, pn >= 1 ? '#ffd84a' : '#e07b2f'); }
   }
-  if (o.fx) { const ks = Object.keys(o.fx).filter(k => FX[k]), z = w * .19; ks.slice(0, 3).forEach((k, i) => { const fx = x + 3 + i * (z + 1), fy = y + h * .7 - z - 6; rr(fx, fy, z, z, z * .3, FX[k].xau ? '#7e2b33' : '#2d6b4f', '#fff', 1.8); ico(G, FXI[k], fx + z * .09, fy + z * .09, z * .82); }); const so = Math.max(chuMin(12), z * .5); if (ks.length > 3) { const fx = x + 3 + 3 * (z + 1), fy = y + h * .7 - z - 6; rr(fx, fy, z, z, z * .3, INK, '#fff', 1.8); tx('+' + (ks.length - 3), fx + z / 2, fy + z / 2, Math.max(chuMin(12), z * .52), '#fff', { al: 'center' }); } ks.slice(0, 3).forEach((k, i) => { if (o.fx[k] > 0 && o.fx[k] < 9) tx(o.fx[k], x + 3 + i * (z + 1) + z - so * .28, y + h * .7 - 6 - so * .2, so, '#fff', { al: 'center', out: INK, ow: 3 }); }); }
+  if (o.fx) { // hiện đủ mọi hiệu ứng: đông quá một hàng thì thu nhỏ, đông nữa thì xếp thêm hàng lên trên
+    const ks = Object.keys(o.fx).filter(k => FX[k]), n = ks.length, cot = Math.max(4, Math.ceil(n / 2)), z = Math.min(w * .19, (w - 8 - cot) / cot), so = Math.max(chuMin(12), z * .5);
+    const O = ks.map((k, i) => [k, x + 3 + (i % cot) * (z + 1), y + h * .7 - z - 6 - Math.floor(i / cot) * (z + 3)]);
+    for (const [k, fx, fy] of O) { rr(fx, fy, z, z, z * .3, FX[k].xau ? '#7e2b33' : '#2d6b4f', '#fff', 1.8); ico(G, FXI[k], fx + z * .09, fy + z * .09, z * .82); }
+    for (const [k, fx, fy] of O) { const v = k === 'doc' && u.docLop > 1 ? '×' + u.docLop : o.fx[k] > 0 && o.fx[k] < 9 ? o.fx[k] : ''; if (v) tx(v, fx + z - so * .28, fy + z - so * .2, so, '#fff', { al: 'center', out: INK, ow: 3 }); }
+  }
   if (o.max && (o.dang === 2 || o.bay || o.dau)) {
     const nho = chuMin(12), rW = w * .056;
     let ly = y0 + (u.lv ? 24 : m + 2);
@@ -738,13 +743,14 @@ function backCard(x, y, w, h, c = DEEP) { rr(x + 2, y + 4, w, h, w * .1, 'rgba(1
 
 // ô vuông có tranh của một kỹ năng
 function oKN(x, y, z, k, el, o = {}) {
-  const d = KN[k], E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el];
+  const d = KN[k], E = d.n && !d.el ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[d.el || el];
   const r = z * .2, ultOn = !!(d && d.ult && !o.toi && o.ultFx !== 0 && (o.ultFx === 1 || z >= 34));
   const padX = Math.min(8, Math.max(4.5, z * .13)), padTop = Math.min(13, Math.max(6.5, z * .2)), padBot = Math.min(7, Math.max(4, z * .11));
   if (ultOn) veHaoQuangUlt(x, y, z, z, r, !!o.sel, padX, padTop, padBot, { gon: z < 44 });
   rr(x, y, z, z, r, o.toi ? '#5b6a6d' : E.l, d.ult ? GOLD : INK, d.ult ? 3.5 : 2.5);
   G.save(); G.beginPath(); G.roundRect(x + 2, y + 2, z - 4, z - 4, z * .16); G.clip(); G.fillStyle = E.c; G.globalAlpha = .3; for (let i = -1; i < 5; i++) { G.beginPath(); G.moveTo(x + i * z * .34, y); G.lineTo(x + i * z * .34 + z * .17, y); G.lineTo(x + i * z * .34 - z * .4 + z * .17, y + z); G.lineTo(x + i * z * .34 - z * .4, y + z); G.fill(); } G.globalAlpha = o.toi ? .45 : 1; ico(G, k, x + z * .06, y + z * .06, z * .88); G.restore();
   if (ultOn) veVienUlt(x, y, z, z, z, r, { padX, padTop, padBot, gon: z < 44, noCrest: z < 40 });
+  if (d.el && z >= 34) { const q = Math.max(15, z * .36), X = x - q * .2, Y = y + z - q * .82; rr(X, Y, q, q, q / 2, EL[d.el].l, INK, 2); ico(G, d.el, X + q * .1, Y + q * .1, q * .8); } // hệ của chiêu, góc dưới trái
 }
 // loại kỹ năng chính: mảng [nhãn, màu nền, màu chữ], tối đa 3 nhãn ngắn rõ
 function loaiKN(k, dang = 1) {
@@ -1018,7 +1024,7 @@ function veVienUlt(x, y, w, z, ih, r, o = {}) {
 // ô kỹ năng gọn trong trận: icon to rõ + dải tên chiêu ở mép dưới (chiêu cuối đủ nộ chỉ làm sáng viền và tỏa hiệu ứng ra ngoài, giữ nguyên ruột bên trong). o: w, sel, soi, cho, so, khoa, no, noMax, mui, nghen, gp
 function theIcon(x, y, z, k, el, i, o = {}) {
   const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], on = !o.cho, nho = chuMin(12), w = o.w || z, r = Math.min(z, w) * .2, th = 19, ih = z - th;
-  const E = d.n ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[el];
+  const E = d.n && !d.el ? { c: '#7b6a5c', l: '#ddcfb4' } : EL[d.el || el];
   const ultFull = !!(d.ult && on && o.noMax && (o.no || 0) >= o.noMax);
   const padX = Math.min(8.5, Math.max(5.5, (o.gp || 8) - .2)), padTop = o.sel ? 8 : 18.5, padBot = 10;
   if (ultFull) {
@@ -1064,6 +1070,7 @@ function theIcon(x, y, z, k, el, i, o = {}) {
   }
   if (o.nghen) { const s = clamp(ih * .44, 20, 26); rr(x + w - s - 2, y + 2, s, s, 8, '#7e2b33', '#fff', 2); ico(G, 'nghen', x + w - s, y + 4, s - 4); }
   else if (o.mui) { G.save(); G.translate(x + w - 9, y + 8); G.scale(.86, .86); muiKhac(0, 0, o.mui); G.restore(); }
+  if (d.el) { const q = clamp(ih * .34, 16, 22); rr(x + 3, y + 3, q, q, q / 2, EL[d.el].l, INK, 2); ico(G, d.el, x + 3 + q * .1, y + 3 + q * .1, q * .8); goi(x - 2, y - 2, q + 8, q + 8, 'Hệ ' + EL[d.el].ten, 'Đòn này tính khắc hệ theo hệ của chiêu', d.el); }
   let byL = y + 3;
   if (d.gia && (d.gia.mau || d.gia.no)) {
     const isM = !!d.gia.mau, txt = isM ? d.gia.mau + '%' : '' + d.gia.no, pw = 14 + tw_(txt, nho) + 6, ph = nho + 5;
@@ -1109,7 +1116,7 @@ function xepThe(k, w, h, dang = 1) {
 const theCao = (ks, w, a = 56, b = 84) => { let h = a; while (h < b && ks.some(k => !xepThe(k, w, h).ok)) h += 2; return h; };
 /* Thẻ kỹ năng nằm ngang. o: sel, cho (chưa dùng được), so (số lượt chờ), no / noMax (thanh nộ của chiêu cuối), khoa (cấp mở) */
 function theKN(x, y, w, h, k, el, i, o = {}) {
-  const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], E = d.n ? { c: '#7b6a5c', d: '#4d4038' } : EL[el], on = !o.cho, { z, fs, lh, th, ds } = xepThe(k, w, h, o.dang), nho = chuMin(12);
+  const d = (typeof knEff === 'function' && o.dang === 2) ? knEff(k, 2) : KN[k], E = d.n && !d.el ? { c: '#7b6a5c', d: '#4d4038' } : EL[d.el || el], on = !o.cho, { z, fs, lh, th, ds } = xepThe(k, w, h, o.dang), nho = chuMin(12);
   const ultFull = !!(d.ult && on && o.noMax && (o.no || 0) >= o.noMax);
   if (ultFull) veHaoQuangUlt(x, y, w, h, 12, !!o.sel, 8, 10, 8, { gon: 1 });
   else if (o.sel) { glowBox(x, y, w, h, GOLD); rr(x - 3, y - 3, w + 6, h + 6, 15, null, GOLD, 4); }
@@ -1162,7 +1169,7 @@ function veKhacThu(idZ, x, y, w, el, el2, o = {}) {
 function nhanBH(t) {
   if (Array.isArray(t)) return [(t[2] ? '{' + t[2] + '}' : '') + t[0], t[1]];
   let m;
-  if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}', EL[e].l] : null; }
+  if (m = /^Hệ (.+)$/.exec(t)) { const e = HE_IDS.find(e => EL[e].ten === m[1]); return e ? ['{' + heBT(e) + '}' + EL[e].ten, EL[e].l] : null; }
   if (t === 'Không tính hệ') return ['{vohe}', '#e4d3ab'];
   if (t === 'Lượt nào cũng dùng được' || /^(?:Dùng được )?\+\d+ nộ$/.test(t)) return null;
   if (/^Hồi \d+ lượt$/.test(t) || /^Có \d+ suất, nạp \d+ lượt$/.test(t)) return ['{luot}', '#e4d3ab'];

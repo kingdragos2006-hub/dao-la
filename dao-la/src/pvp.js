@@ -493,9 +493,9 @@ function pvpAiPick(bans, picks0, picks1, act) {
     const sp = SPECIES[id];
     let sc = Math.random() * 1.4;
     for (const pid of picks0) {
-      const m = elMul(sp.el, SPECIES[pid].el, SPECIES[pid].el2);
+      const l = heDanh(id, 0), m = l.reduce((a, h) => a + elMul(h, SPECIES[pid].el, SPECIES[pid].el2), 0) / (l.length || 1);
       if (m > 1) sc += 2.2 * m;
-      if (elMul(SPECIES[pid].el, sp.el, sp.el2) > 1) sc -= 1.2;
+      if (khacTot(pid, 0, id)) sc -= 1.2;
     }
     if (picks1.some(q => SPECIES[q].el === sp.el)) sc -= 1.5;
     if (sc > bestScore) { bestScore = sc; best = id; }

@@ -394,7 +394,7 @@ function khoThuSheet(at, slot0 = 0) {
   const sc = { y: 0 }, dem = dem_(at), hs = dem ? .5 : 1;
   const tr = at != null ? tranOf(S, at) : null, foes = tr ? tr.foes() : null, lu = tr ? tr.luat : null;
   const loiHe = e => lu && (lu.el === e || lu.elM && lu.elM[e] > 0);
-  const khacDich = id => foes && foes.some(f => elMul(SPECIES[id].el, SPECIES[f.id].el, SPECIES[f.id].el2) > 1) || loiHe(SPECIES[id].el);
+  const khacDich = id => foes && foes.some(f => khacTot(id, S.own[id] && S.own[id].evo || 0, f.id)) || heDanh(id, S.own[id] && S.own[id].evo || 0).filter(loiHe).length > 1;
   const khacHe = e => foes && foes.some(f => elMul(e, SPECIES[f.id].el, SPECIES[f.id].el2) > 1) || loiHe(e);
   let oDoi = [], oKho = [];
   const dich = (ds, x, y, p = 8) => { for (let i = 0; i < ds.length; i++) { const o = ds[i]; if (o && x >= o[0] - p && x <= o[0] + o[2] + p && y >= o[1] - p && y <= o[1] + o[3] + p) return i; } return -1; };

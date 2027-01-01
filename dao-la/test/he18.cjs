@@ -112,15 +112,16 @@ const CHUAN = {
       const [u, v] = b.units; u.nt = 'khong'; u.nk = {}; v.nt = 'khong'; v.nk = {};
       v.shield = 300; v.fx = { hang: 2 }; b.luotSo = 1; b.dang = u; b.q = [u, v]; b.log = []; b.ev = [];
       const hp0 = v.hp;
-      b.play(2, v);
+      b.play(1, v); // xayhai_1 hệ Đất; ô 3 từ v2.6 là hệ Võ
       const h = b.log.find(e => e.t === 'hit');
-      T('đòn Đất đánh Gió: ×0, không phá khiên, không Chậm', h && h.d === 0 && v.hp === hp0 && v.shield === 300 && !v.fx.cham);
+      T('đòn Đất đánh Gió: ×0, không phá khiên, không Nứt giáp hay Chậm', h && h.d === 0 && v.hp === hp0 && v.shield === 300 && !v.fx.cham && !v.fx.nut);
     }
     {
       const [b, u, v] = mk();
       v.el = 'via'; v.el2 = 'dat'; v.shield = 0;
       const hp0 = v.hp;
-      b.play(0, v);
+      const K0 = X.KN[u.kn[0]], el0 = K0.el; K0.el = null; // từ v2.6 ô 1 cũng có hệ riêng (test/hechieu.cjs), nên phải gỡ hệ ra mới thử được đòn không hệ
+      b.play(0, v); K0.el = el0;
       const h = b.log.find(e => e.t === 'hit');
       T('đòn không hệ (d.n) vẫn trúng Vía/Đất bình thường', h && h.d > 0 && v.hp < hp0 && !h.F.some(f => /vô hiệu/.test(f[0])), h && h.s);
     }

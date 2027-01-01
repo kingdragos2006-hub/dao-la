@@ -14,6 +14,8 @@ const F_ = '(\\{m[01]_\\w+\\})', Q_ = '(\\d+)', NKQ = [
   [`^${F_} bị Bỏng, mất ${Q_} máu \\(${Q_} còn ${Q_}\\), (\\d+)% máu tối đa(.*)$`, (m, f, d, a, z, p, r) => `${f} {f_bong}{mau}−${d}  ${a} {sang} ${z}  ${p}%{mau}${r}`],
   [`^${F_} bị Độc, mất ${Q_} máu \\(${Q_} còn ${Q_}\\), (\\d+)% máu tối đa(.*)$`, (m, f, d, a, z, p, r) => `${f} {f_doc}{mau}−${d}  ${a} {sang} ${z}  ${p}%{mau}${r}`],
   [`^${F_} hồi ${Q_} máu \\(${Q_} thành ${Q_}\\)(.*)$`, (m, f, h, a, z, r) => `${f} {hoi}+${h}  ${+h ? `${a} {sang} ${z}` : 'đầy'}${nkVi(r)}`],
+  [`^${F_} tự mất ${Q_} máu \\(${Q_} còn ${Q_}\\), trả (\\d+)% máu tối đa$`, (m, f, d, a, z, p) => `${f} {mau}−${d}  ${a} {sang} ${z}  tự trả ${p}%{mau}`],
+  [`^${F_} nhận ${Q_} khiên \\(tổng ${Q_}\\), ([\\d,]+) từ chỉ số(.*)$`, (m, f, n, t, p, r) => `${f} {khien}+${n}${n === t ? '' : `  = ${t}`}  từ chỉ số${nkVi(r)}`],
   [`^${F_} không hồi được máu$`, '$1 {hoi}×0'], [`^${F_} đứng dậy với ${Q_} máu.*$`, '$1 {song}{mau}$2'],
   [`^${F_} nhận ${Q_} khiên \\(tổng ${Q_}\\), ([\\d,]+)% máu tối đa(.*)$`, (m, f, n, t, p, r) => `${f} {khien}+${n}${n === t ? '' : `  = ${t}`}  ${p}%{mau}${nkVi(r)}`], [`^${F_} bị phá ${Q_} khiên$`, '$1 {pha}{khien}−$2'],
   [`^${F_} ([+−])${Q_} nộ \\(${Q_} thành ${Q_}\\)$`, '$1 {no}$2$3  $4 {sang} $5'], [`^${F_} bị đánh trúng, \\+${Q_} nộ \\(thành ${Q_}\\)$`, '$1 {trung}{no}+$2  {sang} $3'], [`^Tốn ${Q_} nộ, còn 0$`, '{no}−$1  {sang} 0'], [`^${F_} bị lấy ${Q_} nộ \\(còn ${Q_}\\)$`, '$1 {no}−$2  {sang} $3'],
