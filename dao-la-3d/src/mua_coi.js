@@ -5,7 +5,6 @@ const xoayThot = (m, vong, ms, ease = 'io') => tw(ms, k => m.a.dat({ thot: { r: 
 // vành bột đá văng quanh một điểm
 const botVang = (m, lay, ms, r = .8, M = BOT26, n = 170) => HX.phat(ms, n, () => { const c = lay(), g = R26(0, 6.28); return { p: [c.x + Math.cos(g) * r, c.y + R26(-.12, .12), c.z + Math.sin(g) * r], v: [-Math.sin(g) * 4 + Math.cos(g) * 1.6, R26(.2, 2), Math.cos(g) * 4 + Math.sin(g) * 1.6], roi: 5, mau: M, co: .34, song: 460, dac: Math.random() < .5 ? 1 : 0 }; });
 // ---- hai chày trong tay (xem CHAYCOI ở nghi_coi.js) ---- đầu dưới của chày đi đâu thì tay theo đó
-const dinhTren = (q, x, z, r = .2) => { q.g.updateMatrixWorld(true); const M = q.mesh, n = M.geometry.attributes.position.count, v = v3(), b = Math.max(1, Math.round(n / 1400)); let y = 0, gan = 9, yg = 0; for (let i = 0; i < n; i += b) { M.getVertexPosition(i, v); v.applyMatrix4(M.matrixWorld); const d = Math.hypot(v.x - x, v.z - z); if (d < r && v.y > y) y = v.y; if (d < gan) { gan = d; yg = v.y; } } return y || yg; }; // chỗ cao nhất của con q ngay dưới đầu chày
 const camChay = m => {
   const a = m.a, G = a.gia = {}, nghi = h => () => a.noi([h * .93, .19, .02]); for (const [t, h] of [['T', 1], ['P', -1]]) G[t] = { k: 0, nam: .78, ng: [0, 0], f: nghi(h), h, n: 0 };
   const C = { G,
@@ -16,13 +15,9 @@ const camChay = m => {
     buong(ms = 260) { return Promise.all(['T', 'P'].map(t => C.dua(t, nghi(G[t].h), ms, 'io', { nam: .78, cao: .25 }))).then(() => { if (a.gia === G) a.gia = null; }); } };
   wait(9000).then(() => { if (a.gia === G) a.gia = null; }); return C;
 };
-// chỗ đứng giã: sát địch, xê quanh địch một góc để máy quay thấy rõ cả chày lẫn địch, thân cối không che mất
-const benCanh = (m, q, cach, goc = 42) => { const a = m.a, p = q.g.position, g0 = Math.atan2(a.nha.z - p.z, a.nha.x - p.x), X = v => v.clone().setY(.8).project(m.cam.c).x, o = X(p); let t = -1, D = null; for (const g of [-goc, 0, goc]) { const r = g0 + g * RAD, d = v3(p.x + Math.cos(r) * cach, 0, p.z + Math.sin(r) * cach), k = Math.abs(X(d) - o); if (k > t) { t = k; D = d; } } return { x: D.x, z: D.z, yaw: Math.atan2(p.x - D.x, p.z - D.z) / RAD }; };
 const tren = (m, q, lui = 0, ngang = 0) => () => { const a = m.a.g.position, p = q.g.position, d = v3(a.x - p.x, 0, a.z - p.z); if (d.lengthSq() < 1e-4) d.set(-m.a.s, 0, 0); d.normalize(); return v3(p.x + d.x * lui - d.z * ngang, 0, p.z + d.z * lui + d.x * ngang); };
 // một phiến cối đá thật: tròn dẹt, mặt phẳng nằm ngang; to là bề ngang, day là bề dày (chưa kể cần quay)
 const phienDa = (m, e, y, to, day) => { const T = m.vat('thot', to); if (!T) return null; T.ky = day / .7; T.position.set(e.x, y, e.z); T.nga = k => { T.scale.set(T.k26 * k, T.ky * k, T.k26 * k); }; T.nga(.02); T.hien_ = (ms = 180) => tw(ms, k => T.nga(k), 'back'); T.bien = (ms = 220) => tw(ms, k => T.nga(Math.max(.01, 1 - k)), 'in').then(() => m.bo(T)); return T; };
-// đá nằm trên người địch: địch lún tới đâu đá xuống tới đó, không bao giờ đâm vào thân
-const deTren = (m, T, q, san = 0) => { const h = q.diem.cao * q.to; let con = 1; const f = () => { T.position.y = san + h * q.B[q.k.goc].scale.y + (q.lat.position.y > .02 ? 0 : 0); }; f(); HX.them(() => { if (!con || !T.parent || !m.con) return 1; f(); }); return { tha() { con = 0; }, f }; };
 MUA.coi = {
   // Nghiến Hạt: trườn tới, cúi người cho vành thớt trên tì vào địch rồi quay tròn một vòng nặng, tia đá và hạt bắn theo tiếp tuyến
   async nghienhat(m) {

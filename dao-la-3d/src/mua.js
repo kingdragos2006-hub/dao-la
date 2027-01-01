@@ -53,6 +53,12 @@ function tuThe(a, ten, k = 1) {
     default: return O({ goc: {} }, { ham: {} }, { mom: {} });
   }
 }
+// ---- đồ vật chạm đúng người ---- (dùng chung mọi con)
+const dinhTren = (q, x, z, r = .2) => { q.g.updateMatrixWorld(true); const M = q.mesh, n = M.geometry.attributes.position.count, v = v3(), b = Math.max(1, Math.round(n / 1400)); let y = 0, gan = 9, yg = 0; for (let i = 0; i < n; i += b) { M.getVertexPosition(i, v); v.applyMatrix4(M.matrixWorld); const d = Math.hypot(v.x - x, v.z - z); if (d < r && v.y > y) y = v.y; if (d < gan) { gan = d; yg = v.y; } } return y || yg; }; // chỗ cao nhất của con q ngay dưới đầu chày
+// chỗ đứng cận chiến: sát địch, xê quanh địch một góc để máy quay thấy rõ cả chày lẫn địch, thân mình không che mất
+const benCanh = (m, q, cach, goc = 42) => { const a = m.a, p = q.g.position, g0 = Math.atan2(a.nha.z - p.z, a.nha.x - p.x), X = v => v.clone().setY(.8).project(m.cam.c).x, o = X(p); let t = -1, D = null; for (const g of [-goc, 0, goc]) { const r = g0 + g * RAD, d = v3(p.x + Math.cos(r) * cach, 0, p.z + Math.sin(r) * cach), k = Math.abs(X(d) - o); if (k > t) { t = k; D = d; } } return { x: D.x, z: D.z, yaw: Math.atan2(p.x - D.x, p.z - D.z) / RAD }; };
+// vật nặng T (gốc ở đáy) nằm trên người địch: địch lún tới đâu vật xuống tới đó, không bao giờ đâm vào thân
+const deTren = (m, T, q, san = 0) => { const h = q.diem.cao * q.to; let con = 1; const f = () => { T.position.y = san + h * q.B[q.k.goc].scale.y + (q.lat.position.y > .02 ? 0 : 0); }; f(); HX.them(() => { if (!con || !T.parent || !m.con) return 1; f(); }); return { tha() { con = 0; }, f }; };
 class Mua {
   constructor(c, S) {
     this.c = c; this.S = S; this.a = c.a; this.q = c.q; this.ds = c.ds; this.H = S.hieu; this.cam = S.cam; const k = c.k; this.he = typeof elKN === 'function' ? elKN(k, c.a.u.el) : c.d.el || c.a.u.el; this.C = HE26[this.he] || HE26.trang; this.lan = S.lanDien; S.dangMuc = this.a.id === 'muc' && this.a.evo < 2; this.don = []; this.a.dangDanh = 1; c.va = false; this.to = c.a.diem.cao * c.a.to / 1.7; this.nua = c.lon ? 1.25 : 1;
