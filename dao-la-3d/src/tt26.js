@@ -32,7 +32,7 @@ void main() { float cao = tm.y * .5 + .5, r = mp.y, gh = clamp(iT.x * 2.1 - cao 
 }
 
 // món nhỏ thay cho cả hiệu ứng khi đông: [miếng đất, mức đáng để ý, màu, cỡ]
-const TT_GON = { hen: ['bom', 18, null, .34], ngu: ['chuz', 17, '#8fb4ff', .34], te: ['set', 16, '#ffd21c', .3], khoa: ['khoac', 15, null, .34], bong: ['lua', 14, null, .28], doc: ['nam', 13, null, .32], gong: ['khiend', 12, null, .34], hoi: ['mam', 11, null, .32], gai: ['gai', 10, '#f0b23a', .3], nghen: ['xuong', 9, null, .4], nut: ['manh', 8, '#9aa6ae', .3], hang: ['mui', 7, null, .34], cham: ['ocsen', 6, null, .34], nhanh: ['canhg', 5, null, .34], cay: ['ot', 4, null, .34], uot: ['giot', 3, '#4ab4ee', .26], ne: ['vet', 2, '#58d6e8', .3], che: ['vien', 1, '#e8c878', 0] };
+const TT_GON = { hen: ['bom', 18, null, .34], ngu: ['chuz', 17, '#8fb4ff', .34], te: ['set', 16, '#ffd21c', .3], khoa: ['khoac', 15, null, .34], bong: ['lua', 14, null, .28], doc: ['nam', 13, null, .32], gong: ['khiend', 12, null, .34], hoi: ['mam', 11, null, .32], gai: ['gai', 10, '#f0b23a', .3], nghen: ['xuong', 9, null, .4], nut: ['manh', 8, '#9aa6ae', .3], hang: ['mui', 7, null, .34], cham: ['ocsen', 6, null, .34], nhanh: ['canhg', 5, null, .34], cay: ['khoi', 4, '#ea4a30', .2], uot: ['giot', 3, '#4ab4ee', .26], ne: ['vet', 2, '#58d6e8', .3], che: ['vien', 1, '#e8c878', 0] };
 
 class TT26 extends TrangThai {
   constructor(S) { super(S); this.vk = new VoKhien(S.s, {}); this.kh = new Map(); this.q = new Map(); }
@@ -106,7 +106,7 @@ class TT26 extends TrangThai {
     for (const c of this.S.cons) { const u = c.un; if (!u || !u.ttA) continue; const o = this.m.get(c) || {}; u.ttA.value.set(0, 0, 0, 0); u.ttB.value.set(0, 0, 0, 0); u.ttX.value.set(0, 0, 0, 0); let so = 0;
       for (const k in TT_DA_CUA) { const x = o[k]; if (!x) continue; const [v, e] = TT_DA_CUA[k]; let s = x.tat ? 1 - ttM(x.ra || 0) : ttM(x.vao == null ? 1 : x.vao); if (k === 'doc') s *= [0, .36, .62, .92][this.lop(c)]; if (!x.tat && (c.ttSoDinh || 0) > 1) s *= (c.ttSoDinh > 2 ? [.62, .3] : [.85, .6])[x.bac] * ttM(x.ro) || 0; u[v].value[e] = s; so += s; if (v === 'ttA') u.ttX.value[e] = k === 'te' ? (x.tat ? 0 : Math.max(x.xung, this.giat(this.S.t + c.ph))) : x.xung || 0; }
       const q = this.q.get(c); u.ttQ.value.z = 0; if (q) { q.t += dt / q.ms; if (q.t >= 1 || !c.song) this.q.delete(c); else { u.ttQ.value.set(-.25 + 1.6 * q.t, .2, q.a * Math.sin(Math.min(1, q.t * 1.15) * Math.PI), 0); u.ttM.value.set(q.mau); so += 1; } }
-      u.ttSo.value = so; u.ttC.value = c.diem.cao; if (!c.ttMatOk) { c.ttMatOk = 1; const L1 = c.luoi && c.luoi(c.u), m = L1 && L1.xuong.find(x => x[0] === 'mat'); if (m) u.ttMat.value.set(m[2], m[3], m[4], .155 * c.diem.cao); } }
+      const cy = o.cay; u.ttQ.value.w = cy ? (cy.tat ? 1 - ttM(cy.ra || 0) : ttM(cy.vao == null ? 1 : cy.vao)) * (.35 + .65 * ttM(cy.ro == null ? 1 : cy.ro)) : 0; so += u.ttQ.value.w; u.ttSo.value = so; u.ttC.value = c.diem.cao; if (!c.ttMatOk) { c.ttMatOk = 1; const L1 = c.luoi && c.luoi(c.u), m = L1 && L1.xuong.find(x => x[0] === 'mat'); if (m) u.ttMat.value.set(m[2], m[3], m[4], .155 * c.diem.cao); } }
   }
   quet(c, mau, ms = .8, a = 1) { this.q.set(c, { t: 0, ms, mau, a }); }
   // vệt sáng xoắn quanh thân từ chân lên đầu (hoặc ngược lại)
@@ -206,11 +206,11 @@ class TT26 extends TrangThai {
   nut(L, H, c, x, p, r, cao, t, dt, S) { const z = this.cz(c), n = H.nhe ? 4 : 7, s0 = this.vr(x), l = this.chon(c, x, 'm', n, .15, .9, a => Math.abs(a.x || 0) * 1.3 + (a.f > .5 ? -.3 : 0)), M = this.manh(x, 'm', n, this.mk('manh', n, '#aab6c2', 1.05)); l.forEach((a, i) => { this.cho(c, a); const k = .5 + .5 * Math.sin(t * 2.6 + i * 1.9), e = .04 + .14 * k * k, s = z * (.34 + .14 * ttN(i)) * s0; TTV.set(a.h.x + Math.sin(i) * .3 * k, a.h.y + .5 * k, a.h.z + Math.cos(i) * .3 * k); this.mieng1(M[i], TTU.copy(a.w).addScaledVector(a.h, e).clone(), TTV.clone(), s, s, i * 1.7); });
     x.n = (x.n || 0) + dt; if (x.n > .32 && !x.tat) { x.n = 0; const a = this.neoNgau(c); H._h('vien', a.w.x, a.w.y, a.w.z, a.h.x * .8, .5, a.h.z * .8, .07, ['#aab6c2', '#d98a50'][Math.random() * 2 | 0], { l: .7, g: 8 }); } }
 
-  // CAY MẮT: hai quả ớt dính trên đầu, nước mắt đất phọt hai bên
+  // CAY MẮT: quanh mắt và đỉnh đầu đỏ bừng, mắt nhắm tịt từng cơn, nước mắt đất phọt hai bên (không có quả ớt)
   vao_cay(c) { this.tung(c, 'vien', 12, ['#e8402a', '#ff9a3a', '#ffd24a'], 2.2); this.quet(c, '#ff4a2a', .6, .9); }
-  ra_cay(c, x) { this.roiRa(c, x, ['o']); }
-  cay(L, H, c, x, p, r, cao, t, dt, S) { const z = this.cz(c), s0 = this.vr(x), g = this.huongCam(p), d = c.noi('dinh'), cY = Math.cos(g), sY = Math.sin(g), O = this.manh(x, 'o', 2, this.mk('ot')); O.forEach((m, i) => { const s = i ? 1 : -1, n = .17 * Math.sin(t * 15 + i); this.datM(m, d.x + s * .34 * z * cY + sY * .12, d.y - .16 * z, d.z - s * .34 * z * sY + cY * .12, g, s * -.75 + n, .5 * z * s0); });
-    x.n = (x.n || 0) + dt; if (x.n > (H.nhe ? .22 : .12) && !x.tat) { x.n = 0; const m = c.noi('mieng'); for (const s of [-1, 1]) H._h('giot', m.x + s * .22 * z * cY, m.y + .22 * z, m.z - s * .22 * z * sY, s * cY * 1.5 + TTG(-.2, .2), TTG(1.1, 1.7), -s * sY * 1.5 + TTG(-.2, .2), .15 * z, '#6cc4ff', { keo: 1, nay: 0, g: 7, l: .6, sang: 1.1 }); } }
+  ra_cay(c) { const H = this.S.hieu, m = c.noi('dinh'); H.khoi2([m.x, m.y - .1, m.z], 3, { r: .25, to: .5, op: .55, len: 1.1, mau: '#ffb0a0', mau2: '#ffffff' }); }
+  cay(L, H, c, x, p, r, cao, t, dt, S) { const z = this.cz(c), g = this.huongCam(p), cY = Math.cos(g), sY = Math.sin(g); if (!x.tat && (t + c.ph) % 1.5 < .95) c.nhamT = Math.max(c.nhamT, 90);
+    x.n = (x.n || 0) + dt; if (x.n > (H.nhe ? .22 : .12) && !x.tat) { x.n = 0; const m = c.noi('mieng'); for (const s of [-1, 1]) H._h('giot', m.x + s * .22 * z * cY, m.y + .22 * z, m.z - s * .22 * z * sY, s * cY * 1.5 + TTG(-.2, .2), TTG(1.1, 1.7), -s * sY * 1.5 + TTG(-.2, .2), .19 * z, '#6cc4ff', { keo: 1, nay: 0, g: 7, l: .6, sang: 1.1 }); } }
 
   // NGHẸN: xương cá mắc ngang miệng, cổ phình lên xẹp xuống
   vao_nghen(c) { c.nhun(1.14, 90).then(() => c.nhun(.94, 120)).then(() => c.nhun(1, 200, 'back')); this.tung(c, 'vien', 7, ['#fbf2de', '#e8d8b8'], 1.4); }

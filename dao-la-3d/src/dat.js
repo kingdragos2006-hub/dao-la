@@ -65,6 +65,8 @@ if (ttSo > .001) {
   if (ttB.x > .001) { float n = smoothstep(.56, .66, nhT(vP0 * vec3(1.5, .22, 1.5) + vec3(0., gio * .3, 0.), wT).r); sm *= mix(vec3(1.), vec3(.56, .68, .84), ttB.x); ttG = max(ttG, ttB.x * (.72 + .28 * n)); ttE += n * vec3(.05, .16, .26) * ttB.x; }
   if (ttB.y > .001) { float v = smoothstep(.15, .05, s1.g), o = smoothstep(.34, .1, s1.g); sm = mix(sm, sm * .2, v * ttB.y); sm *= 1. + (o - v) * .35 * ttB.y; ttE += v * vec3(.5, .2, .05) * ttB.y * .35; }
   if (ttB.z > .001) sm = mix(sm, vec3(lT) * vec3(.62, .72, 1.15), ttB.z * .42 * smoothstep(-.1, .9, yT));
+  if (ttQ.w > .001) { // cay: đỏ bừng quanh mắt và trên đỉnh đầu, nhấp nhô theo nhịp thở
+    float m = smoothstep(2.9, .9, length((vP0 - ttMat.xyz) * vec3(.85, 1., 1.)) / ttMat.w) + .9 * smoothstep(.45, .9, yT + (s2.r - .5) * .25); sm = mix(sm, vec3(.86, .1, .05) * (.55 + .7 * lT), min(1., m) * ttQ.w * (.72 + .12 * sin(gio * 5.))); }
   if (ttB.w > .001) { float m = smoothstep(.42, .75, s2.r + (.5 - yT) * .3); ttE += m * vec3(.8, .1, .03) * ttB.w * (.5 + .4 * max(0., sin(gio * 8.))); }
   if (ttQ.z > .001) { float d = (yT - ttQ.x + (s1.r - .5) * .18) / ttQ.y; ttE += ttM * ttQ.z * (exp(-d * d * 3.) * 1.3 + smoothstep(.2, .02, s1.g) * smoothstep(0., -1.2, d) * smoothstep(-3.5, -1., d) * .8); }
 }`;
