@@ -293,7 +293,7 @@ const SAN = {
   amDo() {
     const g = this.am26 = new THREE.Group(), nho = m => { m.scale.setScalar(1e-4); m.position.set(0, -.5, 0); m.frustumCulled = false; g.add(m); return m; }, h = hinhLuoi('do_vien'), T = THREE, tam = (o, n) => { const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0], 3)); q.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(3 * n).fill(1), n)); q.setIndex([0, 1, 2]); q.computeVertexNormals(); return new T.Mesh(q, new T.MeshStandardMaterial(Object.assign({ vertexColors: true, side: T.DoubleSide, metalness: 0 }, o))); };
     this.amL = nho(vatDat('do_vien')); for (const bong of [true, false]) { const m = nho(new T.Mesh(h, new T.MeshStandardMaterial({ color: '#888888', roughness: .5, metalness: 0 }))); m.castShadow = true; m.receiveShadow = bong; } nho(tam({ roughness: .42 }, 3)); nho(tam({ transparent: true, roughness: .55 }, 4));
-    if (typeof HX === 'object' && HX.giuAm) for (const m of HX.giuAm()) nho(m); this.s.add(g); this.amN = 0;
+    if (typeof HX === 'object' && HX.giuAm) for (const m of HX.giuAm()) nho(m); if (typeof dungDemTrang === 'function') { const D = dungDemTrang(this.s, { dom: 1, suong: [[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]] }); D.nhom.visible = true; nho(D.nhom); } /* trời đêm trăng cũng dịch sẵn */ this.s.add(g); this.amN = 0;
   },
   amBuoc() { // khung nào sân rảnh thì giải nén và nạp một lưới mà các con đang trên sân sẽ cần; tám khung đầu còn vẽ mẫu để dịch bộ đổ màu, xong thì cất
     const g = this.am26; if (!g) return; this.amN++; if (this.amN < 8 || this.dangDien || this.amN % 2) { g.visible = this.amN < 8; return; } let id = null;
