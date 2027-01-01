@@ -25,8 +25,14 @@ def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì �
     open(f,'w',encoding='utf8').write(r); return r
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/tt26.js','src/mem.js','src/nuoc.js','src/cayphuong.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
-than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/tt26.js','src/mem.js','src/nuoc.js','src/cayphuong.js','src/demtrang.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
+# đạo cụ từng con dùng tới (đọc chuỗi trong mã cảnh của nó): vào trận thì giải nén sẵn đúng chừng đó
+cua={}
+for f in sorted(glob.glob(R+'/src/mua_*.js')+glob.glob(R+'/src/nghi_*.js')):
+    cua.setdefault(re.sub(r'^(mua|nghi)_','',ten(f)),set()).update(x[3:] for x in DC if re.search("['\"`](dc_)?"+re.escape(x[3:])+"['\"`]",open(f,encoding='utf8').read()))
+    if 'demTrang(' in open(f,encoding='utf8').read(): cua[re.sub(r'^(mua|nghi)_','',ten(f))].update(['trang','buitre_dem','caycau_dem','nhatranh_dem'])
+DC_CUA='const DC_CUA = '+json.dumps({k:sorted(v) for k,v in cua.items() if v},separators=(',',':'))+';\n'
+than=DC_CUA+'\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
 # tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
 TEN={'THREE'}
 for f in ['ghep/src/dau.js']+[f for f in MA if f]:

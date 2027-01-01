@@ -295,9 +295,10 @@ const SAN = {
     this.amL = nho(vatDat('do_vien')); for (const bong of [true, false]) { const m = nho(new T.Mesh(h, new T.MeshStandardMaterial({ color: '#888888', roughness: .5, metalness: 0 }))); m.castShadow = true; m.receiveShadow = bong; } nho(tam({ roughness: .42 }, 3)); nho(tam({ transparent: true, roughness: .55 }, 4));
     if (typeof HX === 'object' && HX.giuAm) for (const m of HX.giuAm()) nho(m); this.s.add(g); this.amN = 0;
   },
-  amBuoc() { // khung nào sân rảnh thì giải nén và nạp một lưới; tám khung đầu còn vẽ mẫu để dịch bộ đổ màu, xong thì cất
-    const g = this.am26; if (!g) return; this.amN++; let id = null; if (this.amN % 2 === 0 || this.dangDien) { if (this.dangDien) { g.visible = this.amN < 8; return; } } else for (const k in LUOI) if (!LUOI[k].am && /^(dc_|do_|songtrieu)/.test(k)) { id = k; break; }
-    if (id) { LUOI[id].am = 1; this.amL.geometry = hinhLuoi(id); } g.visible = this.amN < 8 || !!id;
+  amBuoc() { // khung nào sân rảnh thì giải nén và nạp một lưới mà các con đang trên sân sẽ cần; tám khung đầu còn vẽ mẫu để dịch bộ đổ màu, xong thì cất
+    const g = this.am26; if (!g) return; this.amN++; if (this.amN < 8 || this.dangDien || this.amN % 2) { g.visible = this.amN < 8; return; } let id = null;
+    if (this.amK !== this.khungN || this.amX !== !!LUOI.dc_trang) { this.amK = this.khungN; this.amX = !!LUOI.dc_trang; this.amQ = Object.keys(LUOI).filter(k => k.startsWith('do_')); if (typeof DC_CUA === 'object') for (const c of this.cons) for (const k of DC_CUA[c.u.id] || []) this.amQ.push('dc_' + k); }
+    while (this.amQ.length && !id) { const k = this.amQ.shift(); if (LUOI[k] && !LUOI[k].am) id = k; } if (id) { LUOI[id].am = 1; this.amL.geometry = hinhLuoi(id); } g.visible = !!id;
   },
   // dựng sân. cv: canvas #san, vung và dem: xem doiSan. Trả về false nếu máy không có WebGL2
   mo(cv, vung = 'da', dem = 0) {
@@ -383,7 +384,7 @@ const SAN = {
     this.tocK = 1; this.tocT = 0; this.dangDien = 0; this.conDanh = null;
     this.donVat();
     for (const c of this.cons) { c.dangDanh = 0; c.banDien = 0; c.n++; c.tdN = (c.tdN || 0) + 1; c.loeN = (c.loeN || 0) + 1; c.nhN = (c.nhN || 0) + 1; }
-    if (this.hieu) this.hieu.xoa(); HX.xoa(); if (this.tt) this.tt.boHet(); if (this.canh) this.canh.toi(0); this.toi_ = 0; this.dimDen(0);
+    if (this.dem26) this.dem26.xoa(); if (this.hieu) this.hieu.xoa(); HX.xoa(); if (this.tt) this.tt.boHet(); if (this.canh) this.canh.toi(0); this.toi_ = 0; this.dimDen(0);
     if (this.bien && this.bien.xoaBay) this.bien.xoaBay();
     if (this.cam) { this.cam.rg = 0; this.cam.khoaNC = 0; this.cam.n++; this.cam.dangVe = null; this.cam.toanCanh = true; this.cam.emVe = 1; }
   },
@@ -506,12 +507,12 @@ const SAN = {
     if (!calm()) await this.cam.ve(280);
     for (const c of this.cons) { this.bien.dongBo(c); if (this.tt) this.tt.dongBo(c); }
   },
-  nghi() { this.boSuong(); this.donVat(); anims = anims.filter(a => a.chu || this.rieng && !a.s3); this.tocK = 1; this.tocT = 0; this.conDanh = null; for (const c of this.cons) c.huy(); this.cons = []; this.bien.xoa(); this.hieu.xoa(); HX.xoa(); if (this.tt) this.tt.boHet(); if (this.luatN) this.luatN.bat(0); this.chon(null); this.luot(null); this.canh.toi(0); this.toi_ = 0; this.dimDen(0); this.cam.rg = 0; this.cam.ve(1); this.dangDien = 0; this.lanDien = (this.lanDien || 0) + 1; },
+  nghi() { if (this.dem26) this.dem26.xoa(); this.boSuong(); this.donVat(); anims = anims.filter(a => a.chu || this.rieng && !a.s3); this.tocK = 1; this.tocT = 0; this.conDanh = null; for (const c of this.cons) c.huy(); this.cons = []; this.bien.xoa(); this.hieu.xoa(); HX.xoa(); if (this.tt) this.tt.boHet(); if (this.luatN) this.luatN.bat(0); this.chon(null); this.luot(null); this.canh.toi(0); this.toi_ = 0; this.dimDen(0); this.cam.rg = 0; this.cam.ve(1); this.dangDien = 0; this.lanDien = (this.lanDien || 0) + 1; },
   // ---- chỉ báo lượt & mục tiêu (1.1: sáng viền thân + mũi tên trên đầu, bỏ hoàn toàn vòng tròn trên sàn) ----
   luot(u) { this.cl = u ? this.con(u) : null; },
   chon(ds, kieu) { const l = (ds || []).map(u => this.con(u)).filter(Boolean); this.dsChon = l; this.chonKieu = kieu || 'dich'; for (const c of this.cons) c.moTo = l.length && !l.includes(c) && c !== this.cl ? 1 : 0; this.bien.chon(l); },
   uoc(ds) { this.bien.uoc((ds || []).map(o => Object.assign({ c: this.con(o.u) }, { t: o.t, s: o.s, m: o.c })).filter(o => o.c)); },
-  dimDen(k) { const D = this.den, o = this.den0; if (!D || !o || !o.nang) return; D.nang.intensity = o.nang * (1 - .8 * k); D.troi.intensity = o.troi * (1 - .74 * k); D.lung.intensity = o.lung * (1 - .2 * k); },
+  dimDen(k) { const D = this.den, o = this.den0; if (!D || !o || !o.nang) return; D.nang.intensity = o.nang * (1 - .8 * k); D.troi.intensity = o.troi * (1 - .74 * k); D.lung.intensity = o.lung * (1 - .2 * k); const e = this.demK; if (e > 0) { D.nang.intensity += (o.nang * .3 - D.nang.intensity) * e; D.troi.intensity += (o.troi * .34 - D.troi.intensity) * e; D.lung.intensity += (3.6 - D.lung.intensity) * e; } },
   // ngón tay chạm vào con nào: so với hình bầu dục quanh thân trên màn hình
   cham(x, y) { let b = null, bd = 1.2; for (const c of this.cons) { const a = this.chieu(c.noi('tam')), h = this.chieu(c.noi('dinh')), f = this.chieu(c.noi('chan')), cy = (h.y + f.y) / 2, ry = Math.max(26, Math.abs(f.y - h.y) / 2 + 8), rx = Math.max(26, ry * .82), d = Math.hypot((x - a.x) / rx, (y - cy) / ry) + (c.song ? 0 : .35); if (d < bd) { bd = d; b = c; } } return b && b.u; },
   chieu(p) { const q = p.clone().project(this.cam.c); return { x: (q.x + 1) / 2 * this.w, y: (1 - q.y) / 2 * this.h, z: q.z }; }, // điểm trên sân sang px màn hình
@@ -553,7 +554,7 @@ const SAN = {
     this.conDanh = a; this.mauRoi = MAU_ROI[(d && d.el) || a.u.el] || '#fff0cf';
     this.am('card'); this.bien.vaoChieu(a, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof MUA === 'object' && MUA[a.id] && MUA[a.id][k] && (x => { x.khoa = k; return dienMua.call(this, x, MUA[a.id][k]); })) || (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
     try { await f.call(this, c); } catch (er) { console.error('dien', a.id, e.c, er); a.ve(150); a.veNha(200, 0); }
-    finally { if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
+    finally { if (this.dem26) this.dem26.tat(460); if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
     if (this.lanDien !== lan) return; await c.trung(); await c.hau(); await chay(duoi, {}); if (this.toi_ > .01) this.toi(0, 260); if (this.hieu && this.hieu.D) this.hieu.D.roi(null); if (!this.cam.toanCanh) await (this.cam.dangVe || this.cam.ve(280)); await this.xepChe();
   },
   // cách đánh tạm cho con chưa có động tác riêng
@@ -616,7 +617,7 @@ const SAN = {
         } else c.un.vienK.value = 0;
       }
     }
-    this.cam.buoc(dt); this.canh.capNhat(this.t, s); if (this.sg) this.veSuong(dt); this.hieu.capNhat(s); HX.CL.k = (this.hieu.nhe ? .45 : 1) * (calm() ? .3 : 1); HX.buoc(d, this.h * (this.r.getPixelRatio ? this.r.getPixelRatio() : 1)); this.bien.capNhat(dung ? dt : d, dt);
+    this.cam.buoc(dt); this.canh.capNhat(this.t, s); if (this.sg) this.veSuong(dt); this.hieu.capNhat(s); HX.CL.k = (this.hieu.nhe ? .45 : 1) * (calm() ? .3 : 1); if (this.dem26) this.dem26.buoc(d); HX.buoc(d, this.h * (this.r.getPixelRatio ? this.r.getPixelRatio() : 1)); this.bien.capNhat(dung ? dt : d, dt);
   },
   // ---- sương quấn chân ---- ds: những con quê Bãi Sương (hai vòng đầu được nhẹ đòn), null là tan
   suong(ds) {
