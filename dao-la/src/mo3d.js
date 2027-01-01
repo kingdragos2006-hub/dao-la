@@ -528,7 +528,7 @@ const Dao3D = window.Dao3D = {
     if (!this.duoc()) return null;
     const b = this.mo(chu, st.sel);
     if (!b || !b.mo_) return null;
-    if (st.leo != null) { const T = Tran3D, L = T.M && T.M.LUOI, t = ['troi', 'cay'].filter((k, i) => !L[i ? 'cl_so' : 'tr_giot'] && T.TEP[k]); if (t.length) { if (!this._taiLeo) { this._taiLeo = 1; Promise.all(t.map(k => T.tep(k))).then(() => { this._taiLeo = 0; nudge(400); }, e => { console.warn('tải Cây Đa', e); this._taiLeo = 0; this.hong++; }); } return null; } } // cành lá và thời tiết tải riêng, chưa xong thì vẽ cảnh phẳng
+    if (st.leo != null) { const T = Tran3D, L = T.M && T.M.LUOI, t = ['troi', 'cay'].filter((k, i) => !L[i ? 'cl_so' : 'tr_giot'] && T.TEP[k]); if (t.length) { if (!this._taiLeo && !(this._hongLeo > 1)) { this._taiLeo = 1; Promise.all(t.map(k => T.tep(k))).then(() => { this._taiLeo = 0; nudge(400); }, e => { console.warn('tải Cây Đa', e); this._taiLeo = 0; this._hongLeo = (this._hongLeo || 0) + 1; }); } return null; } } // cành lá và thời tiết tải riêng, chưa xong thì vẽ cảnh phẳng
     try {
       const nhe3 = S && S.opt && S.opt.c3 === 'nhe';
       const q = Math.min(Math.max(RS(), nhe3 ? 1.15 : 1.65), nhe3 ? 1.25 : 2.25, Math.sqrt((nhe3 ? 9.5e5 : 2.4e6) / Math.max(1, w * h)));
