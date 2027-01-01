@@ -263,7 +263,7 @@ const TIENG_CANH = {
     phephay_1: '%1.12 vat1=la_xao suoi1=~gio_quat!.8 suoi3=~gio_quat*1.06!.8 suoi5=~gio_quat*.95!.8 suoi7=~gio_quat*1.1!.8+la_xao!.6 hit1=~vut_nang!.8+loc*1.2!.6@60 big1=~gio_giat*1.15+dat_phich!.5+la_xao!.7',
     mocau_quatbat: '%1.07 card1=~vut!.5@250+~vut_nang@502 no1=la_quat*.85+~gio_quat!.8+~vu_to!.8@101 no2=la_quat*.78+~gio_giat*1.1+dat_vo!.5',
     keomo_1: '%1.17 moc=dat_troi hien=la_xao vo=mong_nhe!.5 hit1=la_quat!.7+dat_vo!.5+rom_keo*.8@90+da_keo*1.3!.6@160+rom_keo*.75@700 @keo1=am_ap!.5',
-    chintrau: '%.92 leaf1=~gio_quat!.7 leaf2=~gio_quat*1.06!.7 leaf3=trau_rong*1.1!.7 vat1=dan_trau vat7=dan_trau*.95 no1=dat_rung!.7@49+da_nang!.8+dat_phich no2=da_nang*.94!.9+no_vua!.5 vat6=trau_rong*.95!.5 vat11=dan_trau*.9!.7',
+    chintrau: '%.92 leaf1=~gio_quat!.7 leaf2=~gio_quat*1.06!.7 leaf3=trau_rong*1.1!.7 vat1=dan_trau vat7=dan_trau*.95 no1=dat_rung!.7@33+da_nang!.8+dat_phich no2=da_nang*.94!.9+no_vua!.5 vat6=trau_rong*.95!.5 vat11=dan_trau*.9!.7',
     mocau_khoactoi: '%1.34 hien=la_xao*.8 vo1=vai_trum!.7 card2=vai_trum+la_xao!.8 vo2=mong_nhe!.5 @shield1=am_ap!.5',
     quatnguoc_2: '%1.24 lao=~vut lao1=xoay_tit!.6@700 no1=la_quat*.95 no2=la_quat*1.03 big1=la_quat*.85+~gio_quat no3=dat_vo!.6 @shield1=vai_trum!.7',
     keomo_2: '%1.12 0=mua_rao hien=vai_phat*.8+la_xao!.7 leaf1=loi_bun!.7@148+mua_mai@448+loi_bun*1.05!.7@598+mua_mai*1.1@848+loi_bun!.7@1048+mua_mai@1298 @keo1=am_ap!.5',
