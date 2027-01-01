@@ -78,7 +78,7 @@ class Con {
   }
   nhun(k, ms = 120, ease = 'out') { return this.dong({ goc: { s: [1 / Math.sqrt(k), k, 1 / Math.sqrt(k)] } }, ms, ease); } // bẹp (k<1) hoặc vươn (k>1) cả con, giữ nguyên thể tích
   // ---- dời cả con ---- o: {x, z, y, yaw}; cao: nhảy vòng cung cao bao nhiêu
-  di(o, ms = 260, { cao = 0, ease = 'io' } = {}) { const n = ++this.n, p = this.g.position, a = [p.x, p.y, p.z, this.yaw], b = [o.x == null ? a[0] : o.x, o.y == null ? 0 : o.y, o.z == null ? a[2] : o.z, o.yaw == null ? a[3] : o.yaw]; return tw(ms, k => { if (this.n !== n) return; p.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(clamp(k, 0, 1) * Math.PI) * cao, a[2] + (b[2] - a[2]) * k); if (o.yaw != null) this.yaw = a[3] + (b[3] - a[3]) * k; }, ease); }
+  di(o, ms = 260, { cao = 0, ease = 'io' } = {}) { const n = ++this.n, p = this.g.position, a = [p.x, p.y, p.z, this.yaw], b = [o.x == null ? a[0] : o.x, o.y == null ? 0 : o.y, o.z == null ? a[2] : o.z, o.yaw == null ? a[3] : o.yaw]; return tw(ms, k => { if (this.n !== n) return; p.set(a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k + Math.sin(clamp(k, 0, 1) * Math.PI) * cao, a[2] + (b[2] - a[2]) * k); if (!o.xoay) this.yaw = a[3] + (b[3] - a[3]) * k; }, ease); }
   huongToi(q) { const p = q.g ? q.g.position : q, d = Math.atan2(p.x - this.g.position.x, p.z - this.g.position.z) / RAD; return d; } // góc để nhìn thẳng vào một con hoặc một điểm
   truoc(q, cach = 1.25) { const p = q.g.position, dx = this.nha.x - p.x, dz = this.nha.z - p.z, l = Math.hypot(dx, dz) || 1; return { x: p.x + dx / l * cach, z: p.z + dz / l * cach, yaw: this.huongToi(q) }; } // chỗ đứng sát trước mặt con q
   // sang đứng chỗ khác (0, 1, 2) cùng phe
