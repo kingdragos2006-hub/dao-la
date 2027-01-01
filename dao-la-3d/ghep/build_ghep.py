@@ -51,8 +51,43 @@ def con(k,s):
 dien=lambda k:[f'src/{x}_{k}.js' for x in ('dien','nghi','mua') if (x,k)!=('dien','chung') and os.path.exists(f'{R}/src/{x}_{k}.js')] # dien_chung.js là bộ động tác chung, không phải của Bánh Chưng
 for k in THU:
     id=k if k in LU and not k[-1] in '12' else k[:-1]; con('thu/'+k,luoi(k)+'\n'.join(d(f) for f in dien(id)))
-if DC: con('dc','\n'.join(luoi(k) for k in DC))
-if DAO: con('dao','\n'.join(luoi(k) for k in DAO)+d('src/dao_so.js'))
+# ---- đạo cụ chia gói theo chủ: mỗi con thú, mỗi món Hành trang một gói 3d/dc/<chủ>.js, trận có ai thì tải gói của người đó ----
+# dc_dung.json: món nào lúc diễn thật được con nào, món nào hỏi tới (ghi bằng tools/ghi_dc.cjs). Cộng thêm tên đọc thấy trong mã cảnh riêng của từng con.
+# Món hai chủ trở lên thì chép vào gói của từng chủ; món to mà nhiều chủ thì đứng riêng một gói, sổ DC_KEM ghi ai cần kèm gói nào. Món không ai dùng nằm ở dc/le, trận không tải.
+motlan=lambda s:re.sub(r'^LUOI\["(\w+)"\] = ',r'LUOI["\1"] = LUOI["\1"] || ',s,flags=re.M) # hai gói cùng có một món thì giữ bản tới trước
+if DC:
+    so=json.load(open(Q+'/dc_dung.json',encoding='utf8'));chu={k[3:]:set() for k in DC};KEM={}
+    for k,v in so.items():
+        if k in chu: chu[k]|=set(v)
+    tinh={k:set() for k in chu}
+    for f in sorted(glob.glob(R+'/src/mua_*.js')+glob.glob(R+'/src/nghi_*.js')+glob.glob(R+'/src/dien_*.js')):
+        c=re.sub(r'^(mua|nghi|dien)_','',ten(f))
+        if c in ('chung','hanhtrang') and ten(f).startswith('dien_'): continue
+        s_=open(f,encoding='utf8').read()
+        for k in chu:
+            if re.search("['\"`](dc_)?"+re.escape(k)+"['\"`]",s_): tinh[k].add(c)
+        if 'demTrang(' in s_:
+            for k in ('trang','buitre_dem','caycau_dem','nhatranh_dem'): chu[k].add(c)
+    for k,v in tinh.items():
+        if len(v)<8: chu[k]|=v # nhiều hơn thế là chữ trùng tên khớp, tên hạt chứ không phải đạo cụ
+    for k in list(chu): # một họ đánh số (socdai0, socdai1...) thì đi cùng nhau
+        m=re.fullmatch(r'(\D+)\d',k)
+        if m: chu[k]=set().union(*(chu[x] for x in chu if re.fullmatch(re.escape(m[1])+r'\d',x)))
+    for k in ('non',): chu[k]={'chung_'} # trạng thái, con nào cũng dính được
+    for k in ('trongdong','trongle','denlong'): chu[k].add('luat_') # đồ bày theo luật sân
+    GOI={}
+    for k,v in chu.items():
+        to=os.path.getsize(f'{DEM}/dc_{k}.js')
+        if len(v)>=3 and to>18000 or len(v)==2 and to>45000:
+            GOI['k_'+k]=[k]
+            for c in v: KEM.setdefault(c,[]).append('k_'+k)
+        else:
+            for c in v or ['le_']: GOI.setdefault(c,[]).append(k)
+    for c in sorted(GOI): con('dc/'+c,motlan('\n'.join(luoi('dc_'+k) for k in sorted(GOI[c]))))
+TET=set(re.findall(r"'(dao_\w+)'",d('src/san_tet.js')))
+if DAO:
+    con('dao','\n'.join(motlan(luoi(k)) if k=='dao_tet' else luoi(k) for k in DAO)+d('src/dao_so.js'))
+    con('tet',motlan('\n'.join(l for l in luoi('dao_tet').split('\n') if re.match(r'LUOI\["(\w+)"\]',l) and re.match(r'LUOI\["(\w+)"\]',l)[1] in TET))) # đồ Tết bày quanh sân trận, khỏi phải tải cả hòn đảo
 if TROI: con('troi','\n'.join(luoi(k) for k in TROI))
 if CAY: con('cay','\n'.join(luoi(k) for k in CAY)+d('src/cay_so.js')) # Cây Đa để leo
 for v,l in VUNG.items(): con('san/'+v,'\n'.join(luoi(k) for k in l)+('' if v=='da' else d(f'src/canh_{v}.js')))
@@ -63,7 +98,7 @@ shutil.rmtree(RA+'/3d',ignore_errors=True);TEP={}
 for k,s in ra.items():
     m=ma(s);s=s.replace('%%MA%%',m);assert '</script' not in s.lower() and '<!--' not in s,k
     p=f'{RA}/3d/{k}.js';os.makedirs(os.path.dirname(p),exist_ok=True);open(p,'w',encoding='utf8',newline='\n').write(s);TEP[k]=[len(s.encode()),m]
-nap=d('ghep/src/nap.js').replace('{/*TEP*/}',json.dumps(TEP,separators=(',',':')));assert '</script' not in nap.lower() and '<!--' not in nap
+nap=d('ghep/src/nap.js').replace('{/*TEP*/}',json.dumps(TEP,separators=(',',':'))).replace('{/*KEM*/}',json.dumps({k:sorted(v) for k,v in sorted(KEM.items())},separators=(',',':')));assert '</script' not in nap.lower() and '<!--' not in nap
 open(RA+'/nap.js','w',encoding='utf8',newline='\n').write(nap);json.dump({'nap':len(nap.encode()),'tep':{f'3d/{k}.js':v[0] for k,v in TEP.items()}},open(RA+'/tep.json','w'),indent=1)
 kb=lambda n:f'{n/1024:.0f}';t=[TEP[k][0] for k in TEP if k.startswith('thu/')]
 print('nap.js',kb(len(nap.encode())),'KB, ma.js',kb(TEP['ma'][0]),'KB;','sân:',', '.join(f"{k[4:]} {kb(TEP[k][0])}" for k in TEP if k.startswith('san/')))

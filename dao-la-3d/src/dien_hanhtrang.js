@@ -245,6 +245,7 @@ const dienHanhTrang = (() => {
   return async function dienHanhTrang(e, fight) {
     const fn = BAN_DO[e.k];
     if (!fn || !SAN.mo_ || SAN.dong_) return false;
+    if (typeof Tran3D === 'object' && Tran3D.goiDC) { await Tran3D.du(Tran3D.goiDC([e.k])); if (!SAN.mo_ || SAN.dong_ || fight && fight.dead) return true; } // đồ của món này tải sau lúc vào trận, bấm sớm quá thì chờ nó tới
     const S = SAN, H = S.hieu, lon = !!BAU[e.k];
     const d = BAU[e.k] || QUA[e.k];
     let ds = [];
@@ -255,10 +256,8 @@ const dienHanhTrang = (() => {
       ds = fight && fight.b ? fight.b.live(phe).map(u => S.con(u)).filter(Boolean) : S.cons.filter(c => c.side === phe && c.song);
     }
     if (fight) {
-      fight.hien = { k: e.k, ten: e.ten, e: 0, x: W / 2, y: 74, z: lon ? 56 : 50, a: 1, tren3d: 1 };
       if (e.n != null) fight.bn = e.n;
       if (typeof H3 === 'object') H3.ban = 1;
-      tw(180, k => { if (fight.hien) fight.hien.e = k; }, 'back');
     }
     try {
       await fn(S, H, ds, e, fight);
@@ -269,8 +268,6 @@ const dienHanhTrang = (() => {
       if (H && H.D) H.D.roi(null);
       if (S.toi_ > .01) S.toi(0, 260);
       if (!S.cam.toanCanh) S.cam.ve(260);
-      const n = fight && fight.hien;
-      if (n) tw(160, k => { n.a = 1 - k; }, 'out').then(() => { if (fight.hien === n) fight.hien = null; if (typeof H3 === 'object') H3.ban = 1; });
     }
     return true;
   };

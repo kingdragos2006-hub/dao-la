@@ -14,13 +14,13 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
   const tt = read('dao-la-3d/src/trangthai.js');
   const dcSrc = read('dao-la-3d/src/dien_chung.js');
   const maJs = read('dao-la/3d/ma.js');
-  const dcJs = read('dao-la/3d/dc.js');
+  const dcTep = fs.readdirSync(path.join(ROOT, 'dao-la/3d/dc')), dcDoc = dcTep.map(f => read('dao-la/3d/dc/' + f)); // đạo cụ chia gói theo chủ
 
   T('san3.js không còn vòng chân bẹt vongChan / TorusGeometry', !/\bvongChan\b/.test(san3) && !/TorusGeometry/.test(san3));
   T('san3.js căn tâm từng sân (TAM_SAN: da, suong, sam, nom, xem) và xếp cân đội 2 con (CHO2)', /\bTAM_SAN\b/.test(san3) && /\bCHO2\b/.test(san3) && /da:\s*\[0,\s*1\.35\]/.test(san3));
   T('sang.js không vẽ vòng/đĩa tròn bẹt SK.tron hay SK.den', !/SK\.tron\b/.test(sang) && !/SK\.den\b/.test(sang));
   T('ma.js hợp lệ cú pháp JS', (() => { try { new vm.Script(maJs); return true; } catch (e) { console.log(e); return false; } })());
-  T('dc.js hợp lệ cú pháp JS', (() => { try { new vm.Script(dcJs); return true; } catch (e) { console.log(e); return false; } })());
+  T('mọi gói dc/*.js hợp lệ cú pháp JS', (() => { try { dcDoc.forEach(x => new vm.Script(x)); return true; } catch (e) { console.log(e); return false; } })());
 
   const HE12 = ['lua', 'nuoc', 'co', 'dat', 'dien', 'gio', 'bang', 'sat', 'doc', 'vo', 'via', 'dem'];
   for (const h of HE12) {
@@ -36,19 +36,19 @@ const read = p => fs.readFileSync(path.join(ROOT, p), 'utf8');
     T(`${f} khai báo thoiTiet`, /\bthoiTiet\b/.test(read(f)));
   }
 
-  // Giải gói 3d/dc.js qua Tran3D giả lập để kiểm tra đủ 49 đạo cụ và mọi dc được VAT tham chiếu đều tồn tại
+  // Giải các gói 3d/dc/*.js qua Tran3D giả lập để kiểm tra đủ 49 đạo cụ và mọi dc được VAT tham chiếu đều tồn tại
   const pack = {};
   const gDc = { Tran3D: { nhan: () => true, them: fn => fn({ LUOI: pack, VA: {}, a: 0, b: 0, h: 0, n: 0, p: 0, q: 0, y: 0, z: 0 }) } };
-  vm.runInNewContext(dcJs, gDc);
+  for (const x of dcDoc) vm.runInNewContext(x, gDc);
   const dcNames = Object.keys(pack).filter(k => k.startsWith('dc_'));
-  T('3d/dc.js chứa đủ 78 đạo cụ đất sét (49 cũ + 29 mới)', dcNames.length >= 78, 'có ' + dcNames.length);
+  T('3d/dc/ chứa đủ 78 đạo cụ đất sét (49 cũ + 29 mới)', dcNames.length >= 78, 'có ' + dcNames.length);
   T('trangthai.js có trạng thái đổi dạng dang2', /\bdang2\s*\(/.test(tt));
 
-  // Đối chiếu mọi dc_... trong VAT và mọi dien_*.js đều nằm trong dc.js
+  // Đối chiếu mọi dc_... trong VAT và mọi dien_*.js đều nằm trong 3d/dc/
   const allDien = fs.readdirSync(path.join(ROOT, 'dao-la-3d/src')).filter(f => f.startsWith('dien_')).map(f => read('dao-la-3d/src/' + f)).join('\n');
   const vatRefs = [...new Set((allDien.match(/dc_[a-z0-9_]+/g) || []))];
   const thieu = vatRefs.filter(k => !pack[k]);
-  T('mọi đạo cụ VAT & dien_*.js tham chiếu đều có trong dc.js', thieu.length === 0, 'thiếu: ' + thieu.join(','));
+  T('mọi đạo cụ VAT & dien_*.js tham chiếu đều có trong 3d/dc/', thieu.length === 0, 'thiếu: ' + thieu.join(','));
   T('VAT.chintrau có đàn 3 bò + 9 trâu = 12 con', /chintrau\s*:\s*\{[^}]*dan:\s*\[\['dc_bo',\s*3\],\s*\['dc_trau',\s*9\]\]/.test(dcSrc));
 
   // 2. Kiểm tra trong game chạy thật: Nhạc Đông Ấm mặc định, đổi 20 lần trong Cài đặt, đủ 8 bài _dg, CAP_NHAT v2.5

@@ -120,6 +120,7 @@ class Fight3 extends Fight {
     TG.sanTran(b2.units);
     this.v = new Map(b2.units.map(u => { const dead0 = u.hp <= 0; return [u, { dx: 0, dy: dead0 ? 8 : 0, sc: dead0 ? .88 : 1, rot: dead0 ? (u.side ? .14 : -.14) : 0, flash: 0, hp: u.hp, ghost: u.hp, sh: u.shield, no: u.no, fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null, dk: dead0 ? .72 : 0, a: 1, shk: 0 }]; }));
     // bảo đảm lưới quái đợt mới đã sẵn sàng (thường đã tải sẵn từ lúc vào trận)
+    if (typeof Tran3D === 'object' && Tran3D.du) { const q = b2.units.filter(u => u.side); await Tran3D.du([...q.map(u => 'thu/' + khoaDang(u)), ...Tran3D.goiDC(q.map(u => u.id))], 9000); if (this.dead || !(this instanceof Fight3)) return; }
     const cat = b2.units.filter(u => u.side && !daNan(u));
     if (cat.length && typeof CAT !== 'undefined' && CAT.chuan) await CAT.chuan(cat);
     for (const u of b2.units) if (u.side && daNan(u)) hinhLuoi(khoaDang(u));
@@ -226,22 +227,10 @@ class Fight3 extends Fight {
   }
   // báo cho lớp biển tên biết nút nào đang chiếm chỗ trên sân (px)
   vatChu(g, xoay) { const l = [], o = (x, y, w, h) => { const [a, b] = pxNgang(x, y); l.push([a, b, a + w * U, b + h * U]); }; if (this.b.bau) o(W - 62, g.top, 62 + OX, 62); if (this.ht.qua.some(Boolean)) o(W - 62, g.top + 84, 62 + OX, 62); if (xoay) o(W - 110, g.top, 46, 46); const tdR = this.khungLuot(g, (this.x && this.x.qv) || this.qv || []); if (tdR) o(-OX, tdR.y - 4, tdR.x + tdR.w + OX + 8, tdR.h + 8); SAN.vatChu = l; }
-  // quà, bảo vật, sức vùng: khi diễn 3D thì hiện băng tên gọn ở trên cao để nhường trọn sân khấu cho đạo cụ 3D
+  // quà, bảo vật dùng trong trận 3D thì cảnh diễn tự nói, không có bảng tên (tên nằm ở nhật ký). Khung này chỉ còn cho lúc cảnh 3D không dựng được
   veHien() {
-    const n = this.hien, e = clamp(n.e, 0, 1.15);
+    const n = this.hien;
     G.save(); G.globalAlpha = clamp(n.a, 0, 1);
-    if (n.tren3d) {
-      const lon = !!BAU[n.k], ic = lon ? 34 : 30, zT = lon ? 18 : 16.5;
-      const w = clamp(tw_(n.ten, zT, 'd') + ic + 38, 160, W - 40), h = ic + 12;
-      G.translate(n.x, n.y); G.scale(.86 + .14 * e, Math.max(.01, e));
-      glowBox(-w / 2, -h / 2, w, h, lon ? '#ffd84a' : '#ffe99c', .85);
-      rr(-w / 2, -h / 2, w, h, h / 2, lon ? 'rgba(42,18,16,.92)' : 'rgba(14,32,38,.9)', lon ? GOLD : '#ffe28a', lon ? 3 : 2.5);
-      rr(-w / 2 + 6, -ic / 2, ic, ic, ic * .35, '#fff6dd', INK, 2);
-      ico(G, n.k, -w / 2 + 6 + ic * .1, -ic * .4, ic * .8);
-      tx(n.ten, -w / 2 + ic + 18, .5, zT, '#ffe9a3', { f: 'd', out: INK, ow: 4.5, max: w - ic - 28 });
-      G.restore();
-      return;
-    }
     const z = n.z * n.e;
     glowBox(n.x - z / 2, n.y - z / 2, z, z, '#ffe58a', .9); rr(n.x - z / 2, n.y - z / 2, z, z, z * .26, '#fff6dd', INK, 3.5); ico(G, n.k, n.x - z * .41, n.y - z * .41, z * .82); if (n.z > 60) tx(n.ten, n.x, n.y + z / 2 + 15, 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 6, max: W - 40 }); G.restore();
   }

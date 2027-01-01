@@ -200,7 +200,7 @@ const Xem3D = window.Xem3D = {
     if (cu && cu.chu === chu && cu.k === k) { cu.lv = lv; return cu; }
     const cungChu = !!(cu && cu.chu === chu), s = this.S = { chu, id, evo, lv, k, san: 0, cuoi: -1, dang: 1, choChieu: null, doi: (cu ? cu.doi : 0) + 1, tVe: 0 };
     if (cu && cu.tVe) { clearTimeout(cu.tVe); cu.tVe = 0; }
-    const T = Tran3D, tep = ['ma']; if (T.TEP.dc) tep.push('dc'); if (T.TEP['thu/' + k]) tep.push('thu/' + k);
+    const T = Tran3D, tep = ['ma', ...T.goiDC([id])]; if (T.TEP['thu/' + k]) tep.push('thu/' + k);
     const bat = async () => {
       if (this.S !== s || scr !== chu) return;
       const M = T.M; if (!M || !M.SAN || M.H3 && M.H3.chuan) return;
@@ -371,8 +371,7 @@ const XemHT3D = window.XemHT3D = {
     Xem3D.tha(); Thu3D.tha(); if (typeof Dao3D !== 'undefined' && Dao3D.dong) Dao3D.dong();
     const s = this.S = { chu, k, san: 0, dang: 0, doi: (cu ? cu.doi : 0) + 1, hong: 0 };
     const { b } = this.dungTran(k);
-    const T = Tran3D, tep = ['ma', 'san/da'];
-    if (T.TEP.dc) tep.push('dc');
+    const T = Tran3D, tep = ['ma', 'san/da', ...T.goiDC([k])];
     for (const u of b.units) {
       const tk = 'thu/' + u.id + (+u.evo || '');
       if (T.TEP[tk] && !tep.includes(tk)) tep.push(tk);
@@ -545,13 +544,6 @@ const Dao3D = window.Dao3D = {
               nudge(300);
             }).catch(() => {});
           }
-        }
-        if (T.TEP.dc && !L.dc_chuamay && !this._taiDc) {
-          this._taiDc = 1;
-          T.tep('dc').then(() => {
-            if (this.B && this.B.mo_ && this.B.nangCapDaoAsset3D) this.B.nangCapDaoAsset3D();
-            nudge(300);
-          }).catch(() => {});
         }
       }
       b.dongBoThu(ds, (id, evo) => artOf(id, evo, 96));

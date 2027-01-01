@@ -3,6 +3,7 @@
 // Bên ngoài chỉ gọi: tranMoi(at) thay cho new Fight(at); S.opt.b3 = 0 là đánh 2D, không ghi gì là 3D.
 const Tran3D = window.Tran3D = {
   TEP: {/*TEP*/}, // tên file: [byte, mã nội dung], build_ghep.py điền
+  KEM: {/*KEM*/}, // chủ nào cần kèm gói đạo cụ dùng chung nào, build_ghep.py điền
   goc: '3d/', da: new Set(), cu: new Set(), cho: new Map(), hang: [], M: null, loi: 0, gl: null, viec: Promise.resolve(), CHO: 20000,
   // máy có mở được WebGL2 không, thử một lần
   coGL() { if (this.gl === null) try { const g = mkCanvas(4, 4).getContext('webgl2'); this.gl = !!g; const x = g && g.getExtension('WEBGL_lose_context'); if (x) x.loseContext(); } catch (e) { this.gl = false; } return this.gl; },
@@ -26,16 +27,25 @@ const Tran3D = window.Tran3D = {
   // cảnh 2D của trận ứng với sân nào: [sân, có phải ban đêm]
   sanCua(sc) { const m = /^(suong|nom|sam)(_d)?$/.exec(sc); return m ? [m[1], m[2] ? 1 : 0] : ['da', /_d$/.test(sc) ? 1 : 0]; },
   // những file một trận cần. Con nào chưa có bản nặn thì thôi, trong trận nó là hình đất cắt
-  can(sc, units) { const s = 'san/' + this.sanCua(sc)[0], l = ['ma', this.TEP[s] ? s : 'san/da']; if (this.TEP.dc) l.push('dc'); for (const u of units) { const k = 'thu/' + u.id + (+u.evo || ''); if (this.TEP[k] && !l.includes(k)) l.push(k); } return l; },
+  // gói đạo cụ của từng chủ: con thú, món Hành trang, 'luat_' là đồ bày theo luật sân, 'chung_' ai cũng cần
+  goiDC(chu) { const l = []; for (const c of ['chung_', ...chu]) for (const k of [c, ...this.KEM[c] || []]) { const t = 'dc/' + k; if (this.TEP[t] && !l.includes(t)) l.push(t); } return l; },
+  LUAT_DC: new Set(['Trống hội', 'Đêm hội']), // luật khác thì đồ trong sân nằm ở troi.js
+  can(sc, units, luat) { const s = 'san/' + this.sanCua(sc)[0], l = ['ma', this.TEP[s] ? s : 'san/da']; for (const u of units) { const k = 'thu/' + u.id + (+u.evo || ''); if (this.TEP[k] && !l.includes(k)) l.push(k); } return [...l, ...this.goiDC([...units.map(u => u.id), ...luat && this.LUAT_DC.has(luat.ten) ? ['luat_'] : []])]; },
+  // chưa cần ngay lúc mở màn thì để trận bắt đầu rồi mới tải dần, từng file một: quái đợt sau, quà và bảo vật hai bên, đồ Tết bày quanh sân
+  sau(units, qua) { const l = []; if (this.TEP.troi) l.push('troi'); for (const u of units) { const k = 'thu/' + u.id + (+u.evo || ''); if (this.TEP[k] && !l.includes(k)) l.push(k); } const s = this.goiDC([...units.map(u => u.id), ...qua.filter(Boolean)]); if (this.TEP.tet && (typeof tetOn !== 'function' || tetOn())) s.push('tet'); return [...new Set([...l, ...s])]; },
+  quaCua(b) { return [...(b.qua2 || []).flat(), ...(b.bau2 || []).map(x => x && x.k)]; },
+  async taiSau(f) { for (const k of this.sau(f.tran && f.tran.dots ? f.tran.dots.flat() : [], this.quaCua(f.b))) { if (this.da.has(k)) continue; if (f.dead) return; await this.tep(k).catch(() => {}); } },
+  // chờ cho có đủ mấy gói này, quá giờ thì thôi, diễn với những gì đang có
+  du(l, ms = 6000) { l = l.filter(k => this.TEP[k] && !this.da.has(k)); return l.length ? Promise.race([Promise.all(l.map(k => this.tep(k).catch(() => {}))), new Promise(r => setTimeout(r, ms))]) : Promise.resolve(); },
   // tải đủ file rồi dựng sẵn mọi thứ cho trận f. bao(phần đã xong, 0 tới 1)
   async sanSang(f, bao) {
-    const T = this.TEP, l = this.can(f.sc, f.tran && f.tran.dots ? [...f.b.units, ...f.tran.dots.flat()] : f.b.units), tong = l.reduce((a, k) => a + T[k][0], 0); let co = 0; const them = k => { co += T[k][0]; bao(co / tong * .8); };
-    await Promise.all(l.map(k => this.tep(k).catch(e => { if (k.startsWith('thu/')) return; if (k !== 'ma' && k !== 'san/da') return this.tep('san/da'); throw e; }).then(() => them(k))));
-    const v = this.viec.then(() => f.bo3 ? 0 : this.M.chuan(f, this.sanCua(f.sc), p => bao(.8 + p * .2))); this.viec = v.catch(() => {}); return v;
+    const T = this.TEP, l = this.can(f.sc, f.b.units, f.luat), tong = l.reduce((a, k) => a + T[k][0], 0); let co = 0; const them = k => { co += T[k][0]; bao(co / tong * .8); };
+    await Promise.all(l.map(k => this.tep(k).catch(e => { if (/^(thu|dc)\//.test(k)) return; if (k !== 'ma' && k !== 'san/da') return this.tep('san/da'); throw e; }).then(() => them(k))));
+    const v = this.viec.then(() => f.bo3 ? 0 : this.M.chuan(f, this.sanCua(f.sc), p => bao(.8 + p * .2))); this.viec = v.catch(() => {}); v.then(() => { if (!f.bo3) this.taiSau(f); }, () => {}); return v;
   },
   // lúc rảnh ở ngoài menu: tải trước file của trận kế tiếp, từng file một, chưa chạy gì nên không làm giật menu
   async truoc() {
-    const n = navigator.connection; if (n && (n.saveData || n.effectiveType && n.effectiveType !== '4g')) return; if (!this.duoc()) return; const at = Math.min(S.clear, STAGES.length - 1), l = this.can(scOf(at), (() => { const f2 = foesFor(at); return [...S.team.map(id => ({ id, evo: S.own[id].evo })), ...f2, ...doiTruoc(S, at, f2).flat()]; })());
+    const n = navigator.connection; if (n && (n.saveData || n.effectiveType && n.effectiveType !== '4g')) return; if (!this.duoc()) return; const at = Math.min(S.clear, STAGES.length - 1), ht = S.ht || {}, l = (() => { const f2 = foesFor(at), u = [...S.team.map(id => ({ id, evo: S.own[id].evo })), ...f2, ...doiTruoc(S, at, f2).flat()]; return [...new Set([...this.can(scOf(at), u, tranOf(S, at).luat), ...this.sau([], [...ht.q || [], ht.b])])]; })();
     for (const k of l) { if (this.da.has(k) || this.cho.has(k)) continue; if (scr.name === 'battle') return; await new Promise(ok => { const a = document.createElement('link'); a.rel = 'preload'; a.as = 'script'; a.href = this.goc + k + '.js'; a.onload = a.onerror = ok; document.head.appendChild(a); setTimeout(ok, 30000); }); }
   },
   rinh() { let n = 0; const h = setInterval(() => { try { if (S && S.team && S.team.length === 3 && scr.name !== 'title' && scr.name !== 'boot' && scr.name !== 'battle' && !document.hidden && ++n >= 3) { clearInterval(h); this.truoc().catch(() => {}); } } catch (e) { clearInterval(h); } }, 1200); },

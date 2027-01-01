@@ -1,4 +1,4 @@
-if (Tran3D.nhan('ma', '46f69c4a')) (function () {
+if (Tran3D.nhan('ma', '9a901e3d')) (function () {
 const GOC_TW = tw;
 (function () {
 var THREE=(()=>{var Lo=Object.defineProperty;var Su=Object.getOwnPropertyDescriptor;var Mu=Object.getOwnPropertyNames;var bu=Object.prototype.hasOwnProperty;var Tu=(i,t)=>{for(var e in t)Lo(i,e,{get:t[e],enumerable:!0})},Eu=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of Mu(t))!bu.call(i,s)&&s!==e&&Lo(i,s,{get:()=>t[s],enumerable:!(n=Su(t,s))||n.enumerable});return i};var Au=i=>Eu(Lo({},"__esModule",{value:!0}),i);var T_={};Tu(T_,{ACESFilmicToneMapping:()=>nr,AdditiveBlending:()=>tr,AgXToneMapping:()=>ir,AmbientLight:()=>Ks,BackSide:()=>we,BasicShadowMap:()=>xl,Bone:()=>qi,Box3:()=>Xe,BoxGeometry:()=>Hn,BufferAttribute:()=>Le,BufferGeometry:()=>ue,CanvasTexture:()=>Ls,CatmullRomCurve3:()=>Ji,CircleGeometry:()=>Ns,ClampToEdgeWrapping:()=>Qe,Color:()=>Dt,ConeGeometry:()=>Us,CylinderGeometry:()=>Zi,DataTexture:()=>kn,DirectionalLight:()=>$s,DoubleSide:()=>nn,DynamicDrawUsage:()=>Nl,Euler:()=>tn,Float32BufferAttribute:()=>Wt,Fog:()=>Ss,FrontSide:()=>yn,Group:()=>Pn,HemisphereLight:()=>qs,IcosahedronGeometry:()=>Bs,InstancedBufferAttribute:()=>li,InstancedBufferGeometry:()=>Qs,InstancedMesh:()=>Rs,LinearFilter:()=>ve,LinearMipmapLinearFilter:()=>Mn,LinearSRGBColorSpace:()=>ri,MathUtils:()=>Ol,Matrix4:()=>Ut,Mesh:()=>Ae,MeshBasicMaterial:()=>oi,MeshLambertMaterial:()=>Ws,MeshStandardMaterial:()=>Hs,MultiplyBlending:()=>er,NearestFilter:()=>_e,NeutralToneMapping:()=>sr,NoColorSpace:()=>fn,NoToneMapping:()=>Ze,NormalBlending:()=>Jn,Object3D:()=>fe,OrthographicCamera:()=>Yn,PCFShadowMap:()=>ui,PCFSoftShadowMap:()=>La,PerspectiveCamera:()=>Te,Plane:()=>We,PlaneGeometry:()=>ci,PointLight:()=>Js,Points:()=>Is,Quaternion:()=>je,REVISION:()=>Pa,RGBAFormat:()=>ze,Raycaster:()=>js,RepeatWrapping:()=>Bi,RingGeometry:()=>zs,SRGBColorSpace:()=>Oe,Scene:()=>Ms,ShaderMaterial:()=>Be,Skeleton:()=>Cs,SkinnedMesh:()=>ws,Sphere:()=>qe,SphereGeometry:()=>Vs,Sprite:()=>As,SpriteMaterial:()=>Xi,Texture:()=>Ee,TorusGeometry:()=>ks,TubeGeometry:()=>Gs,UnsignedByteType:()=>De,VSMShadowMap:()=>Zn,Vector2:()=>pt,Vector3:()=>I,Vector4:()=>Jt,WebGLRenderer:()=>wo});/**
@@ -10203,6 +10203,7 @@ const dienHanhTrang = (() => {
   return async function dienHanhTrang(e, fight) {
     const fn = BAN_DO[e.k];
     if (!fn || !SAN.mo_ || SAN.dong_) return false;
+    if (typeof Tran3D === 'object' && Tran3D.goiDC) { await Tran3D.du(Tran3D.goiDC([e.k])); if (!SAN.mo_ || SAN.dong_ || fight && fight.dead) return true; } // đồ của món này tải sau lúc vào trận, bấm sớm quá thì chờ nó tới
     const S = SAN, H = S.hieu, lon = !!BAU[e.k];
     const d = BAU[e.k] || QUA[e.k];
     let ds = [];
@@ -10213,10 +10214,8 @@ const dienHanhTrang = (() => {
       ds = fight && fight.b ? fight.b.live(phe).map(u => S.con(u)).filter(Boolean) : S.cons.filter(c => c.side === phe && c.song);
     }
     if (fight) {
-      fight.hien = { k: e.k, ten: e.ten, e: 0, x: W / 2, y: 74, z: lon ? 56 : 50, a: 1, tren3d: 1 };
       if (e.n != null) fight.bn = e.n;
       if (typeof H3 === 'object') H3.ban = 1;
-      tw(180, k => { if (fight.hien) fight.hien.e = k; }, 'back');
     }
     try {
       await fn(S, H, ds, e, fight);
@@ -10227,8 +10226,6 @@ const dienHanhTrang = (() => {
       if (H && H.D) H.D.roi(null);
       if (S.toi_ > .01) S.toi(0, 260);
       if (!S.cam.toanCanh) S.cam.ve(260);
-      const n = fight && fight.hien;
-      if (n) tw(160, k => { n.a = 1 - k; }, 'out').then(() => { if (fight.hien === n) fight.hien = null; if (typeof H3 === 'object') H3.ban = 1; });
     }
     return true;
   };
@@ -11526,7 +11523,7 @@ const TET_SAN = {
   SAN.boTet = function () { const t = this.tetB; if (!t) return; this.tetB = null; if (t.sg && t.l0 && this.den) { this.den.lung.color.copy(t.l0); this.den.lung.intensity = this.den0.lung; } this.s.remove(t.g); for (const x of t.bo) x.dispose(); };
   SAN.datTet = function () {
     this.boTet(); if (!this.s || !this.canh || this.vung === 'xem' || !bat()) return;
-    if (!LUOI.dao_so) { const T = typeof Tran3D !== 'undefined' && Tran3D; if (T && T.tep && T.TEP && T.TEP.dao && !this.tetCho && !(this.tetHong > 1)) { this.tetCho = 1; T.tep('dao').then(() => { this.tetCho = 0; if (this.mo_ && !this.dong_) this.datTet(); }, () => { this.tetCho = 0; this.tetHong = (this.tetHong || 0) + 1; }); } return; }
+    if (!LUOI.dao_neu) { const T = typeof Tran3D !== 'undefined' && Tran3D; if (T && T.tep && T.TEP && T.TEP.tet && !this.tetCho && !(this.tetHong > 1)) { this.tetCho = 1; T.tep('tet').then(() => { this.tetCho = 0; if (this.mo_ && !this.dong_) this.datTet(); }, () => { this.tetCho = 0; this.tetHong = (this.tetHong || 0) + 1; }); } return; }
     const dem = this.dem_, g = new THREE.Group(), bo = [], nhe = this.chat !== 'dep'; const ph = dem ? new PhaoHoa3D({ net: 1.6 }) : null; if (ph) { ph.them(g); bo.push({ dispose: () => ph.huy() }); }
     const U = { gio: CL.gio, demK: { value: dem ? .8 : 0 }, tetK: { value: 1 }, vanK: { value: nhe ? 0 : 1 }, denMau: { value: new THREE.Color('#ffa24a') }, phaoP: { value: ph ? ph.den : [new THREE.Vector4(), new THREE.Vector4()] }, phaoM: { value: ph ? ph.denMau : [new THREE.Vector3(), new THREE.Vector3()] } };
     const q = daoGop(TET_SAN[this.vung].map(([k, x, z, r, s, y = 0]) => [k, x, y, z, r, s])); if (q) { const mt = matDao(U), m = new THREE.Mesh(q, mt); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; g.add(m); bo.push(q, mt); }
@@ -11695,6 +11692,7 @@ class Fight3 extends Fight {
     TG.sanTran(b2.units);
     this.v = new Map(b2.units.map(u => { const dead0 = u.hp <= 0; return [u, { dx: 0, dy: dead0 ? 8 : 0, sc: dead0 ? .88 : 1, rot: dead0 ? (u.side ? .14 : -.14) : 0, flash: 0, hp: u.hp, ghost: u.hp, sh: u.shield, no: u.no, fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null, dk: dead0 ? .72 : 0, a: 1, shk: 0 }]; }));
     // bảo đảm lưới quái đợt mới đã sẵn sàng (thường đã tải sẵn từ lúc vào trận)
+    if (typeof Tran3D === 'object' && Tran3D.du) { const q = b2.units.filter(u => u.side); await Tran3D.du([...q.map(u => 'thu/' + khoaDang(u)), ...Tran3D.goiDC(q.map(u => u.id))], 9000); if (this.dead || !(this instanceof Fight3)) return; }
     const cat = b2.units.filter(u => u.side && !daNan(u));
     if (cat.length && typeof CAT !== 'undefined' && CAT.chuan) await CAT.chuan(cat);
     for (const u of b2.units) if (u.side && daNan(u)) hinhLuoi(khoaDang(u));
@@ -11801,22 +11799,10 @@ class Fight3 extends Fight {
   }
   // báo cho lớp biển tên biết nút nào đang chiếm chỗ trên sân (px)
   vatChu(g, xoay) { const l = [], o = (x, y, w, h) => { const [a, b] = pxNgang(x, y); l.push([a, b, a + w * U, b + h * U]); }; if (this.b.bau) o(W - 62, g.top, 62 + OX, 62); if (this.ht.qua.some(Boolean)) o(W - 62, g.top + 84, 62 + OX, 62); if (xoay) o(W - 110, g.top, 46, 46); const tdR = this.khungLuot(g, (this.x && this.x.qv) || this.qv || []); if (tdR) o(-OX, tdR.y - 4, tdR.x + tdR.w + OX + 8, tdR.h + 8); SAN.vatChu = l; }
-  // quà, bảo vật, sức vùng: khi diễn 3D thì hiện băng tên gọn ở trên cao để nhường trọn sân khấu cho đạo cụ 3D
+  // quà, bảo vật dùng trong trận 3D thì cảnh diễn tự nói, không có bảng tên (tên nằm ở nhật ký). Khung này chỉ còn cho lúc cảnh 3D không dựng được
   veHien() {
-    const n = this.hien, e = clamp(n.e, 0, 1.15);
+    const n = this.hien;
     G.save(); G.globalAlpha = clamp(n.a, 0, 1);
-    if (n.tren3d) {
-      const lon = !!BAU[n.k], ic = lon ? 34 : 30, zT = lon ? 18 : 16.5;
-      const w = clamp(tw_(n.ten, zT, 'd') + ic + 38, 160, W - 40), h = ic + 12;
-      G.translate(n.x, n.y); G.scale(.86 + .14 * e, Math.max(.01, e));
-      glowBox(-w / 2, -h / 2, w, h, lon ? '#ffd84a' : '#ffe99c', .85);
-      rr(-w / 2, -h / 2, w, h, h / 2, lon ? 'rgba(42,18,16,.92)' : 'rgba(14,32,38,.9)', lon ? GOLD : '#ffe28a', lon ? 3 : 2.5);
-      rr(-w / 2 + 6, -ic / 2, ic, ic, ic * .35, '#fff6dd', INK, 2);
-      ico(G, n.k, -w / 2 + 6 + ic * .1, -ic * .4, ic * .8);
-      tx(n.ten, -w / 2 + ic + 18, .5, zT, '#ffe9a3', { f: 'd', out: INK, ow: 4.5, max: w - ic - 28 });
-      G.restore();
-      return;
-    }
     const z = n.z * n.e;
     glowBox(n.x - z / 2, n.y - z / 2, z, z, '#ffe58a', .9); rr(n.x - z / 2, n.y - z / 2, z, z, z * .26, '#fff6dd', INK, 3.5); ico(G, n.k, n.x - z * .41, n.y - z * .41, z * .82); if (n.z > 60) tx(n.ten, n.x, n.y + z / 2 + 15, 19, '#ffe9a3', { f: 'd', al: 'center', out: INK, ow: 6, max: W - 40 }); G.restore();
   }
