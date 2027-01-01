@@ -308,16 +308,11 @@ class Hieu2 extends Hieu {
       L.h('giot', [at[0] + Math.cos(a) * .2, at[1], at[2] + Math.sin(a) * .2], [Math.cos(a) * v, h2R(1.8, 4.2), Math.sin(a) * v], { w: h2R(.06, .12), h: h2R(.12, .22), keo: 1, g: 11.5, l: h2R(.5, .85), mau: M[0], mau2: '#ffffff', cong: .25, giu: .8 });
     }
     if (!lon) return;
-    L.h('quang', at, [0, 0, 0], { w: 1.35 * K, l: .28, mau: M[0], mau2: M[1], op: .62, vao: .05 });
-    const n = this.nhe ? 6 : 12;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * 6.283 + h2R(-.15, .15), r = .48 * K, h = h2R(.46, .82) * K, dx = Math.cos(a), dz = Math.sin(a);
-      L.h('lua', [g[0] + dx * r, h * .75, g[2] + dz * r], [dx * 1.25 * K, .95 * K, dz * 1.25 * K], { dat: [dx * .42, .9, dz * .42], w: .28 * K, h, lon: [.35, 1.12], g: 4.8, l: h2R(.34, .52), mau: '#1f86dc', mau2: '#7fd2ff', cong: .12, giu: .75, vao: .06 });
-    }
+    // vành nước nặn bật dựng quanh chỗ chạm, toè ra rồi trải mỏng
+    if (typeof vanhNuoc !== 'undefined' && typeof SAN !== 'undefined' && SAN && SAN.s) vanhNuoc(SAN, { x: g[0], z: g[2] }, { k: Math.min(1.9, .85 * K) });
     // vũng nước hữu cơ + bóng ướt đậm trên sàn (không vẽ vòng tròn đồng tâm)
     this.vung(g, 1.5 * K, 1.6);
     L.s('vet', g, 1.75 * K, { l: 2.3, mau: '#1a384c', mau2: '#3f84a8', cong: 0, op: .38, lon: [.7, 1.05] });
-    this.D.chop(at, '#7fd0ff', 14 * K, 300);
     // tương tác nguyên tố với thú gần chỗ chạm
     if (typeof SAN !== 'undefined' && SAN.cons) {
       for (const c of SAN.cons) {
