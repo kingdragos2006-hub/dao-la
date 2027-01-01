@@ -25,16 +25,16 @@ const dauRong = (id, mau, o) => lam(id, mau, { o: .045, sai: .009, non: .006, bo
   p('bom', [day([[0, -.5, .8], [0, -.68, .76], [0, -.86, .84]], [.1, .08, .015]), ...hai(s => [day([[s * .12, -.46, .7], [s * .16, -.64, .62], [s * .2, -.8, .66]], [.08, .06, .012])])], { k: .03 }); // râu cằm
   p('kem', hai(s => [la([s * .4, .22, .0], [s * .86, .34, -.22], .13, .04, { phap: [0, .6, 1] })]), { k: 0 }); // tai
 });
-const DO = { da: '#d8301f', kem: '#ffd257', bom: '#f7a51e', sung: '#ffe2a0', mat: '#fff6c8', den: '#1c1014', mieng: '#7a1018', luoi: '#ff6a5a', nanh: '#fffdf0' }, SET = { da: '#ffd02a', kem: '#fffbe0', bom: '#8fd0ff', sung: '#ffffff', mat: '#4a7cff', den: '#16245e', mieng: '#e87a10', luoi: '#ff9a3a', nanh: '#ffffff' };
-await dauRong('rongdau', DO, {}); await dauRong('rongset', SET, { sang: .55, bong: .8 });
+const MUC = { da: '#1e2240', kem: '#5a6aaa', bom: '#3a4a7a', sung: '#c8d0ff', mat: '#ffd36b', den: '#0a0a14', mieng: '#5a1a2a', luoi: '#e02a2a', nanh: '#ffffff' }, DO = { da: '#d8301f', kem: '#ffd257', bom: '#f7a51e', sung: '#ffe2a0', mat: '#fff6c8', den: '#1c1014', mieng: '#7a1018', luoi: '#ff6a5a', nanh: '#fffdf0' }, SET = { da: '#ffd02a', kem: '#fffbe0', bom: '#8fd0ff', sung: '#ffffff', mat: '#4a7cff', den: '#16245e', mieng: '#e87a10', luoi: '#ff9a3a', nanh: '#ffffff' };
+await dauRong('rongdau', DO, {}); await dauRong('rongset', SET, { sang: .55, bong: .8 }); await dauRong('rongmuc', MUC, { bong: .85 });
 // chân rồng: gốc ở vai (0,0,0), đùi lông lửa, cẳng vươn trước, bàn bốn móng. Cao chừng 1
 const chanRong = (id, mau, o) => lam(id, mau, { o: .05, sai: .011, bong: .6, ...o }, p => {
   p('da', [day([[0, 0, 0], [.16, -.26, -.06], [.14, -.5, .16], [.16, -.74, .2]], [.2, .17, .1, .09]), cau([.16, -.8, .26], [.14, .08, .16])], { k: .05 }); p('bom', [la([.12, -.3, -.14], [.18, -.16, -.62], .12, .05, { phap: [1, 0, 0] }), la([.14, -.48, -.04], [.18, -.42, -.44], .09, .04, { phap: [1, 0, 0] })], { k: 0 });
   p('kem', [-.16, 0, .16].map(x => day([[.16 + x * .7, -.78, .34], [.16 + x * 1.3, -.76, .5], [.16 + x * 1.5, -.9, .62]], [.07, .06, .012])).concat([day([[.16, -.8, .14], [.16, -.8, .02], [.16, -.92, -.06]], [.06, .05, .012])]), { k: 0 }); });
-await chanRong('rongchan', DO, {}); await chanRong('rongchan_set', SET, { sang: .5 });
+await chanRong('rongchan', DO, {}); await chanRong('rongchan_set', SET, { sang: .5 }); await chanRong('rongchan_muc', MUC, {});
 // chót đuôi: chùm lửa năm ngọn, gốc ở 0, toả về -Z
 const duoiRong = (id, mau, o) => lam(id, mau, { o: .05, sai: .011, bong: .5, ...o }, p => { p('bom', [[0, 1.15, 0], [.5, .9, .1], [-.5, .9, -.1], [.95, .6, .05], [-.95, .6, -.05]].map(([g, L, x]) => day([[0, 0, .1], [x * .3, sin(g) * L * .45, -cos(g) * L * .5], [x, sin(g) * L * .8 + .12, -cos(g) * L]], [.15, .15, .02])), { k: .06 }); p('kem', [day([[0, 0, .1], [.02, .04, -.4], [0, .1, -.8]], [.12, .1, .02])], { k: 0 }); });
-await duoiRong('rongduoi', DO, {}); await duoiRong('rongduoi_set', SET, { sang: .5 });
+await duoiRong('rongduoi', DO, {}); await duoiRong('rongduoi_set', SET, { sang: .5 }); await duoiRong('rongduoi_muc', MUC, {});
 // trống trường: tang gỗ sơn đỏ nằm ngang theo trục X, ba đai sắt đen, mặt da trâu đóng đinh tre, treo trong khung gỗ xanh có chân choãi. Chân y=0, cao chừng 2.1
 await lam('trongtruong', { do: '#c9261c', do2: '#a31a14', dai: '#2c3a3a', da: '#f0dcb0', da2: '#d9b981', dinh: '#6a4a28', go: '#2f6a5c' }, { o: .06, sai: .011, non: .008, bong: .55 }, p => {
   const Y = 1.15, xx = { xoay: [0, 0, 90] }, R = t => .56 + .2 * (1 - (t / .86) ** 2);
