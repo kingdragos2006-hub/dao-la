@@ -689,7 +689,7 @@ class TrangThai {
   che(L, H, c, x, p, r, cao, t, dt, S) {
     if (typeof LUOI !== 'object' || !LUOI.dc_non) { L.o(SK.sao, p.x, p.y + cao + .2, p.z, 0, 0, 0, 0, .22 * x.k, .22 * x.k, 0, 0, sM('#ffd94a'), sM('#ffffff'), .9, .6); return; }
     const G = this.nhom(x, (T, gr) => { const m = new THREE.Mesh(hinhLuoi('dc_non'), this.chatNon || (this.chatNon = matDat({ vai: .75, luc: .48 }))); m.castShadow = true; gr.add(m); const B = LUOI.dc_non, w = Math.max(B.hi[0] - B.lo[0], B.hi[2] - B.lo[2]) || 1; return { m, w }; });
-    G.position.set(p.x, p.y + cao * .98 + .06 * Math.sin(t * 2 + c.ph), p.z); x.P.m.rotation.y = t * .8; x.P.m.scale.setScalar(Math.max(.01, x.k * (r * 2 + .25) / x.P.w));
+    G.position.set(p.x, p.y + cao * .66 + .035 * Math.sin(t * 2 + c.ph) + (1 - Math.min(1, x.k)) * .5, p.z); G.rotation.z = .1 * Math.sin(t * 1.3 + c.ph); x.P.m.rotation.y = t * .8; x.P.m.scale.setScalar(Math.max(.01, x.k * (r * 1.55 + .15) / x.P.w));
   }
   nghen(L, H, c, x, p, r, cao, t, dt, S) {
     const G = this.nhom(x, (T, gr) => {

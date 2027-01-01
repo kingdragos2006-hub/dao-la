@@ -49,6 +49,7 @@ const HOA = { transparent: true, depthWrite: false, blending: THREE.NormalBlendi
 const GL_LUA = `vec3 daiLua(float v, vec3 a, vec3 b) { vec3 c = mix(a * vec3(.8, .55, .5), a, smoothstep(.02, .1, v)); c = mix(c, b, smoothstep(.2, .27, v)); c = mix(c, mix(b, vec3(1., .97, .8), .75), smoothstep(.42, .5, v)); return c; }`;
 
 const HAT_DAT = { quang: ['dom', 1.5, .7], tia: ['vet', 1], khoi: ['may', 1.5, .8], sao: ['sao', 1.3, .7], giot: ['vet', 1], tinh: ['dom', 1.6], bong: ['vong', 1.7], lua: ['vet', 2] }; // loại hạt -> [hình đất, cỡ, tỉ lệ giữ lại]
+const TUC_DAT = { 1: [2, .7, .9], 2: [5, .8, .8], 3: [7, 1, 1], 4: [1, .8, .8], 5: [2, .9, .9], 9: [2, .42, 1.1], 10: [2, .9, 1], 12: [0, .95, .95], 14: [0, .8, .9] }; // kiểu ánh -> [hình đất, rộng, cao]
 class LopSang {
   constructor(scene, max = 720) {
     this.max = max; this.hat = []; this.mi = []; this.n = 0; this.t = 0;
@@ -112,6 +113,9 @@ void main() {
   }
   o(K, x, y, z, mo, bx, by, bz, w, h, k, s, c, c2, op, cong) {
     if (this.n >= this.max || op <= .003 || w <= .001) return;
+    // vẽ ngay từng khung: hình nhỏ thành miếng đất, chỉ quầng loé và vết trên sàn còn là ánh sáng
+    const T = mo === 2 ? null : TUC_DAT[K]; if (T && typeof HX !== 'undefined' && HX.tuc) { const q = Math.min(1, .35 + op * .65), t = Math.min(1, (cong || 0) * .5 + .15); HX.tuc(T[0], [x, y, z, bx, by, bz, mo, w * T[1] * q, h * T[2] * q, k, [0, 1, 2].map(i => c[i] + (c2[i] - c[i]) * t)]); return; }
+    if (K === 0) op *= .5;
     const i = this.n++ * 4, { iA, iB, iC, iD, iE } = this.A;
     const A = iA.array, B = iB.array, C = iC.array, D = iD.array, E = iE.array;
     A[i] = x; A[i + 1] = y; A[i + 2] = z; A[i + 3] = K;
@@ -222,7 +226,7 @@ void main() { float xo = v.x + h * .22; float n = texture2D(N, vec2(xo * 2., h *
     gs.setAttribute('uv', new THREE.Float32BufferAttribute(Q, 2));
     gs.setIndex(I);
     this.song = new THREE.Mesh(gs, voMat(U, `varying vec2 v; varying vec3 q0; varying float cc; uniform float T, k, W; uniform sampler2D N; void main() { v = uv; vec3 p = position; float x = p.x, n = texture2D(N, vec2(x * .35 + T * .1, T * .16)).r - .5; float c = (1. - .55 * x * x) * (1. + n * .5); c *= sqrt(max(0., 1. - pow(abs(x), 5.))); cc = c; p.y *= c; p.z = p.z * mix(1., c, .5) - x * x * .75 + n * .3; p.x = x * W; vec4 m = modelViewMatrix * vec4(p, 1.); q0 = -m.xyz; gl_Position = projectionMatrix * m; }`,
-      `precision highp float; varying vec2 v; varying vec3 q0; varying float cc; uniform sampler2D N; uniform float T, op, k, dac; uniform vec3 ma, mb; void main() { vec3 n = normalize(cross(dFdx(q0), dFdy(q0))); float fr = pow(1. - abs(dot(n, normalize(q0))), 2.); float a1 = texture2D(N, vec2(v.x * 2.2, v.y * .8 - T * .75)).r, a2 = texture2D(N, vec2(v.x * 5., v.y * 1.6 - T * 1.2)).b, g = texture2D(N, vec2(v.x * 1.6 + T * .05, v.y * .9 - T * .5)).g; float so = smoothstep(.05, .5, v.y); vec3 c = mix(ma * vec3(.35, .5, .62), ma * .92, so); c = mix(c, mix(ma, mb, .55), smoothstep(.35, .62, v.y) * smoothstep(.4, .6, a1) * .8 + fr * .5); c = mix(c, mb, smoothstep(.16, .03, g) * .3 * so); float bot = smoothstep(.46, .72, v.y + (a2 - .5) * .6 + (a1 - .5) * .35); c = mix(c, vec3(1.), bot * .85); float a = smoothstep(.0, .12, v.y + (a1 - .5) * .16) * smoothstep(0., .05, v.x + (a2 - .5) * .05) * smoothstep(1., .95, v.x + (a2 - .5) * .05) * mix(.84, 1., max(bot, dac)); a *= smoothstep(-.05, .1, 1. - k * 1.1 + (a2 - .5) * .7) * op; if (a < .01) discard; gl_FragColor = vec4(c * a, a); }`, { W: { value: 3 }, dac: { value: .5 } }));
+      `precision highp float; varying vec2 v; varying vec3 q0; varying float cc; uniform sampler2D N; uniform float T, op, k, dac; uniform vec3 ma, mb; void main() { vec3 n = normalize(cross(dFdx(q0), dFdy(q0))); float fr = pow(1. - abs(dot(n, normalize(q0))), 2.); float a1 = texture2D(N, vec2(v.x * 2.2, v.y * .8 - T * .75)).r, a2 = texture2D(N, vec2(v.x * 5., v.y * 1.6 - T * 1.2)).b, g = texture2D(N, vec2(v.x * 1.6 + T * .05, v.y * .9 - T * .5)).g; float so = smoothstep(.05, .5, v.y); vec3 c = mix(ma * vec3(.35, .5, .62), ma * .92, so); c = mix(c, mix(ma, mb, .55), smoothstep(.35, .62, v.y) * smoothstep(.4, .6, a1) * .8 + fr * .5); c = mix(c, mb, smoothstep(.16, .03, g) * .3 * so); float bot = smoothstep(.55, .62, v.y + (a2 - .5) * .6 + (a1 - .5) * .35); c = mix(c, vec3(.96, .98, 1.), bot * .9); if (!gl_FrontFacing) n = -n; float va = sin((v.y * 9. + a1 * 1.6 - T * .9) * 6.283); c *= (.66 + .42 * max(0., dot(n, normalize(vec3(.35, .85, .45))))) * (1. + .07 * va); float a = smoothstep(.0, .04, v.y + (a1 - .5) * .16) * smoothstep(0., .05, v.x + (a2 - .5) * .05) * smoothstep(1., .95, v.x + (a2 - .5) * .05) ; a *= smoothstep(-.05, .1, 1. - k * 1.1 + (a2 - .5) * .7) * op; if (a < .01) discard; gl_FragColor = vec4(c * a, a); }`, { W: { value: 3 }, dac: { value: .5 } }));
     for (const m of [this.non, ...this.cot, this.song]) { m.visible = false; m.frustumCulled = false; m.renderOrder = 18; scene.add(m); }
     this.song.renderOrder = 17;
   }

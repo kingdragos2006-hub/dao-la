@@ -51,6 +51,7 @@ const HX = (() => {
   }
   // hạt đất nặn: cùng cách bay với Hat nhưng mỗi hạt là một miếng đất thật, có khối, có bóng đổ trên thân; mỗi hình một lượt vẽ
   const KHUON = ['dom', 'sao', 'vet', 'not', 'giay', 'may', 'la', 'vong'], CO_DAT = [.46, .62, .8, .9, .62, .78, .72, .6], QT = new T3.Quaternion(), QY = V(0, 1, 0), HV = V(0, 0, 0);
+  const TUC = [], TM = new T3.Matrix4(), TP = V(0, 0, 0), TS = V(1, 1, 1);
   class HatDat extends Hat {
     constructor(n) { super(1, 0); this.n = n; this.im = KHUON.map(k => { const m = new T3.InstancedMesh(hinhLuoi('do_v_' + k), matHieu(), k === 'vet' || k === 'dom' ? n : n >> 1); m.instanceMatrix.setUsage(T3.DynamicDrawUsage); m.instanceColor = new T3.InstancedBufferAttribute(new Float32Array(m.instanceMatrix.count * 3).fill(1), 3); m.instanceColor.setUsage(T3.DynamicDrawUsage); m.frustumCulled = false; m.count = 0; m.visible = false; return m; }); }
     ve(h, k, a) {
@@ -60,7 +61,9 @@ const HX = (() => {
       const i = m.dem++, e = m.instanceMatrix.array, o = i * 16, { x, y, z, w } = QT, x2 = x + x, y2 = y + y, z2 = z + z, xx = x * x2, xy = x * y2, xz = x * z2, yy = y * y2, yz = y * z2, zz = z * z2, wx = w * x2, wy = w * y2, wz = w * z2;
       e[o] = (1 - yy - zz) * sx; e[o + 1] = (xy + wz) * sx; e[o + 2] = (xz - wy) * sx; e[o + 4] = (xy - wz) * sy; e[o + 5] = (1 - xx - zz) * sy; e[o + 6] = (yz + wx) * sy; e[o + 8] = (xz + wy) * sz; e[o + 9] = (yz - wx) * sz; e[o + 10] = (1 - xx - yy) * sz; e[o + 12] = h.p.x; e[o + 13] = h.p.y; e[o + 14] = h.p.z; e[o + 15] = 1; const f = m.instanceColor.array; f[i * 3] = h.mau.r; f[i * 3 + 1] = h.mau.g; f[i * 3 + 2] = h.mau.b;
     }
-    dau() { for (const m of this.im) m.dem = 0; }
+    dau() { for (const m of this.im) m.dem = 0; for (const [i, a] of TUC) this.tuc(i, a); TUC.length = 0; }
+    // miếng đất vẽ đúng một khung hình: p, hướng (nếu có), nửa rộng, nửa cao, màu
+    tuc(oi, [x, y, z, bx, by, bz, mo, w, h, k, c]) { const m = this.im[oi]; if (!m || m.dem >= m.instanceMatrix.count) return; if (mo === 1) QT.setFromUnitVectors(QY, HV.set(bx, by, bz).normalize()); else { QT.copy(camC.quaternion); if (oi === 1 || oi === 7) QT.multiply(QX.setFromAxisAngle(HV.set(0, 0, 1), bx)); } const i = m.dem++, tron = oi !== 2; TM.compose(TP.set(x, y, z), QT, TS.set(w * 2, h * 2, tron ? Math.min(w, h) * 2 : w * 2)); TM.toArray(m.instanceMatrix.array, i * 16); const f = m.instanceColor.array; f[i * 3] = c[0] ** 2.2; f[i * 3 + 1] = c[1] ** 2.2; f[i * 3 + 2] = c[2] ** 2.2; }
     xongVe() { for (const m of this.im) { m.count = m.dem; m.visible = m.dem > 0; if (m.dem) { m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, m.dem * 16); m.instanceMatrix.needsUpdate = true; m.instanceColor.clearUpdateRanges(); m.instanceColor.addUpdateRange(0, m.dem * 3); m.instanceColor.needsUpdate = true; } } }
   }
   const QX = new T3.Quaternion();
@@ -186,5 +189,6 @@ fragmentShader: `uniform vec3 c1; uniform vec3 c2; uniform float a; uniform floa
     denK = 0; if (DEN) DEN.intensity = 0;
   }
   const hex = c => Array.isArray(c) ? '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('') : c;
-  return { dat: 1, hex, lapLanh, lapLanhTheo, mo, buoc, ham, xoa, mot, no, vet, vong, chem, phap, loc, cot, set, may, den, chop: chop_, phat, them, bo, CL, get so() { return SANG ? SANG.L.length + DAC.L.length : 0; }, V, R };
+  const tuc = (oi, a) => { if (TUC.length < 260) TUC.push([oi, a]); };
+  return { dat: 1, tuc, hex, lapLanh, lapLanhTheo, mo, buoc, ham, xoa, mot, no, vet, vong, chem, phap, loc, cot, set, may, den, chop: chop_, phat, them, bo, CL, get so() { return SANG ? SANG.L.length + DAC.L.length : 0; }, V, R };
 })();
