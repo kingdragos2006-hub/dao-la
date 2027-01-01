@@ -4,5 +4,5 @@
   "taudien.taudien_chuong_1": ["^(than|dau|mat|nham|chuong|goc)", ""],
   "taudien.taudien_noichuyen": ["^(than|dau|mat|nham|chuong|goc)", ""],
   "taudien.taudien_chuong_2": ["^(than|dau|mat|nham|goc)", ""],
-  "taudien.taudien_luongdien": ["dc_daudien", ""]
+  "taudien.taudien_luongdien": ["dc_(cotdien|daudien)", ""]
 }

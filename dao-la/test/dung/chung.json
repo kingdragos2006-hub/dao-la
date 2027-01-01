@@ -5,5 +5,5 @@
   "chung.lanvuong_2": ["^(than|dau|goc)", "toi"],
   "chung.buoclat": ["dc_vonglat", ""],
   "chung.buoclat_2": ["dc_vonglat", ""],
-  "chung.catkhoanh": ["dc_vonglat", ""]
+  "chung.catkhoanh": ["dc_khoanhtet", ""]
 }

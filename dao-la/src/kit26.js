@@ -442,7 +442,7 @@ KIT26.taudien = { truc: ['phep50 giap50', 'phep50 giap50', 'phep'], y: ['Cả đ
     taudien_chuong_2: { ten: 'Chuông Tàu Khuya', g: 'taudien_chuong', t: 'Chuông khuya vọng dài, bánh tàu nghiến toé lửa xanh', k: 'p', suc: 135, to: 'e', no: 10 },
     taudien_xetdien_2: { ten: 'Xẹt Dây Tàu Khuya', g: 'taudien_xetdien', t: 'Cần vẹt cọ dây điện toé lửa, tia điện nhảy sang hai kẻ', k: 'p', suc: 175, to: '2', gay: [['te', 20, 1]], gia: { no: 35 } },
     taudien_batpha: { ten: 'Bật Pha Cao Áp', g: 'taudien_lenben', t: 'Bật đèn pha cao áp quét trắng xoá cả sân', k: 'p', suc: 160, to: 'E', pha: 1, gay: [['cay', 40, 2]], gia: { no: 40 } },
-    taudien_luongdien: { ten: 'Toàn Tuyến Chập Điện', t: 'Dây điện cả tuyến đứt tung quất như roi lửa dọc đường ray', k: 'p', suc: 245, to: 'E', gay: [['te', 25, 1]] },
+    taudien_luongdien: { ten: 'Toàn Tuyến Chập Điện', t: 'Dây điện cả tuyến chập nổ đứt tung, cột điện mất dây giằng đổ sập lên đầu cả đám', k: 'p', suc: 245, to: 'E', gay: [['te', 25, 1]] },
   } };
 
 KIT26.phongdat = { truc: ['giap50 khang50', 'giap50 khang50', 'giap'], y: ['Cả đội chia nhau mọi đòn đơn, mình lo bọc khiên và mọc gai cho tất cả.', 'Khiên gối lên khiên: đòn chia vào người có khiên thì cả đội lại hồi máu.', 'Nung da thành sành, khoanh tay chờ đòn rồi tung quyền đập vỡ khiên địch.'],
