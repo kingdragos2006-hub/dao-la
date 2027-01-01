@@ -228,7 +228,7 @@ KIT.chung = {
     buoclat: 'Bé Chưng quăng sợi lạt giang siết một địch, gây {suc} và có {gay.te} khả năng gây Tê {luot.te} (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật {fx.te}).',
     goila: 'Bé Chưng gói lớp lá dong cho một đồng đội, dựng khiên {khien} máu tối đa và gỡ sạch mọi hiệu ứng xấu.',
     mobanh: 'Lạt giang bật mở chia bánh cho cả đội, hồi {hoi} máu tối đa và cho mọi đồng đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).',
-    catkhoanh: 'Anh Tét dùng dây lạt cắt liên tiếp 3 khoanh vào một địch, mỗi nhát gây {suc} và có {gay.nghen} khả năng gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
+    catkhoanh: 'Anh Tét dùng dây lạt cắt liên tiếp 3 khoanh vào một địch, mỗi nhát gây {suc} và có {gay.nghen} khả năng gây Niêm Phong {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -270,7 +270,7 @@ KIT.nieu = {
     phahoi: 'Niêu hé vung phà hơi cơm nóng vào một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
     xoicom: 'Niêu xới bát cơm nóng cho một đồng đội, hồi {hoi} máu tối đa, gỡ sạch hiệu ứng xấu và +{no} nộ cho người đó. Có sẵn 2 suất dùng liên tiếp, mỗi 2 lượt nạp lại 1 suất.',
     daynieu: 'Cơm trong niêu chia đều cho cả đội, hồi {hoi} máu tối đa và cho mọi đồng đội Hồi 2 lượt (cuối mỗi lượt hồi {fx.hoi} máu tối đa).',
-    gionrum: 'Lớp cơm cháy giòn hất mạnh vào một địch, gây {suc} và chắc chắn gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
+    gionrum: 'Lớp cơm cháy giòn hất mạnh vào một địch, gây {suc} và chắc chắn gây Niêm Phong {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -507,7 +507,7 @@ KIT.lac = {
     luonvong: 'Lạc sải cánh lượn vòng chém qua một địch, gây {suc} và tự nhận Lộng gió 2 lượt (tăng {fx.nhanh} Tốc).',
     trongdong: 'Tiếng trống đồng ngân vang dựng khiên {khien} máu tối đa và cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).',
     danchim: 'Đàn chim lạc sà xuống mổ 4 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} với thêm 15% tỉ lệ chí mạng.',
-    rangno: 'Hạt lạc rang nổ tung bắn 5 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} và có {gay.nghen} khả năng gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
+    rangno: 'Hạt lạc rang nổ tung bắn 5 phát ngẫu nhiên vào phe địch, mỗi phát gây {suc} và có {gay.nghen} khả năng gây Niêm Phong {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -545,7 +545,7 @@ KIT.voi = {
     gonap: 'Ông Bình Vôi gõ nắp sành dội sóng vào một địch gây {suc}, có {gay.nut} khả năng gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng) và tích 1 dấu Vôi (tối đa 5 dấu).',
     voianda: 'Bình hất cục vôi vào một địch gây {suc} và chắc chắn gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng). Xả toàn bộ dấu Vôi đang giữ, mỗi dấu tăng thêm 20% Phép và kéo dài Nứt giáp thêm 1 lượt (tối đa thêm 3 lượt).',
     mimmieng: 'Ông Bình Vôi mím chặt miệng bình, tự dựng khiên {khien} máu tối đa, nhận {noM} nộ và tích 2 dấu Vôi.',
-    dovoi: 'Cả bình vôi nghiêng mình trút lớp vôi khắp sân địch, gây {suc} lên mọi địch và có {gay.nghen} khả năng gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
+    dovoi: 'Cả bình vôi nghiêng mình trút lớp vôi khắp sân địch, gây {suc} lên mọi địch và có {gay.nghen} khả năng gây Niêm Phong {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -681,9 +681,9 @@ KIT.matna = {
   ke: {
     matna_cuoimim: 'Ở dáng Mặt Cười, Mặt Nạ trêu một địch gây {suc} và +{no} nộ cho cả đội. Ở dáng Mặt Dữ, gây 155% Phép và có 35% khả năng gây Cay mắt 2 lượt (giảm {fx.cay} sát thương đánh ra).',
     matna_latmat: 'Từ dáng Mặt Cười, lật sang dáng Mặt Dữ để nhận Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và {noM} nộ. Từ dáng Mặt Dữ, lật về Mặt Cười để nhận Né 1 lượt (tránh hoàn toàn 1 đòn đánh kế tiếp) và +10 nộ cho cả đội.',
-    matna_muadem: 'Ở dáng Mặt Cười, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và +{no} nộ. Ở dáng Mặt Dữ, quét phép gây 150% Phép lên mọi địch và có 45% khả năng gây Nghẹn 2 lượt (tạm khoá kỹ năng 2 và 3).',
+    matna_muadem: 'Ở dáng Mặt Cười, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra) và +{no} nộ. Ở dáng Mặt Dữ, quét phép gây 150% Phép lên mọi địch và có 45% khả năng gây Niêm Phong 2 lượt (tạm khoá kỹ năng 2 và 3).',
     matna_hoadia: 'Mặt Nạ Ông Địa phe phẩy quạt gọi hội, hồi {hoi} máu tối đa, cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra), Lộng gió 2 lượt (tăng {fx.nhanh} Tốc) và +{no} nộ.',
-    matna_tuongco: 'Mặt Nạ Tuồng phóng lớn trợn mắt vào một địch, gây {suc} và chắc chắn gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
+    matna_tuongco: 'Mặt Nạ Tuồng phóng lớn trợn mắt vào một địch, gây {suc} và chắc chắn gây Niêm Phong {luot.nghen} (tạm khoá kỹ năng 2 và 3).'
   }
 };
 
@@ -732,7 +732,7 @@ KIT.roinuoc = {
     roinuoc_quatnuoc: 'Rối Nước quạt làn nước ao vào một địch, gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
     roinuoc_giatday: 'Rối tự dựng khiên {khien} máu tối đa và gài bẫy dây ngầm giữ 2 lượt. Khi một địch định tung chiêu cuối, cướp ngay 35 nộ và chặn đứng chiêu cuối đó (với trùm chỉ giảm một nửa sát thương); hết hạn chưa nổ thì Rối nhận 15 nộ.',
     roinuoc_teucuoi: 'Chú Tễu nhảy lên trêu một địch, gây {suc}, có {gay.cay} khả năng gây Cay mắt {luot.cay} (giảm {fx.cay} sát thương đánh ra) và đẩy nó xuống cuối hàng chờ.',
-    roinuoc_haoman: 'Tấm mành tre thuỷ đình sập xuống một địch, gây {suc}, cướp 30 nộ và chắc chắn gây Nghẹn {luot.nghen} (tạm khoá kỹ năng 2 và 3).',
+    roinuoc_haoman: 'Tấm mành tre thuỷ đình sập xuống một địch, gây {suc}, cướp 30 nộ và chắc chắn gây Niêm Phong {luot.nghen} (tạm khoá kỹ năng 2 và 3).',
     roinuoc_rongphun: 'Rối Rồng phun luồng nước lớn trùm lên mọi địch, gây {suc} và chắc chắn gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).'
   }
 };

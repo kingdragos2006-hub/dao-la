@@ -280,7 +280,7 @@ class May {
 // nấc chất lượng: hai mức người chơi chọn, giữa chừng máy đuối thì tự tụt từng nấc
 const NAC = [{ k: 'dep', dpr: 2.5, bong: 2048 }, { k: 'dep', dpr: 2, bong: 2048 }, { k: 'dep', dpr: 1.6, bong: 1024 }, { k: 'nhe', dpr: 1.35, bong: 1024 }];
 // miếng đất bay theo hiệu ứng khi nó nhảy từ con này sang con kia
-const FX_BAY = { bong: ['lua', null], uot: ['giot', '#5cb8f2'], te: 'set', cham: ['khoi', '#8a62b0'], nut: ['manh', '#9aa6ae'], cay: ['vien', '#ea4a30'], nghen: ['vien', '#fbf2de'], doc: ['giot', '#8a2fc4'], ngu: ['vien', '#8fb4ff'] };
+const FX_BAY = { bong: ['lua', null], uot: ['giot', '#5cb8f2'], te: 'set', cham: ['khoi', '#8a62b0'], nut: ['manh', '#93a3b3'], cay: ['vien', '#ea4a30'], nghen: ['giay', '#f6e3a6'], doc: ['giot', '#8a2fc4'], ngu: ['vien', '#8fb4ff'] };
 const SAN = {
   w: 926, h: 418, che_: [36, 100], cons: [], nac: 0, chat: 'dep', rieng: 0, giuMat: {}, /* rieng 1: đang nằm trong game chính, anims chung với các màn khác nên chỉ được bỏ chuyển động của sân (dấu s3) */ t: 0, so: { fps: 0, dangDo: false }, dangDien: 0, mo_: false, tocK: 1,
   ngoai: null, // hàm(e) của lớp chữ: nhận sự kiện lượt, vòng, quà, bảo vật, sức vùng; trả về lời hứa thì sân chờ xong mới diễn tiếp

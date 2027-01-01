@@ -11,7 +11,7 @@ Object.assign(VAN, {
   buoclat: 'Quăng sợi lạt thít chặt một địch với sát thương {suc}. Kẻ trúng đòn có {gay.te} khả năng bị Tê {luot.te} (mất lượt tới), rồi miễn Tê và Ngủ gật {fx.te}.',
   goila: 'Gói gọn một đồng đội (hoặc chính mình) trong lớp lá, gỡ sạch mọi hiệu ứng xấu. Con đó còn nhận lớp khiên bằng {khien} máu tối đa.',
   mobanh: 'Cởi lạt chia bánh cho cả đội, mỗi đồng đội hồi {hoi} máu tối đa. Cả đội còn nhận Hăng {luot.hang}, mọi đòn đánh ra đau thêm {fx.hang}.',
-  catkhoanh: 'Cắt bánh ném liên tiếp {lan} khoanh dẻo vào một địch, mỗi khoanh gây sát thương {suc}. Mỗi khoanh có {gay.nghen} khả năng gây Nghẹn {luot.nghen}, khoá kỹ năng hai và ba.',
+  catkhoanh: 'Cắt bánh ném liên tiếp {lan} khoanh dẻo vào một địch, mỗi khoanh gây sát thương {suc}. Mỗi khoanh có {gay.nghen} khả năng gây Niêm Phong {luot.nghen}, khoá kỹ năng hai và ba.',
   // Bắp Chuối, Buồng Chuối, Kem Chuối
   nemvo: 'Ném vỏ chuối thẳng vào một địch, gây {suc} sát thương. Kẻ địch có {gay.cham} tỉ lệ trượt chân bị Chậm {luot.cham}, Tốc giảm mất {fx.cham}.',
   votron: 'Rải vỏ chuối dưới chân làm một địch ngã nhào, gây sát thương {suc}. Con đó có {gay.cham} khả năng dính Chậm {luot.cham}, giảm {fx.cham} Tốc.',

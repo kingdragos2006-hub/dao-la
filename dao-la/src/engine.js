@@ -421,7 +421,7 @@ class Battle {
   vi(u, i) {
     if (KN_MO[i] > u.lv) return `Mở khi đạt cấp ${KN_MO[i]}`;
     if (i === 3) return u.no >= this.canNo(u) ? '' : `Cần đủ ${this.canNo(u)} nộ, đang có ${u.no}`;
-    if (i > 0 && u.fx.nghen) return 'Đang Nghẹn, chỉ dùng được ô 1 và chiêu cuối';
+    if (i > 0 && u.fx.nghen) return 'Đang bị Niêm Phong, chỉ dùng được ô 1 và chiêu cuối';
     if (u.fx.khoa && u.khoaO === i) return 'Đang bị Khoá chiêu, dùng kỹ năng khác';
     const d = knEff(u.kn[i], u.dang), st = u.suat && u.suat[i];
     if (st && st.co <= 0) return `Hết suất, còn ${st.nap - st.dem} lượt nữa nạp lại`;

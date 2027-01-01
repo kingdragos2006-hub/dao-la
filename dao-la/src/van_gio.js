@@ -23,7 +23,7 @@ Object.assign(VAN, {
   luonvong: 'Lượn vòng lấy đà bổ nhào vào một địch, gây sát thương {suc}. Sẵn trớn gió, bản thân nhận Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
   trongdong: 'Khua nhịp trống đồng giúp cả đội nhận Hăng {luot.hang}, đánh đau thêm {fx.hang}. Cả đội còn có thêm lớp khiên mỏng bằng {khien} máu tối đa.',
   danchim: 'Gọi đàn chim trên mặt trống sà xuống mổ {lan} nhát vào địch ngẫu nhiên, mỗi nhát gây sát thương {suc}. Mỗi nhát +{chi} tỉ lệ chí mạng (đau gấp rưỡi khi chí mạng).',
-  rangno: 'Nổ lách tách bắn {lan} hạt lạc vào địch ngẫu nhiên, mỗi hạt gây sát thương {suc}. Mỗi hạt có {gay.nghen} khả năng gây Nghẹn {luot.nghen}, tạm khoá kỹ năng hai và ba.',
+  rangno: 'Nổ lách tách bắn {lan} hạt lạc vào địch ngẫu nhiên, mỗi hạt gây sát thương {suc}. Mỗi hạt có {gay.nghen} khả năng gây Niêm Phong {luot.nghen}, tạm khoá kỹ năng hai và ba.',
   // Dây Phơi
   kepphoi: 'Bập chiếc kẹp gỗ vào mũi một địch, gây sát thương {suc}. Đòn này +{chi} tỉ lệ chí mạng, nếu ra chí mạng sẽ đau gấp rưỡi.',
   tayao: 'Quất tay áo hai bên đánh liền {lan} nhát vào một địch, mỗi nhát gây sát thương {suc}. Địch có Né cũng chỉ né được một nhát, nhát còn lại vẫn trúng.',

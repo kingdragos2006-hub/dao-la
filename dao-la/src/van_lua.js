@@ -17,7 +17,7 @@ Object.assign(VAN, {
   phahoi: 'Phà luồng hơi cơm sôi thẳng vào một địch, gây sát thương {suc}. Có {gay.bong} khả năng khiến địch Bỏng {luot.bong}, hết mỗi lượt mất {fx.bong} máu tối đa.',
   xoicom: 'Xới bát cơm nóng cho một đồng đội (hoặc chính mình), hồi {hoi} máu tối đa và +{no} nộ. Đồng thời gỡ sạch mọi hiệu ứng xấu trên người đó.',
   daynieu: 'Múc cơm đầy niêu chia cho cả đội, mỗi đồng đội hồi ngay {hoi} máu tối đa. Cả đội còn nhận Hồi {luot.hoi}, cuối mỗi lượt tự hồi thêm {fx.hoi} máu tối đa.',
-  gionrum: 'Ném miếng cơm cháy giòn thẳng vào một địch, gây sát thương {suc}. Địch chắc chắn bị Nghẹn {luot.nghen}, tạm khoá kỹ năng hai và ba.',
+  gionrum: 'Ném miếng cơm cháy giòn thẳng vào một địch, gây sát thương {suc}. Địch chắc chắn bị Niêm Phong {luot.nghen}, tạm khoá kỹ năng hai và ba.',
   // Đèn Xếp
   xepgiay: 'Gấp mỏng mép giấy quẹt vào một địch, gây sát thương {suc}. Lửa đèn có {gay.bong} khả năng làm địch Bỏng {luot.bong}, hao {fx.bong} máu tối đa sau mỗi lượt.',
   bongngua: 'Đoàn ngựa giấy phi qua hai địch ngẫu nhiên, đánh mỗi mục tiêu {suc}. Mỗi địch có {gay.bong} khả năng bị Bỏng {luot.bong}, cuối lượt mất {fx.bong} máu tối đa.',

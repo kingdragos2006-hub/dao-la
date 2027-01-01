@@ -105,7 +105,7 @@ const FX = {
   cham:  { ten: 'Chậm',     xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Chậm giảm 35% Tốc, lượt kế tiếp tới muộn hơn' },
   nut:   { ten: 'Nứt giáp', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Nứt giáp giảm 30% cả Giáp lẫn Kháng, khiến bản thân chịu đòn đau hơn' },
   cay:   { ten: 'Cay mắt',  xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Cay mắt giảm 25% sát thương cho mọi đòn đánh ra' },
-  nghen: { ten: 'Nghẹn',    xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Nghẹn bị tạm khoá kỹ năng 2 và 3, chỉ dùng được đòn mở đầu và chiêu cuối' },
+  nghen: { ten: 'Niêm Phong',    xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Niêm Phong bị tạm khoá kỹ năng 2 và 3, chỉ dùng được đòn mở đầu và chiêu cuối' },
   hang:  { ten: 'Hăng',     ap: 'con', mo: 'Mục tiêu đang Hăng tăng 30% sát thương cho mọi đòn đánh ra' },
   nhanh: { ten: 'Lộng gió', ap: 'con', mo: 'Mục tiêu đang Lộng gió tăng 30% Tốc, lượt kế tiếp tới sớm hơn' },
   gong:  { ten: 'Chắn đòn', ap: 'con', mo: 'Mục tiêu đang Chắn đòn hút mọi đòn đơn của phe địch về phía bản thân' },

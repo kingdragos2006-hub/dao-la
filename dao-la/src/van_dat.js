@@ -28,7 +28,7 @@ Object.assign(VAN, {
   gonap: 'Gõ nắp bình cốc một tiếng vào trán một địch, gây sát thương {suc}. Vụn vôi có {gay.nut} khả năng gây Nứt giáp {luot.nut}, giảm {fx.nut} Giáp và Kháng.',
   voianda: 'Vẩy nguyên vốc vôi vào một địch, gây sát thương {suc}. Vôi nóng có {gay.nut} khả năng làm mục tiêu Nứt giáp {luot.nut}, giảm {fx.nut} cả Giáp lẫn Kháng.',
   mimmieng: 'Ông cụ mím chặt miệng giữ khư khư cho mình {noM} nộ. Miệng bình đóng kín còn tạo lớp khiên dày bằng {khien} máu tối đa.',
-  dovoi: 'Bực mình đổ sạch bình vôi xuống cả ba địch, từng kẻ địch chịu {suc}. Từng địch có {gay.nghen} khả năng bị Nghẹn {luot.nghen}, tạm khoá kỹ năng hai và ba.',
+  dovoi: 'Bực mình đổ sạch bình vôi xuống cả ba địch, từng kẻ địch chịu {suc}. Từng địch có {gay.nghen} khả năng bị Niêm Phong {luot.nghen}, tạm khoá kỹ năng hai và ba.',
   // Tàu Leng Keng
   taudien_chuong: 'Rung chuông đồng leng keng dội vào một địch gây {suc}. Tiếng chuông rộn ràng còn nạp thêm {no} nộ cho cả đội.',
   taudien_xetdien: 'Quẹt cần sắt tóe tia điện đánh trúng hai địch gây {suc}. Mỗi địch có {gay.te} khả năng bị Tê {luot.te}, mất lượt rồi miễn {fx.te}.',
@@ -45,7 +45,7 @@ Object.assign(VAN, {
   roinuoc_quatnuoc: 'Khua đôi tay gỗ tạt làn nước ao trúng một địch gây {suc}. Địch có {gay.uot} bị Ướt {luot.uot}, gặp Điện đau thêm {fx.uot}.',
   roinuoc_giatday: 'Tự bọc lớp khiên bằng {khien} máu tối đa rồi thả dây ngầm dưới nước. Sợi dây rình chặn đứng chiêu cuối của đối thủ.',
   roinuoc_teucuoi: 'Nhảy tớn lên trêu một địch gây {suc} và đẩy nó xuống cuối hàng chờ. Địch có {gay.cay} bị Cay mắt {luot.cay}, yếu đi {fx.cay}.',
-  roinuoc_haoman: 'Sập tấm mành tre trúng một địch gây {suc} và lấy {cuop} nộ. Địch chắc chắn bị Nghẹn {luot.nghen}, tạm khoá kỹ năng giữa.',
+  roinuoc_haoman: 'Sập tấm mành tre trúng một địch gây {suc} và lấy {cuop} nộ. Địch chắc chắn bị Niêm Phong {luot.nghen}, tạm khoá kỹ năng giữa.',
   roinuoc_rongphun: 'Ưỡn đầu rồng phun cột nước quét qua cả ba kẻ địch gây {suc}. Mọi địch đều bị Ướt {luot.uot}, nhận thêm {fx.uot} từ Điện.',
   // Siêu Thuốc
   sieuthuoc_rotnuoc: 'Nghiêng vòi siêu rót chén thuốc đắng vào một địch gây {suc}. Thuốc có {gay.doc} gây Độc {luot.doc}, mỗi lớp lấy {fx.doc} máu cuối lượt.',
@@ -64,7 +64,7 @@ Object.assign(VAN, {
   matna_latmat: 'Xoay phắt khuôn mặt giấy bồi để đổi dáng và tự nạp {noM} nộ. Bản thân còn nhận Hăng {luot.hang}, đánh đau thêm {fx.hang}.',
   matna_muadem: 'Múa điệu đêm rằm tiếp {no} nộ cho cả đội. Mọi đồng đội cùng nhận Hăng {luot.hang}, tăng {fx.hang} sát thương đánh ra.',
   matna_hoadia: 'Phe phẩy quạt giấy hồi {hoi} máu tối đa và nạp {no} nộ cho cả đội. Cả đội nhận Hăng {luot.hang} tăng {fx.hang} và Lộng gió {luot.nhanh} tăng {fx.nhanh} Tốc.',
-  matna_tuongco: 'Phóng lớn đôi mắt tuồng cổ dội vào một địch gây {suc}. Kẻ trúng đòn chắc chắn bị Nghẹn {luot.nghen}, tạm khoá kỹ năng giữa.',
+  matna_tuongco: 'Phóng lớn đôi mắt tuồng cổ dội vào một địch gây {suc}. Kẻ trúng đòn chắc chắn bị Niêm Phong {luot.nghen}, tạm khoá kỹ năng giữa.',
 });
 Object.assign(VAN_NET, {
   nghe: 'Đã nhận việc canh cổng thì Nghê gồng rất cứng. Khi đang Chắn đòn (buộc địch đánh lẻ nhắm vào mình), mọi sát thương nhận vào giảm 20%.',

@@ -57,7 +57,7 @@ KIT26.mang = { y: ['Ba ô không phải chờ, xoay giữa đánh, trói và h�
     dungneu: { ten: 'Dựng Nêu', t: 'Nhảy vút lên trời rồi cắm thẳng cây nêu xuống giữa sân', k: 'p', suc: 440, to: 'e', no_xau: 25 },
   } };
 
-KIT26.vere = { y: ['Đốt nộ thay lượt chờ, rền vang liên tục.', 'Dồn nộ rút sét chí mạng hạ từng kẻ địch.', 'Khoá chiêu, rải Nghẹn, lan hiệu ứng xấu.'],
+KIT26.vere = { y: ['Đốt nộ thay lượt chờ, rền vang liên tục.', 'Dồn nộ rút sét chí mạng hạ từng kẻ địch.', 'Khoá chiêu, rải Niêm Phong, lan hiệu ứng xấu.'],
   b: ['rere', 'nhieusong', 'ranhe', 'vere_cuoi'], n1: ['rere_1', 'nhieusong_1', 'vere_setngon', 'samdau'], n2: ['rere_2', 'vere_keodinh', 'ranhe_2', 'hatkhuya'],
   p1: ['Sấm Rền Nối Đuôi', 'Bản thân dùng kỹ năng hệ Điện đánh một kẻ địch thì một kẻ địch khác ngẫu nhiên chịu lây 30% sát thương đó. Nếu đòn chính chí mạng thì có 35% khả năng gây Tê 1 lượt cho chính kẻ địch bị đánh trúng (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật 2 lượt).'],
   kn: {
@@ -71,7 +71,7 @@ KIT26.vere = { y: ['Đốt nộ thay lượt chờ, rền vang liên tục.', 'D
     samdau: { ten: 'Sấm Đầu Mùa', t: 'Bay vào đám mây đen rồi kéo cột sấm đầu mùa giáng thẳng đỉnh đầu', k: 'p', suc: 550, to: 'e', gay: [['te', 50, 1]] },
     rere_2: { ten: 'Rè Rè Lan Xóm', g: 'rere', t: 'Vặn loa kẹo kéo, tiếng rè vọng từ nhà này sang nhà khác', k: 'p', suc: 105, to: 'e', gay: [['cham', 30, 2]], noM: 8, lan_xau: 1 },
     vere_keodinh: { ten: 'Hú Micro', g: 'nhieusong', t: 'Dí micro sát loa cho hú rít, vòng âm gai góc dồn vào một kẻ địch rồi quất dây micro cái chát', k: 'p', suc: 140, to: 'e', gay: [['cham', 70, 2]], khoa: 30, gia: { no: 30 } },
-    ranhe_2: { ten: 'Ran Hè Râm Ran', g: 'ranhe', t: 'Bắt nhịp hát karaoke giữa trưa, nốt nhạc nhét kín họng cả đám', k: 'p', suc: 115, to: 'E', gay: [['nghen', 45, 2]], gia: { no: 40 } },
+    ranhe_2: { ten: 'Ran Hè Râm Ran', g: 'ranhe', t: 'Bắt nhịp hát karaoke giữa trưa, nốt nhạc bay ra dán kín cả đám', k: 'p', suc: 115, to: 'E', gay: [['nghen', 45, 2]], gia: { no: 40 } },
     hatkhuya: { ten: 'Hát Tới Khuya', t: 'Ngồi trên loa kéo hát tới khuya, quả cầu đèn màu quay tít, cả xóm mờ mắt buồn ngủ', k: 'p', suc: 135, to: 'E', gay: [['cay', 70, 2], ['ngu', 20, 1]] },
   } };
 
@@ -480,7 +480,7 @@ KIT26.sieuthuoc = { y: ['Hồi dư hoá Độc, nuôi đội bào địch.', 'H�
     sieuthuoc_xonghoi_1: { ten: 'Xông Hơi Gừng Sả', g: 'sieuthuoc_xonghoi', t: 'Trùm chăn xông gừng sả, mồ hôi bay hết mệt', to: 'A', hoi: 7, hoiT: { khang: 50 }, cho: [['hoi', 2]], sach: 1, cd: 3 },
     sieuthuoc_sacba: { ten: 'Sắc Ba Bát Còn Một', t: 'Ba bát nước xoáy cạn thành một giọt vàng óng, giọt vỡ ra thành mưa thuốc', to: 'A', hoi: 26, hoiT: { phep: 95 }, cho: [['hoi', 2]], sach: 1 },
     sieuthuoc_rotnuoc_2: { ten: 'Rót Bã Đắng', g: 'sieuthuoc_rotnuoc', t: 'Dốc cặn thuốc đen sệt, cặn bò lan sang bên cạnh', k: 'p', suc: 185, to: 'e', gay: [['doc', 60, 2]], lan_xau: 1 },
-    sieuthuoc_tanba: { ten: 'Tán Bã Đắng', g: 'sieuthuoc_hamthuoc', t: 'Lăn thuyền tán nghiền bã thành bụi xanh thổi vào họng cả đám', k: 'p', suc: 140, to: 'E', gay: [['doc', 70, 2], ['nghen', 25, 1]], cd: 3 },
+    sieuthuoc_tanba: { ten: 'Tán Bã Đắng', g: 'sieuthuoc_hamthuoc', t: 'Lăn thuyền tán nghiền bã thành bụi xanh thổi phủ kín cả đám', k: 'p', suc: 140, to: 'E', gay: [['doc', 70, 2], ['nghen', 25, 1]], cd: 3 },
     sieuthuoc_epno: { ten: 'Ép Nổ Độc Dược', g: 'sieuthuoc_xonghoi', t: 'Bịt vòi cho siêu rung bần bật rồi nổ tung ngay cạnh', k: 'p', suc: 285, to: 'e', no_xau: 30, hoiM: 9, cd: 2 },
     sieuthuoc_doba: { ten: 'Đổ Bã Thuốc', t: 'Lật úp siêu khổng lồ, lũ bã thuốc xanh đen tràn ngập sân địch', k: 'p', suc: 260, to: 'E', gay: [['doc', 100, 3]], keo: 1 },
   } };
@@ -508,7 +508,7 @@ KIT26.matna = { dg: ['Mặt Cười', 'Mặt Dữ'], y: ['Mặt Cười bơm đ�
   kn: {
     matna_cuoimim: { ten: 'Cười Mỉm', t: ['Nghiêng đầu cười mỉm làm địch bối rối', 'Quay ngoắt mặt dữ ra hù một tiếng'], k: 'p', suc: 135, to: 'e', no: 6, dang2: { k: 'p', th: 'phep80 khang20', suc: 150, to: 'e', gay: [['cay', 35, 2]] } },
     matna_latmat: { ten: 'Lật Mặt', t: ['Lật tay một cái, mặt cười hoá mặt dữ', 'Lật mặt lại, nụ cười hiện ra'], to: 's', dang: 1, tu: [['hang', 2]], noM: 10, cd: 1, dang2: { to: 's', dang: 1, tu: [['ne', 1]], no: 10, cd: 1 } },
-    matna_muadem: { ten: 'Múa Đêm Rằm', t: ['Múa quanh vòng đèn ông sao, cả đội vỗ tay theo', 'Múa giật cục dưới trăng, bóng đen vươn dài bịt miệng cả đám'], to: 'A', cho: [['hang', 2]], no: 12, cd: 3, dang2: { k: 'p', suc: 145, to: 'E', gay: [['nghen', 45, 2]], cd: 3 } },
+    matna_muadem: { ten: 'Múa Đêm Rằm', t: ['Múa quanh vòng đèn ông sao, cả đội vỗ tay theo', 'Múa giật cục dưới trăng, bóng đen vươn dài trùm kín cả đám'], to: 'A', cho: [['hang', 2]], no: 12, cd: 3, dang2: { k: 'p', suc: 145, to: 'E', gay: [['nghen', 45, 2]], cd: 3 } },
     matna_cuoi: { ten: 'Trống Chèo Mở Màn', t: 'Trống chèo nổi lên, hai mặt nạ khổng lồ từ màn nhung lao ra', k: 'p', suc: 275, to: '2', gay: [['nghen', 70, 2]], noM: 20 },
     matna_cuoimim_1: { ten: 'Cười Ông Địa', g: 'matna_cuoimim', t: ['Phe phẩy quạt mo cười hề hề, lộc rơi về phía bạn', 'Cười lớn một tiếng rồi giật luôn bao lì xì'], k: 'p', suc: 75, to: 'e', no: 6, hoiY: 2, hoiT: { phep: 10 }, dang2: { k: 'p', suc: 90, to: 'e', cuop_tot: 50 } },
     matna_muadem_1: { ten: 'Múa Lân Đêm Rằm', g: 'matna_muadem', t: ['Dẫn đoàn lân múa vòng quanh, pháo giấy rơi lên vai cả đội', 'Đầu lân chồm tới hất cả đám ngã dúi'], to: 'A', khien: 2, khienT: { khang: 13 }, cho: [['hang', 2]], no: 12, cd: 3, dang2: { k: 'p', suc: 85, to: 'E', day: 1, cd: 3 } },

@@ -32,7 +32,7 @@ const TT3 = {
     g.khien5 = this.prism([[0, .3], [-.24, .2], [-.22, -.07], [0, -.3], [.22, -.07], [.24, .2]], .065);
     g.tamKhien = new THREE.CylinderGeometry(.105, .105, .038, 14); g.tamKhien.rotateX(Math.PI / 2);
     g.vongKhien = new THREE.TorusGeometry(.135, .02, 6, 16);
-    // 3. Nghẹn (nghen): ổ khoá đỏ + thanh gạch chéo X + vòng niêm phong
+    // 3. Niêm Phong (nghen): ổ khoá đỏ + thanh gạch chéo X + vòng niêm phong
     g.thanKhoa = new THREE.BoxGeometry(.3, .26, .095);
     g.gongKhoa = new THREE.TorusGeometry(.105, .03, 8, 16, Math.PI);
     g.loKhoa = new THREE.CylinderGeometry(.035, .035, .032, 10); g.loKhoa.rotateX(Math.PI / 2);

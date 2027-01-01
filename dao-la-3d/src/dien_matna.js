@@ -183,7 +183,7 @@
       } finally { don(S, ms); await ve(c, lan); }
     },
 
-    // 5. Trợn Mắt Tuồng Cổ (ULT 1 mục tiêu): MẶT NẠ TUỒNG CỔ KHỔNG LỒ (dc_matdu 2.2x) hiện sừng sững sau lưng địch, phóng 2 luồng mắt trợn vàng-tím đóng băng & làm Nghẹn địch!
+    // 5. Trợn Mắt Tuồng Cổ (ULT 1 mục tiêu): MẶT NẠ TUỒNG CỔ KHỔNG LỒ (dc_matdu 2.2x) hiện sừng sững sau lưng địch, phóng 2 luồng mắt trợn vàng-tím đóng băng & làm Niêm Phong địch!
     async matna_tuongco(c) {
       const { a, q, H, S, cam } = c, lan = S.lanDien, ms = []; c.va = false;
       try {
