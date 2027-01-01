@@ -479,7 +479,7 @@ class Battle {
   }
   // các hệ số nhân của một đòn, hệ số nào cũng làm tròn 2 số lẻ để nhật ký bấm máy tính ra đúng
   nhan(u, v, d) {
-    const F = [], A = this.sucGop(u, d), D0 = d.k === 'c' ? v.def : v.res, xp = Math.min(80, (d.xuyen || 0) + (u.nk.xuyen ? u.nk.xuyen(this, u, v) : 0)), D = Math.round(D0 * (v.fx.nut ? 0.7 : 1) * (1 - xp / 100)), l = this.luat;
+    const F = [], A = this.sucGop(u, d), D0 = d.k === 'c' ? v.def : v.res, xp = Math.min(Math.max(80, d.xuyen || 0), (d.xuyen || 0) + (u.nk.xuyen ? u.nk.xuyen(this, u, v) : 0)), D = Math.round(D0 * (v.fx.nut ? 0.7 : 1) * (1 - xp / 100)), l = this.luat;
     const g = r2(A / (A + D)); F.push([`${d.k === 'c' ? 'Giáp' : 'Kháng'} ${D}${v.fx.nut ? ' đã nứt' : ''}`, g]);
     const el = heKN(d, u), m = elMul(el, v.el, v.el2);
     if (m !== 1) {
@@ -516,8 +516,8 @@ class Battle {
   critOf(u, d) { return r2(u.crit + (d.chi || 0) + (u.nk.chi ? u.nk.chi(this, u) : 0) + (u.fx.hang && this.live(u.side).some(x => x.ntK === 'lac1') ? 15 : 0)); }
 
   // trừ máu: khiên đỡ trước, Bắp Chuối gượng dậy một lần. Trả về phần máu mất thật
-  lose(v, d) {
-    const sh = Math.min(v.shield, d); v.shield -= sh; const real = Math.min(v.hp, d - sh); v.hp -= real;
+  lose(v, d, xk) {
+    const sh = xk ? 0 : Math.min(v.shield, d); v.shield -= sh; const real = Math.min(v.hp, d - sh); v.hp -= real;
     if (real + sh > 0 && v.fx.ngu) { delete v.fx.ngu; this.tinh = v; }
     const day = v.hp <= 0 && v.nt === 'chuoi' && !v.day1; if (day) v.day1 = 1;
     if (v.hp <= 0 && !day) { if (!v.side) this.tk.guc++; else if (v.fx.bong) this.tk.koBong++; }
@@ -568,10 +568,10 @@ class Battle {
     // Được che: con đứng che chịu thay một phần, không bao giờ gục vì phần chịu thay
     const cb = v.fx.che && v.cheBoi && v.cheBoi.hp > 0 && v.cheBoi !== v && !chia.length ? v.cheBoi : null; let chePhan = 0;
     if (cb) { chePhan = Math.min(Math.floor(dg * v.chePc / 100), cb.shield + Math.max(0, cb.hp - 1)); dg = Math.max(1, dg - chePhan); }
-    const hp0 = v.hp, khien0 = v.shield, o = this.lose(v, dg);
+    const hp0 = v.hp, khien0 = v.shield, o = this.lose(v, dg, d.xkhien);
     if (u.nt === 'coi') { if (u.mt === v) u.stk = Math.min(3, u.stk + 1); else { u.mt = v; u.stk = 1; } }
     this.push('hit', { u, v, d: dg, sh: o.sh, real: o.real, crit, mul, el, k: d.k, hp: v.hp, shield: v.shield, big: !!d.ult || crit });
-    this.ghi('hit', u, `${G0(v)} nhận ${this.ketQua(dg, o, v, hp0)}${crit ? ', chí mạng' : ''}${chePhan > 0 ? `, ${G0(cb)} chịu thay ${chePhan}` : ''}${chia.length ? `, chia từ ${dg0} nhờ ${NET[pd.ntK].ten}` : ''}.`, { v, d: dg, dGoc: dg0, sh: o.sh, real: o.real, hp0, hp1: v.hp, goc, F, crit, pc,
+    this.ghi('hit', u, `${G0(v)} nhận ${this.ketQua(dg, o, v, hp0)}${d.xkhien && khien0 > 0 ? ', xuyên qua khiên' : ''}${crit ? ', chí mạng' : ''}${chePhan > 0 ? `, ${G0(cb)} chịu thay ${chePhan}` : ''}${chia.length ? `, chia từ ${dg0} nhờ ${NET[pd.ntK].ten}` : ''}.`, { v, d: dg, dGoc: dg0, xk: d.xkhien ? 1 : 0, sh: o.sh, real: o.real, hp0, hp1: v.hp, goc, F, crit, pc,
       ct: ctGoc + F.map(([t, x]) => ` × ${so(x)} (${t})`).join('') + ` = ${dg0}` });
     if (chePhan > 0) this.raw(cb, chePhan, el, `chịu thay ${v.chePc}% cho ${G0(v)}`, v);
     if (chia.length) { this.net(pd); if (pd.ntK === 'phongdat1' && pd.chiaLuot !== this.luotSo && chia.some(([x]) => x.shield > 0)) { pd.chiaLuot = this.luotSo; for (const x of this.live(v.side)) if (x.hp < x.max) this.healU(x, 2); } for (const [x, cho] of chia) if (x.hp > 0) this.raw(x, cho, el, `chia đòn nhờ ${NET[pd.ntK].ten}`, v); }
@@ -845,7 +845,7 @@ class Battle {
         const pHoi = this.phanCS(u, d.hoiT), pKh = this.phanCS(u, d.khienT);
         let val = x => {
           if (elMul(heKN(d, u), x.el, x.el2) === 0) return 0;
-          const dg = this.calc(u, x, k) * (d.lan || 1) * (u.nt === 'de2' && d.to === 'e' ? 1.2 : 1) * (1 + Math.min(80, this.critOf(u, d)) / 200), hp = x.hp + (d.pha ? 0 : x.shield); let r = Math.min(dg, hp) / u.max * 10; if (dg >= hp) r += 2.2 + (this.kipDi(x, u) ? 1.1 : 0.3) + x.no / 100; else r += (1 - hp / x.max) * 0.8;
+          const dg = this.calc(u, x, k) * (d.lan || 1) * (u.nt === 'de2' && d.to === 'e' ? 1.2 : 1) * (1 + Math.min(80, this.critOf(u, d)) / 200), hp = x.hp + (d.pha || d.xkhien ? 0 : x.shield); let r = Math.min(dg, hp) / u.max * 10; if (dg >= hp) r += 2.2 + (this.kipDi(x, u) ? 1.1 : 0.3) + x.no / 100; else r += (1 - hp / x.max) * 0.8;
           for (const [f, p, n] of d.gay || []) r += ({ bong: 0.45 * (n + (this.luat && this.luat.fxXau || 0)), doc: 0.52 * (n + (this.luat && this.luat.fxXau || 0)), uot: 0.3, te: 2.2, ngu: 2, cham: 0.6, nut: 1.1, cay: 0.5 * (n + (this.luat && this.luat.fxXau || 0)), nghen: 0.8 }[f] || 0.5) * p / 100 * (x.fx[f] ? (f === 'doc' && (x.docLop || 1) < 3 ? 0.85 : 0.2) : 1) * (['te', 'ngu'].includes(f) && x.immune ? 0 : 1);
           if (d.day && !x.daDay) r += 0.6; if (d.pha && x.shield > x.max * 0.1) r += 0.8; if (d.hut) r += Math.min(u.max - u.hp, Math.min(dg, hp) * d.hut / 100) / u.max * 8; if (d.cuop) r += Math.min(x.no, d.cuop) / 22; if (x.fx.ne) r *= d.lan ? 0.7 : 0.3; if (x.fx.gai && u.hp < u.max * 0.25) r *= 0.6; if (x.bay && dg < hp) { r *= 0.45; r -= 1.2; } if (dg < hp) r += tam26(x); return r;
         };
@@ -883,12 +883,12 @@ class Battle {
         if (i === 3) s = s * 1.02 - (con === 1 && d.to !== 'e' && d.suc ? 0.4 : 0); // chiêu cuối: có thì dùng, trừ khi phí
         if (this.luat && this.luat.lun && i > 0 && u.nt !== 'coi2') s -= 0.4;
         if (this.luat && this.luat.lunU && i === 3 && u.nt !== 'coi2') {
-          const ha = d.suc && ts.some(x => elMul(heKN(d, u), x.el, x.el2) > 0 && this.calc(u, x, k) * (d.lan || 1) >= x.hp + (d.pha ? 0 : x.shield));
+          const ha = d.suc && ts.some(x => elMul(heKN(d, u), x.el, x.el2) > 0 && this.calc(u, x, k) * (d.lan || 1) >= x.hp + (d.pha || d.xkhien ? 0 : x.shield));
           const cuu = (pHoi || pKh || d.hoi || d.khien) && this.live(u.side).some(x => x.hp < x.max * 0.4);
           if (!ha && !cuu) s -= u.soLuot <= 2 ? 1.4 : 0.8;
         }
         if (this.luat && this.luat.setNo && i === 3) s += 0.35;
-        const haDuoc = d.suc && (single ? elMul(heKN(d, u), v.el, v.el2) > 0 && this.calc(u, v, k) * (d.lan || 1) >= v.hp + (d.pha ? 0 : v.shield) : ts.some(x => elMul(heKN(d, u), x.el, x.el2) > 0 && this.calc(u, x, k) * (d.lan || 1) >= x.hp + (d.pha ? 0 : x.shield)));
+        const haDuoc = d.suc && (single ? elMul(heKN(d, u), v.el, v.el2) > 0 && this.calc(u, v, k) * (d.lan || 1) >= v.hp + (d.pha || d.xkhien ? 0 : v.shield) : ts.some(x => elMul(heKN(d, u), x.el, x.el2) > 0 && this.calc(u, x, k) * (d.lan || 1) >= x.hp + (d.pha || d.xkhien ? 0 : x.shield)));
         if (d.tich) { const curD = u.dau[d.tich[0]] || 0; if (curD < DAU_MAX) s += Math.min(d.tich[1], DAU_MAX - curD) * (curD < 3 ? 0.95 : 0.4); }
         if (d.xa) { const curD = u.dau[d.xa[0]] || 0; if (!haDuoc && u.hp / u.max > 0.25) { if (curD === 0) s -= 2.4; else if (curD === 1) s -= 1.2; else if (curD >= 3) s += 0.7; } }
         if (d.gia && d.gia.mau) { if (u.hp / u.max < 0.3 && !(haDuoc && con === 1)) s -= 12; else s -= d.gia.mau / 100 * (u.hp / u.max < 0.5 ? 6 : 2.5); }

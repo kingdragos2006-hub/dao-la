@@ -164,7 +164,7 @@ const CHUAN = {
         const [u, dat, nuoc] = b.units; u.no = 0; b.luotSo = 1; b.dang = u; b.q = [u, dat, nuoc];
         const m = b.think(0);
         const d = X.KN[u.kn[m.i]];
-        if (!d.suc || d.n || d.to !== 'e' || m.v !== dat) dung++;
+        if (!d.suc || d.to !== 'e' || X.elMul(d.el || u.el, m.v.el, m.v.el2) > 0) dung++; // Ve Sấm có chiêu hệ Sắt đánh được Nghê, nên xét theo hệ của chiêu chứ không theo mục tiêu
       }
       T('AI chọn mục tiêu không bị ×0', dung === 30, `${dung}/30`);
     }
