@@ -226,7 +226,7 @@ const dienHanhTrang = (() => {
     vat.push(banh, ...saos);
 
     S.cam.nhich({ ve: t, gan: 1.2, k: .38 }, 250);
-    const dir = atan2(S.cam.c.position.x - pT.x, S.cam.c.position.z - pT.z);
+    const dir = atan2(matCD().position.x - pT.x, matCD().position.z - pT.z);
     await tw(260, k => {
       if (banh) {
         banh.position.set(pT.x + t.s * 1.35 * (1 - k), pT.y + .28 + sin(k * PI) * .52, pT.z + .38 * (1 - k));

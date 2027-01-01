@@ -27,7 +27,7 @@
   // ---- đồ nghề ----
   const to = o => o.diem.beo * (o.to || 1);
   // chỗ đứng đánh quanh con q, tính theo góc người chơi đang nhìn (g): cua và con bị đánh nằm cạnh nhau trên màn hình, không ai che ai, không giẫm lên con khác. Ưu tiên bên trái màn hình vì đứng đó thì càng to quay về phía máy
-  const choDanh = (c, q, cach, g = c.cam.goc0().goc) => {
+  const choDanh = (c, q, cach, g = c.gocCD()) => {
     const { a, S } = c, p = q.g.position, M = chieu(g), Q = M(p.x, p.z), ds = S.cons.filter(x => x !== a && x !== q); let b = null, bd = 1e9;
     for (let i = 0; i < 36; i++) {
       const x = p.x + Math.sin(i * 10 * RAD) * cach, z = p.z + Math.cos(i * 10 * RAD) * cach, [u, v] = M(x, z), e = Math.abs(u - Q[0]); let d = Math.hypot(x - a.nha.x, z - a.nha.z) * .16 + Math.max(0, .98 - e) * (v > Q[1] ? 2.4 : 1.4) + (u > Q[0] ? .35 : 0) + Math.max(0, Math.abs(x) - 3.9, Math.abs(z) - 3.9) * 3;
@@ -37,7 +37,7 @@
     const y = Math.atan2(p.x - b.x, p.z - b.z) / RAD; b.yaw = y + clamp(n180(g - y), -15, 15); return b; // hé mặt về phía máy một chút
   };
   // chỗ trống trước đội hình mình để ra chiêu nhắm vào tam: không có đồng đội nào nằm giữa, cách địch ít nhất xa
-  const choTrong = (c, tam, xa, { g = c.cam.goc0().goc, rong = 1.4, bot = .16 } = {}) => {
+  const choTrong = (c, tam, xa, { g = c.gocCD(), rong = 1.4, bot = .16 } = {}) => {
     const { a, S } = c, M = chieu(g); let b = null, bd = 1e9;
     for (let x = -3; x <= 3; x += .3) for (let z = -3; z <= 3; z += .3) {
       const [u, v] = M(x, z), L = Math.hypot(tam.x - x, tam.z - z), fx = (tam.x - x) / L, fz = (tam.z - z) / L; let d = Math.hypot(x - a.nha.x, z - a.nha.z) * bot + L * .14 + Math.max(0, L - 4.6) * .3;
@@ -60,7 +60,7 @@
   };
   // bò tới b. ngang: quay ngang mình mà bò (mặt ngó về phía máy), k cuối mới xoay về yaw đích
   const bo = (c, b, ms, { ease = 'io', ngang = 1, xoay = .72, cao = 0 } = {}) => {
-    const { a, cam } = c, n = ++a.n, p = a.g.position, d = { x: p.x, z: p.z }, y0 = p.y, [ux, uz] = cong(c, d, b), cx = (d.x + b.x) / 2 + ux, cz = (d.z + b.z) / 2 + uz, h = Math.atan2(b.x - d.x, b.z - d.z) / RAD, g = cam.goc0().goc, e = Math.abs(n180(h - 72 - g)) < Math.abs(n180(h + 72 - g)) ? -72 : 72, yd = b.yaw == null ? a.yaw : b.yaw;
+    const { a, cam } = c, n = ++a.n, p = a.g.position, d = { x: p.x, z: p.z }, y0 = p.y, [ux, uz] = cong(c, d, b), cx = (d.x + b.x) / 2 + ux, cz = (d.z + b.z) / 2 + uz, h = Math.atan2(b.x - d.x, b.z - d.z) / RAD, g = gocCD(), e = Math.abs(n180(h - 72 - g)) < Math.abs(n180(h + 72 - g)) ? -72 : 72, yd = b.yaw == null ? a.yaw : b.yaw;
     if (Math.hypot(b.x - d.x, b.z - d.z) < .5) ngang = 0; const y1 = ngang ? a.yaw + n180(h + e - a.yaw) : a.yaw, bu = yd - (y1 + n180(yd - y1)), yw = a.yaw + bu, yn = y1 + bu; // bu: bội của 360 để dừng đúng con số yaw đích
     return tw(ms, (k, x) => { if (a.n !== n) return; const j = 1 - k; p.set(j * j * d.x + 2 * j * k * cx + k * k * b.x, y0 * j + Math.sin(clamp(k, 0, 1) * Math.PI) * cao, j * j * d.z + 2 * j * k * cz + k * k * b.z); a.yaw = !ngang ? yw + (yd - yw) * k : k < xoay ? yw + (yn - yw) * mem(k / .22) : yn + (yd - yn) * mem((k - xoay) / (1 - xoay)); }, ease);
   };
@@ -103,21 +103,21 @@
         a.dong(L({ tayP: { r: [-78, 0, 16], p: [0, .06, -.06], s: 1.2 }, tayT: { r: [26, 0, -34] }, than: { r: [-17, -16, 0] }, lua: LUA(1.25) }), 140); await wait(90); await a.nhun(.76, 90); a.nhun(1.14, 110);
         cam.nhich({ ve: q, k: .28, gan: 1.16 }, 420); const bay = bo(c, b, 360, { ngang: 0, cao: 1.15, ease: 'lin' }); await wait(245);
         a.dong(L({ tayP: { r: [72, 22, 0], p: [0, .04, .16], s: 1.34 }, tayT: { r: [-20, 0, -46] }, than: { r: [22, 12, 0] } }), 110, 'in'); await bay;
-        const p = q.g.position, g = a.g.position, m = [(p.x * 2 + g.x) / 3, 0, (p.z * 2 + g.z) / 3]; a.nhun(.74, 50); H.vong([p.x, .05, p.z], '#ff8a2c', 1.75, { ms: 420, day: .17, sang: 1.3 }); const o = q.noi('tam').lerp(cam.c.position, .06); H.no(o, 'lua', { n: 26, luc: 3.8, len: 4.2, to: 1.25 }); H.vet(o, [(p.x - g.x) * .5, -1, (p.z - g.z) * .5], '#ffb347', { to: 1.15, sao: 0 }); H.bui(m, 6); cam.rung(.15); const tr = c.trung();
+        const p = q.g.position, g = a.g.position, m = [(p.x * 2 + g.x) / 3, 0, (p.z * 2 + g.z) / 3]; a.nhun(.74, 50); H.vong([p.x, .05, p.z], '#ff8a2c', 1.75, { ms: 420, day: .17, sang: 1.3 }); const o = q.noi('tam').lerp(matCD().position, .06); H.no(o, 'lua', { n: 26, luc: 3.8, len: 4.2, to: 1.25 }); H.vet(o, [(p.x - g.x) * .5, -1, (p.z - g.z) * .5], '#ffb347', { to: 1.15, sao: 0 }); H.bui(m, 6); cam.rung(.15); const tr = c.trung();
         await wait(170); bo_(); a.nhuom(null, 0, 380); a.nhun(1.04, 130); a.dong(L({ tayP: { r: [30, 0, 10] }, tayT: { r: [0, 0, -14] }, than: { r: [-6, 0, 0] } }), 150); await dung(c, tr, 70);
         const vc = cam.ve(350), ve = bo(c, nha(a), 360, { xoay: .7 }); a.ve(330); await Promise.all([ve, vc, tr]);
       } finally { bo_(); }
     },
     // Mở Nắp Lò: chạy ra trước đội hình, ghì chân, ngả ra lấy hơi cho lửa phồng, chúc miệng lò tới trước, sóng lửa quét qua từng con
     async monaplo(c) {
-      const { a, ds, H, cam } = c, tam = ds.reduce((p, x) => p.add(x.g.position), v3()).multiplyScalar(1 / ds.length), b = choTrong(c, tam, 2.35, { rong: 2 }), y = Math.atan2(tam.x - b.x, tam.z - b.z) / RAD; c.va = false; b.yaw = y + clamp(n180(cam.goc0().goc - y), -10, 10);
+      const { a, ds, H, cam } = c, tam = ds.reduce((p, x) => p.add(x.g.position), v3()).multiplyScalar(1 / ds.length), b = choTrong(c, tam, 2.35, { rong: 2 }), y = Math.atan2(tam.x - b.x, tam.z - b.z) / RAD; c.va = false; b.yaw = y + clamp(n180(gocCD() - y), -10, 10);
       const ghi = {}; for (const [t, x] of CHAN) ghi[t] = { r: [0, 0, x > 0 ? 9 : -9] };
       a.nhun(.86, 90); a.dong({ tayP: { r: [-10, 0, 20] }, tayT: { r: [-10, 0, -20] }, lua: LUA(1.3, 1.2) }, 200); await wait(70); a.nhun(1, 150); cam.nhich({ ve: [tam.x, .6, tam.z], k: .18, gan: 1.06 }, 420); await bo(c, b, 290, { xoay: .55 }); a.dong(ghi, 120); a.nhun(1.05, 240);
       a.dong({ than: { r: [-24, 0, 0], p: [0, .03, -.05] }, lo: { r: [-6, 0, 0], s: [1.08, .94, 1.08] }, lua: LUA(1.9, 1.3), tayP: { r: [-24, 0, 46] }, tayT: { r: [-24, 0, -46] } }, 200, 'io'); a.nhuom('#ff5a18', .16, 200); for (let i = 0; i < 3; i++) { tan(H, a.noi('lua'), 4, { to: .7, luc: 1.2, len: 3.2 }); await wait(64); }
       a.dong({ than: { r: [30, 0, 0], p: [0, .1, .06] }, lo: { r: [24, 0, 0], s: [.95, 1.1, .95] }, lua: { r: [20, 0, 0], s: [1.6, 2.2, 1.6] }, tayP: { r: [34, 0, 44] }, tayT: { r: [34, 0, -44] } }, 110, 'in'); a.nhun(.9, 110); await wait(100);
       const d = a.g.position, v = v3().subVectors(tam, d).setY(0), L = v.length(); v.multiplyScalar(1 / L); const xa = x => (x.g.position.x - d.x) * v.x + (x.g.position.z - d.z) * v.z, dau = .75, het = Math.max(...ds.map(xa)) + .35, them = het - L, T = 560;
       const tu = [d.x + v.x * dau, .4, d.z + v.z * dau]; cam.rung(.08); tan(H, taiKhop(a, 'lua', [0, .25, 0]), 14, { luc: 2.6, len: 2.2, to: 1 }); const song = H.songLua(tu, ds.map(x => [x.g.position.x + v.x * them, 0, x.g.position.z + v.z * them]), { ms: T }), W = [song];
-      ds.forEach((x, i) => { const e = clamp((xa(x) - dau - .25) / (het - dau), .05, 1), k = (Math.sqrt(.2025 + 2.2 * e) - .45) / 1.1; W.push(wait(k * T).then(() => { H.no(x.noi('tam').lerp(cam.c.position, .06), 'lua', { n: 12, luc: 2.8, len: 4, to: 1.1 }); return c.trung(i); })); });
+      ds.forEach((x, i) => { const e = clamp((xa(x) - dau - .25) / (het - dau), .05, 1), k = (Math.sqrt(.2025 + 2.2 * e) - .45) / 1.1; W.push(wait(k * T).then(() => { H.no(x.noi('tam').lerp(matCD().position, .06), 'lua', { n: 12, luc: 2.8, len: 4, to: 1.1 }); return c.trung(i); })); });
       await wait(330); a.nhuom(null, 0, 350); a.dong({ than: { r: [8, 0, 0] }, lo: { r: [0, 0, 0] }, lua: LUA(.7, .8), tayP: { r: [10, 0, 20] }, tayT: { r: [10, 0, -20] } }, 200, 'io'); a.nhun(1, 200); await wait(180); H.khoi(a.noi('lua'), 3); if (ds.some(x => x.u.nt === 'coc')) await Promise.race([Promise.all(W), wait(400)]); const vc = cam.ve(310), ve = bo(c, nha(a), 320, { xoay: .65 }); a.ve(300); await Promise.all([ve, vc, ...W]);
     },
     // Nung Chảy: bước ra khoảng trống, tự nung mình đỏ rực, phóng lên cao, hai càng nện xuống, cột lửa trùm lấy mục tiêu

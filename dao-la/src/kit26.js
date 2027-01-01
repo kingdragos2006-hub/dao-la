@@ -159,7 +159,7 @@ KIT26.de = { truc: ['cong', 'cong', 'cong60 toc40'], y: ['Tích dấu Điện r�
     de_cuoi: { ten: 'Húc Bung Đá Tảng', t: 'Hất tung tảng đá lên rồi húc tảng đá vỡ vụn vào mặt', k: 'c', suc: 236, to: 'e', pha: 1, xa: ['dien', 39] },
     vachda_1: { ten: 'Phóng Vách Giật Sét', g: 'vachda', t: 'Đạp mây trên đỉnh vách, sét bám đầy sừng rồi lao xuống', k: 'c', suc: 120, to: 'e', chi: 30, gay: [['te', 30, 1]], xa: ['dien', 31], cd: 2 },
     napsung_1: { ten: 'Nạp Sừng Đỉnh Núi', g: 'napsung', t: 'Chĩa sừng lên trời hứng trọn một tia chớp', to: 's', tu: [['hang', 2, 38]], noM: 15, tich: ['dien', 3], cd: 2 },
-    setsung: { ten: 'Sét Hai Sừng', t: 'Hai sừng nối thành cung điện, bắn hai tia sét rồng uốn lượn', k: 'c', suc: 222, to: '2', gay: [['te', 30, 1]], chi: 30 },
+    setsung: { ten: 'Sét Hai Sừng', t: 'Hai sừng nối thành cung điện, tia sét chập lại thành con rồng vút lên trời, khựng lại ngó địch rồi bổ xuống đớp từng kẻ một', k: 'c', suc: 222, to: '2', gay: [['te', 30, 1]], chi: 30 },
     huccuon_2: { ten: 'Húc Cuộn Quờ Trúng', g: 'huccuon', t: 'Khăn bịt mắt phất phơ, quờ sừng móc luôn món hay trên người địch', k: 'c', suc: 108, to: 'e', cuop_tot: 50, tich: ['dien', 1] },
     de_laomu: { ten: 'Lao Mù Quáng', g: 'vachda', t: 'Nhắm mắt lao zíc zắc đụng đâu húc đó', k: 'c', suc: 75, to: 'r3', xa: ['dien', 12], cd: 2 },
     de_chayloan: { ten: 'Bịt Mắt Chạy Loạn', g: 'napsung', t: 'Chạy loạn vòng tròn, khăn kéo thành vệt điện', to: 's', tu: [['ne', 2], ['nhanh', 2, 25]], noM: 15, tich: ['dien', 2], cd: 3 },

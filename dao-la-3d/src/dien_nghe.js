@@ -68,7 +68,7 @@
   DIEN.nghe = {
     // Cắn Gốm: phi tới hông địch, há to ngoạm một miếng, giằng ra, tha về
     async cangom(c) {
-      const { a, q, H, cam } = c, r = q.diem.beo * .55 + .86, T = choCan(a, q, r, cam.goc0()), P = duong(a, T, q), cuoi = P.pop(), ms = P.ms = P.ms || 200, sg = le180(cam.goc0().goc - T.y) > 0 ? 1 : -1; // sg: bên nào của nó là phía máy
+      const { a, q, H, cam } = c, r = q.diem.beo * .55 + .86, T = choCan(a, q, r, cam.vua(gocCD(), cam.xem ? GOC_XEM.cao : GOC_MAY.cao)), P = duong(a, T, q), cuoi = P.pop(), ms = P.ms = P.ms || 200, sg = le180(gocCD() - T.y) > 0 ? 1 : -1; // sg: bên nào của nó là phía máy
       a.chop = 2200; a.dong(THU, 90); cam.nhich({ ve: q, k: .4, gan: 1.25, cao: -3 }, 420); await wait(92); await phi(a, H, P, P[0] ? goc(P[P.length - 1], cuoi) : 0);
       // nhịp chót: vươn tới, há hết cỡ ngay trên không
       const di = a.di({ ...cuoi, yaw: gan(T.y, a.yaw) }, ms + 10, { cao: .5, ease: 'lin' }); a.dong({ ...DUOI_NGUOI(6), dau: { r: [-15, 10 * sg, 0] }, ham: { r: [30, 0, 0] }, bom: { s: 1.08 } }, 120); await wait(ms * .72);
@@ -83,7 +83,7 @@
 
     // Trừng Mắt: nhảy xoay người về phía người xem, bờm xù, mắt trợn, rồi vừa gừ vừa lia mắt một vòng về phía địch, cánh sen khiên khép quanh
     async trungmat(c) {
-      const { a, H, cam } = c, y = a.nha.yaw, k = a.k, A = a.A, g = cam.goc0().goc, xa = le180(g - y), toi = y + Math.sign(xa || 1) * kep(Math.abs(xa) - 34, 8, 104); a.chop = 2600; // đang trừng thì không chớp
+      const { a, H, cam } = c, y = a.nha.yaw, k = a.k, A = a.A, g = gocCD(), xa = le180(g - y), toi = y + Math.sign(xa || 1) * kep(Math.abs(xa) - 34, 8, 104); a.chop = 2600; // đang trừng thì không chớp
       cam.nhich({ ve: a, k: .42, gan: 1.3, cao: -5 }, 380);
       a.dong({ ...DUNG, goc: { s: [1.1, .82, 1.1] }, than: { r: [8, 0, 0] }, dau: { r: [13, 0, 0] }, bom: { s: .94 }, mat: { s: [1, .5, 1] } }, 110); await wait(118);
       // bật lên xoay mặt lại, chạm đất là trợn mắt, xù bờm
@@ -119,7 +119,7 @@
     // Giữ Cửa: sân tối, Nghê phóng ra đứng cạnh chỗ dựng cổng, ngửa đầu gầm; tiếng gầm dựng cổng làng chắn giữa hai phe, cửa sập, Nghê chạy về hàng, cả đội có khiên
     async giucua(c) {
       const { a, H, S, cam } = c, s = a.s, G = { x: -1.05 * s, z: 2.35 * s }, tam = [-.12 * s, -.04 * s], hg = 71.5 * RAD, huong = [Math.sin(hg) * s, 0, Math.cos(hg) * s], moc = [-1.2, 1.2].map(w => [tam[0] + huong[2] * w, 0, tam[1] - huong[0] * w]); // moc: hai mốc giả ở hai đầu cổng, thẳng góc với đường nối hai đội
-      const nc = cam.goc0().goc, truoc = nc > 12, g1 = truoc ? kep(nc, 12, 40) : s > 0 ? -18 : -30, g2 = truoc ? kep(nc, 22, 48) : kep(nc, -84, -70), y = g1 + (s > 0 ? 30 : -30); // cổng quay lưng về -108 và quay mặt về 72: máy phải ở gần một trong hai phía ấy mới thấy trọn cái cổng
+      const nc = gocCD(), truoc = nc > 12, g1 = truoc ? kep(nc, 12, 40) : s > 0 ? -18 : -30, g2 = truoc ? kep(nc, 22, 48) : kep(nc, -84, -70), y = g1 + (s > 0 ? 30 : -30); // cổng quay lưng về -108 và quay mặt về 72: máy phải ở gần một trong hai phía ấy mới thấy trọn cái cổng
       S.toi(.66, 300); a.chop = 2600; a.dong(THU, 130); await wait(120); cam.canh({ nhin: [G.x, 1, G.z], bo: [a], xa: 5.3, goc: g1, cao: 8 }, 470);
       const P = duong(a, G); P.ms = Math.max(P.ms, 205); await phi(a, H, P, y, { bui: 7 }); cam.rung(.07);
       // hít hơi: cúi xuống, bờm xẹp

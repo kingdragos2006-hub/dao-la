@@ -173,7 +173,7 @@ class TrangThai {
     return x.G;
   }
   huongCam(p) {
-    const cam = this.S.cam && this.S.cam.c ? this.S.cam.c.position : null;
+    const cam = this.S.cam && this.S.cam.c ? matCD().position : null;
     if (!cam) return 0;
     return Math.atan2(cam.x - p.x, cam.z - p.z);
   }
