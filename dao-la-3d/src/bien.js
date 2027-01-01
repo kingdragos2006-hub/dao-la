@@ -74,13 +74,13 @@ const Bien = (() => {
 
   return class Bien {
     constructor(S) {
-      this.S = S; this.s = new THREE.Scene(); this.c = new THREE.OrthographicCamera(0, 926, 0, 418, -1, 1); this.w = 926; this.h = 418; this.q = 1; this.f0 = this.f = this.fv = 1; this.fT = 0; this.nap = 0; this.ds = []; this.bay = []; this.kho = []; this.bKho = []; this.kn = null; this.knT = null; this.dsChon = []; this.aAn = 1; this.anDi = false; this.lon = null; this.t = 0; this.ban_ = false; this.v = new THREE.Vector3(); this.so_ = 0; this.xT = 0; this.cpM = PHE_M.map(mau3);
+      this.S = S; this.s = new THREE.Scene(); this.c = new THREE.OrthographicCamera(0, 926, 0, 418, -1, 1); this.w = 926; this.h = 418; this.q = 1; this.f0 = this.f = this.fv = 1; this.fT = 0; this.nap = 0; this.ds = []; this.bay = []; this.kho = []; this.bKho = []; this.dsChon = []; this.aAn = 1; this.anDi = false; this.lon = null; this.t = 0; this.ban_ = false; this.v = new THREE.Vector3(); this.so_ = 0; this.xT = 0; this.cpM = PHE_M.map(mau3);
       try { document.fonts.addEventListener('loadingdone', () => this.veLai()); } catch (e) {} // chữ về trễ thì vẽ lại cho đúng phông
     }
     // cỡ trang và tỉ lệ điểm ảnh thật của khung vẽ: canvas nét đúng bằng khung vẽ thì chữ sắc nhất, to hơn cũng phí
     co(w, h, d) { this.w = w; this.h = h; this.q = Math.min(3, d || 1); this.f0 = clamp(Math.min(w / 926, h / 418), this.S.xemThu ? .76 : CHU_MIN, 1.5); this.f = this.fv = this.coPhong(); const c = this.c; c.right = w; c.bottom = h; c.updateProjectionMatrix(); this.veLai(); } // miếng để dành trong kho thì lúc lấy ra mới đổi cỡ
     coPhong() { const n = this.S.cam && this.S.cam.nc, g = n ? n.gan : 1; return clamp(this.f0 * (g < 1 ? Math.pow(g, .6) : Math.min(1.5, Math.pow(g, .42))), CHU_MIN, 2); } // người chơi phóng gấp đôi thì biển to thêm một phần ba
-    veLai() { for (const p of this.ds) { p.t.doCo(); p.ky = ''; this.vePlate(p); } for (const b of this.bay) { b.t.doCo(); b.t.ve(b.ve); } if (this.knT) { this.knT.doCo(); if (this.kn) this.knT.ve(this.kn.ve); } }
+    veLai() { for (const p of this.ds) { p.t.doCo(); p.ky = ''; this.vePlate(p); } for (const b of this.bay) { b.t.doCo(); b.t.ve(b.ve); } }
 
     // ---- biển ----
     tim(c) { for (const p of this.ds) if (p.c === c) return p; return null; }
@@ -89,8 +89,8 @@ const Bien = (() => {
       const p = { c, t, K, hp: u.hp, hpD: u.hp, bong: u.hp, bongT: 0, kh: u.shield, khD: u.shield, no: u.no, noD: u.no, can: canNo(c), fx: new Map(), vang: null, est: null, ky: '', a: 0, k: 0, guc: u.hp <= 0, wx: g.x, wy: 0, wz: g.z, ox: 0, oy: 0, dx: 0, dy: 0, cho: 0, cao: K.day - K.dinh, dd: 0, x: 0, y: 0, nong: 0, trung: 0, loe: 0, rung: 0, nay: 0, sang: 0, moi: 1, soCu: -1, soT: 0, truoc: -1 };
       for (const k in u.fx) if (FX[k]) p.fx.set(k, u.fx[k]); p.t.doCo(); p.t.u.vach.value = u.boss ? 4 : 0; p.t.u.cp.value.copy(this.cpM[u.side ? 1 : 0]); this.ds.push(p); this.vePlate(p); this.xT = 0; this.xepRoi = false;
     }
-    xoa() { for (const p of this.ds) { p.t.mo(0); this.bKho.push(p.t); } this.ds = []; /* giữ lại để trận sau khỏi dịch lại bộ đổ màu */ for (const b of this.bay) this.cat(b.t); this.bay = []; this.dsChon = []; this.kn = null; if (this.knT) this.knT.mo(0); this.lon = null; this.anDi = false; this.aAn = 1; }
-    xoaBay() { for (const b of this.bay) this.cat(b.t); this.bay = []; this.kn = null; if (this.knT) this.knT.mo(0); this.lon = null; }
+    xoa() { for (const p of this.ds) { p.t.mo(0); this.bKho.push(p.t); } this.ds = []; /* giữ lại để trận sau khỏi dịch lại bộ đổ màu */ for (const b of this.bay) this.cat(b.t); this.bay = []; this.dsChon = []; this.lon = null; this.anDi = false; this.aAn = 1; }
+    xoaBay() { for (const b of this.bay) this.cat(b.t); this.bay = []; this.lon = null; }
     // chữ và biểu tượng của một biển, chỉ vẽ khi nội dung khác lần trước
     vePlate(p) {
       const u = p.c.u, K = p.K, hp = Math.ceil(p.hp - .01), kh = Math.round(p.khD), fx = [...p.fx], day = p.noD >= p.can, e = p.est, ky = [u.ten, hp, kh, day ? 1 : 0, fx.join(), p.vang || '', e ? e.t + e.s + e.m : ''].join('|'); if (ky === p.ky) return; p.ky = ky; const q = p.t.k, X1 = K.x + K.W, gi = K.x + K.W / 2;
@@ -152,15 +152,9 @@ const Bien = (() => {
       let n = 0, day = -1e9; for (let i = this.bay.length - 1; i >= 0; i--) { const b = this.bay[i]; if (b.c !== c) continue; if (b.ben !== moi.ben) { if (++n >= 5) b.t0 = Math.max(b.t0, b.song * .8); continue; } if (b.t0 < b.song * .97) day = Math.max(day, b.lenD + b.h / 2); if (++n >= 5) b.t0 = Math.max(b.t0, b.song * .8); } if (day > -1e8) moi.len = moi.lenD = day + moi.h / 2 - 2 * this.f; if (this.bay.length > 6) this.bay[0].t0 = Math.max(this.bay[0].t0, this.bay[0].song * .85); this.bay.push(moi);
     }
 
-    // ---- tên kỹ năng ----
-    tenKN(c, k, lon) {
-      // băng khi tung chiêu chỉ có tên thú và tên chiêu, không hình, không thông tin nào khác
-      const d = KN[k]; if (!d) return; this.lon = lon ? c : null; if (!this.knT) this.knT = new Tam(this, 260, 54, null, 4); this.knT.doCo(); const z = lon ? 20 : 15, zt = lon ? 12.5 : 11.5, f = lon ? 'd' : 'x', ten = c.u.ten, hh = lon ? 46 : 40, w = Math.min(254, Math.max(tw_(d.ten, z, f, G), tw_(ten, zt, 'b', G)) + 30), E = EL[c.u.el];
-      const ve = g => { const x = 130 - w / 2, y = 3; if (lon) rr(x + 1, y + 3, w, hh, 14, INK, INK, 3, g); rr(x, y, w, hh, 14, lon ? '#8e2320' : INK, lon ? GOLD : E.l, lon ? 3 : 2.2, g); tx(ten, 130, y + zt * .5 + 5, zt, lon ? '#ffd9a0' : E.l, { g, f: 'b', al: 'center', max: w - 20 }); tx(d.ten, 130, y + hh - z * .5 - 5.5, z, lon ? '#ffe9a3' : '#fff', { g, f, al: 'center', max: w - 20 }); };
-      this.knT.ve(ve); this.kn = { c, a: c, lon: !!lon, ve, t: 0, song: lon ? 1250 : 900, w0: w, h0: hh + 4, x: 0, y: 0, moi: 1 }; const p = this.tim(c); if (p) p.nong = p.trung = 0;
-    }
-
-    nhuong(c) { const k = this.kn; if (k && k.a === c) k.song = Math.min(k.song, Math.max(480, k.t + 160)); } // máu của chính con đang đánh đổi: tên kỹ năng rút sớm, trả chỗ cho biển
+    // ---- vào chiêu ---- không có băng tên chiêu trên đầu nữa (tên chiêu đã có ở nhật ký trận); chỉ ghi lại con đang tung chiêu cuối để các biển khác nhường chỗ
+    vaoChieu(c, lon) { this.lon = lon ? c : null; const p = this.tim(c); if (p) p.nong = p.trung = 0; }
+    nhuong() {}
 
     // ---- mỗi khung hình ----
     // điểm trên sân sang px trang. k: ở chỗ đó một đơn vị sân dài bao nhiêu px
@@ -183,7 +177,7 @@ const Bien = (() => {
       const S = this.S, cam = S.cam, V = [3, S.che_[0] + 1, this.w - 3, this.h - S.che_[1] - 2], q = dt > 0 ? d / dt : 1, dn = dt * (q < 1 ? q : Math.max(1, q * .8)); let ban = false; this.t += dt; this.aAn = gan(this.aAn, this.anDi ? 0 : 1, dt, 70); if (Math.abs(this.aAn - (this.anDi ? 0 : 1)) > .02) ban = true;
       { const z = this.coPhong(); if (z !== this.f) { this.f = z; this.fT = 0; ban = true; } else if (z !== this.fv) { ban = true; if ((this.fT += dt) > 170) { this.fv = z; this.veLai(); } } } const f = this.f; // đang phóng thì giãn ảnh cũ, dừng tay mới vẽ lại một lần cho nét
       if (this.lon && cam.toanCanh && this.gan_) this.lon = null; this.gan_ = !cam.toanCanh; // máy quay về toàn sân rồi thì hết cảnh chiêu cuối
-      if (cam.toanCanh && !this.lon && (this.xT -= dt) <= 0) { this.xep(V, 80 - this.xT); this.xT = 80; } const kn = this.kn, ch = this.dsChon, vungCao = V[3] - V[1], L = [];
+      if (cam.toanCanh && !this.lon && (this.xT -= dt) <= 0) { this.xep(V, 80 - this.xT); this.xT = 80; } const ch = this.dsChon, vungCao = V[3] - V[1], L = [];
       for (const p of this.ds) {
         const c = p.c, g = c.g.position, K = p.K; p.nong = Math.max(0, p.nong - dn); p.trung = Math.max(0, p.trung - dn);
         // số trượt về đích
@@ -194,14 +188,12 @@ const Bien = (() => {
         // chỗ đứng trên sân, làm êm, bỏ qua nhún nhảy
         const th = p.th = dauThat(c, p.th), wy = th.y - dinhDau(c); if (p.moi) { p.wx = th.x; p.wz = th.z; p.wy = wy; } else { p.wx = gan(p.wx, th.x, dt, 32); p.wz = gan(p.wz, th.z, dt, 32); p.wy = gan(p.wy, wy, dt, 36); } const o = this.chieu(p.wx, dinhDau(c) + p.wy, p.wz), cx = o.x, by = o.y - HO * f, chan = cam.toanCanh ? 0 : this.chieu(p.wx, 0, p.wz).y - o.y;
         const nong = p.nong > 0, xa = Math.abs(g.x - c.nha.x) + Math.abs(g.z - c.nha.z) > .4, lao = xa && Math.abs(g.x - p.wx) + Math.abs(g.z - p.wz) > .06, sau = o.sau || cx < -8 || cx > this.w + 8 || by < -40 || o.y > V[3] + 3, song = !p.guc && c.lat.scale.x > .6 * Math.min(1, toC(c)); let a = 1;
-        if (!song) a = 0; else if (sau) a = 0; else if (kn && kn.a === c) a = 0; else if (this.lon) a = nong ? 1 : 0; else if (!cam.toanCanh && chan > vungCao * .62) a = nong ? 1 : 0; else if (lao || xa && !(p.trung > 0)) a = 0; if (a && ch.length && !ch.includes(c)) a = c === S.cl ? .8 : .36;
-        const a0 = p.a; p.a = gan(p.a, a, dt, a > p.a ? 60 : kn && kn.a === c ? 30 : 70); if (Math.abs(p.a - a) < .02) p.a = a; else ban = true; const kd = song ? 1 : 0; p.k = gan(p.k, kd, dt, p.guc ? 85 : 70); if (Math.abs(p.k - kd) < .01) p.k = kd; else ban = true; p.sang = gan(p.sang, ch.includes(c) ? 1 : 0, dt, 70);
+        if (!song) a = 0; else if (sau) a = 0; else if (this.lon) a = nong ? 1 : 0; else if (!cam.toanCanh && chan > vungCao * .62) a = nong ? 1 : 0; else if (lao || xa && !(p.trung > 0)) a = 0; if (a && ch.length && !ch.includes(c)) a = c === S.cl ? .8 : .36;
+        const a0 = p.a; p.a = gan(p.a, a, dt, a > p.a ? 60 : 70); if (Math.abs(p.a - a) < .02) p.a = a; else ban = true; const kd = song ? 1 : 0; p.k = gan(p.k, kd, dt, p.guc ? 85 : 70); if (Math.abs(p.k - kd) < .01) p.k = kd; else ban = true; p.sang = gan(p.sang, ch.includes(c) ? 1 : 0, dt, 70);
         const dd = p.est ? HU - 1.4 : 0, cao = K.day - (p.fx.size ? 1 : K.dinh) + dd; p.dd = gan(p.dd, dd, dt, 55); p.cao = gan(p.cao, cao, dt, p.moi ? 1 : 55); if (Math.abs(p.cao - cao) > .3) ban = true; else { p.cao = cao; p.dd = dd; }
         const h = p.cao * f, tu = this.lon ? 0 : 1; p.X = cx; p.Y = by - h; p.dau = o.y; p.co = p.a > .02 && !sau; p.hien = a > 0; if (p.co) { const m = Math.min(1, p.a / Math.max(.3, a)); Object.assign(p.o = p.o || {}, { p, x: cx + p.dx * K.W * f * tu, y: by - h - p.dy * 32 * f * tu, w: K.W * f * m, h, n: 1, ...this.mep(cx, K.W * f) }); if (a > 0) L.push(p.o); else { p.o.x = cx + p.ox; p.o.y = p.Y + p.oy; } } if (a0 <= .02) p.moi = 1;
       }
-      // tên kỹ năng đứng thay chỗ biển của con đang đánh. Cận cảnh mà trên đầu hết chỗ thì dạt sang phía địch cho khỏi che
-      let ko = null; if (kn) { kn.t += dn; if (kn.t >= kn.song) { this.kn = null; this.knT.mo(0); } else { ban = true; const w = kn.w0 * f, hh = kn.h0 * f, h = kn.lon ? null : kn.a.nha, g = kn.c.g.position, o = h ? this.chieu(h.x, dinhDau(kn.a), h.z) : this.chieu(g.x, dinhDau(kn.c) + g.y, g.z); kn.sau = o.sau; let X = o.sau ? this.w / 2 : o.x; const Y = o.sau ? V[1] : o.y - hh - 4 * f; if (!o.sau && Y < V[1]) X += (this.chieu(g.x + kn.a.s, g.y, g.z).x < this.chieu(g.x, g.y, g.z).x ? -1 : 1) * (w / 2 + (this.chieu(g.x, g.y, g.z).y - o.y) * .3) * clamp((V[1] - Y) / hh, 0, 1); if (kn.moi) { kn.x = X; kn.y = Y; } else { kn.x = gan(kn.x, X, dt, 110); kn.y = gan(kn.y, Y, dt, 110); } const m = Math.min(1, kn.t / 220); ko = { x: kn.x, y: kn.y, w: w * m + K_[0].W * f * (1 - m), h: hh, n: 3 }; L.push(ko); } }
-      gian(L, V, 2 * f, 2); for (const o of L) if (o !== ko) { const p = o.p, x = o.x - p.X, y = o.y - p.Y; if (p.moi) { p.ox = x; p.oy = y; p.moi = 0; } else { p.ox = gan(p.ox, x, dt, 95); p.oy = gan(p.oy, y, dt, 95); if (Math.abs(p.ox - x) + Math.abs(p.oy - y) > .4) ban = true; } o.x = p.X + p.ox; o.y = p.Y + p.oy; } else if (kn) kn.moi = 0;
+      gian(L, V, 2 * f, 2); for (const o of L) { const p = o.p, x = o.x - p.X, y = o.y - p.Y; if (p.moi) { p.ox = x; p.oy = y; p.moi = 0; } else { p.ox = gan(p.ox, x, dt, 95); p.oy = gan(p.oy, y, dt, 95); if (Math.abs(p.ox - x) + Math.abs(p.oy - y) > .4) ban = true; } o.x = p.X + p.ox; o.y = p.Y + p.oy; }
       gian(L, V, .5, 2, 40); // lượt chốt: đang trượt dở cũng không được đè lên nhau
       const pul = .5 + .5 * Math.sin(this.t * .009), u1 = this.t * .0011 % 2;
       for (const p of this.ds) {
@@ -212,7 +204,6 @@ const Bien = (() => {
         const mx = clamp((p.X - x) / f, -44, K.bw + 44), my = clamp((p.dau + 1 - y) / f, K.yC - 20, day + 52), bx = clamp(mx, K.x + 13, K.x + K.W - 11), by = clamp(my, K.yC + 9, day - 5), ngoai = my > day + 1 || mx < K.x - 2 || mx > K.x + K.W + 2; u.du.value.set(ngoai ? mx : bx, ngoai ? my : by, bx, by); const c2 = u.co.value; u.mr.value.set(Math.min(0, mx - 4), Math.min(0, my - 4), Math.max(c2.x, mx + 4), Math.max(c2.y, my + 4));
         t.m.renderOrder = 1 - clamp(Math.hypot(mx - bx, my - by), 0, 90) * .01; t.dat(x + rx, y, p.k * na, .5, day / (t.cv.height / t.k)); t.mo(p.a * this.aAn * Math.min(1, p.k * 1.6));
       }
-      if (this.kn && ko) { const t = this.knT, k = kn.t, n = calm() ? 1 : k < 170 ? .55 + .45 * EASE.back(k / 170) : 1, a = Math.min(1, k / 70, (kn.song - k) / 160); t.dat(ko.x - 130 * f, ko.y - 1 * f, n, .5, .45); t.mo(clamp(a, 0, 1) * this.aAn * (kn.sau ? 0 : 1)); }
       if (this.bay.length) { ban = true; this.bayDi(dn, dt, V); } this.ban_ = ban;
     }
     mauHp_(p) { if (!this.mh) { this.mh = {}; this.c1 = mau3('#ff8a3c'); this.c2 = mau3('#8cf08c'); } const c = mauHp(p); return this.mh[c] = this.mh[c] || mau3(c); }
@@ -236,6 +227,6 @@ const Bien = (() => {
 
     // vẽ chồng lên sân, gọi ngay sau khi sân vẽ xong
     ve(r) { if (!this.s.children.some(m => m.visible)) return; const i = r.info, a = r.autoClear, t = i.autoReset; r.autoClear = false; i.autoReset = false; r.render(this.s, this.c); r.autoClear = a; i.autoReset = t; }
-    get ban() { return this.ban_ || this.bay.length > 0 || !!this.kn; }
+    get ban() { return this.ban_ || this.bay.length > 0; }
   };
 })();

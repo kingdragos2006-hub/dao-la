@@ -27,7 +27,7 @@ class Con {
     const s = u.side ? -1 : 1; this.nha = choDung(u.i, u.side, tong); this.s = s; // s: 1 thì địch ở +x, -1 thì địch ở -x
     this.g = new THREE.Group(); this.lat = new THREE.Group(); this.g.add(this.lat); this.g.position.set(this.nha.x, 0, this.nha.z); this.yaw = this.nha.yaw; this.ng = [0, 0, 0]; // ng: ngả cả con (độ)
     this.B = X.map(() => new THREE.Bone()); this.R0 = []; this.k = {}; X.forEach(([ten, p, a, b, c], i) => { const q = p < 0 ? [0, 0, 0] : X[p].slice(2); this.R0[i] = [a - q[0], b - q[1], c - q[2]]; this.B[i].rotation.order = 'YXZ'; if (p >= 0) this.B[p].add(this.B[i]); this.k[ten] = i; });
-    this.mat = this.chatLieu(); this.un = this.mat.userData.u; this.mesh = new THREE.SkinnedMesh(this.hinh(), this.mat); this.mesh.add(this.B[0]); X.forEach(([, p, a, b, c], i) => this.B[i].position.set(...this.R0[i])); this.mesh.updateMatrixWorld(true); this.mesh.bind(new THREE.Skeleton(this.B)); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.lat.add(this.mesh); this.lat.scale.setScalar(this.to);
+    this.mat = this.chatLieu(); this.un = this.mat.userData.u; this.mesh = new THREE.SkinnedMesh(this.hinh(), this.mat); this.mesh.add(this.B[0]); X.forEach(([, p, a, b, c], i) => this.B[i].position.set(...this.R0[i])); this.mesh.updateMatrixWorld(true); this.mesh.bind(new THREE.Skeleton(this.B)); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 3); /* khai sẵn: không có thì lần vẽ đầu three đi tính xương cho từng đỉnh, khựng 20 tới 60 ms */ this.lat.add(this.mesh); this.lat.scale.setScalar(this.to);
     this.I = X.map(() => TAY0()); this.A = X.map(x => TAY0(x)); this.cu = X.map(() => 0); this.nhin = 1; this.chop = 1500 + Math.random() * 3000; this.nhamT = 0; this.nhamGiu = 0; this.n = 0; this.nghiK = 1; this.dang = (u && u.dang) || 1; this.dangK = this.dang === 2 ? 1 : 0; if (this.co('matDu')) { const du = this.dang === 2; this.I[this.k.matDu].s = du ? [1, 1, 1] : [.0001, .0001, .0001]; if (du) { if (this.co('matCuoi')) this.I[this.k.matCuoi].s = [.0001, .0001, .0001]; if (this.co('mat')) this.I[this.k.mat].s = [.0001, .0001, .0001]; } } scene.add(this.g); this.khopYaw(); this.apTu();
   }
   datDang(d) { this.dang = d === 2 ? 2 : 1; }
@@ -289,10 +289,20 @@ const SAN = {
   themVat(m) { if (!m) return m; if (this.s && m.parent !== this.s) this.s.add(m); if (!this.vatTam) this.vatTam = new Set(); this.vatTam.add(m); return m; },
   boVat(m) { if (!m) return; if (this.vatTam) this.vatTam.delete(m); if (m.parent) m.parent.remove(m); if (m.isInstancedMesh && m.dispose) m.dispose(); },
   donVat() { if (!this.vatTam || !this.vatTam.size) return; for (const m of this.vatTam) { if (m.parent) m.parent.remove(m); if (m.isInstancedMesh && m.dispose) m.dispose(); } this.vatTam.clear(); },
+  // ---- đun nóng sẵn ---- hai thứ làm khựng giữa chiêu: bộ đổ màu dịch lần đầu (và bị bỏ đi khi món cuối cùng dùng nó biến mất, lần sau dịch lại), và lưới đạo cụ giải nén lúc món đồ vừa hiện. Cả hai làm trước: giữ mãi một mẫu tí hon cho mỗi kiểu chất liệu, lưới thì mỗi khung giải sẵn một món lúc sân rảnh
+  amDo() {
+    const g = this.am26 = new THREE.Group(), nho = m => { m.scale.setScalar(1e-4); m.position.set(0, -.5, 0); m.frustumCulled = false; g.add(m); return m; }, h = hinhLuoi('do_vien'), T = THREE, tam = (o, n) => { const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0], 3)); q.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(3 * n).fill(1), n)); q.setIndex([0, 1, 2]); q.computeVertexNormals(); return new T.Mesh(q, new T.MeshStandardMaterial(Object.assign({ vertexColors: true, side: T.DoubleSide, metalness: 0 }, o))); };
+    this.amL = nho(vatDat('do_vien')); for (const bong of [true, false]) { const m = nho(new T.Mesh(h, new T.MeshStandardMaterial({ color: '#888888', roughness: .5, metalness: 0 }))); m.castShadow = true; m.receiveShadow = bong; } nho(tam({ roughness: .42 }, 3)); nho(tam({ transparent: true, roughness: .55 }, 4));
+    if (typeof HX === 'object' && HX.giuAm) for (const m of HX.giuAm()) nho(m); this.s.add(g); this.amN = 0;
+  },
+  amBuoc() { // khung nào sân rảnh thì giải nén và nạp một lưới; tám khung đầu còn vẽ mẫu để dịch bộ đổ màu, xong thì cất
+    const g = this.am26; if (!g) return; this.amN++; let id = null; if (this.amN % 2 === 0 || this.dangDien) { if (this.dangDien) { g.visible = this.amN < 8; return; } } else for (const k in LUOI) if (!LUOI[k].am && /^(dc_|do_|songtrieu)/.test(k)) { id = k; break; }
+    if (id) { LUOI[id].am = 1; this.amL.geometry = hinhLuoi(id); } g.visible = this.amN < 8 || !!id;
+  },
   // dựng sân. cv: canvas #san, vung và dem: xem doiSan. Trả về false nếu máy không có WebGL2
   mo(cv, vung = 'da', dem = 0) {
     let r; try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: true, powerPreference: 'high-performance', alpha: false, stencil: false }); } catch (e) { console.warn(e); return false; } this.r = r; this.cv = cv; this.giuMat = {}; this.vatTam = new Set();
-    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.06; const s = this.s = new THREE.Scene(); this.den = denSan(s, NAC[this.nac].bong); this.den0 = {}; this.cam = new May(); this.canh = null; this.vung = ''; this.doiSan(vung, dem); this.hieu = typeof Hieu2 === 'function' ? new Hieu2(s) : new Hieu(s); this.hieu.cam = this.cam.c; HX.mo(s, this.cam.c); this.bien = new Bien(this);
+    r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.06; const s = this.s = new THREE.Scene(); this.den = denSan(s, NAC[this.nac].bong); this.den0 = {}; this.cam = new May(); this.canh = null; this.vung = ''; this.doiSan(vung, dem); this.hieu = typeof Hieu2 === 'function' ? new Hieu2(s) : new Hieu(s); this.hieu.cam = this.cam.c; HX.mo(s, this.cam.c); this.amDo(); this.bien = new Bien(this);
     if (typeof TrangThai === 'function' && this.hieu.L) {
       this.tt = new (typeof TT26 === 'function' ? TT26 : TrangThai)(this);
       this.luatN = new LuatSan(this, this.hieu.L);
@@ -541,7 +551,7 @@ const SAN = {
     // đánh vào con đang được che thì đòn bổ vào con đứng chắn; con được che tới lượt mình thì bước ra khỏi lưng bạn rồi mới đánh
     if (a && ds.length === 1 && ds[0].side !== a.side) { const b = this.nguoiChe(ds[0]); if (b) { c.q = b; c.ds = [b]; } } if (this.nguoiChe(a) && ds.some(x => x.side !== a.side)) await this.xepChe(260, a);
     this.conDanh = a; this.mauRoi = MAU_ROI[(d && d.el) || a.u.el] || '#fff0cf';
-    this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof MUA === 'object' && MUA[a.id] && MUA[a.id][k] && (x => { x.khoa = k; return dienMua.call(this, x, MUA[a.id][k]); })) || (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
+    this.am('card'); this.bien.vaoChieu(a, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof MUA === 'object' && MUA[a.id] && MUA[a.id][k] && (x => { x.khoa = k; return dienMua.call(this, x, MUA[a.id][k]); })) || (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
     try { await f.call(this, c); } catch (er) { console.error('dien', a.id, e.c, er); a.ve(150); a.veNha(200, 0); }
     finally { if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
     if (this.lanDien !== lan) return; await c.trung(); await c.hau(); await chay(duoi, {}); if (this.toi_ > .01) this.toi(0, 260); if (this.hieu && this.hieu.D) this.hieu.D.roi(null); if (!this.cam.toanCanh) await (this.cam.dangVe || this.cam.ve(280)); await this.xepChe();
@@ -592,6 +602,7 @@ const SAN = {
   async ket(thang) { this.luot(null); this.chon(null); const l = this.cons.filter(c => c.song && c.side === (thang ? 0 : 1)); if (l.length) { const m = l.reduce((p, c) => p.add(c.noi('tam')), v3()).multiplyScalar(1 / l.length); const cao = Math.max(...l.map(c => c.diem.cao * c.to)), cz = Math.max(1, cao / 1.85); /* có trùm cao thì lùi máy ra cho khỏi cụt đầu */ this.cam.canh({ nhin: [m.x, .8 * cz, m.z], xa: cz * Math.max(7.2, 2.5 / (2 * Math.tan(15 * RAD) * Math.max(.25, 1 - (this.che_[0] + this.che_[1]) / this.h))), goc: thang ? 48 : -78, cao: 13 }, 1000); for (const c of this.cons) if (!c.song) tw(500, k => c.lat.scale.setScalar(Math.max(1e-3, (1 - k) * c.to)), 'io'); } this.bien.an(true); if (thang) for (const c of l) this.hieu.no(c.noi('dinh'), 'la', { n: 10, len: 1.6 }); const lan = this.lanDien; for (let i = 0; i < 2 && this.lanDien === lan; i++) await Promise.all(l.map((c, k) => wait(k * 90).then(() => this.lanDien === lan && c.nhay(.5, 380)))); },
   // ---- mỗi khung hình ---- dt: ms thật
   buoc(dt) {
+    KHUNG26++; this.amBuoc();
     if (this.tocT > 0) { this.tocT -= dt; if (this.tocT <= 0) this.tocK = 1; } const dung = typeof dungMs === 'number' && dungMs > 0, d = dt * (typeof TS === 'number' ? TS : 1) * (dung ? .04 : this.tocK), s = d * .001; this.t += s; CL.gio.value = this.t;
     for (const c of this.cons) {
       c.buoc(c.ttCham && !this.dangDien ? d * .32 : d);

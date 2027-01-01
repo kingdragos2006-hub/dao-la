@@ -82,7 +82,7 @@
     // ---- Bỏ Ống: đồng xu bật khỏi khe, xoay tít, rơi tõm vào bụng; bụng rung rinh khoe của, cánh sen đất khép lại ----
     async boong(c) {
       const { a, H, cam } = c, xu = (y, g, s) => a.dat({ xu: { p: [0, y, 0], r: [g, 0, 0], s } });
-      const tn = SAN.bien && SAN.bien.kn; if (tn && tn.c === a) tn.song = Math.min(tn.song, 600); ngo([a.nha.x, 1.5, a.nha.z], .55, 1.22, 300); a.dong({ dau: { r: [9, 0, 0] }, xu: { p: [0, -.07, 0] } }, 120); await a.nhun(.76, 105); a.nhun(1.15, 100); a.dong({ dau: { r: [-19, 0, 0] }, than: { r: [-7, 0, 0] } }, 170); H._hatNem('vien', a.noi([0, 1.3, .13]).toArray(), HI_MAU.dien, 7, 1.2, 2.8, .15, { l: .45, sang: 1.25 });
+      ngo([a.nha.x, 1.5, a.nha.z], .55, 1.22, 300); a.dong({ dau: { r: [9, 0, 0] }, xu: { p: [0, -.07, 0] } }, 120); await a.nhun(.76, 105); a.nhun(1.15, 100); a.dong({ dau: { r: [-19, 0, 0] }, than: { r: [-7, 0, 0] } }, 170); H._hatNem('vien', a.noi([0, 1.3, .13]).toArray(), HI_MAU.dien, 7, 1.2, 2.8, .15, { l: .45, sang: 1.25 });
       await tw(250, k => { xu(1.4 * (1 - Math.pow(1 - k, 2.6)), k * 540, 1 + 1.35 * em(k * 1.5)); if (k > .5) a.dat({ goc: { s: [1, 1.15 - .15 * em(k * 2 - 1), 1] } }); }, 'lin');
       a.dong({ dau: { r: [-4, 0, 0] } }, 240, 'in'); await tw(205, k => xu(1.4 - 1.7 * k * k, 540 + k * 540, 2.35 - 1.35 * em(k * 1.3)), 'lin'); // rơi thẳng vào khe, lọt hẳn vào bụng
       a.nham(1); H.no(a.noi([0, 1.3, .13]), 'xu', { n: 9, luc: 1.9, len: 3.6, to: 1.05 }); cam.rung(.04); xu(-.3, 0, 1);
