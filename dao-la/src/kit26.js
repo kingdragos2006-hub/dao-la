@@ -64,13 +64,13 @@ KIT26.vere = { truc: ['phep', 'phep70 toc30', 'phep'], y: ['Tích nộ bằng R�
   b: ['rere', 'nhieusong', 'ranhe', 'vere_cuoi'], n1: ['rere_1', 'nhieusong_1', 'vere_setngon', 'samdau'], n2: ['rere_2', 'vere_keodinh', 'ranhe_2', 'hatkhuya'],
   p1: ['Sấm Rền Nối Đuôi', 'Bản thân dùng kỹ năng hệ Điện đánh một kẻ địch thì một kẻ địch khác ngẫu nhiên chịu lây 30% sát thương đó. Nếu đòn chính chí mạng thì có 35% khả năng gây Tê 1 lượt cho chính kẻ địch bị đánh trúng (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật 2 lượt).'],
   kn: {
-    rere: { ten: 'Rè Rè', t: 'Rung đôi cánh mỏng sát tai, tiếng rè xoáy thành mũi khoan', k: 'p', suc: 130, to: 'e', noM: 12 },
+    rere: { ten: 'Rè Rè', t: 'Bay tới sát tai rung đôi cánh mỏng, xoáy cả người như mũi khoan', k: 'p', suc: 130, to: 'e', noM: 12 },
     nhieusong: { ten: 'Nhiễu Sóng', t: 'Chập hai cánh bắn chùm sóng điện gãy khúc', k: 'p', suc: 175, to: 'e', gay: [['te', 30, 1]], gia: { no: 30 } },
     ranhe: { ten: 'Ran Hè', t: 'Bò lên bám thân cây cổ thụ kêu ran, vòng âm chồng vòng âm lan khắp sân', k: 'p', suc: 160, to: 'E', gia: { no: 40 } },
     vere_cuoi: { ten: 'Rền Vang Bụi Phượng', t: 'Bám thân cây phượng lắc rung cả tán, cánh hoa đỏ cuốn theo sóng âm ập xuống', k: 'p', suc: 275, to: '2', cuop: 20 },
     rere_1: { ten: 'Rè Rè Dồn Hơi', g: 'rere', t: 'Phồng bụng nén hơi rồi xì một luồng rè đanh như dùi điện', k: 'p', suc: 120, to: 'e', chi: 15, noM: 10 },
     nhieusong_1: { ten: 'Nhiễu Sóng Xuyên', g: 'nhieusong', t: 'Ghép hai cánh thành ăng ten sắt, phóng tia nhọn xuyên thẳng qua giáp', k: 'p', suc: 195, to: 'e', chi: 25, xuyen: 50, cd: 3 },
-    vere_setngon: { ten: 'Sét Rút Ngọn', g: 'ranhe', t: 'Vọt lên ngọn cây rút liền hai tia sét ném xuống', k: 'p', suc: 100, to: 'e', lan: 2, chi: 30, gia: { no: 40 } },
+    vere_setngon: { ten: 'Sét Rút Ngọn', g: 'ranhe', t: 'Trèo lên ngọn cây rút liền hai tia sét phóng xuống như phóng lao', k: 'p', suc: 100, to: 'e', lan: 2, chi: 30, gia: { no: 40 } },
     samdau: { ten: 'Sấm Đầu Mùa', t: 'Bay vào đám mây đen rồi kéo cột sấm đầu mùa giáng thẳng đỉnh đầu', k: 'p', suc: 490, to: 'e', chi: 35 },
     rere_2: { ten: 'Rè Rè Lan Xóm', g: 'rere', t: 'Vặn loa kẹo kéo, tiếng rè vọng từ nhà này sang nhà khác', k: 'p', suc: 105, to: 'e', gay: [['cham', 30, 2]], noM: 8, lan_xau: 1 },
     vere_keodinh: { ten: 'Hú Micro', g: 'nhieusong', t: 'Dí micro sát loa cho hú rít, vòng âm gai góc dồn vào một kẻ địch rồi quất dây micro cái chát', k: 'p', suc: 140, to: 'e', gay: [['cham', 70, 2]], khoa: 40, gia: { no: 30 } },
@@ -163,7 +163,7 @@ KIT26.de = { truc: ['cong', 'cong', 'cong60 toc40'], y: ['Tích dấu Điện r�
     huccuon_2: { ten: 'Húc Cuộn Quờ Trúng', g: 'huccuon', t: 'Khăn bịt mắt phất phơ, quờ sừng móc luôn món hay trên người địch', k: 'c', suc: 115, to: 'e', cuop_tot: 50, tich: ['dien', 1] },
     de_laomu: { ten: 'Lao Mù Quáng', g: 'vachda', t: 'Nhắm mắt lao zíc zắc đụng đâu húc đó', k: 'c', suc: 80, to: 'r3', xa: ['dien', 13], cd: 2 },
     de_chayloan: { ten: 'Bịt Mắt Chạy Loạn', g: 'napsung', t: 'Chạy loạn vòng tròn, khăn kéo thành vệt điện', to: 's', tu: [['ne', 2], ['nhanh', 2]], noM: 15, tich: ['dien', 2], cd: 3 },
-    batduoc: { ten: 'Bắt Được Rồi', t: 'Vừa chạy vừa reo, húc bừa bốn phía như chơi bịt mắt bắt dê', k: 'c', suc: 140, to: 'r4', tu: [['nhanh', 2]] },
+    batduoc: { ten: 'Bắt Được Rồi', t: 'Vừa nhảy vừa reo, vồ ôm lên đầu từng đứa như chơi bịt mắt bắt dê', k: 'c', suc: 140, to: 'r4', tu: [['nhanh', 2]] },
   } };
 
 KIT26.co = { truc: ['cong60 toc40', 'toc', 'cong'], y: ['Né một đòn rồi mổ trả thật đau, đòn nào cũng dễ chí mạng.', 'Dồn hết vào Tốc: chí mạng làm mình nhanh hơn, nhanh hơn thì chém đau hơn.', 'Vừa đánh vừa chia thóc nuôi đội, Công càng cao thì đòn và máu hồi càng nhiều.'],
@@ -193,13 +193,13 @@ KIT26.chung = { truc: ['cong50 mau50', 'mau', 'cong'], y: ['Vừa lì vừa kho�
     goila: { ten: 'Gói Lá', t: 'Trải lá dong gói kín người bạn, buộc lạt thật chắc', to: 'a', khienS: 272, sach: 1, cd: 2 },
     chung_cuoi: { ten: 'Ép Khuôn Vuông Vắn', t: 'Úp chiếc khuôn gỗ xuống ép bạn vuông vức như bánh mới', to: 'a', hoiS: 205, khienS: 226, rutB: 2 },
     lanvuong_1: { ten: 'Lăn Vuông Nặng Lá', g: 'lanvuong', t: 'Lật mình lăn lộc cộc bốn góc rồi thúc cạnh bánh', k: 'c', suc: 250, to: 'e', khienS: 91, them: { khien: 20 } },
-    chung_dapla: { ten: 'Đập Bụng Lá', g: 'buoclat', t: 'Ưỡn cái bụng bọc lá dày đập thẳng tới', k: 'c', suc: 375, to: 'e', gay: [['cham', 80, 2]], them: { khien: 68 }, cd: 2 },
+    chung_dapla: { ten: 'Đập Bụng Lá', g: 'buoclat', t: 'Nhảy vọt lên nằm sấp giữa trời rồi thả cả cái bụng bọc lá dày đập xuống', k: 'c', suc: 375, to: 'e', gay: [['cham', 80, 2]], them: { khien: 68 }, cd: 2 },
     goila_1: { ten: 'Gói Lá Chung Nồi', g: 'goila', t: 'Cuộn bạn vào cùng lớp lá, lưng áp lưng như hai bánh chung nồi', to: 'a', khienS: 329, che: 50, cd: 2 },
     mobanh: { ten: 'Mở Bánh', t: 'Kéo lạt mở bung chiếc bánh khổng lồ, nhân vàng toả khói mời cả đội', to: 'A', hoiS: 261, khienS: 227, no: 10 },
     lanvuong_2: { ten: 'Lăn Tròn', g: 'lanvuong', t: 'Nằm ngang lăn tít như ống tre xuống dốc', k: 'c', suc: 170, to: 'e' },
     buoclat_2: { ten: 'Buộc Lạt Giật Ngược', g: 'buoclat', t: 'Tròng dây lạt vào cổ chân rồi giật ngã ngửa', k: 'c', suc: 200, to: 'e', gay: [['cham', 70, 2]], day: 1, cd: 2 },
     chung_cuontron: { ten: 'Cuốn Tròn Lấy Đà', g: 'goila', t: 'Cuộn tròn xoay tại chỗ, lá xanh bắn tung thành vòng gió', to: 's', khienS: 58, tu: [['nhanh', 2], ['hang', 2]], rut: 1, cd: 3 },
-    catkhoanh: { ten: 'Cắt Khoanh', t: 'Căng sợi lạt thành dây đàn, kéo phăng ba khoanh ngọt lịm', k: 'c', suc: 150, to: 'e', lan: 3, them: { matD: 10 } },
+    catkhoanh: { ten: 'Cắt Khoanh', t: 'Thít sợi lạt cắt phăng ba khoanh trên mình, khoanh nào cũng lăn như bánh xe cưa tới', k: 'c', suc: 150, to: 'e', lan: 3, them: { matD: 10 } },
   } };
 
 KIT26.rua = { truc: ['cong50 giap50', 'cong50 giap50', 'giap'], y: ['Khắc bia lấy khiên để rút lượt chờ, rồi xô cả tấm bia xuống một kẻ.', 'Chiêu nào cũng bơm nộ cho đội, bạn tung chiêu cuối thì Bia Đổ sẵn sàng sớm hơn.', 'Dồn hết vào Giáp, đứng cuối hàng chờ làm bức tường chịu đòn cho cả đội.'],
@@ -209,7 +209,7 @@ KIT26.rua = { truc: ['cong50 giap50', 'cong50 giap50', 'giap'], y: ['Khắc bia 
     dapmai: { ten: 'Đập Mai', t: 'Rụt đầu xoay người đập cạnh mai đá', k: 'c', suc: 185, to: 'e', gay: [['nut', 40, 2]] },
     khacten: { ten: 'Khắc Tên', t: 'Đứng yên cho mũi đục vô hình khắc chữ vàng lên bia', to: 's', khienS: 86, tu: [['gong', 1]], rut: 1, cd: 1 },
     biado: { ten: 'Bia Đổ', t: 'Nghiêng mai cho tấm bia đá ngàn cân đổ ập xuống', k: 'c', suc: 495, to: 'e', gay: [['cham', 80, 2]], cd: 5 },
-    rua_cuoi: { ten: 'Đội Bia Qua Sân', t: 'Cõng bia bò ầm ầm qua sân, mỗi bước để lại hố sâu, cán qua người', k: 'c', suc: 640, to: 'e', gay: [['nut', 80, 2]], rut: 1 },
+    rua_cuoi: { ten: 'Đội Bia Qua Sân', t: 'Cõng bia bò ầm ầm qua sân, càng bò càng lớn, tới nơi giẫm bẹp địch mà bò qua', k: 'c', suc: 640, to: 'e', gay: [['nut', 80, 2]], rut: 1 },
     rua_ghidanh: { ten: 'Ghi Danh Bảng Vàng', g: 'dapmai', t: 'Đóng con triện đỏ lên trán kẻ địch, tên hiện trên bảng vàng', k: 'c', suc: 205, to: 'e', gay: [['nut', 40, 2]], no: 6 },
     khacten_1: { ten: 'Khắc Tên Cả Đội', g: 'khacten', t: 'Từng nét chữ vàng bay ra khỏi bia đậu lên trán bạn bè', to: 's', khienS: 98, no: 6, rut: 1, cd: 1 },
     biado_1: { ten: 'Bia Đổ Rạng Danh', g: 'biado', t: 'Tấm bia sơn son thếp vàng đổ xuống, chữ bay tung toé', k: 'c', suc: 555, to: 'e', gay: [['cham', 80, 2]], no: 10, cd: 4 },
@@ -281,7 +281,7 @@ KIT26.muc = { truc: ['phep', 'phep', 'phep60 khang40'], y: ['Cướp nộ bằng
     muc_cuoi: { ten: 'Mài Mực Chấm Đậm', t: 'Mài mực xoáy thành vũng đen hút kẻ địch xuống', k: 'p', suc: 390, to: 'e', cuop: 25 },
     chammuc_1: { ten: 'Chấm Mực Sắc', g: 'chammuc', t: 'Đè ngòi bút lông đặc mực đâm thẳng một nét sổ', k: 'p', suc: 160, to: 'e', gay: [['cay', 45, 2]], noM: 8 },
     xinchu_1: { ten: 'Xin Chữ Thầy Đồ', g: 'xinchu', t: 'Trải giấy đỏ viết chữ rồng bay, con chữ há miệng lao tới', k: 'p', suc: 250, chi: 20, to: 'e', gia: { no: 25 } },
-    muc_habut: { ten: 'Hạ Bút Đề Thơ', g: 'vaymuc', t: 'Đề liền bốn câu thơ, câu cuối chấm hết là mực nổ tung', k: 'p', suc: 265, to: 'e', gay: [['cay', 100, 2]], keo: 1, gia: { no: 35 } },
+    muc_habut: { ten: 'Hạ Bút Đề Thơ', g: 'vaymuc', t: 'Đề liền bốn câu thơ lên bốn tờ điều dựng quanh địch, chấm hết là bốn tờ khép lại nổ tung mực', k: 'p', suc: 265, to: 'e', gay: [['cay', 100, 2]], keo: 1, gia: { no: 35 } },
     muabut: { ten: 'Múa Bút', t: 'Cầm bút to bằng người múa vòng, nét mực hoá rồng lao xuống', k: 'p', suc: 440, to: 'e', xuyen: 60, neu: ['cay', 25] },
     quatnan: { ten: 'Phẩy Quạt Nan', t: 'Phẩy chiếc quạt nan, hơi nóng bếp than bay tạt', k: 'p', suc: 140, to: 'e', noM: 12 },
     loakinh: { ten: 'Loá Kính Phơi Nắng', t: 'Kéo cặp kính râm xuống, nắng dội ngược vào mắt', k: 'p', suc: 175, to: 'e', gay: [['cay', 75, 2]], hen: [2, { suc: 53, gay: [['bong', 100, 1]] }], noM: 10, cd: 2 },
@@ -319,7 +319,7 @@ KIT26.trau = { truc: ['phep', 'phep', 'phep'], y: ['Hút máu kẻ đang dính h
     moitrau_1: { ten: 'Mời Trầu Tươi', g: 'moitrau', t: 'Phượng nhỏ tha miếng trầu tươi bay thẳng tới tay bạn', to: 'a', hoiS: 70, cho: [['hang', 2]], sach: 1, khi: ['ban_vua_hoi', { hoiS: 37, no: 10 }], cd: 2 },
     canhphuong: { ten: 'Cánh Phượng', t: 'Trầu cau xoè thành đôi cánh phượng đỏ ôm trọn cả đội', to: 'A', hoiS: 85, khienS: 37, cho: [['nhanh', 2]] },
     quetvoi_2: { ten: 'Quệt Vôi Xát Mắt', g: 'quetvoi', t: 'Ngón tay dính vôi dí thẳng vào mắt', k: 'p', suc: 135, to: 'e', hut: 25, gay: [['cay', 40, 2]], khi: ['dich_cay', { suc: 32 }] },
-    trau_nhaicot: { ten: 'Nhai Cốt Trầu', g: 'moitrau', t: 'Nhai bỏm bẻm thật lâu rồi nhổ toẹt bãi cốt trầu đỏ', k: 'p', suc: 215, to: 'e', keo: 1, hut: 45, cd: 3 },
+    trau_nhaicot: { ten: 'Nhai Cốt Trầu', g: 'moitrau', t: 'Nhai bỏm bẻm tới phồng hai má rồi nhổ toẹt bãi cốt trầu đỏ to ụp lên đầu', k: 'p', suc: 215, to: 'e', keo: 1, hut: 45, cd: 3 },
     quettrau: { ten: 'Quết Trầu Đỏ', t: 'Cối giã trầu khổng lồ giã ba nhịp, nước đỏ bắn tung về nuôi mình', k: 'p', suc: 460, to: 'e', gay: [['cay', 100, 2]], hut: 45 },
   } };
 
@@ -348,13 +348,13 @@ KIT26.coc = { truc: ['cong50 mau50', 'cong50 mau50', 'cong'], y: ['Mọc gai ch�
     luoidai: { ten: 'Lưỡi Dài', t: 'Phóng chiếc lưỡi dài dính nhớp quất trúng rồi cuộn về', k: 'c', suc: 230, to: 'e', gay: [['uot', 40, 2]] },
     nghienrang: { ten: 'Nghiến Răng', t: 'Phồng má nghiến răng ken két, mụn cóc dựng thành gai', to: 's', khienS: 152, tu: [['gai', 2]], noM: 10, gia: { mau: 8 } },
     trongtroi: { ten: 'Gõ Trống Trời', t: 'Nhảy lên mặt trống trời giậm ba hồi, sấm dội xuống', k: 'c', suc: 170, to: 'E', gay: [['te', 20, 1]], gia: { mau: 12 } },
-    coc_cuoi: { ten: 'Nghiến Răng Kêu Sấm', t: 'Nghiến một tiếng dài, mây đen kéo tới trả lời bằng cột sét', k: 'c', suc: 525, to: 'e', tu: [['gai', 2]], hoiMS: 81 },
+    coc_cuoi: { ten: 'Nghiến Răng Kêu Sấm', t: 'Phồng to gấp đôi ngoạm địch vào miệng nghiến ken két, trời trả lời bằng một cột sét', k: 'c', suc: 525, to: 'e', tu: [['gai', 2]], hoiMS: 81 },
     nghienrang_1: { ten: 'Nghiến Răng Hầu Toà', g: 'nghienrang', t: 'Đội mũ cánh chuồn ngồi chễm chệ, ai đụng vào là sét đánh', to: 's', khienS: 182, tu: [['gai', 2]], noM: 12, bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 190, gay: [['te', 30, 1]] }, hut_han: { noM: 10 } }, cd: 3 },
     coc_donkien: { ten: 'Đập Đơn Kiện', g: 'trongtroi', t: 'Vung cuộn đơn kiện to bằng cột đình đập thẳng mặt bị cáo', k: 'c', suc: 375, to: 'e', gia: { mau: 10 } },
     kientroi: { ten: 'Kiện Trời', t: 'Nhảy lên tận cửa trời đánh trống kêu oan, thiên lôi vung búa xuống', k: 'c', suc: 610, to: 'e', them: { mat: 22 }, hen: [1, { suc: 205, gay: [['te', 100, 1]] }] },
     luoidai_2: { ten: 'Lưỡi Dài Liếm Mưa', g: 'luoidai', t: 'Che lá khoai, thè lưỡi hứng mưa rồi quất', k: 'c', suc: 245, to: 'e', gay: [['uot', 70, 2]], khi: ['dich_uot', { noM: 10 }] },
     coc_goimay: { ten: 'Gọi Mây Đen', g: 'nghienrang', t: 'Ngửa cổ gọi, trên đầu mỗi kẻ địch hiện một đám mây đen', k: 'c', suc: 100, to: 'E', gay: [['uot', 100, 2]], hen: [2, { suc: 95, gay: [['te', 30, 1]] }], cd: 3 },
-    trongtroi_2: { ten: 'Gõ Trống Cầu Mưa', g: 'trongtroi', t: 'Gõ trống bằng hai tàu lá khoai, mỗi nhịp là một tia chớp trong mưa', k: 'c', suc: 195, to: 'E', gay: [['te', 20, 1]], neu: ['uot', 15], cd: 2 },
+    trongtroi_2: { ten: 'Gõ Trống Cầu Mưa', g: 'trongtroi', t: 'Gõ trống bằng hai tàu lá khoai, mỗi nhịp mặt trống bật ra một tia chớp phóng sang cả đám', k: 'c', suc: 195, to: 'E', gay: [['te', 20, 1]], neu: ['uot', 15], cd: 2 },
     muatrut: { ten: 'Mưa Như Trút', t: 'Gõ trống gọi cả trời mưa đổ xuống, nước dâng ngập tới cổ', k: 'c', suc: 280, to: 'E', gay: [['uot', 100, 3]], khienS: 68 },
   } };
 
@@ -365,7 +365,7 @@ KIT26.heo = { truc: ['cong60 giap40', 'cong60 giap40', 'cong50 mau50'], y: ['B�
     uimom: { ten: 'Ủi Mõm', t: 'Cúi mõm ủi tung đất, xu kêu leng keng trong bụng', k: 'c', suc: 225, to: 'e', gay: [['nut', 25, 2]], tich: ['xu', 1] },
     boong: { ten: 'Bỏ Ống', t: 'Bỏ từng đồng xu vào khe lưng, thân heo căng bóng', to: 's', khienS: 168, noM: 18, tich: ['xu', 2], cd: 2 },
     lanlongloc: { ten: 'Lăn Lông Lốc', t: 'Cuộn tròn lăn lông lốc cán qua cả đám, xu văng dọc đường', k: 'c', suc: 215, to: 'E', xa: ['xu', 29], cd: 3 },
-    heo_cuoi: { ten: 'Lắc Bụng Rung Xu', t: 'Nhảy lắc bụng rầm rầm rồi ngồi phịch xuống', k: 'c', suc: 510, to: 'e', tich: ['xu', 2], khienS: 116 },
+    heo_cuoi: { ten: 'Lắc Bụng Rung Xu', t: 'Nhảy lắc bụng rầm rầm, phồng to gấp đôi giữa trời rồi ngồi phịch xuống', k: 'c', suc: 510, to: 'e', tich: ['xu', 2], khienS: 116 },
     boong_1: { ten: 'Bỏ Ống Vàng', g: 'boong', t: 'Thả thỏi vàng vào lưng, lớp men vàng chạy khắp thân', to: 's', khienS: 157, tu: [['gai', 2]], noM: 20, tich: ['xu', 3], cd: 2 },
     heo_dosach: { ten: 'Đổ Sạch Ống', g: 'lanlongloc', t: 'Dốc ngược thân, dòng xu vàng đổ như thác lên đúng một người', k: 'c', suc: 250, to: 'e', pha: 1, xa: ['xu', 58], cd: 3 },
     dapheo: { ten: 'Đập Heo', t: 'Chiếc búa gỗ khổng lồ nện xuống, heo vỡ tung cơn bão xu rồi ghép lại', k: 'c', suc: 350, to: 'E', tich: ['xu', 2], noM: 15 },
@@ -387,7 +387,7 @@ KIT26.coi = { truc: ['cong60 giap40', 'cong60 giap40', 'giap'], y: ['Bám một 
     dethot_1: { ten: 'Đè Thớt Cứng Họng', g: 'dethot', t: 'Ngồi cả cối lên, đè cho không nhúc nhích nổi', k: 'c', suc: 420, to: 'e', gay: [['cham', 60, 2]], sau: ['nghienhat', { suc: 75, khoa: 100, cung_dich: 1 }], cd: 3 },
     xaytoiben: { ten: 'Xay Tới Bến', t: 'Tay quay quay tít thành lốc đá, nghiền bốn vòng không nghỉ', k: 'c', suc: 175, to: 'e', lan: 4, them: { mauD: 3 } },
     nghienhat_2: { ten: 'Giã Nhịp Đơn', g: 'nghienhat', t: 'Chày trái giã một nhịp chắc nịch', k: 'c', suc: 165, to: 'e', gay: [['nut', 30, 2]] },
-    coi_giadeu: { ten: 'Giã Đều Tay', g: 'xayhai', t: 'Hai chày thay nhau giã cắc cùm cum, cốm xanh bay về miệng cối', k: 'c', suc: 190, to: 'e', hoiMS: 42, tu: [['hang', 1]], cd: 2 },
+    coi_giadeu: { ten: 'Giã Đều Tay', g: 'xayhai', t: 'Cối nhảy tới nghiêng miệng xúc gọn địch vào lòng, hai chày thay nhau giã cắc cùm cum rồi trút ra', k: 'c', suc: 190, to: 'e', hoiMS: 42, tu: [['hang', 1]], cd: 2 },
     coi_dapchay: { ten: 'Đập Chày Vang', g: 'dethot', t: 'Hai chày gõ ngang vào nhau rồi gõ thành cối, tiếng vang hoá sóng đất xé nền', k: 'c', suc: 185, to: '2', gay: [['nut', 60, 2]], day: 1, cd: 3 },
     giatoi: { ten: 'Giã Tới Khuya', t: 'Trăng lên, hai chày khổng lồ giã thình thịch tới khuya', k: 'c', suc: 215, to: 'e', lan: 2, gay: [['nut', 70, 2]], hoiMS: 60 },
   } };
@@ -397,7 +397,7 @@ KIT26.mocau = { truc: ['phep', 'phep60 toc40', 'khang'], y: ['Quạt bay khiên 
   p1: ['Quạt Đổi Ba Bò', 'Đầu lượt của bản thân, có 30% khả năng được gió thuận: lượt đó sát thương, máu hồi và khiên tăng 25%, đồng thời cả {ta} +6 nộ.'],
   kn: {
     phephay: { ten: 'Phe Phẩy', t: 'Phe phẩy quạt mo ru ngủ', k: 'p', suc: 135, to: 'e', gay: [['ngu', 15, 1]] },
-    quatnguoc: { ten: 'Quạt Ngược', t: 'Quạt ngược một cái bay sạch lớp áo ngoài', k: 'p', suc: 150, to: 'e', pha: 1, tan: 1 },
+    quatnguoc: { ten: 'Quạt Ngược', t: 'Xúc chiếc quạt mo to từ dưới hất ngược lên, địch bay vọt, lớp áo ngoài bay sạch', k: 'p', suc: 150, to: 'e', pha: 1, tan: 1 },
     keomo: { ten: 'Kéo Mo', t: 'Đặt bạn ngồi lên tàu mo cau rồi kéo vù đi', to: 'a', hoiS: 31, khienS: 25, nhanh: 1 },
     mocau_cuoi: { ten: 'Quạt Mát Bờ Tre', t: 'Quạt cho rặng tre ngả rạp, gió mát cuốn phăng rồi ru ngủ', k: 'p', suc: 325, to: 'e', gay: [['ngu', 40, 1]], tan: 1 },
     phephay_1: { ten: 'Phe Phẩy Gom Gió', g: 'phephay', t: 'Gom gió vào lòng quạt rồi phẩy một luồng gọn', k: 'p', suc: 80, to: 'e', gay: [['cham', 35, 2]], noM: 8 },
@@ -458,7 +458,7 @@ KIT26.phongdat = { truc: ['giap50 khang50', 'giap50 khang50', 'giap'], y: ['Cả
     phongdat_tuongdat: { ten: 'Bức Tường Phỗng Đất', t: 'Hàng chục phỗng đất nhỏ chồng lên nhau thành bức tường cười', to: 'A', hoiS: 12, khienS: 29, sach: 1 },
     phongdat_vovai_2: { ten: 'Chưởng Sành', g: 'phongdat_vovai', t: 'Xoè bàn tay sành đẩy một chưởng khô khốc', k: 'c', suc: 110, to: 'e', khienS: 22 },
     phongdat_nungsanh: { ten: 'Nung Sành Phản Quyền', g: 'phongdat_dungtan', t: 'Lửa lò bọc quanh người, da hoá sành đỏ au, khoanh tay chờ đòn', to: 's', khienS: 58, tu: [['gai', 2], ['gong', 2]], noM: 12, cd: 3 },
-    phongdat_thequyen: { ten: 'Thế Quyền Đập Sành', g: 'phongdat_daptay', t: 'Vặn mình tung cú đấm móc, mảnh sành bay tung toé', k: 'c', suc: 160, to: 'e', pha: 1, gay: [['nut', 60, 2]], cd: 2 },
+    phongdat_thequyen: { ten: 'Thế Quyền Đập Sành', g: 'phongdat_daptay', t: 'Vặn mình móc ngược hất địch lên trời rồi giáng nắm đấm dộng xuống, mảnh sành bay tung toé', k: 'c', suc: 160, to: 'e', pha: 1, gay: [['nut', 60, 2]], cd: 2 },
     phongdat_quyenphap: { ten: 'Quyền Đất Nung', t: 'Nắm đấm phình to như quả núi đất nung, giáng từ trên trời', k: 'c', suc: 270, to: 'e', khienS: 50, gay: [['nut', 70, 2]] },
   } };
 
@@ -551,7 +551,7 @@ KIT26.rom = { truc: ['cong50 mau50'], y: ['Trùm rơm chịu đòn cho qua ba l�
   b: ['rutrom', 'ramrom', 'trumrom', 'ngarom'],
   kn: {
     rutrom: { ten: 'Rút Rơm', t: 'Rút nắm rơm trên người quệt ngang mắt', k: 'c', suc: 185, to: 'e', gay: [['cay', 30, 1]], noM: 5 },
-    ramrom: { ten: 'Rơm Rặm', t: 'Bó rơm thành chổi to quất rát cả người', k: 'c', suc: 350, to: 'e', gay: [['cay', 100, 2]], cd: 4 },
+    ramrom: { ten: 'Rơm Rặm', t: 'Bó rơm thành chổi to vụt từ trên đầu xuống như đập lúa, rát cả người', k: 'c', suc: 350, to: 'e', gay: [['cay', 100, 2]], cd: 4 },
     trumrom: { ten: 'Trùm Rơm', t: 'Xù rơm trùm kín từ đầu tới chân, chỉ hở cái nồi thủng', to: 's', khienS: 149, tu: [['gong', 2]], noM: 15, cd: 3 },
     ngarom: { ten: 'Đổ Cả Cây Rơm', t: 'Cây rơm nghiêng dần rồi đổ rầm, rơm vàng ấm áp phủ kín cả đám', k: 'c', suc: 315, to: 'E', gay: [['ngu', 25, 1]] },
   } };

@@ -128,6 +128,7 @@ class Mua {
   nhip(b, k = .8) { return b.nhun(k, 70).then(() => b.nhun(1, 240, 'back')); }
   // ---- luật trận ----
   trung(n) { return this.c.trung(n); }
+  chia(n) { return this.c.chia ? this.c.chia(n) : 1; } // một nhát của luật trận diễn thành n nhịp: số và máu chia đều ra từng nhịp, cộng lại vẫn đúng bằng nhát đó
   hau() { return this.c.hau(); }
   nhat(i) { return this.c.nhat[i] || this.q; }
   get soNhat() { return this.c.nhat.length; }
@@ -266,6 +267,10 @@ function thienThe(m, id, o = {}) { const T = m.H._truc(), sau = v3(...T.g).setY(
 // mưa giọt đất rơi từ bụng mây xuống sân, chạm đất thì bắn lên
 function muaTroi(m, lay, ms, r, n, M = ['#7cc4f4', '#d8f2ff', '#3f8fd8']) { return HX.phat(ms, n, () => { const c = lay(), x = c.x + R26(-r, r), z = c.z + R26(-r, r) * .8, T = c.y / 13; if (Math.random() < .3) wait(T * 1000).then(() => m.vun('giot', v3(x - .5, .06, z), 1, { v: .8, len: 1.4, co: .1, mau: M })); return { p: [x, c.y - .2, z], v: [-.9, -13, 0], mau: M, co: .46, song: T * 1000, oi: 'vet', goc: 1.55 }; }); }
 // hai cột điện và dây căng giữa: A, B là hai chân dây trên mặt đất. trả { diem(k), tat }
+// địch bị bắt vào chỗ khác (lòng cối, khe thớt): mỗi khung đặt địch vào đúng điểm f() với cỡ k(); buông ra thì ném trả về chỗ cũ
+const omDich = (m, q, f, k) => { const g0 = q.g.position, to = q.lat.scale.x, dat = (p, s) => { q.tdN = (q.tdN || 0) + 1; const v = p.clone().sub(g0).applyAxisAngle(v3(0, 1, 0), -q.yaw * RAD); q.lat.position.copy(v); q.lat.scale.setScalar(to * s); }; let on = 1; const O = { xoay: 0, nga: 0, k: 1, tha: async (ms = 380, cao = 1.4) => { on = 0; const p0 = O.p.clone(), s0 = O.k, x0 = q.ng[1] || 0, n0 = q.ng[0] || 0; await tw(ms, e => { const p = p0.clone().lerp(g0, e); p.y += cao * 4 * e * (1 - e); q.ng[0] = n0 + (-360 - n0) * e; q.ng[1] = x0 * (1 - e); dat(p, s0 + (1 - s0) * e); }, 'lin'); q.ng[0] = q.ng[1] = 0; q.lat.position.set(0, 0, 0); q.lat.scale.setScalar(to); q.tdN++; m.H.bui(m.dat(q), 7); q.nhun(.7, 70).then(() => q.nhun(1, 240, 'back')); } }; const buoc = () => { O.p = f(); O.k = k(); dat(O.p, O.k); q.ng[1] = O.xoay; q.ng[0] = O.nga; }; HX.them(() => { if (!on || !m.con) { if (on) { q.lat.position.set(0, 0, 0); q.lat.scale.setScalar(to); q.ng[1] = 0; } return 1; } buoc(); }); buoc(); return O; };
+// hướng từ mình tới địch d, hướng ngang n, góc quay mặt yaw
+const huongDich = (m, q) => { const a = m.a.g.position, p = q.g.position, d = v3(p.x - a.x, 0, p.z - a.z).normalize(); return { d, n: v3(-d.z, 0, d.x), yaw: m.a.yaw + leGoc(Math.atan2(d.x, d.z) / RAD - m.a.yaw) }; };
 function dayDien(m, A, B, o = {}) {
   const cao = o.cao || 4.1, d = B.clone().sub(A).setY(0), L = d.length(), g = Math.atan2(d.x, d.z) / RAD - 90, n = v3(-d.z, 0, d.x).normalize(), t = v3(...m.H._truc().g); if (n.dot(t) < 0) n.negate(); const s = cao / 4.16, tay = .74 * s, hy = 3.92 * s, C = [], Y = [A, B]; let len = 0;
   Y.forEach((p, i) => wait(i * 90).then(async () => { const c = await m.moc('cotdien', p.clone().addScaledVector(n, -tay), { to: cao, yaw: g, ms: 260, giu: -1 }); if (c) C.push(c); m.H.bui(p.clone().addScaledVector(n, -tay), 6); m.rung(.04); }));
