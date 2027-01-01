@@ -414,10 +414,10 @@ KIT26.lac = { truc: ['cong60 toc40', 'cong60 toc40', 'cong'], y: ['Gõ trống c
   b: ['modong', 'luonvong', 'trongdong', 'lac_cuoi'], n1: ['modong', 'lac_theodan', 'trongdong_1', 'danchim'], n2: ['modong_2', 'luonvong_2', 'lac_rangnong', 'rangno'],
   p1: ['Cánh Chim Dẫn Lối', 'Cả {ta} tăng 10% Công và Phép suốt trận. Đồng đội nào của {ta} (gồm cả bản thân) đang Hăng (tăng sát thương đánh ra) thì tỉ lệ chí mạng tăng thêm 15%.'],
   kn: {
-    modong: { ten: 'Mỏ Đồng', t: 'Bay thẳng như mũi lao mổ chiếc mỏ đồng', k: 'c', suc: 60, to: 'e', chi: 15, no: 4 },
+    modong: { ten: 'Mỏ Đồng', t: 'Vọt lên cao rồi khép cánh bổ nhào, mổ chiếc mỏ đồng kêu boong', k: 'c', suc: 60, to: 'e', chi: 15, no: 4 },
     luonvong: { ten: 'Lượn Vòng', t: 'Lượn một vòng rộng quanh sân rồi chém cánh từ phía sau', k: 'c', suc: 80, to: 'e', tu: [['nhanh', 2, 20]], cd: 2 },
-    trongdong: { ten: 'Nhịp Trống', t: 'Đậu xuống mặt trống đồng giậm nhịp, hoa văn sáng lên lan tới chân bạn', to: 'A', khienS: 19, cho: [['hang', 2, 30]], cd: 3, no: 10 },
-    lac_cuoi: { ten: 'Cất Cánh Đầu Mùa', t: 'Cất cánh kéo theo vệt nắng, lộn vòng chém qua hai kẻ', k: 'c', suc: 120, to: '2', chi: 25, tu: [['nhanh', 2, 20]], no: 12 },
+    trongdong: { ten: 'Nhịp Trống', t: 'Đậu trên mặt trống đồng giậm nhịp, đàn chim trên hoa văn bay ra che cho cả đội', to: 'A', khienS: 19, cho: [['hang', 2, 30]], cd: 3, no: 10 },
+    lac_cuoi: { ten: 'Cất Cánh Đầu Mùa', t: 'Bay vút lên giữa mặt trời rồi dẫn cả đàn bổ nhào chém qua hai kẻ', k: 'c', suc: 120, to: '2', chi: 25, tu: [['nhanh', 2, 20]], no: 12 },
     lac_theodan: { ten: 'Bay Theo Đàn', g: 'luonvong', t: 'Bay nối đuôi, làm lại y hệt đường đánh của bạn phía trước', k: 'c', suc: 62, to: 'e', chep: 1, tu: [['nhanh', 2, 20]], cd: 2 },
     trongdong_1: { ten: 'Nhịp Trống Hội', g: 'trongdong', t: 'Người trên mặt trống bước ra nhảy múa quanh cả đội', to: 'A', khienS: 12, cho: [['hang', 2, 35]], no: 14, cd: 3 },
     danchim: { ten: 'Đàn Chim Về', t: 'Cả đàn chim đồng bay ra từ mặt trống, lao xuống theo đội hình mũi tên', k: 'c', suc: 51, to: 'r5', chi: 15 },
