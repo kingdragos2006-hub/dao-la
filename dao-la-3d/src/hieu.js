@@ -18,7 +18,7 @@ const HI_MAU = {
 };
 HI_MAU.co = HI_MAU.la;
 // sức chứa nới đủ cho chiêu đánh cả ba con cùng lúc: trước đây 'set' chỉ 4 miếng nên đánh nhiều con thì mất tia
-const HI_HINH = [['vien', 300], ['khoi', 130], ['con', 520], ['lua', 150], ['la', 200], ['hat', 200], ['giot', 200], ['manh', 120], ['com', 48, 1], ['xu', 100, 1], ['vet', 28], ['sao', 60], ['set', 16, 1], ['be', 8, 1], ['sen', 90, 1], ['gai', 110, 1], ['mam', 72, 1], ['nam', 30, 1], ['oc', 70, 1], ['giay', 80, 1], ['ngoi', 70, 1], ['bang', 80, 1], ['rom', 90], ['than', 80, 1], ['nan', 80], ['kep', 50, 1], ['bun', 110], ['chuz', 18], ['mui', 30], ['ocsen', 6, 1], ['khoac', 8, 1], ['mxich', 84], ['khiend', 18, 1], ['ot', 14], ['xuong', 8], ['canhg', 12], ['bom', 6, 1], ['re', 80, 1], ['tre', 20, 1], ['tru', 2, 1], ['mai', 1, 1], ['canh', 2, 1], ['du', 12, 1], ['tamgo', 12, 1], ['giapt', 12, 1], ['giapp', 12, 1], ['giayn', 200, 1], ['dauson', 14, 1], ['gachchan', 90, 1], ['laphuong', 110], ['hoaphuong', 170], ['canhphuong', 420]]; // tên, sức chứa, có đổ bóng
+const HI_HINH = [['vien', 300], ['khoi', 130], ['con', 520], ['lua', 150], ['la', 200], ['hat', 200], ['giot', 200], ['manh', 120], ['com', 48, 1], ['xu', 100, 1], ['vet', 28], ['sao', 60], ['set', 16, 1], ['be', 8, 1], ['sen', 90, 1], ['gai', 110, 1], ['mam', 72, 1], ['nam', 40, 1], ['oc', 70, 1], ['giay', 80, 1], ['ngoi', 70, 1], ['bang', 80, 1], ['rom', 90], ['than', 80, 1], ['nan', 80], ['kep', 50, 1], ['bun', 110], ['chuz', 28], ['mui', 44], ['ocsen', 14, 1], ['khoac', 14, 1], ['mxich', 110], ['khiend', 18, 1], ['ot', 14], ['xuong', 8], ['canhg', 22], ['bom', 14, 1], ['re', 80, 1], ['tre', 20, 1], ['tru', 2, 1], ['mai', 1, 1], ['canh', 2, 1], ['du', 12, 1], ['tamgo', 14, 1], ['giapt', 14, 1], ['giapp', 14, 1], ['giayn', 200, 1], ['dauson', 14, 1], ['gachchan', 90, 1], ['laphuong', 110], ['hoaphuong', 170], ['canhphuong', 420]]; // tên, sức chứa, có đổ bóng
 const HI_V = v => v && v.isVector3 ? [v.x, v.y, v.z] : v, hiR = (a, b) => a + Math.random() * (b - a), hiK = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, hiL = (a, b, t) => a + (b - a) * t;
 const hiBat = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -8 * t) * Math.cos(t * 10.5); // bật ra, quá đà rồi về: kiểu đất dẻo
 const hiTeo = t => t <= 0 ? 1 : t >= 1 ? 0 : 1 - t * t * (2.6 * t - 1.6); // phồng nhẹ rồi teo về 0
@@ -60,7 +60,7 @@ class Hieu {
   // một hạt bay. o: g trọng lực, l đời (giây), can cản gió, xoay tốc độ quay, lon phồng dần, nay số lần nảy, keo kéo dài theo hướng bay, tre chậm (giây), d [dài, dày, dày]
   _h(k, x, y, z, vx, vy, vz, s, mau, o = {}) {
     const cap = this.nhe ? 160 : 420;
-    if (this.hat.length + this.mi.length * .5 >= cap) { if (this.hat.length) this.hat.shift(); else return null; }
+    if (this.hat.length + (this.miCanh || 0) * .5 >= cap) { if (this.hat.length) this.hat.shift(); else return null; }
     const a = hiR(0, 6.28), b = hiR(-1, 1), c = Math.sqrt(1 - b * b), d = o.d || [1, 1, 1]; const h = { k, x, y, z, vx, vy, vz, s, m: this._mau(mau || '#ffffff', o.sang), g: o.g == null ? 10 : o.g, t: -(o.tre || 0), l: o.l || .7, can: o.can || 0, w: o.xoay == null ? hiR(-9, 9) : o.xoay, goc: hiR(0, 6.28), ax: c * Math.cos(a), ay: b, az: c * Math.sin(a), lon: o.lon || 0, nay: o.nay == null ? 1 : o.nay, keo: o.keo || 0, ep: 0, d, dam: 0 };
     if (o.q) { h.q = o.q; } this.hat.push(h); return h;
   }
@@ -81,8 +81,8 @@ class Hieu {
       else if (h.q) { qx = h.q.x; qy = h.q.y; qz = h.q.z; qw = h.q.w; } else { const g = h.goc * .5, sn = Math.sin(g); qx = h.ax * sn; qy = h.ay * sn; qz = h.az * sn; qw = Math.cos(g); }
       if (h.ep > .02) { a *= 1 + h.ep * .5; c *= 1 + h.ep * .5; b *= 1 - h.ep; } this._ghi(h.k, h.x, h.y, h.z, qx, qy, qz, qw, a, b, c, h.m);
     }
-    let chet = 0; const nh = Math.floor(this.t * 13); for (const m of this.mi) { if (m.chet) { chet = 1; continue; } let a = m.a, b = m.b, c = m.c; if (m.soi) { const e = m.soi * Math.sin(nh * 2.4 + m.ph); a *= 1 - e; c *= 1 - e; b *= 1 + e * 1.4; } this._ghi(m.k, m.x, m.y, m.z, m.q.x, m.q.y, m.q.z, m.q.w, a, b, c, m.m); }
-    if (chet) this.mi = this.mi.filter(m => !m.chet);
+    let chet = 0, mc = 0; const nh = Math.floor(this.t * 13); for (const m of this.mi) { if (m.chet) { chet = 1; continue; } if (!m.tt) mc++; let a = m.a, b = m.b, c = m.c; if (m.soi) { const e = m.soi * Math.sin(nh * 2.4 + m.ph); a *= 1 - e; c *= 1 - e; b *= 1 + e * 1.4; } this._ghi(m.k, m.x, m.y, m.z, m.q.x, m.q.y, m.q.z, m.q.w, a, b, c, m.m); }
+    this.miCanh = mc; if (chet) this.mi = this.mi.filter(m => !m.chet);
     if (this.nong > 0) { this.nong--; for (const k in K) { const im = K[k]; if (!im.n) { im.instanceMatrix.array.fill(0, 0, 16); im.instanceMatrix.array[15] = 1; im.n = 1; } } this.vua = 1; } // hai khung đầu: vẽ mỗi hình một miếng cỡ 0 để máy dịch sẵn, tránh khựng
     for (const k in K) { const im = K[k]; im.count = im.n; im.visible = im.n > 0; if (im.n) { im.instanceMatrix.clearUpdateRanges(); im.instanceMatrix.addUpdateRange(0, im.n * 16); im.instanceMatrix.needsUpdate = true; im.instanceColor.clearUpdateRanges(); im.instanceColor.addUpdateRange(0, im.n * 3); im.instanceColor.needsUpdate = true; } }
   }
