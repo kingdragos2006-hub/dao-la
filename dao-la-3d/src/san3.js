@@ -187,7 +187,8 @@ class ConRom extends Con {
 const GOC_MAY = { goc: -62, cao: 30 }, GOC_XEM = { goc: -8, cao: 19 }, HAN_MAY = { goc: [-100, 80], cao: [6, 62], gan: [.82, 2.8] }, NUA_MO = 15; // tay người chơi luôn thắng máy quay chiêu
 const leGoc = d => ((d % 360) + 540) % 360 - 180;
 // MẮT SÂN: một góc nhìn cố định của sân (đúng góc máy lúc vào trận), KHÔNG chạy theo tay xoay hay phóng của người chơi. Chiêu nào cần biết phía trước, phía sau, bên nào thoáng thì hỏi mắt sân này, không bao giờ hỏi máy quay thật: nhờ vậy vật đặt ở đâu nằm yên ở đó, xoay máy chỉ đổi góc nhìn
-const MAT_CD = {}; function matCD() {
+const MAT_CD = {};
+function matCD() {
   const x = typeof SAN === 'object' && SAN.cam && SAN.cam.xem ? 1 : 0; if (MAT_CD[x]) return MAT_CD[x]; const G = x ? GOC_XEM : GOC_MAY, g = G.goc * RAD, e = G.cao * RAD, xa = x ? 9 : 13, c = MAT_CD[x] = new THREE.PerspectiveCamera(NUA_MO * 2, 2, .3, 160);
   c.position.set(Math.sin(g) * Math.cos(e) * xa, .6 + Math.sin(e) * xa, Math.cos(g) * Math.cos(e) * xa); c.lookAt(0, .6, 0); c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert(); return c;
 }
@@ -299,6 +300,7 @@ const SAN = {
   amDo() {
     const g = this.am26 = new THREE.Group(), nho = m => { m.scale.setScalar(1e-4); m.position.set(0, -.5, 0); m.frustumCulled = false; g.add(m); return m; }, h = hinhLuoi('do_vien'), T = THREE, tam = (o, n) => { const q = new T.BufferGeometry(); q.setAttribute('position', new T.Float32BufferAttribute([0, 0, 0, 1, 0, 0, 0, 1, 0], 3)); q.setAttribute('color', new T.Float32BufferAttribute(new Float32Array(3 * n).fill(1), n)); q.setIndex([0, 1, 2]); q.computeVertexNormals(); return new T.Mesh(q, new T.MeshStandardMaterial(Object.assign({ vertexColors: true, side: T.DoubleSide, metalness: 0 }, o))); };
     this.amL = nho(vatDat('do_vien')); for (const bong of [true, false]) { const m = nho(new T.Mesh(h, new T.MeshStandardMaterial({ color: '#888888', roughness: .5, metalness: 0 }))); m.castShadow = true; m.receiveShadow = bong; } nho(tam({ roughness: .42 }, 3)); nho(tam({ transparent: true, roughness: .55 }, 4));
+    if (typeof rongAm === 'function') for (const m of rongAm()) nho(m);
     if (typeof HX === 'object' && HX.giuAm) for (const m of HX.giuAm()) nho(m); if (typeof dungDemTrang === 'function') { const D = dungDemTrang(this.s, { dom: 1, suong: [[0, 0, 1, 1, 0], [0, 0, 1, 1, 0]] }); D.nhom.visible = true; nho(D.nhom); } /* trời đêm trăng cũng dịch sẵn */ this.s.add(g); this.amN = 0;
   },
   amBuoc() { // khung nào sân rảnh thì giải nén và nạp một lưới mà các con đang trên sân sẽ cần; tám khung đầu còn vẽ mẫu để dịch bộ đổ màu, xong thì cất
