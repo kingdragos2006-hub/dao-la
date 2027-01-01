@@ -236,13 +236,13 @@ const STAGES = [
   { ten: 'Cổng Gạch', a: 0, day: 1.06, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
   { ten: 'Ao Làng', a: 0, boss: 1, day: 1.26, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
   { ten: 'Bãi Lầy', a: 1, day: 1.05, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
-  { ten: 'Đầm Sen', a: 1, day: 1.21, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
+  { ten: 'Đầm Sen', a: 1, day: 1.25, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
   { ten: 'Sân Đình', a: 1, day: 1.06, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
-  { ten: 'Cầu Gió', a: 1, boss: 1, day: 1.03, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
-  { ten: 'Vách Dê', a: 2, day: 1.19, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
+  { ten: 'Cầu Gió', a: 1, boss: 1, day: 0.98, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
+  { ten: 'Vách Dê', a: 2, day: 1.25, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
   { ten: 'Rừng Than', a: 2, day: 1.22, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
   { ten: 'Đường Mây', a: 2, day: 1.05, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
-  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.9, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
+  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.935, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
 ];
 const expNeed = lv => Math.round(16 * Math.pow(lv, 1.35) / 2) * 2;
 const LA_GIA = 40; // giá một lá trắng

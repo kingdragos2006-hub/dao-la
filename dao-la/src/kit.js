@@ -864,7 +864,7 @@ KIT.phongdat = {
   },
   bidong2: {
     ten: 'Đất Sành Chịu Nung', ap: 'minh',
-    mo: 'Đòn đánh đơn của {dich} trúng đồng đội được giảm 15% tổng sát thương rồi chia đều cho toàn bộ thành viên còn đứng bên {ta}.'
+    mo: 'Đòn đánh đơn của {dich} trúng đồng đội được giảm 9% tổng sát thương rồi chia đều cho toàn bộ thành viên còn đứng bên {ta}.'
   },
   ke: {
     phongdat_vovai: 'Phỗng Đất vỗ bàn tay đất vào một địch gây {suc}, đồng thời tự dựng khiên {khien} máu tối đa.',
