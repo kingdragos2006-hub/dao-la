@@ -933,12 +933,12 @@ function nutCheDoXem(xLeft, yBot, scr0) {
 }
 
 // nút chỉnh tốc độ ngay trên sân khấu xem trước (Chậm 0.35× · Vừa 1× · Nhanh 1.9×)
-function nutTocXem(xRight, yBot, scr0) {
+function nutTocXem(xRight, yBot, scr0, xLeft = null) {
   if (typeof tocNay !== 'function') return;
   const t = tocNay(), on = t[0] !== 1;
   const lbl = t[1] + ' ' + (t[0] === 1 ? '1×' : t[0] + '×');
   const z = chuMin(12.2), w = Math.max(88, Math.ceil(tw_(lbl, z, 'x') + 36)), h = 30;
-  const x = xRight - w, y = yBot - h, d = isP('xemt') ? 1.5 : 0;
+  const x = xLeft == null ? xRight - w : xLeft, y = yBot - h, d = isP('xemt') ? 1.5 : 0;
   const bg = t[0] < 1 ? '#256c8a' : t[0] > 1 ? '#b85b18' : 'rgba(20,48,58,.88)';
   rr(x, y + d, w, h, 11, bg, on ? GOLD : 'rgba(248,236,210,.55)', on ? 2.4 : 1.8);
   ico(G, hinhBT(t[2]), x + 7, y + (h - 18) / 2 + d, 18);
@@ -995,14 +995,14 @@ class Detail {
     // Bố cục mới: nửa trái là sân khấu thú (có thể ẩn bảng phải để đẩy thú ra chính giữa toàn màn), nửa phải là bảng thông tin & bồi dưỡng chia 3 tab gọn mắt
     const splitX = clamp(W * .465, Math.min(300, W * .46), 560);
     const kAn = clamp(this.anK, 0, 1), stageW = splitX + (W - splitX) * kAn;
-    const dockH = H < 330 ? 54 : 62, dockY = H - dockH - 6, day = dockY - 4;
+    const dockH = H < 330 ? 54 : 62, dockY = H - dockH - 6, day = dockY - 4 + (H - 24 - (dockY - 4)) * kAn, rong = kAn >= .55;
     const cx0 = stageW / 2, cy = 48 + (day - 48) * .51, as = Math.min(stageW * .78, (day - 48) * .92, kAn > .5 ? 410 : 340);
     G.fillStyle = DEEP; G.fillRect(0, 0, W, H);
 
     // ---- NỬA TRÁI (hoặc TOÀN MÀN khi ẩn bảng phải): SÂN KHẤU XEM THÚ ----
     const bacD = bacThe(id, f, lv), pfD = petFxOf(id, f), [dc0, dc1, dc2, dc3] = pfD.c, tt = now * .001;
     G.save(); G.beginPath(); G.rect(0, 0, stageW, H); G.clip();
-    this.song3 = xemDung3D() ? Xem3D.ve(this, id, f, lv, dt, stageW, H, 0, 48, H - day) : 0;
+    this.song3 = xemDung3D() ? Xem3D.ve(this, id, f, lv, dt, stageW, H, 0, 48, H - dockY + 4) : 0;
     this.xoayDuoc = this.song3 ? 1 : 0;
     if (this.song3) {
       this.chieu = null;
@@ -1039,7 +1039,7 @@ class Detail {
 
     // thanh trên sân khấu: nút lùi, bộ chọn 3 dạng tiến hoá, Quê, Hệ (chạm mới hiện khắc/kháng/vô hiệu) và nút Ẩn/Hiện bảng phải
     ibtn('bk', 8, 9, 32, 'la-chay', () => go(this.ve ? this.ve() : new ThuScr()));
-    const anW = this.an ? 98 : 34, anX = stageW - anW - 8;
+    const anW = 34, anX = stageW - anW - 8;
     const ex = anX - 36, ex2 = sp.el2 ? ex - 36 : ex, qx = ex2 - 36;
     // nút ẩn/hiện nửa bảng phải (đẩy thú ra chính giữa màn hình)
     {
@@ -1047,8 +1047,7 @@ class Detail {
       rr(anX, 8 + dAn, anW, 32, 11, this.an ? GOLD : 'rgba(20,48,58,.86)', INK, 2.4);
       G.save(); G.strokeStyle = this.an ? INK : '#ffe9a3'; G.lineWidth = 2.8; G.lineCap = G.lineJoin = 'round';
       if (this.an) {
-        G.beginPath(); G.moveTo(anX + 16, 18 + dAn); G.lineTo(anX + 10, 24 + dAn); G.lineTo(anX + 16, 30 + dAn); G.stroke();
-        tx('Hiện bảng', anX + 22, 24 + dAn, chuMin(12.2), INK, { max: anW - 26 });
+        G.beginPath(); G.moveTo(anX + 20, 18 + dAn); G.lineTo(anX + 14, 24 + dAn); G.lineTo(anX + 20, 30 + dAn); G.stroke();
       } else {
         G.beginPath(); G.moveTo(anX + 14, 18 + dAn); G.lineTo(anX + 20, 24 + dAn); G.lineTo(anX + 14, 30 + dAn); G.stroke();
       }
@@ -1064,9 +1063,16 @@ class Detail {
       rr(qx, 8, 32, 32, 16, '#f6e7c4', INK, 2.4); ico(G, A0.ic, qx + 4, 12, 24);
       zone('que', qx - 3, 3, 38, 42, () => toast('Quê ' + A0.ten + ' · Sưu tập góp ' + su.ten), { ten: 'Quê ' + A0.ten, cau: 'Sưu tập góp cho cả đàn: ' + su.ten, ic: A0.ic });
     }
+    // viên lực chiến: cạnh nhãn vai trò khi có bảng phải, lên hàng trên cùng khi ẩn bảng
+    const vienLuc = (x, y, h, cho) => {
+      const t = '{luc}' + D.lc, z = chuMin(13), w = Math.min(Math.max(54, cho), bhW(t, z) + 16); if (w < 52) return 0;
+      rr(x, y, w, h, h / 2, 'rgba(18,38,44,.9)', GOLD, 2); bh(t, x + w / 2, y + h / 2, z, '#ffe9a3', { al: 'center', max: w - 8, goi: 0 });
+      zone('dluc', x - 2, y - 4, w + 4, h + 8, () => lucSheet('Lực chiến: ' + tenThu(id, f), D.lcPhan, co ? (thu ? 'Tính thử ở dạng ' + tenThu(id, f) + '.' : '') : 'Tính thử ở cấp ' + lv + ', chưa có đồ và duyên.'), { ten: 'Lực chiến ' + D.lc, cau: 'Chạm để xem phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' }); return w;
+    };
+    const wLuc = rong ? vienLuc(46, 8, 32, 110) : 0;
     // bộ chọn 3 dạng tiến hoá (nằm gọn giữa nút lùi và Quê/Hệ)
     {
-      const fx = 46, fwMax = qx - fx - 6, fw = Math.min(fwMax, this.an ? 360 : fwMax), fx0 = this.an ? clamp(cx0 - fw / 2, fx, qx - 6 - fw) : fx, hd = 34;
+      const fx = wLuc ? 46 + wLuc + 6 : 46, fwMax = qx - fx - 6, fw = Math.min(fwMax, this.an ? 360 : fwMax), fx0 = this.an ? clamp(cx0 - fw / 2, fx, qx - 6 - fw) : fx, hd = 34;
       const o3 = (X, w, on) => rr(X, 7, w, hd, 11, on ? PAPER : 'rgba(20,48,58,.86)', on ? GOLD : 'rgba(248,236,210,.45)', on ? 3 : 2);
       if (!sp.mot && fw >= 112) {
         const g = 4, wOff = clamp(fw * .22, 34, 44), wOn = fw - wOff * 2 - g * 2, mz = Math.min(26, wOff - 8);
@@ -1094,49 +1100,28 @@ class Detail {
       }
     }
     if (!co) hinh('chua', 10, 48, 26);
-    nutCheDoXem(10, dockY - 6, this);
-    nutTocXem(stageW - 8, dockY - 6, this);
-    // nhãn vai trò chủ đạo (chạm hiện giải thích) + câu vai riêng ngay dưới
+    nutCheDoXem(10, rong ? H - 10 : dockY - 6, this);
+    if (rong) nutTocXem(0, H - 10, this, 114); else nutTocXem(stageW - 8, dockY - 6, this);
+    // nhãn vai trò chủ đạo (chạm hiện giải thích)
     {
       const vx = co ? 10 : 40, vt = vaiTroOf(id, f), maxV = Math.max(100, stageW - vx - 48);
       const wVai = vaiPill('vaitro', vx, 48, vt, { h: 26, size: 12.6, max: Math.max(84, maxV - 84) });
-      { const lx = vx + wVai + 6, tL = '{luc}' + D.lc, zL = chuMin(13), lwL = Math.min(Math.max(54, stageW - lx - 10), bhW(tL, zL) + 16); if (lwL >= 52) { rr(lx, 48, lwL, 26, 13, 'rgba(18,38,44,.9)', GOLD, 2); bh(tL, lx + lwL / 2, 61, zL, '#ffe9a3', { al: 'center', max: lwL - 8, goi: 0 }); zone('dluc', lx - 2, 44, lwL + 4, 34, () => lucSheet('Lực chiến: ' + tenThu(id, f), D.lcPhan, co ? (thu ? 'Tính thử ở dạng ' + tenThu(id, f) + '.' : '') : 'Tính thử ở cấp ' + lv + ', chưa có đồ và duyên.'), { ten: 'Lực chiến ' + D.lc, cau: 'Chạm để xem phần cộng từ cấp, đồ, Sưu tập và duyên', ic: 'i_luc' }); } }
-      const vaiS = sp.vai ? (sp.mot ? sp.vai[0] : sp.vai[f ? f - 1 : 0]) : '';
-      if (vaiS) {
-        const zv = chuMin(12), vw = Math.min(maxV, tw_(vaiS, zv, 'b') + 16);
-        rr(vx, 78, vw, zv + 8, (zv + 8) / 2, 'rgba(18,38,44,.78)', 'rgba(248,236,210,.32)', 1.4);
-        tx(vaiS, vx + 8, 78 + (zv + 8) / 2, zv, '#f6ebd2', { f: 'b', max: vw - 16 });
-      }
+      if (!rong) vienLuc(vx + wVai + 6, 48, 26, stageW - (vx + wVai + 6) - 10);
     }
 
-    // thanh chân sân khấu thú: Tên + Cấp/EXP (hoặc bậc cấp thử) + nút Thả chiêu / 4 ô chiêu khi ẩn bảng phải
+    // chân sân khấu thú: thanh tên, cấp và nút Thả chiêu; ẩn bảng phải thì chỉ còn 4 ô chiêu
     {
       const dx0 = 8, dw = stageW - 16;
-      panel(dx0, dockY, dw, dockH, { r: 13, fill: 'rgba(16,40,48,.9)', bd: GOLD });
-      if (kAn >= .55) {
-        // chế độ ẩn bảng phải: thú nằm chính giữa, chân sân khấu có đủ 4 ô kỹ năng + nút Thả chiêu + Cho ăn (chỉ hiện khi bảng phải ẩn)
-        const kn = knOf(id, f), sz = Math.min(46, dockH - 12), kg = 6, randW = clamp(W * .14, 94, 126);
-        const wThan = co && !thu ? 78 : 0;
-        const randX = dx0 + dw - 8 - randW, thanX = wThan ? randX - 6 - wThan : randX;
-        const sk0X = (wThan ? thanX : randX) - 8 - 4 * sz - 3 * kg, skY = dockY + (dockH - sz) / 2;
+      if (!rong) panel(dx0, dockY, dw, dockH, { r: 13, fill: 'rgba(16,40,48,.9)', bd: GOLD });
+      if (rong) {
+        // ẩn bảng phải: chỉ còn 4 ô kỹ năng ở góc dưới bên phải, chạm ô nào diễn ngay chiêu đó
+        const kn = knOf(id, f), sz = clamp(H * .14, 46, 56), kg = 8, sk0X = stageW - 12 - 4 * sz - 3 * kg, skY = H - 10 - sz;
         kn.forEach((k, i) => {
           const X = sk0X + i * (sz + kg), on = this.chieu && this.chieu.i === i || this.song3 && Xem3D.dangDien() && Xem3D.cuoi() === i;
           if (on) rr(X - 3, skY - 3, sz + 6, sz + 6, sz * .24, null, GOLD, 3.2);
           oKN(X, skY, sz, k, sp.el, { sel: on });
           zone('pk' + i, X - 2, skY - 3, sz + 4, sz + 6, () => this.thuChieu(i), { snd: 0, ten: KN[k].ten, cau: 'Chạm xem thú thả kỹ năng ' + KN[k].ten });
         });
-        if (wThan) {
-          const n = soTim(o), dT = isP('than') ? 1.5 : 0;
-          rr(thanX, skY + dT, wThan, sz, 10, '#fff4d8', INK, 2.2);
-          ico(G, 'i_an', thanX + 6, skY + (sz - 20) / 2 + dT, 20);
-          tx('Cho ăn', thanX + 28, skY + sz * .36 + dT, chuMin(12), '#8c2848', { max: wThan - 32 });
-          bh('{than}' + n + '/5', thanX + 28, skY + sz * .74 + dT, chuMin(12), '#a83a62', { goi: 0, max: wThan - 32 });
-          zone('than', thanX - 2, skY - 3, wThan + 4, sz + 6, () => thanSheet(id), { ten: 'Cho ăn · Thân mật ' + n + '/5', cau: THAN_TEN[n], ic: 'i_than' });
-        }
-        btn('ngauchieu', randX, skY, randW, sz, 'Thả chiêu', () => this.thuChieu(), { k: 'danh', chu: 1, size: 14, c: '#c98412' });
-        const iw = Math.max(80, sk0X - dx0 - 20), dangTen = sp.mot ? 'Thú câu đố' : ['Lúc nhỏ', 'Nhánh 1', 'Nhánh 2'][f];
-        tx(tenThu(id, f), dx0 + 12, dockY + dockH * .34, 19, '#fffdf4', { f: 'd', max: iw });
-        { const nc = nhanCap(dx0 + 12, dockY + dockH * .73 - 9.5, lv, 11, { goi: 0 }) + 6; tx(dangTen + (f && sp.vai ? ' · ' + sp.vai[f - 1] : ''), dx0 + 12 + nc, dockY + dockH * .73, chuMin(12.2), '#ffe9a3', { f: 'b', max: iw - nc }); }
       } else {
         // chế độ chia đôi: tên + thanh cấp/EXP bên trái, nút Thả chiêu có chữ rõ bên phải (nút Cho ăn nằm trong tab Bồi dưỡng để tránh trùng)
         const bh1 = dockH - 12, by1 = dockY + 6;

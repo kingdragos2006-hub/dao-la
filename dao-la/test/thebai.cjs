@@ -90,7 +90,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   await e.tap('anphai'); await e.tick(400);
   const zThuGiua = e.zone('xemthu') || e.zone('xoay');
   T('bấm Ẩn bảng phải đẩy sân khấu thú ra chính giữa màn hình', X.scr.an === 1 && !!zThuGiua && Math.abs((zThuGiua.x + zThuGiua.w / 2) - X.W / 2) <= 4, zThuGiua && JSON.stringify({ cx: zThuGiua.x + zThuGiua.w / 2, W2: X.W / 2 }));
-  T('khi ẩn bảng phải vẫn có đủ 4 ô thử kỹ năng (pk0..pk3) và nút Thả chiêu', !!e.zone('pk0') && !!e.zone('pk3') && !!e.zone('ngauchieu'));
+  T('khi ẩn bảng phải có đủ 4 ô thử kỹ năng (pk0..pk3), không còn nút Thả chiêu', !!e.zone('pk0') && !!e.zone('pk3') && !e.zone('ngauchieu'));
   await e.tap('pk3'); await e.tick(180);
   T('bấm ô thử chiêu cuối chạy đúng kỹ năng cuối của hình thái đang xem', !!X.scr.chieu && X.scr.chieu.i === 3);
   await e.tap('anphai'); await e.tick(400);

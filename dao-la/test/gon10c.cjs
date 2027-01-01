@@ -80,10 +80,10 @@ const V = [['phone', 800, 360], ['x7', 926, 340], ['pad', 1357, 870]];
     r = await doc(); chup('07_detail_bd');
     T(`${co} tab Bồi dưỡng có nút Cho ăn (than2) và không trùng ô Sưu tập`, !!e.zone('than2') && !!e.zone('suc2') && !r.chu.some(s => s.startsWith('Sưu tập (')));
 
-    // Ẩn bảng phải: nút Cho ăn (than) mới hiện ở chân sân khấu
+    // Ẩn bảng phải: chỉ còn 4 ô chiêu, tốc độ, 2D/3D, lực chiến
     await e.tap('anphai'); await e.tick(360, 40);
     r = await doc(); chup('08_detail_an');
-    T(`${co} khi ẩn bảng phải thì nút Cho ăn (than) hiện ra`, !!e.zone('than') && r.chu.includes('Cho ăn'));
+    T(`${co} khi ẩn bảng phải chỉ còn 4 ô chiêu, tốc độ, 2D/3D và lực chiến`, !e.zone('than') && !e.zone('ngauchieu') && ['pk0', 'pk1', 'pk2', 'pk3', 'xemt', 'xem2d', 'xem3d', 'dluc', 'anphai'].every(k => e.zone(k)) && !r.chu.includes('Hiện bảng'));
 
     // 6) Hành trang -> Đổi thú trong kho: bỏ chữ hướng dẫn thừa
     X.go(new X.HanhScr(() => new X.MapScr(), 0)); await e.tick(650, 40);
