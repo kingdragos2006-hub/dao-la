@@ -49,9 +49,10 @@ const HX = (() => {
     }
   }
   let SANG = null, DAC = null;
+  const MAUD = {}, mauDac = c => MAUD[c] || (MAUD[c] = new T3.Color().setStyle(c, T3.LinearSRGBColorSpace)); // màu đặc: bộ đổ màu ghi thẳng ra màn hình nên giữ đúng mã màu
   const MAU = {}; const mau = c => MAU[c] || (MAU[c] = new T3.Color(c).convertSRGBToLinear());
   // tạo một hạt. o: {p, v, mau, co, co2, song, keo, roi, oi, quay, a, mo, san, xoay, f}
-  function mot(o, dac) { (dac ? DAC : SANG).them({ p: VV(o.p), v: o.v ? VV(o.v) : V(0, 0, 0), mau: mau(Array.isArray(o.mau) ? o.mau[Math.floor(Math.random() * o.mau.length)] : o.mau || '#fff'), co: (o.co || .3) * CL.co, co2: (o.co2 == null ? (o.co || .3) * .2 : o.co2) * CL.co, song: o.song || 600, t: 0, keo: o.keo == null ? .2 : o.keo, roi: o.roi || 0, oi: OI[o.oi || 'dom'], quay: o.quay || 0, goc: o.goc == null ? R(0, 6.28) : o.goc, a: (o.a == null ? 1 : o.a) * (dac ? 1 : CL.sang), mo: o.mo == null ? .45 : o.mo, san: o.san, xoay: o.xoay, f: o.f, d: o.d }); }
+  function mot(o, dac) { (dac ? DAC : SANG).them({ p: VV(o.p), v: o.v ? VV(o.v) : V(0, 0, 0), mau: (dac ? mauDac : mau)(Array.isArray(o.mau) ? o.mau[Math.floor(Math.random() * o.mau.length)] : o.mau || '#fff'), co: (o.co || .3) * CL.co, co2: (o.co2 == null ? (o.co || .3) * .2 : o.co2) * CL.co, song: o.song || 600, t: 0, keo: o.keo == null ? .2 : o.keo, roi: o.roi || 0, oi: OI[o.oi || 'dom'], quay: o.quay || 0, goc: o.goc == null ? R(0, 6.28) : o.goc, a: (o.a == null ? 1 : o.a) * (dac ? 1 : CL.sang), mo: o.mo == null ? .45 : o.mo, san: o.san, xoay: o.xoay, f: o.f, d: o.d }); }
   // nổ một chùm: n hạt từ p, bay ra mọi hướng (hoặc theo huong với độ toả lan), tốc toc
   function no(p, o = {}) { const n = Math.round((o.n || 20) * CL.k); const c = VV(p); for (let i = 0; i < n; i++) { let d; if (o.huong) { const h = VV(o.huong).normalize(); d = h.clone().add(V(R(-1, 1), R(-1, 1), R(-1, 1)).multiplyScalar(o.lan == null ? .5 : o.lan)).normalize(); } else { d = V(R(-1, 1), R(-1, 1) * (o.det ? .25 : 1) + (o.len || 0), R(-1, 1)).normalize(); } const t = (o.toc || 3) * R(.35, 1); mot(Object.assign({}, o, { p: c.clone().add(V(R(-1, 1), R(-1, 1), R(-1, 1)).multiplyScalar(o.r || 0)), v: d.multiplyScalar(t), co: (o.co || .3) * R(.6, 1.3), song: (o.song || 600) * R(.6, 1.2), quay: o.quay != null ? o.quay * R(-1, 1) : 0 }), o.dac); } }
   // ---- vệt lụa / vệt sáng bám theo một điểm ----
@@ -60,7 +61,7 @@ const HX = (() => {
       this.o = Object.assign({ mau: '#7fd0c2', mau2: null, rong: .22, giu: 260, n: 36, nhon: 1 }, o); this.o.rong *= 1.35; const n = this.o.n; this.P = []; this.song = 1; this.ra = 1;
       const g = new T3.BufferGeometry(), pos = new Float32Array(n * 2 * 3), uv = new Float32Array(n * 2 * 2), idx = []; for (let i = 0; i < n - 1; i++) { const a = i * 2; idx.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); }
       g.setIndex(idx); g.setAttribute('position', new T3.BufferAttribute(pos, 3).setUsage(T3.DynamicDrawUsage)); g.setAttribute('uv', new T3.BufferAttribute(uv, 2).setUsage(T3.DynamicDrawUsage)); g.setDrawRange(0, 0);
-      const c1 = mau(this.o.mau), c2 = mau(this.o.mau2 || this.o.mau); this.u = { c1: { value: c1 }, c2: { value: c2 }, a: { value: 1 }, tt: { value: 0 } };
+      const M = this.o.dac ? mauDac : mau, c1 = M(this.o.mau), c2 = M(this.o.mau2 || this.o.mau); this.u = { c1: { value: c1 }, c2: { value: c2 }, a: { value: 1 }, tt: { value: 0 } };
       this.m = new T3.Mesh(g, new T3.ShaderMaterial({ uniforms: this.u, transparent: true, depthWrite: false, side: T3.DoubleSide, blending: this.o.dac ? T3.NormalBlending : T3.AdditiveBlending,
         vertexShader: 'varying vec2 vU; void main(){ vU = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position,1.); }',
         fragmentShader: `uniform vec3 c1; uniform vec3 c2; uniform float a; uniform float tt; varying vec2 vU; void main(){ float e = 1. - abs(vU.y*2.-1.); float k = vU.x; float f = smoothstep(0.,.35,e) * k * a; float s = .75 + .25*sin(k*30. - tt*14.); vec3 c = mix(c2, c1, k) * (1. + smoothstep(.6,1.,e)*.8); ${this.o.dac ? 'gl_FragColor = vec4(c, smoothstep(.05,.3,e)*smoothstep(0.,.25,k)*a);' : 'gl_FragColor = vec4(c * f * s * .85, 1.);'} }` }));
@@ -71,7 +72,7 @@ const HX = (() => {
       while (this.P.length && (now - this.P[0].t > this.o.giu || this.P.length > this.o.n)) this.P.shift(); if (this.o.giu < 1e8) { let L = 0, j = this.P.length - 1; for (; j > 0; j--) { L += this.P[j].p.distanceTo(this.P[j - 1].p); if (L > (this.o.dai || 2.4)) break; } if (j > 0) this.P.splice(0, j); } if (!this.song) { this.ra -= dt / (this.o.tat || 220); this.u.a.value = Math.max(0, this.ra); }
       const P = this.P, n = P.length, pos = this.g.attributes.position.array, uv = this.g.attributes.uv.array; if (n < 2 || !camC) { this.g.setDrawRange(0, 0); return; }
       const cp = camC.position; for (let i = 0; i < n; i++) { const a = P[Math.max(0, i - 1)].p, b = P[Math.min(n - 1, i + 1)].p, d = b.clone().sub(a), q = P[i].p, toCam = cp.clone().sub(q); let s = d.cross(toCam).normalize(); const k = i / (n - 1), w = this.o.rong * (this.o.nhon ? Math.pow(k, .7) : 1) * (this.o.rongF ? this.o.rongF(k) : 1); s.multiplyScalar(w);
-        pos.set([q.x + s.x, q.y + s.y, q.z + s.z, q.x - s.x, q.y - s.y, q.z - s.z], i * 6); uv.set([k, 0, k, 1], i * 4); }
+        pos.set([q.x + s.x, q.y + s.y, q.z + s.z, q.x - s.x, q.y - s.y, q.z - s.z], i * 6); const e = this.o.deu ? 1 : k; uv.set([e, 0, e, 1], i * 4); }
       this.g.attributes.position.needsUpdate = this.g.attributes.uv.needsUpdate = true; this.g.setDrawRange(0, (n - 1) * 6);
     }
     tat(ms) { this.song = 0; if (ms) this.o.tat = ms; }
