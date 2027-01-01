@@ -207,10 +207,10 @@ class TrangThai {
           hoi: ['#28d868', .1],
           dang2: c.id === 'ngheo' ? ['#e6501c', .18 + .05 * Math.sin(t * 7)] : c.id === 'thung' ? ['#29a4e0', .14] : ['#7e2ec4', .16 + .05 * Math.sin(t * 6)],
           khoa: ['#c9a24a', .12], hen: ['#ff7a2a', .1 + .08 * Math.max(0, Math.sin(t * 6))], che: ['#f0d8a0', .08], ngu: ['#8f9ce8', .12], cay: ['#ff6a3a', .1], gai: ['#b88a3a', .08],
-        }[k]; if (mk && !x.tat && !(x.ro < .5) && !(typeof TT26 === 'function' && TT26.BO_NHUOM.includes(k))) NH.push(mk);
+        }[k]; if (mk && !x.tat && !(x.ro < .5) && !(typeof TT26 === 'function' && TT26.BO_NHUOM.includes(k))) NH.push([mk[0], mk[1], k]);
       }
-      // dính nhiều thứ cùng lúc thì ánh trên người đổi lần lượt từng màu, không cái nào che cái nào
-      if (NH.length) { const q = t / .8 % NH.length, i = q | 0, f = q - i; nh = [NH[i][0], NH[i][1] * (Object.keys(o).length > 2 ? .5 : 1) * (NH.length > 1 ? .35 + .65 * Math.sin(f * Math.PI) : 1)]; }
+      // dính nhiều thứ cùng lúc vẫn chỉ một màu phủ: cái đáng để ý nhất, và đã có lớp da riêng (bỏng, độc...) thì không phủ thêm. Không nháy qua lại
+      if (NH.length) { const hon = typeof TT_GON === 'object' ? NH.sort((u, v) => (TT_GON[v[2]] || [0, 0])[1] - (TT_GON[u[2]] || [0, 0])[1])[0] : NH[0]; const bot = c.ttDa && TT26.BO_NHUOM.includes(c.ttDa) ? 0 : Object.keys(o).length > 2 ? .6 : 1; nh = [hon[0], hon[1] * bot]; }
       if (!Object.keys(o).length) {
         if (!(c.loeN && c.un.chop.value > .05)) c.un.nhuomK.value = 0;
         c.lat.scale.setScalar(c.to);
