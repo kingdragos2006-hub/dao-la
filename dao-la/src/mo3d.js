@@ -176,7 +176,7 @@ const Xem3D = window.Xem3D = {
   dungTran(id, evo, lv, idx, dang = 1) {
     const sp = SPECIES[id], petEl = sp.el, dumEl = Object.keys(EL).find(e => elMul(petEl, e) === 1) || 'co';
     const kn = knOf(id, evo), k = idx != null ? kn[idx] : null, d = k ? (typeof knEff === 'function' ? knEff(k, dang) : KN[k]) : null, nt = netK(id, evo);
-    const canBan = !!d && (d.to === 'a' || d.to === 'A' || d.hoiY != null || nt === 'cualo2');
+    const canBan = !!d && (d.to === 'a' || d.to === 'A' || d.hoiY != null || d.hoiA != null || nt === 'cualo2');
     const can3Dich = !!d && (d.to === 'E' || d.to === '2' || /^r\d/.test(d.to || '') || nt === 'vere' || nt === 'de2');
     const lvEff = Math.max(lv || 1, idx != null ? (KN_MO[idx] || 1) : 1);
     const team0 = canBan ? [{ id: 'rom', lv: lvEff, evo: 0 }, { id, lv: lvEff, evo }, { id: 'rom', lv: lvEff, evo: 0 }] : [{ id, lv: lvEff, evo }];

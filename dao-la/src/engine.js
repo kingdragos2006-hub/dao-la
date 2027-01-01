@@ -27,7 +27,7 @@ function knEff(k, dang) {
 function gopBo(d, bo) {
   if (!bo) return d;
   const o = Object.assign({}, d);
-  for (const k of ['suc', 'hoi', 'khien', 'no', 'noM', 'xuyen', 'chi', 'rut', 'cuop', 'hut', 'hoiM', 'hoiY', 'khoa', 'cuop_tot']) if (bo[k]) o[k] = (o[k] || 0) + bo[k];
+  for (const k of ['suc', 'hoi', 'khien', 'no', 'noM', 'xuyen', 'chi', 'rut', 'cuop', 'hut', 'hoiM', 'hoiY', 'hoiA', 'khoa', 'cuop_tot']) if (bo[k]) o[k] = (o[k] || 0) + bo[k];
   for (const k of ['day', 'pha', 'tan', 'sach', 'nhanh', 'keo', 'lan_xau', 'chuyen', 'rutB']) if (bo[k]) o[k] = bo[k];
   if (bo.gay) {
     const g = (o.gay || []).map(x => x.slice());
@@ -778,7 +778,7 @@ class Battle {
     } finally { if (giatRn) this.inGiatDay = 0; }
     if (trung.size) this.vuaDanh[u.side] = { u, ds: new Set(trung), t: this.luotSo };
     if (trung.size && i !== 3 && !d.chep) this.vuaKN[u.side] = { u, k, d };
-    if (d.to[0] !== 'a' && d.to !== 'A' && d.to !== 's' && u.hp > 0) { const hT = this.phanCS(u, dPost.hoiT), kT = this.phanCS(u, dPost.khienT); if (dPost.khien || kT) this.shieldU(u, dPost.khien || 0, null, kT); if (dPost.hoiM != null) this.healU(u, dPost.hoiM, null, 1, hT); if (dPost.hoiY != null) { const t = this.yeu(u.side); if (t) this.healU(t, dPost.hoiY, null, 1, dPost.hoiM != null ? 0 : hT); } }
+    if (d.to[0] !== 'a' && d.to !== 'A' && d.to !== 's' && u.hp > 0) { const hT = this.phanCS(u, dPost.hoiT), kT = this.phanCS(u, dPost.khienT); if (dPost.khien || kT) this.shieldU(u, dPost.khien || 0, null, kT); if (dPost.hoiM != null) this.healU(u, dPost.hoiM, null, 1, hT); if (dPost.hoiY != null) { const t = this.yeu(u.side); if (t) this.healU(t, dPost.hoiY, null, 1, dPost.hoiM != null ? 0 : hT); } if (dPost.hoiA != null) for (const x of this.live(u.side)) this.healU(x, dPost.hoiA, null, 1, hT); }
     if (u.hp > 0) for (const [f, t] of dPost.tu || []) this.addFx(u, f, t);
     if (dPost.no) { if (dPost.to === 'a') this.addNo(mot, dPost.no); else this.noDoi(u.side, dPost.no); } if (dPost.noM && u.hp > 0) this.addNo(u, dPost.noM);
     if (dPost.tich && u.hp > 0) this.tichDau(u, dPost.tich[0], dPost.tich[1]);
@@ -872,7 +872,7 @@ class Battle {
         else if (d.to === 'e' || d.to === 'E' || d.to === '2' || d.to[0] === 'r') s = single ? valNoSuc(v) : ts.reduce((a, x) => a + valNoSuc(x), 0);
         const grp = d.to === 'A' ? ts : d.to === 'a' ? [v] : [u];
         const hoiK = this.luat && this.luat.hoi != null ? this.luat.hoi : 1, hv = (x, pc, t = 0) => Math.min(x.max - x.hp, gocMau(x) * pc / 100 + t) / x.max * 9 * hoiK * (x.hp / x.max < 0.35 ? 1.5 : 1);
-        if (d.hoi || pHoi && !d.suc) for (const x of grp) { s += hv(x, d.hoi || 0, pHoi); if (x.hp >= x.max * 0.92 && (u.nt === 'sieuthuoc' || this.live(u.side).some(y => y.nt === 'sieuthuoc2'))) s += 0.55; } if (d.hoiM != null) s += hv(u, d.hoiM, pHoi); if (d.hoiY != null) s += hv(this.yeu(u.side), d.hoiY, d.hoiM != null ? 0 : pHoi);
+        if (d.hoi || pHoi && !d.suc) for (const x of grp) { s += hv(x, d.hoi || 0, pHoi); if (x.hp >= x.max * 0.92 && (u.nt === 'sieuthuoc' || this.live(u.side).some(y => y.nt === 'sieuthuoc2'))) s += 0.55; } if (d.hoiM != null) s += hv(u, d.hoiM, pHoi); if (d.hoiY != null) s += hv(this.yeu(u.side), d.hoiY, d.hoiM != null ? 0 : pHoi); if (d.hoiA != null) for (const x of this.live(u.side)) s += hv(x, d.hoiA, pHoi);
         if (d.khien || pKh) for (const x of d.suc ? [u] : grp) s += ((d.khien || 0) / 100 + pKh / gocMau(x)) * 6.5 * (this.luat && this.luat.khien != null ? this.luat.khien : 1) * (x.shield > x.max * 0.2 ? 0.2 : 1) * (x.hp / x.max < 0.6 ? 1.2 : 0.9);
         for (const [f, n] of d.cho || []) for (const x of grp) s += ({ hang: 0.6 * (n + (this.luat && this.luat.fxTot || 0)), nhanh: 0.25 * (n + (this.luat && this.luat.fxTot || 0)), hoi: 0.35 * (n + (this.luat && this.luat.fxTot || 0)) }[f] || 0.4) * (x.fx[f] ? 0.2 : 1);
         for (const [f] of d.tu || []) s += { hang: 1.7, gong: 0.7, ne: 1.4, gai: 1, nhanh: 0.4 }[f] * (u.fx[f] ? 0.1 : 1) * (f === 'gong' && this.live(u.side).length < 2 ? 0 : 1);

@@ -2,7 +2,7 @@
    Mỗi loài: y [lối chơi dạng gốc, nhánh 1, nhánh 2], b / n1 / n2 bốn mã theo ô (ô 4 là chiêu cuối), p1 bị động nhánh 1 [tên, lời], dg tên hai dáng nếu có.
    kn: mỗi mã { ten, t: vế đầu của lời kể (cũng là lời tả cảnh diễn), g: mã gốc mà nó lớn lên từ đó, ... số liệu như đầu skills.js }
    truc [gốc, nhánh 1, nhánh 2]: trục chỉ số của cả dạng, ví dụ 'cong50 mau50'. MỌI đòn đánh, hồi máu, khiên của dạng đó đều ăn đúng một công thức này, napKit26 đổi ra hệ số (xem theoTu). Hai dạng khác trục không được dùng chung một mã chiêu (test/dongnhat.cjs soát).
-   hoiS, khienS, hoiMS (hồi bản thân), hoiYS (hồi đồng đội ít máu nhất): phần trăm của trục, cùng đơn vị với suc.
+   hoiS, khienS, hoiMS (hồi bản thân), hoiYS (hồi đồng đội ít máu nhất), hoiAS (đòn đánh kèm hồi cả đội): phần trăm của trục, cùng đơn vị với suc.
    them: phần cộng thẳng theo máu hay khiên cho hợp lối chơi: mat máu đã mất của mình, khien khiên đang có, mauD máu tối đa của mục tiêu, matD máu đã mất của mục tiêu.
    Ô mới của v2.6: hoiT, khienT { chỉ số: % } cộng thẳng theo chỉ số của mình · keo kéo dài hiệu ứng xấu · no_xau tiêu hiệu ứng xấu, mỗi cái đau thêm % · lan_xau chép sang địch khác · chuyen ném hiệu ứng xấu của đội mình sang ·
    cuop_tot % cướp hiệu ứng tốt · hen [lượt, đòn nổ sau] · che % chịu thay cho đồng đội 2 lượt · khoa % khoá kỹ năng địch vừa dùng · chep kèm hiệu ứng của đòn đồng đội vừa đánh · rutB rút lượt chờ cho con được nhận */
@@ -83,13 +83,13 @@ KIT26.nghe = { truc: ['cong50 giap50', 'giap', 'cong60 khang40'], y: ['Đứng r
   p1: ['Trấn Cổng Ngôi Đình', 'Khi bản thân đang Chắn đòn (hút mọi đòn đơn về phía mình), sát thương nhận vào giảm 25%. Mỗi lượt lần đầu bản thân bị đánh trúng, đồng đội ít máu nhất (gồm cả bản thân) nhận khiên 5% máu tối đa.'],
   kn: {
     cangom: { ten: 'Cắn Gốm', t: 'Há hàm gốm ngoạm một miếng rồi lắc mạnh', k: 'c', suc: 160, to: 'e', gay: [['nut', 35, 2]] },
-    trungmat: { ten: 'Lườm Kẻ Lạ', t: 'Ngồi xổm trừng mắt, bóng nghê đá hiện ra sau lưng', to: 's', khienS: 98, tu: [['gong', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 140, gay: [['nut', 100, 2]] }, hut_han: { noM: 15 } }, cd: 3 },
+    trungmat: { ten: 'Lườm Kẻ Lạ', t: 'Ngồi xổm trừng mắt, bóng nghê đá hiện ra sau lưng', to: 's', khienS: 97, tu: [['gong', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 135, gay: [['nut', 100, 2]] }, hut_han: { noM: 15 } }, cd: 3 },
     giamsan: { ten: 'Giậm Sân Đình', t: 'Chồm lên giậm bốn chân, gạch sân đình bật tung từng hàng', k: 'c', suc: 165, to: 'E', gay: [['nut', 55, 2]], cd: 3 },
-    nghe_cuoi: { ten: 'Hú Vang Sân Gạch', t: 'Ngửa cổ hú vang, sóng âm đẩy lùi cả chân tường rồi lao húc', k: 'c', suc: 520, to: 'e', day: 1, tu: [['gong', 2]] },
-    cangom_1: { ten: 'Cắn Gốm Gác Cổng', g: 'cangom', t: 'Há hàm gốm ngoạm một miếng rồi lắc mạnh', k: 'c', suc: 155, to: 'e', gay: [['nut', 35, 2]], khienS: 20 },
-    trungmat_1: { ten: 'Lườm Kẻ Lạ Trấn Ải', g: 'trungmat', t: 'Hoá thành nghê đá trấn cổng, hai mắt rực sáng rình từng bước chân', to: 's', khienS: 55, tu: [['gong', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 90, gay: [['nut', 100, 2]], day: 1 }, hut_han: { noM: 15 } }, cd: 3 },
-    nghe_gaccong: { ten: 'Gác Cổng Đình', g: 'giamsan', t: 'Nhảy lên chắn trước mặt bạn, hai cánh cổng đình sập lại', to: 'a', khienS: 58, che: 50, tu: [['gong', 2]], cd: 3 },
-    giucua: { ten: 'Giữ Cửa', t: 'Dựng nguyên cánh cổng tam quan giữa sân che chở cả đội', to: 'A', khienS: 70, tu: [['gong', 2]] },
+    nghe_cuoi: { ten: 'Hú Vang Sân Gạch', t: 'Ngửa cổ hú vang, sóng âm đẩy lùi cả chân tường rồi lao húc', k: 'c', suc: 260, to: 'e', lan: 2, day: 1, tu: [['gong', 2]] },
+    cangom_1: { ten: 'Cắn Gốm Gác Cổng', g: 'cangom', t: 'Há hàm gốm ngoạm một miếng rồi lắc mạnh', k: 'c', suc: 150, to: 'e', gay: [['nut', 35, 2]], khienS: 19 },
+    trungmat_1: { ten: 'Lườm Kẻ Lạ Trấn Ải', g: 'trungmat', t: 'Hoá thành nghê đá trấn cổng, hai mắt rực sáng rình từng bước chân', to: 's', khienS: 53, tu: [['gong', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 85, gay: [['nut', 100, 2]], day: 1 }, hut_han: { noM: 15 } }, cd: 3 },
+    nghe_gaccong: { ten: 'Gác Cổng Đình', g: 'giamsan', t: 'Nhảy lên chắn trước mặt bạn, hai cánh cổng đình sập lại', to: 'a', khienS: 56, che: 50, tu: [['gong', 2]], cd: 3 },
+    giucua: { ten: 'Giữ Cửa', t: 'Dựng nguyên cánh cổng tam quan giữa sân che chở cả đội', to: 'A', khienS: 67, tu: [['gong', 2]] },
     cangom_2: { ten: 'Cắn Gốm Sắc', g: 'cangom', t: 'Nghiến răng men sắc lẹm đúng vào vết nứt cũ', k: 'c', suc: 165, to: 'e', gay: [['nut', 35, 2]], neu: ['nut', 25] },
     nghe_ranmen: { ten: 'Rạn Men Phản Phép', g: 'trungmat', t: 'Xoáy lớp men xanh quanh thân rồi lao sượt qua, hút ánh phép về mình', k: 'c', suc: 245, to: 'e', cuop_tot: 100, cd: 2 },
     giamsan_2: { ten: 'Giậm Sân Đình Vang', g: 'giamsan', t: 'Dồn men lam xuống bốn chân giậm một cú, vết rạn xanh chạy khắp nền gạch', k: 'c', suc: 195, to: 'E', gay: [['nut', 65, 2]], khienS: 51, cd: 3 },
@@ -109,7 +109,7 @@ KIT26.dieu = { truc: ['phep60 toc40', 'phep60 toc40', 'phep50 toc50'], y: ['Gi�
     baove: { ten: 'Bão Về', t: 'Kéo cả đám mây bão sà xuống, gió giật sấm rền cuốn phăng phe địch', k: 'p', suc: 130, to: 'E', day: 1, pha: 1 },
     quetduoi_2: { ten: 'Quệt Đuôi Lượn', g: 'quetduoi', t: 'Gập cánh giấy chao nghiêng, dải đuôi quất xong thì thân đã lẩn đi', k: 'p', suc: 50, to: 'e', khi: ['ban_vua_danh_cung_dich', { suc: 18, tu: [['ne', 1]] }] },
     dieu_noinhip: { ten: 'Lượn Nối Nhịp', g: 'thoidat', t: 'Lượn theo đường bạn vừa đánh, nét bút chì vẽ lại đúng đòn đó', k: 'p', suc: 75, to: 'e', chep: 1, cd: 2 },
-    tiengsao_2: { ten: 'Tiếng Sáo Giờ Ra Chơi', g: 'tiengsao', t: 'Rải trang vở bay quanh, tiếng trống trường giục cả đội chạy', to: 'A', cho: [['nhanh', 2]], sach: 1, no: 6, cd: 2 },
+    tiengsao_2: { ten: 'Tiếng Trống Giờ Ra Chơi', g: 'tiengsao', t: 'Rải trang vở bay quanh, tiếng trống trường giục cả đội chạy', to: 'A', cho: [['nhanh', 2]], sach: 1, no: 6, cd: 2 },
     phonggiay: { ten: 'Gấp Rồi Phóng', t: 'Tự gấp mình thành máy bay giấy khổng lồ, xé gió đâm xuyên qua', k: 'p', suc: 175, to: 'e', xuyen: 100, tu: [['ne', 2]] },
   } };
 
@@ -166,7 +166,7 @@ KIT26.de = { truc: ['cong', 'cong', 'cong60 toc40'], y: ['Tích dấu Điện r�
     batduoc: { ten: 'Bắt Được Rồi', t: 'Vừa chạy vừa reo, húc bừa bốn phía như chơi bịt mắt bắt dê', k: 'c', suc: 140, to: 'r4', tu: [['nhanh', 2]] },
   } };
 
-KIT26.co = { truc: ['cong60 toc40', 'toc', 'cong'], y: ['Né một đòn rồi mổ trả thật đau, đòn nào cũng dễ chí mạng.', 'Dồn hết vào Tốc: chí mạng làm mình nhanh hơn, nhanh hơn thì chém đau hơn.', 'Mổ lấy thóc nuôi đội: dồn Công thì vừa đánh đau vừa hồi máu nhiều.'],
+KIT26.co = { truc: ['cong60 toc40', 'toc', 'cong'], y: ['Né một đòn rồi mổ trả thật đau, đòn nào cũng dễ chí mạng.', 'Dồn hết vào Tốc: chí mạng làm mình nhanh hơn, nhanh hơn thì chém đau hơn.', 'Vừa đánh vừa chia thóc nuôi đội, Công càng cao thì đòn và máu hồi càng nhiều.'],
   b: ['mo', 'saicanh', 'nghiengnon', 'co_cuoi'], n1: ['mo_1', 'saicanh_1', 'nghiengnon_1', 'muathao'], n2: ['co_mothoc', 'co_ganhdo', 'nghiengnon_2', 'ganhgao'],
   p1: ['Múa Nón Thoát Thân', 'Vào trận, bản thân có sẵn Né (tránh hoàn toàn 1 đòn đầu tiên, giữ tối đa 2 lượt). Mỗi nhát chí mạng giúp bản thân tăng 8% Tốc tới hết trận, tối đa 3 lần.'],
   kn: {
@@ -179,9 +179,9 @@ KIT26.co = { truc: ['cong60 toc40', 'toc', 'cong'], y: ['Né một đòn rồi m
     nghiengnon_1: { ten: 'Nghiêng Nón Quai Thao', g: 'nghiengnon', t: 'Nghiêng vành nón che mặt, một chân co chờ sẵn', to: 's', tu: [['ne', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 120, chi: 35 }, hut_han: { noM: 15 } }, cd: 3 },
     muathao: { ten: 'Múa Quai Thao', t: 'Tung nón quai thao xoay tít, nón bay vòng chém khắp sân rồi về tay', k: 'c', suc: 110, to: 'r3', chi: 20 },
     co_mothoc: { ten: 'Mổ Thóc Chia Đều', g: 'mo', t: 'Mổ một cái, hạt thóc vàng bắn về phía bạn đói nhất', k: 'c', suc: 100, to: 'e', hoiYS: 35, no: 4 },
-    co_ganhdo: { ten: 'Gánh Đỡ Vai', g: 'saicanh', t: 'Kê đòn gánh nhấc bạn lên một đầu thúng, chạy vòng ra sau', to: 'a', hoiS: 67, cho: [['ne', 1]], no: 12, cd: 2 },
+    co_ganhdo: { ten: 'Sàng Sảy Đầu Mùa', g: 'saicanh', t: 'Tung cái sàng tre xoay tít trên đầu cánh, trấu thốc thành luồng vào mặt cả đám, gạo trắng rơi lại cho bạn đói nhất', k: 'c', suc: 70, to: 'E', gay: [['cay', 35, 2]], hoiYS: 42, cd: 2 },
     nghiengnon_2: { ten: 'Nghiêng Nón Che Thóc', g: 'nghiengnon', t: 'Nghiêng vành nón che mặt, một chân co chờ sẵn', to: 's', khienS: 47, tu: [['ne', 2]], bay: { khi: 'bi_danh', giu: 2, lam: { k: 'c', suc: 120, chi: 20 }, hut_han: { noM: 15 } }, cd: 3 },
-    ganhgao: { ten: 'Gánh Gạo Về', t: 'Quẩy gánh gạo từ bờ sông về, gạo trắng đổ thành thác trên đầu cả đội', to: 'A', hoiS: 79, khienS: 37, cho: [['hoi', 2]] },
+    ganhgao: { ten: 'Cánh Đồng Gọi Cò', t: 'Ngửa cổ cất tiếng gọi, đàn cò trắng kéo về rợp trời, sà xuống mổ khắp sân địch rồi thả bông lúa vàng cho cả đội', k: 'c', suc: 120, to: 'E', hoiAS: 65 },
   } };
 
 KIT26.chung = { truc: ['cong50 mau50', 'mau', 'cong'], y: ['Vừa lì vừa khoá tay kẻ địch, gói lá dựng khiên cho bạn.', 'Chồng khiên lên người mình thật dày rồi lấy chính lớp khiên đó mà đập.', 'Canh kẻ sắp gục mà cắt, hạ được thì đi thêm một lượt ngay.'],
@@ -595,7 +595,7 @@ const DANG_TEN = {};
 // Hệ của từng chiêu (v2.6): một con được có chiêu thuộc nhiều hệ, chọn theo thứ mà chiêu tả. Chiêu không ghi ở đây mang hệ gốc của con đó.
 // Luật: dạng nào cũng còn ít nhất một chiêu hệ gốc, và không để mọi đòn đánh cùng một hệ dễ bị vô hiệu (test/hechieu.cjs soát)
 const HE_CHIEU = {
-  vo: 'cualo_donthan nhaytrieu_2 nghe_cuoi hucnhe hucnhe_2 trauve huccuon batduoc mo mo_1 co_ganhdo chung_dapla lanvuong_2 dapmai dapmai_2 maicheo maicheo_1 coc_donkien dethot dethot_1 nghienhat_2 votivi tayao',
+  vo: 'cualo_donthan nhaytrieu_2 nghe_cuoi hucnhe hucnhe_2 trauve huccuon batduoc mo mo_1 chung_dapla lanvuong_2 dapmai dapmai_2 maicheo maicheo_1 coc_donkien dethot dethot_1 nghienhat_2 votivi tayao',
   dat: 'nungchay quaybun quaybun_1 quaybun_2 thoiloi_cuoi dambun dambun_1 hucnhe_1 ngheo_phabo cayruong de_cuoi chintrau phongdat_daptay phongdat_cuoi phongdat_daptay_1 phongdat_tuongdat phongdat_quyenphap sieuthuoc_tanba',
   gio: 'mang_vutneu chung_cuontron upthung_2 quatla quatla_1 canhphuong loa_cuoi caphuong taudien_chayngang kemdao_bopken kemdao_giolanh kemdao_giolanh_2',
   via: 'mang_treobua dungneu ranhe_2 trungmat trungmat_1 nghe_ranmen dieu_noinhip khacten khacten_1 rua_ghidanh bangvang den_xoaybong thung_matthuyen xinchu xinchu_1 trongdong trongdong_1 tiengvong matna_cuoimim matna_cuoimim_1 matna_hoadia matna_tuongco',
@@ -620,7 +620,7 @@ function napKit26() {
       const doi = x => {
         if (!x) return x; x = Object.assign({}, x);
         if (x.suc && x.k && truc !== (x.k === 'c' ? 'cong' : 'phep')) x.theo = heSo;
-        for (const [a, b, co] of [['hoiS', 'hoiT'], ['khienS', 'khienT'], ['hoiMS', 'hoiT', 'hoiM'], ['hoiYS', 'hoiT', 'hoiY']]) if (x[a]) { x[b] = phanT(x[a]); if (co) x[co] = x[co] || 0; delete x[a]; }
+        for (const [a, b, co] of [['hoiS', 'hoiT'], ['khienS', 'khienT'], ['hoiMS', 'hoiT', 'hoiM'], ['hoiYS', 'hoiT', 'hoiY'], ['hoiAS', 'hoiT', 'hoiA']]) if (x[a]) { x[b] = phanT(x[a]); if (co) x[co] = x[co] || 0; delete x[a]; }
         for (const a of ['sau', 'khi', 'hen']) if (x[a]) x[a] = [x[a][0], doi(x[a][1])]; if (x.bay && x.bay.lam) x.bay = Object.assign({}, x.bay, { lam: doi(x.bay.lam) }); if (x.dang2) x.dang2 = doi(x.dang2); return x;
       };
       const e = doi(d);

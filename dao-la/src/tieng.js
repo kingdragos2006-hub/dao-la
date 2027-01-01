@@ -98,7 +98,7 @@ const KY = {}; for (const [ten, l] of Object.entries({
   da: 'giucua cayruong vachda.85 biado xayhai.85 xaytoiben phongdat_dungtan.9 phongdat_tuongdat',
   loc: 'baove quatnguoc.85 chintrau giatkep.8 thoidat.9 kemdao_giolanh.9 quatnan.9',
   giay: 'phonggiay xepgiay.85',
-  canh: 'saicanh canhphuong luonvong.9 danchim',
+  canh: 'saicanh canhphuong luonvong.9 danchim ganhgao',
   vai: 'muathao chemua phephay.8 tayao.9 bayday matna_latmat.95',
   rom: 'goila.8 quatla.85 rungbuong keomo.8 rutrom.9 ramrom.9 trumrom ngarom mobanh',
   chieng: 'bangvang congthap demram tiengvong.85 matna_tuongco',
@@ -107,7 +107,7 @@ const KY = {}; for (const [ten, l] of Object.entries({
   nhai: 'gionrum caymoi.85 moitrau.8 nghienrang.9 rangno.9',
   bang: 'tebuot kemdao_phahoi.9 kemdao_dongthung kemdao_kemong',
   xu: 'tiendien boong dapheo xuban',
-  trong: 'trongtroi kientroi trongdong roinuoc_haoman matna_muadem.9 matna_hoadia',
+  trong: 'trongtroi kientroi trongdong tiengsao_2 roinuoc_haoman matna_muadem.9 matna_hoadia',
   gia: 'nghienhat.85 giatoi',
   nhieu: 'nhieusong.9 votivi.9 nhieuhat dutsong anten.8',
   // --- 28 tiếng thật CC0 mới (gói ky2.js) phủ kín 100% kỹ năng và sửa chỗ lạc quẻ ---
@@ -128,7 +128,7 @@ const KY = {}; for (const [ten, l] of Object.entries({
   mo: 'mo.95 modong.95 nghiengnon.85',
   cat: 'catkhoanh',
   duc: 'khacten',
-  xoi: 'xoicom.95 ganhgao',
+  xoi: 'xoicom.95',
   ngua: 'bongngua',
   diem: 'thapnen loakinh.95',
   cheo: 'maicheo.95',
@@ -203,7 +203,7 @@ const TG = {
   nut() { TiengThu.san(TiengThu.TEP.nut ? TiengThu.TEP.nut[2].split(' ') : []); },
   can(g) { if (Am.mucTieng() && TiengThu.TEP[g]) TiengThu.san(TiengThu.TEP[g][2].split(' ')); },
   // những tiếng một trận cần, theo hệ và chiêu của sáu con
-  cuaTran(us) { const l = new Set(TiengThu.TEP.tran ? TiengThu.TEP.tran[2].split(' ') : []); for (const u of us) { const el = SPECIES[u.id].el; for (const t of TiengThu.TEP[el] ? TiengThu.TEP[el][2].split(' ') : []) l.add(t); for (const k of u.kn || knOf(u.id, u.evo)) if (KY[muonKN(k)]) l.add('ky_' + KY[muonKN(k)][0]); } return [...l]; },
+  cuaTran(us) { const l = new Set(TiengThu.TEP.tran ? TiengThu.TEP.tran[2].split(' ') : []); for (const u of us) { const el = SPECIES[u.id].el; for (const t of TiengThu.TEP[el] ? TiengThu.TEP[el][2].split(' ') : []) l.add(t); for (const k of u.kn || knOf(u.id, u.evo)) { const y = KY[k] || KY[muonKN(k)]; if (y) l.add('ky_' + y[0]); } } return [...l]; },
   sanTran(us) { this.L = null; if (!Am.mucTieng()) return; TiengThu.san(this.cuaTran(us)); if (Am.ac) Am.xep([...new Set(us.map(u => 'tg keu_' + u.id))]); },
   // lúc rảnh ngoài menu: tải trước gói tiếng của trận kế tiếp, chưa mở nén
   truoc() { if (!Am.mucTieng()) return; const at = Math.min(S.clear, STAGES.length - 1), l = this.cuaTran([...S.team.map(id => ({ id, evo: S.own[id].evo })), ...foesFor(at)]); for (const g of new Set(l.map(t => TiengThu.cua[t]))) TiengThu.tai(g).catch(() => {}); },
@@ -219,7 +219,7 @@ const TG = {
   lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[muonKN(e.c)] || CHAM[muonKN(e.c)] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / TS; },
   // ra chiêu: lấy đà theo hệ, đà hết đúng lúc đòn chạm. Chiêu phát hiệu/hỗ trợ/hiệu lệnh cho tiếng đặc trưng ngân sớm để nghe rõ tên chiêu ngay lúc tung
   ra(e) {
-    const d = KN[e.c], u = e.u, den = this.lucCham(e), ky = KY[muonKN(e.c)]; this.L = { c: e.c, d, he: u.el, ky, t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
+    const d = KN[e.c], u = e.u, den = this.lucCham(e), ky = KY[e.c] || KY[muonKN(e.c)]; this.L = { c: e.c, d, he: u.el, ky, t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
     if (d.ult) { Am.nho(.32, den, .016, .3); this.f('chieucuoi', null, { uu: 1, het: den, vang: 1.06 }); this.keu(u.id, { pan: this.ben(u), tre: .14, v: 1.12, het: den }); }
     if (!d.suc) {
       this.f('tu_ho', u, { den, v: ky ? .78 : 1 });

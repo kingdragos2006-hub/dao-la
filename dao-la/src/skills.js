@@ -2,7 +2,7 @@
 /* to: e một địch, E mọi địch, 2 hai địch khác nhau, r3 r4 r5 số lần đánh ngẫu nhiên, a một đồng đội, A cả đội, s bản thân
    suc: phần trăm chỉ số, k: c Công (trừ theo Giáp) hay p Phép (trừ theo Kháng), n: không tính hệ, lan: số nhát
    gay: [[hiệu ứng, tỉ lệ, số lượt]] lên địch trúng đòn, cho: [[hiệu ứng, số lượt]] cho đồng đội, tu: như cho nhưng cho bản thân
-   hoi, khien: phần trăm máu tối đa cho mục tiêu là đồng đội; với đòn đánh: khien cho bản thân, hoiM hồi bản thân, hoiY hồi đồng đội ít máu nhất
+   hoi, khien: phần trăm máu tối đa cho mục tiêu là đồng đội; với đòn đánh: khien cho bản thân, hoiM hồi bản thân, hoiY hồi đồng đội ít máu nhất, hoiA hồi cả đội
    no: nộ cho cả đội (hoặc cho mục tiêu nếu to là a), noM: nộ cho bản thân, cuop: lấy nộ của địch, hut: hút máu, ket: địch dưới nửa máu thì đau thêm
    neu: [hiệu ứng, phần trăm đau thêm], xuyen: bỏ qua phần trăm Giáp hoặc Kháng, pha: phá khiên, tan: xoá hiệu ứng tốt, day: đẩy lượt, nhanh: kéo lượt, sach: gỡ xấu, chi: chí mạng cộng thêm, cd: số lượt hồi */
 const NO_MAX = 100, NO_DUNG = 25, NO_BI = 10, KN_MO = [1, 2, 5, 1];

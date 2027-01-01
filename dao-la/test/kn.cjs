@@ -11,7 +11,7 @@ for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[0,1,2])knOf(id,evo)
  if(/undefined|NaN|\{|\}|một chút|khá |vài /.test(chu))N('chữ hỏng: '+chu);
  if(d.suc)for(const [c,p] of phanSuc(d))co(`${p}% ${CS[c].ten}`,'sát thương');
  for(const x of ['hoiT','khienT'])for(const c in d[x]||{})co(`${d[x][c]}% ${CS[c].ten}`,x);
- for(const f of ['hoi','hoiM','hoiY','khien'])if(d[f])co(d[f]+'%',f);
+ for(const f of ['hoi','hoiM','hoiY','hoiA','khien'])if(d[f])co(d[f]+'%',f);
  for(const [f,p,n] of d.gay||[]){co(FX[f].ten,f);if(p<100)co(p+'%',f);co(n+' lượt',f)}for(const [f,n] of [...d.cho||[],...d.tu||[]]){co(FX[f].ten,f);if(f!=='ne')co(n+' lượt',f)}
  if(d.no)co(d.no+' nộ','no');if(d.noM)co(d.noM+' nộ','noM');if(d.cuop)co(d.cuop+' nộ','cuop');if(d.che)co(d.che+'%','che');if(d.khoa&&d.khoa<100)co(d.khoa+'%','khoa');if(d.xuyen)co(d.xuyen>99?'bỏ qua toàn bộ':d.xuyen+'%','xuyen');if(d.xkhien)co('khiên không đỡ được','xuyên khiên');if(d.chi)co(d.chi+'%','chi');if(d.hut)co(d.hut+'%','hut');if(d.gia&&d.gia.mau)co(d.gia.mau+'%','giá');if(d.hen){co(FX.hen.ten);if(d.hen[1].suc)for(const [c,p] of phanSuc(Object.assign({k:d.k,theo:d.theo},d.hen[1])))co(`${p}% ${CS[c].ten}`,'hẹn')}
  // 2) trận phải làm đúng
@@ -31,6 +31,7 @@ for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[0,1,2])knOf(id,evo)
    if(d.suc&&v===u){if(d.hoiM!=null)h+=pc(u,d.hoiM)+them(d.hoiT);if(d.khien||d.khienT)kh+=pc(u,d.khien)+them(d.khienT);if(d.hut)h+=real*d.hut/100}
    if(!d.suc&&v===u&&d.hoiM)h+=pc(u,d.hoiM);
    if(d.hoiY!=null&&v===a1)h+=pc(v,d.hoiY)+(d.hoiM!=null?0:them(d.hoiT));
+   if(d.hoiA!=null)h+=pc(v,d.hoiA)+them(d.hoiT);
    if(v===u){h-=giaM}
    if((d.tu||[]).some(f=>f[0]==='hoi')&&v===u||(d.cho||[]).some(f=>f[0]==='hoi')&&v===u&&nhom.includes(u))h+=pc(u,8);
    const canH=Math.max(1,Math.min(v.max,tr.get(v).hp+h)),canK=Math.min(Math.round(v.max*.5),kh);
