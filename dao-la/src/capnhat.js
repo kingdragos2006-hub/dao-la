@@ -10,6 +10,8 @@ const CAP_NHAT = [
       'Hòn đảo rộng gấp khoảng 12 lần. Nhìn đất là nhận ra tên ải: cầu ngói bắc qua nước ở Cầu Gió, dê đứng vách đá ở Vách Dê, lò than ở Rừng Than. Đất chưa mở nằm dưới biển mây.',
       'Cây Đa 3D: cứ 5 ải là một cành lớn, mỗi ải một nhánh nhỏ. Trời quanh cành đổi theo thời tiết của cành đó.',
       'Trong trận, cả 31 kiểu thời tiết có cảnh 3D: mưa rơi, lá cuốn, đá lăn, mây trôi, cỏ cháy.',
+      'Mỗi chiêu có tiếng riêng thu từ đồ thật: than, sành, tre, rơm, đồng, nước... kêu đúng lúc chạm.',
+      '13 món trong Hành trang được nặn lại theo đồ thật, có người quay bỏng, rót chè, khiêng kiệu.',
       'Tết về từng màn: đào, mai, quất, nêu, đèn lồng, đêm có pháo hoa.',
       'Muốn bỏ trang trí thì vào Cài đặt, tắt Không khí Tết. Luật và chỉ số không đổi.',
     ],
