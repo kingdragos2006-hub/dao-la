@@ -64,7 +64,7 @@ class Troi3D {
   constructor(s, o = {}) { Object.assign(this, { s, o, tam: o.tam || [0, 0, 0], to: o.to || 1, ten: '', g: null, lop: [], bo: [], set: null, trang: null, tg: 0, tgg: 0, loe: 0 }); }
   get co() { return !!this.g; }
   static duoc() { return typeof LUOI !== 'undefined' && !!LUOI.tr_giot; }
-  dat(ten) { if (ten === this.ten) return; this.don(); this.ten = ten || ''; const f = TR_CANH[ten]; if (!f || !Troi3D.duoc()) return;
+  dat(ten) { if (ten === this.ten) return; this.don(); this.ten = ten || ''; const f0 = (this.o.canh || TR_CANH)[ten], f = typeof f0 === 'function' ? f0 : f0 && (() => f0); if (!f || !Troi3D.duoc()) return;
     let sd = 7; for (const c of ten) sd = (sd * 31 + c.charCodeAt(0)) >>> 0; const R = this.R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }, D = this.D = f(), o = this.o, g = this.g = new THREE.Group(), k = this.to, [x0, y0, z0] = this.tam, nhe = o.nhe ? .5 : 1, z3 = () => new THREE.Vector4(), v3_ = () => new THREE.Vector3();
     const w = o.gio || [.8, .3], wl = Math.hypot(...w) || 1, dao = D.nguoc ? -1 : 1, W = this.W = [w[0] / wl * dao, w[1] / wl * dao]; this.U = { gio: { value: 0 }, demK: { value: o.dem ? .8 : 0 }, tetK: { value: 0 }, vanK: { value: 0 }, denMau: { value: new THREE.Color('#ffa24a') }, phaoP: { value: [z3(), z3()] }, phaoM: { value: [v3_(), v3_()] } };
     this.uG = { tg: { value: 0 }, gioH: { value: new THREE.Vector2(W[0] * .5 + .5, W[1] * .5 + .5) }, tamC: { value: new THREE.Vector3(x0 + 100, y0 + 100, z0 + 100) } };

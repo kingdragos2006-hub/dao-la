@@ -480,14 +480,16 @@ class DaScr {
   }
   draw(dt) {
     this.t += dt; const nx = S.tang + 1, open = S.clear >= DA_MO, g = this.g, lo = g * 5 + 1, gx = Math.floor((nx - 1) / 5), lt = canhOf(lo).luat, K = bdKhung(), { x0, L } = K, ty = 47, th = 35, gd = (g + 1) % 3, vw = K.x - 2; // mỗi cụm một buổi: chiều, đêm, sáng
-    if (Dao3D.ve(this, dt, 0, 40, vw, H - 40, { leo: g, sel: -1, cur: 0, dem: gd === 2 ? 1 : 0, gio: [8, 17.3, 22][gd], mo: DA_MOHET, daMo: 1 })) { G.fillStyle = gd === 2 ? '#101c40' : '#1b3d4a'; G.fillRect(0, 0, W, 40); G.fillRect(vw, 0, W - vw, H); } else drawScene(G, daSc(lo), 0, 0, W, H);
+    const d3 = Dao3D.ve(this, dt, 0, 40, vw, H - 40, { leo: g, luat: lt.ten, buoi: g % 3, sel: -1, cur: 0 }); if (d3) { G.fillStyle = gd === 2 ? '#101c40' : '#1b3d4a'; G.fillRect(0, 0, W, 40); G.fillRect(vw, 0, W - vw, H); } else drawScene(G, daSc(lo), 0, 0, W, H);
     khung('da', 'Cây Đa');
     // đổi cụm: về cụm đang leo thì chọn cành đang leo, không thì chọn cành đầu cụm
     const doi = k => { this.g = g + k; this.sel = this.g === gx ? nx : this.g * 5 + (k < 0 ? 5 : 1); luuDaSel(this.sel); }, mui = (id, x, k, co) => { rr(x, ty, 48, th, 11, co ? '#2b5560' : '#3d4a50', INK, 2.5); G.save(); if (!co) G.globalAlpha = .4; G.beginPath(); G.moveTo(x + 24 - 4 * k, ty + 9.5); G.lineTo(x + 24 + 5 * k, ty + 17.5); G.lineTo(x + 24 - 4 * k, ty + 25.5); G.lineWidth = 4.5; G.lineCap = 'round'; G.lineJoin = 'round'; G.strokeStyle = '#fff'; G.stroke(); G.restore(); zone(id, x - 2, ty - 5, 52, 46, () => co ? doi(k) : toast(k < 0 ? 'Đây là gốc cây rồi' : 'Cây leo mãi không hết, xem trước tới đây thôi'), { ten: 'Cụm cành ' + (k < 0 ? 'dưới' : 'trên') }); };
     mui('cx0', x0, -1, g > 0); mui('cx1', L - 48, 1, g < gx + DA_CUM); rr(x0 + 53, ty, L - x0 - 106, th, 11, '#7a4a1e', INK, 2.5); bh('{da}' + lo + '–' + (lo + 4) + '  {' + bdTroi(lt) + '}' + lt.ten, (x0 + L) / 2 - 8, ty + th / 2, 15, '#fff', { al: 'center', max: L - x0 - 138, cau: 'Cành ' + lo + ' đến ' + (lo + 4) + '. Áp dụng: ' + apInfo(lt).ten + '. ' + lt.ten + ': ' + lc(lt.mo) }); veDauAp(L - 68, ty + th / 2, apInfo(lt).phe, 4);
     if (!open) bdChu('', x0, 90, '{khoa}{dat_}' + S.clear + '/' + DA_MO, 200, null, { cau: 'Mở sau ải ' + STAGES[DA_MO - 1].ten + ', giờ qua ' + S.clear + '/' + DA_MO + ' ải' });
     B_IDS.filter(k => BAU[k].canh).forEach((k, i) => bdChu('cxk', x0, H - 43 - i * 38, '{' + k + '}' + BAU[k].ten + (bauMo(S, k) ? '  {tich}' : '  {khoa}{da}' + BAU[k].canh), L - x0, () => bdBau(k), { cau: bauMo(S, k) ? 'Đã có ' + BAU[k].ten : bauDk(k) + ' thì có ' + BAU[k].ten }));
-    const [z, pt] = bdRai(NODE_DA, x0, L, 52, 93); duong(pt); pt.forEach(([x, y], k) => { const n = lo + k, st = canhOf(n), f = st.foe[st.boss ? 1 : 0]; oAi('cn' + n, x, y, z, st.boss ? 'Chủ cành ' + n : 'Cành ' + n, [f[0], f[2]], { boss: st.boss, so: String(n), open: open && n <= nx, done: n <= S.tang, on: n === this.sel, cur: n === nx && open, vat: B_IDS.find(b => BAU[b].canh === n) }, () => { this.sel = n; luuDaSel(n); }); });
+    const [z0, p2] = bdRai(NODE_DA, x0, L, 52, 93), q3 = d3 && d3.leo, z = q3 ? Math.max(54, z0 * .74) : z0; if (!q3) duong(p2);
+    // có cây 3D: mỗi ô cắm đúng đầu nhánh nhỏ của nó, bấm vào đâu cũng là nhánh ấy
+    const pt = q3 ? q3.p.map(p => [clamp(p.x, x0 + z / 2, L - z / 2), clamp(p.y + 40, 93 + z / 2, H - 52 - z / 2)]) : p2; pt.forEach(([x, y], k) => { const n = lo + k, st = canhOf(n), f = st.foe[st.boss ? 1 : 0]; oAi('cn' + n, x, y, z, st.boss ? 'Chủ cành ' + n : 'Cành ' + n, [f[0], f[2]], { boss: st.boss, so: String(n), open: open && n <= nx, done: n <= S.tang, on: n === this.sel, cur: n === nx && open, vat: B_IDS.find(b => BAU[b].canh === n) }, () => { this.sel = n; luuDaSel(n); }); });
     this.info(K);
   }
   info(K) {

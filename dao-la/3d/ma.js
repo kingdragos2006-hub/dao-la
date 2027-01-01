@@ -1,4 +1,4 @@
-if (Tran3D.nhan('ma', 'f3de8acc')) (function () {
+if (Tran3D.nhan('ma', '9a00d9bb')) (function () {
 const GOC_TW = tw;
 (function () {
 var THREE=(()=>{var Lo=Object.defineProperty;var Su=Object.getOwnPropertyDescriptor;var Mu=Object.getOwnPropertyNames;var bu=Object.prototype.hasOwnProperty;var Tu=(i,t)=>{for(var e in t)Lo(i,e,{get:t[e],enumerable:!0})},Eu=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of Mu(t))!bu.call(i,s)&&s!==e&&Lo(i,s,{get:()=>t[s],enumerable:!(n=Su(t,s))||n.enumerable});return i};var Au=i=>Eu(Lo({},"__esModule",{value:!0}),i);var T_={};Tu(T_,{ACESFilmicToneMapping:()=>nr,AdditiveBlending:()=>tr,AgXToneMapping:()=>ir,AmbientLight:()=>Ks,BackSide:()=>we,BasicShadowMap:()=>xl,Bone:()=>qi,Box3:()=>Xe,BoxGeometry:()=>Hn,BufferAttribute:()=>Le,BufferGeometry:()=>ue,CanvasTexture:()=>Ls,CatmullRomCurve3:()=>Ji,CircleGeometry:()=>Ns,ClampToEdgeWrapping:()=>Qe,Color:()=>Dt,ConeGeometry:()=>Us,CylinderGeometry:()=>Zi,DataTexture:()=>kn,DirectionalLight:()=>$s,DoubleSide:()=>nn,DynamicDrawUsage:()=>Nl,Euler:()=>tn,Float32BufferAttribute:()=>Wt,Fog:()=>Ss,FrontSide:()=>yn,Group:()=>Pn,HemisphereLight:()=>qs,IcosahedronGeometry:()=>Bs,InstancedBufferAttribute:()=>li,InstancedBufferGeometry:()=>Qs,InstancedMesh:()=>Rs,LinearFilter:()=>ve,LinearMipmapLinearFilter:()=>Mn,LinearSRGBColorSpace:()=>ri,MathUtils:()=>Ol,Matrix4:()=>Ut,Mesh:()=>Ae,MeshBasicMaterial:()=>oi,MeshLambertMaterial:()=>Ws,MeshStandardMaterial:()=>Hs,MultiplyBlending:()=>er,NearestFilter:()=>_e,NeutralToneMapping:()=>sr,NoColorSpace:()=>fn,NoToneMapping:()=>Ze,NormalBlending:()=>Jn,Object3D:()=>fe,OrthographicCamera:()=>Yn,PCFShadowMap:()=>ui,PCFSoftShadowMap:()=>La,PerspectiveCamera:()=>Te,Plane:()=>We,PlaneGeometry:()=>ci,PointLight:()=>Js,Points:()=>Is,Quaternion:()=>je,REVISION:()=>Pa,RGBAFormat:()=>ze,Raycaster:()=>js,RepeatWrapping:()=>Bi,RingGeometry:()=>zs,SRGBColorSpace:()=>Oe,Scene:()=>Ms,ShaderMaterial:()=>Be,Skeleton:()=>Cs,SkinnedMesh:()=>ws,Sphere:()=>qe,SphereGeometry:()=>Vs,Sprite:()=>As,SpriteMaterial:()=>Xi,Texture:()=>Ee,TorusGeometry:()=>ks,TubeGeometry:()=>Gs,UnsignedByteType:()=>De,VSMShadowMap:()=>Zn,Vector2:()=>pt,Vector3:()=>I,Vector4:()=>Jt,WebGLRenderer:()=>wo});/**
@@ -11273,63 +11273,56 @@ const DAO_H = 2.55;
 const daoWX = x => x * DAO_W;
 const daoWZ = z => z * DAO_W;
 
-// Quy hoạch 12 cửa ải theo đúng đặc trưng địa hình từng vùng; cua: điểm đón đường ngay bậc thềm/đầu cầu công trình
+// Đảo lớn (bản 2/1/2027): đất rộng hơn đảo cũ chừng mười mấy lần. Phần đang chơi nằm giữa phía nam, phần còn lại là đất cho các bản đồ sau, phủ mây.
+// Tên ải nào thì thế đất phải ra đúng cái tên ấy; x, z: chỗ đứng của ải, cua: điểm đón đường (độ lệch), r: bán kính mây tan khi ải mở
 const DAO_AI = [
-  // Vùng 0: Bãi Sương (bán đảo đồng bằng tây nam — thoáng rộng, đồng cỏ & ruộng lúa chín vàng)
-  { i: 0, a: 0, x: -8.1, z: 4.5,  loai: 'co',    ten: 'BỜ CỎ',     cua: [0.36, -0.18], bien: 0 },
-  { i: 1, a: 0, x: -6.0, z: 1.9,  loai: 'ruong', ten: 'RUỘNG CẠN', cua: [0.0,  0.58],  bien: 0 },
-  { i: 2, a: 0, x: -3.7, z: 4.6,  loai: 'cong',  ten: 'CỔNG GẠCH', cua: [0.0,  0.72],  bien: 2, cd: ['TAM QUAN RẠNG RỠ', 'MỞ LỐI VÀO LÀNG'] },
-  { i: 3, a: 0, x: -2.0, z: 1.1,  loai: 'ao',    ten: 'AO LÀNG',   cua: [0.0,  1.34],  bien: 1, boss: 1 },
-  // Vùng 1: Vịnh Nồm (bờ vịnh đông nam — bến nước, đầm sen, sân đình gạch Bát Tràng & chợ quê, mũi cầu ngói)
-  { i: 4, a: 1, x: 1.4,  z: 4.6,  loai: 'lay',   ten: 'BÃI LẦY',   cua: [0.46, -0.46], bien: 0 },
-  { i: 5, a: 1, x: 3.4,  z: 1.6,  loai: 'sen',   ten: 'ĐẦM SEN',   cua: [0.0,  1.16],  bien: 1 },
-  { i: 6, a: 1, x: 5.9,  z: 4.1,  loai: 'dinh',  ten: 'SÂN ĐÌNH',  cua: [0.0,  0.72],  bien: 2, cd: ['ĐÌNH LÀNG HỘI MỞ', 'CHỢ QUÊ ĐÔNG VUI'] },
-  { i: 7, a: 1, x: 8.1,  z: 0.4,  loai: 'cau',   ten: 'CẦU GIÓ',   cua: [-0.72, 0.0],  bien: 1, boss: 1 },
-  // Vùng 2: Đỉnh Sấm Khan (cánh cung núi đá phía bắc ôm lưng đảo — sơn môn, miếu rèn, chùa mây, đền thượng)
-  { i: 8, a: 2, x: 5.0,  z: -2.4, loai: 'vach',  ten: 'VÁCH DÊ',   cua: [0.0,  0.82],  bien: 0 },
-  { i: 9, a: 2, x: 1.8,  z: -3.5, loai: 'than',  ten: 'RỪNG THAN', cua: [0.0,  0.56],  bien: 0 },
-  { i: 10,a: 2, x: -2.5, z: -4.6, loai: 'may',   ten: 'ĐƯỜNG MÂY', cua: [0.0,  0.68],  bien: 1 },
-  { i: 11,a: 2, x: 1.4,  z: -6.3, loai: 'sam',   ten: 'ĐỈNH SẤM',  cua: [0.0,  0.82],  bien: 2, cd: ['ĐỀN THƯỢNG UY NGHI', 'SẤM DẬY TRỜI NAM'], boss: 1 },
+  // Vùng 0: Bãi Sương, bờ tây: bờ đê cỏ sát biển, ruộng nẻ, cổng gạch đầu làng, ao giữa làng
+  { i: 0, a: 0, x: -9.5, z: 10.0,  loai: 'co',    ten: 'BỜ CỎ',     cua: [0.2, -0.4],  bien: 0, r: 4.6 },
+  { i: 1, a: 0, x: -6.0, z: 4.8,   loai: 'ruong', ten: 'RUỘNG CẠN', cua: [0.0, 1.25],  bien: 0, r: 4.2 },
+  { i: 2, a: 0, x: -1.8, z: 7.6,   loai: 'cong',  ten: 'CỔNG GẠCH', cua: [0.0, 0.9],   bien: 2, r: 4.0, cd: ['TAM QUAN RẠNG RỠ', 'MỞ LỐI VÀO LÀNG'] },
+  { i: 3, a: 0, x: 1.1,  z: 3.0,   loai: 'ao',    ten: 'AO LÀNG',   cua: [-0.1, 1.75], bien: 1, r: 4.0, boss: 1 },
+  // Vùng 1: Vịnh Nồm, phía đông nam: bãi lầy cửa sông, đầm sen, sân đình, cầu qua eo biển lộng gió
+  { i: 4, a: 1, x: 5.5,  z: 8.5,   loai: 'lay',   ten: 'BÃI LẦY',   cua: [0.0, -1.15], bien: 0, r: 4.2 },
+  { i: 5, a: 1, x: 8.5,  z: 3.4,   loai: 'sen',   ten: 'ĐẦM SEN',   cua: [0.1, 2.35],  bien: 1, r: 4.2 },
+  { i: 6, a: 1, x: 13.5, z: 5.2,   loai: 'dinh',  ten: 'SÂN ĐÌNH',  cua: [0.0, 1.75],  bien: 2, r: 4.4, cd: ['ĐÌNH LÀNG HỘI MỞ', 'CHỢ QUÊ ĐÔNG VUI'] },
+  { i: 7, a: 1, x: 18.65, z: 8.5,  loai: 'cau',   ten: 'CẦU GIÓ',   cua: [-1.5, 0.0],  bien: 1, r: 4.4, boss: 1 },
+  // Vùng 2: Đỉnh Sấm Khan, phía bắc: chân vách đá có dê, rừng cháy trên thềm núi, đường sống núi nổi trên mây, chóp cao nhất đảo
+  { i: 8, a: 2, x: 13.5, z: -1.7,  loai: 'vach',  ten: 'VÁCH DÊ',   cua: [0.0, 1.0],   bien: 0, r: 4.4 },
+  { i: 9, a: 2, x: 7.5,  z: -5.0,  loai: 'than',  ten: 'RỪNG THAN', cua: [0.2, 1.4],   bien: 0, r: 4.2 },
+  { i: 10,a: 2, x: 1.0,  z: -7.5,  loai: 'may',   ten: 'ĐƯỜNG MÂY', cua: [0.0, 0.0],   bien: 1, r: 4.6 },
+  { i: 11,a: 2, x: 5.5,  z: -12.5, loai: 'sam',   ten: 'ĐỈNH SẤM',  cua: [-0.4, 0.6],  bien: 2, r: 5.4, cd: ['ĐỀN THƯỢNG UY NGHI', 'SẤM DẬY TRỜI NAM'], boss: 1 },
 ];
 const DAO_DAC = {
-  da:  { id: 'da',  x: -6.5, z: -2.1, a: 0, ten: 'CÂY ĐA',   cua: [0.14, 0.82] },
-  bat: { id: 'bat', x: -0.9, z: 5.3,  a: 0, ten: 'TRỐN TÌM', cua: [-0.12, 0.02] },
+  da:  { id: 'da',  x: -6.5, z: -2.5, a: 0, ten: 'CÂY ĐA',   cua: [0.2, 1.5], r: 4.6 },
+  bat: { id: 'bat', x: -0.4, z: 9.9,  a: 0, ten: 'TRỐN TÌM', cua: [-0.1, -0.1], r: 3.4 },
 };
 const DAO_VUNG = [
-  { x: -5.1, z: 2.8,  dist: 16.5 },
-  { x: 4.5,  z: 2.9,  dist: 16.5 },
-  { x: 1.2,  z: -4.2, dist: 16.5 },
+  { x: -4.2, z: 6.2,  dist: 22 },
+  { x: 11.6, z: 5.6,  dist: 24 },
+  { x: 7.0,  z: -7.0, dist: 25 },
 ];
 const DAO_BAI = [
-  { x0: -8.6, x1: -2.5, z0: 0.4,  z1: 5.2 },
-  { x0: 1.5,  x1: 7.4,  z0: 0.5,  z1: 5.0 },
-  { x0: -3.6, x1: 5.5,  z0: -6.0, z1: -1.8 },
+  { x0: -10.5, x1: 2.6, z0: 1.0,   z1: 9.8 },
+  { x0: 4.0,   x1: 16.4, z0: 2.0,  z1: 9.0 },
+  { x0: 0.5,   x1: 15.5, z0: -8.5, z1: -0.4 },
 ];
+// giới hạn kéo và phóng của máy quay (đơn vị đảo)
+const DAO_KHUNG = { x0: -12, x1: 21.5, z0: -14.5, z1: 11, gan: 10.2, xa: 92 };
+// khung thế giới của cả đảo lớn và của phần đang chơi, ô chia lưới
+const DAO_TO = { x0: -102, z0: -98, w: 204, d: 144 }, DAO_CHOI = { x0: -36, z0: -44, w: 98, d: 80 };
+const DAO_O = 18, DAO_OX = 12, daoO = (X, Z) => Math.floor((X - DAO_TO.x0) / DAO_O) + Math.floor((Z - DAO_TO.z0) / DAO_O) * DAO_OX;
 
-// Dòng Sông Làng uốn lượn tự nhiên từ khe thác núi bắc đổ ra cửa vịnh phía nam
-function daoSuoiX(z) {
-  return -0.05 + Math.sin(z * 0.52 + 0.4) * 0.58 + Math.cos(z * 0.24) * 0.14;
-}
-function daoKenhX(z) {
-  return 8.05 + Math.sin(z * 0.85) * 0.22;
-}
+// Sông Làng: từ chân thác dưới sống núi chảy về nam, đổ ra biển bên rìa bãi lầy
+const DAO_SONG = { z0: -4.5, z1: 11.6 };
+function daoSuoiX(z) { return 3.6 + Math.sin(z * 0.42 + 0.4) * 0.9; }
+function daoSuoiR(z) { return 0.5 + Math.max(0, z + 4.5) * 0.024 + Math.max(0, z - 6.4) * 0.17; }
 
-// Hình dáng tự nhiên uốn lượn đa thùy của 2 hồ nước lớn (Ao Làng & Đầm Sen — đồng nhất từ địa hình, shader, mặt nước tới thú bơi!)
-function daoHoAoR(a) {
-  return 1.0 - 0.14 * Math.cos(2 * a - 0.6) + 0.13 * Math.sin(3 * a - 0.4) + 0.06 * Math.cos(4 * a + 0.8);
-}
-function daoHoAoD(x, z) {
-  const dx = (x + 2.30) / 1.68, dz = (z - 1.00) / 1.44;
-  return Math.hypot(dx, dz) / daoHoAoR(Math.atan2(dz, dx));
-}
-function daoHoSenR(a) {
-  return 1.0 + 0.14 * Math.cos(2 * a + 0.65) + 0.12 * Math.sin(3 * a + 0.5) - 0.06 * Math.cos(4 * a - 0.5);
-}
-function daoHoSenD(x, z) {
-  const dx = (x - 3.30) / 1.76, dz = (z - 1.48) / 1.48;
-  return Math.hypot(dx, dz) / daoHoSenR(Math.atan2(dz, dx));
-}
-
+// Hai hồ nước: bờ uốn nhiều múi, dùng chung cho đất, mặt nước và thú bơi
+function daoHoAoR(a) { return 1.0 - 0.14 * Math.cos(2 * a - 0.6) + 0.13 * Math.sin(3 * a - 0.4) + 0.06 * Math.cos(4 * a + 0.8); }
+function daoHoSenR(a) { return 1.0 + 0.12 * Math.cos(2 * a + 0.65) + 0.1 * Math.sin(3 * a + 0.5) - 0.06 * Math.cos(5 * a - 0.5); }
+const DAO_HO = { ao: { x: 1.1, z: 3.0, rx: 1.62, rz: 1.38, rf: daoHoAoR }, sen: { x: 8.3, z: 3.4, rx: 2.35, rz: 1.95, rf: daoHoSenR } };
+const daoHoD = (h, x, z) => { const dx = (x - h.x) / h.rx, dz = (z - h.z) / h.rz; return Math.hypot(dx, dz) / h.rf(Math.atan2(dz, dx)); };
+const daoHoAoD = (x, z) => daoHoD(DAO_HO.ao, x, z), daoHoSenD = (x, z) => daoHoD(DAO_HO.sen, x, z);
 
 // nhiễu êm hai chiều, -1..1
 const daoBam = (x, z) => { let h = Math.imul(x, 374761393) + Math.imul(z, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -11340,42 +11333,50 @@ function daoNhieu(x, z) {
 const daoKep = (v, a, b) => v < a ? a : v > b ? b : v;
 const daoEm = (a, b, v) => { v = daoKep((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 
-// Thế đất gốc (chưa san nền đường). Đồng bằng thấp ven biển, gò làng, rồi khối núi đá vôi dựng đứng ở phía bắc.
-function daoCaoGoc(x, z) {
-  const g = (cx, cz, rx, rz) => { const dx = (x - cx) / rx, dz = (z - cz) / rz; return Math.exp(-(dx * dx + dz * dz)); };
-  let m =
-    g(-6.3, 3.3,  4.4, 3.7) * 1.18 + g(-3.4, 3.1,  3.7, 3.6) * 1.05 + g(-6.5, -2.1, 3.1, 2.7) * 1.15 + g(-1.0, 5.2,  2.15, 1.92) * 0.8 +
-    g(4.6,  3.1,  4.55, 3.55) * 1.19 + g(1.6,  4.2,  2.4, 2.2) * 0.88 + g(8.2,  0.4,  2.75, 2.15) * 0.98 + g(0.6,  0.7,  4.4, 3.2) * 0.86 +
-    g(1.1,  -4.8, 6.4, 3.6) * 1.38 + g(-2.8, -4.6, 3.3, 2.8) * 1.06 + g(5.0,  -2.6, 3.2, 2.7) * 1.04;
-  m -= g(2.9,  7.2,  2.3, 1.7) * 0.72 + g(8.9,  3.5,  1.8, 1.9) * 0.65 + g(-9.8, 0.2,  2.2, 2.0) * 0.68 + g(-4.7, 7.3,  2.2, 1.5) * 0.56 + g(8.2,  -2.4, 1.9, 1.6) * 0.52;
-  m += daoNhieu(x * 0.7 + 3, z * 0.7) * 0.06 + daoNhieu(x * 1.9, z * 1.9 + 7) * 0.025;
-  if (m < 0.34) return -0.95 + (Math.max(0, m) / 0.34) * 0.9;
-  let h = (m - 0.34) * 0.36;
-  h -= g(-8.1, 4.5, 1.75, 1.65) * 0.10 + g(1.4,  4.6, 1.65, 1.55) * 0.32 + g(-0.9, 5.3, 1.55, 1.45) * 0.28;
-
-  // gò làng: chân thoải, mặt phẳng để dựng nhà
-  const go = (cx, cz, rx, rz, pw) => { const dx = (x - cx) / rx, dz = (z - cz) / rz; return 1 / (1 + Math.pow(dx * dx + dz * dz, pw)); };
-  h += go(-6.0, 1.9, 1.95, 1.65, 2.2) * 0.84 + go(-3.7, 4.6, 1.5, 1.4, 2.4) * 0.42 + go(5.9, 4.1, 2.2, 1.8, 2.6) * 0.72 + go(8.1, 0.4, 1.65, 1.35, 2.6) * 0.66 + go(-6.5, -2.1, 2.15, 1.85, 2.6) * 1.55;
-
-  // khối núi đá vôi: méo miệng vách bằng nhiễu để vách có khe, có mũi, không tròn đều
-  if (z < 0.6) {
-    const wx = x + daoNhieu(x * 1.5 + 11, z * 1.5) * 0.24 + daoNhieu(x * 4.1, z * 4.1 + 5) * 0.09, wz = z + daoNhieu(x * 1.5, z * 1.5 + 23) * 0.24 + daoNhieu(x * 4.1 + 9, z * 4.1) * 0.09;
-    const vach = (cx, cz, rx, rz, pw) => { const dx = (wx - cx) / rx, dz = (wz - cz) / rz; return 1 / (1 + Math.pow(dx * dx + dz * dz, pw)); };
-    const wallN = 1 / (1 + Math.exp((wz + 1.82 + Math.sin(x * 0.38) * 0.30) * 4.4));
-    h += wallN * vach(1.2, -4.6, 6.1, 3.7, 3.4) * 1.7;
-    h += vach(5.0,  -2.4, 1.62, 1.42, 4) * 1.42 + vach(1.8,  -3.5, 1.78, 1.45, 4) * 1.5 + vach(-2.5, -4.6, 1.85, 1.55, 4) * 2.3 + vach(1.4,  -6.3, 1.9, 1.5, 4.4) * 3.9;
-  }
-  // ruộng bậc thang ở Ruộng Cạn
-  const rw = g(-6.2, 1.9, 2.3, 1.9);
-  if (rw > 0.16) { const u = h * 5.2, fl = Math.floor(u), fr = u - fl, bac = (fl + (fr < 0.72 ? fr * 0.06 : 0.0432 + (fr - 0.72) / 0.28 * 0.9568)) / 5.2, w = Math.min(1, (rw - 0.16) / 0.2); h = h * (1 - w) + bac * w; }
-  h += daoNhieu(x * 1.1, z * 1.1 + 40) * 0.022;
-
-  const dA = daoHoAoD(x, z); if (dA < 1.15) h = Math.max(0.16, h - Math.pow(Math.max(0, 1 - dA * dA / 1.3225), 1.1) * 0.42);
-  const dS = daoHoSenD(x, z); if (dS < 1.15) h = Math.max(0.16, h - Math.pow(Math.max(0, 1 - dS * dS / 1.3225), 1.1) * 0.44);
-  if (z > -2.15 && z < 7.0) { const ds = Math.abs(x - daoSuoiX(z)), rong = 0.58 + (z > 4.2 ? (z - 4.2) * 0.22 : 0); if (ds < rong) { const t = 1 - ds / rong; h -= t * t * (3 - 2 * t) * 0.30 * Math.min(1, (z + 2.15) / 0.45); } }
-  if (z > -2.3 && z < 3.5) { const dk = Math.abs(x - daoKenhX(z)); if (dk < 0.72) { const t = Math.min(1, (1 - dk / 0.72) * 1.5); h -= t * t * (3 - 2 * t) * 0.95; } }
-  return Math.max(-0.95, h);
+// ---- thế đất ----
+// bờ biển: gộp mềm nhiều thùy. Âm là trong đất, đơn vị đảo.
+const DAO_THUY = [[-7, 4, 8, 8.2], [2, 2, 11, 8.5], [13, 0, 9, 8.2], [4, -10, 14, 9], [-10, 8.2, 3.6, 3], [5.2, 8, 3.4, 2.7], [13.5, 4.5, 5, 4], [16.0, 7.9, 1.75, 1.7], [21.4, 8.6, 1.95, 1.75], [-0.4, 9.4, 2.2, 1.9],
+  [-21, -3, 15, 14], [-29, -11, 10, 12.5], [-18, 9, 8.5, 4.2], [-9, -24, 20, 13], [15, -26, 18, 11], [28, -12, 10, 14], [30, 2, 6, 7], [-32, 10, 3.6, 2.8], [34.5, 12, 2.6, 2.2]];
+const DAO_VINH = [[11.2, 10.9, 4.0, 3.2], [-4.2, 12.4, 2.6, 2.2], [22.5, 2.2, 2.6, 3.2]];
+const daoBau = (x, z, [cx, cz, rx, rz]) => { const a = (x - cx) / rx, b = (z - cz) / rz, k = Math.hypot(a, b); return (k - 1) * Math.min(rx, rz); };
+function daoBo(x, z) {
+  let d = 99; for (const e of DAO_THUY) { const q = daoBau(x, z, e); if (q > d + 2) continue; const k = 1.3, t = Math.max(k - Math.abs(d - q), 0) / k; d = Math.min(d, q) - t * t * k * 0.25; }
+  for (const e of DAO_VINH) { const q = -daoBau(x, z, e), k = 0.8, t = Math.max(k - Math.abs(d - q), 0) / k; d = Math.max(d, q) + t * t * k * 0.25; }
+  // eo biển dưới Cầu Gió: lạch nước chảy giữa mũi đất và hòn ngoài, rộng chừng hai đơn vị
+  { const q = 1.0 + 0.12 * Math.sin(z * 1.7) - Math.abs(x - 18.65 - Math.sin(z * 0.5) * 0.15); if (z > 4) d = Math.max(d, q - 1.6 * (1 - daoEm(4, 6.6, z))); }
+  return d + daoNhieu(x * 0.42 + 3, z * 0.42 + 9) * 0.5 * daoEm(0, 3, Math.hypot(x - 18.6, z - 8.5)) + daoNhieu(x * 1.3, z * 1.3) * 0.14;
 }
+const daoMax = (a, b, k) => { const t = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + t * t * k * 0.25; };
+// sống núi: đường mòn chạy trên đỉnh, hai sườn dốc xuống biển mây, dẫn tới chóp cao nhất (cao tính theo thế giới)
+const DAO_SONGNUI = [[6.3, -5.9, 7.0], [4.2, -6.6, 9.6], [2.4, -7.2, 12.2], [1.0, -7.5, 13], [-0.5, -8.9, 15], [1.1, -10.9, 17.5], [3.3, -12.1, 21], [5.5, -12.5, 25.6]];
+function daoSongNui(x, z) { let m = -99; for (let i = 0; i < DAO_SONGNUI.length - 1; i++) { const A = DAO_SONGNUI[i], B = DAO_SONGNUI[i + 1], ux = B[0] - A[0], uz = B[1] - A[1], t = daoKep(((x - A[0]) * ux + (z - A[1]) * uz) / (ux * ux + uz * uz), 0, 1), d = Math.hypot(x - A[0] - ux * t, z - A[1] - uz * t), h = A[2] + (B[2] - A[2]) * t - (Math.sqrt(d * d + 0.09) - 0.3) * (3.1 + 1.1 * daoEm(16, 24, A[2] + (B[2] - A[2]) * t)); if (h > m) m = h; } return m; }
+function daoCaoW(x, z) {
+  const d = daoBo(x, z); if (d > 0) return -0.1 - 2.35 * (1 - Math.exp(-d * 0.62)) + 0.12 * daoNhieu(x * 1.7, z * 1.7) * Math.min(1, d);
+  const go = (cx, cz, rx, rz, p) => { const a = (x - cx) / rx, b = (z - cz) / rz; return 1 / (1 + Math.pow(a * a + b * b, p)); }, n1 = daoNhieu(x * 0.5 + 3, z * 0.5), n2 = daoNhieu(x * 1.4, z * 1.4 + 7);
+  let h = 1.35 * (1 - Math.exp(d * 1.5)) + 0.5 * daoEm(0.8, 4, -d) + (n1 * 0.28 + n2 * 0.1) * daoEm(0.2, 1.6, -d);
+  // gò đất: bờ đê cỏ ở mép tây nam, gò Cây Đa, nền làng, nền đình, hai mũi đất giữ đầu cầu
+  h += go(-9.3, 9.7, 2.7, 1.1, 2.2) * 1.1 + go(-6.5, -2.5, 2.9, 2.5, 2.2) * 2.9 + go(-1.8, 7.3, 2.4, 1.6, 2) * 0.35 + go(13.5, 4.9, 3.1, 2.4, 2.6) * 0.75 + go(16.2, 8.0, 1.3, 1.1, 2.4) * 0.5 + go(21.4, 8.6, 1.3, 1.1, 2.4) * 0.6;
+  // đất ngoài: đồi thấp để lượn, núi dựng bằng mô hình riêng
+  const ngoai = daoEm(0.5, 5, Math.max(-14 - x, x - 24, -17 - z)); h += ngoai * (1.8 + 2.6 * daoNhieu(x * 0.22, z * 0.22 + 5)) * daoEm(0.5, 4, -d);
+  // ruộng nẻ: mặt phẳng, bậc nhẹ
+  { const w = go(-6.25, 4.35, 2.7, 1.95, 4); h += (1.95 + 0.12 * Math.round((x + 6.2) * 0.45) - h) * w; }
+  // núi: méo miệng vách bằng nhiễu để có khe, có mũi
+  if (z < 1.6) {
+    const wx = x + daoNhieu(x * 0.9 + 11, z * 0.9) * 0.34 + daoNhieu(x * 2.6, z * 2.6 + 5) * 0.1, wz = z + daoNhieu(x * 0.9, z * 0.9 + 23) * 0.34 + daoNhieu(x * 2.6 + 9, z * 2.6) * 0.1;
+    h = daoMax(h, daoSongNui(wx, wz), 1.6);
+    // thềm Rừng Than, bậc thềm dẫn lên từ chân Vách Dê
+    { const a = (wx - 7.6) / 2.9, b = (wz + 5.4) / 2.2, k = 1 / (1 + Math.pow(a * a + b * b, 3)); h = daoMax(h, 5.5 * k + h * (1 - k) * 0.6, 0.6); }
+    // Vách Dê: mặt nam dựng đứng, có gờ hẹp cho dê đứng, lưng thoải về bắc
+    { const a = (wx - 13.5) / 2.75, mat = -2.95 + Math.sin(x * 1.3) * 0.16, kx = 1 / (1 + Math.pow(a * a, 5)), v = mat - wz; let c = v > 0 ? 9.6 * daoEm(0, 0.34, v) * (1 - daoEm(3.0, 6.0, v)) : 0; if (v > 0 && v < 0.9) { c = 9.6 * (daoEm(0, 0.1, v) * 0.34 + daoEm(0.26, 0.36, v) * 0.33 + daoEm(0.54, 0.66, v) * 0.33); } h = daoMax(h, c * kx, 0.5); }
+  }
+  // bãi lầy cửa sông: bùn phẳng sát mặt biển, chỗ trũng đọng nước
+  { const w = go(5.6, 8.75, 2.35, 1.75, 3); h += (0.16 + n2 * 0.1 + daoNhieu(x * 2.3 + 40, z * 2.3) * 0.13 - h) * w; }
+  const dA = daoHoAoD(x, z); if (dA < 1.5) { h += (1.75 - h) * daoEm(1.5, 1.15, dA); if (dA < 1.12) h -= Math.pow(Math.max(0, 1 - dA * dA / 1.2544), 1.1) * 1.15; }
+  const dS = daoHoSenD(x, z); if (dS < 1.45) { h += (1.5 - h) * daoEm(1.45, 1.12, dS); if (dS < 1.1) h -= Math.pow(Math.max(0, 1 - dS * dS / 1.21), 1.1) * 1.05; }
+  if (z > DAO_SONG.z0 - 0.3 && z < 12) { const r = daoSuoiR(z), ds = Math.abs(x - daoSuoiX(z)), t0 = daoEm(DAO_SONG.z0 - 0.2, DAO_SONG.z0 + 0.5, z); if (ds < r * 1.25) { const t = 1 - ds / (r * 1.25); h -= t * t * (3 - 2 * t) * (0.85 + 0.35 * daoEm(4, 9, z)) * t0; } }
+  return h;
+}
+function daoCaoGoc(x, z) { return daoCaoW(x, z) / DAO_H; }
 
 // Lưới cao độ đã san nền (nướng sẵn trong 3d/dao.js). Chưa nạp thì dùng thế đất gốc.
 const DAO_LUOI = { nx: 0, nz: 0, x0: 0, z0: 0, o: 1, h: null };
@@ -11398,20 +11399,14 @@ function daoDoDoc(x, z) {
 // Nguồn chân lý duy nhất phân định ranh giới ĐẤT - NƯỚC
 function daoNuocInfo(x, z) {
   const h = daoCao(x, z);
-  if (h <= 0.14) return { nuoc: true, loai: 'bien', h };
   if (daoHoAoD(x, z) < 1.0) return { nuoc: true, loai: 'ao', h };
   if (daoHoSenD(x, z) < 1.0) return { nuoc: true, loai: 'sen', h };
-  if (z > -2.02 && z < 6.7) {
-    const rong = 0.52 + (z > 4.3 ? (z - 4.3) * 0.2 : 0);
-    if (Math.abs(x - daoSuoiX(z)) < rong) return { nuoc: true, loai: 'song', h };
-  }
-  if (z > -1.9 && z < 3.15) {
-    if (Math.abs(x - daoKenhX(z)) < 0.46) return { nuoc: true, loai: 'kenh', h };
-  }
+  if (z > DAO_SONG.z0 + 0.2 && z < 10.4 && Math.abs(x - daoSuoiX(z)) < daoSuoiR(z) * 0.92) return { nuoc: true, loai: 'song', h };
+  if (h <= 0.03) return { nuoc: true, loai: 'bien', h };
   return { nuoc: false, loai: 'dat', h };
 }
 
-function datLienAnToan(wx, wz, rW = 0.4, minH = 0.24) {
+function datLienAnToan(wx, wz, rW = 0.4, minH = 0.1) {
   const pts = [[0, 0]];
   if (rW > 0.05) {
     for (let k = 0; k < 8; k++) {
@@ -11431,20 +11426,21 @@ function datLienAnToan(wx, wz, rW = 0.4, minH = 0.24) {
 // ---- đường đi ----
 // Mỗi tuyến: [kiểu, các điểm]. kiểu 'dat' đường đất làng, 'da' đường đá núi.
 const DAO_TUYEN = (() => {
-  const c = i => { const m = DAO_AI[i]; return [m.x + m.cua[0], m.z + m.cua[1]]; }, da = [DAO_DAC.da.x + DAO_DAC.da.cua[0], DAO_DAC.da.z + DAO_DAC.da.cua[1]], bat = [DAO_DAC.bat.x + DAO_DAC.bat.cua[0], DAO_DAC.bat.z + DAO_DAC.bat.cua[1]], cx = daoSuoiX(3.1);
+  const c = i => { const m = DAO_AI[i]; return [m.x + m.cua[0], m.z + m.cua[1]]; }, k = d => [DAO_DAC[d].x + DAO_DAC[d].cua[0], DAO_DAC[d].z + DAO_DAC[d].cua[1]];
   return [
-    ['dat', [[-8.06, 4.48], c(0), [-6.88, 3.68], [-6.2, 3.05], c(1)]],
-    ['dat', [[-6.2, 3.05], [-5.28, 3.3], [-4.86, 4.52], [-4.32, 5.28], c(2), [-3.7, 4.6], [-3.7, 3.84], [-2.92, 3.04], c(3)]],
-    ['dat', [c(3), [-1.22, 2.78], [cx - 0.56, 3.1], [cx + 0.56, 3.1], [1.62, 3.08], [2.32, 2.95], c(5), [4.38, 2.62], [5.48, 2.02], [6.38, 1.08], c(7)]],
-    ['dat', [[-5.28, 3.3], [-4.38, 2.35], [-4.55, 0.9], [-5.3, -0.1], da]],
-    ['dat', [c(2), [-2.52, 5.32], bat]],
-    ['dat', [[1.62, 3.08], [1.94, 3.58], c(4)]],
-    ['dat', [[4.38, 2.62], [5.08, 3.18], [5.56, 3.78]]],
-    ['dat', [[8.84, 0.40], [9.48, 0.68]]],
-    ['da', [[6.38, 1.08], [6.35, 0.1], [5.9, -0.75], c(8)]],
-    ['da', [c(8), [3.95, -1.96], [2.85, -2.36], [1.82, -2.50], [0.55, -2.62], [-0.82, -2.98], [-1.85, -3.48], c(10)]],
-    ['da', [[1.82, -2.50], c(9)]],
-    ['da', [[-1.92, -3.68], [-1.34, -4.58], [-0.36, -5.12], [0.66, -5.36], c(11)]],
+    ['dat', [[-9.55, 10.0], c(0), [-8.7, 8.0], [-7.3, 6.7], c(1)]],
+    ['dat', [c(1), [-4.6, 6.9], [-3.2, 8.55], c(2), [-1.8, 7.6], [-1.75, 6.4], [-0.6, 5.35], c(3)]],
+    ['dat', [c(3), [2.5, 5.15], [3.4, 5.35], [4.7, 5.6], [5.6, 5.95], [5.5, 6.7], c(4)]],
+    ['dat', [[5.6, 5.95], [7.1, 6.15], c(5)]],
+    ['dat', [c(5), [10.7, 6.1], [12.1, 6.75], c(6)]],
+    ['dat', [c(6), [14.9, 7.25], [16.0, 8.15], [17.15, 8.5]]],
+    ['dat', [[20.15, 8.5], [21.3, 8.7]]],
+    ['da', [[14.9, 7.25], [16.7, 5.4], [16.9, 2.6], [15.3, 0.1], c(8)]],
+    ['da', [c(8), [11.6, -1.2], [9.7, -2.2], c(9)]],
+    ['da', [c(9), [7.4, -4.9], [6.3, -5.9], [4.2, -6.6], [2.4, -7.2], c(10)]],
+    ['da', [c(10), [-0.5, -8.9], [1.1, -10.9], [3.3, -12.1], c(11)]],
+    ['dat', [[-4.6, 6.9], [-3.5, 4.9], [-3.6, 2.4], [-5.2, 0.2], k('da')]],
+    ['dat', [c(2), [-1.1, 9.2], k('bat')]],
   ];
 })();
 // cong mềm qua các điểm, chia đều theo quãng (đơn vị thế giới)
@@ -11507,6 +11503,255 @@ uniform vec4 noi[SO], tt[SO]; uniform vec3 mA[SO]; attribute vec3 o; varying vec
   huy() { this.geo.dispose(); this.kgeo.dispose(); this.mat.dispose(); this.kmat.dispose(); }
 }
 
+// ===== Biển mây trên đảo lớn: che kín đất chưa mở, tan ra quanh ải vừa mở =====
+// Một tấm đất nặn phồng thành múi, mỗi đỉnh mang hai độ che (trước và sau khi mở). Mở ải thì một số uP trong mã vẽ đẩy mây chìm xuống và dạt ra, không dựng lại lưới mỗi khung.
+// Ảnh xem trước: biển mây Tà Xùa (mặt phẳng, múi tròn, chóp núi nhô lên như đảo), mây mũ trên đỉnh núi (WMO).
+const DAO_LOI = [ // lối đi giữa hai chỗ: [chỗ a, chỗ b, số thứ tự tuyến trong DAO_TUYEN]. Hai đầu cùng mở thì mây trên lối tan
+  [0, 1, 0], [1, 2, 1], [2, 3, 1], [3, 4, 2], [3, 5, 2], [5, 5, 3], [5, 6, 4], [6, 7, 5], [7, 7, 6], [6, 8, 7], [8, 9, 8], [9, 10, 9], [10, 11, 10], [1, 'da', 11], [2, 'bat', 12]];
+// biển mây lúc nào cũng có hai bên Đường Mây: [x, z, rx, rz, mặt mây (thế giới)]
+const DAO_HOMAY = [[3.3, -9.4, 2.3, 1.5, 10.6], [-2.6, -6.3, 2.6, 1.5, 7.2], [-2.6, -9.9, 2.0, 2.0, 9.2]];
+// chỗ trống giữa các ải, tan mây khi mọi ải kèm theo đã mở: [x, z, bán kính, [cần mở]]
+const DAO_KEM = [[-5, 11, 3.6, [2]], [-6.5, 9.4, 3.4, [1]], [-10.5, 6.6, 3.4, [1]], [1.9, 11, 3.2, [4]], [3.2, 8.2, 3, [4]], [8.6, 9.6, 3.4, [5]], [11.5, 9.2, 3.6, [6]], [17, 4.4, 3.4, [7]], [22.5, 10, 3.2, [7]], [-2.6, 1.2, 3.6, [3, 'da']], [3.9, .2, 3.4, [5]], [2.2, -2.6, 3.0, [5]], [4.6, -2.8, 3.0, [9]], [10.6, .6, 3.4, [8]], [17, -.2, 3.0, [8]], [-2.9, -3.2, 3.2, [10]], [3.6, -4.6, 2.6, [10]], [8.6, -9, 3.2, [11]]];
+class DaoMay {
+  constructor(B) {
+    this.B = B; const T = DAO_TO, o = this.o = B.nhe ? 2 : 1.5, nx = this.nx = Math.round(T.w / o) + 1, nz = this.nz = Math.round(T.d / o) + 1, n = nx * nz; this.P = new Float32Array(n * 3); this.M = new Float32Array(n); this.C = new Float32Array(n * 3); this.N = new Int8Array(n * 4); this.mo = null; this.p = 1; this.dai = 1.9;
+    // múi mây: nửa quả cầu to nhỏ rải lệch nhau
+    const mui = new Map(), O = 7; let sd = 909; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }; for (let j = -1; j <= T.d / O + 1; j++) for (let i = -1; i <= T.w / O + 1; i++) { const l = []; for (let k = 0; k < 3; k++) l.push([T.x0 + (i + R()) * O, T.z0 + (j + R()) * O, 2.8 + R() * 3.2]); mui.set(i + ',' + j, l); }
+    const phong = (x, z) => { let h = 0; const a = Math.floor((x - T.x0) / O), b = Math.floor((z - T.z0) / O); for (let i = a - 1; i <= a + 1; i++) for (let j = b - 1; j <= b + 1; j++) for (const [X, Z, r] of mui.get(i + ',' + j) || []) { const d = (x - X) * (x - X) + (z - Z) * (z - Z); if (d < r * r) h = Math.max(h, Math.sqrt(r * r - d) * .85 + (r - 3) * .3); } return h; };
+    for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k++) { const x = T.x0 + i * o, z = T.z0 + j * o, lx = x / DAO_W, lz = z / DAO_W, g = daoWY(lx, lz), bo = daoBo(lx, lz); let cao = g; for (const [a, b] of [[4, 0], [-4, 0], [0, 4], [0, -4]]) cao = Math.max(cao, daoWY((x + a) / DAO_W, (z + b) / DAO_W)); const choi = daoEm(3.5, 0, Math.max(-12 - lx, lx - 23, -15.5 - lz)), ph = phong(x, z);
+      const nen = Math.max(0, cao) * (choi + (1 - choi) * .45) + .6 + choi * 2.4; this.P[k * 3] = x; const ph2 = ph * (1 + 1.1 * choi * daoEm(4, 10, cao)); this.P[k * 3 + 1] = nen + ph2 - choi * daoEm(4, 10, cao) * 1.5; this.N[k * 4 + 3] = Math.min(127, ph * 24); this.P[k * 3 + 2] = z; this.M[k] = daoEm(2.4, .2, bo + daoNhieu(lx * .7, lz * .7 + 3) * .5); this.C[k * 3 + 2] = g;
+      for (const [hx, hz, rx, rz, y] of DAO_HOMAY) { const q = Math.hypot((lx - hx) / rx, (lz - hz) / rz); if (q < 1.25) { const w = daoEm(1.25, .8, q); if (!this.H) this.H = new Float32Array(n); this.H[k] = Math.max(this.H[k], w); this.Hy = this.Hy || new Float32Array(n); this.Hy[k] = y + ph * .55; } } }
+    for (let j = 0, k = 0; j < nz; j++) for (let i = 0; i < nx; i++, k++) { const h = (a, b) => this.P[(Math.min(nx - 1, Math.max(0, i + a)) + Math.min(nz - 1, Math.max(0, j + b)) * nx) * 3 + 1], X = h(-1, 0) - h(1, 0), Z = h(0, -1) - h(0, 1), l = 127 / Math.hypot(X, 2 * o, Z); this.N[k * 4] = X * l; this.N[k * 4 + 1] = 2 * o * l; this.N[k * 4 + 2] = Z * l; }
+    const g = this.g = B._g(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(this.P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(this.N, 4, true)); this.aC = new THREE.BufferAttribute(this.C, 3); g.setAttribute('che', this.aC); { const H = new Uint8Array(n); for (let k = 0; k < n; k++) H[k] = Math.max(0, this.N[k * 4 + 3]) * 2; g.setAttribute('hom', new THREE.BufferAttribute(H, 1, true)); } g.setAttribute('ho', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); { const H = g.attributes.ho.array; if (this.H) for (let k = 0; k < n; k++) { H[k * 2] = this.H[k]; H[k * 2 + 1] = this.Hy[k]; } } g.boundingSphere = new THREE.Sphere(new THREE.Vector3(T.x0 + T.w / 2, 5, T.z0 + T.d / 2), 150); g.setIndex(new THREE.BufferAttribute(new Uint16Array(6), 1));
+    const uP = this.uP = { value: 1 }, mat = this.mat = B._m(new THREE.MeshLambertMaterial({ color: 0xffffff })); mat.onBeforeCompile = s => { Object.assign(s.uniforms, { uP, gio: CL.gio, demK: B.U.demK, phaoP: B.U.phaoP, phaoM: B.U.phaoM }); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 che; attribute vec2 ho; attribute float hom; uniform float uP, gio; varying float vT, vHom; varying vec3 vQ;').replace('#include <begin_vertex>', `#include <begin_vertex>
+float e = smoothstep(0., 1., uP), c = mix(che.x, che.y, e), t = pow(clamp(c, 0., 1.), .7), dinh = position.y, day = che.z - 2.6; float y1 = mix(day, dinh, t);
+if (ho.x > 0.) y1 = max(y1, mix(min(day, ho.y - 5.), ho.y, pow(ho.x, .5)));
+transformed.y = y1 + (sin(gio * .5 + position.x * .22 + position.z * .17) * .22 + sin(gio * .31 + position.z * .4) * .14) * t;
+float day2 = step(.001, che.x - che.y) * sin(e * 3.1416); transformed.xz += vec2(sin(position.z * .5 + position.x), cos(position.x * .6)) * day2 * 2.2; transformed.y += day2 * 1.6;
+vT = t; vHom = hom; vQ = transformed;`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vT, vHom; varying vec3 vQ; uniform float demK; uniform vec4 phaoP[2]; uniform vec3 phaoM[2];').replace('#include <color_fragment>', `vec3 nn = normalize(vNormal); float doc = clamp((viewMatrix * vec4(0., 1., 0., 0.)).y * nn.y + (viewMatrix * vec4(0., 1., 0., 0.)).z * nn.z, 0., 1.); float sk = smoothstep(.5, .99, doc) * .45 + smoothstep(.1, .85, vHom) * .55; diffuseColor.rgb = mix(mix(vec3(.20, .30, .47), vec3(.10, .14, .32), demK), mix(vec3(.66, .665, .67), vec3(.36, .43, .70), demK), sk);`).replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += diffuseColor.rgb * mix(.1, .04, demK); for (int i = 0; i < 2; i++) if (phaoP[i].w > .01) { vec3 L = phaoP[i].xyz - vQ; totalEmissiveRadiance += diffuseColor.rgb * phaoM[i] * phaoP[i].w * 40. / (60. + dot(L, L)) * demK; }`); }; mat.customProgramCacheKey = () => 'bienmay';
+    this.m = new THREE.Mesh(g, mat); this.m.frustumCulled = false; B.gD.add(this.m);
+  }
+  // độ che tại một điểm (đơn vị đảo) khi tập đã mở là ds
+  lo(x, z, ds) { let r = 0; const nh = daoNhieu(x * .8 + 5, z * .8) * .7 + daoNhieu(x * 2.1, z * 2.1) * .25; for (const [cx, cz, R] of ds) { const dx = x - cx, dz = z - cz, l = R + 1.3; if (Math.abs(dx) > l + 1 || Math.abs(dz) > l + 1) continue; r = Math.max(r, daoEm(R + 1.3, R - 1.2, Math.hypot(dx, dz) + nh)); if (r >= 1) break; } return r; }
+  danhSach(mo) { const ds = []; for (const m of DAO_AI) if (mo[m.i]) ds.push([m.x, m.z, m.r]); for (const k of ['da', 'bat']) if (mo[k]) ds.push([DAO_DAC[k].x, DAO_DAC[k].z, DAO_DAC[k].r]); for (const [a, b, t] of DAO_LOI) if (mo[a] && mo[b]) for (const [x, z] of daoCong(DAO_TUYEN[t][1], 2.6)) ds.push([x / DAO_W, z / DAO_W, 2.7]); for (const [x, z, R, can] of DAO_KEM) if (can.every(k => mo[k])) ds.push([x, z, R]); return ds; }
+  // đặt tập đã mở. chay: có hoạt ảnh tan mây
+  dat(mo, chay) {
+    const ds = this.danhSach(mo), { nx, nz, C, P, M } = this, n = nx * nz; for (let k = 0; k < n; k++) { const cu = this.mo ? C[k * 3 + 1] : 1, moi = M[k] <= 0 ? 0 : M[k] * (1 - this.lo(P[k * 3] / DAO_W, P[k * 3 + 2] / DAO_W, ds)); C[k * 3] = chay && this.mo ? cu : moi; C[k * 3 + 1] = moi; } this.mo = mo; this.ds = ds;
+    const I = [], ho = this.H; for (let j = 0; j < nz - 1; j++) for (let i = 0; i < nx - 1; i++) { const a = i + j * nx, q = [a, a + 1, a + nx, a + nx + 1]; if (q.every(k => C[k * 3] < .004 && C[k * 3 + 1] < .004 && !(ho && ho[k] > .02))) continue; I.push(a, a + nx, a + 1, a + 1, a + nx, a + nx + 1); }
+    this.g.setIndex(new THREE.BufferAttribute(n > 65535 ? new Uint32Array(I) : new Uint16Array(I), 1)); this.aC.needsUpdate = true; this.p = chay ? 0 : 1; this.uP.value = this.p; if (!chay) this._mep(); else this._boMui();
+  }
+  // múi mây tròn: viền mép cho bờ mây bồng lên, và chồng trên mặt mây phần đang chơi cho ra khối
+  _mep() {
+    this._boMui(); if (typeof LUOI === 'undefined' || !LUOI.dao_cum0) return; const mep = [], tren = [], { nx, nz, C, P, N, H, Hy } = this, K = DAO_KHUNG, co = new Map(); let sd = 77; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }, moi = (x, z, o, k) => { const q = k + Math.floor(x / o) + ',' + Math.floor(z / o); if (co.has(q)) return false; co.set(q, 1); return true; };
+    for (let j = 1; j < nz - 1; j++) for (let i = 1; i < nx - 1; i++) { const k = i + j * nx, x = P[k * 3], z = P[k * 3 + 2], lx = x / DAO_W, lz = z / DAO_W; if (lx < K.x0 - 5 || lx > K.x1 + 7 || lz < K.z0 - 4 || lz > K.z1 + 3) continue; const c = C[k * 3 + 1], h = H ? H[k] : 0, g = C[k * 3 + 2], ten = 'dao_cum' + (k & 1); if (R() < .2) continue;
+      if (h > .25 && c < .5) { if (moi(x, z, 3, 'h')) { const s = 1.1 + R() * .9; mep.push([ten, x, Math.max(g, Hy[k] - 1.2) + R() * .5, z, R() * 6.28, s, s * .8]); } }
+      else if (c > .18 && c < .6) { if (moi(x, z, 2.7, 'm')) { const s = 1.2 + R() * 1.1; mep.push([ten, x, Math.max(0, g) + .2 + R() * .6 + c * 1.4, z, R() * 6.28, s, s * .8]); } }
+      else if (c >= .6) { const doc = 1 - N[k * 4 + 1] / 127, o = doc > .25 ? 4.2 : 7.5; if (moi(x, z, o, doc > .25 ? 'd' : 't')) { const s = doc > .25 ? 2.3 + R() * 1.5 : 2.2 + R() * 1.8; tren.push([ten, x, P[k * 3 + 1] - s * (doc > .25 ? .35 : .45), z, R() * 6.28, s, s * (doc > .25 ? .85 : .62)]); } } }
+    this.mui = [mep.slice(0, this.B.nhe ? 90 : 220), tren.slice(0, this.B.nhe ? 130 : 420)].map(L => { const g = L.length && daoGop(L); if (!g) return null; const n = g.attributes.position.count, che = new Float32Array(n * 3), hom = new Uint8Array(n), ph = g.attributes.normal.array, y = g.attributes.position.array; for (let i = 0; i < n; i++) { che[i * 3] = che[i * 3 + 1] = 1; che[i * 3 + 2] = y[i * 3 + 1]; hom[i] = 118 + Math.max(-100, ph[i * 4 + 1]); } g.setAttribute('che', new THREE.BufferAttribute(che, 3)); g.setAttribute('hom', new THREE.BufferAttribute(hom, 1, true)); g.setAttribute('ho', new THREE.BufferAttribute(new Float32Array(n * 2), 2)); for (const a of ['mauDat', 'chat', 'denTet']) g.deleteAttribute(a); const m = new THREE.Mesh(this.B._g(g), this.mat); this.B.gD.add(m); return m; });
+  }
+  _boMui() { for (const m of this.mui || []) if (m) { m.geometry.dispose(); this.B.gD.remove(m); const i = this.B.geos.indexOf(m.geometry); if (i >= 0) this.B.geos.splice(i, 1); } this.mui = null; }
+  buoc(s) { if (this.p < 1) { this.p = Math.min(1, this.p + s / this.dai); this.uP.value = this.p; if (this.p >= 1) { this._mep(); return 1; } } return 0; }
+  che(x, z) { if (!this.ds) return 1; return daoEm(2.4, .2, daoBo(x, z)) * (1 - this.lo(x, z, this.ds)); }
+}
+
+// ===== Thời tiết bằng đất nặn (dùng chung cho sân trận và Cây Đa) =====
+/* Troi3D dựng quanh một chỗ: các lớp vật nhỏ chuyển động (mỗi lớp một lượt vẽ, đường bay tính hết trong mã vẽ), đồ đứng yên gộp thành một lưới, tia sét và trăng.
+   Lưới nằm trong 3d/troi.js (models/troi.mjs). Không hạt sáng vẽ phẳng: lá, mưa, lửa, mây đều là khối đất có sáng tối.
+   Chỗ đặt tính theo sân rộng 4,6 x 3,4; chỗ rộng hơn thì o.to phóng theo. o.sau: hướng nhìn ra xa (vật cao và to chỉ nằm phía ấy, khỏi che thú). */
+const TR_MA = `attribute vec4 iP, iS; attribute vec3 iM; uniform float tg, kieu, cao, van, doc, lac, dang; uniform vec3 dai; uniform vec2 gioH; uniform vec3 tamC;
+mat3 trQ(vec3 a, float g) { float c = cos(g), s = sin(g), t = 1. - c; return mat3(t*a.x*a.x+c, t*a.x*a.y+s*a.z, t*a.x*a.z-s*a.y, t*a.x*a.y-s*a.z, t*a.y*a.y+c, t*a.y*a.z+s*a.x, t*a.x*a.z+s*a.y, t*a.y*a.z-s*a.x, t*a.z*a.z+c); }
+float trH(float n) { return fract(sin(n * 91.17) * 43758.5); }`;
+const TR_TINH = `
+float sd = iP.w, S = iS.x, K = iS.w, ph = iS.z; vec3 C = iP.xyz - 100.; vec2 W = gioH * 2. - 1.; vec3 S3 = vec3(1.); mat3 Mq = mat3(1.); vec3 truc = normalize(vec3(trH(sd) - .5, .35, trH(sd + .3) - .5)); vec3 TC = tamC - 100.; vec3 lech = vec3(0.);
+if (kieu < .5) { float s = fract(ph + tg * van * K / cao); C.y += cao * (1. - s); C.xz += W * (s - .6) * cao * doc; C.x += sin(tg * 1.9 + ph * 40.) * lac; C.z += cos(tg * 1.5 + ph * 31.) * lac; S *= smoothstep(0., .07, s) * (1. - smoothstep(.965, 1., s)); if (lac > 0.) Mq = trQ(truc, tg * iS.y + ph * 20.); else Mq = trQ(normalize(vec3(W.y, 0., -W.x) + 1e-4), -atan(doc)); }
+else if (kieu < 1.5) { float s = fract(ph + tg * van * K / cao); C.y += cao * s; C.xz += W * s * s * cao * doc; C.x += sin(tg * 2.3 + ph * 40.) * lac * (.3 + s); C.z += cos(tg * 1.7 + ph * 31.) * lac * (.3 + s); S *= smoothstep(0., .1, s) * mix(1., dang, s) * (1. - smoothstep(.8, 1., s)); Mq = trQ(truc, tg * iS.y + ph * 20.); }
+else if (kieu < 2.5) { float L = dai.x, d = mod(ph * L + tg * van * K, L) / L; C.xz = TC.xz + W * (d - .5) * L + vec2(-W.y, W.x) * iP.x + vec2(W.y, -W.x) * 100.; float ny = abs(sin(tg * 2.1 * K + ph * 30.)); C.y += ny * lac * (1. + .8 * sin(ph * 90.)); S *= smoothstep(0., .1, d) * (1. - smoothstep(.9, 1., d)); Mq = trQ(truc, tg * iS.y + ph * 20.); }
+else if (kieu < 3.5) { float q = ph + tg * K / van, s = fract(q); if (dang < .5) { S *= smoothstep(0., .62, s) * step(s, .7); S3.y = .75 + .45 * smoothstep(.3, .7, s); } else if (dang < 1.5) { S *= step(.02, s) * mix(.12, 1., sqrt(s)); S3.y = (1. - s) * (1. - s) * 1.4 + .001; } else if (dang < 2.5) { float g = smoothstep(0., .22, s); S *= (g + .16 * sin(g * 3.14)) * (1. - smoothstep(.9, 1., s)); S3.y = .6 + .4 * g; } else if (dang < 3.5) { float n = tg * 7. * K + ph * 50.; S3.y = .86 + .2 * sin(n) + .1 * sin(n * 2.3 + 1.); S3.x = 1. + .06 * sin(n * 1.4); float h = max(0., position.y); lech.xz = W * h * h * lac + vec2(.05 * sin(n * 1.1 + h * 5.), .03 * cos(n * .9)) * h; } else if (dang < 4.5) { S *= smoothstep(.7, .74, s) * (1. - smoothstep(.94, 1., s)); S3.y = 1.15 - .6 * smoothstep(.74, 1., s); } if (dang < 1.5 || dang > 3.9 && dang < 4.5) { float n = floor(q); C.x += (trH(n + sd) - .5) * dai.x; C.z += (trH(n * 1.7 + sd + .4) - .5) * dai.z; } Mq = trQ(vec3(0., 1., 0.), iS.y); }
+else if (kieu < 4.5) { float L = dai.x, d = mod(ph * L + tg * van * K, L) / L; C.xz = TC.xz + W * (d - .5) * L + vec2(-W.y, W.x) * iP.x + vec2(W.y, -W.x) * 100.; C.y += sin(tg * .7 + ph * 30.) * lac; S *= smoothstep(0., .16, d) * (1. - smoothstep(.84, 1., d)); Mq = trQ(vec3(0., 1., 0.), iS.y); }
+else if (kieu < 5.5) { float a = ph * 6.2832 + tg * van * K, r = iP.x - 100.; C = TC + vec3(cos(a) * r * dai.x, iP.y - 100. + sin(tg * 1.3 + ph * 30.) * lac, sin(a) * r * dai.z); if (dang > .5) Mq = trQ(truc, tg * iS.y + ph * 20.); else Mq = trQ(vec3(0., 1., 0.), iS.y - a); }
+else if (kieu < 6.5) { float q = ph + tg * K / van, s = fract(q), n = floor(q), a = trH(n + sd) * 6.2832, g = min(s, .36); C.x += cos(a) * dai.x; C.z += sin(a) * dai.z; if (s < .2) C.y += cao * (1. - s * s / .04); else if (s < .36) { float e = (s - .2) / .16; C.y += .55 * sin(e * 3.1416); lech.x = cos(a) * e * .6; lech.z = sin(a) * e * .6; } else { lech.x = cos(a) * .6; lech.z = sin(a) * .6; C.y -= smoothstep(.86, 1., s) * .7; } S *= step(.004, s); Mq = trQ(truc, g * 24. * K + ph * 20.); }
+`;
+function matTroi(U, L) {
+  const m = matDao(Object.assign({}, U, L)), g0 = m.onBeforeCompile; m.onBeforeCompile = s => { g0(s); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\n' + TR_MA).replace('#include <beginnormal_vertex>', TR_TINH + 'vec3 objectNormal = normalize(Mq * (vec3(normal) / max(S3, vec3(.05))));').replace('#include <begin_vertex>', 'vec3 transformed = C + Mq * (position * S3 * S) + lech;').replace('vMau = mauDat.rgb;', 'vMau = mauDat.rgb * iM;').replace('vec2(mauDat.a, denTet)', 'vec2(0.)'); s.fragmentShader = s.fragmentShader.replace('mix(.32, 1.9, demK)', 'sangK').replace('uniform float demK', 'uniform float sangK, mepK, demK').replace('#include <color_fragment>', '#include <color_fragment>\n').replace('diffuseColor.rgb *= sm;', 'diffuseColor.rgb *= sm; diffuseColor.a *= mix(1., smoothstep(.0, .9, normalize(vN0).y), mepK);'); }; m.customProgramCacheKey = () => 'troi'; return m;
+}
+const TRk = { la: ['#ffffff', '#e8c9a0', '#ffdca0'], xanh: ['#ffffff', '#d8f0b8', '#f4f0a8'], giay: ['#e8452f', '#f6c02e', '#4fae5c', '#3f83d6', '#f286b0'], bui: ['#d9b98a', '#c9a676', '#e6cda2'], khoi: ['#5b5157', '#6d6268', '#4a4248'], bun: ['#7d5738', '#6c4a2e', '#8d6644'], may: ['#ffffff', '#f0f4fa', '#e4ebf4'], mayToi: ['#6a7390', '#58607c', '#7f89a6'], mayDay: ['#b9c3d3', '#a5b0c3', '#ccd4e0'], suong: ['#f2f6f8', '#e3ebf0'] };
+/* mỗi kiểu trời: l: các lớp [lưới, kiểu bay, số cái, {o: chỗ rải (san, vien, sau, tron), c: cỡ, y: độ cao, van: tốc độ, cao, doc, lac, dang, mau, op, sang}]; v: đồ đứng yên [lưới, số cái, chỗ rải, cỡ] hoặc [lưới, {x, z, xoay, cỡ}]
+   den: [nhân sáng trời, nhân nắng, màu nắng]; set: [giây giữa hai tia, độ sáng]; trang: lưới treo trên trời; giat: gió từng cơn; nguoc: gió đảo chiều */
+const TR_CANH = {
+  // ---- ban ngày trên đảo ----
+  'Cỏ đẫm sương': () => ({ v: [['tr_cosuong', 26, 'vien', [.8, 1.25]], ['tr_dong', 9, 'vien', [.7, 1.1]]], l: [['tr_suong', 4, 14, { o: 'rong', c: [1.4, 2.4], y: [.1, .3], van: .22, lac: .03, mau: 'suong', op: .5 }]], den: [1.05, .88, '#fff4dc'] }),
+  'Nắng hanh': () => ({ v: [['tr_nat', 5, 'vien', [.55, .8]]], l: [['tr_lakho', 2, 26, { c: [.9, 1.4], y: [.06, .5], van: 1.7, lac: .5, xoay: 5, mau: 'la' }], ['tr_bui', 5, 44, { loc: 1, c: [.9, 1.7], mau: 'bui' }]], den: [1, 1.14, '#ffe2a0'] }),
+  'Gió lùa cổng': () => ({ l: [['tr_lakho', 2, 24, { c: [.9, 1.4], y: [.1, 1.5], van: 5, lac: .6, xoay: 9, mau: 'la' }], ['tr_laxanh', 2, 26, { c: [.9, 1.3], y: [.3, 2.2], van: 5.6, lac: .5, xoay: 9, mau: 'xanh' }], ['tr_bui', 2, 12, { c: [.5, .9], y: [.05, .2], van: 4.4, lac: .1, xoay: 3, mau: 'bui' }]], v: [['tr_co', 3, 'sau', [.85, 1]]] }),
+  'Nước dâng': () => ({ l: [['tr_gon', 3, 12, { o: 'san', c: [.35, .7], y: [.13, .15], van: 2.6, dang: 1, no: 1, op: .8 }], ['tr_laxanh', 4, 9, { o: 'rong', c: [1, 1.4], y: [.14, .17], van: .3, lac: .02, mau: 'xanh' }], ['tr_giot', 0, 40, { c: [.7, 1], van: 8, cao: 6, doc: .12 }]], den: [.94, .8, '#e6f0f6'] }),
+  'Bùn níu chân': () => trBun(['#8a6242', '#7a5337', '#99714e'], 9, 1), 'Lún chân': () => trBun(['#6b4c36', '#5b3f2c', '#7c5a41'], 14, 1.2),
+  'Hương sen': () => ({ v: [['tr_chumsen', 5, 'sau', [.95, 1.15]], ['tr_chumsen', 2, 'vien', [.8, .9]]], l: [['tr_canhsen', 0, 30, { c: [.9, 1.35], van: .62, cao: 4, doc: .35, lac: .3, xoay: 1.8 }]], den: [1.04, 1, '#ffe9e2'] }),
+  'Trống hội': () => trHoi(34, 7), 'Gió giật': () => ({ giat: 1, l: [['tr_lakho', 2, 34, { c: [.9, 1.5], y: [.1, 2.4], van: 8, lac: .7, xoay: 12, mau: 'la' }], ['tr_laxanh', 2, 30, { c: [.9, 1.3], y: [.2, 2.8], van: 9, lac: .6, xoay: 12, mau: 'xanh' }], ['tr_bui', 2, 18, { c: [.6, 1.1], y: [.05, .3], van: 7, lac: .15, xoay: 4, mau: 'bui' }]], v: [['tr_co', 5, 'sau', [.85, 1.05]]], den: [.95, .9, '#eef2f0'] }),
+  'Đá lở': () => ({ v: [['tr_da', 9, 'vien', [.55, 1.1]], ['tr_da', 6, 'sau', [1.1, 1.9]], ['tr_davun', 14, 'vien', [.8, 1.3]]], l: [['tr_da0', 6, 7, { o: 'vien', c: [.28, .55], van: 5, cao: 7, no: .4 }], ['tr_bui', 3, 16, { o: 'vien', c: [1, 2], van: 2.6, dang: 0, no: .6, mau: 'bui', op: .8 }]], den: [.96, .92, '#f4e2c6'] }),
+  'Tàn lửa': () => ({ v: [['tr_davun', 6, 'vien', [.8, 1.2], '#857672']], l: [['tr_tan', 1, 54, { c: [.55, 1.15], van: .75, cao: 3.6, doc: .35, lac: .25, dang: .3, xoay: 3, sang: 1.1 }], ['tr_lua0', 3, 9, { o: 'vien', c: [.34, .6], dang: 3, van: 1, lac: .18, sang: .62 }]], den: [.9, .95, '#ffc890'] }),
+  'Mây quẩn': () => ({ l: [['tr_may0', 5, 9, { o: 'quay', c: [.5, .85], y: [.1, .75], van: .16, lac: .12, mau: 'may' }], ['tr_may1', 5, 8, { o: 'quay', c: [.4, .7], y: [.9, 1.9], van: -.11, lac: .16, mau: 'may', sau: 1 }], ['tr_suong', 4, 9, { o: 'rong', c: [1.4, 2.3], y: [.08, .2], van: .6, lac: .03, mau: 'suong', op: .55 }]], den: [1.05, .84, '#f4f6ff'] }),
+  'Sấm khan': () => trGiong(3.4, 9, 0), 
+  // ---- ban đêm trên đảo ----
+  'Hụt hơi': () => ({ l: [['tr_suong', 0, 23, { o: 'rong', c: [1.1, 1.9], van: .13, cao: 1.5, doc: 0, lac: 0, xoay: 0, mau: ['#c2cbe0', '#aab6d2'], op: .5 }], ['tr_suong', 4, 14, { o: 'rong', c: [1.6, 2.6], y: [.06, .16], van: .14, lac: .02, mau: ['#b4bfd8', '#cdd6e8'], op: .6 }]], den: [.94, .84, '#c8d4f4'] }),
+  'Đất khát': () => trNut('#ffffff', 11), 'Cổng khoá': () => ({ l: [['tr_lakho', 2, 10, { c: [.8, 1.2], y: [.05, .2], van: .9, lac: .25, xoay: 4, mau: 'la' }]] }),
+  'Trăng tròn': () => ({ trang: 'tr_trangtron', l: [['tr_suong', 4, 12, { o: 'rong', c: [1.6, 2.6], y: [.06, .16], van: .16, lac: .02, mau: ['#cfd6f2', '#b9c2e6'], op: .45 }]], v: [['tr_cosuong', 14, 'vien', [.8, 1.1]]], den: [1.08, 1.12, '#dfe2ff'] }),
+  'Trăng khuyết': () => ({ trang: 'tr_trangkhuyet', l: [['tr_lakho', 0, 14, { c: [.8, 1.2], van: .6, cao: 4, doc: .3, lac: .3, xoay: 2, mau: 'la' }], ['tr_suong', 4, 11, { o: 'rong', c: [1.4, 2.4], y: [.06, .16], van: .18, lac: .02, mau: ['#8d86a8', '#a59cba'], op: .5 }]], den: [.84, .86, '#ffcfb4'] }),
+  'Đêm hội': () => trHoi(40, 6), 'Gió ngược': () => ({ nguoc: 1, l: [['tr_laxanh', 2, 34, { c: [.9, 1.3], y: [.2, 2.2], van: 6, lac: .5, xoay: 9, mau: 'xanh' }], ['tr_lakho', 2, 24, { c: [.9, 1.4], y: [.1, 1.4], van: 5.4, lac: .6, xoay: 9, mau: 'la' }], ['tr_bui', 2, 12, { c: [.5, .9], y: [.05, .2], van: 4.6, lac: .1, xoay: 3, mau: 'bui' }]], v: [['tr_co', 4, 'sau', [.85, 1], null, 1]] }),
+  'Cháy rừng': () => ({ v: [['tr_chay', 8, 'sau', [.9, 1.3]], ['tr_davun', 9, 'vien', [.9, 1.3], '#7d6f6a']], l: [['tr_lua0', 3, 20, { o: 'vien', c: [.55, 1], dang: 3, van: 1, lac: .2, sang: .62 }], ['tr_lua1', 3, 15, { o: 'sau', c: [1.1, 1.9], dang: 3, van: 1, lac: .24, sang: .62 }], ['tr_tan', 1, 46, { c: [.6, 1.3], van: 1, cao: 4.2, doc: .5, lac: .35, dang: .3, xoay: 3, sang: 1.1 }], ['tr_may0', 1, 9, { o: 'sau', c: [.55, .9], y: [1.4, 2], van: .55, cao: 4, doc: .6, lac: .15, dang: 1.9, xoay: .1, mau: 'khoi' }]], den: [.86, .9, '#ff9c5c'] }),
+  'Mây dày': () => ({ l: [['tr_suong', 4, 8, { o: 'rong', c: [2, 3.2], y: [.02, .05], van: .5, lac: 0, mau: ['#1b2140'], op: .42 }], ['tr_may0', 4, 9, { o: 'sau', c: [1.2, 1.8], y: [2.4, 3.6], van: .3, lac: .08, mau: 'mayDay' }], ['tr_may1', 5, 12, { o: 'quay', c: [.65, 1], y: [.1, .5], van: .05, lac: .06, mau: 'mayDay' }], ['tr_suong', 4, 12, { o: 'rong', c: [1.7, 2.8], y: [.08, .22], van: .35, lac: .03, mau: ['#c4cde0', '#aeb9d0'], op: .55 }]], den: [.84, .6, '#cfd8ee'] }),
+  'Sét tìm người': () => trGiong(1.8, 12, 0, 1),
+  // ---- Cây Đa ----
+  'Trời hanh': () => ({ v: [['tr_nat', 4, 'vien', [.5, .7]]], l: [['tr_lakho', 0, 24, { c: [.9, 1.4], van: .8, cao: 4.4, doc: .5, lac: .35, xoay: 2.6, mau: 'la' }], ['tr_lakho', 2, 14, { c: [.9, 1.3], y: [.05, .25], van: 1.4, lac: .3, xoay: 5, mau: 'la' }], ['tr_bui', 5, 36, { loc: 1, c: [.8, 1.5], mau: 'bui' }]], den: [1, 1.1, '#ffd89a'] }),
+  'Mưa ngâu': () => trMua(150, 18, [.88, .7, '#dbe8f2']), 
+  'Nắng to': () => ({ trang: 'tr_mattroi', v: [['tr_met', 9, 'vien', [.85, 1.15]]], l: [['tr_lakho', 2, 8, { c: [.8, 1.2], y: [.05, .15], van: .6, lac: .15, xoay: 4, mau: 'la' }], ['tr_bui', 1, 14, { o: 'vien', c: [.3, .6], van: .35, cao: 1.4, doc: .2, lac: .1, dang: .4, xoay: 1, mau: 'bui', op: .7 }]], den: [1.06, 1.3, '#fff0bc'] }),
+  'Gió lùa': () => ({ l: [['tr_laxanh', 2, 36, { c: [.9, 1.3], y: [.2, 2.4], van: 5.4, lac: .55, xoay: 9, mau: 'xanh' }], ['tr_lakho', 2, 16, { c: [.9, 1.3], y: [.1, 1.2], van: 4.8, lac: .6, xoay: 9, mau: 'la' }]], v: [['tr_co', 3, 'sau', [.85, 1]]] }),
+  'Đất nứt': () => trNut('#ecdcc6', 12), 
+  'Trời nồm': () => ({ v: [['tr_dong', 22, 'san', [.6, 1.1]], ['tr_dong', 12, 'vien', [.8, 1.3]]], l: [['tr_giot', 0, 16, { c: [.5, .8], van: 2.2, cao: 3, doc: 0 }], ['tr_suong', 4, 18, { o: 'rong', c: [1.6, 2.8], y: [.1, .5], van: .2, lac: .04, mau: ['#dfeaec', '#c9dade'], op: .5 }], ['tr_suong', 4, 9, { o: 'sau', c: [2.2, 3.5], y: [.8, 1.6], van: .14, lac: .05, mau: ['#dfeaec', '#d3e1e4'], op: .5 }]], den: [1.02, .66, '#e6f0ee'] }),
+  'Sấm rền': () => trGiong(2.8, 8, 44), 
+  'Cây ra lá': () => ({ l: [['tr_mam', 3, 30, { o: 'vien', c: [.8, 1.5], van: 9, dang: 2, mau: 'xanh' }], ['tr_mam', 3, 9, { o: 'san', c: [.45, .7], van: 8, dang: 2, mau: 'xanh' }], ['tr_laxanh', 0, 18, { c: [.8, 1.2], van: .6, cao: 4, doc: .3, lac: .32, xoay: 2, mau: 'xanh' }]], den: [1.06, 1.05, '#f2ffdc'] }),
+};
+function trBun(mau, n, k) { return { v: [['tr_vung', n, 'vien', [.6 * k, .95 * k], mau[1]], ['tr_vung', 5, 'san', [.4, .6], mau[0]]], l: [['tr_bong', 3, 20, { o: 'vien', c: [.6, 1.25], van: 2.8, dang: 0, no: .8, mau }], ['tr_mieng', 3, 20, { o: 'vien', c: [.6, 1.2], van: 2.8, dang: 4, no: .8, mau }], ['tr_bong', 3, 8, { o: 'san', c: [.35, .6], van: 3, dang: 0, no: .8, mau }]], den: [.97, .88, '#efe0c8'] }; }
+function trHoi(n, k) { return { v: [['tr_co', k, 'sau', [.95, 1.15]], ['tr_co', 2, 'vien', [.8, .9]]], l: [['tr_giay', 0, n, { c: [1, 1.7], van: .8, cao: 4.4, doc: .15, lac: .25, xoay: 5, mau: 'giay' }]], den: [1.04, 1.02, '#fff0d0'] }; }
+function trMua(n, g, den) { return { l: [['tr_giot', 0, n, { c: [.5, .95], van: 9, cao: 7, doc: .14 }], ['tr_gon', 3, g, { o: 'san', c: [.12, .26], y: [.05, .06], van: .9, dang: 1, no: 1.2, op: .75 }], ['tr_gon', 3, g >> 1, { o: 'vien', c: [.16, .3], y: [.05, .06], van: 1, dang: 1, no: 1.2, op: .75 }]], v: [], den }; }
+function trGiong(moi, n, mua, lon) { const q = mua ? trMua(mua, 8) : { l: [], v: [] }; q.l.unshift(['tr_may0', 4, n, { o: 'sau', c: [1.3, 2.1], y: [3.3, 4.4], van: .28, lac: .06, mau: 'mayToi' }], ['tr_may1', 4, n - 2, { o: 'sau', c: [.9, 1.4], y: [2.9, 3.5], van: .4, lac: .06, mau: 'mayToi' }]); q.l.push(['tr_suong', 4, 8, { o: 'rong', c: [2, 3.2], y: [.02, .05], van: .5, lac: 0, mau: ['#1b2140'], op: .42 }]); if (!mua) q.l.push(['tr_lakho', 2, 12, { c: [.9, 1.3], y: [.1, .6], van: 2.6, lac: .4, xoay: 7, mau: 'la' }]); q.set = [moi, lon ? 1.4 : 1]; q.den = [.82, .66, '#c6cfee']; return q; }
+function trNut(mau, n) { return { v: [['tr_nat', n, 'vien', [.6, .95], mau], ['tr_nat', 4, 'san', [.3, .5], mau]], l: [['tr_bui', 2, 14, { c: [.4, .8], y: [.05, .2], van: 1.1, lac: .12, xoay: 2, mau: 'bui' }], ['tr_lakho', 2, 8, { c: [.8, 1.2], y: [.05, .15], van: 1, lac: .2, xoay: 4, mau: 'la' }]], den: [1, 1.06, '#ffdcae'] }; }
+
+class Troi3D {
+  // o: tam [x, y, z], to (phóng), nhe, dem, sau: góc nhìn ra xa (radian, tính từ trục x), gio [x, z], chop(x, y, z, k): báo chớp cho nơi dùng tự hắt sáng
+  constructor(s, o = {}) { Object.assign(this, { s, o, tam: o.tam || [0, 0, 0], to: o.to || 1, ten: '', g: null, lop: [], bo: [], set: null, trang: null, tg: 0, tgg: 0, loe: 0 }); }
+  get co() { return !!this.g; }
+  static duoc() { return typeof LUOI !== 'undefined' && !!LUOI.tr_giot; }
+  dat(ten) { if (ten === this.ten) return; this.don(); this.ten = ten || ''; const f0 = (this.o.canh || TR_CANH)[ten], f = typeof f0 === 'function' ? f0 : f0 && (() => f0); if (!f || !Troi3D.duoc()) return;
+    let sd = 7; for (const c of ten) sd = (sd * 31 + c.charCodeAt(0)) >>> 0; const R = this.R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }, D = this.D = f(), o = this.o, g = this.g = new THREE.Group(), k = this.to, [x0, y0, z0] = this.tam, nhe = o.nhe ? .5 : 1, z3 = () => new THREE.Vector4(), v3_ = () => new THREE.Vector3();
+    const w = o.gio || [.8, .3], wl = Math.hypot(...w) || 1, dao = D.nguoc ? -1 : 1, W = this.W = [w[0] / wl * dao, w[1] / wl * dao]; this.U = { gio: { value: 0 }, demK: { value: o.dem ? .8 : 0 }, tetK: { value: 0 }, vanK: { value: 0 }, denMau: { value: new THREE.Color('#ffa24a') }, phaoP: { value: [z3(), z3()] }, phaoM: { value: [v3_(), v3_()] } };
+    this.uG = { tg: { value: 0 }, gioH: { value: new THREE.Vector2(W[0] * .5 + .5, W[1] * .5 + .5) }, tamC: { value: new THREE.Vector3(x0 + 100, y0 + 100, z0 + 100) } };
+    // đồ đứng yên: gộp một lưới
+    { const ds = []; for (const [id, n, cho, c, mau, lat] of D.v || []) { if (o.boVat && o.boVat.test(id)) continue; const so = cho === 'san' && o.khongSan ? 0 : Math.max(1, Math.round(n * (nhe < 1 && n > 8 ? .6 : 1))); for (let i = 0; i < so; i++) { const [x, z, a] = this.cho(cho, i, so, R), s = (c[0] + R() * (c[1] - c[0])) * (o.toV || 1) * (/nat|vung|dong/.test(id) ? 1 : this.gan(x, z)), co = /tr_co\d?$/.test(id), t = LUOI[id] ? id : id + (i & 1); ds.push([t, x0 + x, y0 + (/nat|vung|met|dong/.test(id) ? .045 + .006 * (i % 4) : 0), z0 + z, co ? Math.atan2(-W[1], W[0]) + R() * .4 - .2 : R() * 6.28, s, s, mau]); void a; void lat; } }
+      const q = ds.length && daoGop(ds); if (q) { const C = q.attributes.mauDat.array; let v = 0; for (const d of ds) { const n = hinhLuoi(d[0]).attributes.position.count; if (d[7]) { const m = new THREE.Color(d[7]).convertLinearToSRGB(); for (let i = v; i < v + n; i++) { C[i * 4] *= m.r; C[i * 4 + 1] *= m.g; C[i * 4 + 2] *= m.b; } } v += n; } const mt = matDao(Object.assign({}, this.U, { vanK: { value: o.nhe ? 0 : 1 } })), m = this.vat = new THREE.Mesh(q, mt); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; g.add(m); this.bo.push(q, mt); } }
+    for (const [id, kieu, n, p = {}] of D.l) { if (p.o === 'san' && o.khongSan) continue; this.them(id, kieu, Math.max(3, Math.round(n * nhe * (o.day || 1))), p, R); }
+    if (D.set) { const q = daoGop([['tr_set', 0, 0, 0, 0, 1]]), mt = new THREE.MeshBasicMaterial({ color: '#fff3bd' }), m = this.set = new THREE.Mesh(q, mt); m.visible = false; m.frustumCulled = false; g.add(m); this.bo.push(q, mt); this.cSet = 1.2; }
+    if (D.trang && o.troiRieng) { const q = daoGop([[D.trang, 0, 0, 0, 0, 1]]), mt = matDao(Object.assign({}, this.U, { demK: { value: D.trang === 'tr_mattroi' ? 1 : .42 } })), m = this.trang = new THREE.Mesh(q, mt); m.frustumCulled = false; mt.fog = false; g.add(m); const h = this.soi = new THREE.Mesh(q, mt); h.visible = false; h.frustumCulled = false; h.renderOrder = 5; g.add(h); this.bo.push(q, mt); }
+    this.s.add(g);
+  }
+  // chỗ đặt: san (trong sân), vien (vành sát mép), sau (phía xa), rong (cả sân lẫn vành), tron
+  cho(k, i, n, R) { const t = this.to, a0 = this.o.sau || 0, E = (a, r) => [Math.cos(a) * 4.9 * r * t, Math.sin(a) * 3.7 * r * t, a]; if (k === 'san') return E(R() * 6.283, Math.sqrt(R()) * .92); if (k === 'vien') return E((i + R() * .8) / n * 6.283, 1.2 + R() * .32); if (k === 'sau') return E(a0 + ((i + .5 + (R() - .5) * .7) / n - .5) * 2.5, 1.45 + R() * .5); return E(R() * 6.283, Math.sqrt(R()) * 1.5); }
+  // vật ở phía gần máy quay thì nhỏ lại, khỏi che chân thú
+  gan(x, z) { const a = this.o.sau; return a == null ? 1 : .78 + .3 * Math.max(-1, Math.min(.7, (x * Math.cos(a) + z * Math.sin(a)) / (4.6 * this.to))); }
+  them(id, kieu, n, p, R) {
+    const o = this.o, t = this.to, [x0, y0, z0] = this.tam, goc = hinhLuoi(id), q = new THREE.InstancedBufferGeometry(); for (const k of ['position', 'normal', 'mauDat', 'chat']) q.setAttribute(k, goc.attributes[k]); q.setIndex(goc.index); q.instanceCount = n;
+    const P = new Float32Array(n * 4), S = new Float32Array(n * 4), M = new Float32Array(n * 3), mau = Array.isArray(p.mau) ? p.mau : TRk[p.mau] || ['#ffffff'], c = p.c || [1, 1], y = p.y || [0, 0], tv = o.toV || 1, dx = [.14, .12]; void dx; let dai = [0, 0, 0], tam = [x0, y0, z0], van = p.van || 1; const a0 = o.sau || 0, W = this.W, ngang = -W[1], doc2 = W[0], Cm = new THREE.Color();
+    for (let i = 0; i < n; i++) { let x, Y = y[0] + R() * (y[1] - y[0]), z; const s = (c[0] + R() * (c[1] - c[0])) * tv;
+      if (p.loc) { const h = (i + .5) / n; x = .12 + .75 * h * h + R() * .1; Y = .08 + h * 2.3; z = 0; dai = [1, 0, 1]; van = 3.2; P.set([x + 100, Y + 100, 100, R()], i * 4); S.set([s * (.55 + h * .9), 2 + R() * 3, R(), 1.35 - h * .6], i * 4); }
+      else if (kieu === 5) { x = (p.sau ? 1.3 : 1.28) + R() * .4; dai = [4.9 * t, 0, 3.7 * t]; P.set([x + 100, Y * t + 100, 100, R()], i * 4); S.set([s, R() * 6.28, (i + R() * .5) / n, .8 + R() * .4], i * 4); }
+      else if (kieu === 2 || kieu === 4 && p.o !== 'sau') { dai = [15 * t, 0, 0]; const ng = (kieu === 4 ? ((i + .5) / n - .5) * 11 : (R() - .5) * 9.4) * t; P.set([ng + 100, y0 + Y * (t > 1 ? t : 1) + 100, 100, R()], i * 4); S.set([s, p.xoay != null ? p.xoay * (.6 + R() * .8) * (R() < .5 ? -1 : 1) : R() * 6.28, kieu === 4 ? (i * .618 + R() * .12) % 1 : (i + R()) / n, .75 + R() * .5], i * 4); }
+      else { const k = p.o || (kieu === 0 || kieu === 1 ? 'rong' : 'san'), kk = kieu === 4 ? 'sau' : k, [X, Z] = this.cho(kk, i, n, R), sg = k === 'vien' && !/mam|gon/.test(id) ? this.gan(X, Z) : 1; let X2 = X, Z2 = Z; if (kieu === 4) { dai = [9 * t, 0, 0]; const l = X * -W[1] + Z * W[0]; X2 = l; } P.set(kieu === 4 ? [X2 + 100, y0 + Y * t + 100, 100, R()] : [x0 + X + 100, y0 + Y * t + 100, z0 + Z + 100, R()], i * 4); S.set([s * sg, p.xoay != null ? p.xoay * (.6 + R() * .8) : R() * 6.28, kieu === 3 && id === 'tr_mieng' ? i * .618 % 1 : kieu === 3 ? i * .618 % 1 : R(), kieu === 3 && p.no && p.dang !== 1 ? 1 : .8 + R() * .4], i * 4); }
+      Cm.set(mau[R() * mau.length | 0]).convertLinearToSRGB(); M.set([Cm.r, Cm.g, Cm.b], i * 3); }
+    if (kieu === 4 && p.o === 'sau') { tam = [x0 + Math.cos(a0) * 7.4 * t, y0, z0 + Math.sin(a0) * 5.6 * t]; /* dải mây phía xa, trôi quanh một tâm lùi ra sau */ for (let i = 0; i < n; i++) P[i * 4] = (((i + .5) / n - .5) * 9 * t * Math.abs(Math.cos(a0) * ngang + Math.sin(a0) * doc2) + (R() - .5) * 2) + 100; dai = [17 * t, 0, 0]; }
+    if (p.no) dai = [p.no, 0, p.no]; q.setAttribute('iP', new THREE.InstancedBufferAttribute(P, 4)); q.setAttribute('iS', new THREE.InstancedBufferAttribute(S, 4)); q.setAttribute('iM', new THREE.InstancedBufferAttribute(M, 3)); q.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4);
+    const L = { kieu: { value: kieu }, cao: { value: (p.cao || 1) * (kieu === 6 ? 1 : t > 1 ? t : 1) }, van: { value: van * (kieu === 2 || kieu === 4 || kieu < 2 ? t > 1 ? t * .8 : 1 : 1) }, doc: { value: p.doc || 0 }, lac: { value: (p.lac || 0) * (kieu === 3 ? 1 : t > 1 ? t : 1) }, dang: { value: p.loc ? 1 : p.dang || 0 }, dai: { value: new THREE.Vector3(...dai) }, sangK: { value: p.sang || .32 }, mepK: { value: id === 'tr_suong' ? 1 : 0 }, tamC: { value: new THREE.Vector3(tam[0] + 100, tam[1] + 100, tam[2] + 100) } };
+    const mt = matTroi(this.U, Object.assign({ tg: this.uG.tg, gioH: this.uG.gioH }, L)); if (p.op) { mt.transparent = true; mt.opacity = p.op; if (id === 'tr_suong') mt.depthWrite = false; } const m = new THREE.Mesh(q, mt); m.frustumCulled = false; m.renderOrder = p.op ? 4 : 0; if (p.loc) this.loc = m; this.g.add(m); this.bo.push({ dispose() { q.index = null; q.dispose(); } }, mt); this.lop.push([m, p, kieu]); m.matrixAutoUpdate = false;
+  }
+  don() { if (this.g) this.s.remove(this.g); for (const b of this.bo) b.dispose(); Object.assign(this, { g: null, lop: [], bo: [], set: null, trang: null, soi: null, vat: null, loc: null, ten: '', D: null, loe: 0 }); }
+  // s: giây; it: bật Giảm chuyển động (trời đứng yên, không chớp)
+  buoc(s, it) {
+    if (!this.g) return; const D = this.D; this.tgg += s; if (!it) this.tg += s * (D.giat ? .25 + 1.35 * Math.pow(.5 + .5 * Math.sin(this.tgg * 1.15 + Math.sin(this.tgg * .43) * 2), 2) : 1); this.uG.tg.value = this.tg; this.U.gio.value = this.tg * (D.giat ? 1.6 : D.l.some(l => l[1] === 2 && l[3].van > 3) ? 1.8 : 1);
+    if (this.loc) { const a = this.tg * .13, t = this.to; this.loc.position.set((Math.cos(a + (this.o.sau || 0)) * 6.6) * t, 0, (Math.sin(a + (this.o.sau || 0)) * 5) * t); this.loc.updateMatrix(); }
+    if (this.set) { this.cSet -= s; const q = this.cSet; if (it) this.set.visible = false; else { if (q < 0 && !this.dSet) { this.dSet = 1; const a = (this.o.sau || 0) + (Math.random() - .5) * 1.7, r = 1.6 + Math.random() * .5, t = this.to, h = 3.4 * t; this.set.position.set(this.tam[0] + Math.cos(a) * 4.9 * r * t, this.tam[1] - (this.o.toV ? 1 : 0), this.tam[2] + Math.sin(a) * 3.7 * r * t); this.set.rotation.y = Math.random() * 6.28; this.set.scale.set(h * 1.1, h, h * 1.1); if (this.o.chop) this.o.chop(this.set.position.x, this.tam[1] + h * .8, this.set.position.z, D.set[1]); } this.set.visible = q < 0 && (q > -.12 || q < -.2 && q > -.34); this.loe = this.set.visible ? 1 : Math.max(0, this.loe - s * 5); if (q < -.36) { this.dSet = 0; this.cSet = D.set[0] * (.6 + Math.random() * .8); } } }
+  }
+  huy() { this.don(); }
+}
+
+// ===== Leo Cây Đa: thân đa khổng lồ, mỗi cụm 5 ải là một cành lớn, mỗi ải một nhánh nhỏ trên cành, trời quanh cành đổi theo luật của cụm =====
+/* Cảnh riêng, không dính hòn đảo: khúc thân lặp lại theo chiều cao, cành lần lượt chìa sang phải rồi sang trái, máy quay vừa lên vừa đi vòng quanh thân.
+   Lưới: 3d/cay.js (models/cay_leo.mjs), thời tiết: Troi3D với bảng TR_LEO dưới đây (chỉ những thứ bay được trên cao, không có mặt sân).
+   Nhánh phụ, cành nền, rễ buông chỉ để nhìn; chỗ bấm là 5 điểm trong diem(). */
+const LEO_BUOI = [ // ba buổi luân phiên: chiều, đêm, sáng. [đỉnh trời, lưng trời, chân trời, mây, nền, nắng, sức nắng, trời hắt, đất hắt, sức trời]
+  { dem: 0, c: ['#4677b8', '#e59a72', '#f7bd84', '#ffe2c4', '#7d8f48', '#ffbf78', '#ffe3c6', '#b57a50'], nang: 3, troi: 1.45, N: [-.62, .42, .55] },
+  { dem: 1, c: ['#0a1740', '#1a3672', '#34558f', '#7d95c8', '#22405a', '#b4ccff', '#a3b8f4', '#54507c'], nang: 1.9, troi: 2, N: [-.5, .7, .5] },
+  { dem: 0, c: ['#2b86d0', '#74bfe6', '#bfe2e8', '#ffffff', '#6f9e48', '#ffe9b8', '#e0f2ff', '#c29a68'], nang: 3, troi: 1.55, N: [-.55, .6, .6] },
+];
+const LAKHO = (n, van, doc) => ['tr_lakho', 0, n, { c: [1, 1.6], van, cao: 6, doc, lac: .4, xoay: 2.4, mau: 'la' }], GIO_LA = (id, n, van, mau) => [id, 2, n, { c: [1, 1.6], y: [.4, 5.6], van, lac: .6, xoay: 9, mau }];
+const MAY_SAU = (n, c, mau, y = [1.4, 4.6]) => ['tr_may0', 4, n, { o: 'sau', c, y, van: .3, lac: .1, mau }], SUONG = (n, op, o, y, mau = ['#eef4f4', '#d9e6ea']) => ['tr_suong', 4, n, { o, c: [2.4, 4.2], y, van: .25, lac: .1, mau, op }];
+/* troi: [màu trộn vào trời, độ trộn, mây phủ 0..1, tối mây 0..1], den: [trời hắt, nắng, màu nắng], la: màu nhuộm lá, gio: lá đung đưa nhanh chậm, mua: thân cành ướt sẫm */
+const TR_LEO = {
+  'Trời hanh': { troi: ['#f2dca6', .45, .12, 0], den: [1, 1.12, '#ffdb9a'], la: '#ffe6a0', gio: 1, l: [LAKHO(30, 1, .5), GIO_LA('tr_lakho', 8, 1.6, 'la'), MAY_SAU(3, [1, 1.6], 'may')] },
+  'Mưa ngâu': { troi: ['#8fa3b4', .93, .8, .45], den: [.92, .42, '#dbe8f2'], la: '#b9d6c4', gio: 1.1, mua: 1, l: [['tr_giot', 0, 190, { c: [.6, .95], van: 9, cao: 6.4, doc: .1 }], SUONG(7, .42, 'sau', [.6, 4]), MAY_SAU(7, [1.6, 2.6], ['#8c99a8', '#7b8898', '#a1acb8'], [3.6, 5.2])] },
+  'Nắng to': { troi: ['#2f8fe0', .3, .1, 0], den: [1.06, 1.35, '#fff0bc'], la: '#fbffdc', gio: .7, matTroi: 1, l: [LAKHO(6, .7, .2), MAY_SAU(3, [1, 1.7], 'may', [.8, 2.4])] },
+  'Gió lùa': { troi: ['#b9dcec', .3, .45, .05], den: [1, .95, '#f4f8ff'], la: '#e9f6d4', gio: 3.2, l: [GIO_LA('tr_laxanh', 38, 6, 'xanh'), GIO_LA('tr_lakho', 16, 5.4, 'la'), ['tr_may0', 4, 6, { o: 'sau', c: [1.1, 1.9], y: [1.6, 4.8], van: 1.5, lac: .1, mau: 'may' }]] },
+  'Đất nứt': { troi: ['#e0b47c', .6, .05, 0], den: [1, 1.2, '#ffcf94'], la: '#e6c27c', gio: .8, kho: 1, l: [LAKHO(16, .9, .3), GIO_LA('tr_bui', 26, 2.2, 'bui'), SUONG(6, .3, 'sau', [0, 1.6], ['#e2bd8c', '#d8ae7a'])] },
+  'Trời nồm': { troi: ['#c9d6d6', .92, .6, .05], den: [1.06, .5, '#eef4f0'], la: '#cfe2cf', gio: .5, mua: .6, l: [SUONG(14, .5, 'rong', [.4, 5.2]), SUONG(9, .55, 'sau', [.2, 5]), ['tr_giot', 0, 26, { c: [.55, .8], van: 2.4, cao: 5.6, doc: 0 }]] },
+  'Sấm rền': { troi: ['#4a536e', .96, .95, .75], den: [.82, .36, '#b9c8ea'], la: '#a9c4b4', gio: 2, mua: 1, set: [2.8, 8], l: [['tr_giot', 0, 110, { c: [.6, .95], van: 11, cao: 6.4, doc: .25 }], MAY_SAU(11, [1.9, 3.2], ['#3c4460', '#4b5474', '#5b6484'], [3.5, 5.4]), GIO_LA('tr_laxanh', 14, 4, 'xanh')] },
+  'Cây ra lá': { troi: ['#bfe8c4', .22, .2, 0], den: [1.06, 1.08, '#f2ffdc'], la: '#ecffc2', gio: .9, mam: 1, l: [['tr_laxanh', 0, 20, { c: [.9, 1.4], van: .7, cao: 6, doc: .3, lac: .4, xoay: 2, mau: 'xanh' }], ['tr_canhsen', 0, 0, { c: [1, 1], van: 1, cao: 6 }], MAY_SAU(4, [1, 1.7], 'may')] },
+};
+for (const k in TR_LEO) TR_LEO[k].l = TR_LEO[k].l.filter(q => q[2] > 0);
+
+class CayLeo {
+  constructor(B) {
+    this.B = B; const nhe = this.nhe = B.nhe, s = this.s = new THREE.Scene(), so = this.so = LUOI.cl_so; this.bo = []; this.cam = new THREE.PerspectiveCamera(32, 1.6, .5, 420); this.t = 0; this.gg = null; this.ten = ''; this.ph = new PhaoHoa3D({ net: 2 }).them(s); this.H = so.H;
+    const U = this.U = { gio: { value: 0 }, demK: { value: 0 }, tetK: { value: 1 }, vanK: { value: nhe ? 0 : 1 }, denMau: { value: new THREE.Color('#ffa24a') }, phaoP: { value: this.ph.den }, phaoM: { value: this.ph.denMau } };
+    const gi = x => (this.bo.push(x), x), luoi = (ds, mat, den) => { const q = daoGop(ds, den); if (!q) return null; const m = new THREE.Mesh(gi(q), mat); m.castShadow = m.receiveShadow = true; return m; };
+    this.mGo = gi(matDao(U)); this.mLa = gi(matDao(U)); this.mDat = gi(matDao(U)); this.mNui = gi(matDao(Object.assign({}, U, { vanK: { value: 0 } })));
+    this.hemi = new THREE.HemisphereLight(0xffffff, 0xbf9560, 1.5); this.sun = new THREE.DirectionalLight(0xffffff, 3); this.rim = new THREE.DirectionalLight(0xffffff, .55); this.sun.castShadow = !nhe; this.sun.shadow.mapSize.set(1536, 1536); this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .05; Object.assign(this.sun.shadow.camera, { left: -11, right: 11, top: 9, bottom: -9, near: 4, far: 60 }); s.add(this.hemi, this.sun, this.sun.target, this.rim); s.fog = new THREE.Fog(0xffffff, 30, 165);
+    // lưới dùng chung cho mọi tầng
+    const sang = k => { const D = so.canh[k].den; return (x, y, z) => { let a = 0; for (const [X, Y, Z] of D) { const d = (x - X) * (x - X) + (y - Y + 1) * (y - Y + 1) + (z - Z) * (z - Z); a += 1 / (1 + d * .9); } return [0, Math.min(80, a * 75)]; }; };
+    this.gGo = []; this.gLa = []; this.gTet = []; for (let k = 0; k < 3; k++) { const c = so.canh[k], la = nhe ? c.la.filter((_, i) => i % 4 !== 3) : c.la; this.gGo.push(gi(daoGop([['cl_canh' + k, 0, 0, 0, 0, 1]], sang(k)))); this.gLa.push(gi(daoGop(la, sang(k)))); const tet = c.den.map(([x, y, z], i) => ['dao_denle', x, y - 1.45, z, i * 2, 1.25]); const q = daoGop(tet); this.gTet.push(q ? gi(q) : null); }
+    { const q = []; for (let k = 0; k < 3; k++) { const P = so.canh[k].P, d = []; for (let i = 1; i < 10; i++) for (let j = 0; j < 3; j++) { const a = P[i], b = P[i + 1], t = (j + .3) / 3; d.push(['tr_mam', a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t - .1, a[2] + (b[2] - a[2]) * t + Math.sin(i * 7 + j * 5) * .16, i * 2 + j, 1 + Math.sin(i * 3 + j) * .25]); } const g = daoGop(d); q.push(g ? gi(g) : null); } this.gMam = q; }
+    this.gThan = gi(daoGop([['cl_than', 0, 0, 0, 0, 1]])); this.than = [0, 1, 2, 3, 4].map(() => { const m = new THREE.Mesh(this.gThan, this.mGo); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = true; s.add(m); return m; }); this.canh = new Map();
+    // gốc, gò đất, đồ Tết quanh gốc, núi đá vôi phía xa
+    const gd = this.dat = new THREE.Group(); s.add(gd); { const R = this._R(77), d = [['cl_goc', 0, 0, 0, 0, 1], ['cl_go', 0, 0, 0, 0, 1]]; for (let i = 0; i < 60; i++) { const a = R() * 6.28, r = 4.5 + R() * 6; d.push([['dao_co0', 'dao_co1', 'dao_hoa', 'dao_codam'][i % 4], Math.cos(a) * r, -.06, Math.sin(a) * r, a, .8 + R() * .5]); } for (let i = 0; i < 9; i++) { const a = i * .7 + R() * .4, r = 9.4 + R() * 1.4; d.push(['dao_bui' + i % 3, Math.cos(a) * r, -.35, Math.sin(a) * r, a, .8 + R() * .5]); } const m = luoi(d, this.mDat); if (m) gd.add(m);
+      const t = [['dao_dao0', -1.5, 0, 6.6, .4, 1.1], ['dao_quat', 2.9, 0, 5.4, 0, 1], ['dao_cuc', 4.3, 0, 4.9, 0, 1], ['dao_cuc2', 5.4, 0, 4.2, 1, 1], ['dao_mai', 7, 0, 3, 2, 1], ['dao_neu', 8.4, 0, 1.2, .6, 1.1], ['dao_cuc', -3.6, 0, 5.6, 1, 1]]; const m2 = this.tetGoc = luoi(t, this.mDat); if (m2) gd.add(m2); }
+    { const R = this._R(41), d = []; for (let i = 0; i < 30; i++) { const a = i / 30 * 6.28 + R() * .15, l = i % 3, r = [78, 104, 134][l] + R() * 14; d.push(['dao_nui' + i % 3, Math.cos(a) * r, -1.5, Math.sin(a) * r, R() * 6, 1.8 + l * .8 + R() * .9, 1.7 + l * .8 + R() * 1.3]); }
+      const e = []; for (let i = 0; i < 46; i++) { const a = R() * 6.28, r = 17 + R() * 34; e.push([['dao_cay0', 'dao_cay1', 'dao_tre0', 'dao_cau', 'dao_bui1'][i % 5], Math.cos(a) * r, -.5, Math.sin(a) * r, a, 1 + R() * .5]); } for (const [x, z, r] of [[24, -14, .4], [27, -9, 1.2], [-26, -12, 2], [-22, 18, 4], [20, 22, 3], [-8, -30, 0], [-12, -27, 1]]) e.push(['dao_nha' + (x & 1), x, -.5, z, r, 1]); const q2 = daoGop(e); if (q2) gd.add(this.lang = new THREE.Mesh(gi(q2), this.mNui)); const q = daoGop(d); if (q) { const m = this.nui = new THREE.Mesh(gi(q), this.mNui); gd.add(m); } }
+    // mây lững lờ dưới chân khi đã lên cao
+    { const R = this._R(19), d = []; for (let i = 0; i < 44; i++) { const a = R() * 6.28, r = 20 + R() * 46; d.push(['dao_cum' + (i & 1), Math.cos(a) * r, R() * 3.2 - r * .05, Math.sin(a) * r, R() * 6, 1.5 + R() * 2.2 + r * .03, 1.5 + R() * 1.9]); } const q = daoGop(d); if (q) { this.mMay = gi(new THREE.MeshLambertMaterial({ color: '#ffffff', emissive: '#ffffff', emissiveIntensity: .25 })); this.may = new THREE.Mesh(gi(q), this.mMay); this.may.frustumCulled = false; s.add(this.may); } }
+    this._dungTroi(); this.mau = LEO_BUOI[0].c.map(c => new THREE.Color(c)); this.T = new Troi3D(s, { tam: [0, 0, 0], to: 1.55, toV: 1.15, nhe: nhe ? 1 : 0, khongSan: 1, sau: 0, canh: TR_LEO, gio: [1, .25] });
+  }
+  _R(h) { let s = h; return () => { s = (Math.imul(s, 1664525) + 1013904223) >>> 0; return s / 4294967296; }; }
+  _dungTroi() {
+    const V = () => ({ value: new THREE.Color() }), u = this.uT = { tren: V(), giua: V(), chan: V(), mayM: V(), nen: V(), nangM: V(), nangH: { value: new THREE.Vector3(.5, .5, .5) }, demK: { value: 0 }, mayK: { value: .3 }, toiM: { value: 0 }, gio: { value: 0 }, loe: { value: 0 }, matT: { value: 0 }, yMay: { value: -50 }, anhVan: { value: vanDat() }, mat: { value: this.cam.matrixWorld }, cx: { value: new THREE.Vector2(1, 1) }, goc: { value: this.cam.position } };
+    const g = new THREE.PlaneGeometry(2, 2), m = new THREE.Mesh(g, new THREE.ShaderMaterial({ uniforms: u, depthWrite: false, vertexShader: 'uniform mat4 mat; uniform vec2 cx; varying vec3 vD; void main() { vD = (mat * vec4(position.x * cx.x, position.y * cx.y, -1., 0.)).xyz; gl_Position = vec4(position.xy, .99999, 1.); }', fragmentShader: `varying vec3 vD; uniform vec3 tren, giua, chan, mayM, nen, nangM, nangH, goc; uniform float demK, mayK, toiM, gio, loe, matT, yMay; uniform sampler2D anhVan;
+float may2(vec2 p) { return texture2D(anhVan, p * .05 + gio * .0016, 2.).b * .62 + texture2D(anhVan, p * .13 - gio * .001, 1.).b * .38; }
+void main() { vec3 d = normalize(vD), L = normalize(nangH * 2. - 1.); float h = d.y; vec3 c = mix(chan, giua, smoothstep(-.02, .2, h)); c = mix(c, tren, smoothstep(.1, .62, h)); float k = max(0., dot(d, L));
+  vec3 qs = nangM * (pow(k, 8.) * .12 + pow(k, 70.) * .3) * (1. - mayK * .85) * (1. - demK * .6); if (h > 0.) c += qs;
+  if (demK > .3 && h > 0.) { vec2 g = vec2(atan(d.x, -d.z), d.y) * 58., i = floor(g); float q = fract(sin(dot(i, vec2(12.99, 78.23))) * 43758.5); vec2 f = fract(g) - .5 - (vec2(fract(q * 91.), fract(q * 53.)) - .5) * .6; c += vec3(.85, .92, 1.) * step(.84, q) * (1. - smoothstep(.02, .1 + .08 * fract(q * 17.), length(f))) * smoothstep(.02, .2, h) * demK * (1. - mayK * .9) * (.6 + .4 * sin(gio * (1. + q * 2.) + q * 80.)); }
+  float dia = smoothstep(.9987, .99895, k); c = mix(c, mix(vec3(1.3, 1.12, .8), vec3(1., .96, .84) * (.72 + .45 * texture2D(anhVan, d.xy * 2.6, 1.).b), demK), dia * (1. - smoothstep(.3, .75, mayK)) * max(demK, matT));
+  if (h > .0) { float a = may2(d.xz / (h + .2) * 1.6), m = smoothstep(.78 - mayK * .5, .98 - mayK * .42, a) * smoothstep(.0, .16, h); vec3 mm = mayM * mix(1.04, .74, smoothstep(.55, .9, a) * (.35 + toiM)) * (1. - toiM * .35); c = mix(c, mm, m * (.55 + .4 * mayK)); c += mayM * loe * (.25 + .7 * m); }
+  else { float s = (-goc.y - .5) / min(-.004, h); vec2 p = goc.xz + d.xz * s, q = mat2(.96, .28, -.28, .96) * p, o = vec2(13., 8.5); q.x += floor(q.y / o.y) * 5.; vec2 i = floor(q / o), f = abs(fract(q / o) - .5) * o; float r = fract(sin(dot(i, vec2(41.3, 17.7))) * 4375.8), bo = max(smoothstep(o.x * .5 - .75, o.x * .5 - .45, f.x), smoothstep(o.y * .5 - .75, o.y * .5 - .45, f.y)); vec3 r1 = nen * mix(vec3(.82, 1.02, .7), vec3(1.25, 1.14, .62), smoothstep(.45, .8, r)); r1 = mix(r1, giua * .85, step(.9, r)); r1 *= .9 + .2 * texture2D(anhVan, p * .06).b; r1 = mix(r1, nen * vec3(.95, .82, .62), bo * .8); c = mix(r1, chan, 1. - exp(-max(0., s - 16.) / 95.));
+    if (goc.y > yMay) { float t = (yMay - goc.y) / min(-.004, h); vec2 w = goc.xz + d.xz * t; float a = may2(w * .55), v = may2(w * .55 + vec2(.6, .8)); c = mix(c, mix(mayM * (1. - toiM * .4) * (.86 + (a - v) * 2.2 + .14 * a), chan, 1. - exp(-t / 70.)), smoothstep(.28, .5, a + .35 * smoothstep(8., 26., goc.y))); } c += qs * exp(h * 9.); }
+  gl_FragColor = vec4(c * .82, 1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}` })); m.frustumCulled = false; m.renderOrder = -10; this.s.add(m); this.bo.push(g, m.material);
+  }
+  y(g) { return 3.6 + this.H * (g + .22); } psi(g) { return .15 + g * .5; } ben(g) { return g & 1 ? -1 : 1; }
+  _canh(g) { // dựng một tầng: cành chính, cành nền chìa ra sau thân cho có chiều sâu
+    let c = this.canh.get(g); if (c) return c; const k = (g * 7 + (g / 3 | 0)) % 3, k2 = (k + 1) % 3, G = new THREE.Group(), th = this.psi(g) + (this.ben(g) > 0 ? 0 : Math.PI), m = (geo, mat, cha) => { if (!geo) return null; const q = new THREE.Mesh(geo, mat); q.castShadow = q.receiveShadow = true; cha.add(q); return q; }; G.position.y = this.y(g); G.rotation.y = th; m(this.gGo[k], this.mGo, G); m(this.gLa[k], this.mLa, G); const tet = m(this.gTet[k], this.mGo, G), mam = m(this.gMam[k], this.mLa, G);
+    const S = new THREE.Group(); { const p = this.psi(g), b = this.ben(g), k = b > 0 ? .3 : -.95, x = -Math.sin(p) + Math.cos(p) * k, z = -Math.cos(p) - Math.sin(p) * k; S.rotation.y = Math.atan2(-z, x) - th; } S.position.y = 4.5; S.scale.setScalar(.86); m(this.gGo[k2], this.mGo, S); m(this.gLa[k2], this.mLa, S); G.add(S); this.s.add(G); c = { G, tet, mam, k, pin: this.so.canh[k].pin }; this.canh.set(g, c); return c;
+  }
+  co() { const a = this.B.w / this.B.h; if (this.cam.aspect !== a) { this.cam.aspect = a; this.cam.updateProjectionMatrix(); } }
+  // g: cụm đang xem; st.luat: tên luật của cụm; st.buoi: 0 chiều, 1 đêm, 2 sáng
+  buoc(s, g, st) {
+    this.co(); const moi = this.gg == null; if (moi || Math.abs(g - this.gg) > 2.6) this.gg = moi ? g : g - Math.sign(g - this.gg) * 2.2; const d0 = Math.abs(g - this.gg); this.gg += (g - this.gg) * (1 - Math.pow(.006, s)); if (d0 < .002 || st.it) this.gg = g; const q = this.gg, a = Math.floor(q), f = q - a, em = f * f * (3 - 2 * f), di = moi || d0 > .002; this.t += s * (st.it ? 0 : 1);
+    const ben = this.ben(a) * (1 - em) + this.ben(a + 1) * em, ps = this.psi(q), goc = Math.max(0, 1 - q), D = 8.3 / (Math.tan(this.cam.fov * Math.PI / 360) * this.cam.aspect) * (1 + goc * .1), rx = Math.cos(ps), rz = -Math.sin(ps), nx = Math.sin(ps), nz = Math.cos(ps), cx = rx * 5.5 * ben, cz = rz * 5.5 * ben, y = this.y(q) + .32 - goc * .55, l = Math.sin(this.t * .22) * .25, c = this.cam;
+    c.position.set(cx + nx * D + rx * l, y + 1.5 + Math.sin(this.t * .31) * .08, cz + nz * D + rz * l); c.lookAt(cx, y, cz); c.updateMatrixWorld(); const e = c.projectionMatrix.elements; this.uT.cx.value.set(1 / e[0], 1 / e[5]);
+    // tầng nào gần thì có mặt
+    const gan = new Set(); for (let i = Math.max(0, a - 1); i <= a + 2; i++) gan.add(i); for (const [k, v] of this.canh) if (!gan.has(k)) { this.s.remove(v.G); this.canh.delete(k); } for (const k of gan) { const v = this._canh(k); if (v.tet) v.tet.visible = !!st.tet; if (v.mam) v.mam.visible = k === g && !!(TR_LEO[st.luat] || {}).mam; } this.than.forEach((m, i) => { const k = a - 2 + i; m.visible = k >= 0; m.position.y = 3.6 + k * this.H; });
+    this.dat.visible = c.position.y < 95; if (this.tetGoc) this.tetGoc.visible = !!st.tet; if (this.lang) this.lang.visible = q < 1.25; if (this.nui) this.nui.visible = c.position.y < 70;
+    // trời, đèn theo buổi rồi pha theo luật
+    const B = LEO_BUOI[st.buoi % 3], W = TR_LEO[st.luat] || TR_LEO['Cây ra lá'], k = moi || st.it ? 1 : 1 - Math.pow(.02, s), u = this.uT, tx = this._x || (this._x = new THREE.Color()), ty = this._y || (this._y = new THREE.Color()), dk = B.dem ? .34 : 1; const pha = (o, i, t) => { tx.set(B.c[i]); ty.set(W.troi[0]).multiplyScalar(dk); tx.lerp(ty, W.troi[1] * t); o.lerp(tx, k); return o; }, so = (o, v) => { o.value += (v - o.value) * k; };
+    pha(u.tren.value, 0, 1); pha(u.giua.value, 1, .9); pha(u.chan.value, 2, .95); pha(u.mayM.value, 3, W.troi[3] * .9 + .1); pha(u.nen.value, 4, W.kho ? .7 : .22); pha(u.nangM.value, 5, .1); so(u.demK, B.dem); so(u.mayK, W.troi[2]); so(u.toiM, W.troi[3]); so(u.matT, W.matTroi ? 1 : 0); so(this.U.demK, B.dem ? 1 : .05 + W.troi[3] * .5); u.gio.value = this.t * 6; this.U.gio.value += st.it ? 0 : s * W.gio; this.U.tetK.value = st.tet ? 1 : 0; this.s.fog.color.copy(u.chan.value); u.yMay.value = q < 1.2 ? 1e4 : Math.min(c.position.y - 9, 9 + q * 2);
+    const sx = rx * B.N[0] + nx * B.N[2], sz = rz * B.N[0] + nz * B.N[2], S = this.sun; S.target.position.set(cx, y, cz); S.position.set(cx + sx * 28, y + B.N[1] * 28, cz + sz * 28); S.target.updateMatrixWorld(); this.rim.position.set(-nx * 20 + rx * 14, y + 14, -nz * 20 + rz * 14); tx.set(B.c[5]).lerp(ty.set(W.den[2]), .5); S.color.lerp(tx, k); this.hemi.color.lerp(tx.set(B.c[6]), k); this.hemi.groundColor.lerp(tx.set(B.c[7]), k); this.rim.color.copy(this.hemi.color); S.intensity += (B.nang * W.den[1] - S.intensity) * k; const loe = this.T.loe || 0; this.hemi.intensity += (B.troi * W.den[0] - this.hemi.intensity) * k; u.loe.value = loe * .5; this.rim.intensity = .55 + loe * 2.4; { const v = B.dem ? [rx * ben * .34 - nx, .2, rz * ben * .34 - nz] : [-rx * ben * .24 - nx, .22, -rz * ben * .24 - nz], n = Math.hypot(...v); u.nangH.value.set(v[0] / n * .5 + .5, v[1] / n * .5 + .5, v[2] / n * .5 + .5); }
+    this.mLa.color.lerp(tx.set(W.la), k); tx.set('#ffffff').lerp(ty.set('#8d8f96'), (W.mua || 0) * .6); this.mGo.color.lerp(tx, k); if (this.may) { const t = Math.min(1, Math.max(0, q - .9)); this.may.visible = t > 0; this.may.position.y = c.position.y - 10.5 - (1 - t) * 9; this.may.rotation.y = this.t * .006; this.mMay.color.copy(u.mayM.value); this.mMay.emissive.copy(u.chan.value); this.mMay.emissiveIntensity = B.dem ? .25 : .06; }
+    // thời tiết bám theo cành
+    const T = this.T, key = g + st.luat; if (key !== this.ten) { this.ten = key; const gx = Math.cos(this.psi(g)), gz = -Math.sin(this.psi(g)), b = this.ben(g); T.don(); T.tam = [gx * 5.5 * b, this.y(g) - 5.1, gz * 5.5 * b]; Object.assign(T.o, { sau: Math.atan2(-Math.cos(this.psi(g)), -Math.sin(this.psi(g))), dem: B.dem, gio: [gx * b * .95 + Math.sin(this.psi(g)) * .2, gz * b * .95 + Math.cos(this.psi(g)) * .2] }); T.dat(st.luat); } T.buoc(s, st.it);
+    // pháo hoa đêm Tết nổ phía sau cành
+    const ph = this.ph; ph.u.man.value.set(this.B.w, this.B.h); ph.u.net.value = 1.5 * this.B.h / 418; if (st.tet && !st.it && B.dem && !W.set && W.mua !== 1) { ph.cho -= s; if (ph.cho <= 0) { ph.cho = .5 + Math.random() * 1.1; const r = (Math.random() - .5) * 17, x = 9 + Math.random() * 12; ph.ban(cx + rx * r - nx * x, y + 1 + Math.random() * 4.4, cz + rz * r - nz * x, { kieu: [0, 1, 3, 5, 6][Math.random() * 5 | 0], R: 2.2 + Math.random() * 1.8, cao: 8, song: 2 + Math.random() * .7 }); } } ph.buoc(s);
+    this.choB = (this.choB || 0) - s; if (!this.nhe && (di || this.choB < 0)) { this.B.r.shadowMap.needsUpdate = true; this.choB = .12; }
+    this.g = g; return this;
+  }
+  diem(vw, vh) { const c = this._canh(this.g), v = this._v || (this._v = new THREE.Vector3()); c.G.updateMatrixWorld(); const p = c.pin.map((q, i) => { v.set(q[0] + (i === 4 ? .35 : .1), q[1] + (i === 4 ? .45 : i % 2 ? -.5 : .75), q[2]).applyMatrix4(c.G.matrixWorld).project(this.cam); return { x: (v.x * .5 + .5) * vw, y: (-v.y * .5 + .5) * vh }; }); return { p, yen: Math.abs(this.g - this.gg) < .02 }; }
+  huy() { this.T.huy(); this.ph.huy(); for (const b of this.bo) b.dispose(); this.sun.dispose(); this.canh.clear(); }
+}
+
 // ===== Bản đồ sống: hòn đảo đất nặn (bản Tết, nặn lại toàn bộ theo ảnh thật) =====
 // Lưới nướng sẵn trong 3d/dao.js (models/dao_dat.mjs, dao_vat.mjs, dao_tet.mjs). Ở đây chỉ gộp, chiếu sáng, cho nước chảy và cho thú đi.
 // Nhẹ máy: cả đảo chia ô, mỗi ô một lượt vẽ, ô khuất thì bỏ; không đèn điểm (ánh đèn đêm ghi sẵn vào đỉnh); bóng nắng chỉ vẽ lại khi trời đổi buổi; hạt bay, sóng, pháo hoa tính hết trong mã vẽ.
@@ -11528,7 +11773,7 @@ const DAO_NUA = v => { // 1028: RedFormat, 1016: HalfFloatType (bản three rút
 // nạp số liệu đi kèm lưới: cao độ, chỗ đặt, đèn
 function daoNap() {
   const S = typeof LUOI !== 'undefined' && LUOI.dao_so; if (!S || S.xong) return S || null;
-  const u = new Uint16Array(xaNen(new Uint8Array(b64(S.h)), S.nx * S.nz * 2).buffer), h = new Float32Array(u.length); for (let i = 0, p = 0; i < u.length; i++) { p = (i % S.nx ? p : 0) + (u[i] >> 1 ^ -(u[i] & 1)); h[i] = p / 200; }
+  const u = new Uint16Array(xaNen(new Uint8Array(b64(S.h)), S.nx * S.nz * 2).buffer), h = new Float32Array(u.length); for (let i = 0, p = 0; i < u.length; i++) { p = (i % S.nx ? p : 0) + (u[i] >> 1 ^ -(u[i] & 1)); h[i] = p / 80; }
   Object.assign(DAO_LUOI, { nx: S.nx, nz: S.nz, x0: S.x0, z0: S.z0, o: S.o, h }); S.h = null; S.xong = 1; return S;
 }
 
@@ -11589,7 +11834,7 @@ void main() {
   // bọt: viền bờ và từng lớp sóng xô vào
   float al; if (kieu < .5) { float so = sin(sauN * 11. - gio * 1.5 + a.b * 5. + vW.x * .12); float vien = (1. - smoothstep(.02, .16, sauN + (a.b - .5) * .12)), lop = smoothstep(.72, .98, so) * (1. - smoothstep(.15, 1.15, sauN)) * smoothstep(.35, .6, b.b); float fo = clamp(vien + lop * .7, 0., 1.); c = mix(c, bot, fo * .88); al = clamp(mix(.5, 1., smoothstep(.0, 1.3, sauN)) + fo, 0., 1.) * smoothstep(-.01, .05, sauN + .03); }
   else if (kieu < 1.5) { float vien = (1. - smoothstep(0., .1, vTin.y + (a.b - .5) * .08)); c = mix(c, bot, vien * .35); al = mix(.82, .97, k); }
-  else if (kieu < 2.5) { float v2 = texture2D(anhVan, vec2(vW.x * .42, vW.z * .11 - gio * .2)).b; float ven = (1. - smoothstep(.02, .16, vTin.y + (a.b - .5) * .1)); c = mix(c, bot, clamp(ven * .6 + smoothstep(.6, .78, v2) * .34, 0., 1.)); al = mix(.72, .96, smoothstep(.0, .5, vTin.y)) * (1. - smoothstep(15., 17.1, vW.z)); }
+  else if (kieu < 2.5) { float v2 = texture2D(anhVan, vec2(vW.x * .42, vW.z * .11 - gio * .2)).b; float ven = (1. - smoothstep(.02, .16, vTin.y + (a.b - .5) * .1)); c = mix(c, bot, clamp(ven * .6 + smoothstep(.6, .78, v2) * .34, 0., 1.)); al = mix(.72, .96, smoothstep(.0, .5, vTin.y)) * (1. - smoothstep(24.6, 27.8, vW.z)); }
   else { float d = texture2D(anhVan, vec2(vTin.y * .5, vTin.z * .22 + gio * .62)).b, e = texture2D(anhVan, vec2(vTin.y * 1.3 + .4, vTin.z * .4 + gio * .9)).b; float s = smoothstep(.34, .72, d * .6 + e * .5); c = mix(mix(nong, sau, .25), bot, s * .85 + .1); float ma = .1 + .22 * abs(d - .5); float mep = smoothstep(ma * .3, ma, vTin.y) * (1. - smoothstep(1. - ma, 1. - ma * .3, vTin.y)); al = mep * (.78 + .22 * s); }
   float sg = smoothstep(suong.x, suong.y, vF); c = mix(c, suongM, sg); gl_FragColor = vec4(c, al);
   #include <tonemapping_fragment>
@@ -11597,11 +11842,10 @@ void main() {
 }`,
 };
 
-const DAO_O = 11, DAO_OX = 6; // ô chia đảo để bỏ phần khuất: cạnh ô và số cột
 class Bando3D {
   constructor() {
-    Object.assign(this, { mo_: 0, r: null, cv: null, s: null, cam: null, w: 0, h: 0, t: 0, dem: 0, gio: 12, nightF: 0, moc: [], suong: [], thuDi: [], thuKey: '', texs: [], geos: [], mats: [], vatDat: [], xuaList: [], xuaFx: [], tetVung: [null, null, null], suongVung: [null, null, null], suongDa: null, hoaBay: null, phao3D: null, ttInfo: [], _bienMats: [], _duongPts: [], _bacThangPts: [], _moVung: [true, true, true], _moAi: new Array(12).fill(true), _daMo: true, goi: null, daPos: null, batPos: null, tet: 1, setT: 3, setLoe: 0 });
-    this.c = { tx: -5.1, tz: 2.8, gx: -5.1, gz: 2.8, dist: 15.5, gDist: 15.5, vx: 0, vz: 0, keo: 0 }; this._v = new THREE.Vector3(); this._c = new THREE.Color();
+    Object.assign(this, { mo_: 0, r: null, cv: null, s: null, cam: null, w: 0, h: 0, t: 0, dem: 0, gio: 12, nightF: 0, moc: [], o: new Map(), xep: [], thuDi: [], thuKey: '', texs: [], geos: [], mats: [], vatDat: [], xuaList: [], xuaFx: [], tetVung: [null, null, null], hoaBay: null, phao3D: null, ttInfo: [], _bienMats: [], _duongPts: [], _bacThangPts: [], _moVung: [true, true, true], _moAi: new Array(12).fill(true), _daMo: true, goi: null, daPos: null, batPos: null, tet: 1, setT: 3, setLoe: 0 });
+    this.c = { tx: -4.2, tz: 6.2, gx: -4.2, gz: 6.2, dist: 15.5, gDist: 15.5, vx: 0, vz: 0, keo: 0 }; this._v = new THREE.Vector3(); this._c = new THREE.Color();
   }
   _g(g) { this.geos.push(g); return g; }
   _m(m) { this.mats.push(m); return m; }
@@ -11612,71 +11856,57 @@ class Bando3D {
     const nhe = this.nhe = chat === 'nhe', S = daoNap(), cv = document.createElement('canvas'); cv.id = 'bando3d'; cv.width = Math.max(4, w); cv.height = Math.max(4, h); let r;
     try { r = new THREE.WebGLRenderer({ canvas: cv, antialias: !nhe, alpha: false, stencil: false, powerPreference: 'high-performance' }); } catch (e) { console.warn('bando3d', e); return false; }
     r.setPixelRatio(1); r.setSize(cv.width, cv.height, false); r.toneMapping = THREE.ACESFilmicToneMapping; r.toneMappingExposure = 1.12; r.shadowMap.enabled = !nhe; r.shadowMap.type = THREE.PCFShadowMap; r.shadowMap.autoUpdate = false;
-    const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, cv.width / Math.max(1, cv.height), 1.5, 190); Object.assign(this, { r, cv, s, cam, w: cv.width, h: cv.height, S });
-    this.hemi = new THREE.HemisphereLight(0xffffff, 0xbf9560, 1.6); this.sun = new THREE.DirectionalLight(0xffffff, 3); this.rim = new THREE.DirectionalLight(0xffffff, .5); this.rim.position.set(26, 18, -26); this.sun.castShadow = !nhe; this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -33, right: 33, top: 27, bottom: -27, near: 2, far: 110 }); this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .06; this.sun.target.position.set(0, 3, -2); s.add(this.hemi, this.sun, this.sun.target, this.rim);
-    s.background = new THREE.Color(); s.fog = new THREE.Fog(0xffffff, 62, 150);
+    const s = new THREE.Scene(), cam = new THREE.PerspectiveCamera(35, cv.width / Math.max(1, cv.height), 1.5, 460); Object.assign(this, { r, cv, s, cam, w: cv.width, h: cv.height, S });
+    this.hemi = new THREE.HemisphereLight(0xffffff, 0xbf9560, 1.6); this.sun = new THREE.DirectionalLight(0xffffff, 3); this.rim = new THREE.DirectionalLight(0xffffff, .5); this.rim.position.set(26, 18, -26); this.sun.castShadow = !nhe; this.sun.shadow.mapSize.set(2048, 2048); this.nangV = new THREE.Vector3(-20, 38, 24); this.bong = { x: 1e9, z: 0, y: 0, k: 0, cho: 0 }; this.sun.shadow.bias = -.0008; this.sun.shadow.normalBias = .06; s.add(this.hemi, this.sun, this.sun.target, this.rim);
+    s.background = new THREE.Color(); s.fog = new THREE.Fog(0xffffff, 62, 150); const gD = this.gD = new THREE.Group(); s.add(gD);
     this.phao3D = new PhaoHoa3D({ net: 2 }).them(s);
     const U = this.U = { gio: CL.gio, demK: { value: 0 }, tetK: { value: 1 }, vanK: { value: nhe ? 0 : 1 }, denMau: { value: new THREE.Color('#ffa24a') }, phaoP: { value: this.phao3D.den }, phaoM: { value: this.phao3D.denMau } }; this.matDat = this._m(matDao(U));
     for (const a of DAO_AI) { const wx = daoWX(a.x), wz = daoWZ(a.z), c = S && S.moc && S.moc[a.i]; this.moc.push({ ...a, wx, wz, wy: c ? c[1] : Math.max(.3, daoWY(a.x, a.z)), cx: c ? c[0] : wx, cz: c ? c[2] : wz }); }
     const dc = k => { const d = DAO_DAC[k]; return { x: d.x, z: d.z, wx: daoWX(d.x), wz: daoWZ(d.z), wy: Math.max(.3, daoWY(d.x, d.z)) }; }; this.daPos = dc('da'); this.batPos = dc('bat');
     if (S) { this._duongPts = S.duong; this._bacThangPts = S.bac; this.vatDat = S.vat.map(([wx, wz, r]) => ({ wx, wz, r, loai: 'vat' })); this._yAo = S.yAo; this._ySen = S.ySen; } else { for (const [, p] of DAO_TUYEN) for (const q of daoCong(p, .6)) { this._duongPts.push(q); if (this._bacThangPts.length < 60) this._bacThangPts.push(q); } }
-    this._dungDao(); this._dungNuoc(); this._dungMay(); this._dungHat(); this._dungTroi(); this._dungDau();
+    this._dungDao(); this._dungNuoc(); this.may = new DaoMay(this); if (S) this._dungGiong(); this._dungHat(); this._dungDau();
     this.troiCur = null; this._apTroi(daoTroi(12, 0), true); cv.addEventListener('webglcontextlost', e => { if (e.preventDefault) e.preventDefault(); this.mo_ = 0; }); this.mo_ = 1; return true;
   }
 
-  // đất, nhà, cây: gom theo ô. Đồ Tết gom riêng theo vùng để bật tắt.
+  // đất, nhà, cây, đồ Tết: gom theo ô. Ô nào gần chỗ đang xem thì dựng trước, còn lại mỗi khung dựng một ít; ô còn phủ mây thì chưa dựng đồ.
   _dungDao() {
     const S = this.S, nhe = this.nhe, den = S ? S.den : [], LD = new Map(), kd = (x, z) => Math.floor(x / 4) + ',' + Math.floor(z / 4); for (const d of den) { const R = Math.ceil(d[3] / 4); for (let i = -R; i <= R; i++) for (let j = -R; j <= R; j++) { const k = kd(d[0] + i * 4, d[2] + j * 4); if (!LD.has(k)) LD.set(k, []); LD.get(k).push(d); } }
-    const dd = [0, 0], chieu = (x, y, z, a, b, c) => { dd[0] = dd[1] = 0; const l = LD.get(kd(x, z)); if (l) for (const d of l) { const u = d[0] - x, v = d[1] - y, w = d[2] - z, q = u * u + v * v + w * w; if (q > d[3] * d[3]) continue; const e = Math.sqrt(q) + .001, f = 1 - e / d[3]; dd[d[4] ? 1 : 0] += f * f * (.3 + .7 * Math.max(0, (a * u + b * v + c * w) / e)) * d[5]; } dd[0] = Math.min(255, dd[0] * 255); dd[1] = Math.min(255, dd[1] * 255); return dd; };
-    const o = new Map(), vao = d => { const k = Math.floor((d[1] + 33) / DAO_O) + Math.floor((d[3] + 27.5) / DAO_O) * DAO_OX; if (!o.has(k)) o.set(k, []); o.get(k).push(d); }; this.manh = [];
-    if (!S) { const g = this._g(new THREE.PlaneGeometry(60, 48, 60, 48)); g.rotateX(-Math.PI / 2); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, daoWY(p.getX(i) / DAO_W, p.getZ(i) / DAO_W)); g.computeVertexNormals(); this.s.add(new THREE.Mesh(g, this._m(new THREE.MeshLambertMaterial({ color: 0x86a850 })))); this.tetVung = [0, 1, 2].map(() => { const q = new THREE.Group(); this.s.add(q); return q; }); return; }
-    const dat = S.oD.map(([k, x, z]) => [k, 0, 0, 0]); o.clear(); S.oD.forEach(([k, x, z], i) => { const key = Math.floor((x + 33) / DAO_O) + Math.floor((z + 27.5) / DAO_O) * DAO_OX; if (!o.has(key)) o.set(key, []); o.get(key).push(dat[i]); });
-    for (const d of S.cho) if (!(nhe && d[7])) vao(d);
-    for (const l of o.values()) { const g = daoGop(l, chieu); if (!g) continue; const m = new THREE.Mesh(this._g(g), this.matDat); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; this.s.add(m); this.manh.push(m); }
-    for (let v = 0; v < 3; v++) { const q = this.tetVung[v] = new THREE.Group(), ol = new Map(); this.s.add(q); for (const d of S.tet) if (d[8] === v && !(nhe && d[7])) { const k = Math.floor((d[1] + 33) / DAO_O); if (!ol.has(k)) ol.set(k, []); ol.get(k).push(d); } for (const l of ol.values()) { const g = daoGop(l, chieu); if (!g) continue; const m = new THREE.Mesh(this._g(g), this.matDat); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; q.add(m); } }
+    const dd = [0, 0]; this._chieuDen = (x, y, z, a, b, c) => { dd[0] = dd[1] = 0; const l = LD.get(kd(x, z)); if (l) for (const d of l) { const u = d[0] - x, v = d[1] - y, w = d[2] - z, q = u * u + v * v + w * w; if (q > d[3] * d[3]) continue; const e = Math.sqrt(q) + .001, f = 1 - e / d[3]; dd[d[4] ? 1 : 0] += f * f * (.3 + .7 * Math.max(0, (a * u + b * v + c * w) / e)) * d[5]; } dd[0] = Math.min(255, dd[0] * 255); dd[1] = Math.min(255, dd[1] * 255); return dd; };
+    this.tetVung = [0, 1, 2].map(() => { const q = new THREE.Group(); this.gD.add(q); return q; }); this.nho = new THREE.Group(); this.gD.add(this.nho); this.manh = [];
+    if (!S) { const g = this._g(new THREE.PlaneGeometry(98, 80, 98, 80)); g.rotateX(-Math.PI / 2); g.translate(13, 0, -4); const p = g.attributes.position; for (let i = 0; i < p.count; i++) p.setY(i, daoWY(p.getX(i) / DAO_W, p.getZ(i) / DAO_W)); g.computeVertexNormals(); this.gD.add(new THREE.Mesh(g, this._m(new THREE.MeshLambertMaterial({ color: 0x86a850 })))); return; }
+    const lay = (X, Z) => { const k = daoO(X, Z); let q = this.o.get(k); if (!q) { const i = k % DAO_OX, j = Math.floor(k / DAO_OX); q = { k, x: DAO_TO.x0 + (i + .5) * DAO_O, z: DAO_TO.z0 + (j + .5) * DAO_O, dat: [], vat: [], nho: [], tet: [], m: [], xong: 0, xongV: 0 }; this.o.set(k, q); } return q; };
+    for (const [k, x, z] of S.oD) lay(x, z).dat.push([k, 0, 0, 0]); for (const d of S.cho) if (!(nhe && d[7])) lay(d[1], d[3])[/dao_(co|lua|hoa|rakho|codam|lau|sen|beo|lan)/.test(d[0]) ? 'nho' : 'vat'].push(d); for (const d of S.tet) if (!(nhe && d[7])) lay(d[1], d[3]).tet.push(d);
+    const xa = new Map(); for (const k of S.oX || []) { const m = k.slice(6).split('_').map(Number); xa.set(m[0] + '_' + m[1], [[k, 0, 0, 0]]); } for (const d of S.xa || []) { const k = Math.floor((d[1] - DAO_TO.x0) / 51) + '_' + Math.floor((d[3] - DAO_TO.z0) / 48); if (!xa.has(k)) xa.set(k, []); xa.get(k).push(d); } this.xepXa = [...xa.values()];
+    this.xep = [...this.o.values()];
+  }
+  _luoiO(l, cha) { const g = l.length && daoGop(l, this._chieuDen); if (!g) return null; const m = new THREE.Mesh(this._g(g), this.matDat); m.castShadow = m.receiveShadow = true; m.matrixAutoUpdate = false; (cha || this.gD).add(m); return m; }
+  // dựng dần: n ô mỗi lần gọi, ưu tiên gần (x, z) thế giới. R: dựng hết trong bán kính
+  _dungO(x, z, n, R = 0) {
+    if (!this.S) return; let moi = 0; const che = q => this.may && this.may.ds && [[0, 0], [-1, -1], [1, -1], [-1, 1], [1, 1], [0, 1], [0, -1], [1, 0], [-1, 0]].every(([a, b]) => this.may.che((q.x + a * DAO_O * .5) / DAO_W, (q.z + b * DAO_O * .5) / DAO_W) > .93 || daoWY((q.x + a * DAO_O * .5) / DAO_W, (q.z + b * DAO_O * .5) / DAO_W) < -.3);
+    for (let v = 0; v < 400; v++) { let t = null, dt = 1e9; for (const q of this.xep) { if (q.cho) continue; const d = Math.hypot(q.x - x, q.z - z); if (d < dt) { dt = d; t = q; } } if (!t || dt > R && n <= 0) break; if (dt > R) n--;
+      if (!t.xong) { t.xong = 1; if (t.dat.length) { const m = this._luoiO(t.dat); t.m.push(m); this.manh.push(m); moi = 1; } }
+      if (che(t)) { t.cho = 1; continue; } const mv = this._luoiO(t.vat); if (mv) { t.m.push(mv); this.manh.push(mv); moi = 1; } this._luoiO(t.nho, this.nho); for (let v = 0; v < 3; v++) { const l = t.tet.filter(d => d[8] === v); if (l.length) this._luoiO(l, this.tetVung[v]); } this.xep.splice(this.xep.indexOf(t), 1); moi = 1; }
+    if (n > 0 && this.xepXa.length) { this._luoiO(this.xepXa.shift()); } if (moi) this.bong.ve = 1;
+  }
+
+  // mây giông ôm Đỉnh Sấm và tia sét nặn, chớp từng cái
+  _dungGiong() {
+    const S = this.S.giong; if (!S || !S.length || !LUOI.dao_giong) return; const g = daoGop(S.map(d => ['dao_giong', d[0], d[1], d[2], d[3], d[4]])), m = this.giong = new THREE.Mesh(this._g(g), this.matDat); m.castShadow = false; this.gD.add(m); this.set = []; S.slice(0, 3).forEach((d, i) => { const q = new THREE.Mesh(this._g(daoGop([['dao_set', 0, 0, 0, i * 1.3, 1.25]])), this._m(new THREE.MeshBasicMaterial({ color: 0xfff0b0 }))); q.position.set(d[0], d[1] - 3.6 * d[4] / 1.6, d[2] + 1.2); q.visible = false; this.gD.add(q); this.set.push(q); }); this.tSet = 2;
   }
 
   // đứng gần mới thấy lá: rải từng chiếc lá lên mặt tán cây đa, chỉ dựng khi vào màn leo cây
-  _dungLaDa() {
-    const d = this.S && this.S.cho.find(c => c[0] === 'dao_da'); this.laDa = new THREE.Group(); this.s.add(this.laDa); if (!d) return;
-    const g = daoGop([d]), p = g.attributes.position.array, c = g.attributes.mauDat.array, h = g.attributes.chat.array, nn = g.attributes.normal.array, ix = g.index.array, tg = [], tl = []; let tong = 0, sd = 777; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; };
-    for (let i = 0; i < ix.length; i += 3) { const a = ix[i], b = ix[i + 1], e = ix[i + 2]; if (!h[a * 4 + 3] || c[a * 4 + 1] < c[a * 4] + 12 || p[a * 3 + 1] < d[2] + 3.4 * d[5]) continue; const ux = p[b * 3] - p[a * 3], uy = p[b * 3 + 1] - p[a * 3 + 1], uz = p[b * 3 + 2] - p[a * 3 + 2], vx = p[e * 3] - p[a * 3], vy = p[e * 3 + 1] - p[a * 3 + 1], vz = p[e * 3 + 2] - p[a * 3 + 2]; tong += Math.hypot(uy * vz - uz * vy, uz * vx - ux * vz, ux * vy - uy * vx); tg.push(i); tl.push(tong); }
-    g.dispose(); if (!tg.length) return; const n = this.nhe ? 2400 : 6000, P = new Float32Array(n * 12), N = new Int8Array(n * 16), C = new Uint8Array(n * 16), H = new Uint8Array(n * 16), T = new Uint8Array(n * 4), I = new Uint16Array(n * 6), A = new THREE.Vector3(), B = new THREE.Vector3(), D = new THREE.Vector3(), K = new THREE.Vector3();
-    for (let q = 0, t = 0; q < n; q++) { const dich = (q + R()) / n * tong; while (t < tl.length - 1 && tl[t] < dich) t++; const i = tg[t], a = ix[i], b = ix[i + 1], e = ix[i + 2]; let u = R(), v = R(); if (u + v > 1) { u = 1 - u; v = 1 - v; } const w = 1 - u - v, L = (r, k, m) => r[a * m + k] * w + r[b * m + k] * u + r[e * m + k] * v;
-      A.set(L(p, 0, 3), L(p, 1, 3), L(p, 2, 3)); B.set(L(nn, 0, 4), L(nn, 1, 4), L(nn, 2, 4)).normalize(); D.set(R() - .5, R() * .5 - .75, R() - .5).addScaledVector(B, .55).normalize(); K.crossVectors(B, D).normalize(); const dai = .24 + R() * .17, rong = dai * (.27 + R() * .08), sg = .84 + R() * .44, vg = R() < .06 ? 26 : 0;
-      for (let k = 0; k < 4; k++) { const o = q * 4 + k, f = k === 0 ? -.1 : k === 3 ? 1 : .42, z = k === 1 ? 1 : k === 2 ? -1 : 0; P[o * 3] = A.x + D.x * dai * f + K.x * rong * z + B.x * (.035 - (z ? .02 : 0)); P[o * 3 + 1] = A.y + D.y * dai * f + K.y * rong * z + B.y * (.035 - (z ? .02 : 0)); P[o * 3 + 2] = A.z + D.z * dai * f + K.z * rong * z + B.z * (.035 - (z ? .02 : 0));
-        N[o * 4] = (B.x * .9 + K.x * z * .4) * 90; N[o * 4 + 1] = (B.y * .9 + K.y * z * .4 + .15) * 90; N[o * 4 + 2] = (B.z * .9 + K.z * z * .4) * 90; for (let m = 0; m < 3; m++) C[o * 4 + m] = Math.min(255, L(c, m, 4) * sg * (k === 3 ? 1.1 : k === 0 ? .86 : 1) + (m < 2 ? vg : 0)); H[o * 4] = Math.min(255, L(h, 0, 4) * 1.04 + 8); H[o * 4 + 1] = L(h, 1, 4); H[o * 4 + 2] = 0; H[o * 4 + 3] = Math.min(255, L(h, 3, 4) + (k === 3 ? 26 : 0)); }
-      const o = q * 4; I.set([o, o + 3, o + 1, o, o + 2, o + 3], q * 6); }
-    const G2 = this._g(new THREE.BufferGeometry()); G2.setAttribute('position', new THREE.BufferAttribute(P, 3)); G2.setAttribute('normal', new THREE.BufferAttribute(N, 4, true)); G2.setAttribute('mauDat', new THREE.BufferAttribute(C, 4, true)); G2.setAttribute('chat', new THREE.BufferAttribute(H, 4, true)); G2.setAttribute('denTet', new THREE.BufferAttribute(T, 1, true)); G2.setIndex(new THREE.BufferAttribute(I, 1)); G2.computeBoundingSphere(); const m = new THREE.Mesh(G2, this.matDat); m.receiveShadow = true; this.laDa.add(m);
-  }
-
   _dungNuoc() {
     const L = DAO_LUOI, S = this.S; let nx = L.nx, nz = L.nz, x0 = L.x0, z0 = L.z0, o = L.o, H = L.h; if (!H) { nx = 125; nz = 103; x0 = -31; z0 = -27; o = .5; H = new Float32Array(nx * nz); for (let i = 0; i < H.length; i++) H[i] = daoWY((x0 + i % nx * o) / DAO_W, (z0 + (i / nx | 0) * o) / DAO_W); }
     const t = this._tx(new THREE.DataTexture(DAO_NUA(H), nx, nz, 1028, 1016)); t.minFilter = t.magFilter = THREE.LinearFilter; t.needsUpdate = true; this.anhCao = t;
     const u = this.nuocU = { anhCao: { value: t }, anhVan: { value: vanDat() }, o: { value: new THREE.Vector4(x0 - o / 2, z0 - o / 2, 1 / (nx * o), 1 / (nz * o)) }, gio: CL.gio, demK: this.U.demK, mayK: { value: 1 }, sau: { value: new THREE.Color() }, nong: { value: new THREE.Color() }, bot: { value: new THREE.Color() }, troi: { value: new THREE.Color() }, nangH: { value: new THREE.Vector3(0, 1, 0) }, nangM: { value: new THREE.Color() }, trangH: { value: new THREE.Vector3(.12, .78, -.62).normalize().multiplyScalar(.5).addScalar(.5) }, suongM: { value: new THREE.Color() }, suong: { value: new THREE.Vector2(62, 150) }, phaoP: this.U.phaoP, phaoM: this.U.phaoM, denNuoc: { value: 1 } };
-    const mat = this._m(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, vertexShader: DAO_NUOC_MA.v, fragmentShader: DAO_NUOC_MA.f })), lam = (P, D, I, ro) => { const g = this._g(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('tin', new THREE.BufferAttribute(new Float32Array(D), 3)); g.setIndex(I); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.renderOrder = ro; this.s.add(m); return m; };
-    const P = [], D = [], I = []; for (const z of [-130, -40, 40, 90]) for (const x of [-140, -45, 45, 140]) { P.push(x, -.06, z); D.push(0, 1, 0); } for (let j = 0; j < 3; j++) for (let i = 0; i < 3; i++) { const a = i + j * 4; I.push(a, a + 4, a + 1, a + 1, a + 4, a + 5); } this.bien = lam(P, D, I, 1);
+    const mat = this._m(new THREE.ShaderMaterial({ uniforms: u, transparent: true, depthWrite: false, vertexShader: DAO_NUOC_MA.v, fragmentShader: DAO_NUOC_MA.f })), lam = (P, D, I, ro) => { const g = this._g(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(new Float32Array(P), 3)); g.setAttribute('tin', new THREE.BufferAttribute(new Float32Array(D), 3)); g.setIndex(I); g.computeBoundingSphere(); const m = new THREE.Mesh(g, mat); m.renderOrder = ro; this.gD.add(m); return m; };
+    const P = [], D = [], I = []; for (const z of [-420, -130, -20, 60, 300]) for (const x of [-420, -110, 0, 110, 420]) { P.push(x, -.06, z); D.push(0, 1, 0); } for (let j = 0; j < 4; j++) for (let i = 0; i < 4; i++) { const a = i + j * 5; I.push(a, a + 5, a + 1, a + 1, a + 5, a + 6); } this.bien = lam(P, D, I, 1);
     const p2 = [], d2 = [], i2 = [], den = S ? S.den : [], sang = (x, z) => { let q = 0; for (const e of den) { const d = Math.hypot(e[0] - x, e[2] - z); if (d < e[3] * 1.3) q += (1 - d / e[3] / 1.3) * e[5] * (e[4] ? this.U.tetK.value : 1); } return Math.min(1, q); };
-    for (const [cx, cz, rx, rz, rf, y] of [[-2.30, 1.00, 1.68, 1.44, daoHoAoR, S ? S.yAo : .6], [3.30, 1.48, 1.76, 1.48, daoHoSenR, S ? S.ySen : .7]]) { const b = p2.length / 3, n = 44, V = [0, .45, .8, .96, 1.07]; V.forEach((k, j) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, R = rf(a) * k, x = daoWX(cx + Math.cos(a) * rx * R), z = daoWZ(cz + Math.sin(a) * rz * R); p2.push(x, y, z); d2.push(1, Math.max(0, 1.04 - k), sang(x, z)); if (j && i2) { const q = b + (j - 1) * n, i1 = (i + 1) % n; i2.push(q + i, q + n + i1, q + n + i, q + i, q + i1, q + n + i1); } } }); }
-    if (S) { const b = p2.length / 3, K = [-1, -.62, 0, .62, 1]; S.song.forEach(([z, y], j) => { const zl = z / DAO_W, r = (.56 + (zl > 4.2 ? (zl - 4.2) * .24 : 0)) * DAO_W; for (const k of K) { const x = daoWX(daoSuoiX(zl)) + k * r; p2.push(x, y, z); d2.push(2, 1 - Math.abs(k), sang(x, z)); } if (j) for (let i = 0; i < 4; i++) { const q = b + (j - 1) * 5 + i; i2.push(q, q + 5, q + 1, q + 1, q + 5, q + 6); } });
+    const mat2 = [[DAO_HO.ao, S ? S.yAo : 1.5], [DAO_HO.sen, S ? S.ySen : 1.3]]; if (S && S.bun) mat2.push([{ x: S.bun[0], z: S.bun[1], rx: S.bun[2], rz: S.bun[3], rf: () => 1 }, S.bun[4], 1]);
+    for (const [h, y, bun] of mat2) { const b = p2.length / 3, n = 52, V = [0, .45, .8, .96, 1.07]; V.forEach((k, j) => { for (let i = 0; i < n; i++) { const a = i / n * 2 * Math.PI, R = h.rf(a) * k, x = daoWX(h.x + Math.cos(a) * h.rx * R), z = daoWZ(h.z + Math.sin(a) * h.rz * R); p2.push(x, y, z); d2.push(1, bun ? .12 : Math.max(0, 1.04 - k), sang(x, z)); if (j) { const q = b + (j - 1) * n, i1 = (i + 1) % n; i2.push(q + i, q + n + i1, q + n + i, q + i, q + i1, q + n + i1); } } }); }
+    if (S) { const b = p2.length / 3, K = [-1, -.62, 0, .62, 1]; S.song.forEach(([z, y], j) => { const zl = z / DAO_W, r = daoSuoiR(zl) * 1.06 * DAO_W; for (const k of K) { const x = daoWX(daoSuoiX(zl)) + k * r; p2.push(x, y, z); d2.push(2, 1 - Math.abs(k), sang(x, z)); } if (j) for (let i = 0; i < 4; i++) { const q = b + (j - 1) * 5 + i; i2.push(q, q + 5, q + 1, q + 1, q + 5, q + 6); } });
       if (S.thac) { const c = p2.length / 3; S.thac.forEach(([x, y, z, r], j) => { for (const k of [-1, -.35, .35, 1]) { p2.push(x + k * r, y, z); d2.push(3, k * .5 + .5, j * .9); } if (j) for (let i = 0; i < 3; i++) { const q = c + (j - 1) * 4 + i; i2.push(q, q + 4, q + 1, q + 1, q + 4, q + 5); } }); } }
     this.ho = lam(p2, d2, i2, 2);
-  }
-
-  // mây che chỗ chưa mở: mỗi cụm một lưới, tan ra bằng một số uP trong mã vẽ
-  _cum(puffs, cx, cz) {
-    const ds = puffs.map(([x, y, z, sx, sy], i) => ['dao_may' + i % 2, x - cx, y, z - cz, i * 1.9, sx, sy]), co = this.S && typeof LUOI !== 'undefined' && LUOI.dao_may0, mat = this._m(new THREE.MeshLambertMaterial({ color: 0xffffff })); let g;
-    if (co) g = daoGop(ds); else { g = new THREE.BufferGeometry(); const b = new THREE.SphereGeometry(1, 10, 7), n = b.attributes.position.count, P = new Float32Array(n * 3 * ds.length), N = new Float32Array(n * 3 * ds.length), I = []; ds.forEach((d, k) => { for (let i = 0; i < n; i++) { P.set([d[1] + b.attributes.position.getX(i) * d[5], d[2] + b.attributes.position.getY(i) * d[6], d[3] + b.attributes.position.getZ(i) * d[5]], (k * n + i) * 3); N.set([b.attributes.normal.getX(i), b.attributes.normal.getY(i), b.attributes.normal.getZ(i)], (k * n + i) * 3); } for (const q of b.index.array) I.push(q + k * n); }); b.dispose(); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('normal', new THREE.BufferAttribute(N, 3)); g.setIndex(I); g.computeBoundingSphere(); }
-    const n = g.attributes.position.count, moi = n / ds.length, A = new Float32Array(n * 3); let v = 0; ds.forEach((d, k) => { const m = co ? hinhLuoi(d[0]).attributes.position.count : moi; for (let i = 0; i < m; i++, v++) A.set([d[1], d[2], d[3]], v * 3); }); g.setAttribute('tam', new THREE.BufferAttribute(A, 3)); g.boundingSphere.radius += 9;
-    const uP = { value: 0 }; mat.onBeforeCompile = s => { s.uniforms.uP = uP; s.uniforms.gio = CL.gio; s.uniforms.demK = this.U.demK; s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nattribute vec3 tam; uniform float uP, gio; varying float vY;').replace('#include <begin_vertex>', `#include <begin_vertex>
-vec3 l = position - tam; vY = l.y; float e = 1. - pow(1. - uP, 3.), a = atan(tam.z, tam.x + .01) + e * .95; transformed = tam + l * (1. + sin(gio * .9 + tam.x + tam.z) * .03) * max(.02, 1. + sin(uP * 3.14) * .2 - e); transformed += vec3(cos(a), .42, sin(a)) * e * 7.5; transformed.y += sin(gio * .8 + tam.x * .7 + tam.z) * .12;`); s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\nvarying float vY; uniform float demK;').replace('#include <color_fragment>', 'diffuseColor.rgb *= mix(vec3(.72, .78, .9), vec3(1.), smoothstep(-.9, .5, vY)) * mix(vec3(1.), vec3(1.5, 1.05, .5), demK);'); }; mat.customProgramCacheKey = () => 'daomay';
-    const q = new THREE.Mesh(this._g(g), mat); q.position.set(cx, 0, cz); q.userData = { uP, mat, k: 1 }; this.s.add(q); return q;
-  }
-  _dungMay() {
-    const y = (x, z) => Math.max(.3, daoWY(x, z)); for (const m of this.moc) { const P = []; for (let i = 0; i < 7; i++) { const a = i * 2.4, r = i ? 1.5 + (i % 3) * .55 : 0; P.push([m.wx + Math.cos(a) * r, m.wy + 1.35 + (i % 3) * .55 + (i ? 0 : 1), m.wz + .5 + Math.sin(a) * r * .8, 1.8 + (i % 2) * .4, 1.2 + (i % 3) * .2]); } this.suong.push(this._cum(P, m.wx, m.wz)); }
-    const d = this.daPos, Q = []; for (let i = 0; i < 12; i++) { const a = i * 2.1, r = i ? 2 + (i % 4) * 1.3 : 0; Q.push([d.wx + Math.cos(a) * r, d.wy + 1.5 + (i % 5) * 1.7, d.wz + Math.sin(a) * r * .8, 2.4 + (i % 2) * .6, 1.7]); } this.suongDa = this._cum(Q, d.wx, d.wz);
-    const V = [null, [[1.6, 4.3], [3.6, 1.7], [5.8, 4.1], [7.1, 5.0], [7.9, .6], [4.4, 3.2], [6.6, 2.2], [2.4, 3.0], [4.2, 5.1], [9.2, .9], [2.6, .6], [5.1, .8]], [[5.0, -2.4], [1.8, -3.5], [-2.5, -4.6], [1.4, -6.3], [-.5, -3.6], [3.6, -4.4], [-4.2, -5.6], [4.4, -6.2], [6.6, -4.4], [-2.6, -6.6], [3.2, -2.4], [-.6, -5.4]]];
-    for (let v = 1; v < 3; v++) { const P = []; V[v].forEach(([x, z], i) => { for (let k = 0; k < 2; k++) P.push([daoWX(x) + (k ? 1.7 : -.8), y(x, z) + 1.5 + (i % 3) * .9 + k * .8, daoWZ(z) + (k ? 1.1 : -.5), 3.3 + (i % 2) * .7, 2.1]); }); const c = DAO_VUNG[v]; this.suongVung[v] = this._cum(P, daoWX(c.x), daoWZ(c.z)); }
   }
 
   // hạt bay: cánh hoa, đom đóm, bụi nắng. Đường bay tính trong mã vẽ, chạm đất theo ảnh cao độ
@@ -11684,35 +11914,20 @@ vec3 l = position - tam; vY = l.y; float e = 1. - pow(1. - uP, 3.), a = atan(tam
     let sd = 4242; const R = () => { sd = (Math.imul(sd, 1664525) + 1013904223) >>> 0; return sd / 4294967296; }, lam = (n, f, vs, fs, u) => { const P = new Float32Array(n * 3), D = new Float32Array(n * 4); for (let i = 0; i < n; i++) { const [p, d] = f(i); P.set(p, i * 3); D.set(d, i * 4); } const g = this._g(new THREE.BufferGeometry()); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('d', new THREE.BufferAttribute(D, 4)); g.boundingSphere = new THREE.Sphere(new THREE.Vector3(), 1e4); const U = Object.assign({ gio: CL.gio, anhCao: { value: this.anhCao }, o: this.nuocU.o, moV: { value: new THREE.Vector3(1, 1, 1) }, man: { value: 1 }, op: { value: 1 } }, u), m = new THREE.Points(g, this._m(new THREE.ShaderMaterial({ uniforms: U, transparent: true, depthWrite: false, blending: u && u.cong ? THREE.AdditiveBlending : THREE.NormalBlending, vertexShader: `uniform sampler2D anhCao; uniform vec4 o; uniform vec3 moV; uniform float gio, man, op; attribute vec4 d; varying vec4 vC; varying float vQ; float dat(vec2 p) { return max(0., texture2D(anhCao, (p - o.xy) * o.zw).r); } void main() { ${vs} vec4 mv = viewMatrix * vec4(p, 1.); float mo = d.x < .5 ? moV.x : d.x < 1.5 ? moV.y : moV.z; vC.a *= op * mo; gl_PointSize = vC.a < .01 ? 0. : co * man / max(-mv.z, 10.); gl_Position = projectionMatrix * mv; }`, fragmentShader: `varying vec4 vC; varying float vQ; void main() { vec2 q = gl_PointCoord - .5; ${fs}
 #include <tonemapping_fragment>
 #include <colorspace_fragment>
-}` }))); m.renderOrder = 6; this.s.add(m); m.U = U; return m; };
+}` }))); m.renderOrder = 6; this.gD.add(m); m.U = U; return m; };
     const nhe = this.nhe ? .5 : 1, cho = i => { const v = i % 3, b = DAO_BAI[v]; return [v, daoWX(b.x0 - .6 + R() * (b.x1 - b.x0 + 1.2)), daoWZ(b.z0 - .5 + R() * (b.z1 - b.z0 + 1))]; };
     for (let i = 0; i < 120; i++) this.ttInfo.push({ v: i % 3, ph: R() * 6.28, sp: .35 + R() * .55 });
     // cánh đào (hồng) và cánh mai (vàng) rơi nghiêng theo gió
-    this.hoaBay = lam(210 * nhe | 0, i => { const [v, x, z] = cho(i); return [[x, R(), z], [v, R(), v === 1 ? 1 : R() < .12 ? 1 : 0, R()]]; }, `float s = fract(position.y + gio * (.045 + d.w * .035)); vec3 p = vec3(position.x + sin(gio * .8 + d.y * 40.) * .7 + s * 2.2, 0., position.z + cos(gio * .6 + d.y * 23.) * .5); p.y = dat(p.xz) + .15 + (1. - s) * 7.5; vC = vec4(d.z > .5 ? vec3(1., .66, .08) : mix(vec3(.93, .22, .4), vec3(1., .5, .62), d.w), smoothstep(0., .08, s) * (1. - smoothstep(.93, 1., s))); vQ = gio * (1.5 + d.w * 2.) + d.y * 30.; float co = 185.;`, `float c = cos(vQ), s = sin(vQ); q = mat2(c, -s, s, c) * q; q.y /= .45 + .4 * abs(sin(vQ * .7)); float r = length(q * vec2(1., 1.)) + q.x * .28; if (r > .36) discard; gl_FragColor = vec4(vC.rgb * (.8 + q.x), vC.a * .95);`);
-    this.ttMesh = lam(150 * nhe | 0, i => { const [v, x, z] = cho(i); return [[x, R(), z], [v, R(), R(), R()]]; }, `vec3 p = position; p.xz += vec2(sin(gio * (.3 + d.y * .4) + d.z * 30.), cos(gio * (.25 + d.w * .4) + d.y * 20.)) * 1.3; p.y = dat(p.xz) + .5 + position.y * 3.2 + sin(gio * .7 + d.z * 9.) * .4; float nh = pow(.5 + .5 * sin(gio * (1.1 + d.w) + d.y * 50.), 3.); vC = vec4(d.x > 1.5 ? vec3(1., .5, .15) : vec3(.72, 1., .28), nh); vQ = 0.; float co = 150.;`, `float r = length(q); float a = (1. - smoothstep(.02, .16, r)) + (1. - smoothstep(.05, .5, r)) * .28; gl_FragColor = vec4(vC.rgb * a * vC.a * 1.4, 1.);`, { cong: 1 });
+    this.hoaBay = lam(420 * nhe | 0, i => { const [v, x, z] = cho(i); return [[x, R(), z], [v, R(), v === 1 ? 1 : R() < .12 ? 1 : 0, R()]]; }, `float s = fract(position.y + gio * (.045 + d.w * .035)); vec3 p = vec3(position.x + sin(gio * .8 + d.y * 40.) * .7 + s * 2.2, 0., position.z + cos(gio * .6 + d.y * 23.) * .5); p.y = dat(p.xz) + .15 + (1. - s) * 7.5; vC = vec4(d.z > .5 ? vec3(1., .66, .08) : mix(vec3(.93, .22, .4), vec3(1., .5, .62), d.w), smoothstep(0., .08, s) * (1. - smoothstep(.93, 1., s))); vQ = gio * (1.5 + d.w * 2.) + d.y * 30.; float co = 185.;`, `float c = cos(vQ), s = sin(vQ); q = mat2(c, -s, s, c) * q; q.y /= .45 + .4 * abs(sin(vQ * .7)); float r = length(q * vec2(1., 1.)) + q.x * .28; if (r > .36) discard; gl_FragColor = vec4(vC.rgb * (.8 + q.x), vC.a * .95);`);
+    this.ttMesh = lam(300 * nhe | 0, i => { const [v, x, z] = cho(i); return [[x, R(), z], [v, R(), R(), R()]]; }, `vec3 p = position; p.xz += vec2(sin(gio * (.3 + d.y * .4) + d.z * 30.), cos(gio * (.25 + d.w * .4) + d.y * 20.)) * 1.3; p.y = dat(p.xz) + .5 + position.y * 3.2 + sin(gio * .7 + d.z * 9.) * .4; float nh = pow(.5 + .5 * sin(gio * (1.1 + d.w) + d.y * 50.), 3.); vC = vec4(d.x > 1.5 ? vec3(1., .5, .15) : vec3(.72, 1., .28), nh); vQ = 0.; float co = 150.;`, `float r = length(q); float a = (1. - smoothstep(.02, .16, r)) + (1. - smoothstep(.05, .5, r)) * .28; gl_FragColor = vec4(vC.rgb * a * vC.a * 1.4, 1.);`, { cong: 1 });
     // đèn trời thả lên đêm Tết
-    this.denTroi = lam(26, i => { const [v, x, z] = cho(i); return [[x, R(), z], [v, R(), R(), R()]]; }, `float s = fract(position.y + gio * (.016 + d.w * .01)); vec3 p = vec3(position.x + sin(gio * .25 + d.y * 20.) * 1.5 + s * 5., 0., position.z + cos(gio * .2 + d.z * 20.) * 1.2); p.y = 1.5 + d.z * 2. + s * 19.; vC = vec4(vec3(1., .46, .13), smoothstep(0., .1, s) * (1. - smoothstep(.75, 1., s))); vQ = d.y; float co = 620.;`, `vec2 e = q * vec2(1.25, 1.); float th = (1. - smoothstep(.17, .2, length(vec2(e.x * (1. + e.y * .5), e.y * .82)))); float a = (1. - smoothstep(.1, .5, length(q))) * .3; vec3 c = mix(vec3(1.3, .62, .2), vec3(1.5, 1.05, .5), smoothstep(.02, .17, q.y)) * th + vC.rgb * a * (1. - th); gl_FragColor = vec4(c, max(th, a) * vC.a);`);
+    this.denTroi = lam(44, i => { const [v, x, z] = cho(i); return [[x, R(), z], [v, R(), R(), R()]]; }, `float s = fract(position.y + gio * (.016 + d.w * .01)); vec3 p = vec3(position.x + sin(gio * .25 + d.y * 20.) * 1.5 + s * 5., 0., position.z + cos(gio * .2 + d.z * 20.) * 1.2); p.y = 1.5 + d.z * 2. + s * 19.; vC = vec4(vec3(1., .46, .13), smoothstep(0., .1, s) * (1. - smoothstep(.75, 1., s))); vQ = d.y; float co = 620.;`, `vec2 e = q * vec2(1.25, 1.); float th = (1. - smoothstep(.17, .2, length(vec2(e.x * (1. + e.y * .5), e.y * .82)))); float a = (1. - smoothstep(.1, .5, length(q))) * .3; vec3 c = mix(vec3(1.3, .62, .2), vec3(1.5, 1.05, .5), smoothstep(.02, .17, q.y)) * th + vC.rgb * a * (1. - th); gl_FragColor = vec4(c, max(th, a) * vC.a);`);
   }
 
-  // bầu trời chỉ dùng khi đứng dưới gốc đa nhìn lên: một tấm phủ kín, trăng sao mây tính trong mã vẽ
-  _dungTroi() {
-    const n = this.nuocU, u = this.troiU = { tren: n.troi, chan: n.suongM, demK: this.U.demK, trangV: { value: new THREE.Vector4(.3, .56, .04, 1) }, nangH: n.nangH, nangM: n.nangM, gio: CL.gio, anhVan: { value: vanDat() }, phaoP: this.U.phaoP, phaoM: this.U.phaoM, mat: { value: this.cam.matrixWorld }, cx: { value: new THREE.Vector2(1, 1) }, goc: { value: this.cam.position } };
-    const m = new THREE.Mesh(this._g(new THREE.PlaneGeometry(2, 2)), this._m(new THREE.ShaderMaterial({ uniforms: u, depthWrite: false, vertexShader: 'uniform mat4 mat; uniform vec2 cx; uniform vec4 trangV; varying vec3 vD; varying float vT; void main() { vD = (mat * vec4(position.x * cx.x, position.y * cx.y, -1., 0.)).xyz; vT = dot(vD, trangV.xyz * 2. - 1.); gl_Position = vec4(position.xy, .99999, 1.); }', fragmentShader: `varying vec3 vD; varying float vT; uniform vec3 tren, chan, nangH, nangM, goc; uniform float demK, gio; uniform sampler2D anhVan; uniform vec4 phaoP[2]; uniform vec3 phaoM[2];
-#define NH (nangH * 2. - 1.)
-void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan, tren, 1. - exp(-h * 4.2)); float t = vT / length(vD);
-  c += nangM * (pow(max(0., dot(d, normalize(vec3(NH.x, .16, -abs(NH.z))))), 9.) * .16) * (1. - demK);
-  if (demK > .3) { vec2 g = vec2(atan(d.x, -d.z), d.y) * 62., k = floor(g); float q = fract(sin(dot(k, vec2(12.99, 78.23))) * 43758.5); vec2 f = fract(g) - .5 - (vec2(fract(q * 91.), fract(q * 53.)) - .5) * .6; c += vec3(.85, .92, 1.) * step(.86, q) * (1. - smoothstep(.02, .11 + .08 * fract(q * 17.), length(f))) * smoothstep(.02, .16, d.y) * demK * (.55 + .45 * sin(gio * (1. + q * 2.) + q * 80.)); float dia = smoothstep(.99925, .9994, t), l = texture2D(anhVan, d.xy * 2.4, 1.).b; c = mix(c, vec3(1., .95, .8) * (.6 + l * .62), dia * demK); float gt = acos(clamp(t, -1., 1.)), nt = texture2D(anhVan, d.xy * .6 + gio * .004, 1.5).b, vt = gt + (nt - .5) * .1; c += (vec3(.62, .76, 1.) * exp(-gt * gt * 60.) * .3 + vec3(.05, .085, .2) * exp(-gt * 5.) + vec3(.5, .26, .1) * smoothstep(.07, 0., abs(vt - .19)) * .2) * demK * (1. - dia); }
-  vec2 m = d.xz / (d.y + .22); float a = texture2D(anhVan, m * .05 + gio * .0012, 2.5).b * .6 + texture2D(anhVan, m * .13 - gio * .0008, 1.5).b * .4, may = smoothstep(.5, .74, a) * smoothstep(.03, .2, d.y); c = mix(c, mix(vec3(1.), vec3(.24, .3, .5), demK) * mix(.9, 1.05, a), may * mix(.62, .4, demK));
-  for (int i = 0; i < 2; i++) if (phaoP[i].w > .01) { float q = max(0., dot(d, normalize(phaoP[i].xyz - goc))); c += phaoM[i] * phaoP[i].w * (pow(q, 40.) * .22 + pow(q, 8.) * .07) * (1. + may * 1.2); }
-  gl_FragColor = vec4(c, 1.);
-  #include <tonemapping_fragment>
-  #include <colorspace_fragment>
-}` }))); m.frustumCulled = false; m.renderOrder = -10; m.visible = false; this.s.add(m); this.troi = m;
-  }
 
   _dungDau() { // vòng chỉ ải nên đánh, ngôi sao trên ải, bóng chân thú
     const vg = this._g(new THREE.PlaneGeometry(1, 1)), vm = this._m(new THREE.ShaderMaterial({ uniforms: { gio: CL.gio }, transparent: true, depthWrite: false, vertexShader: 'varying vec2 u; void main() { u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; uniform float gio; void main() { float r = length(u), a = atan(u.y, u.x), v = (1. - smoothstep(0., .1, abs(r - .8))) * (.55 + .45 * smoothstep(-.2, .5, sin(a * 8. - gio * 2.2))), s = (1. - smoothstep(.2, 1., r)) * .22; gl_FragColor = vec4(mix(vec3(1., .5, .06), vec3(1., .86, .36), v), max(v, s)); }' }));
-    const g = new THREE.Group(), vong = new THREE.Mesh(vg, vm); vong.rotation.x = -Math.PI / 2; vong.scale.setScalar(4.4); vong.position.y = .3; vong.renderOrder = 4; g.add(vong); let sao; if (this.S && LUOI.dao_sao) { sao = new THREE.Mesh(hinhLuoi('dao_sao'), this._m(matDat({ vai: 1.4, rung: 0 }))); } else sao = new THREE.Mesh(this._g(new THREE.SphereGeometry(.4, 10, 8)), this._m(new THREE.MeshLambertMaterial({ color: 0xffc83a, emissive: 0xc07a10 }))); g.add(sao); this.goi = { g, vong, sao }; this.s.add(g);
+    const g = new THREE.Group(), vong = new THREE.Mesh(vg, vm); vong.rotation.x = -Math.PI / 2; vong.scale.setScalar(4.4); vong.position.y = .3; vong.renderOrder = 4; g.add(vong); let sao; if (this.S && LUOI.dao_sao) { sao = new THREE.Mesh(hinhLuoi('dao_sao'), this._m(matDat({ vai: 1.4, rung: 0 }))); } else sao = new THREE.Mesh(this._g(new THREE.SphereGeometry(.4, 10, 8)), this._m(new THREE.MeshLambertMaterial({ color: 0xffc83a, emissive: 0xc07a10 }))); g.add(sao); this.goi = { g, vong, sao }; this.gD.add(g);
     this._gVong = this._g(new THREE.RingGeometry(.24, .36, 24)); this._mVong = this._m(new THREE.MeshBasicMaterial({ color: 0xe6ffff, transparent: true, opacity: .58, side: THREE.DoubleSide, depthWrite: false })); this._gBong = this._g(new THREE.PlaneGeometry(1.15, 1.15));
     this._mBong = this._m(new THREE.ShaderMaterial({ transparent: true, depthWrite: false, vertexShader: 'varying vec2 u; void main() { u = uv * 2. - 1.; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }', fragmentShader: 'varying vec2 u; void main() { float a = max(0., 1. - length(u)); gl_FragColor = vec4(.1, .07, .12, a * (2. - a) * .5); }' }));
   }
@@ -11743,7 +11958,7 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
     const wx = daoWX(x), wz = daoWZ(z);
     if (kieu === 'bay') {
       // Thú bay lượn tự do trên mọi địa hình trong phạm vi đảo (chỉ tránh chồng nhau)
-      if (Math.abs(x) > 9.4 || z < -6.8 || z > 6.2) return false;
+      if (x < -11 || x > 16.8 || z < -9 || z > 10 || this.may && this.may.che(x, z) > .25) return false;
       for (const o of this.thuDi) {
         if (o.id === boId) continue;
         if (Math.hypot(wx - daoWX(o.x), wz - daoWZ(o.z)) < 2.6) return false;
@@ -11753,7 +11968,7 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
     if (kieu === 'nuoc') {
       // Thú thủy tự do bơi lội khắp 2 hồ lớn thoáng đãng (Ao Làng, Đầm Sen) và Sông Làng!
       const inf = daoNuocInfo(x, z);
-      if (!inf.nuoc || inf.loai === 'bien') return false;
+      if (!inf.nuoc || inf.loai === 'bien' || this.may && this.may.che(x, z) > .25) return false;
       for (const o of this.thuDi) {
         if (o.id === boId) continue;
         if (Math.hypot(wx - daoWX(o.x), wz - daoWZ(o.z)) < 1.8) return false;
@@ -11761,7 +11976,7 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
       return true;
     }
     // Thú đất / núi: đứng vững trên đất liền, TUYỆT ĐỐI tránh vách núi dựng đứng (> 36 độ) trừ khi đi đúng trên đường bậc thang!
-    if (!datLienAnToan(wx, wz, 0.82, 0.16)) return false;
+    if (!datLienAnToan(wx, wz, 0.82, 0.12) || this.may && this.may.che(x, z) > .25) return false;
     const onStairs = this._ganBacThang(wx, wz);
     if (!onStairs && daoDoDoc(x, z) > 0.58) return false;
     for (const v of this.vatDat) {
@@ -11805,19 +12020,19 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
 
     for (const p of this.thuDi) {
       if (p.con) { try { p.con.huy(); } catch (_) {} }
-      this.s.remove(p.grp);
+      this.gD.remove(p.grp);
     }
     this.thuDi = [];
 
     const BAI_DEP = [
-      [[-7.3, 3.6], [-5.9, 2.3], [-4.8, 4.7], [-6.4, -1.7], [-2.9, 2.9]],
-      [[2.4, 4.0],  [4.9, 2.4],  [6.9, 3.5],  [5.4, 4.8],   [7.5, 0.9]],
-      [[4.6, -2.2], [1.4, -3.2], [-2.0, -4.4],[1.4, -5.6],  [2.6, -3.3]],
+      [[-8.9, 8.6], [-2.9, 7.3], [-3.3, 3.4], [-0.5, 8.5], [-5.3, -0.2]],
+      [[11.0, 5.2], [13.0, 7.2], [7.3, 7.0],  [15.2, 5.4], [6.2, 2.6]],
+      [[12.2, -0.9], [6.6, -3.9], [14.6, -0.6], [9.6, -1.4], [8.7, -4.0]],
     ];
     const HO_DEP = [
-      [[-1.3, 0.8], [-2.6, 1.4], [-0.1, 2.0], [0.1, 4.2]],
-      [[2.7, 1.3],  [4.1, 1.9],  [3.5, 2.3],  [0.2, 0.8]],
-      [[2.8, 1.8],  [-1.4, 1.5], [0.0, 1.0],  [4.0, 1.3]],
+      [[0.3, 3.6],  [1.9, 2.5],  [4.3, 1.2],  [3.1, 7.4]],
+      [[7.4, 3.6],  [9.9, 3.2],  [8.8, 4.4],  [4.1, 3.6]],
+      [[2.9, -2.6], [3.5, -0.6], [8.2, 2.4],  [0.6, 2.4]],
     ];
     const demV = [0, 0, 0];
 
@@ -11834,7 +12049,7 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
           for (const pt of presets) {
             if (this._viTriThuTot(pt[0], pt[1], p.id, false, 'nuoc')) { x = pt[0]; z = pt[1]; found = true; break; }
           }
-          if (!found) { x = daoSuoiX(1.2 + idx * 0.45); z = 1.2 + idx * 0.45; found = true; }
+          if (!found) { z = idx * 0.9; x = daoSuoiX(z); found = true; }
         } else {
           for (let tr = 0; tr < 48; tr++) {
             const rx = b.x0 + 0.5 + ((tr * 19 + idx * 7) % 37) / 37 * (b.x1 - b.x0 - 1.0);
@@ -11864,7 +12079,7 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
       const holder = new THREE.Group();
       holder.position.y = kieu === 'bay' ? 1.15 : 0;
       grp.add(holder);
-      this.s.add(grp);
+      this.gD.add(grp);
 
       const rec = {
         id: p.id, evo: p.evo || 0, que: q, el: p.el || '', kieu,
@@ -11912,72 +12127,56 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
     this.cam.updateProjectionMatrix();
   }
 
-  keo(dx, dy, vw, vh) {
-    const he = this.c.dist / Math.max(240, vh) * 0.92;
-    this.c.gx = Math.min(8.6, Math.max(-8.6, this.c.gx - dx * he));
-    this.c.gz = Math.min(6.6, Math.max(-6.8, this.c.gz - dy * he));
-    this.c.tx = this.c.gx;
-    this.c.tz = this.c.gz;
-    this.c.vx = -dx * he;
-    this.c.vz = -dy * he;
-  }
-
+  // xa: 0 nhìn gần như thường, 1 nhìn trọn cả đảo lớn
+  get xaK() { return daoEm(26, 88, this.c.dist); }
+  _kep(x, z) { const K = DAO_KHUNG, c = this.c, k = daoEm(26, 88, c.gDist); return [Math.min(K.x1 - k * 19, Math.max(K.x0 + k * 10, x)), Math.min(K.z1 - k * 18, Math.max(K.z0 + k * 3.5, z))]; }
+  keo(dx, dy, vw, vh) { const c = this.c, he = c.dist / Math.max(240, vh) * .92; [c.gx, c.gz] = this._kep(c.gx - dx * he, c.gz - dy * he); c.tx = c.gx; c.tz = c.gz; c.vx = -dx * he; c.vz = -dy * he; }
   thaKeo() { this.c.keo = 0; }
-
-  phong(he) { this.c.gDist = Math.min(24.5, Math.max(10.2, this.c.gDist * he)); }
-
-  toi(x, z, dist) {
-    this.c.gx = Math.min(8.6, Math.max(-8.6, x));
-    this.c.gz = Math.min(6.6, Math.max(-6.8, z));
-    this.c.vx = this.c.vz = 0;
-    if (dist != null) this.c.gDist = Math.min(24.5, Math.max(10.2, dist));
-  }
-
-  ngay(x, z, dist) {
-    this.toi(x, z, dist);
-    this.c.tx = this.c.gx;
-    this.c.tz = this.c.gz;
-    this.c.dist = this.c.gDist;
-  }
+  phong(he) { const c = this.c; c.gDist = Math.min(DAO_KHUNG.xa, Math.max(DAO_KHUNG.gan, c.gDist * he)); [c.gx, c.gz] = this._kep(c.gx, c.gz); }
+  toi(x, z, dist) { const c = this.c; if (dist == null && c.gDist > 30) dist = 20; if (dist != null) c.gDist = Math.min(DAO_KHUNG.xa, Math.max(DAO_KHUNG.gan, dist)); [c.gx, c.gz] = this._kep(x, z); c.vx = c.vz = 0; }
+  ngay(x, z, dist) { const c = this.c; this.toi(x, z, dist); c.tx = c.gx; c.tz = c.gz; c.dist = c.gDist; this._yc = null; }
 
   nhayThu(id) { const p = this.thuDi.find(u => u.id === id); if (p) p.nhay = 1; }
 
   // ---- mây tan khi mở ải ----
+  // req: { ais: [...], vungs: [...], da }. Trước khi gọi, biển mây lùi về lúc các chỗ ấy chưa mở rồi mới tan dần
   xuaMay(req = {}) {
-    if (!this.mo_) return; const ais = Array.isArray(req.ais) ? req.ais : [], vs = Array.isArray(req.vungs) ? req.vungs : []; let f = null, xa = 15.2;
-    const them = (k, id, m, x, y, z, big) => { if (!m || this.xuaList.some(q => q.k === k && q.id === id)) return; m.visible = true; m.userData.k = 1; m.userData.uP.value = 0; this.xuaList.push({ k, id, m, t: 0, dur: big ? 2.15 : 1.75 }); this.xuaFx.push({ t: 0, dur: big ? 2.1 : 1.7 }); if (this.tet) for (let i = 0; i < (big ? 3 : 1); i++) this.phao3D.ban(x + (i - 1) * (big ? 3 : 0), y + 6 + i, z - 1, { R: big ? 3.4 : 2.4, cao: 5, song: 2 }); };
-    for (const v of vs) if (this.suongVung[v] && DAO_VUNG[v]) { const d = DAO_VUNG[v]; them('vung', v, this.suongVung[v], daoWX(d.x), Math.max(.6, daoWY(d.x, d.z)), daoWZ(d.z), true); f = d; xa = 17.5; }
-    for (const i of ais) { const m = this.moc[i]; if (m) { them('ai', i, this.suong[i], m.wx, m.wy, m.wz, false); if (!f) f = m; } }
-    if (req.da) { them('da', 'da', this.suongDa, this.daPos.wx, this.daPos.wy, this.daPos.wz, false); if (!f) f = this.daPos; } if (f) this.toi(f.x, f.z, xa);
+    if (!this.mo_) return; const ais = (Array.isArray(req.ais) ? req.ais : []).filter(i => this.moc[i]), vs = (Array.isArray(req.vungs) ? req.vungs : []).filter(v => DAO_VUNG[v]); let f = null, xa = 17; const them = (k, id, x, y, z, to) => { if (this.xuaList.some(q => q.k === k && q.id === id)) return; this.xuaList.push({ k, id, t: 0, dur: to ? 2.15 : 1.9 }); if (this.tet) for (let i = 0; i < (to ? 3 : 1); i++) this.phao3D.ban(x + (i - 1) * (to ? 3 : 0), y + 6 + i, z - 1, { R: to ? 3.4 : 2.4, cao: 5, song: 2 }); };
+    for (const i of ais) { const m = this.moc[i]; them('ai', i, m.wx, m.wy, m.wz, false); f = f || m; } for (const v of vs) { const d = DAO_VUNG[v]; them('vung', v, daoWX(d.x), Math.max(.6, daoWY(d.x, d.z)), daoWZ(d.z), true); f = f || d; xa = 20; } if (req.da) { them('da', 'da', this.daPos.wx, this.daPos.wy, this.daPos.wz, false); f = f || this.daPos; }
+    if (f) { const a = f.cx != null ? DAO_AI[f.i] : f; this.toi(a.x, a.z, xa); const cu = Object.assign({}, this._mo || {}), moi = Object.assign({}, cu, { bat: 1 }); for (const i of ais) { cu[i] = 0; moi[i] = 1; } if (req.da) { cu.da = 0; moi.da = 1; } this.may.dat(cu, 0); this.may.dat(moi, 1); this._mo = moi; this.khoaMay = 2.2; this._moiO(); }
   }
-  _buocMay(s) {
-    const L = this.xuaList; for (let i = L.length - 1; i >= 0; i--) { const x = L[i]; x.t += s; const p = Math.min(1, x.t / x.dur); x.m.userData.uP.value = p; x.m.visible = p < .99; if (p >= 1) { x.m.visible = false; x.m.userData.k = 0; L.splice(i, 1); } } for (let i = this.xuaFx.length - 1; i >= 0; i--) { const f = this.xuaFx[i]; f.t += s; if (f.t >= f.dur) this.xuaFx.splice(i, 1); }
-    const dang = m => L.some(x => x.m === m), dat = (m, che) => { if (!m || dang(m)) return; const u = m.userData; u.k += ((che ? 1 : 0) - u.k) * Math.min(1, s * 6); u.uP.value = 1 - u.k; m.visible = u.k > .03; }; for (let i = 0; i < 12; i++) dat(this.suong[i], !this._moAi[i]); dat(this.suongDa, !this._daMo); for (let v = 1; v < 3; v++) dat(this.suongVung[v], !this._moVung[v]);
+  _moiO() { for (const q of this.xep) q.cho = 0; }
+  _buocMay(s, mo) {
+    for (let i = this.xuaList.length - 1; i >= 0; i--) { const x = this.xuaList[i]; x.t += s; if (x.t >= x.dur) this.xuaList.splice(i, 1); } this.may.buoc(s); if (this.khoaMay > 0) { this.khoaMay -= s; return; }
+    const k = Object.keys(mo).filter(q => mo[q]).join(); if (k === this._moK) return; this._moK = k; const dau = !this._mo, them = !dau && Object.keys(mo).some(q => mo[q] && !this._mo[q]); if (!dau && !them && Object.keys(mo).every(q => !!mo[q] === !!this._mo[q])) return; this.may.dat(mo, dau ? 0 : 1); this._mo = mo; this._moiO();
   }
 
   _apTroi(tr, ngay) {
     const k = ngay ? 1 : .1, c = this._c, lc = (a, h) => { a.lerp(c.setHex(h), k); }, n = this.nuocU; lc(this.s.background, tr.fog); lc(this.s.fog.color, tr.fog); n.suongM.value.copy(this.s.fog.color); lc(n.sau.value, tr.sea); lc(n.nong.value, tr.sea2); lc(n.bot.value, tr.foam); lc(n.troi.value, tr.sky); lc(this.hemi.color, tr.hSky); lc(this.hemi.groundColor, tr.hGnd); lc(this.sun.color, tr.sCol); lc(this.rim.color, tr.rimCol); this.hemi.intensity += (tr.hI - this.hemi.intensity) * k; this.sun.intensity += (tr.sI - this.sun.intensity) * k; this.rim.intensity += (tr.rimI - this.rim.intensity) * k; this.nightF += (tr.night - this.nightF) * k; if (Math.abs(this.nightF - tr.night) < .004) this.nightF = tr.night;
-    const p = this.sun.position, [x, y, z] = tr.sPos, d = Math.hypot(p.x - x, p.y - y, p.z - z); if (d > .05 || ngay) { const q = ngay || d < .6 ? 1 : .12; p.x += (x - p.x) * q; p.y += (y - p.y) * q; p.z += (z - p.z) * q; this.r.shadowMap.needsUpdate = true; n.nangH.value.copy(p).normalize().multiplyScalar(.5).addScalar(.5); } n.nangM.value.copy(this.sun.color).multiplyScalar(this.sun.intensity * .32 * (1 - this.nightF * .8)); this.U.demK.value = Math.max(this.nightF, tr.lantern * .18);
+    const p = this.nangV, [x, y, z] = tr.sPos, d = Math.hypot(p.x - x, p.y - y, p.z - z); if (d > .05 || ngay) { const q = ngay || d < .6 ? 1 : .12; p.x += (x - p.x) * q; p.y += (y - p.y) * q; p.z += (z - p.z) * q; this.bong.ve = 1; n.nangH.value.copy(p).normalize().multiplyScalar(.5).addScalar(.5); } n.nangM.value.copy(this.sun.color).multiplyScalar(this.sun.intensity * .32 * (1 - this.nightF * .8)); this.U.demK.value = Math.max(this.nightF, tr.lantern * .18);
   }
+
+  // bóng nắng đi theo chỗ đang xem; chỉ vẽ lại khi đi đủ xa, đổi buổi hoặc vừa dựng thêm ô
+  _bongTheo(x, y, z, s) { const b = this.bong; b.cho -= s; const k = Math.max(1, this.c.dist / 20), lech = Math.hypot(x - b.x, z - b.z); if (!(b.ve || lech > 5 * k || Math.abs(k / b.k - 1) > .12) || b.cho > 0 && lech < 16 * k) return; b.ve = 0; b.cho = .1; Object.assign(b, { x, z, k }); const sh = this.sun.shadow.camera, q = 30 * k; Object.assign(sh, { left: -q * 1.15, right: q * 1.15, top: q, bottom: -q, near: 2, far: 130 * k + 40 }); sh.updateProjectionMatrix(); this.sun.target.position.set(x, y * .5 + 1, z - 3 * k); this.sun.target.updateMatrixWorld(); this.sun.position.copy(this.nangV).normalize().multiplyScalar(62 * k + 12).add(this.sun.target.position); this.sun.shadow.normalBias = .06 * k; this.r.shadowMap.needsUpdate = true; }
 
   buoc(dt, st = {}) {
     if (!this.mo_) return; const ms = Math.min(dt, 50), s = ms * .001, c = this.c; this.t += s; CL.gio.value = this.t; this.dem = st.dem ? 1 : 0; this.gio = st.gio != null ? st.gio : 12; this.tet = st.tet == null ? 1 : st.tet ? 1 : 0;
-    if (!c.keo) { if (Math.abs(c.vx) + Math.abs(c.vz) > .002) { c.gx = daoKep(c.gx + c.vx * s * 14, -8.6, 8.6); c.gz = daoKep(c.gz + c.vz * s * 14, -6.8, 6.6); const d = Math.pow(.86, dt / 16); c.vx *= d; c.vz *= d; } const k = 1 - Math.pow(.001, s); c.tx += (c.gx - c.tx) * k; c.tz += (c.gz - c.tz) * k; } c.dist += (c.gDist - c.dist) * (1 - Math.pow(.0005, s));
-    const leo = this.leo = st.leo != null ? Math.max(0, st.leo) : -1; let x, y, z, D; this.troi.visible = leo >= 0; if (this.goi) this.goi.g.visible = leo < 0; if (leo >= 0 && !this.laDa) this._dungLaDa(); if (this.laDa) this.laDa.visible = leo >= 0;
-    if (leo >= 0) { // leo Cây Đa: máy quay đi vòng lên theo từng cụm cành
-      const dp = this.daPos, c2 = this.cd || (this.cd = { a: -.5, h: 1.2, moi: 1 }), k = c2.moi ? .6 : 1 - Math.pow(.02, s), an = -.1 + .5 * Math.sin(leo * 1.1), hn = 1.75 + Math.min(leo, 11) * .58; c2.a += (an - c2.a) * k; c2.h += (hn - c2.h) * k; c2.moi = 0;  x = dp.wx; z = dp.wz - .5; y = dp.wy + 3.15 + (c2.h - 1.75) * .62; D = 13.2 * Math.max(1, 1.62 / this.cam.aspect); const a = c2.a + Math.sin(this.t * .13) * .02; this.cam.position.set(x + Math.sin(a) * D, dp.wy + c2.h + .55, z + Math.cos(a) * D); this.cam.lookAt(x + .35, y, z); this.cam.updateMatrixWorld(); const e = this.cam.projectionMatrix.elements; this.troiU.cx.value.set(1 / e[0], 1 / e[5]);
-      { const sa = Math.sin(an), ca = Math.cos(an), q = -hn + 2.6 + (hn - 1.75) * .62, l = Math.hypot(D, q), R = -.84 / e[0], V = .6 / e[5], fx = -sa * D / l, fy = q / l, fz = -ca * D / l; const tx = fx + ca * R + sa * fy * V, ty = fy + D / l * V, tz = fz - sa * R + ca * fy * V, tl = Math.hypot(tx, ty, tz); this.troiU.trangV.value.set(tx / tl * .5 + .5, ty / tl * .5 + .5, tz / tl * .5 + .5, 1); } // trăng treo góc trái trên, cạnh tán
-    } else { const pitch = .74; x = daoWX(c.tx); z = daoWZ(c.tz); const yd = Math.max(.3, daoWY(c.tx, c.tz)) * .82 + .45; D = c.dist * 1.58; this._yc = this._yc == null || Math.abs(yd - this._yc) > 9 ? yd : this._yc + (yd - this._yc) * (1 - Math.pow(.002, s)); y = this._yc; this.cam.position.set(x, y + Math.sin(pitch) * D, z + Math.cos(pitch) * D); this.cam.lookAt(x, y, z); this.cam.updateMatrixWorld(); }
-    this._apTroi(daoTroi(this.gio, this.dem), false); const nf = this.nightF, mo = st.mo || [], co = Array.isArray(st.mo) && st.mo.length >= 12; for (let i = 0; i < 12; i++) this._moAi[i] = co ? !!mo[i] : true; this._moVung[1] = co ? !!(mo[4] || mo[5] || mo[6] || mo[7]) : true; this._moVung[2] = co ? !!(mo[8] || mo[9] || mo[10] || mo[11]) : true; this._daMo = st.daMo != null ? !!st.daMo : true; this._buocMay(s);
-    const may = nf > .5 ? 0x8ea4d6 : 0xffffff; for (const m of [...this.suong, this.suongDa, this.suongVung[1], this.suongVung[2]]) if (m.visible) m.material.color.lerp(this._c.setHex(may), .12);
+    this.leo = st.leo != null && LUOI.cl_so && Troi3D.duoc() ? Math.max(0, st.leo) : -1; if (this.leo >= 0) { (this.leoC || (this.leoC = new CayLeo(this))).buoc(s, this.leo, { luat: st.luat, buoi: st.buoi || 0, tet: this.tet, it: st.it }); return; } // leo Cây Đa: cảnh riêng
+    if (!c.keo) { if (Math.abs(c.vx) + Math.abs(c.vz) > .002) { [c.gx, c.gz] = this._kep(c.gx + c.vx * s * 14, c.gz + c.vz * s * 14); const d = Math.pow(.86, dt / 16); c.vx *= d; c.vz *= d; } const k = 1 - Math.pow(.001, s); c.tx += (c.gx - c.tx) * k; c.tz += (c.gz - c.tz) * k; } c.dist += (c.gDist - c.dist) * (1 - Math.pow(.0005, s));
+    let x, y, z, D;
+    { const pitch = .74 + .22 * this.xaK; x = daoWX(c.tx); z = daoWZ(c.tz); const hd = Math.max(.3, daoWY(c.tx, c.tz)), yd = (hd * .82 + Math.max(0, hd - 6) * .17) * (1 - this.xaK * .8) + .45 + (3.4 * Math.exp(-((c.tx - 13.5) ** 2 + (c.tz + 1.7) ** 2) / 5) + 2.6 * Math.exp(-((c.tx + 6.5) ** 2 + (c.tz + 2.5) ** 2) / 5)) * (1 - this.xaK); D = c.dist * 1.58; this._yc = this._yc == null || Math.abs(yd - this._yc) > 9 ? yd : this._yc + (yd - this._yc) * (1 - Math.pow(.002, s)); y = this._yc; this.cam.position.set(x, y + Math.sin(pitch) * D, z + Math.cos(pitch) * D); this.cam.lookAt(x, y, z); this.cam.updateMatrixWorld(); }
+    { const k = Math.max(1, D / 30), F = this.s.fog; F.near = 62 * k; F.far = 150 * k; this.nuocU.suong.value.set(F.near, F.far); }
+    const mo = st.mo || [], co = Array.isArray(st.mo) && st.mo.length >= 12; for (let i = 0; i < 12; i++) this._moAi[i] = co ? !!mo[i] : true; this._moVung[1] = co ? !!(mo[4] || mo[5] || mo[6] || mo[7]) : true; this._moVung[2] = co ? !!(mo[8] || mo[9] || mo[10] || mo[11]) : true; this._daMo = st.daMo != null ? !!st.daMo : true;
+    { const m = { bat: 1, da: this._daMo ? 1 : 0 }; for (let i = 0; i < 12; i++) m[i] = this._moAi[i] ? 1 : 0; this._buocMay(s, m); const moi = !this._dauO; this._dauO = 1; this._dungO(x, z - 4, moi ? 0 : 1, moi ? 34 : 0); this._bongTheo(x, y, z, s); this.nho.visible = c.dist < 34; if (this.giong) { const hien = this._moAi[11]; this.giong.visible = hien; this.tSet -= s; if (this.tSet < -.5) this.tSet = 2.5 + Math.random() * 3.5; const q = this.tSet, sang = q < 0 && (q > -.14 || q < -.24 && q > -.42); this.set.forEach((m, i) => { m.visible = hien && sang && !st.it && i === (this._iSet | 0) % this.set.length; }); if (q < -.45 && !this._dSet) { this._iSet = (this._iSet | 0) + 1; this._dSet = 1; } if (q > 0) this._dSet = 0; } }
+    this._apTroi(daoTroi(this.gio, this.dem), false); const nf = this.nightF; this.may.mat.color.setHex(0xffffff);
     for (let v = 0; v < 3; v++) this.tetVung[v].visible = !!this.tet && this._moVung[v]; this.U.tetK.value = this.tet; for (const m of [this.hoaBay, this.ttMesh, this.denTroi]) { m.U.moV.value.set(1, this._moVung[1] ? 1 : 0, this._moVung[2] ? 1 : 0); m.U.man.value = this.h / 418 / Math.tan(this.cam.fov * Math.PI / 360) * .32; }
     this.hoaBay.visible = !!this.tet; this.hoaBay.U.op.value = 1 - nf * .35; this.ttMesh.visible = nf > .3; this.ttMesh.U.op.value = nf; this.denTroi.visible = !!this.tet && nf > .4; this.denTroi.U.op.value = nf;
     // pháo hoa: đêm Tết bắn từng đợt phía trên chỗ đang nhìn; ngày thì thôi
-    const ph = this.phao3D; ph.u.man.value.set(this.w, this.h); ph.u.net.value = 1.5 * this.h / 418; if (this.tet && !st.it && nf > (leo >= 0 ? .1 : .45)) { ph.cho -= s; if (ph.cho <= 0) { const dot = (this._dot = (this._dot || 0) + 1) % 9; ph.cho = dot === 0 ? 2.6 : dot % 3 === 0 ? .32 : .75 + Math.random() * .9; if (leo >= 0) { const r = this.cd.a, e = (Math.random() - .42) * 15, f = 7 + Math.random() * 12; ph.ban(x + Math.cos(r) * e - Math.sin(r) * f, this.daPos.wy + 5.2 + Math.random() * 3.6 + Math.min(leo, 8) * .5, z - Math.sin(r) * e - Math.cos(r) * f, { R: 2.3 + Math.random() * 2, cao: 8, song: 2 + Math.random() * .7 }); } else { const a = (Math.random() - .5) * D * .62, b = -(.05 + Math.random() * .42) * D; ph.ban(x + a, y + 4.5 + Math.random() * 3 - b * .1, z + b, { R: 2.2 + Math.random() * 1.9 + D * .03, cao: 7, song: 1.9 + Math.random() * .7 }); } } } ph.buoc(s);
+    const ph = this.phao3D; ph.u.man.value.set(this.w, this.h); ph.u.net.value = 1.5 * this.h / 418; if (this.tet && !st.it && nf > .45) { ph.cho -= s; if (ph.cho <= 0) { const dot = (this._dot = (this._dot || 0) + 1) % 9; ph.cho = dot === 0 ? 2.6 : dot % 3 === 0 ? .32 : .75 + Math.random() * .9; { const a = (Math.random() - .5) * D * .62, b = -(.05 + Math.random() * .42) * D; ph.ban(x + a, y + 4.5 + Math.random() * 3 - b * .1, z + b, { R: 2.2 + Math.random() * 1.9 + D * .03, cao: 7, song: 1.9 + Math.random() * .7 }); } } } ph.buoc(s);
     const m = this.moc[st.cur != null ? st.cur : 0]; if (m) { const g = this.goi; g.g.position.set(m.cx, m.wy, m.cz); g.vong.scale.setScalar(4.2 + .4 * Math.sin(this.t * 3)); g.sao.position.y = (this.S && this.S.moc && this.S.moc[m.i][3] || 3.9) + Math.sin(this.t * 2.6) * .2; g.sao.rotation.y = this.t * 1.5; }
     this.nangCapThu3D();
     for (const p of this.thuDi) {
-      p.grp.visible = !!this._moVung[p.que];
+      p.grp.visible = !!this._moVung[p.que] && this.may.che(p.x, p.z) < .6;
       if (!p.grp.visible) continue;
       if (p.nhay > 0) p.nhay = Math.max(0, p.nhay - s * 2.1);
       const dx = p.gx - p.x, dz = p.gz - p.z, d = Math.hypot(dx, dz);
@@ -12059,7 +12258,7 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
     }
   }
 
-  ve() { if (this.mo_) this.r.render(this.s, this.cam); }
+  ve() { if (!this.mo_) return; if (this.leo >= 0 && this.leoC) this.r.render(this.leoC.s, this.leoC.cam); else this.r.render(this.s, this.cam); }
 
   chieu(wx, wy, wz, vw, vh) {
     this._v.set(wx, wy, wz).project(this.cam);
@@ -12070,17 +12269,18 @@ void main() { vec3 d = normalize(vD); float h = max(0., d.y); vec3 c = mix(chan,
   }
 
   diem(vw, vh) {
+    if (this.leo >= 0 && this.leoC) return { leo: this.leoC.diem(vw, vh) };
     const ai = this.moc.map(m => Object.assign({ i: m.i, boss: m.boss }, this.chieu(m.wx, m.wy + (m.loai === 'ao' || m.loai === 'sen' ? 1.35 : 2.35), m.wz, vw, vh)));
     const da = Object.assign({ id: 'da' }, this.chieu(this.daPos.wx, this.daPos.wy + 3.5, this.daPos.wz, vw, vh));
     const bat = Object.assign({ id: 'bat' }, this.chieu(this.batPos.wx, this.batPos.wy + 1.45, this.batPos.wz, vw, vh));
     const thu = this.thuDi.map(p => Object.assign({ id: p.id, evo: p.evo, que: p.que }, this.chieu(p.wx, p.wy + (p.kieu === 'bay' ? 1.55 : 0.58), p.wz, vw, vh)));
-    return { ai, da, bat, thu };
+    return { ai, da, bat, thu, xa: this.xaK };
   }
 
   dong() {
     if (!this.mo_ && !this.r) return; this.mo_ = 0;
-    try { for (const p of this.thuDi) if (p.con) { try { p.con.huy(); } catch (_) {} } if (this.phao3D) this.phao3D.huy(); for (const l of [this.geos, this.mats, this.texs]) for (const x of l) x.dispose(); if (this.sun) this.sun.dispose(); if (this.r) { this.r.renderLists.dispose(); const gl = this.r.getContext && this.r.getContext(); this.r.dispose(); const e = gl && gl.getExtension && gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); } } catch (e) { console.warn('đóng bando3d', e); }
-    Object.assign(this, { r: null, cv: null, s: null, cam: null, geos: [], mats: [], texs: [], moc: [], suong: [], thuDi: [], thuKey: '', suongDa: null, suongVung: [null, null, null], tetVung: [null, null, null], xuaList: [], xuaFx: [], hoaBay: null, phao3D: null, ttMesh: null, denTroi: null, troi: null, cd: null, manh: [], _gTam: null, vatDat: [], _duongPts: [], _bacThangPts: [], goi: null });
+    try { for (const p of this.thuDi) if (p.con) { try { p.con.huy(); } catch (_) {} } if (this.phao3D) this.phao3D.huy(); if (this.leoC) this.leoC.huy(); for (const l of [this.geos, this.mats, this.texs]) for (const x of l) x.dispose(); if (this.sun) this.sun.dispose(); if (this.r) { this.r.renderLists.dispose(); const gl = this.r.getContext && this.r.getContext(); this.r.dispose(); const e = gl && gl.getExtension && gl.getExtension('WEBGL_lose_context'); if (e) e.loseContext(); } } catch (e) { console.warn('đóng bando3d', e); }
+    Object.assign(this, { r: null, cv: null, s: null, cam: null, geos: [], mats: [], texs: [], moc: [], thuDi: [], thuKey: '', o: new Map(), xep: [], xepXa: [], may: null, giong: null, set: null, gD: null, nho: null, _mo: null, _moK: null, _dauO: 0, tetVung: [null, null, null], xuaList: [], xuaFx: [], hoaBay: null, phao3D: null, ttMesh: null, denTroi: null, leoC: null, leo: -1, manh: [], _gTam: null, vatDat: [], _duongPts: [], _bacThangPts: [], goi: null });
   }
 }
 
@@ -12117,6 +12317,33 @@ const TET_SAN = {
       const D = this.den && this.den.lung, e = this.dangDien || this.dem26 ? 0 : Math.min(1, t.ph.den[0].w); if (D) { if (!t.l0) t.l0 = D.color.clone(); if (e > .02) { const m = t.ph.denMau[0]; D.color.setRGB(t.l0.r + (m.x - t.l0.r) * e * .7, t.l0.g + (m.y - t.l0.g) * e * .7, t.l0.b + (m.z - t.l0.b) * e * .7); D.intensity = this.den0.lung * (1 + e * 1.1); t.sg = 1; } else if (t.sg) { t.sg = 0; D.color.copy(t.l0); D.intensity = this.den0.lung; } } }
   };
   SAN.cat = function () { this.boTet(); return c0.call(this); };
+}
+
+// ===== Thời tiết nặn 3D trong trận: thay lớp hạt sáng của từng luật bằng đồ đất, luật vẫn nổ như cũ (kich), nước dâng vẫn là nước thật =====
+/* Bọc quanh LuatSan, không sửa luật. 3d/troi.js chưa tải xong hoặc máy không dựng nổi thì cảnh cũ của luatsan.js vẫn chạy. */
+{
+  const P = LuatSan.prototype, bat0 = P.bat, buoc0 = P.buoc, don0 = P.don, xem = S => S.vung === 'xem' || S.xemThu;
+  P.bat = function (l) { bat0.call(this, l); const ten = l && l.ten || ''; this.tenT = ten; this.datTroi(); };
+  P.datTroi = function () {
+    const S = this.S, ten = this.tenT; if (!ten || !TR_CANH[ten] || xem(S)) { this.boTroi(); return; } if (this.T3 && this.T3.ten === ten && this.vungT === S.vung + S.dem_ + S.chat) return; this.boTroi();
+    if (!Troi3D.duoc()) { const T = typeof Tran3D !== 'undefined' && Tran3D; if (T && T.tep && T.TEP && T.TEP.troi && !this.choT && !(this.hongT > 1)) { this.choT = 1; T.tep('troi').then(() => { this.choT = 0; if (S.mo_ && !S.dong_) this.datTroi(); }, () => { this.choT = 0; this.hongT = (this.hongT || 0) + 1; }); } return; }
+    const [x, z] = ls.tam(), tt = S.canh && S.canh.thoiTiet, t = this.T3 = new Troi3D(S.s, { tam: [x, .04, z], nhe: S.chat !== 'dep', dem: S.dem_, sau: Math.atan2(-Math.cos(GOC_MAY.goc * RAD), -Math.sin(GOC_MAY.goc * RAD)), gio: tt && tt.gio, chop: (a, b, c, k) => { if (S.hieu.D && !S.dangDien) S.hieu.D.chop([a, b, c], '#bcd0ff', 20 * k, 300); } });
+    try { t.dat(ten); } catch (e) { console.warn('thời tiết 3D', ten, e); t.huy(); this.T3 = null; this.hongT = 9; return; } this.vungT = S.vung + S.dem_ + S.chat; if (this.trang) this.trang.visible = false; khuyet(S, ten === 'Trăng khuyết' ? 1 : 0);
+    if (ten === 'Cổng khoá' && S.vung === 'suong') { const q = daoGop([['tr_xich', 2.3, -.25, -5.05, .06, .9]]), mt = matDao(t.U), m = new THREE.Mesh(q, mt); m.castShadow = true; t.g.add(m); t.bo.push(q, mt); }
+    const d = t.D.den; if (d) { const L = S.den, o = S.den0; this.cuT = { nang: o.nang, troi: o.troi, mau: L.nang.color.clone() }; o.troi *= d[0]; o.nang *= d[1]; L.nang.color.lerp(new THREE.Color(d[2]), .55); S.dimDen(S.toi_ ? Math.min(1, S.toi_ * 1.25) : 0); }
+  };
+  // cổng và đá của cảnh cũ: sân Làng Sương có sẵn cổng gạch, đá lở đã có đá nặn theo ảnh thật
+  const dat1 = P.dat; P.dat = function (id, ...a) { if (Troi3D.duoc() && !xem(this.S) && (id === 'dc_cucdat' || id === 'dc_congnui' && this.S.vung === 'suong')) return; return dat1.call(this, id, ...a); };
+  // Trăng, mặt trời: mỗi sân đã có sẵn trên trời ở rất xa (máy quay mặc định nhìn chúc xuống nên không thấy, hạ máy mới thấy). Luật Trăng khuyết chỉ khoét vầng trăng ấy thành lưỡi liềm, không treo thêm vật nào trên sân.
+  const khuyet = (S, v) => { if (S.canh && S.canh.khuyet) S.canh.khuyet(v); };
+  P.boTroi = function () { khuyet(this.S, 0); if (this.cuT) { const S = this.S; S.den0.nang = this.cuT.nang; S.den0.troi = this.cuT.troi; S.den.nang.color.copy(this.cuT.mau); this.cuT = null; S.dimDen(S.toi_ ? Math.min(1, S.toi_ * 1.25) : 0); } if (this.T3) { this.T3.huy(); this.T3 = null; } };
+  P.don = function () { this.boTroi(); return don0.call(this); };
+  P.buoc = function (L, dt) {
+    const T = this.T3; if (this.tenT && !this.choT && !(this.hongT > 1) && !xem(this.S) && (!T && Troi3D.duoc() && TR_CANH[this.tenT] || T && this.vungT !== this.S.vung + this.S.dem_ + this.S.chat)) this.datTroi(); if (!this.T3) return buoc0.call(this, L, dt);
+    const C = this.C; this.C = C ? { vat: C.vat, kich: C.kich } : C; try { buoc0.call(this, L, dt); } finally { this.C = C; } const t = this.T3; if (!t) return; if (this.trang) this.trang.visible = false; t.g.visible = !this.S.xemThu; t.buoc(Math.min(dt, .05), calm());
+  };
+  // dựng lại sân giữa chừng (đổi sân, đổi ngày đêm) thì đèn gốc đã khác: bỏ số cũ trước khi sân chỉnh đèn
+  const d0 = SAN.doiSan; SAN.doiSan = function (v, d) { const q = this.luatN; if (q && q.T3) q.boTroi(); return d0.call(this, v, d); };
 }
 
 // ===== Trận 3D trong game: vẫn là Fight của game (luật, quà, bảo vật, kết toán, tự đánh, nhật ký), chỉ thay phần nhìn và phần chạm =====
@@ -12409,6 +12636,6 @@ function toast3(dt) {
   G.globalAlpha = clamp(k, 0, 1); rr(x, y, w, h, 13, INK, GOLD, 2.5); ls.forEach((l, i) => tx(l, (a + b) / 2, y + 6.5 + 18 * (i + .5), 14, PAPER, { al: 'center' })); G.globalAlpha = 1;
 }
 
-const M3 = { A: typeof A === 'undefined' ? undefined : A, B: typeof B === 'undefined' ? undefined : B, BUN26: typeof BUN26 === 'undefined' ? undefined : BUN26, Bando3D: typeof Bando3D === 'undefined' ? undefined : Bando3D, CHO: typeof CHO === 'undefined' ? undefined : CHO, CL: typeof CL === 'undefined' ? undefined : CL, CU: typeof CU === 'undefined' ? undefined : CU, Con: typeof Con === 'undefined' ? undefined : Con, D: typeof D === 'undefined' ? undefined : D, DA26: typeof DA26 === 'undefined' ? undefined : DA26, DAO_AI: typeof DAO_AI === 'undefined' ? undefined : DAO_AI, DAO_BAI: typeof DAO_BAI === 'undefined' ? undefined : DAO_BAI, DAO_DAC: typeof DAO_DAC === 'undefined' ? undefined : DAO_DAC, DAO_VUNG: typeof DAO_VUNG === 'undefined' ? undefined : DAO_VUNG, DIEN: typeof DIEN === 'undefined' ? undefined : DIEN, DO_PHUONG: typeof DO_PHUONG === 'undefined' ? undefined : DO_PHUONG, Fight3: typeof Fight3 === 'undefined' ? undefined : Fight3, GIAY26: typeof GIAY26 === 'undefined' ? undefined : GIAY26, H3: typeof H3 === 'undefined' ? undefined : H3, HAN_MAY: typeof HAN_MAY === 'undefined' ? undefined : HAN_MAY, HE26: typeof HE26 === 'undefined' ? undefined : HE26, HI_MAU: typeof HI_MAU === 'undefined' ? undefined : HI_MAU, HI_U: typeof HI_U === 'undefined' ? undefined : HI_U, HI_Y: typeof HI_Y === 'undefined' ? undefined : HI_Y, HM: typeof HM === 'undefined' ? undefined : HM, HX: typeof HX === 'undefined' ? undefined : HX, Hieu: typeof Hieu === 'undefined' ? undefined : Hieu, Hieu2: typeof Hieu2 === 'undefined' ? undefined : Hieu2, L: typeof L === 'undefined' ? undefined : L, LA26: typeof LA26 === 'undefined' ? undefined : LA26, LUA26: typeof LUA26 === 'undefined' ? undefined : LUA26, LUOI: typeof LUOI === 'undefined' ? undefined : LUOI, MAU_BUN: typeof MAU_BUN === 'undefined' ? undefined : MAU_BUN, MEM: typeof MEM === 'undefined' ? undefined : MEM, MUA: typeof MUA === 'undefined' ? undefined : MUA, May: typeof May === 'undefined' ? undefined : May, N: typeof N === 'undefined' ? undefined : N, NGHI: typeof NGHI === 'undefined' ? undefined : NGHI, NUA_MO: typeof NUA_MO === 'undefined' ? undefined : NUA_MO, R26: typeof R26 === 'undefined' ? undefined : R26, RAD: typeof RAD === 'undefined' ? undefined : RAD, ROM26: typeof ROM26 === 'undefined' ? undefined : ROM26, SAN: typeof SAN === 'undefined' ? undefined : SAN, SAN_VUNG: typeof SAN_VUNG === 'undefined' ? undefined : SAN_VUNG, SK: typeof SK === 'undefined' ? undefined : SK, SM: typeof SM === 'undefined' ? undefined : SM, THREE: typeof THREE === 'undefined' ? undefined : THREE, TRE26: typeof TRE26 === 'undefined' ? undefined : TRE26, TT3: typeof TT3 === 'undefined' ? undefined : TT3, TTG: typeof TTG === 'undefined' ? undefined : TTG, VA: typeof VA === 'undefined' ? undefined : VA, W: typeof W === 'undefined' ? undefined : W, X: typeof X === 'undefined' ? undefined : X, a: typeof a === 'undefined' ? undefined : a, b: typeof b === 'undefined' ? undefined : b, b64: typeof b64 === 'undefined' ? undefined : b64, benCanh: typeof benCanh === 'undefined' ? undefined : benCanh, canhCua: typeof canhCua === 'undefined' ? undefined : canhCua, cao: typeof cao === 'undefined' ? undefined : cao, coS: typeof coS === 'undefined' ? undefined : coS, d: typeof d === 'undefined' ? undefined : d, daThan: typeof daThan === 'undefined' ? undefined : daThan, daiGiay: typeof daiGiay === 'undefined' ? undefined : daiGiay, daoCao: typeof daoCao === 'undefined' ? undefined : daoCao, daoTroi: typeof daoTroi === 'undefined' ? undefined : daoTroi, dat: typeof dat === 'undefined' ? undefined : dat, dayDien: typeof dayDien === 'undefined' ? undefined : dayDien, deTren: typeof deTren === 'undefined' ? undefined : deTren, demTrang: typeof demTrang === 'undefined' ? undefined : demTrang, dienHanhTrang: typeof dienHanhTrang === 'undefined' ? undefined : dienHanhTrang, dinhTren: typeof dinhTren === 'undefined' ? undefined : dinhTren, dongSan: typeof dongSan === 'undefined' ? undefined : dongSan, duongCong: typeof duongCong === 'undefined' ? undefined : duongCong, g: typeof g === 'undefined' ? undefined : g, g0: typeof g0 === 'undefined' ? undefined : g0, gan: typeof gan === 'undefined' ? undefined : gan, gioKeo: typeof gioKeo === 'undefined' ? undefined : gioKeo, goc: typeof goc === 'undefined' ? undefined : goc, h: typeof h === 'undefined' ? undefined : h, h2R: typeof h2R === 'undefined' ? undefined : h2R, hiBat: typeof hiBat === 'undefined' ? undefined : hiBat, hiK: typeof hiK === 'undefined' ? undefined : hiK, hiL: typeof hiL === 'undefined' ? undefined : hiL, hiMem: typeof hiMem === 'undefined' ? undefined : hiMem, hiR: typeof hiR === 'undefined' ? undefined : hiR, hiTeo: typeof hiTeo === 'undefined' ? undefined : hiTeo, hinhLuoi: typeof hinhLuoi === 'undefined' ? undefined : hinhLuoi, huongDich: typeof huongDich === 'undefined' ? undefined : huongDich, hy: typeof hy === 'undefined' ? undefined : hy, k: typeof k === 'undefined' ? undefined : k, l: typeof l === 'undefined' ? undefined : l, la: typeof la === 'undefined' ? undefined : la, leGoc: typeof leGoc === 'undefined' ? undefined : leGoc, ls: typeof ls === 'undefined' ? undefined : ls, lui: typeof lui === 'undefined' ? undefined : lui, matDat: typeof matDat === 'undefined' ? undefined : matDat, mau: typeof mau === 'undefined' ? undefined : mau, mayNgua: typeof mayNgua === 'undefined' ? undefined : mayNgua, mayTroi: typeof mayTroi === 'undefined' ? undefined : mayTroi, ms: typeof ms === 'undefined' ? undefined : ms, muaTroi: typeof muaTroi === 'undefined' ? undefined : muaTroi, muotN: typeof muotN === 'undefined' ? undefined : muotN, n: typeof n === 'undefined' ? undefined : n, n0: typeof n0 === 'undefined' ? undefined : n0, ng: typeof ng === 'undefined' ? undefined : ng, ngau: typeof ngau === 'undefined' ? undefined : ngau, nutGoc: typeof nutGoc === 'undefined' ? undefined : nutGoc, o: typeof o === 'undefined' ? undefined : o, omDich: typeof omDich === 'undefined' ? undefined : omDich, p: typeof p === 'undefined' ? undefined : p, q: typeof q === 'undefined' ? undefined : q, quanLeo: typeof quanLeo === 'undefined' ? undefined : quanLeo, r: typeof r === 'undefined' ? undefined : r, roiCanh: typeof roiCanh === 'undefined' ? undefined : roiCanh, rongA: typeof rongA === 'undefined' ? undefined : rongA, s: typeof s === 'undefined' ? undefined : s, s0: typeof s0 === 'undefined' ? undefined : s0, sM: typeof sM === 'undefined' ? undefined : sM, san: typeof san === 'undefined' ? undefined : san, tam: typeof tam === 'undefined' ? undefined : tam, tanPhuong: typeof tanPhuong === 'undefined' ? undefined : tanPhuong, taoSan: typeof taoSan === 'undefined' ? undefined : taoSan, thamPhuong: typeof thamPhuong === 'undefined' ? undefined : thamPhuong, them: typeof them === 'undefined' ? undefined : them, thienThe: typeof thienThe === 'undefined' ? undefined : thienThe, to: typeof to === 'undefined' ? undefined : to, trangMay: typeof trangMay === 'undefined' ? undefined : trangMay, tw: typeof tw === 'undefined' ? undefined : tw, v: typeof v === 'undefined' ? undefined : v, v3: typeof v3 === 'undefined' ? undefined : v3, vat26: typeof vat26 === 'undefined' ? undefined : vat26, wait: typeof wait === 'undefined' ? undefined : wait, x: typeof x === 'undefined' ? undefined : x, x0: typeof x0 === 'undefined' ? undefined : x0, y: typeof y === 'undefined' ? undefined : y, yg: typeof yg === 'undefined' ? undefined : yg, z: typeof z === 'undefined' ? undefined : z, chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);
+const M3 = { A: typeof A === 'undefined' ? undefined : A, B: typeof B === 'undefined' ? undefined : B, BUN26: typeof BUN26 === 'undefined' ? undefined : BUN26, Bando3D: typeof Bando3D === 'undefined' ? undefined : Bando3D, CHO: typeof CHO === 'undefined' ? undefined : CHO, CL: typeof CL === 'undefined' ? undefined : CL, CU: typeof CU === 'undefined' ? undefined : CU, Con: typeof Con === 'undefined' ? undefined : Con, D: typeof D === 'undefined' ? undefined : D, DA26: typeof DA26 === 'undefined' ? undefined : DA26, DAO_AI: typeof DAO_AI === 'undefined' ? undefined : DAO_AI, DAO_BAI: typeof DAO_BAI === 'undefined' ? undefined : DAO_BAI, DAO_DAC: typeof DAO_DAC === 'undefined' ? undefined : DAO_DAC, DAO_KHUNG: typeof DAO_KHUNG === 'undefined' ? undefined : DAO_KHUNG, DAO_VUNG: typeof DAO_VUNG === 'undefined' ? undefined : DAO_VUNG, DIEN: typeof DIEN === 'undefined' ? undefined : DIEN, DO_PHUONG: typeof DO_PHUONG === 'undefined' ? undefined : DO_PHUONG, Fight3: typeof Fight3 === 'undefined' ? undefined : Fight3, GIAY26: typeof GIAY26 === 'undefined' ? undefined : GIAY26, H3: typeof H3 === 'undefined' ? undefined : H3, HAN_MAY: typeof HAN_MAY === 'undefined' ? undefined : HAN_MAY, HE26: typeof HE26 === 'undefined' ? undefined : HE26, HI_MAU: typeof HI_MAU === 'undefined' ? undefined : HI_MAU, HI_U: typeof HI_U === 'undefined' ? undefined : HI_U, HI_Y: typeof HI_Y === 'undefined' ? undefined : HI_Y, HM: typeof HM === 'undefined' ? undefined : HM, HX: typeof HX === 'undefined' ? undefined : HX, Hieu: typeof Hieu === 'undefined' ? undefined : Hieu, Hieu2: typeof Hieu2 === 'undefined' ? undefined : Hieu2, L: typeof L === 'undefined' ? undefined : L, LA26: typeof LA26 === 'undefined' ? undefined : LA26, LUA26: typeof LUA26 === 'undefined' ? undefined : LUA26, LUOI: typeof LUOI === 'undefined' ? undefined : LUOI, MAU_BUN: typeof MAU_BUN === 'undefined' ? undefined : MAU_BUN, MEM: typeof MEM === 'undefined' ? undefined : MEM, MUA: typeof MUA === 'undefined' ? undefined : MUA, May: typeof May === 'undefined' ? undefined : May, N: typeof N === 'undefined' ? undefined : N, NGHI: typeof NGHI === 'undefined' ? undefined : NGHI, NUA_MO: typeof NUA_MO === 'undefined' ? undefined : NUA_MO, R26: typeof R26 === 'undefined' ? undefined : R26, RAD: typeof RAD === 'undefined' ? undefined : RAD, ROM26: typeof ROM26 === 'undefined' ? undefined : ROM26, SAN: typeof SAN === 'undefined' ? undefined : SAN, SAN_VUNG: typeof SAN_VUNG === 'undefined' ? undefined : SAN_VUNG, SK: typeof SK === 'undefined' ? undefined : SK, SM: typeof SM === 'undefined' ? undefined : SM, THREE: typeof THREE === 'undefined' ? undefined : THREE, TRE26: typeof TRE26 === 'undefined' ? undefined : TRE26, TR_CANH: typeof TR_CANH === 'undefined' ? undefined : TR_CANH, TT3: typeof TT3 === 'undefined' ? undefined : TT3, TTG: typeof TTG === 'undefined' ? undefined : TTG, Troi3D: typeof Troi3D === 'undefined' ? undefined : Troi3D, VA: typeof VA === 'undefined' ? undefined : VA, W: typeof W === 'undefined' ? undefined : W, X: typeof X === 'undefined' ? undefined : X, a: typeof a === 'undefined' ? undefined : a, b: typeof b === 'undefined' ? undefined : b, b64: typeof b64 === 'undefined' ? undefined : b64, benCanh: typeof benCanh === 'undefined' ? undefined : benCanh, canhCua: typeof canhCua === 'undefined' ? undefined : canhCua, cao: typeof cao === 'undefined' ? undefined : cao, coS: typeof coS === 'undefined' ? undefined : coS, d: typeof d === 'undefined' ? undefined : d, daThan: typeof daThan === 'undefined' ? undefined : daThan, daiGiay: typeof daiGiay === 'undefined' ? undefined : daiGiay, daoCao: typeof daoCao === 'undefined' ? undefined : daoCao, daoTroi: typeof daoTroi === 'undefined' ? undefined : daoTroi, dat: typeof dat === 'undefined' ? undefined : dat, dayDien: typeof dayDien === 'undefined' ? undefined : dayDien, deTren: typeof deTren === 'undefined' ? undefined : deTren, demTrang: typeof demTrang === 'undefined' ? undefined : demTrang, dienHanhTrang: typeof dienHanhTrang === 'undefined' ? undefined : dienHanhTrang, dinhTren: typeof dinhTren === 'undefined' ? undefined : dinhTren, dongSan: typeof dongSan === 'undefined' ? undefined : dongSan, duongCong: typeof duongCong === 'undefined' ? undefined : duongCong, dz: typeof dz === 'undefined' ? undefined : dz, g: typeof g === 'undefined' ? undefined : g, g0: typeof g0 === 'undefined' ? undefined : g0, gan: typeof gan === 'undefined' ? undefined : gan, gioKeo: typeof gioKeo === 'undefined' ? undefined : gioKeo, goc: typeof goc === 'undefined' ? undefined : goc, h: typeof h === 'undefined' ? undefined : h, h2R: typeof h2R === 'undefined' ? undefined : h2R, hiBat: typeof hiBat === 'undefined' ? undefined : hiBat, hiK: typeof hiK === 'undefined' ? undefined : hiK, hiL: typeof hiL === 'undefined' ? undefined : hiL, hiMem: typeof hiMem === 'undefined' ? undefined : hiMem, hiR: typeof hiR === 'undefined' ? undefined : hiR, hiTeo: typeof hiTeo === 'undefined' ? undefined : hiTeo, hinhLuoi: typeof hinhLuoi === 'undefined' ? undefined : hinhLuoi, huongDich: typeof huongDich === 'undefined' ? undefined : huongDich, hy: typeof hy === 'undefined' ? undefined : hy, k: typeof k === 'undefined' ? undefined : k, l: typeof l === 'undefined' ? undefined : l, la: typeof la === 'undefined' ? undefined : la, leGoc: typeof leGoc === 'undefined' ? undefined : leGoc, ls: typeof ls === 'undefined' ? undefined : ls, lui: typeof lui === 'undefined' ? undefined : lui, matDat: typeof matDat === 'undefined' ? undefined : matDat, matTroi: typeof matTroi === 'undefined' ? undefined : matTroi, mau: typeof mau === 'undefined' ? undefined : mau, mayNgua: typeof mayNgua === 'undefined' ? undefined : mayNgua, mayTroi: typeof mayTroi === 'undefined' ? undefined : mayTroi, ms: typeof ms === 'undefined' ? undefined : ms, muaTroi: typeof muaTroi === 'undefined' ? undefined : muaTroi, muotN: typeof muotN === 'undefined' ? undefined : muotN, n: typeof n === 'undefined' ? undefined : n, n0: typeof n0 === 'undefined' ? undefined : n0, ng: typeof ng === 'undefined' ? undefined : ng, ngau: typeof ngau === 'undefined' ? undefined : ngau, nutGoc: typeof nutGoc === 'undefined' ? undefined : nutGoc, o: typeof o === 'undefined' ? undefined : o, omDich: typeof omDich === 'undefined' ? undefined : omDich, p: typeof p === 'undefined' ? undefined : p, q: typeof q === 'undefined' ? undefined : q, quanLeo: typeof quanLeo === 'undefined' ? undefined : quanLeo, r: typeof r === 'undefined' ? undefined : r, roiCanh: typeof roiCanh === 'undefined' ? undefined : roiCanh, rongA: typeof rongA === 'undefined' ? undefined : rongA, s: typeof s === 'undefined' ? undefined : s, s0: typeof s0 === 'undefined' ? undefined : s0, sM: typeof sM === 'undefined' ? undefined : sM, san: typeof san === 'undefined' ? undefined : san, tam: typeof tam === 'undefined' ? undefined : tam, tanPhuong: typeof tanPhuong === 'undefined' ? undefined : tanPhuong, taoSan: typeof taoSan === 'undefined' ? undefined : taoSan, thamPhuong: typeof thamPhuong === 'undefined' ? undefined : thamPhuong, them: typeof them === 'undefined' ? undefined : them, thienThe: typeof thienThe === 'undefined' ? undefined : thienThe, to: typeof to === 'undefined' ? undefined : to, trangMay: typeof trangMay === 'undefined' ? undefined : trangMay, tw: typeof tw === 'undefined' ? undefined : tw, v: typeof v === 'undefined' ? undefined : v, v3: typeof v3 === 'undefined' ? undefined : v3, vat26: typeof vat26 === 'undefined' ? undefined : vat26, wait: typeof wait === 'undefined' ? undefined : wait, x: typeof x === 'undefined' ? undefined : x, x0: typeof x0 === 'undefined' ? undefined : x0, y: typeof y === 'undefined' ? undefined : y, yg: typeof yg === 'undefined' ? undefined : yg, z: typeof z === 'undefined' ? undefined : z, chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);
 })();})();
 })();
