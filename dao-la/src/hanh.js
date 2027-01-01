@@ -15,7 +15,7 @@ function cuonH(sc, x, y, w, h, ve) {
 
 // ===== Tờ đọc kỹ một món quà hay một bảo vật: có hay chưa đều đọc được, mọi số lấy từ dữ liệu =====
 const AI_H = { a: 'Một đồng đội còn đứng', A: 'Mọi đồng đội còn đứng', e: 'Một kẻ địch còn đứng', E: 'Mọi kẻ địch còn đứng', g: 'Một đồng đội đã gục, chưa có đồng đội nào gục thì chưa dùng được' };
-const fxH = d => [...(d.cho || []), ...(d.gay || [])].map(([f]) => FX[f].ten + ': ' + lc(FX[f].mo) + '.').join(' ');
+const fxH = d => [...(d.cho || []), ...(d.gay || [])].map(e => FX[e[0]].ten + ': ' + lc(fxDu(e[0], FX[e[0]].muc && (e[2] || FX[e[0]].muc))) + '.').join(' ');
 // thử món này lên từng con trong đội trên một trận nháp để ra đúng số máu, số khiên của trận sắp vào
 function thuH(d, at) {
   if (S.team.length < 3) return ''; const i = at == null ? 0 : at, tr = tranOf(S, i), lu = tr.luat, l = lu && (d.hoi && lu.hoi != null || d.khien && lu.khien != null || d.no && lu.it != null) ? 'Luật ' + lu.ten + ' của trận này: ' + lc(lu.mo) + '.' : ''; if (!(d.hoi || d.khien || d.dung)) return l;

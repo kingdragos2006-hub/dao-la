@@ -94,20 +94,20 @@ const BAU = {
 const B_IDS = Object.keys(BAU);
 // chữ mô tả sinh thẳng từ số liệu nên không lệch với luật được
 const FX_NGAN = {
-  bong: 'cuối lượt mất 6% máu tối đa', uot: 'dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện',
+  bong: 'cuối lượt mất {m} máu tối đa', uot: 'dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện',
   te: 'mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật 2 lượt', ngu: 'mất lượt, bị đánh trúng sẽ tỉnh ngay',
-  cham: 'giảm 35% Tốc', nut: 'giảm 30% Giáp và Kháng', cay: 'giảm 25% sát thương đánh ra',
-  nghen: 'tạm khoá kỹ năng 2 và 3', hang: 'tăng 30% sát thương đánh ra', nhanh: 'tăng 30% Tốc',
+  cham: 'giảm {m} Tốc', nut: 'giảm {m} Giáp và Kháng', cay: 'giảm {m} sát thương đánh ra',
+  nghen: 'tạm khoá kỹ năng 2 và 3', hang: 'tăng {m} sát thương đánh ra', nhanh: 'tăng {m} Tốc',
   gong: 'hút mọi đòn đơn của địch về mình', ne: 'tránh hoàn toàn 1 đòn đánh kế tiếp',
-  hoi: 'cuối lượt hồi 8% máu tối đa', gai: 'phản lại 30% sát thương cho kẻ đánh trúng',
-  doc: 'cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp',
+  hoi: 'cuối lượt hồi {m} máu tối đa', gai: 'phản lại {m} sát thương cho kẻ đánh trúng',
+  doc: 'cuối lượt mất 4% máu tối đa mỗi lớp',
   khoa: 'không dùng lại được kỹ năng vừa dùng', hen: 'hết lượt đếm thì nổ thêm một đòn', che: 'một phần sát thương chuyển sang người che',
 };
 function moHT(d) {
   const ai = { a: 'Một đồng đội', A: 'Cả đội mình', e: 'Một kẻ địch', E: 'Cả phe địch', g: 'Một đồng đội đã gục' }[d.to], l = [];
-  if (d.sach) l.push('được gỡ hết hiệu ứng xấu'); if (d.hoi) l.push('hồi ' + d.hoi + '% máu tối đa'); if (d.khien) l.push('nhận khiên ' + d.khien + '% máu tối đa'); if (d.no) l.push('nhận +' + d.no + ' nộ'); if (d.mat) l.push('mất ' + d.mat + '% máu tối đa');
-  for (const [f, n] of d.cho || []) l.push('nhận ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f] + ')' : ''));
-  for (const [f, n] of d.gay || []) l.push('bị ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f] + ')' : ''));
+  if (d.sach) l.push('được gỡ hết hiệu ứng xấu'); if (d.hoi) l.push('hồi ' + d.hoi + '% máu tối đa'); if (d.khien) l.push('nhận khiên ' + d.khien + '% máu tối đa (' + KHIEN_DON + ')'); if (d.no) l.push('nhận +' + d.no + ' nộ'); if (d.mat) l.push('mất ' + d.mat + '% máu tối đa');
+  for (const [f, n, m = FX[f].muc] of d.cho || []) l.push('nhận ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f].replace('{m}', m + '%') + ', ' + donNgan(f) + ')' : ''));
+  for (const [f, n, m = FX[f].muc] of d.gay || []) l.push('bị ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f].replace('{m}', m + '%') + ', ' + donNgan(f) + ')' : ''));
   if (d.day) l.push('bị đẩy xuống cuối hàng chờ'); if (d.dung) l.push('đứng dậy với ' + d.dung + '% máu tối đa');
   return ai + ' ' + (l.length > 1 ? l.slice(0, -1).join(', ') + ' và ' + l[l.length - 1] : l[0]);
 }
@@ -154,6 +154,4 @@ const THEM_DA = [
 LUAT_AI.forEach((l, i) => { Object.assign(STAGES[i], { luat: Object.assign({ mo: l.tot + '. ' + l.xau }, l) }); });
 TOT_DEM.forEach((l, i) => { const cu = DEM[i].luat.ten; Object.assign(DEM[i].luat, l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });
 THEM_DA.forEach((l, i) => { const cu = LUAT[i].ten; Object.assign(LUAT[i], l, { ten: cu || l.ten, mo: l.tot + '. ' + l.xau }); });
-// hệ số máu địch bù cho mặt luật mới, để tỉ lệ thắng từng ải gần như trước khi có luật (đo bằng máy đánh thử)
-[1.02, 1.1, 1.05, 1.04, 0.95, 1.08, 1.11, 1.02, 1.13, 1.18, 1.0, 0.96].forEach((x, i) => { STAGES[i].day = x; });
-[1.117, 0.796, 1.103, 0.985, 0.956, 1.012, 1.026, 0.835, 0.989, 0.926, 0.969, 0.825].forEach((x, i) => { DEM[i].day = Math.round((DEM[i].day || 1) * x * 1000) / 1000; });
+// máu địch từng ải nằm ở day trong data.js (ải ngày) và data2.js (ải đêm), đo cùng mặt luật này; đừng ghi đè ở đây

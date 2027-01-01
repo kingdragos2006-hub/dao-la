@@ -36,8 +36,8 @@ Object.assign(VAN_NET, {
   chung: 'Gói nhiều lớp lá bánh mới chắc tay. Mọi lớp khiên bản thân nhận được (tự tạo hay đồng đội cho) đều dày thêm 60%.',
   chung2: 'Tròn mình đang đà lăn thì khó dừng. Mỗi khi tự tay hạ gục một kẻ địch, bản thân được đi thêm ngay một lượt, lượt thêm đó không cho thêm nữa.',
   chuoi: 'Chặt hôm trước, hôm sau gốc lại nhú. Lần đầu bị hạ gục trong trận, bản thân đứng dậy ngay với 20% máu tối đa và xoá sạch mọi hiệu ứng.',
-  chuoi2: 'Hơi kem lạnh toả ra mỗi cú chạm. Mỗi nhát đánh trúng có 45% khả năng làm địch bị Chậm 2 lượt, giảm 35% Tốc.',
+  chuoi2: 'Mỗi nhát đánh trúng có 45% khả năng làm địch bị Chậm 2 lượt, giảm 30% Tốc. Còn Kem Chuối đứng đó thì địch đang Chậm hồi máu chỉ được một nửa, hai Kem Chuối cũng vậy.',
   trau: 'Miếng trầu mở đầu cho mọi chuyện êm đẹp. Đồng đội nào được bản thân hồi máu hoặc bọc khiên sẽ được gỡ sạch hiệu ứng xấu.',
-  trau2: 'Hơi trầu nồng cay phả theo từng đòn. Mỗi nhát đánh trúng có 35% khả năng làm địch Cay mắt 2 lượt, giảm 25% sát thương đánh ra.',
+  trau2: 'Hơi trầu nồng cay phả theo từng đòn. Mỗi nhát đánh trúng có 35% khả năng làm địch Cay mắt 2 lượt, giảm 20% sát thương đánh ra.',
   rom: 'Rơm được phơi nắng càng lâu càng giòn. Từ lượt thứ 4 của mình tới hết trận, mọi đòn Cây Rơm đánh ra đều tăng 25% sát thương.',
 });

@@ -33,7 +33,7 @@ for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[0,1,2])knOf(id,evo)
    if(d.hoiY!=null&&v===a1)h+=pc(v,d.hoiY)+(d.hoiM!=null?0:them(d.hoiT));
    if(d.hoiA!=null)h+=pc(v,d.hoiA)+them(d.hoiT);
    if(v===u){h-=giaM}
-   if((d.tu||[]).some(f=>f[0]==='hoi')&&v===u||(d.cho||[]).some(f=>f[0]==='hoi')&&v===u&&nhom.includes(u))h+=pc(u,8);
+   const fH=(d.tu||[]).find(f=>f[0]==='hoi')||nhom.includes(u)&&(d.cho||[]).find(f=>f[0]==='hoi');if(fH&&v===u)h+=pc(u,fH[2]||FX.hoi.muc);
    const canH=Math.max(1,Math.min(v.max,tr.get(v).hp+h)),canK=Math.min(Math.round(v.max*.5),kh);
    if(!mot(v.hp,canH,3+H.length+(d.hut?H.length:0)))N(`máu ${v===u?'mình':v===a1?'bạn yếu':'bạn'} ${v.hp-tr.get(v).hp} ≠ ${Math.round(canH-tr.get(v).hp)}`);if(!mot(v.shield,canK,2.01))N(`khiên ${v===u?'mình':'bạn'} ${v.shield} ≠ ${canK}`)}
   for(const [f,n] of d.cho||[])for(const v of nhom)if(v.fx[f]!==n)N(`${f} của bạn ${v.fx[f]} ≠ ${n}`);for(const [f,n] of d.tu||[])if(u.fx[f]!==n)N(`${f} của mình ${u.fx[f]} ≠ ${n}`);
