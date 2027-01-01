@@ -1,0 +1,9 @@
+{
+  "chung.lanvuong": ["^(than|dau|goc|tay|chan)", "toi"],
+  "chung.lanvuong_1": ["^(than|dau|goc|tay|chan)", "toi"],
+  "chung.chung_dapla": ["^(than|dau|goc)", "toi"],
+  "chung.lanvuong_2": ["^(than|dau|goc)", "toi"],
+  "chung.buoclat": ["dc_vonglat", ""],
+  "chung.buoclat_2": ["dc_vonglat", ""],
+  "chung.catkhoanh": ["dc_vonglat", ""]
+}

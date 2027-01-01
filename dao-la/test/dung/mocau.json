@@ -1,0 +1,9 @@
+{
+  "mocau.phephay": ["dc_quatmo", "toi"],
+  "mocau.quatnguoc": ["dc_quatmo", ""],
+  "mocau.mocau_cuoi": ["do_tre", "toi"],
+  "mocau.phephay_1": ["do_la", "toi"],
+  "mocau.mocau_quatbat": ["^quat", "toi"],
+  "mocau.chintrau": ["dc_(bo|trau)", "toi"],
+  "mocau.quatnguoc_2": ["^ao", ""]
+}

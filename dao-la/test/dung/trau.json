@@ -1,0 +1,22 @@
+{
+ "trau.quetvoi": [
+  "dc_chiavoi",
+  ""
+ ],
+ "trau.trau_temcanh": [
+  "dc_cucbun",
+  "xuong"
+ ],
+ "trau.quetvoi_2": [
+  "dc_cucvoi|^tayT",
+  ""
+ ],
+ "trau.trau_nhaicot": [
+  "do_giot",
+  "toi"
+ ],
+ "trau.quettrau": [
+  "dc_chaytrau",
+  "xuong"
+ ]
+}

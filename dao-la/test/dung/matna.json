@@ -1,0 +1,7 @@
+{
+  "matna.matna_cuoimim": ["^tay[TP]$", ""],
+  "matna.matna_cuoi": ["dc_(aochung5|matcuoi|matdu)", "toi"],
+  "matna.matna_cuoimim_1": ["dc_quatnan5", "xuong"],
+  "matna.matna_doivai": ["(dc_matdu|^mat|^dau)", ""],
+  "matna.matna_tuongco": ["(^tay[TP]$|^mat)", ""]
+}

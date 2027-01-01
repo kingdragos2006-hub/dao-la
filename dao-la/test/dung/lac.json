@@ -1,0 +1,11 @@
+{
+  "lac.modong": ["^(ham|mat|dau|so)", "toi"],
+  "lac.luonvong": ["^tay", ""],
+  "lac.lac_cuoi": ["^(tay|than|duoi|dau|chan)", ""],
+  "lac.lac_theodan": ["^(tay|than)", ""],
+  "lac.danchim": ["dc_chimlac", "toi"],
+  "lac.modong_2": ["dc_nhanlac", "toi"],
+  "lac.luonvong_2": ["^(than|goc|dau)", "toi"],
+  "lac.lac_rangnong": ["dc_hatlac", "toi"],
+  "lac.rangno": ["dc_hatlac", "xuong"]
+}

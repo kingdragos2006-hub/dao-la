@@ -1,0 +1,6 @@
+{
+  "phongdat.phongdat_vovai": ["^tayP$", ""],
+  "phongdat.phongdat_vovai_2": ["dc_banthay", "toi"],
+  "phongdat.phongdat_thequyen": ["^tay[TP]$", ""],
+  "phongdat.phongdat_quyenphap": ["dc_namdam", "xuong"]
+}

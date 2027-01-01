@@ -1,0 +1,5 @@
+{
+  "rom.rutrom": ["dc_namrom", ""],
+  "rom.ramrom": ["dc_choirom", ""],
+  "rom.ngarom": ["dc_cayrom", "xuong"]
+}

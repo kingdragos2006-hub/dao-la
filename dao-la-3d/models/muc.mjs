@@ -209,7 +209,7 @@ if (lam('muc1')) {
 // ============ nhánh 2: Mực Một Nắng ============
 if (lam('muc2')) {
   const m = dung('muc2'), YK = 1.0; m.nga = [.4, 0, -6];
-  m.khop('goc', null, [0, 0, 0]).khop('than', 'goc', [0, .44, 0]).khop('dau', 'than', [0, .72, 0]).khop('mat', 'dau', [0, YK, .3]).khop('nham', 'dau', [0, YK, .3]).khop('vayT', 'dau', [.33, 1.38, 0]).khop('vayP', 'dau', [-.33, 1.38, 0]).khop('chop', 'dau', [0, 1.6, 0]);
+  m.khop('goc', null, [0, 0, 0]).khop('than', 'goc', [0, .44, 0]).khop('dau', 'than', [0, .72, 0]).khop('mat', 'dau', [0, YK, .3]).khop('nham', 'dau', [0, YK, .3]).khop('kinh', 'dau', [0, 1.08, .25]).khop('vayT', 'dau', [.33, 1.38, 0]).khop('vayP', 'dau', [-.33, 1.38, 0]).khop('chop', 'dau', [0, 1.6, 0]);
   m.khop('tayT', 'than', [.27, .56, .06]).khop('tayP', 'than', [-.27, .56, .04]).khop('quat', 'tayT', [.575, .7, .33]).khop('chanT', 'goc', [.14, .46, 0]).khop('chanP', 'goc', [-.14, .46, 0]);
   const ZG = -.285, XC = .6, NANG = [-.6, 1.72, ZG]; m.khop('gian', 'than', [0, .8, ZG]).khop('nang', 'gian', NANG);
   m.roi = [/^(tay|quat)/, /^chan/, /^gian/]; m.da = (x, y, z) => y < .88 ? ['than', 'dau', em(.54, .76, y)] : abs(x) > .3 - max(0, y - 1.5) ? ['dau', x > 0 ? 'vayT' : 'vayP', em(.3, .5, abs(x))] : ['dau', 'chop', em(1.6, 1.82, y)];
@@ -225,8 +225,9 @@ if (lam('muc2')) {
 
   // kính râm: miếng đất đen ôm ngang mặt, gọng vòng ra sau
   const K = congQua([[-.375, 1.105], [-.2, 1.125], [0, 1.128], [.2, 1.125], [.375, 1.105]], 3), KD = [[.36, .99], [.315, .895], [.22, .86], [.12, .87], [.06, .925], [.03, 1.01]], daK = cacDoan([...K, ...congQua(KD, 3), ...congQua(KD.map(([x, y]) => [-x, y]).reverse(), 3)]);
-  m.mieng('dau', 'kinh', [phu(than, .05, (x, y, z) => max(daK(x, y), .02 - z), .03)], { o: .025, sai: .0026, non: .001, vet: 0, bong: 1 });
-  m.voi('dau', 'kinh', dayDeu(14, 68, 292).map(g => { const q = cham(than, [0, 1.075 - .02 * cos(g * D), 0], [sin(g * D), 0, cos(g * D) * .8]); return [...ra(q.p, q.n, .012), .024]; }), { canh: 5, thang: 1, bong: .8 });
+  for (const s of [1, -1]) { const q = cham(ao, [s * .19, YK, 0], [0, 0, 1]); m.vien('dau', 'den', ao, q.p, q.n, .045, .062, .012, { mem: 1, canh: 12, vong: [1.05, .9, .5, .001], vet: 0 }); } // mắt thật nằm dưới kính, kính kéo lên trán thì thấy
+  m.mieng('kinh', 'kinh', [phu(than, .05, (x, y, z) => max(daK(x, y), .02 - z), .03)], { o: .025, sai: .0026, non: .001, vet: 0, bong: 1 });
+  m.voi('kinh', 'kinh', dayDeu(14, 68, 292).map(g => { const q = cham(than, [0, 1.075 - .02 * cos(g * D), 0], [sin(g * D), 0, cos(g * D) * .8]); return [...ra(q.p, q.n, .012), .024]; }), { canh: 5, thang: 1, bong: .8 });
   const kinh = phu(than, .05, () => -1), kM = s => khung(kinh, s * .19, YK, .5, .3);
   for (const s of [1, -1]) {
     const k = kM(s), D3 = [[-.075, .062], [.02, .062], [-.048, -.055]], TM = [0, .024]; // mảng loé tam giác trên mặt kính: khớp mat; chớp mắt thì thay bằng nét cong sáng

@@ -1,0 +1,7 @@
+{
+  "nieu.govung": ["MIEN", "tiếng vung ngân dội vào tai, không có vật chạm; nhìn thấy các vòng âm đất nặn chạy từ chỗ gõ tới đầu địch"],
+  "nieu.govung_1": ["MIEN", "tiếng vung ngân dội vào tai, không có vật chạm; nhìn thấy các vòng âm đất nặn chạy từ chỗ gõ tới đầu địch"],
+  "nieu.govung_2": ["dc_vungdo", ""],
+  "nieu.nieu_khetday": ["^(than|dau|goc|com)", "xuong"],
+  "nieu.gionrum": ["dc_comchay", "toi"]
+}

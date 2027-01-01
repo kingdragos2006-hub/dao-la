@@ -39,12 +39,13 @@ function lamKemThung(id, s1) {
     .khop('dau', 'than', [0, CY, .12])
     .khop('mat', 'dau', [0, MY, MZ])
     .khop('nham', 'dau', [0, MY, MZ])
-    .khop('tayT', 'than', [W, CY + .02, .06])
-    .khop('tayP', 'than', [-W, CY + .02, .06])
+    .khop('tayT', 'than', [W - .03, CY - .04, D * .55])
+    .khop('tayP', 'than', [-(W - .03), CY - .04, D * .55])
     .khop('chanT', 'goc', [.34, .18, 0])
     .khop('chanP', 'goc', [-.34, .18, 0])
     .khop('nap', 'than', [0, topY, -.12])
-    .khop('hoi', 'nap', [0, topY + .16, 0]);
+    .khop('hoi', 'nap', [0, topY + .16, 0])
+    .khop('ken', 'than', [W + .08, topY - .16, -.06]);
 
   // trục và 2 bánh xe đạp mini dưới đáy
   m.mieng('goc', 'lop', [que([-.38, .18, 0], [.38, .18, 0], .032)], { o: .022, non: .002 });
@@ -96,20 +97,15 @@ function lamKemThung(id, s1) {
     }
   }
 
-  // kèn cao su bóp tay màu đỏ gắn hông (+X = tayT) + tay quai xanh đối xứng (-X = tayP)
-  const kSc = s1 ? 1.15 : 1.0;
-  m.mieng('tayT', 'dong', [
-    tien([W + .02, CY + .02, .06], [[0, 0], [.05, 0], [.085 * kSc, .20 * kSc], [.04, .22 * kSc], [0, .20 * kSc]], .012, { xoay: [0, 0, -82] }),
-  ], { o: .022, non: .002, bong: .82 });
-  m.mieng('tayT', 'do', [
-    cau([W + .28 * kSc, CY + .05, .06], [.12 * kSc, .105 * kSc, .105 * kSc]),
-  ], { o: .024, non: .003, bong: .55 });
-  m.mieng('tayP', 'bang', [
-    day([[-W + .02, CY + .14, .04], [-(W + .16), CY + .02, .12], [-W + .02, CY - .10, .04]], [.048, .054, .048]),
-  ], { o: .024, non: .003, bong: .5 });
-  m.mieng('tayP', 'suong', [
-    cau([-(W + .18), CY + .02, .14], .08),
-  ], { o: .022, non: .003, sang: .3 });
+  // kèn bóp treo bên hông: bóng cao su phía sau, loa đồng loe ra phía trước
+  m.mieng('ken', 'dong', [que([W + .08, topY - .16, -.12], [W + .08, topY - .16, .12], .03, .036), tien([W + .08, topY - .16, .1], [[0, 0], [.036, 0], [.055 * (s1 ? 1.15 : 1), .1 * (s1 ? 1.15 : 1)], [.125 * (s1 ? 1.15 : 1), .2 * (s1 ? 1.15 : 1)], [.09 * (s1 ? 1.15 : 1), .2 * (s1 ? 1.15 : 1)], [0, .1 * (s1 ? 1.15 : 1)]], .01, { xoay: [90, 0, 0] }), day([[W + .08 - .1, topY - .16 - .02, -.02], [W + .08, topY - .16 - .01, -.02]], .03)], { o: .02, non: .002, bong: .82 });
+  m.mieng('ken', 'do', [cau([W + .08, topY - .16, -.2], [.095, .095, .12])], { o: .022, non: .003, bong: .5 });
+  // hai cánh tay ngắn đeo găng len: bóp kèn, mở nắp, cầm xẻng, rung chuông
+  for (const [S, sx] of [['T', 1], ['P', -1]]) {
+    const X = sx * (W - .03), Y = CY - .04, Z = D * .55;
+    m.mieng('tay' + S, 'bang', [day([[X - sx * .05, Y + .01, Z - .05], [X + sx * .1, Y - .05, Z + .08], [X + sx * .17, Y - .11, Z + .17]], [.085, .078, .072])], { o: .026, k: .03, non: .004, bong: .3 });
+    m.mieng('tay' + S, 'do', [cau([X + sx * .2, Y - .14, Z + .23], [.108, .09, .112]), cau([X + sx * .12, Y - .07, Z + .27], [.048, .058, .048])], { o: .024, k: .03, non: .006, bong: .2 });
+  }
 
   // mặt vẽ bút lông xanh + má ửng băng tuyết
   const ex = .18, er = .088;
@@ -158,12 +154,13 @@ function lamXeKem() {
     .khop('dau', 'than', [0, CY, 0])
     .khop('mat', 'dau', [0, MY, MZ])
     .khop('nham', 'dau', [0, MY, MZ])
-    .khop('tayT', 'than', [R, CY + .02, .04])
-    .khop('tayP', 'than', [-R, CY + .02, .04])
+    .khop('tayT', 'than', [R * .84, CY - .1, R * .5])
+    .khop('tayP', 'than', [-R * .84, CY - .1, R * .5])
     .khop('chanT', 'goc', [.42, .16, .12])
     .khop('chanP', 'goc', [-.42, .16, .12])
     .khop('nap', 'than', [0, topY, 0])
-    .khop('hoi', 'nap', [0, topY + .28, 0]);
+    .khop('hoi', 'nap', [0, topY + .28, 0])
+    .khop('ken', 'than', [R + .1, topY - .2, -.06]);
 
   // khung 3 bánh thấp
   m.mieng('goc', 'lop', [
@@ -199,15 +196,15 @@ function lamXeKem() {
   m.mieng('hoi', 'ong', ongs.map(([ox, oz]) => tru([ox, topY + .28, oz], .075, .20, .014)), { o: .024, k: 0, non: .002, bong: .85 });
   m.mieng('hoi', 'bang', ongs.map(([ox, oz]) => cau([ox, topY + .48, oz], [.082, .052, .082])), { o: .02, k: 0, non: 0, bong: .95, sang: .55, vet: 0 });
 
-  // còi kèn đỏ bên hông (+X) + tay đẩy xe lạnh (-X)
-  m.mieng('tayT', 'dong', [
-    tien([R + .02, CY + .02, .04], [[0, 0], [.05, 0], [.085, .20], [.04, .22], [0, .20]], .012, { xoay: [0, 0, -82] }),
-  ], { o: .022, non: .002, bong: .82 });
-  m.mieng('tayT', 'do', [cau([R + .28, CY + .05, .04], [.12, .105, .105])], { o: .024, non: .003, bong: .55 });
-  m.mieng('tayP', 'tonDam', [
-    day([[-R + .02, CY + .14, 0], [-(R + .22), CY + .18, -.08], [-(R + .22), CY - .08, -.08], [-R + .02, CY - .06, 0]], [.046, .046, .046, .046]),
-  ], { o: .024, non: .003, bong: .7 });
-  m.mieng('tayP', 'bang', [cau([-(R + .24), CY + .06, -.08], .075)], { o: .02, non: 0, sang: .5, vet: 0 });
+  // kèn bóp treo bên hông: bóng cao su phía sau, loa đồng loe ra phía trước
+  m.mieng('ken', 'dong', [que([R + .1, topY - .2, -.12], [R + .1, topY - .2, .12], .03, .036), tien([R + .1, topY - .2, .1], [[0, 0], [.036, 0], [.055 * 1, .1 * 1], [.125 * 1, .2 * 1], [.09 * 1, .2 * 1], [0, .1 * 1]], .01, { xoay: [90, 0, 0] }), day([[R + .1 - .1, topY - .2 - .02, -.02], [R + .1, topY - .2 - .01, -.02]], .03)], { o: .02, non: .002, bong: .82 });
+  m.mieng('ken', 'do', [cau([R + .1, topY - .2, -.2], [.095, .095, .12])], { o: .022, non: .003, bong: .5 });
+  // hai cánh tay ngắn đeo găng len: bóp kèn, mở nắp, cầm xẻng, rung chuông
+  for (const [S, sx] of [['T', 1], ['P', -1]]) {
+    const X = sx * R * .84, Y = CY - .1, Z = R * .5;
+    m.mieng('tay' + S, 'tonDam', [day([[X - sx * .05, Y + .01, Z - .05], [X + sx * .1, Y - .05, Z + .08], [X + sx * .17, Y - .11, Z + .17]], [.085, .078, .072])], { o: .026, k: .03, non: .004, bong: .3 });
+    m.mieng('tay' + S, 'do', [cau([X + sx * .2, Y - .14, Z + .23], [.108, .09, .112]), cau([X + sx * .12, Y - .07, Z + .27], [.048, .058, .048])], { o: .024, k: .03, non: .006, bong: .2 });
+  }
 
   // mắt băng sắc + mí kim loại + miệng nhếch lạnh lùng
   const ex = .19, er = .095;

@@ -1,0 +1,9 @@
+{
+  "rua.dapmai": ["^(than|goc|bia|tay|chan)", ""],
+  "rua.biado": ["^bia", "xuong"],
+  "rua.biado_1": ["^bia", "xuong"],
+  "rua.biado_2": ["^(tang3|tang2)", "xuong"],
+  "rua.rua_cuoi": ["^(than|goc|tay|chan)", "xuong"],
+  "rua.rua_ghidanh": ["dc_trien", "xuong"],
+  "rua.dapmai_2": ["^(tay|dau)", "xuong"]
+}

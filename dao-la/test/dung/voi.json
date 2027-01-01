@@ -1,0 +1,5 @@
+{
+  "voi.gonap": ["^que", ""],
+  "voi.voianda": ["dc_cucvoi", ""],
+  "voi.dovoi": ["dc_cucvoi", "xuong"]
+}

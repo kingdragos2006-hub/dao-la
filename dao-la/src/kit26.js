@@ -382,7 +382,7 @@ KIT26.coi = { truc: ['cong60 giap40', 'cong60 giap40', 'giap'], y: ['Bám một 
     nghienhat: { ten: 'Nghiến Hạt', t: 'Xoay thớt trên một vòng nghiến rào rạo', k: 'c', suc: 285, to: 'e' },
     xayhai: { ten: 'Xay Hai Vòng', t: 'Kẹp mục tiêu giữa hai thớt đá xay đủ hai vòng', k: 'c', suc: 170, to: 'e', lan: 2, sau: ['nghienhat', { suc: 60, cung_dich: 1 }], cd: 2 },
     dethot: { ten: 'Đè Thớt', t: 'Nhấc thớt đá lên cao rồi buông rơi đè bẹp', k: 'c', suc: 365, to: 'e', gay: [['cham', 60, 2]], sau: ['nghienhat', { suc: 85, gay: [['nut', 75, 2]], cung_dich: 1 }], cd: 3 },
-    coi_cuoi: { ten: 'Nghiền Chặt Thớt Trên', t: 'Thớt trên phình to úp trọn mục tiêu rồi nghiền chầm chậm', k: 'c', suc: 680, to: 'e', gay: [['cham', 80, 2]] },
+    coi_cuoi: { ten: 'Nghiền Chặt Thớt Trên', t: 'Thớt trên phình to dựng đứng như bánh xe, Cối đứng trên đỉnh lăn cán qua mục tiêu rồi cán ngược lại', k: 'c', suc: 680, to: 'e', gay: [['cham', 80, 2]] },
     xayhai_1: { ten: 'Xay Hai Vòng Kỹ', g: 'xayhai', t: 'Xay ngược rồi xay xuôi, bột trắng bám đầy vết thương', k: 'c', suc: 195, to: 'e', lan: 2, sau: ['nghienhat', { suc: 39, keo: 1, cung_dich: 1 }], cd: 2 },
     dethot_1: { ten: 'Đè Thớt Cứng Họng', g: 'dethot', t: 'Ngồi cả cối lên, đè cho không nhúc nhích nổi', k: 'c', suc: 420, to: 'e', gay: [['cham', 60, 2]], sau: ['nghienhat', { suc: 75, khoa: 100, cung_dich: 1 }], cd: 3 },
     xaytoiben: { ten: 'Xay Tới Bến', t: 'Tay quay quay tít thành lốc đá, nghiền bốn vòng không nghỉ', k: 'c', suc: 175, to: 'e', lan: 4, them: { mauD: 3 } },

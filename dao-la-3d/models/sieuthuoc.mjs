@@ -41,12 +41,14 @@ function lamSieu(id, s1) {
     .khop('dau', 'than', [0, CY, 0])
     .khop('mat', 'dau', [0, MY, MZ])
     .khop('nham', 'dau', [0, MY, MZ])
-    .khop('tayT', 'than', [R - .04, CY + .04, 0])
-    .khop('tayP', 'than', [-(R - .04), CY + .04, 0])
+    .khop('tayT', 'than', [R * .74, CY - .1, R * .62])
+    .khop('tayP', 'than', [-R * .74, CY - .1, R * .62])
     .khop('chanT', 'goc', [.26, .10, .06])
     .khop('chanP', 'goc', [-.26, .10, .06])
     .khop('nap', 'than', [0, topY, 0])
-    .khop('hoi', 'nap', [0, topY + .18, 0]);
+    .khop('hoi', 'nap', [0, topY + .18, 0])
+    .khop('quai', 'than', [-(R - .04), CY + .04, 0])
+    .khop('voi', 'than', [R - .04, CY + .04, 0]);
 
   // chân đế nhỏ hoặc bếp than hồng bên dưới (nhánh 1)
   if (s1) {
@@ -96,16 +98,23 @@ function lamSieu(id, s1) {
     ], { o: .018, non: 0, vet: 0 });
   }
 
-  // tay cầm quai ngang (+X = tayT) & vòi rót vểnh (-X = tayP)
-  m.mieng('tayT', 'datDam', [
-    day([[R - .04, CY + .16, 0], [R + .24, CY + .20, 0], [R + .26, CY - .02, 0], [R - .04, CY - .12, 0]], [.068, .062, .062, .068]),
+  // tay cầm quai ngang (-X = quai) & vòi rót vểnh (+X = voi)
+  m.mieng('quai', 'datDam', [
+    day([[-(R - .04), CY + .16, 0], [-(R + .24), CY + .20, 0], [-(R + .26), CY - .02, 0], [-(R - .04), CY - .12, 0]], [.068, .062, .062, .068]),
   ], { o: .028, non: .004, bong: .38 });
-  m.mieng('tayP', 'dat', [
-    day([[-(R - .08), CY - .06, .04], [-(R + .18), CY + .12, .06], [-(R + .28), CY + .34, .06]], [.12, .092, .072]),
+  m.mieng('voi', 'dat', [
+    day([[R - .08, CY - .06, .04], [R + .18, CY + .12, .06], [R + .28, CY + .34, .06]], [.12, .092, .072]),
   ], { o: .028, k: .03, non: .004, bong: .42 });
-  m.mieng('tayP', 'datDam', [
-    vong([-(R + .29), CY + .35, .06], .062, .022, { xoay: [0, 0, -28] }),
+  m.mieng('voi', 'datDam', [
+    vong([R + .29, CY + .35, .06], .062, .022, { xoay: [0, 0, 28] }),
   ], { o: .02, non: .002 });
+
+  // hai cánh tay đất ngắn mọc ở hông trước, bàn tay găng có ngón cái: để bưng bát, cầm quạt, lăn bánh tán
+  for (const [S, sx] of [['T', 1], ['P', -1]]) {
+    const X = sx * R * .74, Y = CY - .1, Z = R * .62;
+    m.mieng('tay' + S, 'dat', [day([[X - sx * .06, Y + .01, Z - .08], [X + sx * .1, Y - .05, Z + .08], [X + sx * .18, Y - .12, Z + .2]], [.085, .075, .07])], { o: .026, k: .03, non: .004, bong: .42 });
+    m.mieng('tay' + S, 'datDam', [cau([X + sx * .2, Y - .14, Z + .25], [.105, .085, .11]), cau([X + sx * .12, Y - .08, Z + .29], [.045, .055, .045])], { o: .024, k: .03, non: .003, bong: .38 });
+  }
 
   // cụm lá thuốc xanh ló ra dưới nắp
   m.mieng('nap', 'la', [
@@ -152,7 +161,7 @@ function lamSieu(id, s1) {
   ], { o: .018, k: 0, non: .002 });
 
   boAO(m, (a, b) => (b === 'nham' && a !== 'nham') || (a === 'nham' && b === 'mat') || b === 'hoi' || a === 'hoi');
-  m.diem = { cao: s1 ? 2.02 : 1.72, tam: [0, CY, 0], mieng: [-(R + .28), CY + .36, .08], tay: [R + .28, CY + .06, .04], beo: s1 ? .74 : .68 };
+  m.diem = { cao: s1 ? 2.02 : 1.72, tam: [0, CY, 0], mieng: [R + .28, CY + .36, .08], tay: [-(R + .28), CY + .06, .04], beo: s1 ? .74 : .68 };
   return xuat(m, THU);
 }
 
@@ -171,12 +180,14 @@ function lamSieuDang() {
     .khop('dau', 'than', [0, CY, 0])
     .khop('mat', 'dau', [0, MY, MZ])
     .khop('nham', 'dau', [0, MY, MZ])
-    .khop('tayT', 'than', [R - .04, CY + .02, 0])
-    .khop('tayP', 'than', [-(R - .04), CY + .02, 0])
+    .khop('tayT', 'than', [R * .74, CY - .12, R * .62])
+    .khop('tayP', 'than', [-R * .74, CY - .12, R * .62])
     .khop('chanT', 'goc', [.30, .10, .06])
     .khop('chanP', 'goc', [-.30, .10, .06])
     .khop('nap', 'than', [.06, topY, 0])
-    .khop('hoi', 'than', [0, topY + .24, -.04]);
+    .khop('hoi', 'than', [0, topY + .24, -.04])
+    .khop('quai', 'than', [-(R - .04), CY + .02, 0])
+    .khop('voi', 'than', [R - .04, CY + .02, 0]);
 
   for (const [S, sx] of [['T', 1], ['P', -1]]) {
     m.mieng('chan' + S, 'datDam', [cau([sx * .30, .09, .14], [.16, .09, .19])], { o: .032, non: .005 });
@@ -193,15 +204,22 @@ function lamSieuDang() {
   ], { o: .028, non: .004, sang: .45, vet: 0 });
 
   // quai ngang (+X) & vòi dài rỉ giọt độc xanh (-X)
-  m.mieng('tayT', 'datDam', [
-    day([[R - .04, CY + .16, 0], [R + .26, CY + .20, 0], [R + .26, CY - .06, 0], [R - .04, CY - .14, 0]], [.07, .064, .064, .07]),
+  m.mieng('quai', 'datDam', [
+    day([[-(R - .04), CY + .16, 0], [-(R + .26), CY + .20, 0], [-(R + .26), CY - .06, 0], [-(R - .04), CY - .14, 0]], [.07, .064, .064, .07]),
   ], { o: .028, non: .004, bong: .42 });
-  m.mieng('tayP', 'dat', [
-    day([[-(R - .08), CY - .06, .04], [-(R + .20), CY + .12, .08], [-(R + .34), CY + .38, .10]], [.125, .095, .075]),
+  m.mieng('voi', 'dat', [
+    day([[R - .08, CY - .06, .04], [R + .20, CY + .12, .08], [R + .34, CY + .38, .10]], [.125, .095, .075]),
   ], { o: .028, k: .03, non: .004, bong: .5 });
-  m.mieng('tayP', 'doc', [
-    cau([-(R + .35), CY + .24, .12], [.055, .082, .055]),
+  m.mieng('voi', 'doc', [
+    cau([R + .35, CY + .24, .12], [.055, .082, .055]),
   ], { o: .02, non: 0, bong: .9, sang: .65, vet: 0 });
+
+  // hai cánh tay đất ngắn mọc ở hông trước, bàn tay găng có ngón cái: để bưng bát, cầm quạt, lăn bánh tán
+  for (const [S, sx] of [['T', 1], ['P', -1]]) {
+    const X = sx * R * .74, Y = CY - .12, Z = R * .62;
+    m.mieng('tay' + S, 'dat', [day([[X - sx * .06, Y + .01, Z - .08], [X + sx * .1, Y - .05, Z + .08], [X + sx * .18, Y - .12, Z + .2]], [.085, .075, .07])], { o: .026, k: .03, non: .004, bong: .42 });
+    m.mieng('tay' + S, 'datDam', [cau([X + sx * .2, Y - .14, Z + .25], [.105, .085, .11]), cau([X + sx * .12, Y - .08, Z + .29], [.045, .055, .045])], { o: .024, k: .03, non: .003, bong: .38 });
+  }
 
   // nắp đất kênh nghiêng + núm tím sáng
   m.mieng('nap', 'datDam', [
@@ -256,7 +274,7 @@ function lamSieuDang() {
   ], { o: .014, k: 0, non: 0, sang: .6, vet: 0 });
 
   boAO(m, (a, b) => (b === 'nham' && a !== 'nham') || (a === 'nham' && b === 'mat') || b === 'hoi' || a === 'hoi');
-  m.diem = { cao: 1.88, tam: [0, CY, 0], mieng: [-(R + .34), CY + .38, .12], tay: [R + .28, CY + .06, .04], beo: .76 };
+  m.diem = { cao: 1.88, tam: [0, CY, 0], mieng: [R + .34, CY + .38, .12], tay: [-(R + .28), CY + .06, .04], beo: .76 };
   return xuat(m, THU);
 }
 

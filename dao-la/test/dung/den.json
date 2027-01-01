@@ -1,0 +1,30 @@
+{
+  "den.xepgiay": [
+    "^(goc|than|dau|lua|que|canh|mat|tay)",
+    "toi"
+  ],
+  "den.bongngua": [
+    "dc_bongngua",
+    "toi"
+  ],
+  "den.den_cuoi": [
+    "dc_vonglua",
+    ""
+  ],
+  "den.xepgiay_1": [
+    "^(goc|than|dau|lua|long|mat|tay|tua)",
+    "toi"
+  ],
+  "den.den_xoaybong": [
+    "dc_laolua",
+    "toi"
+  ],
+  "den.demram": [
+    "do_lua",
+    "toi"
+  ],
+  "den.den_treoden": [
+    "dc_denhoi",
+    "toi"
+  ]
+}

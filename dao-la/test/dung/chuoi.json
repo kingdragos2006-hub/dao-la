@@ -1,0 +1,10 @@
+{
+ "chuoi.nemvo": ["dc_vochuoi", ""],
+ "chuoi.quatla": ["dc_tauchuoi", ""],
+ "chuoi.nemvo_1": ["dc_quachuoi", "toi"],
+ "chuoi.chuoi_raichuoi": ["dc_naixanh", ""],
+ "chuoi.quatla_1": ["dc_caychuoimot", ""],
+ "chuoi.rungbuong": ["dc_quachuoi", "xuong"],
+ "chuoi.nemvo_2": ["dc_kemchuoi", "toi"],
+ "chuoi.chuoi_epda": ["dc_tangbang", ""]
+}

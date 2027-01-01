@@ -1,0 +1,8 @@
+# Trầu Têm, Trầu Phượng, Cụ Trầu: đồ vật ngoài đời
+| Món | Cầm ở đâu | Đầu làm việc | Quỹ đạo | Lúc chạm | Nguồn đã xem thật |
+|---|---|---|---|---|---|
+| Chìa vôi, bình vôi | que tre dẹt, nắm nửa trên | đầu dẹt dính vôi | chúc đầu que vào miệng bình lấy chút vôi, đưa ngang rồi quệt một đường dẹt | vôi trắng quánh bám thành vệt, không bắn thành tia | Commons "Kin Mak.JPG" (hộp vôi đặc có que cắm sẵn, lá trầu, vỏ, dao bổ cau); baovanhoa.vn "Chuyện ăn trầu" (lấy vôi từ bình bằng chìa vôi, quệt ít) |
+| Têm trầu | lá nằm ngửa trên lòng tay hoặc mặt phẳng | | quệt vôi lên lá, đặt miếng cau, miếng vỏ, rồi gói cuộn lại; têm cánh phượng thì cắt mấy đường rồi gập cong như cánh | lá cuộn ôm lấy cau | Commons "Old Bagan Paan preparation.jpg" (lá trải phẳng, vôi phết rộng, cau ở giữa); baovanhoa.vn "Chuyện ăn trầu"; Commons "Kin Mak.JPG" |
+| Khay trầu | hai tay bưng ngang ngực | | tới trước mặt khách, cúi người, nâng khay lên mời | khách lấy miếng trầu đưa vào miệng | baovanhoa.vn (đọc bài), chưa xem ảnh khay |
+| Cối giã trầu và chày | cối đồng thon sâu, miệng hơi loe, đứng yên; chày (xiên) cầm ở nửa trên, hai tay cho chày to | đầu DƯỚI của chày, bẹt toè | chày dựng đứng, nhấc thẳng lên rồi dộng thẳng xuống lòng cối | bã trầu nát, nước đỏ trào | baophapluat.vn "Chiếc cối giã trầu của nội" (cối đồng thon như chén mà sâu, miệng loe, chân có xích nối xiên đầu sắc bẹt) |
+| Nhai, nhổ cốt trầu | tay đưa miếng trầu lên miệng | | nhai trệu trạo hai bên má, ngả người rồi chúi tới nhổ, nước đỏ vồng một đường ngắn | bãi đỏ loang và chảy xuống | baovanhoa.vn (đọc bài); trang Commons "Spit from chewing Areca nut 02" mới thấy ở kết quả tìm, chưa mở ảnh |

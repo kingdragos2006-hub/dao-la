@@ -44,6 +44,7 @@ function lamMatNa(id, s1) {
     .khop('tayP', 'than', [-RX, CY - .02, -.04])
     .khop('chanT', 'goc', [.22, .20, 0])
     .khop('chanP', 'goc', [-.22, .20, 0]);
+  if (s1) m.khop('quat', 'tayT', [RX + .22, CY - .58, .08]);
 
   // hai tua bóng đêm / lụa lơ lửng nâng mặt nạ trên mặt sân
   for (const [S, sx] of [['T', 1], ['P', -1]]) {
@@ -90,16 +91,16 @@ function lamMatNa(id, s1) {
       day([[sx * (RX - .04), CY, -.06], [sx * (RX + .24), CY - .06, -.10], [sx * (RX + .34), CY - .34, -.02], [sx * (RX + .22), CY - .58, .08]], [.058, .054, .048, .032]),
     ], { o: .026, non: .004, bong: .4 });
   }
+  // găng trắng ở đầu dải lụa: có bàn tay thật để cầm quạt, cầm dùi, nâng đầu lân
+  for (const [S, sx] of [['T', 1], ['P', -1]]) {
+    m.mieng('tay' + S, 'giay', [cau([sx * (RX + .22), CY - .58, .08], [.105, .1, .1]), cau([sx * (RX + .13), CY - .55, .14], [.045, .055, .045])], { o: .024, k: .03, non: .004, bong: .35 });
+  }
+  // ông Địa nắm cán quạt nan trong tay trái
   if (s1) {
-    const fx = RX + .18, fy = CY - .32, fz = .12;
-    m.mieng('tayT', 'quat', [
-      la([fx, fy, fz], [fx + .36, fy + .30, fz + .08], .26, .024, { phap: [0, .2, 1], cong: .02 }),
-    ], { o: .026, non: .003, bong: .32 });
-    m.mieng('tayT', 'do', [
-      que([fx, fy, fz + .02], [fx + .34, fy + .30, fz + .12], .018),
-      que([fx, fy, fz + .02], [fx + .38, fy + .14, fz + .12], .018),
-      que([fx, fy, fz + .02], [fx + .24, fy + .36, fz + .12], .018),
-    ], { o: .018, k: 0, non: 0 });
+    const hx = RX + .22, hy = CY - .58, hz = .1;
+    m.mieng('quat', 'duDo', [que([hx - .05, hy - .12, hz], [hx + .12, hy + .26, hz + .03], .026)], { o: .02, non: .002 });
+    m.mieng('quat', 'quat', [cau([hx + .24, hy + .5, hz + .05], [.25, .28, .03], { xoay: [0, 0, -24] })], { o: .026, non: .004, bong: .32 });
+    m.mieng('quat', 'vang', [day(Array.from({ length: 15 }, (_, i) => { const g = i / 14 * 6.283, x = Math.sin(g) * .25, y = -Math.cos(g) * .28, c = Math.cos(-.419), n = Math.sin(-.419); return [hx + .24 + x * c - y * n, hy + .5 + x * n + y * c, hz + .05]; }), .03), ...[-.12, 0, .12].map(x => day([[hx + .13 + x * .2, hy + .3, hz + .078], [hx + .22 + x, hy + .5 - x * .3, hz + .086], [hx + .33 + x * 1.1, hy + .7 - x * .4, hz + .078]], .013))], { o: .02, k: 0, non: .002, bong: .45 });
   }
 
   // lông mày vui + mắt cười + má đỏ + miệng cười
@@ -230,6 +231,10 @@ function lamTuong() {
     m.mieng('tay' + S, 'tim', [
       day([[sx * (RX + .14), CY + .04, -.06], [sx * (RX + .34), CY - .22, .02], [sx * (RX + .26), CY - .50, .14]], [.024, .028, .016]),
     ], { o: .018, non: 0, sang: .75, vet: 0 });
+  }
+
+  for (const [S, sx] of [['T', 1], ['P', -1]]) {
+    m.mieng('tay' + S, 'trang', [cau([sx * (RX + .24), CY - .55, .11], [.105, .1, .1]), cau([sx * (RX + .15), CY - .52, .17], [.045, .055, .045])], { o: .024, k: .03, non: .004, bong: .4 });
   }
 
   // ==== DÁNG 1: MẶT CƯỜI TUỒNG (trắng-đêm hài hoà, miệng cười lém) ====

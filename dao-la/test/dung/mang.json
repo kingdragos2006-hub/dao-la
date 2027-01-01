@@ -1,0 +1,18 @@
+{
+ "mang.bemang": [
+  "do_be",
+  ""
+ ],
+ "mang.mang_cuoi": [
+  "ngonmang",
+  ""
+ ],
+ "mang.mang_vutneu": [
+  "buado",
+  ""
+ ],
+ "mang.bemang_1": [
+  "^than|^dau|^ngon",
+  ""
+ ]
+}

@@ -1,0 +1,10 @@
+{
+  "heo.uimom": ["^dau", ""],
+  "heo.lanlongloc": ["^(than|dau|goc|xu|duoi)", ""],
+  "heo.heo_cuoi": ["^(than|goc|chan[TP]|duoi)", "xuong"],
+  "heo.heo_dosach": ["dc_dongxu", "xuong"],
+  "heo.dapheo": ["dc_dongxu", "toi"],
+  "heo.uimom_2": ["^dau", ""],
+  "heo.lanlongloc_2": ["^(than|dau|goc|xu|duoi)", ""],
+  "heo.xuban": ["dc_dongxu", "toi"]
+}

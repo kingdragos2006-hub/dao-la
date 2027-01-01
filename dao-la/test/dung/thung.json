@@ -1,0 +1,34 @@
+{
+  "thung.maicheo": [
+    "dc_cheothung",
+    "xuong"
+  ],
+  "thung.lacthung": [
+    "MIEN",
+    "nước hắt từ vành thúng chúi thấp, không có vật rắn chạm; nhìn thấy dòng nước đất nặn vắt từ vành tới người từng địch và con sóng chạy theo"
+  ],
+  "thung.thung_cuoi": [
+    "^(goc|than|dau|mat|ca|que|chan|tay)",
+    "toi"
+  ],
+  "thung.maicheo_1": [
+    "^(goc|than|dau|mat|cot|duoi|chan)",
+    "toi"
+  ],
+  "thung.thung_matthuyen": [
+    "^(goc|than|dau|mat|cot|duoi|chan)",
+    "toi"
+  ],
+  "thung.matthuyen": [
+    "^(goc|than|dau|mat|cot|duoi|chan)",
+    "toi"
+  ],
+  "thung.thung_raohang": [
+    "dc_saomoc",
+    ""
+  ],
+  "thung.lacthung_2": [
+    "dc_(traidua|traithom|quaduahau)",
+    "toi"
+  ]
+}

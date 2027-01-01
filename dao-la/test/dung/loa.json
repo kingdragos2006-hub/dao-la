@@ -1,0 +1,9 @@
+{
+ "loa.aloalo": ["dc_chualo", "toi"],
+ "loa.loa_cuoi": ["bot|dc_cothailoa", ""],
+ "loa.aloalo_1": ["dc_chualo", "toi"],
+ "loa.loa_thongbao": ["dc_chamthan", "toi"],
+ "loa.caphuong": ["bot", ""],
+ "loa.aloalo_2": ["dc_notnhac", ""],
+ "loa.loa_raovang": ["dc_chualo", "toi"]
+}

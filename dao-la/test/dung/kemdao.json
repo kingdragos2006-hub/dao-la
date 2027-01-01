@@ -1,0 +1,12 @@
+{
+  "kemdao.kemdao_bopken": ["dc_(kenbop|bongken)5", "toi"],
+  "kemdao.kemdao_phahoi": ["dc_cotbang5", ""],
+  "kemdao.kemdao_cuoi": ["dc_(tangbang|dabao5)", "toi"],
+  "kemdao.kemdao_phahoi_1": ["^tay[TP]$", ""],
+  "kemdao.kemdao_rungchuong": ["dc_cotbang5", ""],
+  "kemdao.kemdao_dongthung": ["dc_(tangbang|dabao5)", "toi"],
+  "kemdao.kemdao_bopken_2": ["dc_vongbang", ""],
+  "kemdao.kemdao_uopmuoi": ["dc_xeng5", "xuong"],
+  "kemdao.kemdao_giolanh_2": ["dc_tangbang", "toi"],
+  "kemdao.kemdao_kemong": ["dc_(cotkem5|khuckem5)", ""]
+}
