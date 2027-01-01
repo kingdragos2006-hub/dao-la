@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-6-5-phao-no-dau-ngon-da',
+    ngay: '02/01/2027',
+    ten: 'v2.6.5 — Pháo Nở Đầu Ngọn Đa',
+    ic: 'i_tet',
+    muc: [
+      'Hòn đảo nặn lại từ đầu: cổng làng, đình, ao sen, lò than, cầu ngói, chùa trên núi. Ngày có hoa bay, đêm có đèn, trăng trên nước và pháo hoa.',
+      'Cây Đa giờ leo trong cảnh 3D. Càng lên cao máy quay càng lên theo, mỗi cụm cành một buổi.',
+      'Tết về từng màn: đào, mai, quất, nêu, bánh chưng, đầu lân. Bốn sân đánh 3D cũng có chậu hoa và thuyền hoa.',
+      'Muốn bỏ trang trí thì vào Cài đặt, tắt Không khí Tết. Luật và chỉ số không đổi.',
+    ],
+  },
+  {
     ma: '2027-01-01-v2-6-gio-noi-san-dinh',
     ngay: '01/01/2027',
     ten: 'v2.6 — Gió Nổi Sân Đình',
