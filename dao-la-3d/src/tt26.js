@@ -35,7 +35,7 @@ void main() { float cao = tm.y * .5 + .5, r = mp.y, gh = clamp(iT.x * 2.1 - cao 
 // quay m sao cho trục X chạy theo (x,y,z), mặt +Z ngửa ra theo (a,b,c)
 const TTM4 = new THREE.Matrix4(), TTX1 = new THREE.Vector3(), TTY1 = new THREE.Vector3(), TTZ1 = new THREE.Vector3();
 const ttCo = (m, x, y, z, a, b, c) => { TTX1.set(x, y, z).normalize(); TTZ1.set(a, b, c).addScaledVector(TTX1, -(a * TTX1.x + b * TTX1.y + c * TTX1.z)).normalize(); TTY1.crossVectors(TTZ1, TTX1); m.q.setFromRotationMatrix(TTM4.makeBasis(TTX1, TTY1, TTZ1)); };
-const TT_GON = { hen: ['bom', 18, null, .34], ngu: ['chuz', 17, '#8fb4ff', .34], te: ['set', 16, '#ffd21c', .3], khoa: ['khoac', 15, null, .34], bong: ['lua', 14, null, .28], doc: ['nam', 13, null, .32], gong: ['tamgo', 12, null, .42], hoi: ['mam', 11, null, .32], gai: ['gai', 10, '#f0b23a', .3], nghen: ['dauson', 9, null, .42], nut: ['giapt', 8, null, .42], hang: ['mui', 7, null, .34], cham: ['ocsen', 6, null, .34], nhanh: ['canhg', 5, null, .34], cay: ['khoi', 4, '#ea4a30', .2], uot: ['giot', 3, '#4ab4ee', .26], ne: ['vet', 2, '#58d6e8', .3] };
+const TT_GON = { hen: ['bom', 18, null, .34], ngu: ['chuz', 17, '#8fb4ff', .34], te: ['set', 16, '#ffd21c', .3], khoa: ['khoac', 15, null, .34], bong: ['lua', 14, null, .28], doc: ['nam', 13, null, .32], gong: ['tamgo', 99, null, .42], hoi: ['mam', 11, null, .32], gai: ['gai', 10, '#f0b23a', .3], nghen: ['dauson', 9, null, .42], nut: ['giapt', 8, null, .42], hang: ['mui', 7, null, .34], cham: ['ocsen', 6, null, .34], nhanh: ['canhg', 5, null, .34], cay: ['khoi', 4, '#ea4a30', .2], uot: ['giot', 3, '#4ab4ee', .26], ne: ['vet', 2, '#58d6e8', .3] };
 
 class TT26 extends TrangThai {
   constructor(S) { super(S); this.vk = new VoKhien(S.s, {}); this.kh = new Map(); this.q = new Map(); }
@@ -273,6 +273,7 @@ class TT26 extends TrangThai {
   vao_nut(c) { const p = c.noi('tam'); this.tung(c, 'manh', 14, ['#93a3b3', '#5d6b79', '#ff9a4a'], 2.8); this.S.cam.rung(.05); c.nhun(.9, 70).then(() => c.nhun(1, 220, 'back')); }
   ra_nut(c, x) { this.roiRa(c, x, ['l', 'n']); }
   nut(L, H, c, x, p, r, cao, t, dt, S) {
+    p = this.tamThan(c);
     const z = this.cz(c), s0 = this.vr(x), g = this.huongCam(p), R = this.vong(c, x, p) + .1 * z, A = this.manh(x, 'l', 1, this.mk('giapt')), B = this.manh(x, 'n', 1, this.mk('giapp')), nhip = t * .62 % 1, no = nhip < .16 ? Math.sin(nhip / .16 * 1.571) : Math.max(0, 1 - (nhip - .16) / .6), ho = (.05 + .13 * no) * z, s = .86 * z * s0, y = p.y + cao * .5, tx = Math.cos(g), tz = -Math.sin(g), X = p.x + Math.sin(g) * R, Z = p.z + Math.cos(g) * R, vao = x.vao == null || x.vao >= 1 ? 1 : x.vao, lien = vao < .35 ? 0 : 1;
     this.datM(A[0], X + tx * ho * lien, y - .03 * no * z, Z + tz * ho * lien, g, -(.05 + .2 * no) * lien, s); this.datM(B[0], X - tx * ho * lien, y + .02 * no * z, Z - tz * ho * lien, g, (.07 + .22 * no) * lien, s);
     if (Math.random() < dt * 2.4 && s0 > .6 && no > .3) H._h('manh', X, y - .1, Z, Math.sin(g) * 1.2 + TTG(-.8, .8), TTG(.6, 1.8), Math.cos(g) * 1.2 + TTG(-.8, .8), TTG(.12, .2) * z, ['#93a3b3', '#5d6b79', '#ff9a4a'][Math.random() * 3 | 0], { g: 8, l: .8, xoay: TTG(-8, 8) });
@@ -281,6 +282,7 @@ class TT26 extends TrangThai {
   vao_nghen(c) { this.S.cam.rung(.05); c.nhun(.88, 90).then(() => c.nhun(1, 220, 'back')); this.tung(c, 'giay', 8, ['#f6e3a6', '#d2382a'], 1.6); }
   ra_nghen(c, x) { this.roiRa(c, x, ['x', 'd'], 5); c.nhun(1.14, 90).then(() => c.nhun(1, 220, 'back')); }
   nghen(L, H, c, x, p, r, cao, t, dt, S) {
+    p = this.tamThan(c);
     const z = this.cz(c), s0 = this.vr(x), N = 14, M = this.manh(x, 'x', N * 2 + 2, this.mk('giayn')), D = this.manh(x, 'd', 1, this.mk('dauson')), gc = this.huongCam(p), gm = Math.atan2(Math.sin(c.yaw * RAD - gc), Math.cos(c.yaw * RAD - gc)), g = gc + (Math.abs(gm) < .9 ? (gm > 0 ? -.55 : .55) : 0), n = t * .42 % 1, gong = n < .22 ? Math.sin(n / .22 * 3.14) : 0, R = this.vong(c, x, p) * 1.05 * (1 + .05 * gong) + .04, h = Math.min(cao * .3, R * .62), cy = p.y + cao * .47, dan = x.vao == null || x.vao >= 1 ? 1 : x.vao, rong = .6 * z;
     const P = (a, k) => [p.x + Math.sin(a) * R, cy + k * h * Math.sin(a - g), p.z + Math.cos(a) * R];
     for (let k = 0; k < 2; k++) for (let i = 0; i < N; i++) { const m = M[k * N + i], u = (i + .5) / N - .5; if (Math.abs(u) * 2 > Math.max(0, (dan - k * .25) / .75) + .02) { m.a = m.b = m.c = 0; continue; } const a = g + 3.1416 + u * 6.2832, e = 3.1416 / N, q = k ? 1 : -1, A = P(a - e, q), B = P(a + e, q), G = P(a, q); ttCo(m, B[0] - A[0], B[1] - A[1], B[2] - A[2], Math.sin(a), 0, Math.cos(a)); m.x = G[0] + Math.sin(a) * k * .03; m.y = G[1]; m.z = G[2] + Math.cos(a) * k * .03; const l = Math.hypot(B[0] - A[0], B[1] - A[1], B[2] - A[2]); m.a = l * 1.04; m.b = rong * s0; m.c = .8 * z * s0; }
@@ -291,15 +293,28 @@ class TT26 extends TrangThai {
   vao_gong(c) { this.S.cam.rung(.06); const p = c.g.position; this.S.hieu.bui([p.x, 0, p.z], 7); c.nhun(.88, 80).then(() => c.nhun(1, 240, 'back')); }
   ra_gong(c, x) { this.roiRa(c, x, ['k']); }
   gong(L, H, c, x, p, r, cao, t, dt, S) {
-    const z = this.cz(c), s0 = this.vr(x), M = this.manh(x, 'k', 1, this.mk('tamgo')), yw = c.nha ? c.nha.yaw * RAD : c.yaw * RAD, g = this.huongCam(p), ls = Math.sin(yw - g) < 0 ? -1 : 1, a = yw - ls * .5 * (Math.cos(yw - g) < 0 ? 1.9 : .2), h = cao * 1.02 * this.nhuong(c, x), R = this.vong(c, x, p) + .3 * z, n = t * .52 % 1, nhac = n < .2 ? Math.sin(n / .2 * 1.571) : n < .27 ? 1 - (n - .2) / .07 : 0, da = n >= .27 && n < .5; if (da && !x.dong && !x.tat) { x.dong = 1; H._hatNem('vien', [p.x + Math.sin(a) * R, .08, p.z + Math.cos(a) * R], HI_MAU.dat, 5, 1.6, 2, .16, { l: .5 }); this.S.cam.rung(.012); } if (!da) x.dong = 0;
-    const k = da ? Math.sin((n - .27) * 40) * Math.max(0, 1 - (n - .27) / .2) : 0; this.datM(M[0], p.x + Math.sin(a) * R, p.y + h * .52 + .2 * z * nhac, p.z + Math.cos(a) * R, a, .07 * k + .1 * nhac, h * s0 * (1 + .03 * k), h * s0 * (1 - .05 * k));
+    // khiên đứng đúng trục giữa thân, sát mặt trước, quay về phía địch; đo trên hình thú thật nên con nào cũng vừa
+    const z = this.cz(c), s0 = this.vr(x), M = this.manh(x, 'k', 1, this.mk('tamgo')), T = this.than(c), a = (c.nha ? c.nha.yaw : c.yaw) * RAD, sa = Math.sin(a), ca = Math.cos(a), g0 = this.gocThan(c), e = c.to, h = Math.max((T.hi - T.lo) * .74, T.rong * .96, .62) * e * (1 - .6 * (1 - this.nhuong(c, x))), R = T.truoc * e + .16 * z + .05 * h, n = t * .52 % 1, nhac = n < .2 ? Math.sin(n / .2 * 1.571) : n < .27 ? 1 - (n - .2) / .07 : 0, da = n >= .27 && n < .5, X = g0.x + sa * R + ca * T.x * e, Z = g0.z + ca * R - sa * T.x * e, san = T.lo * e + g0.y < .35, Y = Math.max(0, g0.y) + (san ? 0 : T.lo * e) + h * .52;
+    if (da && !x.dong && !x.tat) { x.dong = 1; if (san) H._hatNem('vien', [X, .08, Z], HI_MAU.dat, 5, 1.6, 2, .16, { l: .5 }); this.S.cam.rung(.012); } if (!da) x.dong = 0;
+    const k = da ? Math.sin((n - .27) * 40) * Math.max(0, 1 - (n - .27) / .2) : 0; this.datM(M[0], X, Y + .2 * z * nhac, Z, a, .05 * k, h * s0 * (1 + .03 * k), h * s0 * (1 - .05 * k));
   }
+  // khung thân đo trên lưới lúc đứng yên (chưa nhân cỡ): x tâm ngang, z tâm dọc, truoc mặt trước, rong bề ngang, lo/hi chân và đỉnh. Bỏ phần rìa mảnh như râu, đuôi, đầu cánh
+  than(c) {
+    if (c._than) return c._than; const P = c.mesh && c.mesh.geometry && c.mesh.geometry.attributes.position; if (!P) return c._than = { x: 0, z: 0, truoc: c.diem.beo, rong: c.diem.beo * 2, lo: 0, hi: c.diem.cao };
+    const b = Math.max(1, P.count / 900 | 0), X = [], Y = [], Z = [], so = (a, b) => a - b, q = (l, k) => l[Math.min(l.length - 1, l.length * k | 0)]; for (let i = 0; i < P.count; i += b) Y.push(P.getY(i)); Y.sort(so); const lo = q(Y, .02), hi = q(Y, .97);
+    for (let i = 0; i < P.count; i += b) { const y = (P.getY(i) - lo) / (hi - lo || 1); if (y > .12 && y < .8) { X.push(P.getX(i)); Z.push(P.getZ(i)); } } X.sort(so); Z.sort(so); return c._than = { x: (q(X, .08) + q(X, .92)) / 2, z: (q(Z, .1) + q(Z, .9)) / 2, truoc: q(Z, .97), rong: q(X, .92) - q(X, .08), lo, hi };
+  }
+  // gốc thân trong sân, tính cả lúc nhún, bay, bị hất
+  gocThan(c) { return c.lat.getWorldPosition(this._gt || (this._gt = v3())); }
+  // tâm thân trên mặt đất: chỗ để quây những thứ vòng quanh mình
+  tamThan(c) { const T = this.than(c), g = this.gocThan(c), a = c.yaw * RAD, e = c.to, o = c._tt || (c._tt = v3()); return o.set(g.x + Math.sin(a) * T.z * e + Math.cos(a) * T.x * e, c.g.position.y, g.z + Math.cos(a) * T.z * e - Math.sin(a) * T.x * e); }
   // ---- Được che: không vẽ gì quanh mình, dấu hiệu là chỗ đứng (San3.xepChe: con che bước lên chắn, con này lùi ra sau lưng) ----
   vao_che(c) { c.nhun(.94, 80).then(() => c.nhun(1, 200, 'back')); }
   ra_che() {}
   che() {}
   // ---- lá chắn (khiên): mười hai viên gạch sáu cạnh bằng đất ghép thành hàng rào quanh mình; mòn bao nhiêu thì rụng bấy nhiêu viên ----
   veGach(c, x, p, r, cao, t) {
+    p = this.tamThan(c);
     const s = this.kho(c), H = this.S.hieu, n = 12, z = this.cz(c), M = this.manh(x, 'g', n, this.mk('gachchan', n, this.mauKhien(c), 1.05)), R = Math.max(r * 1.3, cao * .5), con = x.tat ? 0 : Math.max(1, Math.ceil(s.con * n - .01)), hy = Math.atan2(s.h[0], s.h[2]), rong = R * 6.283 / 7.4 * this.nhuong(c, x);
     M.forEach((m, i) => { const thu = (i * 5) % n, day = i < 7 ? 0 : 1, j = day ? i - 7 : i, g = (day ? j / 5 : j / 7) * 6.283 + t * (day ? -.3 : .22) + (day ? .4 : 0), song = thu < con; if (!song && m.a > .02) { H._h('gachchan', m.x, m.y, m.z, Math.sin(g) * 2.6, TTG(1.4, 3), Math.cos(g) * 2.6, m.a * .95, m.hex, { g: 8, l: .85, xoay: TTG(-8, 8) }); m.a = m.b = m.c = 0; m.lon = 0; return; } if (!song) return; m.lon = Math.min(1, (m.lon || 0) + .07 * (1 + (i % 3) * .3)); const gan = s.song > 0 ? Math.max(0, Math.cos(g - hy)) * Math.sin(s.song * 3.14) : 0, R1 = (day ? R * .84 : R) * (1 - .12 * gan) * (1.35 - .35 * hiBat(m.lon)), e = rong * (day ? .56 : .64) * hiBat(m.lon) * (1 + .12 * gan); m.x = p.x + Math.sin(g) * R1; m.y = p.y + cao * (day ? 1.02 : .24) + .03 * Math.sin(t * 2 + i); m.z = p.z + Math.cos(g) * R1; m.q.setFromAxisAngle(TTY, g).multiply(TTQ1.setFromAxisAngle(HI_X, day ? -.5 : .08)); m.a = m.c = e; m.b = e; });
   }

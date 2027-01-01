@@ -207,6 +207,10 @@ class Mua {
   songNuoc(o) { const W = nuocNan(this.S, Object.assign({}, o, { x: this.dat(o.x), vat: o.vat || this.vatCan(o.can) })); return W; }
   vatCan(ds) { return (ds || this.ds).map(c => ({ x: c.g.position.x, z: c.g.position.z, r: .72 })); }
   re(lay, o = {}) { const W = reNuoc(this.S, lay, o); HX.them(() => { if (!this.con) { W.tat(); return 1; } }); return W; }
+  ao(x, o) { return matAo(this.S, this.dat(x), o); }
+  chum(a, b, o) { return chumSang(this.S, a, b, o); }
+  // mưa nặn: giọt dài rơi quanh điểm c trong ms
+  mua(c, ms = 1400, o = {}) { const p = this.dat(c), M = o.mau || ['#4fb4ee', '#a8e0ff', '#2a86d0'], r = o.r || 2.2, moi = this.H.nhe ? 34 : 17; let t = 0, n = 0; HX.them(dt => { t += dt; if (t > ms || !this.con) return 1; while (n * moi < t) { n++; this.H._h('giot', p.x + R26(-r, r), R26(3.3, 4.2), p.z + R26(-r, r), -.5, -7.5, 0, R26(.16, .27), M[n % 3], { l: .55, g: 4 }); } }); }
   vanhN(x, o) { return vanhNuoc(this.S, this.dat(x), o); }
   songTrieu(x, huong, o = {}) { const p = this.dat(x), d = huong && huong.g ? this.dat(huong).sub(p) : huong, s = this.hien('songtrieu', p, { to: o.to || 3, ms: o.ms || 200, chan: 1 }); if (s) s.rotation.y = Math.atan2(d.x, d.z); return s; }
   // dãy lưỡi lửa đất đứng dọc theo pts [v3...], bật lên lần lượt cách nhau nhip ms, cháy giu ms

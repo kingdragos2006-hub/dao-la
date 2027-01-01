@@ -68,3 +68,23 @@ function vanhNuoc(S, x, o = {}) { const K = o.k || 1, W = nuocNan(S, { x, vong: 
 // dải giấy dài có in dòng chữ: D(u) cho đường giữa dải, bề rộng dựng đứng; kẻ mực xanh đen, đầu dải đỏ. W.k: phần đã mở ra
 function daiGiay(S, D, o = {}) { const nu = S.hieu.nhe ? 40 : 76, nv = 6, T = tamNan(S, nu, nv), { P, C } = T, M = (o.mau || ['#fffaf0', '#3f5f9a', '#dc3a2a']).map(c => new THREE.Color(c)), W = { m: T.m, k: 0, a: 1, tat(ms = 260) { return tw(ms, k => { W.a = 1 - k; }, 'in').then(() => { W.het = 1; }); } }, r = (o.rong || .6) / 2; T.m.material.roughness = .85;
   HX.them(() => { if (W.het || !T.m.parent) { T.bo(); return 1; } for (let i = 0; i < nu; i++) { const u = i / (nu - 1) * W.k, p = D(u); for (let j = 0; j < nv; j++) { const v = j / (nv - 1) * 2 - 1, q = (j * nu + i) * 3, cu = i % 6, c = i < 3 ? M[2] : (j === 1 || j === 2 || j === 3 || j === 4) && (cu === 1 || cu === 3 && j !== 4 || cu === 2 && j === 2) ? M[1] : M[0]; P[q] = p.x; P[q + 1] = Math.max(.05, p.y + v * r * W.a); P[q + 2] = p.z; C[q] = c.r; C[q + 1] = c.g; C[q + 2] = c.b; } } T.xong(); }); return W; }
+// mặt ao nặn: một vũng nước mép cong queo, gợn chạy từ giữa ra, viền bọt trắng. Loang ra rồi rút lại
+function matAo(S, x, o = {}) {
+  const H = S.hieu, nu = H.nhe ? 26 : 44, nv = H.nhe ? 9 : 15, T = tamNan(S, nu, nv), { P, C } = T, M = (o.mau || ['#1f7fb8', '#4cc0e0', '#f2fdff']).map(c => new THREE.Color(c)), t = new THREE.Color(), sd = Math.random() * 20, W = { x: x.x, z: x.z, r: o.r || 1.6, k: 0, song: o.song || 1, tat(ms = 420) { return tw(ms, k => { W.k = 1 - k; }, 'in').then(() => { W.het = 1; }); } }; let tg = 0; tw(o.vao || 320, k => { W.k = k; }, 'out'); if (o.ms) wait(o.ms).then(() => W.tat());
+  HX.them(dt => {
+    if (W.het || !T.m.parent) { T.bo(); return 1; } tg += dt / 1000;
+    for (let i = 0; i < nu; i++) { const g = i / (nu - 1) * 6.28318, ca = Math.cos(g), sa = Math.sin(g), R = W.r * W.k * (1 + .2 * nzN(ca * 1.9 + sd, sa * 1.9 + tg * .5));
+      for (let j = 0; j < nv; j++) { const v = j / (nv - 1), q = (j * nu + i) * 3, gon = Math.sin(v * 15 - tg * 7 + .7 * nzN(ca * 2 + sd, sa * 2 + v * 2)), mep = muotN(.8, .93, v) * (1 - muotN(.955, 1, v)), y = -.03 + (.08 + gon * .035 * W.song * (1 - v * .6) + .05 * mep) * (v > .97 ? 0 : 1) * Math.min(1, W.k * 2); P[q] = W.x + ca * R * v; P[q + 1] = y; P[q + 2] = W.z + sa * R * v;
+        const gan = 1 - muotN(.05, .14, Math.abs(nzN(ca * v * 3.2 + sd, sa * v * 3.2 + tg * .8))), c = t.copy(M[0]).lerp(M[1], .45 + gon * .38).lerp(M[2], Math.max(mep * (.75 + .25 * gon), .55 * gan * (1 - mep))); C[q] = c.r; C[q + 1] = c.g; C[q + 2] = c.b; } }
+    T.xong();
+  }); return W;
+}
+// chùm đèn pha nặn bằng đất: nón đất màu kem có khía, loe dần về phía b, miệng lượn sóng. a, b: hàm trả điểm
+function chumSang(S, a, b, o = {}) {
+  const nu = 33, nv = 8, T = tamNan(S, nu, nv), { P, C } = T, M = (o.mau || ['#fff3b8', '#ffd84a', '#ffffff']).map(c => new THREE.Color(c)), t = new THREE.Color(), W = { k: 0, a: 1, tat(ms = 200) { return tw(ms, k => { W.a = 1 - k; }, 'in').then(() => { W.het = 1; }); } }; let tg = 0; tw(140, k => { W.k = k; }, 'out'); T.m.material.emissive = new THREE.Color('#8a7020'); T.m.castShadow = false;
+  HX.them(dt => {
+    if (W.het || !T.m.parent) { T.bo(); return 1; } tg += dt / 1000; const A = a(), B = b(), d = B.clone().sub(A), L = d.length() * W.k; d.normalize(); const u = v3(-d.z, 0, d.x).normalize(), w = u.clone().cross(d).normalize();
+    for (let i = 0; i < nu; i++) { const g = i / (nu - 1) * 6.28318, kh = Math.sin(g * 8); for (let j = 0; j < nv; j++) { const v = j / (nv - 1), q = (j * nu + i) * 3, r = ((o.r0 || .16) + ((o.r || .85) - (o.r0 || .16)) * v) * W.a * (1 + .07 * kh), l = L * v * (1 + .1 * v * kh + .03 * Math.sin(tg * 30 + i)); for (let c = 0; c < 3; c++) { const e = 'xyz'[c]; P[q + c] = A[e] + d[e] * l + (u[e] * Math.cos(g) + w[e] * Math.sin(g)) * r; } P[q + 1] = Math.max(.03, P[q + 1]); t.copy(M[kh > 0 ? 0 : 1]).lerp(M[2], j === nv - 1 ? .8 : .25 * (1 - v)); C[q] = t.r; C[q + 1] = t.g; C[q + 2] = t.b; } }
+    T.xong();
+  }); return W;
+}
