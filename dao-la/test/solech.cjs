@@ -3,7 +3,7 @@
 const { moGame } = require('../../dao-la-3d/test/ghep_gia.cjs'), [, , loc = 'het', ph, sp, GOC = '0'] = process.argv;
 let hong = 0, so = 0, doi = 0;
 (async () => {
-  const t = await moGame({ w: 844, h: 390, dpr: 1, seed: 5, ve: 'khong' }); await t.nhip(600); const L = s => t.lay(s), J = s => JSON.parse(L('JSON.stringify(' + s + ')'));
+  const t = await moGame({ w: 844, h: 390, dpr: 1, seed: +process.env.GIONG || 5, ve: 'khong' }); await t.nhip(600); const L = s => t.lay(s), J = s => JSON.parse(L('JSON.stringify(' + s + ')'));
   let D = J('SP_IDS').flatMap(i => [0, 1, 2].map(e => [i, e])); if (loc !== 'het') D = D.filter(d => loc.split(',').some(x => x === d[0] || x === d[0] + d[1])); if (sp) D = D.filter((_, i) => i % sp === +ph);
   const roi = new Set();
   for (const [id, evo] of D) {
