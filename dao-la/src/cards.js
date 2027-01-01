@@ -1139,7 +1139,7 @@ function theKN(x, y, w, h, k, el, i, o = {}) {
 // ---- mô tả kỹ năng và bị động: một hàng nhãn nhỏ, dưới là một đoạn văn. Lời kể ở van_<hệ>.js, máy điền số ở van.js ----
 const TU_MAU = (() => { const m = {}; for (const k in FX) FX[k].ten.split(' ').forEach((t, i, a) => { (m[t] = m[t] || []).push([a, i, FX[k].xau ? '#b0331f' : '#2d6b4f', k]); }); return m; })();
 // màu của từng chữ: con số và tên hiệu ứng. Đầu câu chữ nào cũng viết hoa, nên "Hồi", "Chậm" ở đó chỉ là tên hiệu ứng khi chính kỹ năng này có nó (co: các hiệu ứng nó có, không đưa thì cứ tô)
-function toMau(ws, co) { const c = ws.map(w => /^[(+−]?\d+([.,]\d+)?%?[),.]*$/.test(w) ? '#8a5200' : null), s = ws.map(w => w.replace(/[(),.:!?“”]/g, '')); for (let i = 0; i < ws.length; i++) for (const [a, j, mau, k] of TU_MAU[s[i]] || []) if (!j && a.every((t, n) => s[i + n] === t) && !(co && (!i || /[.!?”]$/.test(ws[i - 1])) && !co.includes(k))) { a.forEach((_, n) => { c[i + n] = mau; }); break; } return c; }
+function toMau(ws, co) { const c = ws.map(w => /^(\+\u00a0|[(+−])?\d+([.,]\d+)?%?[),.]*$/.test(w) ? '#8a5200' : null), s = ws.map(w => w.replace(/[(),.:!?“”]/g, '')); for (let i = 0; i < ws.length; i++) for (const [a, j, mau, k] of TU_MAU[s[i]] || []) if (!j && a.every((t, n) => s[i + n] === t) && !(co && (!i || /[.!?”]$/.test(ws[i - 1])) && !co.includes(k))) { a.forEach((_, n) => { c[i + n] = mau; }); break; } return c; }
 const fxCo = k => { const d = KN[k]; return d ? fxCua(d) : NET[k] ? Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten)) : []; };
 // một câu của nhanKN() thành dòng biểu tượng: [dòng, màu nền], hoặc null khi nói ra cũng như không
 // khung nhỏ ghi rõ bị khắc, kháng, vô hiệu hệ nào (hiển thị bên trong bảng thuộc tính khi nhấn vào ô hệ)
@@ -1227,7 +1227,7 @@ function moNet(id, evo) {
    Vẽ một lần rồi nhớ đệm như thẻ thường, nên cả lưới 30 thẻ mỗi khung hình chỉ là 30 lần dán ảnh. Dùng chung cho mọi danh sách */
 function lucSheet(ten, p, mo = '') {
   const z = chuMin(13.5), zm = chuMin(12.5), rows = [['cap', 'Cấp và tiến hoá', p.cap, 0], ['do_', 'Trang bị và bộ đồ', p.do, 1], ['suu', 'Sưu tập', p.suu, 1], ['duyen', 'Duyên đôi', p.duyen, 1]];
-  const note = mo || 'Tính từ Máu chia 5 cộng Công, Phép, Giáp, Kháng, Tốc và 3% cho mỗi mốc bộ đồ ngoài chỉ số.';
+  const note = mo || 'Tính từ Máu/5 + Công + Phép + Giáp + Kháng + Tốc, +3% cho mỗi mốc bộ đồ ngoài chỉ số.';
   openModal(sheet(440, w => 52 + rows.length * 39 + 10 + lines(note, w - 36, zm).length * (zm * 1.36) + 14, ten, (x, y, w) => {
     bh('{luc}' + p.tong, x + w - 54, y + 25, 19, RED, { al: 'right', f: 'd', goi: 0 });
     let q = y + 50;

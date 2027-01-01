@@ -7,15 +7,15 @@ Object.assign(VAN, {
   samdau: 'Gọi tiếng sấm đầu mùa nổ thẳng vào một địch với sát thương lớn {suc}. Có {gay.te} tỉ lệ làm địch Tê {luot.te} (mất lượt), rồi miễn Tê và Ngủ gật {fx.te}.',
   hatkhuya: 'Mở loa hát vang cả đêm lên cả ba địch, toàn phe địch chịu {suc}. Thiếu ngủ có {gay.cay} khả năng làm địch Cay mắt {luot.cay}, đánh ra yếu đi {fx.cay}.',
   // Dê Cuộn
-  huccuon: 'Cúi đầu húc cặp sừng dây đồng vào một địch, gây sát thương {suc}. Đòn này được cộng {chi} tỉ lệ chí mạng, trúng chí mạng sẽ đau gấp rưỡi.',
-  vachda: 'Phóng từ vách đá lao xuống một địch, gây sát thương {suc}. Nhờ đà rơi mạnh, tỉ lệ chí mạng cộng thêm {chi} (chí mạng gây sát thương gấp rưỡi).',
+  huccuon: 'Cúi đầu húc cặp sừng dây đồng vào một địch, gây sát thương {suc}. Đòn này +{chi} tỉ lệ chí mạng, trúng chí mạng sẽ đau gấp rưỡi.',
+  vachda: 'Phóng từ vách đá lao xuống một địch, gây sát thương {suc}. Nhờ đà rơi mạnh, tỉ lệ chí mạng +{chi} (chí mạng gây sát thương gấp rưỡi).',
   napsung: 'Cho điện chạy quanh cặp sừng, tự nạp {noM} nộ và tạo khiên bằng {khien} máu tối đa. Bản thân còn nhận Hăng {luot.hang}, đánh đau thêm {fx.hang}.',
   setsung: 'Phóng hai tia sét từ cặp sừng trúng hai địch ngẫu nhiên khác nhau, từng mục tiêu chịu sát thương {suc}. Mỗi địch có {gay.te} khả năng bị Tê {luot.te} (mất lượt), rồi miễn Tê và Ngủ gật {fx.te}.',
   batduoc: 'Bịt kín mắt húc bừa {lan} cú vào địch ngẫu nhiên (có thể trúng trùng mục tiêu). Mỗi cú húc gây sát thương {suc}.',
   // Loa Con
-  aloalo: 'Thử tiếng loa sát tai một địch, gây sát thương {suc}. Tiếng loa vang giúp cả đội phấn chấn, mỗi đồng đội được cộng {no} nộ.',
+  aloalo: 'Thử tiếng loa sát tai một địch, gây sát thương {suc}. Tiếng loa vang giúp cả đội phấn chấn, mỗi đồng đội +{no} nộ.',
   tiendien: 'Réo tên thu tiền điện của một địch, gây sát thương {suc}. Đồng thời lấy {cuop} nộ từ địch về cho Loa (địch có ít hơn thì lấy sạch).',
-  namgio: 'Năm giờ sáng loa gọi cả đội bật dậy, gỡ sạch mọi hiệu ứng xấu và cộng {no} nộ cho mỗi đồng đội. Cả đội còn nhận Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
+  namgio: 'Năm giờ sáng loa gọi cả đội bật dậy, gỡ sạch mọi hiệu ứng xấu và +{no} nộ cho mỗi đồng đội. Cả đội còn nhận Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
   caphuong: 'Mở loa hết cỡ quét âm thanh lên cả ba địch, toàn phe địch hứng {suc}. Mỗi địch có {gay.te} khả năng bị Tê {luot.te} (mất lượt), rồi miễn Tê và Ngủ gật {fx.te}.',
   banhkhuc: 'Rao bán bánh khúc nóng hổi mời cả đội cùng ăn. Mỗi đồng đội hồi {hoi} máu tối đa và nhận thêm {no} nộ.',
   // Cóc Tía
@@ -27,13 +27,13 @@ Object.assign(VAN, {
   // Tivi Lồi
   votivi: 'Vỗ nhẹ làm màn hình loá sáng chiếu vào một địch, gây sát thương {suc}. Có {gay.ngu} khả năng khiến địch Ngủ gật {luot.ngu} (mất lượt, nhưng bị đánh là tỉnh ngay).',
   nhieuhat: 'Phát sóng nhiễu trắng đen làm một địch hoa mắt, gây {suc}. Sóng nhiễu có {gay.te} tỉ lệ gây Tê {luot.te} (mất lượt), sau đó miễn Tê và Ngủ gật {fx.te}.',
-  anten: 'Xoay ăng ten bắt nét giúp cả đội nhận khiên bằng {khien} máu tối đa và cộng {no} nộ. Tất cả còn được Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
+  anten: 'Xoay ăng ten bắt nét giúp cả đội nhận khiên bằng {khien} máu tối đa và +{no} nộ. Tất cả còn được Lộng gió {luot.nhanh}, tăng {fx.nhanh} Tốc.',
   dutsong: 'Phim đang hay bỗng đứt sóng làm một địch chịu sát thương {suc}. Có tới {gay.te} khả năng khiến địch bị Tê {luot.te} (mất lượt), sau đó miễn Tê và Ngủ gật {fx.te}.',
 });
 Object.assign(VAN_NET, {
   vere: 'Ve kêu một nhà mà cả xóm cũng điếc tai. Khi dùng kỹ năng hệ Điện đánh một kẻ địch, một kẻ địch khác ngẫu nhiên chịu lây 25% sát thương đó.',
   vere2: 'Dư âm tiếng hát khuya làm đối thủ uể oải. Đầu lượt của bản thân, có 45% khả năng làm một kẻ địch ngẫu nhiên bị Chậm 2 lượt, giảm 35% Tốc.',
-  de: 'Đứng càng cao cú húc càng hiểm. Khi máu còn trên 70%, Dê được cộng 20% tỉ lệ chí mạng (đòn chí mạng đau gấp rưỡi).',
+  de: 'Đứng càng cao cú húc càng hiểm. Khi máu còn trên 70%, Dê +20% tỉ lệ chí mạng (đòn chí mạng đau gấp rưỡi).',
   de2: 'Bịt mắt nên cú húc hay văng sang bên cạnh. Khi dùng kỹ năng đánh một kẻ địch, có 40% khả năng quờ trúng thêm một kẻ địch khác với 50% sát thương.',
   loa: 'Có cái loa phường trong đội thì không ai đi trễ. Cả đội được tăng 5% Tốc suốt trận, dù Loa có gục vẫn giữ nguyên.',
   loa2: 'Tiếng rao đêm làm ai nghe cũng phải móc túi. Mỗi nhát đánh trúng có 50% khả năng hút 15 nộ của địch đó về cho mình.',

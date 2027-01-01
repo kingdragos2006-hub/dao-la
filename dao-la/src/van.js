@@ -16,7 +16,7 @@ function keKN(k, dang = 1) {
   const d0 = KN[k], ds = d0.dang2 ? [d0, Object.assign({}, d0.dang2)] : [d0], tl = Array.isArray(d0.t) ? d0.t : [d0.t], da = {}, dt = DANG_TEN[d0.chu] || ['1', '2'];
   const mo = f => { if (da[f]) return ''; da[f] = 1; return FX_KE[f] ? ` (${FX_KE[f]})` : ''; }, ghep = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' và ' + l[l.length - 1];
   const hoa = c => c[0].toUpperCase() + c.slice(1), coG = (l, d) => (d[0][1] < 100 ? 'có ' : '') + ghep(l);
-  const phan = (p, cs) => [p ? `${p}% máu tối đa` : '', cs ? chuCS(cs).replace(/(Công|Phép|Giáp|Kháng|Tốc|máu tối đa|máu đã mất)/g, '$1 của bản thân') : ''].filter(Boolean).join(' cộng ');
+  const phan = (p, cs) => [p ? `${p}% máu tối đa` : '', cs ? chuCS(cs).replace(/(Công|Phép|Giáp|Kháng|Tốc|máu tối đa|máu đã mất)/g, '$1 của bản thân') : ''].filter(Boolean).join(' +\u00a0');
   const gay = l => l.map(([f, p, n]) => `${p < 100 ? `${p}% khả năng gây` : 'chắc chắn gây'} ${FX[f].ten} ${n} lượt${mo(f)}`);
   const cho = l => ghep(l.map(([f, n]) => `${FX[f].ten} ${n} lượt${mo(f)}`));
   const them = (b, d, nh) => { // phần thưởng kèm điều kiện
@@ -27,7 +27,7 @@ function keKN(k, dang = 1) {
     if (d.gia) L.push(d.gia.mau ? `trả ${d.gia.mau}% máu tối đa của bản thân` : `tiêu ${d.gia.no} nộ`);
     if (d.suc) {
       const tr = []; if (d.pha) tr.push('đập vỡ khiên'); if (d.tan) tr.push('xoá sạch hiệu ứng tốt của ' + mt); let c = tr.length ? ghep(tr) + ' rồi ' : '';
-      c += n ? `đánh ${n} nhát ${r ? 'ngẫu nhiên vào phe địch' : 'vào một kẻ địch'}, mỗi nhát gây sát thương bằng ${chuSuc(d)}` : `gây sát thương bằng ${chuSuc(d)} lên ${ai}`; if (d.theo && (d.k === 'c' ? !d.theo.cong : !d.theo.phep)) c += ` (trừ theo ${d.k === 'c' ? 'Giáp' : 'Kháng'})`; if (d.xuyen) c += `, bỏ qua ${d.xuyen}% ${d.k === 'c' ? 'Giáp' : 'Kháng'}`; if (d.chi) c += `, tỉ lệ chí mạng cộng thêm ${d.chi}%`; L.push(c);
+      c += n ? `đánh ${n} nhát ${r ? 'ngẫu nhiên vào phe địch' : 'vào một kẻ địch'}, mỗi nhát gây sát thương bằng ${chuSuc(d)}` : `gây sát thương bằng ${chuSuc(d)} lên ${ai}`; if (d.theo && (d.k === 'c' ? !d.theo.cong : !d.theo.phep)) c += ` (trừ theo ${d.k === 'c' ? 'Giáp' : 'Kháng'})`; if (d.xuyen) c += `, bỏ qua ${d.xuyen}% ${d.k === 'c' ? 'Giáp' : 'Kháng'}`; if (d.chi) c += `, tỉ lệ chí mạng +${d.chi}%`; L.push(c);
       const g = d.gay ? gay(d.gay) : []; if (d.day) g.push(`đẩy ${mt} xuống cuối hàng chờ`); if (g.length) L.push((d.gay && d.gay[0][1] < 100 ? 'có ' : '') + ghep(g));
       if (d.no_xau) C.push(`Đòn này tiêu hết hiệu ứng xấu trên mục tiêu, mỗi cái khiến sát thương tăng ${d.no_xau}%, tính tối đa 3 cái`);
       if (d.neu) C.push(`Mục tiêu đang ${FX[d.neu[0]].ten} thì chịu thêm ${d.neu[1]}% sát thương`); if (d.ket) C.push(`Mục tiêu còn dưới 50% máu thì chịu thêm ${d.ket}% sát thương`);
@@ -42,7 +42,7 @@ function keKN(k, dang = 1) {
     if (d.suc && d.cuop) S.push(`cướp ${d.cuop} nộ của mục tiêu`); if (d.hut) S.push(`hồi máu bằng ${d.hut}% sát thương gây ra`); if (d.hoiM) S.push(`hồi ${phan(d.hoiM, d.hoiT)}`); if (d.suc && (d.khien || d.khienT)) S.push(`dựng khiên bằng ${phan(d.khien, d.khienT)}`); if (d.tu) S.push('nhận ' + cho(d.tu)); if (d.noM) S.push(`nhận ${d.noM} nộ`); if (d.tich) S.push(`tích ${d.tich[1]} dấu ${dauTen(d.tich[0])} (tối đa 5)`); if (d.rut) S.push(`rút ${d.rut} lượt chờ cho kỹ năng đang chờ lâu nhất`);
     const sS = S.length ? 'ản thân ' + ghep(S) : ''; if (S.length) { if (!L.length || d.to === 's' && L.length === (d.gia ? 1 : 0)) L.push('b' + sS); else C.push('B' + sS); }
     if (d.hoiY) C.push(`Đồng đội ít máu nhất hồi ${phan(d.hoiY, d.hoiM ? null : d.hoiT)}`); if (d.no) C.push(`${d.to === 'a' ? 'Đồng đội đó' : 'Cả đội'} nhận ${d.no} nộ`);
-    if (d.xa) C.push(`Xả hết dấu ${dauTen(d.xa[0])}, mỗi dấu cộng thêm ${chuSuc(d, d.xa[1])}${d.xa_luot ? ` và kéo dài ${FX[d.xa_luot[0]].ten} thêm ${d.xa_luot[1]} lượt (tối đa 3)` : ''}`);
+    if (d.xa) C.push(`Xả hết dấu ${dauTen(d.xa[0])}, mỗi dấu +${chuSuc(d, d.xa[1])}${d.xa_luot ? ` và kéo dài ${FX[d.xa_luot[0]].ten} thêm ${d.xa_luot[1]} lượt (tối đa 3)` : ''}`);
     if (d.dang) C.push(`Đánh xong chuyển sang dáng ${dt[dg ? 0 : 1]}`.replace('Đánh xong', d.suc ? 'Đánh xong' : 'Sau đó'));
     if (d.bay) { const b = d.bay, l = b.lam, x = []; if (l.suc) x.push(`trả đòn bằng ${chuSuc(l)}`); if (l.gay) x.push(coG(gay(l.gay), l.gay)); if (l.cuop) x.push(`cướp ${l.cuop} nộ`); if (l.chan_cuoi) x.push('chặn chiêu cuối, phải đánh kỹ năng đầu tiên thay vào (trùm vẫn tung được nhưng yếu một nửa)'); if (l.day) x.push('đẩy xuống cuối hàng chờ');
       C.push(`Gài bẫy giữ ${b.giu} lượt, ${{ bi_danh: 'kẻ địch đầu tiên đánh trúng bản thân', dich_hoi: 'kẻ địch đầu tiên hồi máu', dich_cuoi: 'kẻ địch đầu tiên tung chiêu cuối' }[b.khi]} sẽ bị ${ghep(x)}${b.hut_han && b.hut_han.noM ? `, không ai mắc thì bản thân nhận ${b.hut_han.noM} nộ` : ''}`); }

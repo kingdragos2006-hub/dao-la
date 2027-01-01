@@ -59,7 +59,7 @@ KIT26.mang = { y: ['Ba ô không phải chờ, xoay giữa đánh, trói và h�
 
 KIT26.vere = { y: ['Đốt nộ thay lượt chờ, rền vang liên tục.', 'Dồn nộ rút sét chí mạng hạ từng kẻ địch.', 'Khoá chiêu, rải Nghẹn, lan hiệu ứng xấu.'],
   b: ['rere', 'nhieusong', 'ranhe', 'vere_cuoi'], n1: ['rere_1', 'nhieusong_1', 'vere_setngon', 'samdau'], n2: ['rere_2', 'vere_keodinh', 'ranhe_2', 'hatkhuya'],
-  p1: ['Sấm Rền Nối Đuôi', 'Bản thân dùng kỹ năng hệ Điện đánh một kẻ địch thì một kẻ địch khác ngẫu nhiên chịu lây 30% sát thương đó. Nếu đòn chính chí mạng, tia lây còn có 35% khả năng gây Tê 1 lượt (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật 2 lượt).'],
+  p1: ['Sấm Rền Nối Đuôi', 'Bản thân dùng kỹ năng hệ Điện đánh một kẻ địch thì một kẻ địch khác ngẫu nhiên chịu lây 30% sát thương đó. Nếu đòn chính chí mạng thì có 35% khả năng gây Tê 1 lượt cho chính kẻ địch bị đánh trúng (mất lượt kế tiếp, sau đó miễn Tê và Ngủ gật 2 lượt).'],
   kn: {
     rere: { ten: 'Rè Rè', t: 'Rung đôi cánh mỏng sát tai, tiếng rè xoáy thành mũi khoan', k: 'p', th: 'phep80 toc20', suc: 110, to: 'e', gay: [['cham', 30, 2]], noM: 8 },
     nhieusong: { ten: 'Nhiễu Sóng', t: 'Chập hai cánh bắn chùm sóng điện gãy khúc', k: 'p', suc: 150, to: 'e', gay: [['te', 30, 1]], gia: { no: 30 } },
@@ -384,7 +384,7 @@ KIT26.coi = { y: ['Bám một kẻ, nghiến rồi nối xay, đè.', 'Nối chu
 
 KIT26.mocau = { y: ['Xoá hiệu ứng tốt, kéo bạn đi trước.', 'Quạt hai kẻ, gom nộ, rút chờ cho bạn.', 'Khoác áo tơi chịu đòn thay bạn.'],
   b: ['phephay', 'quatnguoc', 'keomo', 'mocau_cuoi'], n1: ['phephay_1', 'mocau_quatbat', 'keomo_1', 'chintrau'], n2: ['mocau_khoactoi', 'quatnguoc_2', 'keomo_2', 'chemua'],
-  p1: ['Quạt Đổi Ba Bò', 'Đầu lượt của bản thân, có 30% khả năng được gió thuận: lượt đó sát thương, máu hồi và khiên tăng 25%, đồng thời cả {ta} được cộng 6 nộ.'],
+  p1: ['Quạt Đổi Ba Bò', 'Đầu lượt của bản thân, có 30% khả năng được gió thuận: lượt đó sát thương, máu hồi và khiên tăng 25%, đồng thời cả {ta} +6 nộ.'],
   kn: {
     phephay: { ten: 'Phe Phẩy', t: 'Phe phẩy quạt mo ru ngủ', k: 'p', suc: 135, to: 'e', gay: [['ngu', 15, 1]] },
     quatnguoc: { ten: 'Quạt Ngược', t: 'Quạt ngược một cái bay sạch lớp áo ngoài', k: 'p', suc: 145, to: 'e', pha: 1, tan: 1 },

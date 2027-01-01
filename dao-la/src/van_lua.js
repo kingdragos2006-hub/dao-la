@@ -15,13 +15,13 @@ Object.assign(VAN, {
   // Niêu Con
   govung: 'Gõ nắp vung vào đầu một địch, gây sát thương {suc}. Đồng thời hồi {hoiY} máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
   phahoi: 'Phà luồng hơi cơm sôi thẳng vào một địch, gây sát thương {suc}. Có {gay.bong} khả năng khiến địch Bỏng {luot.bong}, hết mỗi lượt mất {fx.bong} máu tối đa.',
-  xoicom: 'Xới bát cơm nóng cho một đồng đội (hoặc chính mình), hồi {hoi} máu tối đa và cộng {no} nộ. Đồng thời gỡ sạch mọi hiệu ứng xấu trên người đó.',
+  xoicom: 'Xới bát cơm nóng cho một đồng đội (hoặc chính mình), hồi {hoi} máu tối đa và +{no} nộ. Đồng thời gỡ sạch mọi hiệu ứng xấu trên người đó.',
   daynieu: 'Múc cơm đầy niêu chia cho cả đội, mỗi đồng đội hồi ngay {hoi} máu tối đa. Cả đội còn nhận Hồi {luot.hoi}, cuối mỗi lượt tự hồi thêm {fx.hoi} máu tối đa.',
   gionrum: 'Ném miếng cơm cháy giòn thẳng vào một địch, gây sát thương {suc}. Địch chắc chắn bị Nghẹn {luot.nghen}, tạm khoá kỹ năng hai và ba.',
   // Đèn Xếp
   xepgiay: 'Gấp mỏng mép giấy quẹt vào một địch, gây sát thương {suc}. Lửa đèn có {gay.bong} khả năng làm địch Bỏng {luot.bong}, hao {fx.bong} máu tối đa sau mỗi lượt.',
   bongngua: 'Đoàn ngựa giấy phi qua hai địch ngẫu nhiên, đánh mỗi mục tiêu {suc}. Mỗi địch có {gay.bong} khả năng bị Bỏng {luot.bong}, cuối lượt mất {fx.bong} máu tối đa.',
-  thapnen: 'Thắp nến sáng cho một đồng đội (hoặc chính mình), tạo khiên bằng {khien} máu tối đa và cộng {no} nộ. Con đó còn nhận Hăng {luot.hang}, đánh đau thêm {fx.hang}.',
+  thapnen: 'Thắp nến sáng cho một đồng đội (hoặc chính mình), tạo khiên bằng {khien} máu tối đa và +{no} nộ. Con đó còn nhận Hăng {luot.hang}, đánh đau thêm {fx.hang}.',
   demram: 'Xoay tít văng {lan} đốm lửa vào địch ngẫu nhiên (có thể trúng trùng mục tiêu), mỗi đốm gây sát thương {suc}. Mỗi đốm có {gay.bong} khả năng gây Bỏng {luot.bong}, cuối lượt địch mất {fx.bong} máu tối đa.',
   lenden: 'Bật sáng cả phố, giúp cả đội hồi {hoi} máu tối đa, nhận khiên bằng {khien} máu tối đa và thêm {no} nộ. Mọi đồng đội còn được Hăng {luot.hang}, sát thương đánh ra tăng {fx.hang}.',
   // Phích Hoa
@@ -38,6 +38,6 @@ Object.assign(VAN_NET, {
   nieu: 'Niêu cơm vét hoài vẫn còn. Đầu lượt của bản thân, con ít máu nhất trong đội (tính cả bản thân) tự hồi 6% máu tối đa.',
   nieu2: 'Thành niêu cháy cạnh nóng rẫy. Mỗi khi bị địch đánh trúng, có 45% khả năng làm kẻ đó Bỏng 2 lượt, cuối lượt mất 6% máu tối đa.',
   den: 'Tàn lửa trong bụng đèn hay văng ra ngoài. Đầu lượt của bản thân, có 50% khả năng làm một kẻ địch ngẫu nhiên bị Bỏng 2 lượt, cuối lượt mất 6% máu tối đa.',
-  den2: 'Đèn này mồi lửa cho đèn kia. Mỗi khi Đèn Phố dùng kỹ năng lên một đồng đội hoặc cả đội, cả đội đều được cộng thêm 10 nộ.',
+  den2: 'Đèn này mồi lửa cho đèn kia. Mỗi khi Đèn Phố dùng kỹ năng lên một đồng đội hoặc cả đội, cả đội đều +10 nộ.',
   phich: 'Nước giữ nhiệt ba ngày vẫn sôi sùng sục. Chừng nào Phích Hoa còn đứng trên sân, địch bị Bỏng mất 9% máu tối đa mỗi lượt thay vì 6%.',
 });

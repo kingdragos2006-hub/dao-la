@@ -8,7 +8,7 @@ Object.assign(VAN, {
   quangluoi: 'Quăng lưới chụp gọn cả ba địch, toàn phe địch chịu {suc}. Cả ba đều bị Chậm {luot.cham}, giảm {fx.cham} Tốc nên dễ phải đi sau.',
   // Nghé Đầm
   hucnhe: 'Cụng nhẹ đầu vào một địch, gây sát thương {suc}. Sau cú húc, bản thân tự hồi lại {hoiM} máu tối đa.',
-  dambun: 'Lăn bùn tạo lớp khiên bằng {khien} máu tối đa cho mình và cộng {noM} nộ. Đồng thời Chắn đòn {luot.gong}, buộc đòn đánh một mục tiêu của địch phải nhắm vào nó.',
+  dambun: 'Lăn bùn tạo lớp khiên bằng {khien} máu tối đa cho mình và +{noM} nộ. Đồng thời Chắn đòn {luot.gong}, buộc đòn đánh một mục tiêu của địch phải nhắm vào nó.',
   nuocmat: 'Chia nước ao trong mát, hồi {hoi} máu tối đa cho cả đội. Mọi hiệu ứng xấu đang dính cũng được gỡ sạch.',
   trauve: 'Cắm đầu lao về húc thẳng một địch, gây sát thương {suc}. Đồng thời tự bọc thêm lớp khiên bằng {khien} máu tối đa để đỡ đòn thay máu.',
   cayruong: 'Lật đường cày xới tung dưới chân cả ba địch, từng kẻ địch chịu {suc}. Từng địch có {gay.nut} khả năng bị Nứt giáp {luot.nut}, giảm {fx.nut} Giáp và Kháng.',
@@ -22,7 +22,7 @@ Object.assign(VAN, {
   chammuc: 'Chấm ngòi bút lên trán một địch, gây sát thương {suc}. Đồng thời hút {cuop} nộ của địch về cho mình (địch có ít hơn thì lấy hết).',
   xinchu: 'Phóng một chữ lớn vào mặt một địch, gây sát thương {suc}. Cú viết hút ngay {cuop} nộ từ địch sang cho Mực (không đủ thì lấy sạch phần còn lại).',
   vaymuc: 'Vẩy mười tua mực bắn lên cả ba địch, toàn phe địch chịu {suc}. Mực bắn có {gay.cay} khả năng làm địch Cay mắt {luot.cay}, đánh ra yếu đi {fx.cay}.',
-  muabut: 'Múa bút đặc mực đánh dồn lên một địch, gây sát thương {suc}. Nếu mục tiêu còn dưới nửa máu, sát thương được cộng thêm {ket}.',
+  muabut: 'Múa bút đặc mực đánh dồn lên một địch, gây sát thương {suc}. Nếu mục tiêu còn dưới nửa máu, sát thương +{ket}.',
   quatnan: 'Mực Một Nắng phẩy chiếc quạt nan thổi luồng gió biển vào một địch gây {suc}. Nhịp quạt mát tay giúp bản thân nhận thêm {noM} nộ.',
   loakinh: 'Đôi kính râm phản chiếu ánh mặt trời loá thẳng vào một địch gây {suc} và tăng cho bản thân {noM} nộ. Ánh nắng chói có {gay.cay} khả năng khiến địch Cay mắt {luot.cay}, giảm {fx.cay} sát thương đánh ra.',
   gioman: 'Rung giàn phơi rồi phất quạt nan tung làn gió muối biển quét khắp cả ba kẻ địch, gây {suc}. Cơn sóng mặn có {gay.uot} khả năng làm địch Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
@@ -31,7 +31,7 @@ Object.assign(VAN, {
   thagau: 'Thả chiếc gàu rơi trúng đầu một địch, gây sát thương {suc}. Nước bắn có {gay.uot} khả năng làm địch Ướt {luot.uot}, trúng đòn hệ Điện đau thêm {fx.uot}.',
   gautrong: 'Kéo gàu nước mát cho một đồng đội (hoặc chính mình), hồi {hoi} máu tối đa. Dòng nước trong còn gỡ sạch mọi hiệu ứng xấu đang dính.',
   tiengvong: 'Dội tiếng vọng kèm cột nước xối vào cả ba địch, từng kẻ địch chịu {suc}. Cả ba đều bị Ướt {luot.uot}, chịu thêm {fx.uot} sát thương từ đòn hệ Điện.',
-  vottrang: 'Vớt ánh trăng chia cho cả đội, mỗi đồng đội hồi {hoi} máu tối đa và cộng {no} nộ. Từng đồng đội còn nhận lớp khiên bằng {khien} máu tối đa.',
+  vottrang: 'Vớt ánh trăng chia cho cả đội, mỗi đồng đội hồi {hoi} máu tối đa và +{no} nộ. Từng đồng đội còn nhận lớp khiên bằng {khien} máu tối đa.',
 });
 Object.assign(VAN_NET, {
   thoiloi: 'Lần đầu trong trận bị đánh xuống dưới 40% máu, Thòi Lòi lặn vào bùn nhận Né, tránh hẳn 1 đòn kế tiếp (giữ tối đa 2 lượt).',
@@ -42,5 +42,5 @@ Object.assign(VAN_NET, {
   thung2: 'Vào trận, mỗi đồng đội bốc ngẫu nhiên một hiệu ứng dùng 2 lượt. Hăng tăng 30% sát thương, Lộng gió tăng 30% Tốc, Hồi bù 8% máu tối đa cuối lượt.',
   muc: 'Đụng vào nghiên mực là dính bẩn. Kẻ địch đánh trúng bản thân có 35% khả năng bị Cay mắt 1 lượt, sát thương đánh ra giảm 25%.',
   muc2: 'Phơi đúng một nắng là vừa lửa. Chiêu cuối của Mực Một Nắng chỉ cần 75 nộ thay vì 100 nộ như các thú khác.',
-  gieng: 'Múc mãi giếng làng vẫn đầy. Cứ mỗi 2 lượt của Giếng, cả đội được cộng thêm 15 nộ.',
+  gieng: 'Múc mãi giếng làng vẫn đầy. Cứ mỗi 2 lượt của Giếng, cả đội +15 nộ.',
 });

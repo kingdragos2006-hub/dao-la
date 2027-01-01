@@ -206,6 +206,7 @@ class Fight {
         if (!dc.suc) { const v = E(e.u); await tw(130, k => { v.dy = -14 * k; }); await tw(160, k => { v.dy = -14 * (1 - k); }, 'out'); }
         const n = this.nh; wait(700).then(() => { if (this.nh === n) this.nh = null; }); if (this.toi) { const a = this.toi; wait(250).then(() => tw(200, k => { this.toi = a * (1 - k); })); }
       }
+      else if (e.t === 'giat') { const [x, y] = this.pos(e.u), [X, Y] = this.pos(e.v); ring(x, y, '#ffe58a', 46, 5); for (let j = 0; j < 9; j++) burst(x + (X - x) * j / 8, y + (Y - y) * j / 8, 2, { c: ['#fff3d2', '#e8c98a'], v: 30 }); await tw(260, k => { E(e.v).dx = Math.sin(k * 3.14) * (x < X ? -26 : 26); }); }
       else if (e.t === 'hit' || e.t === 'miss') await this.hitAnim(e);
       else if (e.t === 'burn') { const [x, y] = this.pos(e.v); burst(x, y, 12, { c: e.doc ? EC.doc : EC.lua, up: 90, v: 80, g: -60 }); this.noi(c, x, y); this.hpTo(e.v, e.hp); await wait(260); }
       else if (e.t === 'heal') { const v = E(e.v); if (this.cur && e.v === this.cur.u && v.veP) { await v.veP; v.veP = null; } const [x, y] = this.pos(e.v); if (e.h > 0) { const elC = this.cur && this.cur.u && EC[elKN(this.cur.c, this.cur.u.el)] ? EC[elKN(this.cur.c, this.cur.u.el)][0] : '#5eb83e'; burst(x, y + 20, 12, { c: [elC, '#9ee07a', '#e6f9c8'], up: 120, v: 50, g: -40, k: 'dot' }); v.hT = this.t; this.noi(c, x, y); this.hpTo(e.v, e.hp); } await wait(this.multi ? 80 : 220); }

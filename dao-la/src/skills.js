@@ -240,7 +240,7 @@ const csCua = d => { const m = {}, cong = (o, k) => { for (const c in o) m[c] = 
 const theoCua = d => d.theo || { [d.k === 'c' ? 'cong' : 'phep']: 1 };
 // [[chỉ số, phần trăm]], phần trăm luôn là số nguyên đúng như chữ hiện ra
 const phanSuc = (d, suc = d.suc) => { const t = theoCua(d); return Object.keys(t).map(c => [c, Math.round(suc * t[c])]); };
-const noiChu = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' cộng ' + l[l.length - 1];
+const noiChu = l => l.join(' +\u00a0');
 const chuSuc = (d, suc = d.suc) => noiChu(phanSuc(d, suc).map(([c, p]) => p + '% ' + CS[c].ten));
 const chuCS = o => noiChu(Object.keys(o).map(c => o[c] + '% ' + CS[c].ten));
 // bốn kỹ năng của một con, đúng thứ tự ô
@@ -257,7 +257,7 @@ const NET = {
   nieu:     { ten: 'Ăn Mãi Không Hết', ap: 'dong', mo: 'Đầu lượt của bản thân, đồng đội ít máu nhất của {ta} (gồm cả bản thân) hồi 6% máu tối đa.' },
   nieu2:    { ten: 'Cháy Cạnh', ap: 'loc', apP: 'dich', apT: 'Kẻ địch bên {dich} vừa đánh trúng bản thân', mo: 'Khi bản thân bị đánh trúng, có 45% khả năng gây Bỏng 2 lượt lên kẻ địch vừa ra đòn (cuối lượt mất 6% máu tối đa).' },
   den:      { ten: 'Đèn Trong Bụng', ap: 'dich', mo: 'Đầu lượt của bản thân, có 50% khả năng gây Bỏng 2 lượt lên một kẻ địch ngẫu nhiên (cuối lượt mất 6% máu tối đa).' },
-  den2:     { ten: 'Thắp Cho Nhau', ap: 'minh', mo: 'Khi bản thân dùng kỹ năng lên đồng đội hoặc cả {ta}, cả {ta} được cộng thêm 10 nộ.' },
+  den2:     { ten: 'Thắp Cho Nhau', ap: 'minh', mo: 'Khi bản thân dùng kỹ năng lên đồng đội hoặc cả {ta}, cả {ta} +10 nộ.' },
   thoiloi:  { ten: 'Lặn Mất', ap: 'con', mo: 'Lần đầu tiên trong trận bản thân còn dưới 40% máu, nhận ngay Né (tránh hoàn toàn 1 đòn kế tiếp, giữ tối đa 2 lượt).' },
   thoiloi2: { ten: 'Mắc Lưới Rồi', ap: 'con', mo: 'Bản thân đánh kẻ địch đang Chậm thì gây thêm 45% sát thương (Chậm làm giảm 35% Tốc).' },
   ngheo:    { ten: 'Đằm Bùn Cả Ngày', ap: 'con', mo: 'Cuối lượt của bản thân, tự hồi 4% máu tối đa.' },
@@ -287,7 +287,7 @@ const NET = {
   rua:      { ten: 'Xoa Đầu Lấy Hên', ap: 'minh', mo: 'Vào trận, cả {ta} có sẵn 20 nộ.', doi: 1 },
   rua2:     { ten: 'Chậm Mà Chắc', ap: 'minh', mo: 'Cuối lượt của bản thân, nếu đang có Tốc thấp nhất trên sân thì cả {ta} nhận khiên 5% máu tối đa.' },
   heo:      { ten: 'Để Dành', ap: 'con', mo: 'Cuối lượt của bản thân, nhận thêm 10 nộ. Nếu ở đội mình, thắng trận được thêm 25% xu.' },
-  heo2:     { ten: 'Rơi Xu', ap: 'minh', mo: 'Khi bản thân bị đánh trúng, có 30% khả năng cả {ta} được cộng thêm 8 nộ.' },
+  heo2:     { ten: 'Rơi Xu', ap: 'minh', mo: 'Khi bản thân bị đánh trúng, có 30% khả năng cả {ta} +8 nộ.' },
   coi:      { ten: 'Nhai Kỹ', ap: 'con', mo: 'Bản thân đánh liên tục cùng một mục tiêu bên {dich}, mỗi nhát sau gây thêm 10% sát thương, tối đa 30%. Đổi mục tiêu thì tính lại.' },
   coi2:     { ten: 'Cãi Chày Cãi Cối', ap: 'con', mo: 'Bản thân miễn nhiễm hoàn toàn với Tê, Chậm, Cay mắt và Ngủ gật.' },
   dieu:     { ten: 'Gặp Gió', ap: 'con', mo: 'Khi bản thân đang Lộng gió (tăng 30% Tốc), mọi đòn đánh ra gây thêm 20% sát thương.' },
@@ -298,7 +298,7 @@ const NET = {
   mocau2:   { ten: 'Mưa Gió Mặc Kệ', ap: 'con', mo: 'Đòn đầu tiên bản thân nhận sau mỗi lượt của mình giảm 35% sát thương.' },
   lac:      { ten: 'Bay Đầu Đàn', ap: 'minh', mo: 'Cả {ta} tăng 7% Công và Phép suốt trận.', doi: 1 },
   lac2:     { ten: 'Bung Vỏ', ap: 'con', mo: 'Lần đầu tiên bản thân còn dưới 50% máu, Công và Tốc tăng 25% tới hết trận.' },
-  gieng:    { ten: 'Không Bao Giờ Cạn', ap: 'minh', mo: 'Cứ mỗi 2 lượt của bản thân, cả {ta} được cộng thêm 15 nộ.' },
+  gieng:    { ten: 'Không Bao Giờ Cạn', ap: 'minh', mo: 'Cứ mỗi 2 lượt của bản thân, cả {ta} +15 nộ.' },
   phich:    { ten: 'Nóng Cả Ngày', ap: 'dich', mo: 'Khi bản thân còn đứng trên sân, kẻ địch bị Bỏng mất 9% máu tối đa cuối mỗi lượt thay vì 6%.' },
   rom:      { ten: 'Được Nắng', ap: 'con', mo: 'Từ lượt thứ 4 của bản thân trở đi, mọi đòn đánh ra gây thêm 25% sát thương.' },
   voi:      { ten: 'Già Hoá Keo', ap: 'con', mo: 'Kỹ năng mở đầu (ô 1) của bản thân gây thêm 35% sát thương.' },
