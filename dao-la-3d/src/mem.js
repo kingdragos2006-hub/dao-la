@@ -109,11 +109,11 @@ RU26.chim = RU26.bay; RU26.ech = RU26.cua = RU26.bon; RU26.boi = RU26.hai; RU26.
 {
   const P = Con.prototype, buoc0 = P.buoc, apTu0 = P.apTu, guc0 = P.guc;
   // chen quán tính vào giữa cử động đứng chờ và lúc đặt khớp: apTu là chỗ cuối cùng trước khi vẽ
-  P.buoc = function (dt) { if (!(this instanceof ConRom)) for (const a of this.I) { a.r[0] = a.r[1] = a.r[2] = 0; a.p[0] = a.p[1] = a.p[2] = 0; } /* lớp nghỉ tính lại từ đầu mỗi khung vì quán tính cộng dồn lên nó */ this._trongBuoc = 1; try { buoc0.call(this, dt); } finally { this._trongBuoc = 0; } };
+  P.buoc = function (dt) { this._dt26 = Math.min(.05, dt > 1 ? dt / 1000 : dt); if (!(this instanceof ConRom)) for (const a of this.I) { a.r[0] = a.r[1] = a.r[2] = 0; a.p[0] = a.p[1] = a.p[2] = 0; } /* lớp nghỉ tính lại từ đầu mỗi khung vì quán tính cộng dồn lên nó */ this._trongBuoc = 1; try { buoc0.call(this, dt); } finally { this._trongBuoc = 0; } };
   P.apTu = function () {
     if (this instanceof ConRom || typeof ConCat === 'function' && this instanceof ConCat) return apTu0.call(this);
     if (this._trongBuoc) { if (!calm()) MEM.buoc(this, this.t * .001 + this.ph, this.nghiK); this._loc = calm() ? null : MEM.loc(this); }
-    const A = this.A; if (this._loc) this.A = this._loc; apTu0.call(this); this.A = A; const S = this.mem && this.mem.san; if (S) for (const k in S) { const b = this.B[this.k[k]], o = S[k]; if (b) { b.rotation.x += o[0] * RAD; b.rotation.y += o[2] * RAD; b.rotation.z += o[1] * RAD; } }
+    const A = this.A; if (this._loc) this.A = this._loc; apTu0.call(this); this.A = A; let S = this.mem && this.mem.san; if (S && this._trongBuoc) { /* lúc vẽ thì chỗ kê sàn trượt dần tới đích, khỏi bật từng nấc */ const H = this.mem.sanH || (this.mem.sanH = {}), e = 1 - Math.exp(-(this._dt26 || .016) * 13); for (const k in S) H[k] = H[k] || [0, 0, 0]; for (const k in H) { const d = S[k] || [0, 0, 0]; for (let i = 0; i < 3; i++) H[k][i] += (d[i] - H[k][i]) * e; } S = H; } if (S) for (const k in S) { const b = this.B[this.k[k]], o = S[k]; if (b) { b.rotation.x += o[0] * RAD; b.rotation.y += o[2] * RAD; b.rotation.z += o[1] * RAD; } }
   };
   // ---- trúng đòn: giật nhẹ ra xa kẻ đánh rồi về, mặt giữ nguyên hướng ----
   P.trungDon = async function (luc = 1, tu) {
