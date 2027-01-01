@@ -101,6 +101,7 @@ const FX_NGAN = {
   gong: 'hút mọi đòn đơn của địch về mình', ne: 'tránh hoàn toàn 1 đòn đánh kế tiếp',
   hoi: 'cuối lượt hồi 8% máu tối đa', gai: 'phản lại 30% sát thương cho kẻ đánh trúng',
   doc: 'cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp',
+  khoa: 'không dùng lại được kỹ năng vừa dùng', hen: 'hết lượt đếm thì nổ thêm một đòn', che: 'một phần sát thương chuyển sang người che',
 };
 function moHT(d) {
   const ai = { a: 'Một đồng đội', A: 'Cả đội mình', e: 'Một đối phương', E: 'Cả phe địch', g: 'Một đồng đội đã gục' }[d.to], l = [];

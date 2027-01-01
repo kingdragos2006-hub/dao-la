@@ -113,6 +113,9 @@ const FX = {
   hoi:   { ten: 'Hồi',      ap: 'con', mo: 'Mục tiêu đang có Hồi tự hồi 8% máu tối đa cuối mỗi lượt của mình' },
   gai:   { ten: 'Dội đòn',  ap: 'con', mo: 'Mục tiêu đang Dội đòn phản lại 30% sát thương cho đối phương vừa đánh trúng bản thân' },
   doc:   { ten: 'Độc',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp, tối đa 3 lớp (xuyên qua khiên)' },
+  khoa:  { ten: 'Khoá chiêu', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Khoá chiêu không dùng lại được kỹ năng vừa dùng gần nhất' },
+  hen:   { ten: 'Hẹn nổ',   xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Hẹn nổ sẽ chịu một đòn nữa khi hết lượt đếm, gỡ hiệu ứng xấu thì khỏi nổ' },
+  che:   { ten: 'Được che', ap: 'con', mo: 'Mục tiêu đang Được che có một phần sát thương chuyển sang đồng đội đứng ra che' },
 };
 const tenThu = (id, evo) => SPECIES[id].ten[+evo || 0];
 
@@ -184,7 +187,7 @@ const SPECIES = {
 const SP_IDS = Object.keys(SPECIES);
 const EVO_LV = 8, LV_CAP = 30, EVO_MUL = 1.2, GIA_LON = 3; // GIA_LON: hổ phách để tiến hoá, con nào cũng vậy
 // Bộ 6 thẻ: thẻ gốc x3 (x2 sau tiến hoá), hai thẻ còn lại, và thẻ lớn sau tiến hoá
-const ultOf = (id, evo) => evo === 2 && SPECIES[id].ult2 || SPECIES[id].ult;
+const ultOf = (id, evo) => +evo && SPECIES[id]['ult' + +evo] || SPECIES[id].ult;
 // Câu mô tả các loại cộng thêm của Duyên (data3.js)
 const HK = { mau: v => 'Máu +' + v + '%', thu: v => 'Giáp và Kháng +' + v + '%', toc: v => 'Tốc +' + v + '%', cong: v => 'Công và Phép +' + v + '%', chi: v => 'Tỉ lệ chí mạng +' + v + '%',
   khien: v => 'Vào trận có khiên ' + v + '% máu tối đa', nang: v => 'Vào trận có sẵn ' + v + ' nộ', hoi: v => 'Đầu lượt của nó hồi ' + v + '% máu tối đa', giam: v => 'Ăn đòn nhẹ hơn ' + v + '%' };

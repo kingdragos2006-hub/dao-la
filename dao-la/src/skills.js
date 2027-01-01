@@ -222,8 +222,21 @@ const KN = {
   matna_tuongco: { ten: 'Trợn Mắt Tuồng Cổ', k: 'p', suc: 355, to: 'e', gay: [['nghen', 100, 2]] },
 };
 for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; if (s.bo2 && KN[s.bo2[0]]) KN[s.bo2[0]].n = 1; for (const k of [s.ult, s.ult2]) if (k) KN[k].ult = 1; }
+/* ---- Chỉ số góp vào kỹ năng (v2.6) ----
+   theo: { cong: .6, toc: .7 } nghĩa là sức đánh gộp 0.6 lần Công với 0.7 lần Tốc. Không ghi thì k 'c' ăn Công, 'p' ăn Phép như cũ.
+   suc vẫn là một con số chung: mỗi chỉ số góp suc × hệ số phần trăm của nó, nên mọi phần cộng thêm suc (nối chuỗi, xả dấu...) tự chia đúng tỉ lệ.
+   hoiT, khienT: { phep: 40 } cộng thẳng 40% Phép của con dùng kỹ năng vào phần hồi máu, phần khiên */
+const CS = { cong: { ten: 'Công', ic: 'cong' }, phep: { ten: 'Phép', ic: 'phep' }, giap: { ten: 'Giáp', ic: 'giap' }, khang: { ten: 'Kháng', ic: 'khang' }, toc: { ten: 'Tốc', ic: 'toc' }, mau: { ten: 'máu tối đa', ic: 'mau' }, mat: { ten: 'máu đã mất', ic: 'mau' }, khien: { ten: 'khiên đang có', ic: 'khien' } };
+const theoCua = d => d.theo || { [d.k === 'c' ? 'cong' : 'phep']: 1 };
+// [[chỉ số, phần trăm]], phần trăm luôn là số nguyên đúng như chữ hiện ra
+const phanSuc = (d, suc = d.suc) => { const t = theoCua(d); return Object.keys(t).map(c => [c, Math.round(suc * t[c])]); };
+const noiChu = l => l.length < 2 ? l.join('') : l.slice(0, -1).join(', ') + ' cộng ' + l[l.length - 1];
+const chuSuc = (d, suc = d.suc) => noiChu(phanSuc(d, suc).map(([c, p]) => p + '% ' + CS[c].ten));
+const chuCS = o => noiChu(Object.keys(o).map(c => o[c] + '% ' + CS[c].ten));
 // bốn kỹ năng của một con, đúng thứ tự ô
-const knOf = (id, evo) => [...(evo === 2 && SPECIES[id].bo2 ? SPECIES[id].bo2 : SPECIES[id].bo), ultOf(id, evo)];
+const knOf = (id, evo) => [...(SPECIES[id]['bo' + (+evo || '')] || SPECIES[id].bo), ultOf(id, evo)];
+// mọi mã kỹ năng của một loài, mỗi mã một lần
+const knHet = id => [...new Set([0, 1, 2].flatMap(e => SPECIES[id].mot && e ? [] : knOf(id, e)))];
 
 // ---- Bị động ---- (doi: thưởng cho cả đội ngay khi vào trận)
 const NET = {
@@ -294,7 +307,9 @@ const NET = {
   matna:    { ten: 'Trống Lân Nửa Đêm', ap: 'minh', mo: 'Cứ mỗi 2 lượt của bản thân, trời đổ tối cho đến lượt kế tiếp của mình, giúp lượt của cả {ta} tới nhanh hơn 15%.' },
   matna2:   { ten: 'Đèn Sân Khấu Tắt', ap: 'minh', mo: 'Cứ mỗi 2 lượt của bản thân, trời đổ tối cho đến lượt kế tiếp của mình, giúp lượt cả {ta} tới nhanh hơn 15% và kỹ năng của bản thân gây thêm 25% sát thương.' },
 };
-const netK = (id, evo) => evo === 2 && NET[id + '2'] ? id + '2' : id;
+const netK = (id, evo) => +evo && NET[id + +evo] ? id + +evo : id;
+// khoá luật của bị động: nhánh 1 chạy luật gốc rồi cộng thêm phần của NET1_HK, nên mọi chỗ hỏi u.nt vẫn hỏi khoá gốc
+const netLuat = (id, evo) => evo === 2 && NET[id + '2'] ? id + '2' : id;
 const netOf = (id, evo) => NET[netK(id, evo)];
 const netMo = (id, evo, dich) => netChu(netOf(id, evo).mo, dich);
 
