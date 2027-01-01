@@ -314,7 +314,7 @@ KIT26.trau = { truc: ['phep', 'phep', 'phep'], y: ['Mời trầu hồi máu cho 
     quetvoi: { ten: 'Quệt Vôi', t: 'Quệt vệt vôi trắng nóng rát lên má', k: 'p', suc: 110, to: 'e', hut: 25, khi: ['dich_dinh_xau', { suc: 28 }] },
     caymoi: { ten: 'Cay Môi', t: 'Nhai miếng trầu cay rồi phả hơi đỏ vào mặt', k: 'p', suc: 165, to: 'e', gay: [['cay', 60, 2, 22]], hut: 35, khi: ['dich_dinh_xau', { suc: 42 }], cd: 2 },
     moitrau: { ten: 'Mời Trầu', t: 'Nâng khay trầu têm cánh phượng mời bạn một miếng', to: 'a', hoiS: 120, khi: ['ban_vua_hoi', { hoiS: 38, no: 10 }], cd: 3 },
-    trau_cuoi: { ten: 'Miếng Trầu Đầu Bữa', t: 'Têm một miếng trầu thật to, mời xong bạn hăng hái xông lên', to: 'a', hoiS: 201, nhanh: 1 },
+    trau_cuoi: { ten: 'Miếng Trầu Đầu Bữa', t: 'Cưỡi lá trầu lượn quanh bạn rồi têm miếng trầu khổng lồ mời tận miệng, bạn ăn xong hăng hái xông lên', to: 'a', hoiS: 201, nhanh: 1 },
     trau_temcanh: { ten: 'Têm Cánh Phượng', g: 'caymoi', t: 'Lá trầu hoá cánh phượng bay qua bạn gắp xui xẻo thả vào địch', k: 'p', suc: 86, to: 'e', chuyen: 1, hoiYS: 49, cd: 2 },
     moitrau_1: { ten: 'Mời Trầu Tươi', g: 'moitrau', t: 'Phượng nhỏ tha miếng trầu tươi bay thẳng tới tay bạn', to: 'a', hoiS: 90, sach: 1, khi: ['ban_vua_hoi', { hoiS: 34, no: 10 }], cd: 2 },
     canhphuong: { ten: 'Cánh Phượng', t: 'Trầu cau xoè thành đôi cánh phượng đỏ ôm trọn cả đội', to: 'A', hoiS: 126, khienS: 34 },
