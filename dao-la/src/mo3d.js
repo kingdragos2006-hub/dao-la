@@ -409,6 +409,7 @@ const XemHT3D = window.XemHT3D = {
     return s;
   },
   async dien(chu, k) {
+    if (this.S && this.S.chu === chu) this.S.k = k; // ghi món mới trước khi gọi mo, không thì mo và dien gọi nhau mãi
     const s = this.mo(chu, k);
     s.k = k;
     if (!s.san) return;
