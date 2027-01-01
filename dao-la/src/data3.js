@@ -86,7 +86,7 @@ const ME = { cualo: 'q_khoai', culi: 'q_ot', nieu: 'q_che', den: 'q_omai', phich
 // Bảo vật làng: mang một món, nạp dần trong trận, đầy thì tự nổi lên cho cả đội rồi nạp lại từ đầu
 const BAU = {
   b_mo:    { ten: 'Mõ Cá Gỗ', ap: 'minh', nap: 'kn', du: 4, cach: 'Mỗi lần một đồng đội dùng 1 kỹ năng, mõ nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', no: 25, mo: 2, ta: 'Treo ở đầu đình, bụng rỗng nên kêu to.' },
-  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 6, cach: 'Mỗi lần một đồng đội bị đối phương đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
+  b_am:    { ten: 'Ấm Chè Đầu Đình', ap: 'minh', nap: 'trung', du: 6, cach: 'Mỗi lần một đồng đội bị kẻ địch đánh trúng, ấm nạp thêm 1 lần', dv: 'lần', to: 'A', hoi: 10, sach: 1, mo: 4, ta: 'Ai đi qua cũng được mời một chén, không cần quen.' },
   b_duoc:  { ten: 'Bó Đuốc Rước Đêm', ap: 'dich', nap: 'khac', du: 3, cach: 'Mỗi lần một đồng đội đánh trúng đòn khắc hệ, đuốc nạp thêm 1 nhánh', dv: 'nhánh', to: 'E', mat: 8, gay: [['cay', 2]], mo: 8, ta: 'Rước một vòng quanh đảo, tới sáng mới tàn.' },
   b_khanh: { ten: 'Khánh Đá', ap: 'minh', nap: 'luot', du: 2, cach: 'Vào trận và cứ sau 6 lượt đi của cả trận, khánh tự nạp thêm 1 tiếng', dv: 'tiếng', to: 'A', khien: 12, mo: 12, ta: 'Đá mà biết hát, gõ nhẹ thôi là đủ.' },
   b_kieu:  { ten: 'Kiệu Rước Làng', ap: 'minh', nap: 'guc', du: 1, cach: 'Mỗi khi có 1 thú bị hạ gục (bên nào cũng tính), kiệu nạp thêm 1 đoạn', dv: 'đoạn', to: 'A', cho: [['hang', 2]], no: 15, canh: 10, ta: 'Tám người khiêng, cả làng đi theo hò.' },
@@ -104,7 +104,7 @@ const FX_NGAN = {
   khoa: 'không dùng lại được kỹ năng vừa dùng', hen: 'hết lượt đếm thì nổ thêm một đòn', che: 'một phần sát thương chuyển sang người che',
 };
 function moHT(d) {
-  const ai = { a: 'Một đồng đội', A: 'Cả đội mình', e: 'Một đối phương', E: 'Cả phe địch', g: 'Một đồng đội đã gục' }[d.to], l = [];
+  const ai = { a: 'Một đồng đội', A: 'Cả đội mình', e: 'Một kẻ địch', E: 'Cả phe địch', g: 'Một đồng đội đã gục' }[d.to], l = [];
   if (d.sach) l.push('được gỡ hết hiệu ứng xấu'); if (d.hoi) l.push('hồi ' + d.hoi + '% máu tối đa'); if (d.khien) l.push('nhận khiên ' + d.khien + '% máu tối đa'); if (d.no) l.push('nhận +' + d.no + ' nộ'); if (d.mat) l.push('mất ' + d.mat + '% máu tối đa');
   for (const [f, n] of d.cho || []) l.push('nhận ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f] + ')' : ''));
   for (const [f, n] of d.gay || []) l.push('bị ' + FX[f].ten + ' ' + n + ' lượt' + (FX_NGAN[f] ? ' (' + FX_NGAN[f] + ')' : ''));
@@ -130,7 +130,7 @@ const LUAT_AI = [
 const TOT_DEM = [
   { ten: 'Hụt hơi', icT: 'kn_', icX: 'no', o23: 1.15, tot: 'Cả hai bên: kỹ năng ô 2 và ô 3 tăng 15% sát thương', xau: 'Cả hai bên: mọi lượng nộ nhận được trong trận bị giảm một nửa' },
   { ten: 'Đất khát', icT: 'khien', icX: 'hoi', khien: 1.4, tot: 'Cả hai bên: mọi hiệu ứng tạo khiên tăng 40%', xau: 'Cả hai bên: mọi hiệu ứng hồi máu đều không có tác dụng' },
-  { ten: 'Cổng khoá', ap: 'loc', apT: 'Mặt tốt cho cả hai bên, mặt xấu chỉ phe địch được Chắn đòn', icT: 'dich3', icX: 'f_gong', nhieu: 1.25, tot: 'Cả hai bên: đòn trúng nhiều mục tiêu tăng 25% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, một đối phương luân phiên nhận Chắn đòn (hút mọi đòn đơn mục tiêu về bản thân)' },
+  { ten: 'Cổng khoá', ap: 'loc', apT: 'Mặt tốt cho cả hai bên, mặt xấu chỉ phe địch được Chắn đòn', icT: 'dich3', icX: 'f_gong', nhieu: 1.25, tot: 'Cả hai bên: đòn trúng nhiều mục tiêu tăng 25% sát thương', xau: 'Vào trận và cứ sau 6 lượt đi, một kẻ địch luân phiên nhận Chắn đòn (hút mọi đòn đơn mục tiêu về bản thân)' },
   { ten: 'Nước dâng', icT: 'hoi', icX: 'f_uot', hoi: 1.25, tot: 'Cả hai bên: mọi hiệu ứng hồi máu tăng 25%', xau: 'Đầu lượt của bản thân, mỗi thú ở cả hai bên bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện)' },
   { ten: 'Lún chân', icT: 'giap', icX: 'f_cham', giap: 15, tot: 'Cả hai bên: Giáp của mọi thú tăng 15%', xau: 'Cả hai bên: dùng kỹ năng ô 2, ô 3 hoặc chiêu cuối xong sẽ tự bị Chậm 2 lượt (giảm 35% Tốc)' },
   { ten: 'Trăng tròn', icT: 'phep', icX: 'cong', tot: 'Cả hai bên: kỹ năng dùng Phép tăng 35% sát thương', xau: 'Cả hai bên: kỹ năng dùng Công giảm 35% sát thương' },

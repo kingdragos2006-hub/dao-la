@@ -2,8 +2,8 @@
 Object.assign(VAN, {
   // Ve Rè
   rere: 'Phát tiếng kêu rè rè thẳng vào một địch, gây sát thương {suc}. Con đó có {gay.cham} khả năng bị Chậm {luot.cham}, giảm {fx.cham} Tốc.',
-  nhieusong: 'Chỉnh tần số chói tai đánh vào một địch với sát thương {suc}. Sóng nhiễu có {gay.te} khả năng làm đối phương Tê {luot.te} (mất lượt tới), sau đó miễn Tê và Ngủ gật {fx.te}.',
-  ranhe: 'Tiếng ve ran inh ỏi vang khắp sân đấu. Cả ba đối phương đều trúng đòn, từng mục tiêu chịu sát thương {suc}.',
+  nhieusong: 'Chỉnh tần số chói tai đánh vào một địch với sát thương {suc}. Sóng nhiễu có {gay.te} khả năng làm kẻ địch Tê {luot.te} (mất lượt tới), sau đó miễn Tê và Ngủ gật {fx.te}.',
+  ranhe: 'Tiếng ve ran inh ỏi vang khắp sân đấu. Cả ba kẻ địch đều trúng đòn, từng mục tiêu chịu sát thương {suc}.',
   samdau: 'Gọi tiếng sấm đầu mùa nổ thẳng vào một địch với sát thương lớn {suc}. Có {gay.te} tỉ lệ làm địch Tê {luot.te} (mất lượt), rồi miễn Tê và Ngủ gật {fx.te}.',
   hatkhuya: 'Mở loa hát vang cả đêm lên cả ba địch, toàn phe địch chịu {suc}. Thiếu ngủ có {gay.cay} khả năng làm địch Cay mắt {luot.cay}, đánh ra yếu đi {fx.cay}.',
   // Dê Cuộn
@@ -20,10 +20,10 @@ Object.assign(VAN, {
   banhkhuc: 'Rao bán bánh khúc nóng hổi mời cả đội cùng ăn. Mỗi đồng đội hồi {hoi} máu tối đa và nhận thêm {no} nộ.',
   // Cóc Tía
   luoidai: 'Phóng chiếc lưỡi dài quất trúng một địch, gây sát thương {suc}. Có {gay.uot} khả năng làm địch Ướt {luot.uot}, nhận thêm {fx.uot} sát thương hệ Điện.',
-  nghienrang: 'Cóc nghiến răng tự dựng khiên bằng {khien} máu tối đa và gom {noM} nộ. Bản thân còn có Dội đòn {luot.gai}, phản lại {fx.gai} sát thương cho đối phương đánh trúng mình.',
-  trongtroi: 'Gõ trống vang trời làm cả ba địch choáng váng, từng đối phương chịu {suc}. Tiếng sấm có {gay.te} khả năng làm địch Tê {luot.te} (mất lượt), sau đó miễn Tê và Ngủ gật {fx.te}.',
+  nghienrang: 'Cóc nghiến răng tự dựng khiên bằng {khien} máu tối đa và gom {noM} nộ. Bản thân còn có Dội đòn {luot.gai}, phản lại {fx.gai} sát thương cho kẻ địch đánh trúng mình.',
+  trongtroi: 'Gõ trống vang trời làm cả ba địch choáng váng, từng kẻ địch chịu {suc}. Tiếng sấm có {gay.te} khả năng làm địch Tê {luot.te} (mất lượt), sau đó miễn Tê và Ngủ gật {fx.te}.',
   kientroi: 'Cóc lên cửa trời kiện một địch khiến sét giáng {suc}. Kẻ thua kiện có {gay.te} khả năng bị Tê {luot.te} nên mất lượt, rồi miễn Tê và Ngủ gật {fx.te}.',
-  muatrut: 'Gọi cơn mưa trút lên cả ba đối phương, đánh mỗi mục tiêu {suc}, còn Cóc nhận khiên bằng {khien} máu tối đa. Cả ba đều bị Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
+  muatrut: 'Gọi cơn mưa trút lên cả ba kẻ địch, đánh mỗi mục tiêu {suc}, còn Cóc nhận khiên bằng {khien} máu tối đa. Cả ba đều bị Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
   // Tivi Lồi
   votivi: 'Vỗ nhẹ làm màn hình loá sáng chiếu vào một địch, gây sát thương {suc}. Có {gay.ngu} khả năng khiến địch Ngủ gật {luot.ngu} (mất lượt, nhưng bị đánh là tỉnh ngay).',
   nhieuhat: 'Phát sóng nhiễu trắng đen làm một địch hoa mắt, gây {suc}. Sóng nhiễu có {gay.te} tỉ lệ gây Tê {luot.te} (mất lượt), sau đó miễn Tê và Ngủ gật {fx.te}.',
@@ -31,13 +31,13 @@ Object.assign(VAN, {
   dutsong: 'Phim đang hay bỗng đứt sóng làm một địch chịu sát thương {suc}. Có tới {gay.te} khả năng khiến địch bị Tê {luot.te} (mất lượt), sau đó miễn Tê và Ngủ gật {fx.te}.',
 });
 Object.assign(VAN_NET, {
-  vere: 'Ve kêu một nhà mà cả xóm cũng điếc tai. Khi dùng kỹ năng hệ Điện đánh một địch, một địch khác ngẫu nhiên chịu lây 25% sát thương đó.',
-  vere2: 'Dư âm tiếng hát khuya làm đối thủ uể oải. Đầu lượt của nó, có 45% khả năng làm một địch ngẫu nhiên bị Chậm 2 lượt, giảm 35% Tốc.',
+  vere: 'Ve kêu một nhà mà cả xóm cũng điếc tai. Khi dùng kỹ năng hệ Điện đánh một kẻ địch, một kẻ địch khác ngẫu nhiên chịu lây 25% sát thương đó.',
+  vere2: 'Dư âm tiếng hát khuya làm đối thủ uể oải. Đầu lượt của bản thân, có 45% khả năng làm một kẻ địch ngẫu nhiên bị Chậm 2 lượt, giảm 35% Tốc.',
   de: 'Đứng càng cao cú húc càng hiểm. Khi máu còn trên 70%, Dê được cộng 20% tỉ lệ chí mạng (đòn chí mạng đau gấp rưỡi).',
-  de2: 'Bịt mắt nên cú húc hay văng sang bên cạnh. Khi dùng kỹ năng đánh một địch, có 40% khả năng quờ trúng thêm một địch khác với 50% sát thương.',
+  de2: 'Bịt mắt nên cú húc hay văng sang bên cạnh. Khi dùng kỹ năng đánh một kẻ địch, có 40% khả năng quờ trúng thêm một kẻ địch khác với 50% sát thương.',
   loa: 'Có cái loa phường trong đội thì không ai đi trễ. Cả đội được tăng 5% Tốc suốt trận, dù Loa có gục vẫn giữ nguyên.',
   loa2: 'Tiếng rao đêm làm ai nghe cũng phải móc túi. Mỗi nhát đánh trúng có 50% khả năng hút 15 nộ của địch đó về cho mình.',
   coc: 'Đánh cậu ông trời là bị sét đánh trả ngay. Khi mất máu vì bị đánh, kẻ ra tay chịu lại 20% lượng máu Cóc vừa mất (khiên đỡ hết thì không kích hoạt).',
-  coc2: 'Đám mây nhỏ theo Cóc tưới mưa liên tục. Đầu lượt của nó, một địch ngẫu nhiên bị Ướt 2 lượt (dập tắt Bỏng, nhận thêm 30% sát thương từ đòn hệ Điện).',
+  coc2: 'Đám mây nhỏ theo Cóc tưới mưa liên tục. Đầu lượt của bản thân, một kẻ địch ngẫu nhiên bị Ướt 2 lượt (dập tắt Bỏng, nhận thêm 30% sát thương từ đòn hệ Điện).',
   tivi: 'Bỏ lỡ tập phim hay thì tiếc đứt ruột. Chừng nào Tivi còn đứng, địch nào mất lượt vì Tê hoặc Ngủ gật sẽ mất thêm 10% máu tối đa.',
 });

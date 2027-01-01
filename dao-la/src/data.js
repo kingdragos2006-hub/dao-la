@@ -73,7 +73,7 @@ const AP = {
   dich:  { ten: 'Phe địch',          phe: 'dich', c: '#a83a28', bg: '#f6d5cd' },
   con:   { ten: 'Chỉ bản thân',       phe: 'con',  c: '#6e4e26', bg: '#efe2c6' },
   dong:  { ten: 'Một đồng đội',      phe: 'minh', c: '#276497', bg: '#d4e8f7' },
-  trung: { ten: 'Đối phương trúng đòn', phe: 'dich', c: '#a83a28', bg: '#f6d5cd' },
+  trung: { ten: 'Kẻ địch trúng đòn', phe: 'dich', c: '#a83a28', bg: '#f6d5cd' },
   loc:   { ten: 'Có điều kiện',      phe: 'ca2',  c: '#7a4a08', bg: '#f5e4bc' },
 };
 const netChu = (s, dich) => String(s || '').replace(/\{ta\}|\{dich\}/g, (m, i) => {
@@ -89,7 +89,7 @@ function apInfo(o, dich) {
   }
   if (dich) {
     if (k === 'minh') return Object.assign({ k: 'dich' }, AP.dich);
-    if (k === 'dong') return { k: 'dong', ten: 'Một đối phương', phe: 'dich', c: AP.dich.c, bg: AP.dich.bg };
+    if (k === 'dong') return { k: 'dong', ten: 'Một kẻ địch', phe: 'dich', c: AP.dich.c, bg: AP.dich.bg };
     if (k === 'dich') return Object.assign({ k: 'minh' }, AP.minh);
     if (k === 'trung') return { k: 'trung', ten: AP.trung.ten, phe: 'minh', c: AP.minh.c, bg: AP.minh.bg };
   }
@@ -108,10 +108,10 @@ const FX = {
   nghen: { ten: 'Nghẹn',    xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Nghẹn bị tạm khoá kỹ năng 2 và 3, chỉ dùng được đòn mở đầu và chiêu cuối' },
   hang:  { ten: 'Hăng',     ap: 'con', mo: 'Mục tiêu đang Hăng tăng 30% sát thương cho mọi đòn đánh ra' },
   nhanh: { ten: 'Lộng gió', ap: 'con', mo: 'Mục tiêu đang Lộng gió tăng 30% Tốc, lượt kế tiếp tới sớm hơn' },
-  gong:  { ten: 'Chắn đòn', ap: 'con', mo: 'Mục tiêu đang Chắn đòn hút mọi đòn đơn của phe đối phương về phía bản thân' },
+  gong:  { ten: 'Chắn đòn', ap: 'con', mo: 'Mục tiêu đang Chắn đòn hút mọi đòn đơn của phe địch về phía bản thân' },
   ne:    { ten: 'Né',       ap: 'con', mo: 'Mục tiêu đang có Né tránh hoàn toàn 1 nhát đánh kế tiếp nhắm vào bản thân' },
   hoi:   { ten: 'Hồi',      ap: 'con', mo: 'Mục tiêu đang có Hồi tự hồi 8% máu tối đa cuối mỗi lượt của mình' },
-  gai:   { ten: 'Dội đòn',  ap: 'con', mo: 'Mục tiêu đang Dội đòn phản lại 30% sát thương cho đối phương vừa đánh trúng bản thân' },
+  gai:   { ten: 'Dội đòn',  ap: 'con', mo: 'Mục tiêu đang Dội đòn phản lại 30% sát thương cho kẻ địch vừa đánh trúng bản thân' },
   doc:   { ten: 'Độc',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp, tối đa 3 lớp (xuyên qua khiên)' },
   khoa:  { ten: 'Khoá chiêu', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Khoá chiêu không dùng lại được kỹ năng vừa dùng gần nhất' },
   hen:   { ten: 'Hẹn nổ',   xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Hẹn nổ sẽ chịu một đòn nữa khi hết lượt đếm, gỡ hiệu ứng xấu thì khỏi nổ' },
@@ -207,8 +207,8 @@ const SETS = {
   gom: { ten: 'Gốm Cổ', c: '#a86a3a', ap: 'con', h2: 'Bản thân tăng 4% máu tối đa', h3: 'Vào trận, bản thân có sẵn khiên bằng 8% máu tối đa', a: 0 },
   bac: { ten: 'Gió Bấc', c: '#4fa79b', ap: 'con', h2: 'Bản thân tăng 8% Tốc', h3: 'Bản thân tăng 15% tỉ lệ chí mạng', a: 0 },
   luavan: { ten: 'Lụa Vân', c: '#c75f8f', ap: 'con', h2: 'Bản thân tăng 6% Giáp và Kháng', h3: 'Cuối mỗi lượt, bản thân tự hồi 3% máu tối đa', a: 1 },
-  suong: { ten: 'Sương Muối', c: '#6f8fc4', ap: 'con', h2: 'Bản thân tăng 15% tỉ lệ gây hiệu ứng xấu', h3: 'Bản thân gây thêm 18% sát thương lên đối phương đang dính hiệu ứng xấu', a: 1 },
-  dong: { ten: 'Đồng Đen', c: '#5c6b4a', ap: 'con', h2: 'Bản thân tăng 4% Công và Phép', h3: 'Mỗi lần bản thân hạ gục một đối phương, hồi ngay 12% máu tối đa', a: 2 },
+  suong: { ten: 'Sương Muối', c: '#6f8fc4', ap: 'con', h2: 'Bản thân tăng 15% tỉ lệ gây hiệu ứng xấu', h3: 'Bản thân gây thêm 18% sát thương lên kẻ địch đang dính hiệu ứng xấu', a: 1 },
+  dong: { ten: 'Đồng Đen', c: '#5c6b4a', ap: 'con', h2: 'Bản thân tăng 4% Công và Phép', h3: 'Mỗi lần bản thân hạ gục một kẻ địch, hồi ngay 12% máu tối đa', a: 2 },
 };
 const QUAL = { 1: { ten: 'Thường', c: '#7d8a8c' }, 2: { ten: 'Tốt', c: '#2f7fb8' }, 3: { ten: 'Xịn', c: '#d99a12' }, 4: { ten: 'Gia Truyền', c: '#c8362c' } };
 // GEAR_CAP: cấp cao nhất; từ GEAR_DA trở đi cần đá mài; mỗi GEAR_MOC cấp thì thêm hoặc tăng một dòng phụ

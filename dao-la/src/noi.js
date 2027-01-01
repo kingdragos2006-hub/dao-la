@@ -107,5 +107,5 @@ const LOI = {
   uoc(b, v, k) { const u = b.cur, d = b.effD ? b.effD(u, k, v) : KN[k], m = elMul(heKN(d, u), v.el, v.el2), n = m === 0 ? 0 : Math.round(b.calc(u, v, k)) * (d.lan || 1), o = { n, m, kill: m > 0 && d.to[0] !== 'r' && d.to !== '2' && n >= v.hp + v.shield, ne: m > 0 && !!v.fx.ne, nhat: d.to[0] === 'r' }; o.s = LOIH.uoc(o); o.c = m === 0 ? '#d8573f' : o.ne ? '#8fa0a6' : o.kill ? GOLD : m > 1 ? '#ff9a6b' : '#8fa0a6'; return o; },
   // chạm v không được thì nói vì sao; chuỗi rỗng là không có gì để nói
   phi(k, v) { const d = QUA[k]; return d.to === 'a' && (d.hoi && v.hp >= v.max || d.no && v.no >= 100) ? v.ten + (d.hoi ? ' đang đầy máu' : ' đang đầy nộ') : ''; },
-  chan(k, v, dang) { const d = (typeof knEff === 'function' && KN[k] && dang === 2) ? knEff(k, 2) : KN[k]; return v.side && LOI.mot(k, dang) && v.hp > 0 && d && (d.suc || d.to === 'e') ? 'Có đối phương đang Chắn đòn, phải đánh mục tiêu đó trước' : ''; },
+  chan(k, v, dang) { const d = (typeof knEff === 'function' && KN[k] && dang === 2) ? knEff(k, 2) : KN[k]; return v.side && LOI.mot(k, dang) && v.hp > 0 && d && (d.suc || d.to === 'e') ? 'Có kẻ địch đang Chắn đòn, phải đánh mục tiêu đó trước' : ''; },
 };

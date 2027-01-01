@@ -338,7 +338,7 @@ KIT.muc = {
     muabut: 'Ngòi bút lông múa tít phóng nét mực vào một địch gây {suc}. Nếu mục tiêu còn dưới nửa máu, gây thêm 35% sát thương.',
     quatnan: 'Mực Một Nắng phẩy chiếc quạt nan thổi luồng gió biển vào một địch gây {suc}. Nhịp quạt mát tay giúp bản thân nhận thêm {noM} nộ.',
     loakinh: 'Đôi kính râm phản chiếu ánh mặt trời loá thẳng vào một địch gây {suc} và tăng cho bản thân {noM} nộ. Ánh nắng chói có {gay.cay} khả năng khiến địch Cay mắt {luot.cay}, giảm {fx.cay} sát thương đánh ra.',
-    gioman: 'Rung giàn phơi rồi phất quạt nan tung làn gió muối biển quét khắp cả ba đối phương, gây {suc}. Cơn sóng mặn có {gay.uot} khả năng làm địch Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
+    gioman: 'Rung giàn phơi rồi phất quạt nan tung làn gió muối biển quét khắp cả ba kẻ địch, gây {suc}. Cơn sóng mặn có {gay.uot} khả năng làm địch Ướt {luot.uot}, chịu thêm {fx.uot} sát thương hệ Điện.',
     nuongmuc: 'Mực toả khói nướng thiêu đốt mọi địch gây {suc}, đồng thời tự nhận {noM} nộ.'
   }
 };
@@ -722,11 +722,11 @@ KIT.roinuoc = {
   },
   bidong: {
     ten: 'Giật Dây Ngầm', ap: 'dich',
-    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị Rối Nước giật dây chệch hướng trúng sang một đối phương khác bên {dich}, tối đa 1 lần sau mỗi lượt của bản thân.'
+    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị Rối Nước giật dây chệch hướng trúng sang một kẻ địch khác, tối đa 1 lần sau mỗi lượt của bản thân.'
   },
   bidong2: {
     ten: 'Rối Loạn Mặt Ao', ap: 'dich',
-    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị giật dây chệch trúng sang một đối phương khác bên {dich} (tối đa 1 lần sau mỗi lượt của bản thân), đồng thời kẻ vừa đánh bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện).'
+    mo: 'Đòn đánh đơn của {dich} có 20% khả năng bị giật dây chệch trúng sang một kẻ địch khác (tối đa 1 lần sau mỗi lượt của bản thân), đồng thời kẻ vừa đánh bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện).'
   },
   ke: {
     roinuoc_quatnuoc: 'Rối Nước quạt làn nước ao vào một địch, gây {suc} và có {gay.uot} khả năng gây Ướt {luot.uot} (dập tắt Bỏng, chịu thêm {fx.uot} sát thương hệ Điện).',
@@ -791,11 +791,11 @@ KIT.sieuthuoc = {
   },
   bidong: {
     ten: 'Thuốc Đắng Giã Tật', ap: 'dich',
-    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của Siêu Thuốc hoá thành 1 lớp Độc 2 lượt lên một đối phương ngẫu nhiên bên {dich} (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp). Mỗi lượt tối đa 1 lớp, không tính hiệu ứng Hồi cuối lượt.'
+    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của Siêu Thuốc hoá thành 1 lớp Độc 2 lượt lên một kẻ địch ngẫu nhiên (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp). Mỗi lượt tối đa 1 lớp, không tính hiệu ứng Hồi cuối lượt.'
   },
   bidong2: {
     ten: 'Sắc Cạn Còn Bã', ap: 'dich',
-    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của cả {ta} hoá thành 1 lớp Độc 2 lượt lên một đối phương bên {dich} (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp; mỗi lượt tối đa 1 lớp, không tính Hồi cuối lượt), và mỗi lớp Độc khiến {dich} chịu thêm 5% sát thương.'
+    mo: 'Phần hồi máu vượt quá máu tối đa từ kỹ năng của cả {ta} hoá thành 1 lớp Độc 2 lượt lên một kẻ địch (cuối lượt mất 4% máu tối đa mỗi lớp, tối đa 3 lớp; mỗi lượt tối đa 1 lớp, không tính Hồi cuối lượt), và mỗi lớp Độc khiến {dich} chịu thêm 5% sát thương.'
   },
   ke: {
     sieuthuoc_rotnuoc: 'Siêu Thuốc nghiêng vòi rót chén nước đắng vào một địch, gây {suc} và có {gay.doc} khả năng gây Độc {luot.doc} (cuối mỗi lượt mất {fx.doc} máu tối đa mỗi lớp, tối đa 3 lớp). Nếu mục tiêu đang dính hiệu ứng xấu, chắc chắn gây Độc 2 lượt.',
@@ -910,11 +910,11 @@ KIT.kemdao = {
   },
   bidong: {
     ten: 'Đông Cứng Nhịp Đánh', ap: 'dich',
-    mo: 'Khi bản thân còn đứng trên sân, đối phương bên {dich} đang bị Chậm (giảm 35% Tốc) sẽ không được giảm lượt chờ hồi kỹ năng và không nạp lại suất dùng.'
+    mo: 'Khi bản thân còn đứng trên sân, kẻ địch đang bị Chậm (giảm 35% Tốc) sẽ không được giảm lượt chờ hồi kỹ năng và không nạp lại suất dùng.'
   },
   bidong2: {
     ten: 'Đá Muối Lạnh Sâu', ap: 'dich',
-    mo: 'Đối phương bên {dich} đang bị Chậm (giảm 35% Tốc) bị đóng băng lượt chờ hồi lẫn suất nạp, đồng thời cuối mỗi lượt còn mất thêm 5% máu tối đa vì rét buốt.'
+    mo: 'Kẻ địch bên {dich} đang bị Chậm (giảm 35% Tốc) bị đóng băng lượt chờ hồi lẫn suất nạp, đồng thời cuối mỗi lượt còn mất thêm 5% máu tối đa vì rét buốt.'
   },
   ke: {
     kemdao_bopken: 'Thùng Kem Dạo bóp kèn phóng luồng gió lạnh vào một địch, gây {suc} và có {gay.cham} khả năng gây Chậm {luot.cham} (giảm {fx.cham} Tốc).',

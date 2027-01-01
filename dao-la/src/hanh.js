@@ -14,7 +14,7 @@ function cuonH(sc, x, y, w, h, ve) {
 }
 
 // ===== Tờ đọc kỹ một món quà hay một bảo vật: có hay chưa đều đọc được, mọi số lấy từ dữ liệu =====
-const AI_H = { a: 'Một đồng đội còn đứng', A: 'Mọi đồng đội còn đứng', e: 'Một đối phương còn đứng', E: 'Mọi đối phương còn đứng', g: 'Một đồng đội đã gục, chưa có đồng đội nào gục thì chưa dùng được' };
+const AI_H = { a: 'Một đồng đội còn đứng', A: 'Mọi đồng đội còn đứng', e: 'Một kẻ địch còn đứng', E: 'Mọi kẻ địch còn đứng', g: 'Một đồng đội đã gục, chưa có đồng đội nào gục thì chưa dùng được' };
 const fxH = d => [...(d.cho || []), ...(d.gay || [])].map(([f]) => FX[f].ten + ': ' + lc(FX[f].mo) + '.').join(' ');
 // thử món này lên từng con trong đội trên một trận nháp để ra đúng số máu, số khiên của trận sắp vào
 function thuH(d, at) {
