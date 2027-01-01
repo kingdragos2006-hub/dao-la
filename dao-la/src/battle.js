@@ -184,7 +184,9 @@ class Fight {
     g.uh = Math.min(free - 14, ((sideW - 12) / 3) * 1.27); g.uw = g.uh / 1.27; const lech = clamp((free - g.uh) / 2 - 4, 3, 46), mid = top + free / 2 + 1;
     g.pos = (s, i) => { const x = s ? W / 2 + gapC + (2 - i) * (g.uw + 6) : padL + i * (g.uw + 6), k = s ? i : i; return [x, mid - g.uh / 2 + [-lech, lech, -lech * .2][k]]; }; g.cx = W / 2; g.cy = mid; g.top = top; return g;
   }
-  pos(u) { const g = this.geo(), [x, y] = g.pos(u.side, u.cho), v = this.v.get(u); return [x + g.uw / 2 + v.dx, y + g.uh / 2 + v.dy, g]; }
+  // Được che ở bản 2D: lá của con che nhích lên trước, lá của con được che lùi ra sau
+  lechChe(u) { const o = (u.side ? -1 : 1) * 13, v = this.v.get(u), b = v && v.fx && v.fx.che && u.cheBoi; if (b && b.hp > 0 && b !== u) return -o; return this.b.units.some(x => x !== u && x.side === u.side && x.cheBoi === u && u.hp > 0 && x.hp > 0 && (this.v.get(x) || { fx: {} }).fx.che) ? o : 0; }
+  pos(u) { const g = this.geo(), [x, y] = g.pos(u.side, u.cho), v = this.v.get(u); return [x + g.uw / 2 + v.dx + this.lechChe(u), y + g.uh / 2 + v.dy, g]; }
   // ---- diễn hoạt ----
   // đầu trận: con nào được duyên, hội hay quê nhà giúp thì thẻ con đó nổi tấm báo riêng, rồi thu về dấu tròn ở góc phải thẻ. Chạy bằng đúng một nhịp nên không thể kẹt
   async baoBo() {
@@ -322,7 +324,7 @@ class Fight {
     const mine = this.mine, sel = this.sel >= 0 && mine ? b.cur.kn[this.sel] : null, duoc = sel && !b.vi(b.cur, this.sel), qk = mine && this.qs >= 0 ? b.qua[this.qs] : null, tg = duoc ? b.targets(cur, sel) : qk ? b.anAi(this.qs, this.mySide) : null;
     const order = b.units.slice().sort((p, q) => Math.abs(this.v.get(p).dx) - Math.abs(this.v.get(q).dx) || (p === cur) - (q === cur));
     for (const u of order) {
-      const v = this.v.get(u), [x0, y0] = g.pos(u.side, u.cho), isT = tg && tg.includes(u), isC = cur === u && u.hp > 0 && !b.over; let x = x0 + v.dx, y = y0 + v.dy; if (v.shk) x += Math.sin(this.t * .09) * 8 * v.shk;
+      const v = this.v.get(u), [x0, y0] = g.pos(u.side, u.cho), isT = tg && tg.includes(u), isC = cur === u && u.hp > 0 && !b.over; let x = x0 + v.dx + this.lechChe(u), y = y0 + v.dy; if (v.shk) x += Math.sin(this.t * .09) * 8 * v.shk;
       const alive = u.hp > 0, bob = alive && !calm() ? Math.sin(this.t * .0024 + u.i * 1.7 + u.side * 2) * 1.6 : 0, lift = isC ? -4 : 0; G.save(); G.translate(x + g.uw / 2, y + g.uh / 2 + bob + lift); G.rotate(v.rot); G.scale(v.sc, v.sc); const pul = .5 + .5 * Math.sin(this.t * .008);
       thuCard(-g.uw / 2, -g.uh / 2, g.uw, g.uh, u, { hp: v.hp, ghost: v.ghost, max: u.max, sh: v.sh, fx: v.fx, no: v.no, noMax: b.canNo(u), flip: !!(u.side ? FLIP_P : FLIP)[u.id], glow: isT ? (u.side ? '#ff9a50' : '#8cf08c') : isC ? GOLD : null, ga: isT ? .45 + .55 * pul : 1, dark: isT && !alive ? .3 : v.dk || (tg && !isT && !isC && alive ? .34 : 0), flash: v.flash, dang: v.dang, dau: v.dau, bay: v.bay }); const dau = BTRO.dau(u); if (dau && this.dauM) this.veDau(g, dau, alive && v.dk < .3 ? 1 : .4); G.restore();
       zone('u' + u.side + u.i, x0, y0, g.uw, g.uh, () => this.tapUnit(u), { snd: 0 });

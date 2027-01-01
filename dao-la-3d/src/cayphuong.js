@@ -1,0 +1,27 @@
+// ===== Cây phượng vĩ: khung cành dùng chung cho mô hình thân (models/phuong.mjs) và cho tán lá, hoa gắn lúc diễn =====
+// trả { canh: [[điểm...], [độ mập...]], dinh: [{ p, h }] }: dinh là đầu cành, h là hướng cành vươn ra. Gốc ở 0, cao chừng 4.6, tán rộng chừng 7.4
+const phuongKhung = () => {
+  let s = 41; const R = () => { s = (s * 16807) % 2147483647; return s / 2147483647; }, canh = [], dinh = [], c = Math.cos, n = Math.sin;
+  const vuon = (g, goc, dai, cao, map, re) => { // một cành khúc khuỷu: lên nhanh, vươn ngang rồi rủ ở đầu
+    const P = [g], W = [map]; let a = goc; const N = 5; for (let i = 1; i <= N; i++) { const u = i / N; a += (i % 2 ? 1 : -1) * (.16 + R() * .16); const q = P[i - 1], b = dai / N; P.push([q[0] + c(a) * b, g[1] + cao * Math.sin(Math.min(1, u * 1.15) * 1.571) - .55 * u * u * u + (i % 2 ? .07 : -.05), q[2] + n(a) * b * .94]); W.push(Math.max(.06, map * (1 - u * .7))); }
+    canh.push([P, W]); dinh.push({ p: P[N], h: a }); if (!re) return; for (const [i, d] of [[2, .75], [3, -.8], [4, .6]]) { const q = P[i], t = goc + d + (R() - .5) * .3; const L = dai * (.3 + .1 * R()), P2 = [q, [q[0] + c(t) * L * .5, q[1] + .16 + R() * .1, q[2] + n(t) * L * .5], [q[0] + c(t + d * .3) * L, q[1] + .1 + R() * .16, q[2] + n(t + d * .3) * L]]; canh.push([P2, [W[i] * .62, W[i] * .5, .058]]); dinh.push({ p: P2[2], h: t + d * .3 }); }
+  };
+  const C = [.02, 2.15, -.04]; for (let i = 0; i < 6; i++) vuon([C[0] + c(i * 1.047 + .3) * .1, C[1] + (i % 3) * .1, C[2] + n(i * 1.047 + .3) * .1], i * 1.047 + .3, 2.75 + R() * .5, 1.35 + (i % 2) * .22, .2, 1);
+  for (let i = 0; i < 4; i++) vuon([.02, 2.3, 0], i * 1.571 + .9, 1.25, 1.95 + (i % 2) * .15, .15, i % 2); return { canh, dinh };
+};
+// ---- tán: lá kép xoè ở từng đầu cành, hoa mọc chùm trên lá, tất cả rung theo thân. C: thân đã cắm trên sân (m.moc('phuongthan'))
+// W.la, W.hoa: độ nở 0..1 · W.lac: độ lắc · W.diem(i): chỗ một bông hoa · W.rung(k): rụng bớt k phần hoa · W.tat(ms)
+const tanPhuong = (m, C, thoang) => { // thoang: hướng về phía máy quay, phía ấy để thưa lá cho thấy con đang bám thân
+ 
+  const H = m.H, D = phuongKhung().dinh, L = [], F = [], nhe = H.nhe, E = new THREE.Euler(), Q = new THREE.Quaternion(), P = v3(), XANH = ['#5faa38', '#7fc648', '#98d658', '#6cb83f'];
+  const ho = p => { if (!thoang) return 0; const r = Math.hypot(p[0], p[2]); return r > .9 && (p[0] * thoang.x + p[2] * thoang.z) / r > .55; };
+  D.forEach(({ p, h }, i) => { if (ho(p)) return; for (let j = 0; j < (nhe ? 2 : 3); j++) { const g = h + (j - 1) * .95 + R26(-.18, .18); L.push({ m: H._m('laphuong', XANH[(i + j) % 4], 1.05), p: [p[0] - Math.cos(h) * .12 * j, p[1] + .02 + j * .05, p[2] - Math.sin(h) * .12 * j], ry: Math.PI / 2 - g, rx: R26(-.22, .02), rz: R26(-.25, .25), s: R26(1.15, 1.5), ph: i * .7 + j }); }
+    for (let j = 0; j < (nhe ? 3 : 5); j++) { const d = j * .19 - .12, n = (j % 2 ? 1 : -1) * R26(.1, .34); F.push({ m: H._m('hoaphuong', ['#ffffff', '#ffe2c4', '#ffd0c0'][(i + j) % 3], 1.08), p: [p[0] - Math.cos(h) * d - Math.sin(h) * n, p[1] + R26(.2, .36), p[2] - Math.sin(h) * d + Math.cos(h) * n], ry: R26(0, 6.28), rx: R26(-.5, .5), rz: R26(-.5, .5), s: R26(.62, .82), ph: i + j * 2, n: (i * 7 + j * 3) % 10 / 10 }); } });
+  const W = { la: 0, hoa: 0, lac: 0, rung_: 0, t: 0, het: 0, F, diem(i) { const f = F[(i === undefined ? Math.random() * F.length : i) % F.length | 0]; return v3(f.m.x, f.m.y, f.m.z); }, no(ms = 420) { tw(ms * .6, k => { W.la = k; }, 'back'); return wait(ms * .3).then(() => tw(ms * .7, k => { W.hoa = k; }, 'back')); }, rung(k, ms = 300) { const a = W.rung_; return tw(ms, x => { W.rung_ = a + (k - a) * x; }, 'lin'); }, tat(ms = 260) { return tw(ms, k => { W.la = W.hoa = 1 - k; }, 'in').then(() => { W.het = 1; }); } };
+  HX.them(dt => { if (W.het || !m.con || !C.parent) { H._bo(L.map(x => x.m)); H._bo(F.map(x => x.m)); return 1; } W.t += dt / 1000; C.updateMatrixWorld(true); const k = C.k26; for (const [A, no] of [[L, W.la], [F, W.hoa]]) for (const o of A) { const r = W.lac * Math.sin(W.t * 46 + o.ph * 2.1), g = Math.sin(W.t * 1.7 + o.ph) * .05; P.set(o.p[0], o.p[1] + r * .05, o.p[2]).applyMatrix4(C.matrixWorld); E.set(o.rx + g + r * .3, o.ry, o.rz + g + r * .22, 'YXZ'); Q.setFromEuler(E); o.m.x = P.x; o.m.y = P.y; o.m.z = P.z; o.m.q.copy(C.quaternion).multiply(Q); const s = o.s * k * no * (A === F ? 1 - muotN(0, .12, W.rung_ - o.n) : 1); o.m.a = o.m.b = o.m.c = Math.max(0, s); } });
+  return W;
+};
+// cánh phượng rơi: thả từ tán, chao qua chao lại rồi nằm lại dưới gốc thành thảm đỏ
+const DO_PHUONG = ['#e8301f', '#f4512a', '#ff6a3a', '#d8231a'];
+const roiCanh = (m, W, n, v = 1) => { for (let i = 0; i < n; i++) { const p = W.diem(); m.H._h('canhphuong', p.x, p.y, p.z, R26(-1, 1) * v, R26(-.2, .9) * v, R26(-1, 1) * v, R26(.24, .38), DO_PHUONG[i % 4], { l: R26(1.1, 1.7), g: 2.4, can: 1.5 }); } };
+const thamPhuong = (m, g, r = 2, n = 46) => { const H = m.H, A = Array.from({ length: H._sl(n) }, (_, i) => { const a = i * 2.4, q = Math.sqrt((i + .5) / n) * r, x = H._m('canhphuong', DO_PHUONG[i % 4], 1); H._goc(x, a * 3, R26(-.25, .25), R26(-.25, .25)); x.x = g.x + Math.cos(a) * q; x.z = g.z + Math.sin(a) * q; x.y = .07; x.h = R26(.22, .34); x.tr = i / n; return x; }), W = { k: 0, tat(ms = 400) { const a = W.k; tw(ms, k => { W.k = a * (1 - k); }, 'in').then(() => H._bo(A)); } }; HX.them(() => { if (A[0].chet) return 1; if (!m.con) { H._bo(A); return 1; } A.forEach(x => { x.a = x.b = x.c = x.h * Math.min(1, Math.max(0, W.k * 1.6 - x.tr * .6)); }); }); return W; };

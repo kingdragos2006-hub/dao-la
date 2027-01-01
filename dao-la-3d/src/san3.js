@@ -358,6 +358,14 @@ const SAN = {
   canhMay() { const c = this.F.cu; if (c.length < 6 || this.nac >= 3) return; const tb = c.reduce((a, b) => a + b, 0) / 6; if (tb > 47) return; this.nac++; this.apChat(); this.doLai(); this.haMuc = (this.haMuc || 0) + 1; toast(this.chat === 'nhe' ? 'Máy tụt khung hình, t chuyển sang mức Nhẹ' : 'Máy tụt khung hình, t hạ độ nét một nấc'); if (typeof khungBan === 'function') khungBan(); },
   // ---- thú vào sân ----
   con(u) { return this.cons.find(c => c.u === u); },
+  // Được che là chuyện chỗ đứng: con che bước lên chắn, con được che lùi ra sau lưng nó. Chỉ đổi c.nha trên hình, luật trận vẫn tính theo ô cũ
+  nguoiChe(c) { if (!c || !c.song || !c.u || !c.u.fx || !(c.u.fx.che > 0) || !c.u.cheBoi) return null; const b = this.con(c.u.cheBoi); return b && b !== c && b.song && b.side === c.side && !(b.u.fx && b.u.fx.che > 0 && b.u.cheBoi === c.u) ? b : null; },
+  async xepChe(ms = 420, bo) {
+    if (this.xemThu) return; const D = new Map(), nha0 = c => choDung(c.u.i, c.side, this.tong), lop = new Map(); for (const c of this.cons) { D.set(c, nha0(c)); const b = c !== bo && this.nguoiChe(c); if (b) lop.set(b, (lop.get(b) || []).concat(c)); }
+    for (const [b, l] of lop) { if (this.nguoiChe(b)) continue; const s = b.s, N = l.map(nha0), z = N.reduce((t, n) => t + n.z, 0) / l.length, x = Math.max(...N.map(n => s * n.x)), be = c => c.diem.beo * (c.to || 1), sau = .35; D.set(b, { x: s * (x - sau + Math.max(1.3, (be(b) + Math.max(...l.map(be))) * .8)), z, yaw: nha0(b).yaw });
+      l.forEach((c, i) => { const n = N[i], le = l.length > 1 ? (n.z > z ? 1 : -1) * Math.max(.72, be(c) * .8) : (n.z > D.get(b).z - .01 && n.z < -.9 ? -1 : 1) * Math.max(s < 0 ? .7 : .42, be(b) * .5); D.set(c, { x: s * (x - sau), z: z + le, yaw: n.yaw }); }); }
+    const Q = []; for (const [c, n] of D) { if (!c.nha || Math.hypot(c.nha.x - n.x, c.nha.z - n.z) < .03) continue; c.nha = n; if (!c.song || c.dangDanh) continue; Q.push(c.veNha(calm() ? 1 : ms, .28).then(() => { if (lop.has(c) && !c.dangDanh) { c.dong(tuThe(c, 'dang', .7), 130, 'back'); setTimeout(() => { if (!c.dangDanh && c.song) c.ve(320); }, 420); } })); } if (Q.length) await Promise.all(Q);
+  },
   taoCon(u, tong = 3) { return u.rom ? new ConRom(u, this.s, tong) : daNan(u) ? new Con(u, this.s, tong) : new ConCat(u, this.s, tong); },
   // cắt gọn màn diễn đang chạy: thu sạch đạo cụ tạm, hạt, ánh sáng; giữ đúng góc máy người chơi đang xoay và trượt êm về
   catDien() {
@@ -528,11 +536,13 @@ const SAN = {
       // chạm: trung() diễn mọi nhát/hiệu ứng chính; trung(n) diễn tới hết nhát thứ n (0, 1, 2); hau() diễn phần khiên/bổ trợ sau khi ra đòn
       trung: async n => { const den = n == null ? kh.length : Math.min(n + 1, kh.length); while (het < den) await chay(kh[het++], { ctx: c, nhanh: c.nhieu || kh.length > 1 }); },
       hau: async () => { if (hauXong || !hau.length) return; hauXong = 1; await chay(hau, { ctx: c, nhanh: hau.length > 2 }); } };
+    // đánh vào con đang được che thì đòn bổ vào con đứng chắn; con được che tới lượt mình thì bước ra khỏi lưng bạn rồi mới đánh
+    if (a && ds.length === 1 && ds[0].side !== a.side) { const b = this.nguoiChe(ds[0]); if (b) { c.q = b; c.ds = [b]; } } if (this.nguoiChe(a) && ds.some(x => x.side !== a.side)) await this.xepChe(260, a);
     this.conDanh = a; this.mauRoi = MAU_ROI[(d && d.el) || a.u.el] || '#fff0cf';
     this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof MUA === 'object' && MUA[a.id] && MUA[a.id][k] && (x => { x.khoa = k; return dienMua.call(this, x, MUA[a.id][k]); })) || (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
     try { await f.call(this, c); } catch (er) { console.error('dien', a.id, e.c, er); a.ve(150); a.veNha(200, 0); }
     finally { if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
-    if (this.lanDien !== lan) return; await c.trung(); await c.hau(); await chay(duoi, {}); if (this.toi_ > .01) this.toi(0, 260); if (this.hieu && this.hieu.D) this.hieu.D.roi(null); if (!this.cam.toanCanh) await (this.cam.dangVe || this.cam.ve(280));
+    if (this.lanDien !== lan) return; await c.trung(); await c.hau(); await chay(duoi, {}); if (this.toi_ > .01) this.toi(0, 260); if (this.hieu && this.hieu.D) this.hieu.D.roi(null); if (!this.cam.toanCanh) await (this.cam.dangVe || this.cam.ve(280)); await this.xepChe();
   },
   // cách đánh tạm cho con chưa có động tác riêng
   async danhThuong({ a, q, ds, nhieu, H, trung }) { await a.nhun(.8, 130); a.nhun(1.1, 100); if (nhieu) await a.di({ x: a.nha.x + a.s * .8, z: a.nha.z }, 200, { cao: .5, ease: 'in' }); else await a.aoSat(q, 1.3, 260, .5); a.nhun(.85, 70); await trung(); a.nhun(1, 200, 'back'); await a.veNha(340, .35); },
@@ -566,14 +576,14 @@ const SAN = {
     else if (e.t === 'clean') { const v = C(e.v); for (const k in FX) if (FX[k].xau) { B.fx(v, k, 0); if (this.tt) this.tt.bat(v, k, 0, { sach: 1 }); } HX.vong(v.noi('tam'), { r: 1.6, mau: '#e8fbff', ms: 460, n: [0, 1, 0] }); HX.lapLanh(v.noi('tam'), { n: 16, r: .8 }); B.so(v, CHU3.sach, { kieu: 'tot' }); await wait(80); }
     else if (e.t === 'pha') { const v = C(e.v); this.am('ko'); H.no(v.noi('tam'), 'manh', { n: 14 }); B.so(v, CHU3.vo, { kieu: 'khien' }); B.khien(v, 0); if (this.tt) { if (this.tt.vaKhien) this.tt.vaKhien(v, null, 0); this.tt.bat(v, 'khien', 0); } this.cam.rung(.08); await wait(160); }
     else if (e.t === 'day') { const v = C(e.v); this.am('up'); await v.dungDay(); B.so(v, CHU3.day, { kieu: 'tot' }); B.hp(v, e.h); await wait(200); }
-    else if (e.t === 'ko') { const v = C(e.v); await wait(110); this.am('ko'); if (!this.xemThu && typeof say === 'function') say(`${v.u.ten} gục`); H.no(v.noi('tam'), 'manh', { n: 18, luc: 1.1 }); B.guc(v); this.cam.rung(.1); await v.guc(); }
+    else if (e.t === 'ko') { const v = C(e.v); await wait(110); this.am('ko'); if (!this.xemThu && typeof say === 'function') say(`${v.u.ten} gục`); H.no(v.noi('tam'), 'manh', { n: 18, luc: 1.1 }); B.guc(v); this.cam.rung(.1); await v.guc(); await this.xepChe(); }
     // cơ chế của bộ kỹ năng 2.5: tự trả máu, dấu tích, đổi dáng, bẫy, nạp suất, bớt chờ, nghỉ
     else if (['gia_mau', 'dau', 'dang', 'bay', 'suat', 'rut', 'nghi'].includes(e.t)) {
       const v = C(e.u), t = typeof LOI === 'object' ? LOI.kien(e) : null; if (!v) return; if (e.t === 'gia_mau') { B.hp(v, e.hp); v.loe(.18); }
       if (e.t === 'bay' && e.no) { this.am('big'); H.no(v.noi('tam'), 'manh', { n: 14, luc: 1 }); } else if (e.t === 'dang') { v.datDang(e.dang); if (this.tt) this.tt.bat(v, 'dang2', e.dang === 2); v.nhun(.78, 95).then(() => v.nhun(1, 220, 'back')); H.no(v.noi('tam'), e.dang === 2 ? (v.id === 'matna' ? 'dem' : v.id === 'ngheo' ? 'dat' : 'nuoc') : (VA[v.u.el] || 'trang'), { n: 14, len: 1.4, luc: .95 }); } else if (e.t === 'bay' && e.on) H.bui(v.noi('chan'), 5);
       if (t) { B.so(v, t.s, { kieu: e.t === 'gia_mau' ? 'xau' : 'tot' }); await wait(nhanh ? 60 : e.t === 'nghi' || e.no ? 280 : 130); }
     }
-    else if (e.t === 'turn') { this.luot(e.u); for (const c of this.cons) this.bien.dongBo(c); }
+    else if (e.t === 'turn') { await this.xepChe(); this.luot(e.u); for (const c of this.cons) this.bien.dongBo(c); }
     if (e.t === 'luat') { if (this.luatN) this.luatN.kich(e); return; }
     if (this.ngoai && ['turn', 'round', 'ht', 'bau'].includes(e.t)) await this.ngoai(e);
   },
