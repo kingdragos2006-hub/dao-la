@@ -35,12 +35,12 @@ Object.assign(VAN, {
 });
 Object.assign(VAN_NET, {
   thoiloi: 'Lần đầu trong trận bị đánh xuống dưới 40% máu, Thòi Lòi lặn vào bùn nhận Né, tránh hẳn 1 đòn kế tiếp (giữ tối đa 2 lượt).',
-  thoiloi2: 'Cá đã mắc lưới thì khó thoát. Mọi đòn Thòi Lưới đánh vào địch đang bị Chậm (giảm 35% Tốc) đều gây thêm 45% sát thương.',
+  thoiloi2: 'Cá đã mắc lưới thì khó thoát. Mọi đòn Thòi Lưới đánh vào địch đang bị Chậm (giảm Tốc) đều gây thêm 55% sát thương.',
   ngheo: 'Chân ngâm bùn mát nên vết thương mau lành. Cuối mỗi lượt của mình, Nghé Đầm tự hồi 4% máu tối đa.',
   ngheo2: 'Trâu hiền nhưng bị dồn đau thì nổi nóng. Khi máu còn dưới 50%, mọi đòn Trâu Cày đánh ra đều gây thêm 35% sát thương.',
   thung: 'Chở cả nhà đi cùng không bỏ sót ai. Ngay khi vào trận, mỗi đồng đội có sẵn lớp khiên bằng 8% máu tối đa của bản thân.',
-  thung2: 'Vào trận, mỗi đồng đội bốc ngẫu nhiên một hiệu ứng dùng 2 lượt. Hăng tăng 30% sát thương, Lộng gió tăng 30% Tốc, Hồi bù 8% máu tối đa cuối lượt.',
-  muc: 'Đụng vào nghiên mực là dính bẩn. Kẻ địch đánh trúng bản thân có 35% khả năng bị Cay mắt 1 lượt, sát thương đánh ra giảm 25%.',
+  thung2: 'Vào trận, mỗi đồng đội bốc ngẫu nhiên một hiệu ứng dùng 2 lượt. Hăng tăng 20% sát thương, Lộng gió tăng 20% Tốc, Hồi bù 8% máu tối đa cuối lượt.',
+  muc: 'Đụng vào nghiên mực là dính bẩn. Kẻ địch đánh trúng bản thân có 35% khả năng bị Cay mắt 1 lượt, sát thương đánh ra giảm 20%.',
   muc2: 'Phơi đúng một nắng là vừa lửa. Chiêu cuối của Mực Một Nắng chỉ cần 75 nộ thay vì 100 nộ như các thú khác.',
   gieng: 'Múc mãi giếng làng vẫn đầy. Cứ mỗi 2 lượt của Giếng, cả đội +15 nộ.',
 });

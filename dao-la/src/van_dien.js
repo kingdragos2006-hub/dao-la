@@ -32,9 +32,9 @@ Object.assign(VAN, {
 });
 Object.assign(VAN_NET, {
   vere: 'Ve kêu một nhà mà cả xóm cũng điếc tai. Khi dùng kỹ năng hệ Điện đánh một kẻ địch, một kẻ địch khác ngẫu nhiên chịu lây 25% sát thương đó.',
-  vere2: 'Dư âm tiếng hát khuya làm đối thủ uể oải. Đầu lượt của bản thân, có 45% khả năng làm một kẻ địch ngẫu nhiên bị Chậm 2 lượt, giảm 35% Tốc.',
+  vere2: 'Dư âm tiếng hát khuya làm đối thủ uể oải. Đầu lượt của bản thân, có 45% khả năng làm một kẻ địch ngẫu nhiên bị Chậm 2 lượt, giảm 30% Tốc.',
   de: 'Đứng càng cao cú húc càng hiểm. Khi máu còn trên 70%, Dê +20% tỉ lệ chí mạng (đòn chí mạng đau gấp rưỡi).',
-  de2: 'Bịt mắt nên cú húc hay văng sang bên cạnh. Khi dùng kỹ năng đánh một kẻ địch, có 40% khả năng quờ trúng thêm một kẻ địch khác với 50% sát thương.',
+  de2: 'Bịt mắt nên cú húc hay văng sang bên cạnh. Khi dùng kỹ năng đánh một kẻ địch, có 55% khả năng quờ trúng thêm một kẻ địch khác với 50% sát thương.',
   loa: 'Có cái loa phường trong đội thì không ai đi trễ. Cả đội được tăng 5% Tốc suốt trận, dù Loa có gục vẫn giữ nguyên.',
   loa2: 'Tiếng rao đêm làm ai nghe cũng phải móc túi. Mỗi nhát đánh trúng có 50% khả năng hút 15 nộ của địch đó về cho mình.',
   coc: 'Đánh cậu ông trời là bị sét đánh trả ngay. Khi mất máu vì bị đánh, kẻ ra tay chịu lại 20% lượng máu Cóc vừa mất (khiên đỡ hết thì không kích hoạt).',

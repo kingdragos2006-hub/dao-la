@@ -143,12 +143,12 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
   // 5) Nhãn vai trò chủ đạo (Mục 11): đủ 54 dạng đã lớn & 24 dạng nhỏ khớp bảng, 6 biểu tượng riêng, bộ lọc ở mục Thú & xếp đội, hiện ở Detail/Nhanh/dichSheet
   {
     const BANG_VT = {
-      muinhon: ['cualo1','thoiloi2','mang2','vere1','nghe2','dieu2','de1','co1','chung2','nieu2','muc1','trau2','coi1','coi2','voi','phoi','kemdao2','matna2'],
-      quetsan: ['dieu1','culi1','ngheo2','de2','den1','muc2','chuoi1','coc2','heo1','heo2','mocau1','lac2','phich','taudien2','roinuoc2','sieuthuoc2'],
-      phadam:  ['thoiloi1','vere2','culi2','chuoi2','coc1','tivi','roinuoc1','kemdao1'],
-      lachan:  ['nghe1','ngheo1','rua2','thung1','mocau2','rom','phongdat1','phongdat2'],
-      chamdan: ['cualo2','mang1','co2','chung1','nieu1','trau1','loa2','gieng','sieuthuoc1'],
-      tieplua: ['rua1','den2','thung2','loa1','lac1','taudien1','matna1'],
+      muinhon: ['coc1','ngheo2','cualo1','thoiloi2','mang2','vere1','nghe2','de1','co1','chung2','nieu2','muc1','trau2','coi1','coi2','voi','phoi','kemdao2','matna2'],
+      quetsan: ['culi1','de2','den1','muc2','chuoi1','coc2','heo1','lac2','phich','taudien2','roinuoc2','sieuthuoc2'],
+      phadam:  ['mocau1','loa2','dieu1','thoiloi1','vere2','culi2','chuoi2','tivi','roinuoc1','kemdao1'],
+      lachan:  ['heo2','chung1','nghe1','ngheo1','rua2','thung1','mocau2','rom','phongdat1','phongdat2'],
+      chamdan: ['cualo2','mang1','co2','nieu1','trau1','gieng','sieuthuoc1'],
+      tieplua: ['dieu2','rua1','den2','thung2','loa1','lac1','taudien1','matna1'],
     };
     const chuan = {};
     for (const [vt, ds] of Object.entries(BANG_VT)) for (const m of ds) chuan[m] = vt;
@@ -165,7 +165,7 @@ const svHet = JSON.parse(fs.readFileSync(__dirname + '/v4/save_het.json'));
         lonN += 2;
         if (!X.VAI_TRO[k1] || k1 !== chuan[id + '1']) saiVt.push(id + '1:' + k1 + '!=' + chuan[id + '1']);
         if (!X.VAI_TRO[k2] || k2 !== chuan[id + '2']) saiVt.push(id + '2:' + k2 + '!=' + chuan[id + '2']);
-        if (k0 !== k1) saiVt.push(id + '0:' + k0 + '!=' + k1);
+        const g0 = sp.vt[2] || sp.vt[0]; if (!X.VAI_TRO[k0] || k0 !== g0) saiVt.push(id + '0:' + k0 + '!=' + g0);
       }
     }
     T('đủ 66 dạng đã lớn và 30 dạng nhỏ có đúng 1 nhãn vai trò khớp bảng', lonN === 66 && nhoN === 30 && saiVt.length === 0, JSON.stringify({ lonN, nhoN, saiVt }));

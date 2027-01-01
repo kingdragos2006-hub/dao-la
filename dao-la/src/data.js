@@ -98,25 +98,37 @@ function apInfo(o, dich) {
 
 // Hiệu ứng
 const FX = {
-  bong:  { ten: 'Bỏng',     xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Bỏng mất 6% máu tối đa cuối mỗi lượt của mình (xuyên qua khiên)' },
+  bong:  { ten: 'Bỏng',     muc: 6, xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Bỏng mất {m} máu tối đa cuối mỗi lượt của mình (xuyên qua khiên)' },
   uot:   { ten: 'Ướt',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Ướt được dập tắt ngay Bỏng và nhận thêm 30% sát thương từ đòn hệ Điện' },
-  te:    { ten: 'Tê',       xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Tê mất lượt kế tiếp; sau đó miễn Tê và Ngủ gật trong 2 lượt' },
-  ngu:   { ten: 'Ngủ gật',  xau: 1, ap: 'con', mo: 'Mục tiêu đang Ngủ gật mất lượt cho đến khi tự tỉnh, nhưng bị đánh trúng là tỉnh ngay' },
-  cham:  { ten: 'Chậm',     xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Chậm giảm 35% Tốc, lượt kế tiếp tới muộn hơn' },
-  nut:   { ten: 'Nứt giáp', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Nứt giáp giảm 30% cả Giáp lẫn Kháng, khiến bản thân chịu đòn đau hơn' },
-  cay:   { ten: 'Cay mắt',  xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Cay mắt giảm 25% sát thương cho mọi đòn đánh ra' },
+  te:    { ten: 'Tê',       don: 'mien', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Tê mất lượt kế tiếp; sau đó miễn Tê và Ngủ gật trong 2 lượt' },
+  ngu:   { ten: 'Ngủ gật',  don: 'mien', xau: 1, ap: 'con', mo: 'Mục tiêu đang Ngủ gật mất lượt cho đến khi tự tỉnh, nhưng bị đánh trúng là tỉnh ngay' },
+  cham:  { ten: 'Chậm',     muc: 35, tang: 2, tran: 45, xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Chậm giảm {m} Tốc, lượt kế tiếp tới muộn hơn' },
+  nut:   { ten: 'Nứt giáp', muc: 30, tang: 2, tran: 50, xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Nứt giáp giảm {m} cả Giáp lẫn Kháng, khiến bản thân chịu đòn đau hơn' },
+  cay:   { ten: 'Cay mắt',  muc: 25, tang: 2, tran: 40, xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Cay mắt giảm {m} sát thương cho mọi đòn đánh ra' },
   nghen: { ten: 'Niêm Phong',    xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Niêm Phong bị tạm khoá kỹ năng 2 và 3, chỉ dùng được đòn mở đầu và chiêu cuối' },
-  hang:  { ten: 'Hăng',     ap: 'con', mo: 'Mục tiêu đang Hăng tăng 30% sát thương cho mọi đòn đánh ra' },
-  nhanh: { ten: 'Lộng gió', ap: 'con', mo: 'Mục tiêu đang Lộng gió tăng 30% Tốc, lượt kế tiếp tới sớm hơn' },
+  hang:  { ten: 'Hăng',     muc: 30, tang: 2, tran: 50, ap: 'con', mo: 'Mục tiêu đang Hăng tăng {m} sát thương cho mọi đòn đánh ra' },
+  nhanh: { ten: 'Lộng gió', muc: 30, tang: 2, tran: 40, ap: 'con', mo: 'Mục tiêu đang Lộng gió tăng {m} Tốc, lượt kế tiếp tới sớm hơn' },
   gong:  { ten: 'Chắn đòn', ap: 'con', mo: 'Mục tiêu đang Chắn đòn hút mọi đòn đơn của phe địch về phía bản thân' },
-  ne:    { ten: 'Né',       ap: 'con', mo: 'Mục tiêu đang có Né tránh hoàn toàn 1 nhát đánh kế tiếp nhắm vào bản thân' },
-  hoi:   { ten: 'Hồi',      ap: 'con', mo: 'Mục tiêu đang có Hồi tự hồi 8% máu tối đa cuối mỗi lượt của mình' },
-  gai:   { ten: 'Dội đòn',  ap: 'con', mo: 'Mục tiêu đang Dội đòn phản lại 30% sát thương cho kẻ địch vừa đánh trúng bản thân' },
-  doc:   { ten: 'Độc',      xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp, tối đa 3 lớp (xuyên qua khiên)' },
-  khoa:  { ten: 'Khoá chiêu', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Khoá chiêu không dùng lại được kỹ năng vừa dùng gần nhất' },
-  hen:   { ten: 'Hẹn nổ',   xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Hẹn nổ sẽ chịu một đòn nữa khi hết lượt đếm, gỡ hiệu ứng xấu thì khỏi nổ' },
-  che:   { ten: 'Được che', ap: 'con', mo: 'Mục tiêu đang Được che có một phần sát thương chuyển sang đồng đội đứng ra che' },
+  ne:    { ten: 'Né',       don: 'nhat', ap: 'con', mo: 'Mục tiêu đang có Né tránh hoàn toàn 1 nhát đánh kế tiếp nhắm vào bản thân' },
+  hoi:   { ten: 'Hồi',      muc: 8, tang: 2, tran: 12, ap: 'con', mo: 'Mục tiêu đang có Hồi tự hồi {m} máu tối đa cuối mỗi lượt của mình' },
+  gai:   { ten: 'Dội đòn',  muc: 30, tang: 2, tran: 45, ap: 'con', mo: 'Mục tiêu đang Dội đòn phản lại {m} sát thương cho kẻ địch vừa đánh trúng bản thân' },
+  doc:   { ten: 'Độc',      lop: 3, pc: 4, xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Độc mất 4% máu tối đa cuối mỗi lượt cho mỗi lớp (xuyên qua khiên)' },
+  khoa:  { ten: 'Khoá chiêu', don: 'doi', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Khoá chiêu không dùng lại được kỹ năng vừa dùng gần nhất' },
+  hen:   { ten: 'Hẹn nổ',   don: 'thay', xau: 1, ap: 'con', mo: 'Mục tiêu đang bị Hẹn nổ sẽ chịu một đòn nữa khi hết lượt đếm, gỡ hiệu ứng xấu thì khỏi nổ' },
+  che:   { ten: 'Được che', don: 'che', ap: 'con', mo: 'Mục tiêu đang Được che có một phần sát thương chuyển sang đồng đội đứng ra che' },
 };
+/* Luật cộng dồn: mọi chỗ hiện mô tả đều lấy chữ từ đây, máy cũng chạy theo đúng trường này. Không ghi gì: dính lại chỉ lấy số lượt dài hơn. muc: mức % mặc định; chiêu ghi mức riêng ở cuối, ví dụ cho ['hang', 2, 22], gây ['cham', 80, 2, 40].
+   tang: cộng dồn tối đa mấy tầng, mỗi tầng từ một con khác nhau, có mức và số lượt riêng (u.tang), cộng thẳng rồi chặn ở tran. Có muc mà không có tang (Bỏng): giữ mức cao hơn kèm số lượt của chính nó. lop: số lớp tối đa, pc: % mỗi lớp.
+   don: 'mien' vừa mất lượt thì không dính thêm, 'nhat' chỉ một nhát, 'doi' khoá chiêu vừa dùng gần nhất, 'thay' hẹn mới thay hẹn cũ, 'che' người che sau thay người trước */
+const MAT_TRAN = 15, TANG_TRAN = 2; // mỗi lượt Bỏng, Độc và rét buốt cộng lại lấy tối đa mấy % máu; mọi phần tăng sát thương ngoài khắc hệ, chí mạng và Nắng gắt nhân lại tối đa mấy lần
+const KHIEN_TRAN = 50, KEO_TRAN = 4; // khiên tối đa bằng bao nhiêu % máu tối đa; kỹ năng kéo dài hiệu ứng xấu tới tối đa mấy lượt
+const donNgan = f => FX[f].lop ? `cộng dồn tối đa ${FX[f].lop} lớp` : FX[f].tang ? `cộng dồn ${FX[f].tang} lớp tới tối đa ${FX[f].tran}%` : 'không cộng dồn';
+const donVan = f => { const e = FX[f]; return e.lop ? `Cộng dồn tối đa ${e.lop} lớp, mỗi lớp ${e.pc}%; dính thêm thì số lượt lấy cái dài hơn` : e.tang ? `Cộng dồn tối đa ${e.tang} lớp từ ${e.tang} con khác nhau, tổng tối đa ${e.tran}%; cùng một con ${e.xau ? 'gây' : 'cho'} lại thì chỉ làm mới lớp của nó` : 'Không cộng dồn: ' + ({ mien: 'đang mất lượt hoặc vừa mất lượt thì không dính thêm', nhat: 'nhận thêm vẫn chỉ tránh 1 nhát, số lượt lấy cái dài hơn', doi: 'dính lại thì chuyển sang khoá kỹ năng vừa dùng gần nhất', thay: 'hẹn mới thay hẹn cũ, số lượt lấy cái dài hơn', che: 'người che sau thay người che trước' }[e.don] || e.muc && 'dính lại thì giữ mức cao hơn kèm số lượt của chính nó, bằng mức nhau mới lấy số lượt dài hơn' || (e.xau ? 'dính lại' : 'nhận lại') + ' chỉ lấy số lượt dài hơn'); };
+const moFx = (f, m) => m ? FX[f].mo.replace('{m}', m + '%') : FX[f].mo.includes('{m}') ? FX[f].mo.replace('{m} máu tối đa', 'máu').replace('{m} ', '') + ', mức tuỳ con gây ra' : FX[f].mo; // m: mức của lần này, không đưa thì nói chung
+const tangOf = (u, f) => u.fx[f] && u.tang && u.tang[f] || []; // các tầng đang có: { ai, m: mức, n: số lượt, moi }
+const mucOf = (u, f) => { if (!u.fx[f] || !FX[f].muc) return 0; const l = tangOf(u, f); if (!l.length) return FX[f].muc; let t = 0; for (const x of l) t += x.m; return Math.min(FX[f].tran || 99, t); }; // tổng mức đang có trên người, không có thì 0
+const fxDu = (f, m) => moFx(f, m) + '. ' + donVan(f); // tác dụng kèm luật cộng dồn
+const KHIEN_DON = `khiên cộng dồn tối đa ${KHIEN_TRAN}% máu tối đa`;
 const tenThu = (id, evo) => SPECIES[id].ten[+evo || 0];
 
 // Vai trò chủ đạo: mỗi dạng của mỗi con mang đúng một nhãn (chỉ để dễ hiểu và xếp đội, không đổi sức mạnh)
@@ -130,58 +142,58 @@ const VAI_TRO = {
 };
 const VT_IDS = Object.keys(VAI_TRO);
 const vtBT = k => 'vt_' + k;
-const vaiTroOf = (id, evo) => { const s = SPECIES[id]; return +evo === 2 && s.vt[1] ? s.vt[1] : s.vt[0]; };
+const vaiTroOf = (id, evo) => { const s = SPECIES[id]; return +evo === 2 && s.vt[1] ? s.vt[1] : !+evo && s.vt[2] || s.vt[0]; };
 
 // Không con nào hơn con nào: mỗi con đúng DIEM_ST điểm chỉ số, máu tính 5 ăn 1, chỉ khác cách chia và cách đánh
 const DIEM_ST = 1000, diemSt = v => v[0] / 5 + v[1] + v[2] + v[3] + v[4] + v[5];
 const SPECIES = {
-  cualo:   { ten: ['Cua Lò', 'Cua Nung'], el: 'lua', vt: ['muinhon', 'chamdan'], st: [985, 206, 130, 185, 147, 135], bo: ['kepthan', 'cangdo', 'monaplo'], ult: 'nungchay', starter: 1,
+  cualo:   { ten: ['Cua Lò', 'Cua Nung'], el: 'lua', vt: ['muinhon', 'chamdan', 'muinhon'], st: [985, 206, 130, 185, 147, 135], bo: ['kepthan', 'cangdo', 'monaplo'], ult: 'nungchay', starter: 1,
     ta: 'Cõng cái bếp than trên lưng đi khắp bãi. Trời lạnh ai cũng muốn làm bạn, trời nóng thì không.' },
-  thoiloi: { ten: ['Thòi Lòi', 'Thòi Buồm'], el: 'nuoc', vt: ['phadam', 'muinhon'], st: [925, 194, 133, 156, 150, 182], bo: ['quaybun', 'phongvay', 'nhaytrieu'], ult: 'songbuom', starter: 1,
+  thoiloi: { ten: ['Thòi Lòi', 'Thòi Buồm'], el: 'nuoc', vt: ['phadam', 'muinhon', 'muinhon'], st: [925, 194, 133, 156, 150, 182], bo: ['quaybun', 'phongvay', 'nhaytrieu'], ult: 'songbuom', starter: 1,
     ta: 'Cá mà thích đi bộ. Mắt thò lên trời để canh ai lại gần, thấy là lặn mất.' },
-  mang:    { ten: ['Măng', 'Tre Già'], el: 'co', vt: ['chamdan', 'muinhon'], st: [985, 115, 206, 165, 176, 141], bo: ['bemang', 'requan', 'nhumam'], ult: 'luytre', starter: 1,
+  mang:    { ten: ['Măng', 'Tre Già'], el: 'co', vt: ['chamdan', 'muinhon', 'chamdan'], st: [985, 115, 206, 165, 176, 141], bo: ['bemang', 'requan', 'nhumam'], ult: 'luytre', starter: 1,
     ta: 'Mọc sau một đêm mưa. Tre già măng mọc, nên nó cứ chờ tới lượt mình.' },
-  vere:    { ten: ['Ve Rè', 'Ve Sấm'], el: 'dien', vt: ['muinhon', 'phadam'], st: [840, 126, 209, 138, 156, 203], bo: ['rere', 'nhieusong', 'ranhe'], ult: 'samdau', starter: 1,
+  vere:    { ten: ['Ve Rè', 'Ve Sấm'], el: 'dien', vt: ['muinhon', 'phadam', 'quetsan'], st: [840, 126, 209, 138, 156, 203], bo: ['rere', 'nhieusong', 'ranhe'], ult: 'samdau', starter: 1,
     ta: 'Kêu rè rè như loa hỏng. Hè tới là cả đảo khỏi ngủ trưa.' },
-  nghe:    { ten: ['Nghê Con', 'Nghê Đình'], el: 'dat', vt: ['lachan', 'muinhon'], st: [1015, 182, 123, 200, 174, 118], bo: ['cangom', 'trungmat', 'giamsan'], ult: 'giucua', starter: 1,
+  nghe:    { ten: ['Nghê Con', 'Nghê Đình'], el: 'dat', vt: ['lachan', 'muinhon', 'lachan'], st: [1015, 182, 123, 200, 174, 118], bo: ['cangom', 'trungmat', 'giamsan'], ult: 'giucua', starter: 1,
     ta: 'Tượng đất nung giữ cổng, chán đứng yên nên đi chơi. Tối vẫn về đúng giờ.' },
-  dieu:    { ten: ['Diều Sáo', 'Diều Bão'], el: 'gio', vt: ['quetsan', 'muinhon'], st: [865, 112, 218, 135, 153, 209], bo: ['quetduoi', 'thoidat', 'tiengsao'], ult: 'baove', starter: 1,
+  dieu:    { ten: ['Diều Sáo', 'Diều Bão'], el: 'gio', vt: ['phadam', 'tieplua', 'tieplua'], st: [865, 112, 218, 135, 153, 209], bo: ['quetduoi', 'thoidat', 'tiengsao'], ult: 'baove', starter: 1,
     ta: 'Đứt dây từ mùa hè năm nào, đậu lại đảo này. Gió lên là sáo tự kêu.' },
-  culi:    { ten: ['Culi Than', 'Culi Hoả'], el: 'lua', vt: ['quetsan', 'phadam'], st: [855, 135, 223, 150, 171, 150], bo: ['nemtan', 'vongkhoi', 'omthan'], ult: 'demruc',
+  culi:    { ten: ['Culi Than', 'Culi Hoả'], el: 'lua', vt: ['quetsan', 'phadam', 'muinhon'], st: [855, 135, 223, 150, 171, 150], bo: ['nemtan', 'vongkhoi', 'omthan'], ult: 'demruc',
     ta: 'Đi rất chậm, nhìn rất lâu. Ôm cục than cả ngày cho đỡ buồn tay.' },
-  ngheo:   { ten: ['Nghé Đầm', 'Trâu Đầm'], el: 'nuoc', vt: ['lachan', 'quetsan'], st: [1105, 168, 135, 188, 182, 106], bo: ['hucnhe', 'dambun', 'nuocmat'], ult: 'trauve',
+  ngheo:   { ten: ['Nghé Đầm', 'Trâu Đầm'], el: 'nuoc', vt: ['lachan', 'muinhon', 'lachan'], st: [1105, 168, 135, 188, 182, 106], bo: ['hucnhe', 'dambun', 'nuocmat'], ult: 'trauve',
     ta: 'Đằm một buổi là nước ao đầy lên một gang. Không ai biết vì sao.' },
-  de:      { ten: ['Dê Cuộn', 'Dê Sét'], el: 'dien', vt: ['muinhon', 'quetsan'], st: [855, 203, 138, 153, 147, 188], bo: ['huccuon', 'vachda', 'napsung'], ult: 'setsung',
+  de:      { ten: ['Dê Cuộn', 'Dê Sét'], el: 'dien', vt: ['muinhon', 'quetsan', 'muinhon'], st: [855, 203, 138, 153, 147, 188], bo: ['huccuon', 'vachda', 'napsung'], ult: 'setsung',
     ta: 'Sừng quấn như cuộn dây đồng. Leo vách càng cao thì sừng càng nổ lách tách.' },
-  co:      { ten: ['Cò Nón', 'Cò Quai Thao'], el: 'gio', vt: ['muinhon', 'chamdan'], st: [795, 200, 135, 138, 153, 215], bo: ['mo', 'saicanh', 'nghiengnon'], ult: 'muathao',
+  co:      { ten: ['Cò Nón', 'Cò Quai Thao'], el: 'gio', vt: ['muinhon', 'chamdan', 'muinhon'], st: [795, 200, 135, 138, 153, 215], bo: ['mo', 'saicanh', 'nghiengnon'], ult: 'muathao',
     ta: 'Đội nón đứng một chân giữa ruộng, tưởng bù nhìn. Tới gần mới biết nó đang nhìn mình.' },
-  chung:   { ten: ['Bé Chưng', 'Cụ Chưng'], el: 'co', vt: ['chamdan', 'muinhon'], st: [1160, 194, 112, 182, 177, 103], bo: ['lanvuong', 'buoclat', 'goila'], ult: 'mobanh',
+  chung:   { ten: ['Bé Chưng', 'Cụ Chưng'], el: 'co', vt: ['lachan', 'muinhon', 'lachan'], st: [1160, 194, 112, 182, 177, 103], bo: ['lanvuong', 'buoclat', 'goila'], ult: 'mobanh',
     ta: 'Vuông vức, buộc bốn dây, thơm mùi lá. Rất ghét bị rủ đi luộc.' },
-  rua:     { ten: ['Rùa Bia', 'Rùa Bảng Vàng'], el: 'dat', vt: ['tieplua', 'lachan'], st: [1060, 182, 138, 206, 171, 91], bo: ['dapmai', 'khacten', 'biado'], ult: 'bangvang',
+  rua:     { ten: ['Rùa Bia', 'Rùa Bảng Vàng'], el: 'dat', vt: ['tieplua', 'lachan', 'lachan'], st: [1060, 182, 138, 206, 171, 91], bo: ['dapmai', 'khacten', 'biado'], ult: 'bangvang',
     ta: 'Đội tấm bia ghi tên người đỗ. Mùa thi được xoa đầu nhiều tới mòn cả trán.' },
-  nieu:    { ten: ['Niêu Con', 'Niêu Đầy'], el: 'lua', vt: ['chamdan', 'muinhon'], st: [1000, 124, 191, 171, 179, 135], bo: ['govung', 'phahoi', 'xoicom'], ult: 'daynieu',
+  nieu:    { ten: ['Niêu Con', 'Niêu Đầy'], el: 'lua', vt: ['chamdan', 'muinhon', 'chamdan'], st: [1000, 124, 191, 171, 179, 135], bo: ['govung', 'phahoi', 'xoicom'], ult: 'daynieu',
     ta: 'Niêu cơm bằng nắm tay mà ăn mãi không hết. Lúc nào cũng hỏi đã ăn gì chưa.' },
-  den:     { ten: ['Đèn Xếp', 'Đèn Kéo Quân'], el: 'lua', vt: ['quetsan', 'tieplua'], st: [900, 112, 235, 138, 156, 179], bo: ['xepgiay', 'bongngua', 'thapnen'], ult: 'demram',
+  den:     { ten: ['Đèn Xếp', 'Đèn Kéo Quân'], el: 'lua', vt: ['quetsan', 'tieplua', 'quetsan'], st: [900, 112, 235, 138, 156, 179], bo: ['xepgiay', 'bongngua', 'thapnen'], ult: 'demram',
     ta: 'Gấp lại thì mỏng dính, thắp lên là cả đoàn quân chạy vòng vòng trong bụng.' },
-  thung:   { ten: ['Thúng Chai', 'Thuyền Mắt'], el: 'nuoc', vt: ['lachan', 'tieplua'], st: [1075, 176, 121, 188, 171, 129], bo: ['maicheo', 'upthung', 'lacthung'], ult: 'matthuyen',
+  thung:   { ten: ['Thúng Chai', 'Thuyền Mắt'], el: 'nuoc', vt: ['lachan', 'tieplua', 'lachan'], st: [1075, 176, 121, 188, 171, 129], bo: ['maicheo', 'upthung', 'lacthung'], ult: 'matthuyen',
     ta: 'Thuyền tròn nên đi đâu cũng xoay vòng. Vẽ thêm đôi mắt vào thì biết đường về.' },
-  muc:     { ten: ['Mực Nghiên', 'Mực Ông Đồ'], el: 'nuoc', vt: ['muinhon', 'quetsan'], st: [880, 124, 221, 141, 179, 159], bo: ['chammuc', 'xinchu', 'vaymuc'], ult: 'muabut',
+  muc:     { ten: ['Mực Nghiên', 'Mực Ông Đồ'], el: 'nuoc', vt: ['muinhon', 'quetsan', 'muinhon'], st: [880, 124, 221, 141, 179, 159], bo: ['chammuc', 'xinchu', 'vaymuc'], ult: 'muabut',
     ta: 'Mười cái tua cầm mười cây bút mà chữ vẫn xấu. Tết nào cũng ngồi vỉa hè cho chữ.' },
-  chuoi:   { ten: ['Bắp Chuối', 'Buồng Chuối'], el: 'co', vt: ['quetsan', 'phadam'], st: [940, 185, 141, 162, 159, 165], bo: ['nemvo', 'votron', 'quatla'], ult: 'rungbuong',
+  chuoi:   { ten: ['Bắp Chuối', 'Buồng Chuối'], el: 'co', vt: ['quetsan', 'phadam', 'quetsan'], st: [940, 185, 141, 162, 159, 165], bo: ['nemvo', 'votron', 'quatla'], ult: 'rungbuong',
     ta: 'Chúi đầu xuống đất từ lúc sinh ra. Chặt hôm trước, hôm sau lại nhú.' },
-  trau:    { ten: ['Trầu Têm', 'Trầu Phượng'], el: 'co', vt: ['chamdan', 'muinhon'], st: [970, 106, 217, 147, 168, 168], bo: ['quetvoi', 'caymoi', 'moitrau'], ult: 'canhphuong',
+  trau:    { ten: ['Trầu Têm', 'Trầu Phượng'], el: 'co', vt: ['chamdan', 'muinhon', 'chamdan'], st: [970, 106, 217, 147, 168, 168], bo: ['quetvoi', 'caymoi', 'moitrau'], ult: 'canhphuong',
     ta: 'Mở lời hộ mọi câu chuyện. Môi lúc nào cũng đỏ mà nhất quyết không nhận là tô son.' },
-  loa:     { ten: ['Loa Con', 'Loa Phường'], el: 'dien', vt: ['tieplua', 'chamdan'], st: [880, 121, 206, 150, 162, 185], bo: ['aloalo', 'tiendien', 'namgio'], ult: 'caphuong',
+  loa:     { ten: ['Loa Con', 'Loa Phường'], el: 'dien', vt: ['tieplua', 'phadam', 'tieplua'], st: [880, 121, 206, 150, 162, 185], bo: ['aloalo', 'tiendien', 'namgio'], ult: 'caphuong',
     ta: 'Đúng 5 giờ sáng là cả xóm biết tên nó. Chưa ai tìm ra công tắc.' },
-  coc:     { ten: ['Cóc Tía', 'Cậu Ông Trời'], el: 'dien', vt: ['phadam', 'quetsan'], st: [1045, 191, 135, 176, 171, 118], bo: ['luoidai', 'nghienrang', 'trongtroi'], ult: 'kientroi',
+  coc:     { ten: ['Cóc Tía', 'Cậu Ông Trời'], el: 'dien', vt: ['muinhon', 'quetsan', 'quetsan'], st: [1045, 191, 135, 176, 171, 118], bo: ['luoidai', 'nghienrang', 'trongtroi'], ult: 'kientroi',
     ta: 'Nghiến răng một cái là trời mưa. Đừng đánh nó, người nhà nó ở trên cao.' },
-  heo:     { ten: ['Heo Đất', 'Heo Vàng'], el: 'dat', vt: ['quetsan', 'quetsan'], st: [1090, 191, 118, 185, 170, 118], bo: ['uimom', 'boong', 'lanlongloc'], ult: 'dapheo',
+  heo:     { ten: ['Heo Đất', 'Heo Vàng'], el: 'dat', vt: ['quetsan', 'lachan', 'quetsan'], st: [1090, 191, 118, 185, 170, 118], bo: ['uimom', 'boong', 'lanlongloc'], ult: 'dapheo',
     ta: 'Bụng kêu leng keng. Ai cũng hứa cuối năm mới đập, chưa ai giữ lời.' },
-  coi:     { ten: ['Cối Đá', 'Cối Đại'], el: 'dat', vt: ['muinhon', 'muinhon'], st: [1015, 200, 117, 212, 156, 112], bo: ['nghienhat', 'xayhai', 'dethot'], ult: 'xaytoiben',
+  coi:     { ten: ['Cối Đá', 'Cối Đại'], el: 'dat', vt: ['muinhon', 'muinhon', 'muinhon'], st: [1015, 200, 117, 212, 156, 112], bo: ['nghienhat', 'xayhai', 'dethot'], ult: 'xaytoiben',
     ta: 'Nhai chậm, nhai kỹ, nhai cả ngày. Cho đậu vào là ra sữa đậu.' },
-  mocau:   { ten: ['Mo Cau', 'Quạt Mo'], el: 'gio', vt: ['quetsan', 'lachan'], st: [910, 109, 212, 147, 156, 194], bo: ['phephay', 'quatnguoc', 'keomo'], ult: 'chintrau',
+  mocau:   { ten: ['Mo Cau', 'Quạt Mo'], el: 'gio', vt: ['phadam', 'lachan', 'phadam'], st: [910, 109, 212, 147, 156, 194], bo: ['phephay', 'quatnguoc', 'keomo'], ult: 'chintrau',
     ta: 'Hồi bé làm xe kéo, lớn lên làm quạt. Phú ông xin đổi ba bò chín trâu, nó lắc.' },
-  lac:     { ten: ['Lạc Non', 'Chim Lạc'], el: 'gio', vt: ['tieplua', 'quetsan'], st: [840, 194, 141, 147, 153, 197], bo: ['modong', 'luonvong', 'trongdong'], ult: 'danchim',
+  lac:     { ten: ['Lạc Non', 'Chim Lạc'], el: 'gio', vt: ['tieplua', 'quetsan', 'tieplua'], st: [840, 194, 141, 147, 153, 197], bo: ['modong', 'luonvong', 'trongdong'], ult: 'danchim',
     ta: 'Bay ra từ mặt trống đồng, quên đường về. Đi tới đâu đồng kêu tới đó.' },
 };
 const SP_IDS = Object.keys(SPECIES);
@@ -219,18 +231,18 @@ const AREAS = [
   { ten: 'Bãi Sương', tat: 'Bãi Sương', sc: 'suong', ic: 'v_suong' }, { ten: 'Vịnh Nồm', tat: 'Vịnh Nồm', sc: 'nom', ic: 'v_nuoc' }, { ten: 'Đỉnh Sấm Khan', tat: 'Sấm Khan', sc: 'sam', ic: 'v_sam' },
 ];
 const STAGES = [
-  { ten: 'Bờ Cỏ', a: 0, day: 1.12, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },
+  { ten: 'Bờ Cỏ', a: 0, day: 1.27, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },
   { ten: 'Ruộng Cạn', a: 0, day: 0.99, foe: [['thoiloi', 2, 0, 0.85], ['nghe', 2, 0, 0.85], ['cualo', 2, 0, 0.85]], them: ['chuoi'] },
-  { ten: 'Cổng Gạch', a: 0, day: 1.24, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
-  { ten: 'Ao Làng', a: 0, boss: 1, day: 0.92, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
+  { ten: 'Cổng Gạch', a: 0, day: 1.06, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
+  { ten: 'Ao Làng', a: 0, boss: 1, day: 1.26, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
   { ten: 'Bãi Lầy', a: 1, day: 1.05, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
-  { ten: 'Đầm Sen', a: 1, day: 1.08, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
-  { ten: 'Sân Đình', a: 1, day: 0.86, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
-  { ten: 'Cầu Gió', a: 1, boss: 1, day: 1.01, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
-  { ten: 'Vách Dê', a: 2, day: 1.05, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
-  { ten: 'Rừng Than', a: 2, day: 0.92, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
-  { ten: 'Đường Mây', a: 2, day: 0.97, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
-  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.91, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
+  { ten: 'Đầm Sen', a: 1, day: 1.21, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
+  { ten: 'Sân Đình', a: 1, day: 1.06, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
+  { ten: 'Cầu Gió', a: 1, boss: 1, day: 1.03, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
+  { ten: 'Vách Dê', a: 2, day: 1.19, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
+  { ten: 'Rừng Than', a: 2, day: 1.22, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
+  { ten: 'Đường Mây', a: 2, day: 1.05, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
+  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.9, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
 ];
 const expNeed = lv => Math.round(16 * Math.pow(lv, 1.35) / 2) * 2;
 const LA_GIA = 40; // giá một lá trắng

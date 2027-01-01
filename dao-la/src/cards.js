@@ -707,7 +707,7 @@ function thuCard(x, y, w, h, u, o = {}) {
     const ks = Object.keys(o.fx).filter(k => FX[k]), n = ks.length, cot = Math.max(4, Math.ceil(n / 2)), z = Math.min(w * .19, (w - 8 - cot) / cot), so = Math.max(chuMin(12), z * .5);
     const O = ks.map((k, i) => [k, x + 3 + (i % cot) * (z + 1), y + h * .7 - z - 6 - Math.floor(i / cot) * (z + 3)]);
     for (const [k, fx, fy] of O) { rr(fx, fy, z, z, z * .3, FX[k].xau ? '#7e2b33' : '#2d6b4f', '#fff', 1.8); ico(G, FXI[k], fx + z * .09, fy + z * .09, z * .82); }
-    for (const [k, fx, fy] of O) { const v = k === 'doc' && u.docLop > 1 ? '×' + u.docLop : o.fx[k] > 0 && o.fx[k] < 9 ? o.fx[k] : ''; if (v) tx(v, fx + z - so * .28, fy + z - so * .2, so, '#fff', { al: 'center', out: INK, ow: 3 }); }
+    for (const [k, fx, fy] of O) { const nl = k === 'doc' ? u.docLop : tangOf(u, k).length, v = nl > 1 ? '×' + nl : o.fx[k] > 0 && o.fx[k] < 9 ? o.fx[k] : ''; if (v) tx(v, fx + z - so * .28, fy + z - so * .2, so, '#fff', { al: 'center', out: INK, ow: 3 }); }
   }
   if (o.max && (o.dang === 2 || o.bay || o.dau)) {
     const nho = chuMin(12), rW = w * .056;
