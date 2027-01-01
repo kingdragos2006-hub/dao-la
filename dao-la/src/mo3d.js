@@ -507,7 +507,7 @@ const Dao3D = window.Dao3D = {
     if (!this.duoc()) return null;
     if (this.B && this.B.mo_) { this.chu = chu; return this.B; }
     const T = Tran3D;
-    if (T.M && T.M.Bando3D) {
+    if (T.M && T.M.Bando3D && T.M.LUOI && T.M.LUOI.dao_so) {
       try {
         const b = new T.M.Bando3D();
         if (!b.mo(420, 320, S && S.opt && S.opt.c3 || 'thuong')) { this.hong = 9; return null; }
@@ -520,7 +520,7 @@ const Dao3D = window.Dao3D = {
     }
     if (!this.tai) {
       this.tai = 1;
-      T.tep('ma').then(() => { this.tai = 0; nudge(400); }, e => { console.warn('tải đảo 3D', e); this.tai = 0; this.hong++; });
+      Promise.all([T.tep('ma'), T.tep('dao')]).then(() => { this.tai = 0; nudge(400); }, e => { console.warn('tải đảo 3D', e); this.tai = 0; this.hong++; });
     }
     return null;
   },
