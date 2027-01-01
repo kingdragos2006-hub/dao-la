@@ -1,0 +1,28 @@
+// ===== Thời tiết nặn 3D trong trận: thay lớp hạt sáng của từng luật bằng đồ đất, luật vẫn nổ như cũ (kich), nước dâng vẫn là nước thật =====
+/* Bọc quanh LuatSan, không sửa luật. 3d/troi.js chưa tải xong hoặc máy không dựng nổi thì cảnh cũ của luatsan.js vẫn chạy. */
+{
+  const P = LuatSan.prototype, bat0 = P.bat, buoc0 = P.buoc, don0 = P.don, xem = S => S.vung === 'xem' || S.xemThu;
+  P.bat = function (l) { bat0.call(this, l); const ten = l && l.ten || ''; this.tenT = ten; this.datTroi(); };
+  P.datTroi = function () {
+    const S = this.S, ten = this.tenT; if (!ten || !TR_CANH[ten] || xem(S)) { this.boTroi(); return; } if (this.T3 && this.T3.ten === ten && this.vungT === S.vung + S.dem_ + S.chat) return; this.boTroi();
+    if (!Troi3D.duoc()) { const T = typeof Tran3D !== 'undefined' && Tran3D; if (T && T.tep && T.TEP && T.TEP.troi && !this.choT && !(this.hongT > 1)) { this.choT = 1; T.tep('troi').then(() => { this.choT = 0; if (S.mo_ && !S.dong_) this.datTroi(); }, () => { this.choT = 0; this.hongT = (this.hongT || 0) + 1; }); } return; }
+    const [x, z] = ls.tam(), tt = S.canh && S.canh.thoiTiet, t = this.T3 = new Troi3D(S.s, { tam: [x, .04, z], nhe: S.chat !== 'dep', dem: S.dem_, sau: Math.atan2(-Math.cos(GOC_MAY.goc * RAD), -Math.sin(GOC_MAY.goc * RAD)), gio: tt && tt.gio, chop: (a, b, c, k) => { if (S.hieu.D && !S.dangDien) S.hieu.D.chop([a, b, c], '#bcd0ff', 20 * k, 300); } });
+    try { t.dat(ten); } catch (e) { console.warn('thời tiết 3D', ten, e); t.huy(); this.T3 = null; this.hongT = 9; return; } this.vungT = S.vung + S.dem_ + S.chat; if (this.trang) this.trang.visible = false; this.vungNuoc();
+    if (ten === 'Cổng khoá' && S.vung === 'suong') { const q = daoGop([['tr_xich', 2.3, -.25, -5.05, .06, .9]]), mt = matDao(t.U), m = new THREE.Mesh(q, mt); m.castShadow = true; t.g.add(m); t.bo.push(q, mt); }
+    const d = t.D.den; if (d) { const L = S.den, o = S.den0; this.cuT = { nang: o.nang, troi: o.troi, mau: L.nang.color.clone() }; o.troi *= d[0]; o.nang *= d[1]; L.nang.color.lerp(new THREE.Color(d[2]), .55); S.dimDen(S.toi_ ? Math.min(1, S.toi_ * 1.25) : 0); }
+  };
+  // cổng và đá của cảnh cũ: sân Làng Sương có sẵn cổng gạch, đá lở đã có đá nặn theo ảnh thật
+  const dat1 = P.dat; P.dat = function (id, ...a) { if (Troi3D.duoc() && !xem(this.S) && (id === 'dc_cucdat' || id === 'dc_congnui' && this.S.vung === 'suong')) return; return dat1.call(this, id, ...a); };
+  /* Trăng và mặt trời ở rất xa trên trời phía cuối sân: máy quay mặc định nhìn chúc xuống nên không thấy trời, hạ máy xuống mới thấy. Trên sân thấy trăng soi đáy nước, đúng chỗ tia nhìn phản chiếu. */
+  const CAO0 = 25 * RAD, LE0 = 6 * RAD; P.treoXa = function (t) { const nom = this.S.vung === 'nom', CAO = nom ? 21 * RAD : CAO0, LE = nom ? 14 * RAD : LE0, c = this.S.cam.c.position, a = t.o.sau + LE, h = [Math.cos(a) * Math.cos(CAO), Math.sin(CAO), Math.sin(a) * Math.cos(CAO)], m = t.trang, q = t.soi; m.position.set(c.x + h[0] * 46, c.y + h[1] * 46, c.z + h[2] * 46); m.scale.setScalar(2.3); m.lookAt(c); if (!q || t.D.trang === 'tr_mattroi') return; const y = this.yNuoc, d = (c.y - y) / Math.tan(CAO), x = c.x + Math.cos(a) * d, z = c.z + Math.sin(a) * d, r = Math.hypot(d, c.y - y) * .024; q.visible = !this.vungT3 || Math.hypot(x - this.vungT3[0], z - this.vungT3[1]) < 1.5; q.position.set(x, y + .02, z); q.rotation.set(-Math.PI / 2, 0, Math.PI / 2 - a * 1 + Math.PI, 'XYZ'); q.scale.set(r, r * 2.4 * (1 + .05 * Math.sin(t.tg * 1.7)), .004); };
+  // chỗ nước để trăng soi: bè ở Vịnh Nồm có biển quanh; sân khô thì đặt một vũng nước mưa ở mép xa
+  P.vungNuoc = function () { const t = this.T3, S = this.S; this.vungT3 = null; this.yNuoc = S.vung === 'nom' ? -.6 : .05; if (!t.trang || t.D.trang === 'tr_mattroi' || S.vung === 'nom') return; const g = S.cam.goc0(), k = g.cao * RAD, xa = g.xa, cy = g.y + Math.sin(k) * xa, cx = g.x + Math.sin(g.goc * RAD) * Math.cos(k) * xa, cz = g.z + Math.cos(g.goc * RAD) * Math.cos(k) * xa, a = t.o.sau + LE0, d = (cy - .05) / Math.tan(CAO0), x = cx + Math.cos(a) * d, z = cz + Math.sin(a) * d, q = daoGop([['tr_vung', x, .0, z, -a, 1.9]]); if (!q) return; const C = q.attributes.mauDat.array; for (let i = 0; i < C.length; i += 4) { const e = C[i] / 255; C[i] = 44 + e * 20; C[i + 1] = 48 + e * 26; C[i + 2] = 74 + e * 34; } const mt = matDao(t.U), m = new THREE.Mesh(q, mt); m.receiveShadow = true; t.g.add(m); t.bo.push(q, mt); this.vungT3 = [x, z]; };
+  P.boTroi = function () { if (this.cuT) { const S = this.S; S.den0.nang = this.cuT.nang; S.den0.troi = this.cuT.troi; S.den.nang.color.copy(this.cuT.mau); this.cuT = null; S.dimDen(S.toi_ ? Math.min(1, S.toi_ * 1.25) : 0); } if (this.T3) { this.T3.huy(); this.T3 = null; } };
+  P.don = function () { this.boTroi(); return don0.call(this); };
+  P.buoc = function (L, dt) {
+    const T = this.T3; if (this.tenT && !this.choT && !(this.hongT > 1) && !xem(this.S) && (!T && Troi3D.duoc() && TR_CANH[this.tenT] || T && this.vungT !== this.S.vung + this.S.dem_ + this.S.chat)) this.datTroi(); if (!this.T3) return buoc0.call(this, L, dt);
+    const C = this.C; this.C = C ? { vat: C.vat, kich: C.kich } : C; try { buoc0.call(this, L, dt); } finally { this.C = C; } const t = this.T3; if (!t) return; if (this.trang) this.trang.visible = false; t.g.visible = !this.S.xemThu; t.buoc(Math.min(dt, .05), calm()); if (t.trang) this.treoXa(t);
+  };
+  // dựng lại sân giữa chừng (đổi sân, đổi ngày đêm) thì đèn gốc đã khác: bỏ số cũ trước khi sân chỉnh đèn
+  const d0 = SAN.doiSan; SAN.doiSan = function (v, d) { const q = this.luatN; if (q && q.T3) q.boTroi(); return d0.call(this, v, d); };
+}
