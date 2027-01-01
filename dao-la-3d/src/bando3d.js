@@ -28,11 +28,11 @@ function daoNap() {
 function matDao(U) {
   vanDat(); const m = new THREE.MeshLambertMaterial({ color: '#ffffff' });
   m.onBeforeCompile = s => {
-    Object.assign(s.uniforms, U, { anhVan: CL.anh, toiMau: { value: TOI } });
-    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
+    Object.assign(s.uniforms, U, { anhVan: CL.anh, loC: CL.lo, toiMau: { value: TOI } });
+    s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>${GIO_L}
 attribute vec4 mauDat; attribute vec4 chat; attribute float denTet; varying vec3 vMau; varying vec4 vChat; varying vec3 vP0, vN0; varying vec2 vDen; uniform float gio;`).replace('#include <begin_vertex>', `#include <begin_vertex>
 vMau = mauDat.rgb; vChat = chat; vP0 = position; vN0 = normal; vDen = vec2(mauDat.a, denTet);
-if (chat.a > .01) { float q = gio * 1.25 + position.x * .55 + position.z * .4; transformed.x += (sin(q) * .16 + sin(q * 2.7 + position.y) * .05) * chat.a; transformed.z += cos(q * .8 + 1.) * .09 * chat.a; }`);
+if (chat.a > .01) { float q = gio * 1.25 + position.x * .55 + position.z * .4; transformed.x += (sin(q) * .16 + sin(q * 2.7 + position.y) * .05) * chat.a; transformed.z += cos(q * .8 + 1.) * .09 * chat.a; transformed = gioL(transformed, chat.a * .55); }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying vec3 vMau; varying vec4 vChat; varying vec3 vP0, vN0; varying vec2 vDen; uniform float demK, tetK, gio, vanK; uniform vec3 toiMau, denMau; uniform vec4 phaoP[2]; uniform vec3 phaoM[2]; uniform sampler2D anhVan; vec3 van3; float caoV;`)
       .replace('#include <color_fragment>', `
@@ -406,7 +406,7 @@ class Bando3D {
   _bongTheo(x, y, z, s) { const b = this.bong; b.cho -= s; const k = Math.max(1, this.c.dist / 20), lech = Math.hypot(x - b.x, z - b.z); if (!(b.ve || lech > 5 * k || Math.abs(k / b.k - 1) > .12) || b.cho > 0 && lech < 16 * k) return; b.ve = 0; b.cho = .1; Object.assign(b, { x, z, k }); const sh = this.sun.shadow.camera, q = 30 * k; Object.assign(sh, { left: -q * 1.15, right: q * 1.15, top: q, bottom: -q, near: 2, far: 130 * k + 40 }); sh.updateProjectionMatrix(); this.sun.target.position.set(x, y * .5 + 1, z - 3 * k); this.sun.target.updateMatrixWorld(); this.sun.position.copy(this.nangV).normalize().multiplyScalar(62 * k + 12).add(this.sun.target.position); this.sun.shadow.normalBias = .06 * k; this.r.shadowMap.needsUpdate = true; }
 
   buoc(dt, st = {}) {
-    if (!this.mo_) return; const ms = Math.min(dt, 50), s = ms * .001, c = this.c; this.t += s; CL.gio.value = this.t; this.dem = st.dem ? 1 : 0; this.gio = st.gio != null ? st.gio : 12; this.tet = st.tet == null ? 1 : st.tet ? 1 : 0;
+    if (!this.mo_) return; const ms = Math.min(dt, 50), s = ms * .001, c = this.c; this.t += s; CL.gio.value = this.t; CL.lo.value.z = 0; this.dem = st.dem ? 1 : 0; this.gio = st.gio != null ? st.gio : 12; this.tet = st.tet == null ? 1 : st.tet ? 1 : 0;
     this.leo = st.leo != null && LUOI.cl_so && Troi3D.duoc() ? Math.max(0, st.leo) : -1; if (this.leo >= 0) { (this.leoC || (this.leoC = new CayLeo(this))).buoc(s, this.leo, { luat: st.luat, buoi: st.buoi || 0, tet: this.tet, it: st.it }); return; } // leo Cây Đa: cảnh riêng
     if (!c.keo) { if (Math.abs(c.vx) + Math.abs(c.vz) > .002) { [c.gx, c.gz] = this._kep(c.gx + c.vx * s * 14, c.gz + c.vz * s * 14); const d = Math.pow(.86, dt / 16); c.vx *= d; c.vz *= d; } const k = 1 - Math.pow(.001, s); c.tx += (c.gx - c.tx) * k; c.tz += (c.gz - c.tz) * k; } c.dist += (c.gDist - c.dist) * (1 - Math.pow(.0005, s));
     let x, y, z, D;

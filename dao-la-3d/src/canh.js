@@ -1,7 +1,7 @@
 // ===== Sân gốc đa: sân đình dưới bóng cây đa, xế chiều; đêm thì trăng lên, đom đóm bay. Lưới nướng sẵn: luoi/san_gan.js, san_phu.js, san_nen.js, san_xa.js =====
 function dungCanh(scene, o0 = {}) {
   const dem = o0.dem ? 1 : 0, bo = []; // bo: những thứ phải bỏ lúc dọn sân
-  const U = { demC: { value: dem }, gioC: { value: 0 }, toiC: { value: 0 }, roiC: { value: 1 }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) } }, nhom = new THREE.Group(); nhom.name = 'canh';
+  const U = { loC: CL.lo, demC: { value: dem }, gioC: { value: 0 }, toiC: { value: 0 }, roiC: { value: 1 }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) } }, nhom = new THREE.Group(); nhom.name = 'canh';
   const MU = dem ? '#4a5c8a' : '#f3d9b4'; // màu khói phía xa, chiều hoặc đêm
   scene.background = new THREE.Color(dem ? '#1c2748' : '#e9dcbc'); scene.fog = null;
 
@@ -24,9 +24,9 @@ vec3 layC(vec3 p, out vec3 np, vec3 n) { float g = skinIndex.x; np = n;
       goc(s); Object.assign(s.uniforms, U, { khoiMau: { value: new THREE.Color(MU) } });
       const v = o.nen ? `
 attribute vec4 vien; varying float vNang; uniform vec4 song[2];
-float nhayC(vec4 s, out vec2 h) { vec2 q = vien.xy - s.xy; float d = length(q); h = q / max(d, .01); float t = s.z - d * .055 - vien.z * .05; if (s.w <= 0. || t < 0. || t > .42) return 0.; float a = t < .3 ? 4. * (t / .3) * (1. - t / .3) : .9 * ((t - .3) / .12) * (1. - (t - .3) / .12); return a * s.w * smoothstep(.6, 2., d) * exp(-d * .28); }` : LAY;
+float nhayC(vec4 s, out vec2 h) { vec2 q = vien.xy - s.xy; float d = length(q); h = q / max(d, .01); float t = s.z - d * .055 - vien.z * .05; if (s.w <= 0. || t < 0. || t > .42) return 0.; float a = t < .3 ? 4. * (t / .3) * (1. - t / .3) : .9 * ((t - .3) / .12) * (1. - (t - .3) / .12); return a * s.w * smoothstep(.6, 2., d) * exp(-d * .28); }` : LAY + GIO_L;
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + v).replace('#include <begin_vertex>', `#include <begin_vertex>
-${o.nen ? `vNang = vien.w; if (vien.z > 0.) for (int i = 0; i < 2; i++) { vec2 h; float a = nhayC(song[i], h); vec2 e = position.xz - vien.xy; transformed.y += a * (.12 + .17 * vien.z - dot(e, h) * .36 + (e.x * sin(vien.z * 40.) + e.y * cos(vien.z * 57.)) * .26); }` : `vNang = skinWeight.y; vec3 npC; transformed = layC(transformed, npC, normal);`}`);
+${o.nen ? `vNang = vien.w; if (vien.z > 0.) for (int i = 0; i < 2; i++) { vec2 h; float a = nhayC(song[i], h); vec2 e = position.xz - vien.xy; transformed.y += a * (.12 + .17 * vien.z - dot(e, h) * .36 + (e.x * sin(vien.z * 40.) + e.y * cos(vien.z * 57.)) * .26); }` : `vNang = skinWeight.y; vec3 npC; transformed = layC(transformed, npC, normal); float gk = skinIndex.x < .5 ? 0. : skinIndex.x < 1.5 ? .1 : skinIndex.x < 2.5 ? pow(clamp(4.6 - position.y, 0., 2.4), 2.) * .11 : skinIndex.x < 3.5 ? max(position.y - 1., 0.) * .05 : skinIndex.x < 4.5 ? min(pow(max(position.y + .1, 0.), 2.) * 1.6, .7) : 0.; transformed = gioL(transformed, gk);`}`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying float vNang; uniform float toiC, gioC; uniform vec3 khoiMau;`)
         .replace('reflectedLight.indirectDiffuse *= mix(.35, 1., ao);', o.nen ? `reflectedLight.indirectDiffuse *= mix(.4, 1., ao); { float e = vP0.x * .11 - vP0.z * .05; float tan = texture2D(anhVan, vP0.xz * .075 + vec2(sin(gioC * .5) * .004, gioC * .0004)).b + .6 * texture2D(anhVan, vP0.zx * .16 + .3 + vec2(cos(gioC * .7) * .005, 0.)).b; float che = smoothstep(-.35, .75, -e + .12) * .8 + smoothstep(2.4, 6.2, vP0.z) * .62 + smoothstep(5.5, 8.5, abs(vP0.x)) * .3; float loc = smoothstep(.5, 1., tan + .5 - che * .62); reflectedLight.directDiffuse *= vNang * mix(vec3(.42, .42, .5), vec3(1.3, 1.12, .86), loc); reflectedLight.indirectDiffuse *= vec3(.8, .84, .92); }`

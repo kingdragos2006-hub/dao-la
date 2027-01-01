@@ -5,7 +5,7 @@ SAN_VUNG.nom = (scene, o = {}) => {
   const gan0 = LUOI.san_nom_gan.diem, NEO = gan0.neo, DEN = gan0.den, PHAN = gan0.phan, BAN = gan0.ban; // NEO: vật nổi [x, z, pha, độ dập dềnh]; DEN: đèn chài [x, y, z]; PHAN: bóng đổ trên nước [x, y, z, bán kính, r, g, b]; BAN: bản đồ mặt nước quanh bè
   const lt = s => { const c = new THREE.Color(s); return `vec3(${c.r.toFixed(4)}, ${c.g.toFixed(4)}, ${c.b.toFixed(4)})`; }, cap = (a, b) => `mix(${lt(a)}, ${lt(b)}, demC)`, NN = NEO.length, ND = DEN.length, NP = PHAN.length;
   const b3 = new Uint8Array(b64(BAN.v)), b4 = new Uint8Array(BAN.n * BAN.n * 4).fill(255); for (let i = 0; i < BAN.n * BAN.n; i++) for (let j = 0; j < 2; j++) b4[i * 4 + j] = b3[i * 2 + j]; const anhBan = new THREE.DataTexture(b4, BAN.n, BAN.n, THREE.RGBAFormat); anhBan.magFilter = anhBan.minFilter = THREE.LinearFilter; anhBan.needsUpdate = true;
-  const U = { gioC: { value: 0 }, toiC: { value: 0 }, demC: { value: dem }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) }, neo: { value: NEO.map(a => new THREE.Vector4(...a)) }, denC: { value: DEN.map(a => new THREE.Vector3(...a)) }, phanC: { value: PHAN.map(a => new THREE.Vector4(...a.slice(0, 4))) }, phanM: { value: PHAN.map(a => new THREE.Color(`rgb(${a.slice(4).join()})`)) }, banDo: { value: anhBan }, nheC: { value: 0 } };
+  const U = { loC: CL.lo, gioC: { value: 0 }, toiC: { value: 0 }, demC: { value: dem }, song: { value: [0, 1].map(() => new THREE.Vector4(0, 0, 9, 0)) }, neo: { value: NEO.map(a => new THREE.Vector4(...a)) }, denC: { value: DEN.map(a => new THREE.Vector3(...a)) }, phanC: { value: PHAN.map(a => new THREE.Vector4(...a.slice(0, 4))) }, phanM: { value: PHAN.map(a => new THREE.Color(`rgb(${a.slice(4).join()})`)) }, banDo: { value: anhBan }, nheC: { value: 0 } };
 
   // trời: dùng chung cho vòm trời, chân trời trên nước và khói xa của đảo, nên mọi chỗ giáp nhau đều liền màu
   const TROI = `
@@ -34,9 +34,9 @@ vec3 denCC(vec3 p) { vec3 c = vec3(0.); for (int i = 0; i < ${ND}; i++) { vec3 q
       goc(s); Object.assign(s.uniforms, U);
       const v = q.nen ? `
 attribute vec4 vien; varying float vNang; uniform vec4 song[2]; varying vec4 vVien;
-float nhayC(vec4 s, out float h) { float dx = abs(vien.x - s.x), dz = position.z - s.y, d = sqrt(dx * dx * 1.6 + dz * dz * .35); h = 0.; float t = s.z - d * .05 - vien.z * .03; if (s.w <= 0. || t < 0. || t > .5) return 0.; float a = t < .3 ? 4. * (t / .3) * (1. - t / .3) : -1.4 * ((t - .3) / .2) * (1. - (t - .3) / .2); h = a * s.w * exp(-d * .5); return h; }` : LAY;
+float nhayC(vec4 s, out float h) { float dx = abs(vien.x - s.x), dz = position.z - s.y, d = sqrt(dx * dx * 1.6 + dz * dz * .35); h = 0.; float t = s.z - d * .05 - vien.z * .03; if (s.w <= 0. || t < 0. || t > .5) return 0.; float a = t < .3 ? 4. * (t / .3) * (1. - t / .3) : -1.4 * ((t - .3) / .2) * (1. - (t - .3) / .2); h = a * s.w * exp(-d * .5); return h; }` : LAY + GIO_L;
       s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>' + v).replace('#include <begin_vertex>', `#include <begin_vertex>
-${q.nen ? `vNang = vien.w; vVien = vien; if (vien.z > 0.) for (int i = 0; i < 2; i++) { float h; nhayC(song[i], h); transformed.y += h * (.1 + .1 * vien.z) * smoothstep(5.2, 4.2, abs(position.z)); transformed.y += h * (position.x - vien.x) * (vien.z - .5) * .4; }` : `vNang = skinWeight.y; vec3 npC; transformed = layC(transformed, npC, normal);`}`);
+${q.nen ? `vNang = vien.w; vVien = vien; if (vien.z > 0.) for (int i = 0; i < 2; i++) { float h; nhayC(song[i], h); transformed.y += h * (.1 + .1 * vien.z) * smoothstep(5.2, 4.2, abs(position.z)); transformed.y += h * (position.x - vien.x) * (vien.z - .5) * .4; }` : `vNang = skinWeight.y; vec3 npC; transformed = layC(transformed, npC, normal); float gk = skinIndex.x > 3.5 && skinIndex.x < 4.5 ? min(pow(max(position.y + .5, 0.), 2.) * .28, .8) : skinIndex.x > 5.5 && skinIndex.x < 6.5 ? min(max(position.y - .4, 0.), 2.) * .12 : skinIndex.x > 6.5 && skinIndex.x < 7.5 ? sin(clamp((2.3 - position.y) / 2.3, 0., 1.) * 3.14) * .42 : 0.; transformed = gioL(transformed, gk);`}`);
       s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
 varying float vNang; uniform float toiC, gioC;${q.nen ? ' varying vec4 vVien;' : ''}${TROI}${DENC}`)
         .replace('sm * vChat.b * 1.15', 'sm * vChat.b * mix(.12, 3.4, demC)')
@@ -71,7 +71,7 @@ varying float vNang; uniform float toiC, gioC;${q.nen ? ' varying vec4 vVien;' :
   const mNuoc = new THREE.ShaderMaterial({ side: THREE.DoubleSide, uniforms: { ...U, anhVan: CL.anh, dep: CL.dep }, vertexShader: `
 attribute float laTroi; varying vec3 vP; varying float vT;
 void main() { vP = position; vT = laTroi; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); if (laTroi > .5) gl_Position.z = gl_Position.w * .99999; }`, fragmentShader: `
-varying vec3 vP; varying float vT; uniform float gioC, toiC, dep, nheC; uniform sampler2D anhVan, banDo; uniform vec4 phanC[${NP}]; uniform vec3 phanM[${NP}]; uniform vec3 denC[${ND}];${TROI}
+varying vec3 vP; varying float vT; uniform float gioC, toiC, dep, nheC; uniform sampler2D anhVan, banDo; uniform vec4 phanC[${NP}]; uniform vec3 phanM[${NP}]; uniform vec3 denC[${ND}];${TROI}${GIO_N}
 float bamC(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }
 const float MA = .72, MH = .2; // chỗ trăng treo: góc quanh, độ cao
 void main() { vec3 d = normalize(vP - cameraPosition), c; float R = length(vP - cameraPosition);
@@ -89,7 +89,7 @@ void main() { vec3 d = normalize(vP - cameraPosition), c; float R = length(vP - 
     c *= 1. + .07 * sin(u * 6.283) * gan; c *= 1. - .2 * smoothstep(ro + .07, ro, abs(u + .05)) * sg * (1. - con) * gan; c = mix(c, ${cap('#bfe6d0', '#5f8fb8')}, con * .7);
     // vòng gợn quanh bè, thuyền, cọc
     float vg = sin(bo * 6.6 - t * 1.25 + nb * .8), tat = exp(-bo * 1.5) * step(bd.r, .985); c = mix(c, ${cap('#e4f4da', '#86b0d0')}, smoothstep(.62, .95, vg) * tat * .7); c *= 1. - .16 * smoothstep(-.3, -.9, vg) * tat; c = mix(c, ${cap('#f3f7e2', '#a9c8e0')}, smoothstep(.17, .1, bo + nb * .03 + .025 * sin(t * 1.25)) * .85);
-    c *= mix(vec3(.2, .34, .42), vec3(1.), bd.g);
+    if (dep > .5) c = gioN(c, p, gan); c *= mix(vec3(.2, .34, .42), vec3(1.), bd.g);
     // soi bóng: buồm, mái nhà bè, đảo gần in xuống nước thành vệt màu nhoè
     vec3 rd = vec3(d.x, -d.y, d.z); float phai = pow(1. - clamp(-d.y, 0., 1.), 3.); vec3 soi = troiC(normalize(rd + vec3(nb * .05, .24, nb * .04))) * ${cap('#d3ece0', '#ffffff')};
     if (nheC < .5) for (int i = 0; i < ${NP}; i++) { vec3 q = phanC[i].xyz - vP; float s = dot(q.xz, rd.xz) / dot(rd.xz, rd.xz); if (s < 0.) continue; vec2 e = vec2(length(q.xz - rd.xz * s) * sign(q.x * rd.z - q.z * rd.x) + nb * .22 + con * .2, (q.y - rd.y * s) * .8); float k = smoothstep(1.15, .7, length(e) / phanC[i].w); soi = mix(soi, phanM[i] * mix(1., .22, demC), k * .85); c = mix(c, phanM[i] * mix(.75, .16, demC), k * .1); }
