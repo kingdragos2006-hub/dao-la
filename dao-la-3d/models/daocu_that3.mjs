@@ -21,11 +21,12 @@ await lam('trongdat', { dong: '#3f7d6c', dong2: '#2c5a50', vang: '#e0a23e', sang
   p('nau', N(4, (i, a) => { const q = a + PI / 4; return [-.07, .07].map(s => day([[cos(q + s) * .6, .6, sin(q + s) * .6], [cos(q + s) * .7, .52, sin(q + s) * .7], [cos(q + s) * .62, .36, sin(q + s) * .62], [cos(q + s) * .45, .36, sin(q + s) * .45]], .028)); }).flat(), { k: 0 });
   p('vang', N(10, (i, a) => que([cos(a) * .435, .27, sin(a) * .435], [cos(a) * .425, .42, sin(a) * .425], .014)), { k: 0, o: .035 });
 });
-// chảo gang đặt trên kiềng ba chân, củi cháy dở nằm dưới: cát rang và lạc trong lòng chảo. Đáy y=0, mặt cát y=.86, miệng y=1.1, rộng 3.1 cả quai
-await lam('chaobep', { gang: '#3b3a40', sat: '#5a565c', cat: '#9a6a42', lac: '#e8b46a', vo: '#c9683c', cui: '#7d4f28', than: '#ff8a2a' }, { o: .06, sai: .013, non: .01, bong: .55 }, p => {
+// chảo gang đặt trên kiềng ba chân, củi cháy dở nằm dưới. Rang khô: lạc chất đầy lòng chảo, vỏ lụa nâu đỏ chỗ sém chỗ nứt vàng, muối rang trắng lẫn bên dưới (ảnh lạc rang muối ở vtcnews.vn, 16/10/2025). Đáy y=0, mặt lạc y=.9, miệng y=1.1, rộng 3.1 cả quai
+await lam('chaobep', { gang: '#3b3a40', sat: '#5a565c', muoi: '#efe6d2', lac: '#e0a05c', vo: '#b5532f', sem: '#6e2f1e', cui: '#7d4f28', than: '#ff8a2a' }, { o: .06, sai: .013, non: .01, bong: .55 }, p => {
   const H = .42; p('gang', [tien([0, H, 0], [[0, 0], [.5, .02], [.92, .24], [1.16, .66], [1.06, .68], [.84, .34], [.45, .14], [0, .12]], .02), vong([0, H + .66, 0], 1.14, .07)], { k: .02 });
   p('gang', hai(s => [day([[s * 1.14, H + .66, -.3], [s * 1.46, H + .78, -.22], [s * 1.46, H + .78, .22], [s * 1.14, H + .66, .3]], .07)]), { k: .02 });
-  p('cat', [cau([0, H + .4, 0], [.93, .12, .93])], { k: 0 }); N(12, (i, a) => p(i % 3 ? 'lac' : 'vo', [cau([cos(a * 2.3) * (.25 + .05 * i), H + .5, sin(a * 2.3) * (.25 + .05 * i)], [.14, .09, .09], { xoay: [0, i * 50, 0] })], { k: 0 }));
+  p('muoi', [cau([0, H + .31, 0], [.9, .1, .9]), ...N(9, (i, a) => cau([cos(a * 1.7) * (.2 + .06 * i), H + .37, sin(a * 1.7) * (.2 + .06 * i)], [.17, .06, .15]))], { k: .06, non: .03 });
+  for (let i = 0; i < 74; i++) { const g = i * 2.39996, r = .9 * Math.sqrt((i + .6) / 74), dot = .5 + .5 * Math.sin(i * 7.3), y = H + .4 + .1 * (1 - r * r) + .05 * Math.sin(i * 3.1); if (i % 9 === 4) continue; /* hở chỗ này chỗ kia cho thấy muối */ p(i % 7 === 3 ? 'sem' : i % 4 === 1 ? 'lac' : 'vo', [cau([cos(g) * r, y, sin(g) * r], [.125 + .02 * dot, .075, .078], { xoay: [20 * Math.sin(i), i * 67, 24 * Math.cos(i * 1.9)] })], { k: 0, o: .045 }); }
   p('sat', [vong([0, H + .16, 0], .84, .055), ...N(3, (i, a) => day([[cos(a + .5) * .84, H + .16, sin(a + .5) * .84], [cos(a + .5) * .98, .3, sin(a + .5) * .98], [cos(a + .5) * 1.06, .05, sin(a + .5) * 1.06]], .06))], { k: .03 });
   p('cui', N(5, (i, a) => que([cos(a) * .78, .1 + (i % 2) * .06, sin(a) * .78], [cos(a + .5) * .12, .16, sin(a + .5) * .12], .085, .07)), { k: 0 }); p('than', N(5, (i, a) => cau([cos(a + .4) * .26, .2, sin(a + .4) * .26], [.14, .1, .14])), { k: .03, sang: .5 });
 });
