@@ -7,9 +7,10 @@ const CAP_NHAT = [
     ten: 'v2.6.5 — Pháo Nở Đầu Ngọn Đa',
     ic: 'i_tet',
     muc: [
-      'Hòn đảo nặn lại từ đầu: cổng làng, đình, ao sen, lò than, cầu ngói, chùa trên núi. Ngày có hoa bay, đêm có đèn, trăng trên nước và pháo hoa.',
-      'Cây Đa giờ leo trong cảnh 3D. Càng lên cao máy quay càng lên theo, mỗi cụm cành một buổi.',
-      'Tết về từng màn: đào, mai, quất, nêu, bánh chưng, đầu lân. Bốn sân đánh 3D cũng có chậu hoa và thuyền hoa.',
+      'Hòn đảo rộng gấp khoảng 12 lần. Nhìn đất là nhận ra tên ải: cầu ngói bắc qua nước ở Cầu Gió, dê đứng vách đá ở Vách Dê, lò than ở Rừng Than. Đất chưa mở nằm dưới biển mây.',
+      'Cây Đa 3D: cứ 5 ải là một cành lớn, mỗi ải một nhánh nhỏ. Trời quanh cành đổi theo thời tiết của cành đó.',
+      'Trong trận, cả 31 kiểu thời tiết có cảnh 3D: mưa rơi, lá cuốn, đá lăn, mây trôi, cỏ cháy.',
+      'Tết về từng màn: đào, mai, quất, nêu, đèn lồng, đêm có pháo hoa.',
       'Muốn bỏ trang trí thì vào Cài đặt, tắt Không khí Tết. Luật và chỉ số không đổi.',
     ],
   },
