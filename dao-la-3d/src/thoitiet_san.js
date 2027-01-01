@@ -12,7 +12,7 @@
     const d = t.D.den; if (d) { const L = S.den, o = S.den0; this.cuT = { nang: o.nang, troi: o.troi, mau: L.nang.color.clone() }; o.troi *= d[0]; o.nang *= d[1]; L.nang.color.lerp(new THREE.Color(d[2]), .55); S.dimDen(S.toi_ ? Math.min(1, S.toi_ * 1.25) : 0); }
   };
   // cổng và đá của cảnh cũ: sân Làng Sương có sẵn cổng gạch, đá lở đã có đá nặn theo ảnh thật
-  const dat1 = P.dat; P.dat = function (id, ...a) { if (Troi3D.duoc() && !xem(this.S) && (id === 'dc_cucdat' || id === 'dc_congnui' && this.S.vung === 'suong')) return; return dat1.call(this, id, ...a); };
+  const dat1 = P.dat; P.dat = function (id, ...a) { if (Troi3D.duoc() && !xem(this.S) && (id === 'dc_cucdat' || id === 'dc_tamquan' && this.S.vung === 'suong')) return; return dat1.call(this, id, ...a); };
   // Trăng, mặt trời: mỗi sân đã có sẵn trên trời ở rất xa (máy quay mặc định nhìn chúc xuống nên không thấy, hạ máy mới thấy). Luật Trăng khuyết chỉ khoét vầng trăng ấy thành lưỡi liềm, không treo thêm vật nào trên sân.
   const khuyet = (S, v) => { if (S.canh && S.canh.khuyet) S.canh.khuyet(v); };
   P.boTroi = function () { khuyet(this.S, 0); if (this.cuT) { const S = this.S; S.den0.nang = this.cuT.nang; S.den0.troi = this.cuT.troi; S.den.nang.color.copy(this.cuT.mau); this.cuT = null; S.dimDen(S.toi_ ? Math.min(1, S.toi_ * 1.25) : 0); } if (this.T3) { this.T3.huy(); this.T3 = null; } };
