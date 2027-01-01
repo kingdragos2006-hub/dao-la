@@ -7,7 +7,7 @@
   const toi = (a, q) => { const x = q.nha.x - a.nha.x, z = q.nha.z - a.nha.z, l = Math.hypot(x, z) || 1; return { x: x / l, z: z / l, l }; }; // hướng thật trên mặt sân từ chỗ đứng của a tới chỗ đứng của q
   const giua = (a, q) => [(a.nha.x + q.nha.x) / 2, .6, (a.nha.z + q.nha.z) / 2]; // giữa hai con, để máy ngó vào đúng chỗ đang diễn
   // góc nhích cho máy: bình thường xoay nhẹ 5 độ; nếu từ góc người chơi mà a đứng che ngay trước bạn q ở gần thì dạt sang bên và nâng lên một chút
-  const lach = (cam, a, q) => { const x = a.nha.x - q.nha.x, z = a.nha.z - q.nha.z, g = cam.goc0().goc, e = ((g - Math.atan2(x, z) / RAD + 540) % 360 + 360) % 360 - 180; return q === a || Math.hypot(x, z) > 3.2 || Math.abs(e) > 38 ? { goc: 5, cao: -2 } : { goc: clamp(g + (e < 0 ? -14 : 14), ...HAN_MAY.goc) - g, cao: 7 }; };
+  const lach = (cam, a, q) => { const x = a.nha.x - q.nha.x, z = a.nha.z - q.nha.z, g = gocCD(), e = ((g - Math.atan2(x, z) / RAD + 540) % 360 + 360) % 360 - 180; return q === a || Math.hypot(x, z) > 3.2 || Math.abs(e) > 38 ? { goc: 5, cao: -2 } : { goc: clamp(g + (e < 0 ? -14 : 14), ...HAN_MAY.goc) - g, cao: 7 }; };
   const chay = f => async function (c) { const a = c.a; a.banDien = 1; try { await f.call(this, c); } finally { a.banDien = 0; a.ng[0] = a.ng[1] = 0; if (!a.song) a.ve(120); } };
 
   // chóp xanh ngả theo gió như ngọn tre, người đung đưa ngược lại, tay lá phất, vạt áo phập phồng, thi thoảng nhún nhảy một cái. Biên độ đủ để thấy từ sau lưng và từ trên cao

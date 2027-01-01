@@ -186,6 +186,12 @@ class ConRom extends Con {
    ve(ms): về lại góc người chơi đang chọn */
 const GOC_MAY = { goc: -62, cao: 30 }, GOC_XEM = { goc: -8, cao: 19 }, HAN_MAY = { goc: [-100, 80], cao: [6, 62], gan: [.82, 2.8] }, NUA_MO = 15; // tay người chơi luôn thắng máy quay chiêu
 const leGoc = d => ((d % 360) + 540) % 360 - 180;
+// MẮT SÂN: một góc nhìn cố định của sân (đúng góc máy lúc vào trận), KHÔNG chạy theo tay xoay hay phóng của người chơi. Chiêu nào cần biết phía trước, phía sau, bên nào thoáng thì hỏi mắt sân này, không bao giờ hỏi máy quay thật: nhờ vậy vật đặt ở đâu nằm yên ở đó, xoay máy chỉ đổi góc nhìn
+const MAT_CD = {}; function matCD() {
+  const x = typeof SAN === 'object' && SAN.cam && SAN.cam.xem ? 1 : 0; if (MAT_CD[x]) return MAT_CD[x]; const G = x ? GOC_XEM : GOC_MAY, g = G.goc * RAD, e = G.cao * RAD, xa = x ? 9 : 13, c = MAT_CD[x] = new THREE.PerspectiveCamera(NUA_MO * 2, 2, .3, 160);
+  c.position.set(Math.sin(g) * Math.cos(e) * xa, .6 + Math.sin(e) * xa, Math.cos(g) * Math.cos(e) * xa); c.lookAt(0, .6, 0); c.updateMatrixWorld(true); c.matrixWorldInverse.copy(c.matrixWorld).invert(); return c;
+}
+const gocCD = () => SAN.cam.xem ? GOC_XEM.goc : GOC_MAY.goc;
 class May {
   constructor() { this.c = new THREE.PerspectiveCamera(NUA_MO * 2, 2, .3, 160); this.nc = { goc: 0, cao: 0, gan: 1, x: 0, z: 0 }; this.vua_ = {}; this.a = { x: 0, y: .6, z: 0, xa: 13, goc: GOC_MAY.goc, cao: GOC_MAY.cao }; this.n = 0; this.ncN = 0; this.rg = 0; this.lech = 0; this.ngang = 0; this.t = 0; this.lac = 0; this.toanCanh = true; this.xem = 0; this.khoaNC = 0; this.emVe = 0; }
   // tìm chỗ đặt máy sao cho mọi chỗ đứng (chân, đỉnh đầu, biển tên) lọt khung, từ một hướng nhìn cho trước
@@ -569,7 +575,7 @@ const SAN = {
   async mot(e, { ctx, nhanh } = {}) {
     const B = this.bien, H = this.hieu, C = u => this.con(u);
     if (e.t === 'hit') {
-      const v = C(e.v), a = C(e.u), va = !ctx || ctx.va, lon = e.big ? 1.6 : 1, elH = e.el || (ctx && ctx.d && ctx.d.el) || (a && a.u && a.u.el); this.am(e.big ? 'big' : 'hit'); if (va) { const p = v.noi('tam'), sau = p.clone().sub(this.cam.c.position).setY(0).normalize().multiplyScalar(v.diem.beo * v.to + .3).add(p); p.lerp(this.cam.c.position, .06); wait(70).then(() => H.no(sau, VA[elH] || 'trang', { n: e.big ? 22 : 12, luc: lon, len: 1 })); if (KN[ctx ? ctx.k : ''] && KN[ctx.k].k === 'c') H.vet(p, a.s, MAU_CHINH[elH] || (e.crit ? '#ffd84a' : '#fff6e0')); }
+      const v = C(e.v), a = C(e.u), va = !ctx || ctx.va, lon = e.big ? 1.6 : 1, elH = e.el || (ctx && ctx.d && ctx.d.el) || (a && a.u && a.u.el); this.am(e.big ? 'big' : 'hit'); if (va) { const p = v.noi('tam'), sau = p.clone().sub(matCD().position).setY(0).normalize().multiplyScalar(v.diem.beo * v.to + .3).add(p); p.lerp(matCD().position, .06); wait(70).then(() => H.no(sau, VA[elH] || 'trang', { n: e.big ? 22 : 12, luc: lon, len: 1 })); if (KN[ctx ? ctx.k : ''] && KN[ctx.k].k === 'c') H.vet(p, a.s, MAU_CHINH[elH] || (e.crit ? '#ffd84a' : '#fff6e0')); }
       // lực của đòn: rung, chớp, khựng theo mức (lucDon, LUC ở ui.js của game); trang thử chưa có thì như cũ
       if (typeof lucDon === 'function') { const n = lucDon(e, ctx && ctx.k), L = LUC[n]; if (L.rung3) this.cam.rung(L.rung3); chop(L.chop, elH && typeof EL === 'object' && EL[elH] ? EL[elH].l : null); dungHinh(L.khung); v.trungDon([.75, 1, 1.5, 1.8][n], a); } else { if (e.big || e.mul > 1) this.cam.rung(e.big ? .16 : .08); if (e.big && !nhanh) this.chamLai(.25, 90); v.trungDon(e.big ? 1.5 : 1, a); } B.so(v, e.real || !e.sh ? '−' + (e.real || e.d) : CHU3.do_, { kieu: 'danh', to: clamp(e.d / v.u.max, 0, .6), chi: e.crit, khac: e.mul }); B.khien(v, e.shield); if (this.tt) { if (e.sh > 0 && this.tt.vaKhien) this.tt.vaKhien(v, a, e.shield); if (!(e.shield > 0)) this.tt.bat(v, 'khien', 0); } if (e.real) B.hp(v, e.hp); await wait(nhanh ? 90 : e.big ? 300 : 210);
     }
