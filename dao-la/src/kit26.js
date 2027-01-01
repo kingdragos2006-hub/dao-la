@@ -242,16 +242,16 @@ KIT26.den = { truc: ['phep', 'phep', 'phep'], y: ['Mỗi lượt đổi sang m�
   b: ['xepgiay', 'bongngua', 'thapnen', 'den_cuoi'], n1: ['xepgiay_1', 'bongngua', 'den_xoaybong', 'demram'], n2: ['xepgiay', 'den_treoden', 'thapnen_2', 'lenden'],
   p1: ['Bóng Ngựa Không Dừng', 'Đầu lượt của bản thân, có 60% khả năng gây Bỏng 2 lượt lên một kẻ địch ngẫu nhiên (cuối lượt mất 6% máu tối đa). Kỹ năng nào được thưởng nối chuỗi thì gây thêm 15% sát thương.'],
   kn: {
-    xepgiay: { ten: 'Xếp Giấy', t: 'Gập thân giấy thành nếp nhọn rồi bung ra quất', k: 'p', suc: 95, to: 'e', gay: [['bong', 30, 2, 5]], sau: ['khac', { suc: 21, noM: 5 }] },
+    xepgiay: { ten: 'Xếp Giấy', t: 'Gập bẹp thân giấy rồi bung như lò xo, đập thẳng vào người địch', k: 'p', suc: 95, to: 'e', gay: [['bong', 30, 2, 5]], sau: ['khac', { suc: 21, noM: 5 }] },
     bongngua: { ten: 'Bóng Ngựa', t: 'Xoay lồng đèn cho bóng ngựa lửa phi ra từ vách giấy', k: 'p', suc: 110, to: '2', gay: [['bong', 40, 2, 6]], sau: ['khac', { suc: 21, no: 5 }], cd: 1 },
-    thapnen: { ten: 'Thắp Nến', t: 'Nghiêng ngọn nến truyền lửa sang đèn của bạn', to: 'a', cho: [['hang', 2, 20]], no: 10, sau: ['khac', { no: 5 }], cd: 2 },
+    thapnen: { ten: 'Thắp Nến', t: 'Châm lửa sang hoa đăng của bạn, sáu chiếc khác bén theo nổi thành vành quanh người', to: 'a', cho: [['hang', 2, 20]], no: 10, sau: ['khac', { no: 5 }], cd: 2 },
     den_cuoi: { ten: 'Xoay Đèn Thắp Bấc', t: 'Xoay tít cho bấc nến vẽ hai vòng lửa ném ra hai phía', k: 'p', suc: 196, to: '2', gay: [['bong', 70, 2, 6]], no: 12 },
-    xepgiay_1: { ten: 'Xếp Giấy Ngậm Lửa', g: 'xepgiay', t: 'Gập giấy kẹp ngọn lửa bên trong rồi ấn lên vết bỏng cũ', k: 'p', suc: 83, to: 'e', gay: [['bong', 40, 2, 6]], sau: ['khac', { suc: 14, keo: 1 }] },
+    xepgiay_1: { ten: 'Xếp Giấy Ngậm Lửa', g: 'xepgiay', t: 'Nhả dải giấy gập nếp có lửa bên trong, quấn lấy địch rồi kẹp cho cháy bùng', k: 'p', suc: 83, to: 'e', gay: [['bong', 40, 2, 6]], sau: ['khac', { suc: 14, keo: 1 }] },
     den_xoaybong: { ten: 'Xoay Bóng Lửa', g: 'thapnen', t: 'Cả đoàn quân bóng giấy chạy vòng quanh, mỗi bóng phóng một mũi lửa', k: 'p', suc: 50, to: 'r3', gay: [['bong', 40, 2, 6]], sau: ['khac', { suc: 14 }], cd: 2 },
     demram: { ten: 'Đêm Rằm', t: 'Cả đoàn rước đèn kéo qua dưới trăng, lửa bay như đom đóm lao xuống', k: 'p', suc: 101, to: 'r4', gay: [['bong', 55, 2, 6]], neu: ['bong', 20] },
     den_treoden: { ten: 'Treo Đèn Nối Nhịp', g: 'bongngua', t: 'Treo ba chiếc đèn lồng, ánh đèn hắt lại đúng đòn bạn vừa đánh', k: 'p', suc: 121, to: 'e', chep: 1, sau: ['khac', { no: 6 }], cd: 1, no: 6 },
     thapnen_2: { ten: 'Thắp Nến Đầu Ngõ', g: 'thapnen', t: 'Treo đèn lên đầu bạn, quầng sáng ấm khép quanh người', to: 'a', hoiS: 31, cho: [['hang', 2, 40]], no: 16, sau: ['khac', { khienS: 43, no: 5 }], cd: 2 },
-    lenden: { ten: 'Cả Phố Lên Đèn', t: 'Dây đèn lồng bật sáng dọc cả con phố, từng chiếc thả xuống tay cả đội', to: 'A', hoiS: 51, khienS: 31, cho: [['hang', 3, 30]], no: 25 },
+    lenden: { ten: 'Cả Phố Lên Đèn', t: 'Dây đèn lồng bật sáng dọc cả con phố rồi cùng rực lên một lượt, tiếp sức cho cả đội', to: 'A', hoiS: 51, khienS: 31, cho: [['hang', 3, 30]], no: 25 },
   } };
 
 KIT26.thung = { dg: ['Ngửa', 'Úp'], truc: ['cong50 giap50', 'cong50 giap50', 'mau'], y: ['Úp thúng che cả đội, lật ngửa đưa bạn đi nhanh, chiêu cuối thì đứng ra Chắn đòn.', 'Giữ khiên cho cả đội rồi lấy chính lớp khiên trên người mà húc trả.', 'Ghe càng to chở càng nhiều: bơm nộ, Hăng và Lộng gió cho cả đội.'],
