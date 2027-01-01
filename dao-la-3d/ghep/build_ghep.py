@@ -25,7 +25,7 @@ def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì �
     open(f,'w',encoding='utf8').write(r); return r
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/mem.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
 than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
 # tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
 TEN={'THREE'}
@@ -41,7 +41,7 @@ ma=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]
 ra={}; kho=set() # ra: tên file -> nội dung chưa có mã; kho: tên mà các file con cần
 def con(k,s):
     t=dung(s);kho.update(t);ra[k]=gon("if (Tran3D.nhan('"+k+"', '%%MA%%')) Tran3D.them(function (M) { const { "+', '.join(t)+' } = M; {\n'+s+'\n} });\n')
-dien=lambda k:[f'src/{x}_{k}.js' for x in ('dien','nghi') if (x,k)!=('dien','chung') and os.path.exists(f'{R}/src/{x}_{k}.js')] # dien_chung.js là bộ động tác chung, không phải của Bánh Chưng
+dien=lambda k:[f'src/{x}_{k}.js' for x in ('dien','nghi','mua') if (x,k)!=('dien','chung') and os.path.exists(f'{R}/src/{x}_{k}.js')] # dien_chung.js là bộ động tác chung, không phải của Bánh Chưng
 for k in THU:
     id=k if k in LU and not k[-1] in '12' else k[:-1]; con('thu/'+k,luoi(k)+'\n'.join(d(f) for f in dien(id)))
 if DC: con('dc','\n'.join(luoi(k) for k in DC))
