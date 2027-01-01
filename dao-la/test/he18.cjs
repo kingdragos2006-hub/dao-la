@@ -150,7 +150,7 @@ const CHUAN = {
         const [u, v] = b.units; u.no = 100; b.luotSo = 1; b.dang = u; b.q = [u, v];
         const m = b.think(noise);
         const k = u.kn[m.i], d = X.KN[k];
-        if (!d.suc || d.n || X.elMul(u.el, m.v.el, m.v.el2) > 0) dung++;
+        if (!d.suc || X.elMul(d.el || u.el, m.v.el, m.v.el2) > 0) dung++; // tính theo hệ của chiêu, ô 1 cũng không được miễn
       }
       T(`AI tránh đòn ×0 (noise=${noise})`, dung === 40, `${dung}/40`);
     }
