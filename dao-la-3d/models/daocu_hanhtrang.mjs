@@ -559,6 +559,8 @@ async function lamKieuRuoc() {
   await xuat(m, LUOI_DIR);
 }
 
+// 14 món khoai, chè, ô mai, bánh đa, nước vối, mạch nha, ống bỏng, hạt bỏng, cháo, mõ, dùi, ấm, khánh, kiệu nay nặn theo đồ thật ở hanhtrang_that.mjs:
+// đừng thêm lại vào đây, chạy lên là đè mất lưới mới
 const ALL = [
   ['dc_chentra', lamChenTra],
   ['dc_chieng', lamChieng],
@@ -568,21 +570,7 @@ const ALL = [
   ['dc_daulua', lamDauLua],
   ['dc_dencot', lamDenCot],
   ['dc_banchu', lamBanChu],
-  ['dc_khoai', lamKhoai],
-  ['dc_che', lamChe],
-  ['dc_omai', lamOmai],
-  ['dc_banhda', lamBanhDa],
-  ['dc_nuocvoi', lamNuocVoi],
-  ['dc_machnha', lamMachNha],
-  ['dc_ongbong', lamOngBong],
-  ['dc_hatbong', lamHatBong],
-  ['dc_chaohanh', lamChaoHanh],
-  ['dc_moca', lamMoCa],
-  ['dc_duigo', lamDuiGo],
-  ['dc_amche', lamAmChe],
   ['dc_boduoc', lamBoDuoc],
-  ['dc_khanhda', lamKhanhDa],
-  ['dc_kieuruoc', lamKieuRuoc],
 ];
 
 for (const [id, fn] of ALL) if (lam(id)) await fn();
