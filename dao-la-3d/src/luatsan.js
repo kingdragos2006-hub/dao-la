@@ -86,7 +86,7 @@ function anhTrang(tron) {
 }
 const lsTrang = (S, tron) => [['trang', tron]];
 // dây đèn lồng giăng phía sau sân
-const lsDen = S => { const g = S.gocCD() * RAD, n = 7; return [...Array(n)].map((_, i) => { const k = (i - 3) * 1.45, lui = 4.3; return ['dc_denlong', -Math.sin(g) * lui + Math.cos(g) * k, -Math.cos(g) * lui - Math.sin(g) * k, .55, i * 40, 1.05 + .5 * Math.abs(i - 3) / 3 + (i % 2 ? .1 : 0), 1]; }); };
+const lsDen = S => { const g = gocCD() * RAD, n = 7; return [...Array(n)].map((_, i) => { const k = (i - 3) * 1.45, lui = 4.3; return ['dc_denlong', -Math.sin(g) * lui + Math.cos(g) * k, -Math.cos(g) * lui - Math.sin(g) * k, .55, i * 40, 1.05 + .5 * Math.abs(i - 3) / 3 + (i % 2 ? .1 : 0), 1]; }); };
 
 class LuatSan {
   constructor(S, L) { this.S = S; this.nuoc = new LuatNuoc(S, L); this.L = L; this.ten = ''; this.C = null; this.V = new Voi(); this.vat = []; this.trang = null; this.t = 0; }
