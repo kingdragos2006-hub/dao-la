@@ -505,7 +505,7 @@ const Dao3D = window.Dao3D = {
   },
   mo(chu, sel) {
     if (!this.duoc()) return null;
-    if (this.B && this.B.mo_) { this.chu = chu; return this.B; }
+    if (this.B && this.B.mo_) { if (this.chu !== chu) { const m = Tran3D.M.DAO_AI && Tran3D.M.DAO_AI[sel]; if (m) this.B.ngay(m.x, m.z, 15.5); this.B.cd = null; } this.chu = chu; return this.B; }
     const T = Tran3D;
     if (T.M && T.M.Bando3D && T.M.LUOI && T.M.LUOI.dao_so) {
       try {
@@ -532,7 +532,7 @@ const Dao3D = window.Dao3D = {
       const nhe3 = S && S.opt && S.opt.c3 === 'nhe';
       const q = Math.min(Math.max(RS(), nhe3 ? 1.15 : 1.65), nhe3 ? 1.25 : 2.25, Math.sqrt((nhe3 ? 9.5e5 : 2.4e6) / Math.max(1, w * h)));
       b.co(Math.round(w * q), Math.round(h * q));
-      const ds = this.chonThu(S), T = Tran3D, L = T.M && T.M.LUOI;
+      const ds = st.leo != null ? [] : this.chonThu(S), T = Tran3D, L = T.M && T.M.LUOI;
       if (L && T.TEP) {
         for (const p of ds) {
           const k = p.id + (p.evo || '');
@@ -555,7 +555,7 @@ const Dao3D = window.Dao3D = {
       b.dongBoThu(ds, (id, evo) => artOf(id, evo, 96));
       const dung = Thu3D.cheKin(x0, y0, w, h);
       if (!dung) {
-        b.buoc(dt, Object.assign({ gio: this.gioMay() }, st));
+        b.buoc(dt, Object.assign({ gio: this.gioMay(), tet: typeof tetOn !== 'function' || tetOn() ? 1 : 0, it: calm() ? 1 : 0 }, st));
         b.ve();
       }
       const sm0 = G.imageSmoothingEnabled, sq0 = G.imageSmoothingQuality;
@@ -572,6 +572,8 @@ const Dao3D = window.Dao3D = {
   toiVung(a) { const M = Tran3D.M; if (this.B && this.B.mo_ && M && M.DAO_VUNG && M.DAO_VUNG[a]) { const v = M.DAO_VUNG[a]; this.B.toi(v.x, v.z, v.dist); nudge(400); } },
   nhay(id) { if (this.B && this.B.mo_) { this.B.nhayThu(id); nudge(600); } },
   xuaMay(req) { if (this.B && this.B.mo_ && this.B.xuaMay) { this.B.xuaMay(req); nudge(2400); } },
+  // rời màn mà màn mới cũng cần hòn đảo (Đảo và Cây Đa) thì giữ lại, khỏi dựng lần nữa
+  nhuong(chu) { if (this.B && scr !== chu && (scr instanceof MapScr || scr instanceof DaScr)) return; this.dong(chu); },
   dong(chu) {
     if (chu && this.chu && this.chu !== chu) return;
     if (this.B) { try { this.B.dong(); } catch (e) { console.warn(e); } this.B = null; }

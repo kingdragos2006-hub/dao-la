@@ -70,6 +70,7 @@ export async function nuongDat() {
   console.log('đỉnh', m, 'tam giác', T.length / 3, Date.now() - t0, 'ms');
   // bỏ đáy biển sâu, chia 12 ô rồi giảm lưới cả khối một lần
   let ix = []; for (let i = 0; i < T.length; i += 3) { const y = max(p[T[i] * 3 + 1], p[T[i + 1] * 3 + 1], p[T[i + 2] * 3 + 1]); if (y > -1.15) ix.push(T[i], T[i + 1], T[i + 2]); }
+  { const G = new Int32Array(m).map((_, i) => i), tim = a => { while (G[a] !== a) a = G[a] = G[G[a]]; return a; }, dem = new Map(); for (let i = 0; i < ix.length; i += 3) { const a = tim(ix[i]); G[tim(ix[i + 1])] = a; G[tim(ix[i + 2])] = a; } for (let i = 0; i < ix.length; i += 3) { const a = tim(ix[i]); dem.set(a, (dem.get(a) || 0) + 1); } const l = []; for (let i = 0; i < ix.length; i += 3) if (dem.get(tim(ix[i])) > 700) l.push(ix[i], ix[i + 1], ix[i + 2]); console.log('khối rời', [...dem.values()].join(), 'bỏ', (ix.length - l.length) / 3); ix = l; } // mảnh đá lơ lửng thì bỏ
   const s = MS.getScale(p, 3), [r] = MS.simplifyWithAttributes(new Uint32Array(ix), p, 3, A, 7, [.16, .16, .16, .3, .3, .3, 0], null, (+process.env.TAM || 36000) * 3, .16 / s, []);
   console.log('sau giảm', r.length / 3, Date.now() - t0, 'ms');
   return { p, A, r, d3 };
