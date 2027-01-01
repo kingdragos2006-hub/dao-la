@@ -132,11 +132,17 @@ class Mua {
   nhat(i) { return this.c.nhat[i] || this.q; }
   get soNhat() { return this.c.nhat.length; }
   // ---- nổ: miếng đất theo hệ, tia sáng, sóng đứng, đèn, rung, khựng ---- cap 1 thường, 2 nặng, 3 chiêu cuối
+  // Trúng người địch thì khựng một nhịp cho thấy rõ đồ vật chạm vào thân (chỉ có chớp nhỏ ở chỗ chạm), rồi mới nổ, và nổ bung ra từ SAU LƯNG địch để không che mặt trước
   no(x, cap = 1, o = {}) {
+    const p = this.p(x), q = o.truoc ? null : this.ds.find(q => q.side !== this.a.side && Math.hypot(q.g.position.x - p.x, q.g.position.z - p.z) < q.diem.beo * q.to + .9); if (!q) return this.no_(p, cap, o);
+    const M = this.mau(o), t = this.cam.c.position, g = q.g.position, d = v3(g.x - t.x, 0, g.z - t.z).normalize(); HX.no(p, { n: 5 + 4 * cap, mau: ['#ffffff', M[1]], toc: 5, co: .26, song: 170, oi: 'vet', quay: 0 }); HX.den(p, M[0], 3 + 2 * cap, 160); this.rung([0, .05, .1, .16][cap]); if (o.khung !== 0) this.khung([0, 60, 110, 160][cap]);
+    wait([0, 35, 70, 90][cap]).then(() => { if (!this.con) return; const r = q.diem.beo * q.to; this.no_(v3(g.x + d.x * (r + .35 + .2 * cap), Math.max(p.y, .5), g.z + d.z * (r + .35 + .2 * cap)), cap, Object.assign({}, o, { khung: 0, dich: this.dat(g) })); });
+  }
+  no_(x, cap = 1, o = {}) {
     const p = this.p(x), M = this.mau(o), he = o.he || this.he, K = [0, 1.15, 1.6, 2.1][cap] || 1, H = this.H, T = H._truc(); if (/lua|nuoc|bang|doc/.test(he)) H.no(p, VA[he] || 'trang', { n: Math.round(9 * K + 3), luc: .8 + .35 * cap, len: o.len || 1.2, to: .85 + .2 * cap }); else { H._sao(p.toArray(), ['#fff6dc', M[1], M[0]], .85 + .2 * cap); this.khoi(p, 2 + cap, { r: .4 * K, to: .8 + .15 * cap, m1: M[2], m2: M[1], l: .7 }); }
     HX.no(p, { n: 30 * K, mau: [M[1], M[0], '#ffffff'], toc: 6.4 * K, co: .46, song: 520, oi: 'vet', huong: o.huong, lan: o.lan == null ? .8 : o.lan, quay: 0 }); HX.no(p, { sang: 1, n: 1, mau: M[0], toc: .1, co: 2.2 * K, co2: .5, song: 200, mo: .2 }); HX.no(p, { n: 10 * K, mau: [M[0], M[1], M[2]], toc: 5 * K, co: .26, co2: .1, song: 620, quay: 9, roi: 7, len: .5 }); { const V = this.manh, n = 12 + 7 * cap; V.forEach(([k, m], i) => this.vun(k, p, Math.round(n * (i ? .5 : 1) / (V.length > 1 ? 1.35 : 1)), { v: 3 + cap, len: 3.4 + cap * .5, co: .24 + .05 * cap, mau: m.length ? m : 0 })); }
     if (o.vong !== 0) { if (cap > 1) HX.vong(p, { r: 1.15 * K, ms: 300 + 50 * cap, mau: M[0], n: T.g, day: .2 }); } HX.den(p, M[0], 4 + 3 * cap, 300);
-    if (cap > 1 || o.dat) { const g = this.dat(p); this.nut(g, .8 + .35 * cap); H.bui(g, 5 + 3 * cap); this.vun('vien', g, 4 + 4 * cap, { v: 2.4 + cap, len: 3, mau: HI_MAU.dat }); } this.rung([0, .07, .14, .24][cap]); if (o.khung !== 0) this.khung([0, 45, 80, 120][cap]); if (cap > 2) HX.chop(M[1], .28); HX.lapLanh(p, { n: 7 * K, r: .8 * K, mau: ['#ffffff', M[1], M[0]] });
+    if (cap > 1 || o.dat) { const g = o.dich || this.dat(p); this.nut(g, .8 + .35 * cap); H.bui(g, 5 + 3 * cap); this.vun('vien', g, 4 + 4 * cap, { v: 2.4 + cap, len: 3, mau: HI_MAU.dat }); } this.rung([0, .07, .14, .24][cap]); if (o.khung !== 0) this.khung([0, 45, 80, 120][cap]); if (cap > 2) HX.chop(M[1], .28); HX.lapLanh(p, { n: 7 * K, r: .8 * K, mau: ['#ffffff', M[1], M[0]] });
   }
   // ---- tung đích lên rồi rơi theo trọng lực; mặt đích giữ nguyên hướng ----
   async hat(q, o = {}) {
