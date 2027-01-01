@@ -66,13 +66,40 @@ const HX = (() => {
     tuc(oi, [x, y, z, bx, by, bz, mo, w, h, k, c]) { const m = this.im[oi]; if (!m || m.dem >= m.instanceMatrix.count) return; if (mo === 1) QT.setFromUnitVectors(QY, HV.set(bx, by, bz).normalize()); else { QT.copy(camC.quaternion); if (oi === 1 || oi === 7) QT.multiply(QX.setFromAxisAngle(HV.set(0, 0, 1), bx)); } const i = m.dem++, tron = oi !== 2; TM.compose(TP.set(x, y, z), QT, TS.set(w * 2, h * 2, tron ? Math.min(w, h) * 2 : w * 2)); TM.toArray(m.instanceMatrix.array, i * 16); const f = m.instanceColor.array; f[i * 3] = c[0] ** 2.2; f[i * 3 + 1] = c[1] ** 2.2; f[i * 3 + 2] = c[2] ** 2.2; }
     xongVe() { for (const m of this.im) { m.count = m.dem; m.visible = m.dem > 0; if (m.dem) { m.instanceMatrix.clearUpdateRanges(); m.instanceMatrix.addUpdateRange(0, m.dem * 16); m.instanceMatrix.needsUpdate = true; m.instanceColor.clearUpdateRanges(); m.instanceColor.addUpdateRange(0, m.dem * 3); m.instanceColor.needsUpdate = true; } } }
   }
+  // ---- khói mềm: mỗi cụm là một tấm luôn nhìn về máy quay, mép và ruột cụm do vân cuộn vẽ ra nên đổi dáng từng khung, phình dần rồi rách ra và tan ----
+  let VAN = null; function vanKhoi() { // vân cuộn lặp mép 128x128: R cao thấp, G vân nhỏ hơn
+    if (VAN) return VAN; const n = 128, d = new Uint8Array(n * n * 4), bam = (x, y, s) => { const h = Math.sin(x * 127.1 + y * 311.7 + s * 74.7) * 43758.5453; return h - Math.floor(h); }, nz = (x, y, o, s) => { const X = Math.floor(x), Y = Math.floor(y), a = x - X, b = y - Y, u = a * a * (3 - 2 * a), w = b * b * (3 - 2 * b), g = (i, j) => bam((X + i) % o, (Y + j) % o, s); return (g(0, 0) * (1 - u) + g(1, 0) * u) * (1 - w) + (g(0, 1) * (1 - u) + g(1, 1) * u) * w; };
+    const cuon = (x, y, o, s) => { let v = 0, a = .55; for (let i = 0; i < 4; i++) { v += a * (1 - Math.abs(nz(x * o, y * o, o, s + i) * 2 - 1)); o *= 2; a *= .5; } return v; }; // gờ tròn kiểu súp lơ
+    for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) { const q = (j * n + i) * 4; d[q] = cuon(i / n, j / n, 4, 1) * 245; d[q + 1] = cuon(i / n, j / n, 6, 9) * 245; d[q + 2] = nz(i / n * 5, j / n * 5, 5, 5) * 255; d[q + 3] = 255; }
+    VAN = new T3.DataTexture(d, n, n); VAN.wrapS = VAN.wrapT = T3.RepeatWrapping; VAN.magFilter = VAN.minFilter = T3.LinearFilter; VAN.needsUpdate = true; return VAN;
+  }
+  class HatKhoi extends Hat {
+    constructor(n) {
+      super(1, 0); this.g.dispose(); this.n = n; const g = new T3.InstancedBufferGeometry(); g.setAttribute('position', new T3.Float32BufferAttribute([-1, -1, 0, 1, -1, 0, 1, 1, 0, -1, 1, 0], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); this.a = {}; for (const k of ['iP', 'iM', 'iK']) { const a = new T3.InstancedBufferAttribute(new Float32Array(n * 4), 4); a.setUsage(T3.DynamicDrawUsage); g.setAttribute(k, a); this.a[k] = a; } g.instanceCount = 0; this.g = g;
+      // iP: tâm, nửa bề rộng. iM: màu, độ đặc. iK: hạt giống, góc xoay, tuổi 0..1, giờ
+      this.m = new T3.Mesh(g, new T3.ShaderMaterial({ uniforms: { van: { value: vanKhoi() } }, transparent: true, depthWrite: false, vertexShader: `attribute vec4 iP, iM, iK; varying vec2 vQ; varying vec4 vM, vK; varying float vY; void main(){ float c = cos(iK.y), s = sin(iK.y); vQ = position.xy; vM = iM; vK = iK; vec4 v = viewMatrix * vec4(iP.xyz, 1.); v.xy += position.xy * iP.w; v.z += iP.w * .35; vY = iP.y + position.y * iP.w * .9; gl_Position = projectionMatrix * v; }`,
+        fragmentShader: `uniform sampler2D van; varying vec2 vQ; varying vec4 vM, vK; varying float vY; void main(){ float c = cos(vK.y), s = sin(vK.y), t = vK.w; vec2 q = vec2(c*vQ.x - s*vQ.y, s*vQ.x + c*vQ.y), sd = vec2(fract(vK.x * 7.31), fract(vK.x * 3.17));
+  vec2 w = vec2(texture2D(van, q * .16 + sd + vec2(t * .05, -t * .03)).b, texture2D(van, q * .16 + sd.yx + vec2(-t * .04, t * .05)).b) - .5; vec2 u = q * .2 + sd + w * .2;
+  float h = texture2D(van, u + vec2(0., -t * .035)).r * .66 + texture2D(van, u * 1.6 - w * .12 + vec2(t * .03, 0.)).g * .34; vec2 L = vec2(-.045, .07), lq = vec2(c*L.x - s*L.y, s*L.x + c*L.y) ; float h2 = texture2D(van, u + lq * .5 + vec2(0., -t * .035)).r * .66 + texture2D(van, (u + lq * .5) * 1.6 - w * .12 + vec2(t * .03, 0.)).g * .34;
+  float r = length(vQ), d = 1. - r + (h - .62) * 1.05 - vK.z * vK.z * .55; float a = smoothstep(.06, .5, d) * smoothstep(1., .8, r) * vM.a * smoothstep(-.12, .3, vY); if (a < .01) discard;
+  float sg = clamp(.5 + vQ.y * .3 - vQ.x * .14 + (h - h2) * 2.6 + (d - .5) * .16, 0., 1.); vec3 m = mix(vM.rgb * .5, min(vec3(1.), vM.rgb * 1.16 + .07), sg); gl_FragColor = vec4(m, a); }` }));
+      this.m.frustumCulled = false; this.m.renderOrder = 10; this.m.visible = false; this.S = [];
+    }
+    dau() { this.S.length = 0; }
+    ve(h, k, a) { this.S.push([h, k]); }
+    xongVe() {
+      const S = this.S, P = camC.position, D = camC.getWorldDirection(HV), A = this.a.iP.array, M = this.a.iM.array, Q = this.a.iK.array; for (const s of S) s[2] = (s[0].p.x - P.x) * D.x + (s[0].p.y - P.y) * D.y + (s[0].p.z - P.z) * D.z; S.sort((a, b) => b[2] - a[2]); const n = Math.min(S.length, this.n);
+      for (let i = 0; i < n; i++) { const [h, k] = S[i], o = i * 4, e = 1 - Math.pow(1 - k, 2.2), vao = Math.min(1, h.t / 110), ra = k < h.mo ? 1 : 1 - Math.pow((k - h.mo) / (1 - h.mo), 1.5); A[o] = h.p.x; A[o + 1] = h.p.y; A[o + 2] = h.p.z; A[o + 3] = (h.co + (Math.max(h.co2, h.co * 1.35) - h.co) * e) * .74 * (.45 + .55 * vao); const c = h.mau; M[o] = Math.pow(c.r, .4545); M[o + 1] = Math.pow(c.g, .4545); M[o + 2] = Math.pow(c.b, .4545); M[o + 3] = Math.min(.96, h.a * vao * ra); if (h.sd == null) h.sd = Math.random(); Q[o] = h.sd; Q[o + 1] = h.goc; Q[o + 2] = k; Q[o + 3] = h.t / 1000 * 2 + h.sd * 40; }
+      this.g.instanceCount = n; this.m.visible = n > 0; if (n) for (const k in this.a) { this.a[k].clearUpdateRanges(); this.a[k].addUpdateRange(0, n * 4); this.a[k].needsUpdate = true; }
+    }
+  }
   const QX = new T3.Quaternion();
-  let SANG = null, DAC = null;
+  let SANG = null, DAC = null, MEMK = null;
   const MAUD = {}, mauDac = c => MAUD[c] || (MAUD[c] = new T3.Color().setStyle(c, T3.LinearSRGBColorSpace)); // màu đặc: bộ đổ màu ghi thẳng ra màn hình nên giữ đúng mã màu
   const MAUN = {}, mauNan = c => MAUN[c] || (MAUN[c] = new T3.Color(c)); // màu đất nặn có ánh sáng sân chiếu vào
   const MAU = {}; const mau = c => MAU[c] || (MAU[c] = new T3.Color(c).convertSRGBToLinear());
   // tạo một hạt. o: {p, v, mau, co, co2, song, keo, roi, oi, quay, a, mo, san, xoay, f}
-  function mot(o, dac) { const as = o.sang && !dac; dac = !as; if (o.co > 1.5 && !as && o.oi !== 'may') o.co = 1.5; (as ? SANG : DAC).them({ p: VV(o.p), v: o.v ? VV(o.v) : V(0, 0, 0), mau: (as ? mau : mauNan)(Array.isArray(o.mau) ? o.mau[Math.floor(Math.random() * o.mau.length)] : o.mau || '#fff'), co: (o.co || .3) * CL.co, co2: (o.co2 == null ? (o.co || .3) * .2 : o.co2) * CL.co, song: o.song || 600, t: 0, keo: o.keo == null ? .2 : o.keo, roi: o.roi || 0, oi: OI[o.oi || 'dom'], quay: o.quay || 0, goc: o.goc == null ? R(0, 6.28) : o.goc, a: (o.a == null ? 1 : o.a) * (dac ? 1 : CL.sang), mo: o.mo == null ? .45 : o.mo, san: o.san, xoay: o.xoay, f: o.f, d: o.d }); }
+  function mot(o, dac) { const as = o.sang && !dac; dac = !as; if (o.co > 1.5 && !as && o.oi !== 'may') o.co = 1.5; const X = { p: VV(o.p), v: o.v ? VV(o.v) : V(0, 0, 0), mau: (as ? mau : mauNan)(Array.isArray(o.mau) ? o.mau[Math.floor(Math.random() * o.mau.length)] : o.mau || '#fff'), co: (o.co || .3) * CL.co, co2: (o.co2 == null ? (o.co || .3) * .2 : o.co2) * CL.co, song: o.song || 600, t: 0, keo: o.keo == null ? .2 : o.keo, roi: o.roi || 0, oi: OI[o.oi || 'dom'], quay: o.quay || 0, goc: o.goc == null ? R(0, 6.28) : o.goc, a: (o.a == null ? 1 : o.a) * (dac ? 1 : CL.sang), mo: o.mo == null ? .45 : o.mo, san: o.san, xoay: o.xoay, f: o.f, d: o.d }; if (o.oi === 'may' && !as) { if (!o.quay) X.quay = R(-.5, .5); MEMK.them(X); } else (as ? SANG : DAC).them(X); }
   // nổ một chùm: n hạt từ p, bay ra mọi hướng (hoặc theo huong với độ toả lan), tốc toc
   function no(p, o = {}) { const n = Math.round((o.n || 20) * CL.k * .55); const c = VV(p); for (let i = 0; i < n; i++) { let d; if (o.huong) { const h = VV(o.huong).normalize(); d = h.clone().add(V(R(-1, 1), R(-1, 1), R(-1, 1)).multiplyScalar(o.lan == null ? .5 : o.lan)).normalize(); } else { d = V(R(-1, 1), R(-1, 1) * (o.det ? .25 : 1) + (o.len || 0), R(-1, 1)).normalize(); } const t = (o.toc || 3) * R(.35, 1); mot(Object.assign({}, o, { p: c.clone().add(V(R(-1, 1), R(-1, 1), R(-1, 1)).multiplyScalar(o.r || 0)), v: d.multiplyScalar(t), co: (o.co || .3) * R(.6, 1.3), song: (o.song || 600) * R(.6, 1.2), quay: o.quay != null ? o.quay * R(-1, 1) : 0 }), o.dac); } }
   // ---- vệt lụa / vệt sáng bám theo một điểm ----
@@ -169,24 +196,24 @@ fragmentShader: `uniform vec3 c1; uniform vec3 c2; uniform float a; uniform floa
   const CL = { k: 1, co: 1.05, sang: 1 }; // chất lượng: hạ số hạt khi máy yếu
   function mo(scene, cam) {
     if (sc) { xoa(); nhom.clear(); for (const k in KHO) delete KHO[k]; }
-    sc = scene; camC = cam; ATL = atlas(); SANG = new Hat(300, 1); DAC = new HatDat(620); nhom.add(SANG.m, ...DAC.im); sc.add(nhom); DEN = new T3.PointLight('#ffffff', 0, 9, 1.6); DEN.position.set(0, 2, 0); sc.add(DEN);
+    sc = scene; camC = cam; ATL = atlas(); SANG = new Hat(300, 1); DAC = new HatDat(620); MEMK = new HatKhoi(170); nhom.add(SANG.m, ...DAC.im, MEMK.m); sc.add(nhom); DEN = new T3.PointLight('#ffffff', 0, 9, 1.6); DEN.position.set(0, 2, 0); sc.add(DEN);
   }
   function buoc(dt, h) {
     if (!sc) return; thoi += dt; if (h) { H = h; } const k = H / 2 / Math.tan(camC.fov * Math.PI / 360); SANG.u.k.value = DAC.u.k.value = k;
     for (const [id, f] of [...viec]) { let r; try { r = f(dt); } catch (e) { console.error(e); r = 1; } if (r) viec.delete(id); }
     for (const v of vets) { v.buoc(dt); if (v.xong) { v.huy(); vets.delete(v); } }
-    SANG.buoc(dt); DAC.buoc(dt);
+    SANG.buoc(dt); DAC.buoc(dt); MEMK.buoc(dt);
     if (DEN) { denX += dt / denMs; DEN.intensity = denK * .45 * Math.max(0, 1 - denX) ** 2; }
   }
   // vẽ thử mỗi loại một cái lúc màn chờ để máy dịch sẵn bộ đổ màu
-  function ham() { const p = [0, .5, 0], q = [1, 1, 0]; mot({ p }); mot({ p, mau: '#fff' }, 1); for (const k of ['vong', 'chem', 'phap', 'dia']) { const t = tam(k); t.m.position.set(0, .5, 0); t.m.scale.setScalar(.01); } const l = [vet({ lay: () => V(Math.random(), .5, 0), rong: .01 }), vet({ lay: () => V(Math.random(), .5, 0), rong: .01, dac: 1 })]; l.forEach(v => { v.buoc(16); v.buoc(16); }); loc(p, { r: .01, cao: .01 }); cot(p, { r: .01, cao: .01 }); set(p, q, { to: .01 }); }
+  function ham() { const p = [0, .5, 0], q = [1, 1, 0]; mot({ p }); mot({ p, mau: '#fff' }, 1); mot({ p, mau: '#fff', oi: 'may', co: .01 }); for (const k of ['vong', 'chem', 'phap', 'dia']) { const t = tam(k); t.m.position.set(0, .5, 0); t.m.scale.setScalar(.01); } const l = [vet({ lay: () => V(Math.random(), .5, 0), rong: .01 }), vet({ lay: () => V(Math.random(), .5, 0), rong: .01, dac: 1 })]; l.forEach(v => { v.buoc(16); v.buoc(16); }); loc(p, { r: .01, cao: .01 }); cot(p, { r: .01, cao: .01 }); set(p, q, { to: .01 }); }
   function xoa() {
-    viec.clear(); for (const v of vets) v.huy(); vets.clear(); if (SANG) { SANG.L = []; DAC.L = []; SANG.buoc(0); DAC.buoc(0); }
+    viec.clear(); for (const v of vets) v.huy(); vets.clear(); if (SANG) { SANG.L = []; DAC.L = []; MEMK.L = []; SANG.buoc(0); DAC.buoc(0); MEMK.buoc(0); }
     for (const k in KHO) for (const t of KHO[k]) nha(t);
-    for (const o of nhom.children.slice()) if (o !== SANG.m && !DAC.im.includes(o) && !Object.values(KHO).some(l => l.some(t => t.m === o))) { nhom.remove(o); o.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); }
+    for (const o of nhom.children.slice()) if (o !== SANG.m && o !== MEMK.m && !DAC.im.includes(o) && !Object.values(KHO).some(l => l.some(t => t.m === o))) { nhom.remove(o); o.traverse(m => { if (m.geometry) m.geometry.dispose(); if (m.material) m.material.dispose(); }); }
     denK = 0; if (DEN) DEN.intensity = 0;
   }
   const hex = c => Array.isArray(c) ? '#' + c.map(v => Math.round(v * 255).toString(16).padStart(2, '0')).join('') : c;
   const tuc = (oi, a) => { if (TUC.length < 260) TUC.push([oi, a]); };
-  return { dat: 1, tuc, hex, lapLanh, lapLanhTheo, mo, buoc, ham, xoa, mot, no, vet, vong, chem, phap, loc, cot, set, may, den, chop: chop_, phat, them, bo, CL, get so() { return SANG ? SANG.L.length + DAC.L.length : 0; }, V, R };
+  return { dat: 1, tuc, hex, lapLanh, lapLanhTheo, mo, buoc, ham, xoa, mot, no, vet, vong, chem, phap, loc, cot, set, may, den, chop: chop_, phat, them, bo, CL, get so() { return SANG ? SANG.L.length + DAC.L.length + MEMK.L.length : 0; }, V, R };
 })();

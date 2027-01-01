@@ -147,9 +147,10 @@ if (lam('de')) {
   m.mieng('tiaset', 'Y', [tia(h(.0, .61, .03), .0096, .024, .015, [0, 0, -6])], { o: .02, non: .002, bong: .8, sang: .2, vet: 0, sai: .0016 });
   // râu
   m.mieng('rau', 'F2', [day([h(0, -.42, .1), h(0, -.54, .13), h(0, -.66, .12), h(0, -.77, .09)], [.1, .098, .066, .018], { n: 4 })], { o: .026, sai: .003, non: .008 });
+  m.khop('sungT', 'dau', h(.13, .05, 0)).khop('sungP', 'dau', h(-.13, .05, 0));
   // sừng cuộn: gốc ở trước đỉnh đầu, vòng lên, ra sau, xuống, rồi cuộn vào trong, tâm nhô ra ngoài
   for (const [q] of DOI) { const S = [], N = 33, g = 34 * D, O = h(.475, .3, -.04), e1 = [cos(g), 0, -sin(g)], n = [sin(g), .06, cos(g)]; for (let i = 0; i <= N; i++) { const t = i / N, a = (192 - 540 * t) * D, R = .245 * (1 - t) ** .8 + .045, w = -.05 + .24 * t ** 1.5; S.push([...[0, 1, 2].map(j => O[j] + (e1[j] * cos(a) + (j === 1) * sin(a)) * R + n[j] * w), .122 * (1 - t) ** .55 + .03]); }
-    sung(m, 'dau', 'C', 'C2', guongX(q, goc_(h(.13, .05, .0), .135, S)), { vong: 8, tu: .17, toi: .93, dep: .05, van: 1.5, phong: .1, day: .027, K: 10, M: 8, Kd: 4 }); }
+    sung(m, q > 0 ? 'sungT' : 'sungP', 'C', 'C2', guongX(q, goc_(h(.13, .05, .0), .135, S)), { vong: 8, tu: .17, toi: .93, dep: .05, van: 1.5, phong: .1, day: .027, K: 10, M: 8, Kd: 4 }); }
   napThem(m); const xo = ngua(m, CUA_DAU, h(0, -.16, -.2), 6);
   m.diem = { cao: 1.76, tam: [0, .58, -.05], mieng: tron3(xo(h(0, -.4, .36))), tay: [.235, .08, .3], beo: .46 };
   await xuatNhe(m, 1.35);
@@ -177,9 +178,10 @@ if (lam('de1')) {
     lop('kem', 1, .042, 90, { bong: .6, sang: .1 }); lop('Y', .78, .062, 90, { bong: .8, sang: .16 }); }
   // râu đen, tia sét vàng nổi trên râu
   { const R = day([h(0, -.45, .06), h(0, -.555, .115), h(0, -.7, .14), h(0, -.86, .1)], [.15, .175, .145, .03], { n: 4 }); m.mieng('rau', 'D', [R], { o: .03, sai: .003, non: .006 }); const p = cham(R, h(0, -.64, 0), [0, 0, 1]), n = chuan([0, p.n[1] - .1, p.n[2]]); m.mieng('rau', 'Y', [tia(ra(p.p, n, .002), .0084, .024, .014, xoayTheo(n, -4))], { o: .021, non: .001, bong: .85, sang: .22, vet: 0, sai: .0013 }); }
+  m.khop('sungT', 'dau', h(.12, .1, 0)).khop('sungP', 'dau', h(-.12, .1, 0));
   // sừng dang: ngang ra, ngả sau, vút lên rồi chụm vào; vặn xoắn, quấn dây đồng, chót gắn bi vàng
   const SG = congQua([[.12, .1, .0, .14], [.33, .12, -.08, .148], [.525, .2, -.17, .135], [.612, .38, -.18, .116], [.575, .56, -.08, .096], [.47, .645, .04, .08]].map(([x, y, z, r]) => [...h(x, y, z), r * s]), 6);
-  for (const [q] of DOI) { sung(m, 'dau', 'C', 'C2', guongX(q, SG), { vong: 6, tu: .27, toi: .92, dep: .1, van: 1.4, phong: .13, day: .03, K: 10, M: 9, Kd: 4 }); const [x, y, z] = SG[SG.length - 1]; m.mieng('dau', 'Y', [cau([q * (x - .02), y + .03, z + .035], .108)], { o: .028, non: .002, bong: .9, sang: .2, vet: 0, sai: .0026 }); }
+  for (const [q] of DOI) { sung(m, q > 0 ? 'sungT' : 'sungP', 'C', 'C2', guongX(q, SG), { vong: 6, tu: .27, toi: .92, dep: .1, van: 1.4, phong: .13, day: .03, K: 10, M: 9, Kd: 4 }); const [x, y, z] = SG[SG.length - 1]; m.mieng(q > 0 ? 'sungT' : 'sungP', 'Y', [cau([q * (x - .02), y + .03, z + .035], .108)], { o: .028, non: .002, bong: .9, sang: .2, vet: 0, sai: .0026 }); }
   napThem(m); const xo = ngua(m, CUA_DAU, h(0, -.16, -.2), 6);
   m.diem = { cao: 1.94, tam: [0, .68, -.05], mieng: tron3(xo(h(0, -.4, .37))), tay: [.28, .1, .36], beo: .56 };
   await xuatNhe(m, 1.7);
@@ -222,9 +224,10 @@ if (lam('de2')) {
   }
   // chỏm tóc ba múi
   m.mieng('dau', 'F2', [cau(h(-.075, .335, .05), hr([.07, .075, .075])), cau(h(.0, .37, .06), hr([.075, .095, .08])), cau(h(.08, .335, .045), hr([.068, .07, .075])), que(h(0, .34, .1), h(.02, .24, .24), .06 * s, .022)], { o: .026, k: .03, sai: .003 });
+  m.khop('sungT', 'dau', h(.1, .1, .02)).khop('sungP', 'dau', h(-.1, .1, .02));
   // sừng: thuôn nhọn, vặn như mũi khoan, khía sẫm chạy xoắn theo
   const S0 = congQua([[.08, .1, .02, .12], [.24, .225, -.04, .135], [.41, .33, -.11, .122], [.55, .445, -.15, .1], [.625, .575, -.13, .072], [.615, .715, -.06, .02]].map(([x, y, z, r]) => [...h(x, y, z), r * s]), 6), SG = khung(S0).map(([p, , e, f, r], i, A) => { const t = i / (A.length - 1), a = t * 1.8 * 2 * PI + 1.2, w = .042 * s * em(.0, .5, t) * (1 - .5 * t); return [...p.map((v, j) => v + (e[j] * cos(a) + f[j] * sin(a)) * w), r]; });
-  for (const [q] of DOI) sung(m, 'dau', 'C', 'C2', guongX(q, SG), { vong: 4.5, tu: .27, toi: .88, dep: .16, van: 1.8, phong: .12, day: .031, K: 11, M: 11, Kd: 4 });
+  for (const [q] of DOI) sung(m, q > 0 ? 'sungT' : 'sungP', 'C', 'C2', guongX(q, SG), { vong: 4.5, tu: .27, toi: .88, dep: .16, van: 1.8, phong: .12, day: .031, K: 11, M: 11, Kd: 4 });
   // dây thừng quanh cổ, lục lạc
   { const N = 18, V = []; for (let i = 0; i < N; i++) { const a = i / N * 2 * PI, d = [sin(a), 0, cos(a)], y = .84 - .33 * (.5 + .5 * cos(a)) ** 1.7, p = cham(E, [0, y, 0], d, .8); V.push(ra(p.p, p.n, .004)); } ong(m, 'than', 'C2', V, .032, { kin: 1, K: 6, bong: .3 }); const p = cham(E, [0, .47, 0], [0, 0, 1], .8).p, c = [0, .415, p[2] + .08], r = .112;
     const B = cau(c, r); m.mieng('chuong', 'V', [B, que([0, c[1] + r * .9, c[2]], [0, c[1] + r + .03, c[2] - .02], .035), { ...que([0, c[1] - .02, c[2] + r * 1.05], [0, c[1] - r * 1.05, c[2] + .02], .026), khoet: 1, k: .01 }, { ...cau([0, c[1] - .012, c[2] + r], .042), khoet: 1, k: .01 }], { o: .022, k: .02, non: .002, bong: .95, vet: 0, sai: .0014 }); m.mieng('chuong', 'ink', [cau([0, c[1] - .02, c[2] + .012], r * .8)], { o: .03, non: 0, sai: .004 });

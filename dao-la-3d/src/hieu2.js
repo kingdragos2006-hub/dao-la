@@ -106,9 +106,13 @@ class Hieu2 extends Hieu {
   tia(at, mau, n, o = {}) { // mảnh đất dài văng thẳng
     const v = o.v || 6; for (let i = 0; i < this.n2(n * .7); i++) { const a = h2R(0, 6.28), b = h2R(o.b0 == null ? -.25 : o.b0, 1), c = Math.sqrt(1 - b * b * .8), s = v * h2R(.45, 1.1); HX.mot({ p: [at[0] + Math.cos(a) * .15, at[1], at[2] + Math.sin(a) * .15], v: [Math.cos(a) * c * s, b * s * .8, Math.sin(a) * c * s], mau, co: h2R(.24, .42) * (o.to || 1), co2: .1, song: h2R(260, 460) * (o.l || 1), roi: o.g == null ? 5 : o.g, keo: .06, oi: 'vet' }); }
   }
-  khoi2(at, n, o = {}) { // cụm khói nặn bằng đất, phồng dần rồi teo
-    const M = [o.mau || '#3b2b33', o.mau2 || '#a08a80']; for (let i = 0; i < Math.max(1, Math.round(n * (this.nhe ? .5 : .8))); i++) { const p = h2C(at, o.r || .4), s = h2R(.42, .7) * (o.to || 1) * .9; p[1] += h2R(0, .25); this._h('khoi', p[0], p[1], p[2], h2R(-.4, .4), h2R(.5, 1.3) * (o.len || 1), h2R(-.4, .4), s, M[i % 2], { g: -.3, can: 1, lon: 1.25, l: h2R(.7, 1.15) * (o.l || 1), xoay: h2R(-2, 2), tre: h2R(0, o.tre || .12), nay: 0 }); }
+  // khói mềm dùng chung: cụm nào cũng bốc lên, cuộn, phình ra rồi tan
+  khoi2(at, n, o = {}) {
+    const M = [o.mau || '#3b2b33', o.mau2 || '#a08a80']; for (let i = 0; i < Math.max(1, Math.round(n * (this.nhe ? .5 : .85))); i++) { const p = h2C(at, o.r || .4), s = h2R(.55, .95) * (o.to || 1); p[1] += h2R(0, .25); HX.mot({ p, v: [h2R(-.55, .55), h2R(.45, 1.25) * (o.len || 1), h2R(-.55, .55)], keo: .22, roi: -.25, mau: M[i % 2], co: s, co2: s * 1.9, song: h2R(700, 1150) * (o.l || 1), oi: 'may', mo: .35 }); }
   }
+  khoi(at, n = 8) { const p = Array.isArray(at) ? at : [at.x, at.y, at.z]; this.khoi2(p, n, { mau: HI_MAU.tro[0], mau2: HI_MAU.tro[2] || HI_MAU.tro[1], r: .3, to: .8 }); }
+  // hạt khói ném hay bắn đi cũng là khói mềm
+  _h(k, x, y, z, vx, vy, vz, s, mau, o = {}) { if (k !== 'khoi' || !o.mem) return super._h(k, x, y, z, vx, vy, vz, s, mau, o); HX.mot({ p: [x, y, z], v: [vx, vy, vz], keo: o.can ? .3 : .9, roi: o.g || 0, mau, co: s * 2, co2: s * 3.6, song: (o.l || .6) * 1250, oi: 'may', mo: .4 }); return {}; }
   luaLen(at, n, o = {}) { // lưỡi lửa đất nặn bùng lên
     const Y = this._nhin(at[0], at[2]); for (let i = 0; i < this.n2(n * .8); i++) { const p = h2C(at, o.r || .5), s = h2R(.7, 1.25) * (o.to || 1); this._h('lua', p[0], at[1], p[2], 0, h2R(.5, 1.4) * (o.len || 1), 0, .5 * s, o.mau && o.mau !== '#ff4a14' ? o.mau : null, { g: 0, l: h2R(.34, .58) * (o.l || 1), tre: h2R(0, o.tre || .16), nay: 0, xoay: 0, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Y + h2R(-.6, .6), h2R(-.25, .25))) }); }
   }
