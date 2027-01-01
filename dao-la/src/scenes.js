@@ -296,4 +296,4 @@ function veKhongKhi(g, kind, x, y, w, h) {
   }
   g.restore();
 }
-const drawScene = (g, kind, x, y, w, h) => { g.drawImage(sceneOf(kind, w, h), x, y, w, h); if (!calm() && g === G) veKhongKhi(g, kind, x, y, w, h); };
+let drawScene = (g, kind, x, y, w, h) => { g.drawImage(sceneOf(kind, w, h), x, y, w, h); if (!calm() && g === G) veKhongKhi(g, kind, x, y, w, h); };

@@ -231,7 +231,9 @@ function taoFakeCanvas() {
   // Chạm Cây Đa trên đảo -> sang DaScr và trả sạch GPU của bản đồ sống
   const dong0 = X._ev('window.__dongCount()');
   await e.tap('moc_da'); await e.tick(650, 40);
-  T('chạm Cây Đa trên đảo mở DaScr và giải phóng GPU của đảo 3D', X.scr.name === 'da' && X._ev('Dao3D.B === null') && X._ev('window.__dongCount()') > dong0);
+  T('chạm Cây Đa trên đảo mở DaScr, giữ nguyên đảo 3D để leo, không dựng lần hai', X.scr.name === 'da' && X._ev('!!Dao3D.B && Dao3D.chu === scr') && X._ev('window.__dongCount()') === dong0);
+  X.go(X._ev('new DoScr()')); await e.until(() => X.scr.name === 'do', 4000); await e.tick(200);
+  T('rời Cây Đa sang màn khác thì giải phóng GPU của đảo 3D', X._ev('Dao3D.B === null') && X._ev('window.__dongCount()') > dong0);
 
   // Quay lại bản đồ và chạm Trốn Tìm trên đảo -> sang BatScr và giải phóng GPU
   X.go(new X.MapScr()); await e.tick(650, 40);
