@@ -55,6 +55,8 @@ function tuThe(a, ten, k = 1) {
 }
 // ---- đồ vật chạm đúng người ---- (dùng chung mọi con)
 // điểm trên mặt da địch ở độ cao hy, lệch ngang ng, phía quay về tu (mặc định: con đánh). Mỗi khung chỉ trải thân ra một lần (KHUNG26), rồi lưới, dây, vệt hỏi bao nhiêu điểm cũng rẻ
+// hỏi một điểm trên thân rất nhiều lần trong một khung thì chỉ tính lần đầu
+const nho26 = f => { let t = -1, v; return () => { if (t !== KHUNG26) { t = KHUNG26; v = f(); } return v.clone(); }; };
 const than26 = q => { const M = q.mesh; let K = q._t26; if (K && K.t === KHUNG26 && K.M === M) return K; q.g.updateMatrixWorld(true); const N = M.geometry.attributes.position.count, b = Math.max(1, Math.round(N / 1300)), n = Math.ceil(N / b), v = v3(); if (!K || K.M !== M) K = q._t26 = { M, n, P: new Float32Array(n * 3), c: v3() }; K.t = KHUNG26; for (let i = 0; i < n; i++) { M.dinh26(i * b, v); v.applyMatrix4(M.matrixWorld); K.P[i * 3] = v.x; K.P[i * 3 + 1] = v.y; K.P[i * 3 + 2] = v.z; } q.lat.getWorldPosition(K.c); return K; };
 const daThan = (m, q, hy = .6, ng = 0, tu) => {
   const g = q.g.position, s = tu || m.a.g.position, K = than26(q), P = K.P, c = K.c; let dx = s.x - g.x, dz = s.z - g.z, l = Math.hypot(dx, dz); if (l < .01) { dx = -m.a.s; dz = 0; l = 1; } dx /= l; dz /= l; const y = c.y + q.diem.cao * q.to * hy * q.B[q.k.goc].scale.y; let x = -9, r = .16;

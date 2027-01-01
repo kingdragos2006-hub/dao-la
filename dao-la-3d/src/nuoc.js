@@ -25,11 +25,11 @@ function tamNan(S, nu, nv) {
 }
 // o: { x, huong, cao, rong, dai, vong (bán kính: sóng toả tròn), mau, vat: [{x, z, r}] vật chắn nước phải rẽ quanh }
 function nuocNan(S, o) {
-  const H = S.hieu, nhe = H.nhe, tr = o.vong != null, nu = nhe ? 24 : tr ? 40 : 36, nv = nhe ? 18 : 28, T = tamNan(S, nu, nv), { P, C } = T, M = (o.mau || MAU_NUOC).map(c => new THREE.Color(c)), t = new THREE.Color(), d = o.huong ? o.huong.clone().setY(0).normalize() : v3(1, 0, 0), sd = Math.random() * 20;
+  const H = S.hieu, nhe = H.nhe, tr = o.vong != null, nu = o.nu || (nhe ? 24 : tr ? 40 : 36), nv = nhe ? 18 : 28, T = tamNan(S, nu, nv), { P, C } = T, M = (o.mau || MAU_NUOC).map(c => new THREE.Color(c)), t = new THREE.Color(), d = o.huong ? o.huong.clone().setY(0).normalize() : v3(1, 0, 0), sd = Math.random() * 20;
   // trọng số Catmull-Rom của từng hàng điểm theo 10 điểm khống chế
   const B = Array.from({ length: nv }, (_, j) => { const f = j / (nv - 1) * 9, i = Math.min(8, f | 0), x = f - i, a = x * x, b = a * x; return [i, -.5 * b + a - .5 * x, 1.5 * b - 2.5 * a + 1, -1.5 * b + 2 * a + .5 * x, .5 * b - .5 * a]; });
   const NG = Array.from({ length: nv }, (_, j) => Math.exp(-Math.pow((j / (nv - 1) - .53) / .105, 2))), MEP = Array.from({ length: nv }, (_, j) => muotN(.76, .9, j / (nv - 1)));
-  const W = { x: o.x.x, z: o.x.z, d, p: o.p || 0, k: o.k == null ? 1 : o.k, cao: o.cao || 1.5, rong: o.rong || 1.6, dai: o.dai || (o.cao || 1.5) * .9, r: o.vong || 0, vat: o.vat || [], het: 0, den(p, ms, e) { const a = W.p; return tw(ms, k => { W.p = a + (p - a) * k; }, e || 'lin'); }, tat(ms = 420) { return W.den(5, ms, 'lin').then(() => { W.het = 1; }); }, dinh(off = 0) { const i = Math.round((Math.max(-1, Math.min(1, off / W.rong)) * .5 + .5) * (nu - 1)), j = Math.round(nv * .42), q = (j * nu + i) * 3; return v3(P[q], P[q + 1], P[q + 2]); } };
+  const W = { x: o.x.x, z: o.x.z, d, p: o.p || 0, k: o.k == null ? 1 : o.k, cao: o.cao || 1.5, rong: o.rong || 1.6, dai: o.dai || (o.cao || 1.5) * .9, r: o.vong || 0, vat: o.vat || [], het: 0, an() { T.m.visible = false; }, den(p, ms, e) { const a = W.p; return tw(ms, k => { W.p = a + (p - a) * k; }, e || 'lin'); }, tat(ms = 420) { return W.den(5, ms, 'lin').then(() => { W.het = 1; }); }, dinh(off = 0) { const i = Math.round((Math.max(-1, Math.min(1, off / W.rong)) * .5 + .5) * (nu - 1)), j = Math.round(nv * .42), q = (j * nu + i) * 3; return v3(P[q], P[q + 1], P[q + 2]); } };
   const nb = nhe ? 6 : 13, bot = Array.from({ length: nb }, () => H._m('khoi', o.bot || (o.mau ? o.mau[2] : '#ffffff'), 1.1)), vo = new Uint8Array(nu), X = new Float64Array(10), Y = new Float64Array(10); let tg = 0;
   HX.them(dt => {
     if (W.het || !T.m.parent) { T.bo(); H._bo(bot); return 1; } tg += dt / 1000; const nuot = Math.max(0, W.p);
@@ -56,6 +56,12 @@ function nuocNan(S, o) {
     bot.forEach((m, i) => { const u = (i + .5 + .3 * sinN(i * 7)) / nb, q = nuot, v = q < 3 ? .5 + .06 * sinN(i * 5 + tg * 3) : .9, k = (Math.round(v * (nv - 1)) * nu + Math.round(u * (nu - 1))) * 3, s = W.k * Math.min(.3, .1 + W.cao * .06) * (.65 + .5 * Math.abs(sinN(i * 3.1))) * muotN(.7, 1.4, q) * (1 - muotN(3.9, 4.8, q)) * (tr ? .7 : Math.pow(1 - Math.pow(u * 2 - 1, 2), .4)); m.x = P[k]; m.y = P[k + 1] + s * .3; m.z = P[k + 2]; m.a = s * 1.25; m.b = s * .8; m.c = s; });
     T.xong();
   }); return W;
+}
+// lần đầu sóng chạy, trình duyệt chưa kịp dịch hàm nặn sóng nên mỗi khung tốn gấp mấy lần. Chạy thử một dải sóng hẹp giấu ở xa lúc sân rảnh, mỗi khung một chút, tới khi vào chiêu thật thì đã nhanh
+let SONG_NONG = 0;
+function amSong(S) {
+  if (SONG_NONG) return; SONG_NONG = 1; const mk = q => nuocNan(S, Object.assign({ x: v3(0, 0, -400), cao: .01, rong: 1, dai: .6, nu: 9, vat: [{ x: 0, z: -400, r: .3 }] }, q)), L = [mk({ huong: v3(1, 0, 0) }), mk({ vong: 1 })]; let n = 0; L.forEach(W => { W.an(); });
+  HX.them(() => { n++; L.forEach(W => { W.p = (n % 40) / 8; }); if (n >= 130 || S.dangDien) { L.forEach(W => { W.het = 1; }); return 1; } });
 }
 // vệt rẽ nước: hai bờ nước dựng lên hai bên chỗ vật vừa lướt qua, toè rộng dần rồi xẹp
 function reNuoc(S, lay, o = {}) {
