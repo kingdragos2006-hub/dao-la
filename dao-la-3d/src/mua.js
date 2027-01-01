@@ -211,6 +211,10 @@ class Mua {
   chum(a, b, o) { return chumSang(this.S, a, b, o); }
   // mưa nặn: giọt dài rơi quanh điểm c trong ms
   mua(c, ms = 1400, o = {}) { const p = this.dat(c), M = o.mau || ['#4fb4ee', '#a8e0ff', '#2a86d0'], r = o.r || 2.2, moi = this.H.nhe ? 34 : 17; let t = 0, n = 0; HX.them(dt => { t += dt; if (t > ms || !this.con) return 1; while (n * moi < t) { n++; this.H._h('giot', p.x + R26(-r, r), R26(3.3, 4.2), p.z + R26(-r, r), -.5, -7.5, 0, R26(.16, .27), M[n % 3], { l: .55, g: 4 }); } }); }
+  // lở tuyết, sóng vôi, xi rô: một con sóng chạy từ A tới B rồi trải ra
+  lo(A, B, o = {}) { const a = this.dat(A), b = this.dat(B), d = b.clone().sub(a), u = d.clone().normalize(), ms = o.ms || 560, h = o.cao || 1.6, W = this.songNuoc({ x: a, huong: u, cao: h, rong: o.rong || 2.2, dai: h * .9, k: .1, p: .4, mau: o.mau, can: this.S.cons.filter(c => c !== this.a && c.song) }); W.den(2.2, ms * .7).then(() => W.den(3.2, ms * .3)).then(() => W.tat(o.tan || 620)); return tw(ms, k => { W.k = Math.min(1, .1 + k * 4); W.x = a.x + d.x * .9 * k; W.z = a.z + d.z * .9 * k; }, 'in'); }
+  // vòng đất ôm quanh một con, dâng từ chân lên đầu
+  vongOm(b, mau, o = {}) { const n = o.n || 3; return Promise.all(Array.from({ length: n }, (_, j) => wait(j * 130).then(() => { let y = .15, r = 1.5; const V = this.net(u => { const c = this.dat(b), g = u * 6.45; return v3(c.x + Math.cos(g) * r, y + .07 * Math.sin(g * 3 + y * 5), c.z + Math.sin(g) * r); }, { n: 26, r: .1, mau }); V.den(1); return tw(620, k => { y = .15 + 1.7 * k; r = 1.5 - .6 * Math.sin(k * 3.14); }, 'io').then(() => V.tat(180)); }))); }
   vanhN(x, o) { return vanhNuoc(this.S, this.dat(x), o); }
   songTrieu(x, huong, o = {}) { const p = this.dat(x), d = huong && huong.g ? this.dat(huong).sub(p) : huong, s = this.hien('songtrieu', p, { to: o.to || 3, ms: o.ms || 200, chan: 1 }); if (s) s.rotation.y = Math.atan2(d.x, d.z); return s; }
   // dãy lưỡi lửa đất đứng dọc theo pts [v3...], bật lên lần lượt cách nhau nhip ms, cháy giu ms
