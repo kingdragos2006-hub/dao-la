@@ -3,7 +3,7 @@ Object.assign(VAN, {
   // Cua Lò
   kepthan: 'Dí hòn than đỏ vào một địch, gây {suc} sát thương. Mục tiêu có {gay.bong} khả năng bị Bỏng {luot.bong}, cuối mỗi lượt mất {fx.bong} máu tối đa.',
   cangdo: 'Cặp càng nung đỏ kẹp chặt một địch với sát thương {suc}. Có {gay.bong} tỉ lệ làm kẻ địch Bỏng {luot.bong}, cứ cuối lượt lại mất {fx.bong} máu tối đa.',
-  monaplo: 'Mở nắp lò xả hơi nóng lên cả ba kẻ địch, gây {suc} cho từng mục tiêu. Mỗi địch có {gay.bong} khả năng bị Bỏng {luot.bong}, mất {fx.bong} máu tối đa cuối lượt.',
+  monaplo: 'Chúi miệng lò khạc lửa lên cả ba kẻ địch, gây {suc} cho từng mục tiêu. Mỗi địch có {gay.bong} khả năng bị Bỏng {luot.bong}, mất {fx.bong} máu tối đa cuối lượt.',
   nungchay: 'Trút cả bếp than nóng rực lên một địch, gây sát thương {suc}. Địch chắc chắn bị Nứt giáp {luot.nut}, giảm {fx.nut} cả Giáp lẫn Kháng.',
   ralo: 'Chia mẻ bánh mì nóng, hồi {hoi} máu tối đa cho cả đội. Mọi đồng đội còn nhận Hăng {luot.hang}, đánh đau thêm {fx.hang}.',
   // Culi Than

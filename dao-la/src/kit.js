@@ -3,11 +3,11 @@ const KIT = {};
 
 KIT.cualo = {
   kieu: 8,
-  y: 'Mồi Bỏng rồi đánh vào địch đang Bỏng để rút lượt chờ, dồn Mở Nắp Lò xả hơi nóng cực đau.',
+  y: 'Mồi Bỏng rồi đánh vào địch đang Bỏng để rút lượt chờ, dồn Lò Khạc Lửa xả hơi nóng cực đau.',
   kn: {
     kepthan: { ten: 'Kẹp Than', k: 'c', suc: 110, to: 'e', gay: [['bong', 50, 2]], khi: ['dich_bong', { rut: 1 }] },
     cangdo: { ten: 'Càng Đỏ', k: 'c', suc: 145, to: 'e', gay: [['bong', 80, 2]], khi: ['dich_bong', { rut: 1 }], cd: 2 },
-    monaplo: { ten: 'Mở Nắp Lò', k: 'c', suc: 175, to: 'E', gay: [['bong', 65, 2]], cd: 5 },
+    monaplo: { ten: 'Lò Khạc Lửa', k: 'c', suc: 175, to: 'E', gay: [['bong', 65, 2]], cd: 5 },
     nungchay: { ten: 'Nung Chảy', k: 'c', suc: 440, to: 'e', gay: [['nut', 100, 2]], ult: 1 },
     ralo: { ten: 'Mẻ Bánh Ra Lò', to: 'A', hoi: 26, cho: [['hang', 2]], ult: 1 }
   },
@@ -16,9 +16,9 @@ KIT.cualo = {
   ke: {
     kepthan: 'Cua Lò vung càng nung đỏ kẹp một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Nếu mục tiêu đang bị Bỏng, rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
     cangdo: 'Đôi càng rực lửa siết chặt một địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa). Nếu mục tiêu đang bị Bỏng, rút 1 lượt chờ cho kỹ năng đang chờ lâu nhất.',
-    monaplo: 'Cua Lò bật nắp lò phả hơi nóng lên mọi địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
+    monaplo: 'Cua Lò chúi lưng cho miệng lò khạc lửa lên mọi địch, gây {suc} và có {gay.bong} khả năng gây Bỏng {luot.bong} (cuối mỗi lượt mất {fx.bong} máu tối đa).',
     nungchay: 'Cua Lò dồn sức nóng kẹp nghiến một địch, gây {suc} và chắc chắn gây Nứt giáp {luot.nut} (giảm {fx.nut} Giáp và Kháng).',
-    ralo: 'Nắp lò bật mở toả mùi bánh nướng, hồi {hoi} máu tối đa và cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).'
+    ralo: 'Miệng lò toả mùi bánh nướng, hồi {hoi} máu tối đa và cho cả đội Hăng 2 lượt (tăng {fx.hang} sát thương đánh ra).'
   }
 };
 

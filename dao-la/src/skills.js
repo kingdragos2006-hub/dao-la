@@ -10,7 +10,7 @@ const KN = {
   // Cua Lò: làm địch Bỏng rồi đánh con đang Bỏng
   kepthan: { ten: 'Kẹp Than', k: 'c', suc: 155, to: 'e', gay: [['bong', 25, 2]] },
   cangdo: { ten: 'Càng Đỏ', k: 'c', suc: 215, to: 'e', gay: [['bong', 60, 2]], cd: 2 },
-  monaplo: { ten: 'Mở Nắp Lò', k: 'c', suc: 160, to: 'E', gay: [['bong', 35, 2]], cd: 3 },
+  monaplo: { ten: 'Lò Khạc Lửa', k: 'c', suc: 160, to: 'E', gay: [['bong', 35, 2]], cd: 3 },
   nungchay: { ten: 'Nung Chảy', k: 'c', suc: 510, to: 'e', gay: [['nut', 100, 2]] },
   ralo: { ten: 'Mẻ Bánh Ra Lò', to: 'A', hoi: 32, cho: [['hang', 2]] },
   // Thòi Lòi

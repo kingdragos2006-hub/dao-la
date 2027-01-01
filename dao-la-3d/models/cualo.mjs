@@ -8,7 +8,6 @@ const m = new Mo('cualo', { non: .006, sai: .0042, mau: { do: '#db5c49', doDam: 
 const VAI = [.47, .54, .12], LO = [0, .78, -.07], LUA = [0, 1.27, -.07], MAT = [.2, .58, .392];
 m.khop('goc', null, [0, 0, 0]).khop('than', 'goc', [0, .3, 0]).khop('dau', 'than', [0, .46, .04]).khop('mat', 'dau', [0, MAT[1], MAT[2]]).khop('nham', 'dau', [0, MAT[1], MAT[2]]);
 m.khop('lo', 'than', LO).khop('lua', 'lo', LUA);
-const NAP = [.41, 1.325, -.07]; m.khop('nap', 'lo', NAP); // nắp lò: bản lề bên trái, lúc thường mở toang dựa sang bên; quay z +NAP_MO độ là đậy kín
 
 m.khop('tayT', 'than', VAI).khop('tayP', 'than', [-VAI[0], VAI[1], VAI[2]]);
 const KEP = { P: [-.625, 1.09, .2], T: [.612, .965, .2] };
@@ -68,9 +67,6 @@ m.mieng('lo', 'cui', cuc.filter((_, i) => i % 2).map(vien), { k: .01, o: .022, n
 m.mieng('lo', 'hong', cuc.filter((_, i) => !(i % 2)).map(vien), { k: .01, o: .022, non: .006, sang: .29 });
 
 // ---- nắp lò ---- (nặn sẵn ở thế mở 112 độ)
-{ const A = -112, a = A * PI / 180, R = (x, y) => [NAP[0] + x * cos(a) - y * sin(a), NAP[1] + x * sin(a) + y * cos(a)], P = (x, y, z = 0) => [...R(x, y), LZ + z], X = { xoay: [0, 0, A] };
-  m.mieng('nap', 'dat', [tru(P(-.41, .03), .425, .034, .03, X), cau(P(-.41, .07), [.36, .085, .36], X)], { k: .04, o: .032, non: .009 }); m.mieng('nap', 'datKhe', [vong(P(-.41, .055), .405, .024, X), vong(P(-.41, .12), .2, .018, X)], { o: .022, non: .004 });
-  m.mieng('nap', 'cui', [tru(P(-.41, -.02), .34, .03, .02, X)], { o: .03, non: .01, bong: .1 }); m.mieng('nap', 'datKhe', [vong(P(-.41, -.035), .36, .022, X)], { o: .024, non: .004 }); m.mieng('nap', 'datDam', [que(P(-.41, .14), P(-.41, .21), .055, .05), cau(P(-.41, .25), [.1, .07, .1], X), que(P(0, 0, -.11), P(0, 0, .11), .045)], { k: .03, o: .022, non: .004 }); }
 
 // ---- lửa ----
 const [, FY, FZ] = LUA;
@@ -97,7 +93,7 @@ const CH = [[[.40, .39, .19], [.565, .42, .27], [.655, .27, .33], [.65, .046, .3
 for (const [S, s] of [['T', 1], ['P', -1]]) CH.forEach((c, i) => m.mieng(`chan${S}${i + 1}`, 'doDam', [day(c.map(([x, y, z], j) => [s * (x + (i === 1 ? .004 * s : 0)), y + (j === 3 ? .005 : 0), z + .006 * s * (j > 1)]), [.07, .064, .057, .05])], { o: .026, non: .004 }));
 
 // tối ở khe chỉ tính giữa các phần không rời nhau: càng giơ sát lò không được in vệt tối lên lò (vì càng còn đi chỗ khác), lửa sáng không làm tối than, mí mắt nhắm (đang giấu) không làm tối tròng mắt
-let nay = null; const het = m.mieng_, nhom = p => { const t = m.xuong_[p.kh].ten; return /^(tay|kep)/.test(t) ? 'tay' : t === 'nap' ? 'nap' : t === 'lo' ? 'lo' : t === 'lua' ? 'lua' : t === 'nham' ? 'nham' : 'minh'; }, KY = { tay: ['lo', 'lua', 'nap'], lo: ['tay', 'lua', 'nap'], lua: ['tay', 'lo', 'nap'], nap: ['tay', 'lua', 'lo', 'minh', 'nham'], minh: ['lua', 'nham', 'nap'], nham: ['lua', 'nap'] }, chungGoc = m.chung;
+let nay = null; const het = m.mieng_, nhom = p => { const t = m.xuong_[p.kh].ten; return /^(tay|kep)/.test(t) ? 'tay' : t === 'lo' ? 'lo' : t === 'lua' ? 'lua' : t === 'nham' ? 'nham' : 'minh'; }, KY = { tay: ['lo', 'lua'], lo: ['tay', 'lua'], lua: ['tay', 'lo'], minh: ['lua', 'nham'], nham: ['lua'] }, chungGoc = m.chung;
 const ds = Object.fromEntries(Object.entries(KY).map(([k, bo]) => [k, het.filter(p => !bo.includes(nhom(p)))]));
 het.forEach(p => { const c = p.c; Object.defineProperty(p, 'c', { get() { nay = p; return c; } }); });
 m.chung = function (x, y, z) { this.mieng_ = ds[nhom(nay)]; const d = chungGoc.call(this, x, y, z); this.mieng_ = het; return d; };

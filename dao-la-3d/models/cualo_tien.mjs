@@ -92,8 +92,6 @@ async function cuaNung() {
   m.mieng('lo', 'datDam', [tuy((x, y, z) => { const q = (hypot(x / (A + .012), (z - LZ) / (C + .012)) - 1) * .46; return hypot(q, (y - .745) * .72) - .034; }, [-A - .06, .69, LZ - C - .06], [A + .06, .80, LZ + C + .06])], { non: .004, o: .036, sai: .0075 });
   // ống khói
   m.mieng('lo', 'datDam', [tien([0, 0, LZ], [[.105, 1.34], [.16, 1.34], [.148, 1.5], [.105, 1.5]], .012), tien([0, 0, LZ], [[.108, 1.49], [.18, 1.485], [.185, 1.545], [.108, 1.55]], .014)], { k: .02, o: .03, non: .005 });
-  { const Q = [.15, 1.56, LZ], A = -115, a = A * PI / 180, P = (x, y, z = 0) => [Q[0] + x * cos(a) - y * sin(a), Q[1] + x * sin(a) + y * cos(a), LZ + z], X = { xoay: [0, 0, A] }; m.khop('nap', 'lo', Q); // nắp ống khói, mở hất sang bên
-    m.mieng('nap', 'datDam', [tru(P(-.16, .025), .185, .024, .02, X), cau(P(-.16, .05), [.15, .06, .15], X), que(P(-.16, .09), P(-.16, .14), .035, .04)], { k: .02, o: .024, non: .006 }); m.mieng('nap', 'datKhe', [vong(P(-.16, .05), .165, .015, X), que(P(0, 0, -.06), P(0, 0, .06), .03)], { k: 0, o: .02, non: .003 }); }
   m.mieng('lo', 'toi', [cau([0, 1.47, LZ], [.125, .05, .125]), cat(phong(vom, -.13), (x, y, z) => max(abs(x) - .22, y - 1.14, .05 - z)), cat(phong(vom, -.075), (x, y, z) => max(hypot(x - CS[0], y - CS[1]) - .15, z + .2))], { k: 0, o: .036, non: 0, bong: .15 });
   // gạch vòm cửa: từng viên đất vuông dán quanh, chừa khe
   const vien = []; for (let i = 0; i < 7; i++) { const a = PI * (i + .5) / 7, x = -cos(a) * .213, y = .925 + sin(a) * .222, z = matTruoc(vom, x, y); vien.push([x, y, z, a]); }
