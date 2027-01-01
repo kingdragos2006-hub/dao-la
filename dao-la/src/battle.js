@@ -15,7 +15,7 @@ class Fight {
   async chay() {
     TS = tocNay()[0];
     await Promise.all(this.b.units.map((u, k) => wait(60 + (u.side ? u.i : 2 - u.i) * 90).then(() => tw(420, e => { this.v.get(u).dx = (1 - e) * (u.side ? 260 : -260); }, 'back'))));
-    await (this.tran.dot === 2 ? this.banner('Đợt 2', '', 900, 1) : this.banner(this.tran.ten, this.tran.mo, this.tran.moMs));
+    await (this.tran.dot > 1 ? this.banner(LOI.dot(this.tran), '', 900, 1) : this.banner(this.tran.ten, this.tran.mo, this.tran.moMs));
     if (this.dead) return; await this.baoBo(); if (this.dead) return;
     for (;;) {
       const b = this.b;
@@ -99,11 +99,12 @@ class Fight {
         this.sel = -1; this.soi = -1; if (this.dead) return; this.bao(); await this.play(b.take()); if (this.dead) return; await wait(150);
       }
       await this.choBang(); if (this.dead) return;
-      // Ải 2 đợt: thắng đợt 1 thì gọi quái đợt 2 xuất hiện nối tiếp ngay, không múa thắng lợi và không cắt cảnh!
-      if (this.b.over === 1 && this.tran.dot === 1 && this.tran.tongDot === 2) {
-        const { b: b2, gains } = NOI.sangDot2(this.tran);
+      // Ải nhiều đợt: thắng một đợt thì địch đợt kế chạy vào sân ngay, không múa thắng lợi và không cắt cảnh!
+      if (this.b.over === 1 && this.tran.dot < this.tran.tongDot) {
+        const { b: b2, gains } = NOI.sangDot(this.tran);
         await this.sangDot2(b2, gains);
         if (this.dead) return;
+        if (b2.units.some(u => u.boss)) { await this.dienTrum(); if (this.dead) return; }
         continue;
       }
       break;
@@ -111,7 +112,9 @@ class Fight {
     await this.choBang(); if (this.dead) return;
     this.ket = this.b.over; await wait(520); await this.choBang(); if (!this.dead) this.finish();
   }
-  // chuyển liền mạch sang đợt 2 ở bản 2D: giữ nguyên đội mình, hồi nhẹ 20% máu rồi quái đợt 2 lao vào ngay
+  // trùm ra sân ở đợt sau: bản 2D gọi tên nó lên giữa màn, bản 3D có cảnh riêng
+  async dienTrum() { const u = this.b.units.find(v => v.boss); if (!u) return; sfx('trung_dat_to', { v: .8 }); if (!calm()) shk = Math.max(shk, 7); await this.banner(u.ten, 'Trùm ra sân', 1000, 1); }
+  // chuyển liền mạch sang đợt kế ở bản 2D: giữ nguyên đội mình, hồi nhẹ 20% máu rồi quái đợt 2 lao vào ngay
   async sangDot2(b2, gains = new Map()) {
     const oldFoes = this.b.units.filter(u => u.side);
     const oldAllies = new Map(this.b.units.filter(u => !u.side).map(u => [u.id, this.v.get(u)]));
@@ -150,8 +153,8 @@ class Fight {
         this.hpTo(u, u.hp);
       }
     }
-    // Băng chữ ngắn "Đợt 2!" cùng lúc quái đợt 2 lao ào vào sân
-    const banP = this.banner('Đợt 2!', '', 520, 1);
+    // Băng chữ ngắn "Đợt a/b" cùng lúc địch đợt mới lao ào vào sân
+    const banP = this.banner(LOI.dot(this.tran), '', 520, 1);
     const foes2 = b2.units.filter(u => u.side);
     await Promise.all(foes2.map((u, idx) => wait(calm() ? 0 : idx * 90).then(async () => {
       if (this.dead) return;
@@ -185,7 +188,7 @@ class Fight {
   // ---- diễn hoạt ----
   // đầu trận: con nào được duyên, hội hay quê nhà giúp thì thẻ con đó nổi tấm báo riêng, rồi thu về dấu tròn ở góc phải thẻ. Chạy bằng đúng một nhịp nên không thể kẹt
   async baoBo() {
-    if (this.tran.dot === 2) { this.dauM = 1; return; }
+    if (this.tran.dot > 1) { this.dauM = 1; return; }
     const l = BTRO.ai(this.b); if (!l.length) { this.dauM = 1; return; } const T = 1600;
     this.the = { t: 0, ds: l.map((u, k) => ({ u, k })) }; sfx('duyen'); say(BTRO.loi(l));
     await tw(T, k => { if (this.the) this.the.t = k * T; }, 'lin'); this.the = null; this.dauM = 1;
@@ -369,12 +372,13 @@ class Fight {
     btn('qd', 8 + 3 * (w + 8), y, w, h, 'Về kỹ năng', () => { this.tuiMo = false; this.qs = -1; }, { k: 'vekn', c: '#2b5560', size: 14 });
   }
   // tên kỹ năng hiện trên đầu con vừa dùng
-  tenKN(g) { const n = this.nh, d = KN[n.k], [x0, y0] = g.pos(n.u.side, n.u.cho), t = d.ten, w = tw_(t, 16) + 44, x = clamp(x0 + g.uw / 2 - w / 2, 6, W - w - 6), y = Math.max(g.top, y0 - 6), z = .5 + .5 * n.e; G.save(); G.translate(x + w / 2, y + 15); G.scale(z, z); rr(-w / 2, -15, w, 31, 15, d.ult ? '#8e2320' : INK, d.ult ? GOLD : EL[n.u.el].l, 3); ico(G, n.k, -w / 2 + 6, -12, 25); tx(t, -w / 2 + 35, .5, 16, d.ult ? '#ffe9a3' : '#fff'); G.restore(); }
+  // băng khi tung chiêu: chỉ tên thú và tên chiêu
+  tenKN(g) { const n = this.nh, d = KN[n.k], [x0, y0] = g.pos(n.u.side, n.u.cho), t = d.ten, zt = chuMin(12), w = Math.max(tw_(t, 16), tw_(n.u.ten, zt, 'b')) + 30, x = clamp(x0 + g.uw / 2 - w / 2, 6, W - w - 6), y = Math.max(g.top, y0 - 6), z = .5 + .5 * n.e; G.save(); G.translate(x + w / 2, y + 20); G.scale(z, z); rr(-w / 2, -20, w, 40, 14, d.ult ? '#8e2320' : INK, d.ult ? GOLD : EL[n.u.el].l, 3); tx(n.u.ten, 0, -9.5, zt, d.ult ? '#ffd9a0' : EL[n.u.el].l, { f: 'b', al: 'center' }); tx(t, 0, 7.5, 16, d.ult ? '#ffe9a3' : '#fff', { al: 'center' }); G.restore(); }
   // ước lượng sát thương lên từng mục tiêu
   est(v, k, g) { const o = LOI.uoc(this.b, v, k), [x0, y0] = g.pos(v.side, v.cho), w = bhW(o.s, 16) + 18, h = 28, x = clamp(x0 + g.uw / 2, w / 2 + 4, W - w / 2 - 4), y = Math.max(g.top + 2, y0 + g.uh * .2); rr(x - w / 2, y, w, h, 10, INK, o.c, 2.5); bh(o.s, x, y + h / 2, 16, o.kill ? '#ffe58a' : '#fff', { al: 'center', goi: 0 }); }
   drawTop(g) {
     const b = this.b, n = b.luotSo; G.fillStyle = 'rgba(12,30,38,.84)'; G.fillRect(0, 0, W, 40); ibtn('bq', 8, 4, 30, 'banhrang', () => settings(this));
-    const coL = this.luat && this.luat.tot, w1 = coL ? 94 : 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); const hd = this.tran.tongDot === 2, vw = bh(LOIH.dong(this.tran), 48, 29.5, chuMin(12.5), n >= HOT ? '#ffb36b' : '#dcebec', { f: 'b', max: hd ? w1 - 24 : w1 }); if (coL) { zone('lt0', 44, 0, 98, 40, () => luatSheet(this)); veLuatHai('lt', 144, 7, this.luat, () => luatSheet(this), { z: 26 }); } else if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this)); if (hd) { const dx = 48 + Math.min(vw, w1 - 24) + 9, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng cả hai đợt mới qua ải'; for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(dx + k * 11, 29.5, 3.5, 0, 7); G.fillStyle = k + 1 === this.tran.dot ? GOLD : 'rgba(255,255,255,.32)'; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } zone('dot', dx - 8, 16, 28, 24, () => toast(td + ': ' + cd), { ten: td, cau: cd }); }
+    const coL = this.luat && this.luat.tot, w1 = coL ? 94 : 150; tx(this.st.ten, 48, 13, 14.5, '#fff', { max: w1 }); const hd = this.tran.tongDot > 1, dtx = LOI.dot(this.tran), dw = hd ? tw_(dtx, chuMin(12.5)) + 8 : 0, vw = bh(LOIH.dong(this.tran), 48, 29.5, chuMin(12.5), n >= HOT ? '#ffb36b' : '#dcebec', { f: 'b', max: w1 - dw }); if (coL) { zone('lt0', 44, 0, 98, 40, () => luatSheet(this)); veLuatHai('lt', 144, 7, this.luat, () => luatSheet(this), { z: 26 }); } else if (this.luat) zone('lt', 44, 0, w1 + 6, 40, () => luatSheet(this)); if (hd) { const dx = 48 + Math.min(vw, w1 - dw) + 8, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng đủ ' + this.tran.tongDot + ' đợt mới qua ải'; tx(dtx, dx, 29.5, chuMin(12.5), GOLD, { max: dw }); zone('dot', dx - 4, 15, dw + 8, 26, () => { toast(td + ': ' + cd); }, { ten: td, cau: cd }); }
     nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: () => { this.nk.mo = !this.nk.mo; this.nk.day = 1; this.sel = -1; } }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: () => this.toggleAuto() }, { id: 'bs', k: tocNay()[2], ten: tocNay()[1], on: S.opt.spd !== 1, fn: () => NOI.tocDo() }], W - 8, 4, 32, W - 206);
     if (this.tran.pvp) this.veThanhPvp();
     if (this.ban && this.ban.bo) zone('ban', 0, 0, W, H, () => this.ban && this.ban.bo && this.ban.bo(), { snd: 0 });

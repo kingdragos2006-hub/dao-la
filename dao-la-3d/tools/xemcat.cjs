@@ -4,7 +4,7 @@
 // node tools/xemcat.cjs dien <id[evo]> <lao|trung|guc|day|xoay|nhay> [số ô] [cách ms] [hậu tố]   một chuỗi cử động trên sân
 // node tools/xemcat.cjs do   đo thời gian dựng, số tam giác, số điểm viền của cả 78 dáng
 const { moGL, anh, createCanvas, R } = require('./may.cjs'), may = require('./may.cjs'), fs = require('fs'), path = require('path'), vm = require('vm'); const [kieu = 'luoi', ...A] = process.argv.slice(2);
-const G = process.env.GAME || require('path').resolve(__dirname, '../../dao-la/src'), GOC = ['data', 'data2', 'data3', 'skills', 'engine', 'progress', 'art', 'art2', 'art3', 'icons', 'icons2', 'icons3', 'icons4', 'icons5', 'art4', 'scenes', 'ui', 'cards'].map(f => path.relative(R, path.join(G, f + '.js')));
+const G = process.env.GAME || require('path').resolve(__dirname, '../../dao-la/src'), GOC = ['data', 'data2', 'data3', 'skills', 'van', 'van_lua', 'van_nuoc', 'van_co', 'van_dien', 'van_dat', 'van_gio', 'kit', 'kit26', 'engine', 'progress', 'art', 'art2', 'art3', 'icons', 'icons2', 'icons3', 'icons4', 'icons5', 'art4', 'scenes', 'ui', 'cards'].map(f => path.relative(R, path.join(G, f + '.js')));
 // chừng nào src/san3.js chưa tách ba hàm luoi, chatLieu, hinh thì vá lúc nạp (đúng đoạn cần sửa ghi ở báo cáo)
 function va(s) {
   if (/chatLieu\(\)/.test(s)) return s; const doi = (a, b) => { if (!s.includes(a)) throw new Error('không vá được: ' + a); s = s.replace(a, () => b); };

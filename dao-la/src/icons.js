@@ -161,7 +161,13 @@ function icoOf(name, px, tint) {
   tint = tint || MAU_GOC[name]; px = Math.max(12, Math.ceil(px / 4) * 4); const k = name + px + (tint || ''); let c = icoCache.get(k); if (c) return c;
   c = mkCanvas(px, px); const g = c.getContext('2d'); g.scale(px / 108, px / 108); g.translate(4, 4); const a = pen(g);
   if (tint) { const p0 = a.p, l0 = a.l; a.p = (d, f, o) => p0(d, f === 'C' ? tint : f, o); a.l = (d, w, col) => l0(d, w, col === 'C' ? tint : col); }
-  (ICON[name] || MOTIF[name])(a); icoCache.set(k, c); return c;
+  const f = ICON[name] || MOTIF[name], go = f ? 0 : muonKN(name); (f || MOTIF[go])(a); if (go) dauNhanh(g, a, KN[name].nh || 0); icoCache.set(k, c); return c;
+}
+// chiêu đã nâng cấp sau tiến hoá: giữ hình chiêu gốc, thêm dấu nhánh ở góc (nhánh 1 tia nắng vàng, nhánh 2 vầng trăng tím, bản non thì hai lá mầm) nên nhìn là biết chiêu mới
+function dauNhanh(g, a, nh) {
+  if (nh === 1) { const d = []; for (let i = 0; i < 16; i++) { const r = i % 2 ? 9 : 17, q = i * Math.PI / 8; d.push((i ? 'L' : 'M') + (81 + Math.sin(q) * r).toFixed(1) + ' ' + (20 - Math.cos(q) * r).toFixed(1)); } a.p(d.join('') + 'Z', '#ffd23e', { lw: 4 }); a.e(81, 20, 5, 5, '#fff6cf', { lw: 0 }); }
+  else if (!nh) { a.p('M82 36Q80 20 66 18Q66 32 82 36Z', '#7ccf4a', { lw: 4 }); a.p('M82 36Q82 14 98 8Q102 28 82 36Z', '#a8e070', { lw: 4 }); }
+  else a.p('M88 4A17 17 0 1 0 98 30A14 14 0 0 1 88 4Z', '#b58cf0', { lw: 4 });
 }
 const ico = (g, name, x, y, s, tint) => g.drawImage(icoOf(name, s * RS(), tint), x, y, s, s);
 

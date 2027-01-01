@@ -227,6 +227,11 @@ for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; if (s.bo2 &
    suc vẫn là một con số chung: mỗi chỉ số góp suc × hệ số phần trăm của nó, nên mọi phần cộng thêm suc (nối chuỗi, xả dấu...) tự chia đúng tỉ lệ.
    hoiT, khienT: { phep: 40 } cộng thẳng 40% Phép của con dùng kỹ năng vào phần hồi máu, phần khiên */
 const CS = { cong: { ten: 'Công', ic: 'cong' }, phep: { ten: 'Phép', ic: 'phep' }, giap: { ten: 'Giáp', ic: 'giap' }, khang: { ten: 'Kháng', ic: 'khang' }, toc: { ten: 'Tốc', ic: 'toc' }, mau: { ten: 'máu tối đa', ic: 'mau' }, mat: { ten: 'máu đã mất', ic: 'mau' }, khien: { ten: 'khiên đang có', ic: 'khien' } };
+// mọi khối tác dụng của một chiêu: chính nó, phần có điều kiện, nối chuỗi, bẫy, hẹn nổ (đang đổi dáng thì thêm cả dáng hai)
+const khoiCua = (d, hai = 1) => d ? [d, ...(hai && d.dang2 ? khoiCua(d.dang2, 0) : []), d.sau && d.sau[1], d.khi && d.khi[1], d.bay && d.bay.lam, d.hen && d.hen[1]].filter(Boolean) : [];
+const fxCua = (d, hai = 1) => [...new Set(khoiCua(d, hai).flatMap(p => [...[...p.gay || [], ...p.cho || [], ...p.tu || []].map(l => l[0]), p.neu && p.neu[0], p.xa_luot && p.xa_luot[0], p.hen && 'hen', p.khoa && 'khoa', p.che && 'che'].filter(Boolean)))];
+// chỉ số mà chiêu này dựa vào, mạnh trước yếu sau: lấy cả phần đánh, phần hồi, phần khiên
+const csCua = d => { const m = {}, cong = (o, k) => { for (const c in o) m[c] = Math.max(m[c] || 0, o[c] * k); }; if (d.suc) { const t = theoCua(d), x = Math.max(...Object.values(t)); cong(t, 1 / x); } for (const k of ['hoiT', 'khienT']) if (d[k]) { const x = Math.max(...Object.values(d[k])); cong(d[k], .9 / x); } return Object.keys(m).sort((a, b) => m[b] - m[a]); };
 const theoCua = d => d.theo || { [d.k === 'c' ? 'cong' : 'phep']: 1 };
 // [[chỉ số, phần trăm]], phần trăm luôn là số nguyên đúng như chữ hiện ra
 const phanSuc = (d, suc = d.suc) => { const t = theoCua(d); return Object.keys(t).map(c => [c, Math.round(suc * t[c])]); };
@@ -268,7 +273,7 @@ const NET = {
   vere2:    { ten: 'Cả Xóm Mất Ngủ', ap: 'dich', mo: 'Đầu lượt của bản thân, có 45% khả năng gây Chậm 2 lượt lên một đối phương ngẫu nhiên bên {dich} (giảm 35% Tốc).' },
   de:       { ten: 'Thích Leo Cao', ap: 'con', mo: 'Khi bản thân còn trên 70% máu, tỉ lệ chí mạng tăng thêm 20%.' },
   de2:      { ten: 'Quờ Quạng', ap: 'dich', mo: 'Bản thân dùng kỹ năng đánh 1 đối phương bên {dich} thì có 40% khả năng đánh lan sang một đối phương khác bên {dich}, gây 50% sát thương đó.' },
-  loa:      { ten: 'Gọi Dậy Đúng Giờ', ap: 'minh', mo: 'Cả {ta} tăng 8% Tốc suốt trận.', doi: 1 },
+  loa:      { ten: 'Gọi Dậy Đúng Giờ', ap: 'minh', mo: 'Cả {ta} tăng 5% Tốc suốt trận.', doi: 1 },
   loa2:     { ten: 'Rao Khắp Phố', ap: 'trung', mo: 'Mỗi nhát đánh trúng của bản thân có 50% khả năng cướp 15 nộ của mục tiêu bên {dich} về cho bản thân.' },
   coc:      { ten: 'Người Nhà Trời', ap: 'loc', apP: 'dich', apT: 'Đối phương bên {dich} vừa đánh mất máu bản thân', mo: 'Khi bản thân bị đánh mất máu, sét giật lại đối phương bên {dich} vừa ra đòn, sát thương bằng 20% số máu vừa mất.' },
   coc2:     { ten: 'Gọi Mưa', ap: 'dich', mo: 'Đầu lượt của bản thân, một đối phương ngẫu nhiên bên {dich} bị Ướt 2 lượt (dập tắt Bỏng, chịu thêm 30% sát thương hệ Điện).' },

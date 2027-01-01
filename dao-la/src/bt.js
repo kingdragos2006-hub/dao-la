@@ -136,9 +136,10 @@ const BH_AI = { e: 'dich', E: 'dich3', 2: 'dich2', a: 'ban', A: 'ban3', s: 'minh
 function bhKN(k, dang = 1) {
   const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k], ic = [];
   const add = t => { if (t && !ic.includes(t)) ic.push(t); };
-  if (d.suc) add(d.k === 'c' ? '{cong}' : '{phep}');
-  if (d.hoi || d.hoiM || d.hoiY) add('{hoi}');
-  if (d.khien) add('{khien}');
+  for (const c of csCua(d).slice(0, d.suc ? 2 : 1)) if (d.suc) add('{' + CS[c].ic + '}');
+  if (d.hoi || d.hoiT || d.hoiM || d.hoiY) add('{hoi}');
+  if (d.khien || d.khienT) add('{khien}');
+  for (const f of ['hen', 'khoa', 'che']) if (d[f]) add('{f_' + f + '}');
   for (const [f] of d.gay || []) add('{f_' + f + '}');
   for (const [f] of d.cho || []) add('{f_' + f + '}');
   for (const [f] of d.tu || []) add('{f_' + f + '}');
@@ -146,6 +147,7 @@ function bhKN(k, dang = 1) {
   if (d.pha || d.tan) add('{pha}');
   if (d.nhanh) add('{dau}');
   if (d.day) add('{cuoi}');
+  if (d.cuop_tot || d.lan_xau || d.keo || d.chuyen || d.no_xau) add('{xau}');
   if (d.no || d.noM || d.cuop) add('{no}');
   if (d.hut) add('{hut}');
   if (d.chi) add('{chi}');
@@ -153,7 +155,7 @@ function bhKN(k, dang = 1) {
   if (d.ket) add('{ket}');
   if (d.dang) add('{doi}');
   if (d.bay) add('{xau}');
-  if (d.rut) add('{luot}');
+  if (d.rut || d.rutB) add('{luot}');
   if (!ic.length) add('{kn_}');
   return [ic.slice(0, 3).join(' ')];
 }

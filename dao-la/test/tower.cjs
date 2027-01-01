@@ -1,7 +1,7 @@
 // Leo Cây Đa bằng máy sau khi phá đảo: cành cao nhất theo số trận
 const fs=require('fs'),vm=require('vm'),path=require('path');const S0=process.env.SRC?path.resolve(process.env.SRC)+'/':path.join(__dirname,'../src/');const ctx={console,Math,process};vm.createContext(ctx);
 const camp=fs.readFileSync(path.join(__dirname,'campaign.cjs'),'utf8');const run=camp.slice(camp.indexOf('// KBO=1'),camp.indexOf('this.run=run'));
-vm.runInContext(['data','data2','data3','skills','engine','progress'].map(f=>fs.readFileSync(S0+f+'.js','utf8')).join('\n')+'\n'+run+`
+vm.runInContext(['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','kit26','engine','progress'].map(f=>fs.readFileSync(S0+f+'.js','utf8')).join('\n')+'\n'+run+`
 function care(S,rnd){for(const id of Object.keys(S.own))if(canEvo(S,id))evolve(S,id,rnd()<.5?2:1);S.team=Object.keys(S.own).sort((a,b)=>powerOfU(unitOf(S,b))-powerOfU(unitOf(S,a))).slice(0,3);autoEquip(S);
  for(const g of S.bag.slice())if(!wornBy(S,g.id)&&S.bag.length>20&&g.q<3)raGear(S,g);
  for(const id of S.team)for(const g of gearOf(S,id))if(g){const l=ghepDuoc(S,g).slice(0,2);if(l.length===2&&g.q<4&&S.xu>=ghepGia(g).xu&&S.ho>=ghepGia(g).ho)ghepGear(S,g,l,rnd);while(nangGear(S,g,rnd));}}

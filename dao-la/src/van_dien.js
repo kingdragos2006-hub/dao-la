@@ -35,7 +35,7 @@ Object.assign(VAN_NET, {
   vere2: 'Dư âm tiếng hát khuya làm đối thủ uể oải. Đầu lượt của nó, có 45% khả năng làm một địch ngẫu nhiên bị Chậm 2 lượt, giảm 35% Tốc.',
   de: 'Đứng càng cao cú húc càng hiểm. Khi máu còn trên 70%, Dê được cộng 20% tỉ lệ chí mạng (đòn chí mạng đau gấp rưỡi).',
   de2: 'Bịt mắt nên cú húc hay văng sang bên cạnh. Khi dùng kỹ năng đánh một địch, có 40% khả năng quờ trúng thêm một địch khác với 50% sát thương.',
-  loa: 'Có cái loa phường trong đội thì không ai đi trễ. Cả đội được tăng 8% Tốc suốt trận, dù Loa có gục vẫn giữ nguyên.',
+  loa: 'Có cái loa phường trong đội thì không ai đi trễ. Cả đội được tăng 5% Tốc suốt trận, dù Loa có gục vẫn giữ nguyên.',
   loa2: 'Tiếng rao đêm làm ai nghe cũng phải móc túi. Mỗi nhát đánh trúng có 50% khả năng hút 15 nộ của địch đó về cho mình.',
   coc: 'Đánh cậu ông trời là bị sét đánh trả ngay. Khi mất máu vì bị đánh, kẻ ra tay chịu lại 20% lượng máu Cóc vừa mất (khiên đỡ hết thì không kích hoạt).',
   coc2: 'Đám mây nhỏ theo Cóc tưới mưa liên tục. Đầu lượt của nó, một địch ngẫu nhiên bị Ướt 2 lượt (dập tắt Bỏng, nhận thêm 30% sát thương từ đòn hệ Điện).',

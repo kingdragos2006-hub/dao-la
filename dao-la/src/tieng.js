@@ -203,7 +203,7 @@ const TG = {
   nut() { TiengThu.san(TiengThu.TEP.nut ? TiengThu.TEP.nut[2].split(' ') : []); },
   can(g) { if (Am.mucTieng() && TiengThu.TEP[g]) TiengThu.san(TiengThu.TEP[g][2].split(' ')); },
   // những tiếng một trận cần, theo hệ và chiêu của sáu con
-  cuaTran(us) { const l = new Set(TiengThu.TEP.tran ? TiengThu.TEP.tran[2].split(' ') : []); for (const u of us) { const el = SPECIES[u.id].el; for (const t of TiengThu.TEP[el] ? TiengThu.TEP[el][2].split(' ') : []) l.add(t); for (const k of u.kn || knOf(u.id, u.evo)) if (KY[k]) l.add('ky_' + KY[k][0]); } return [...l]; },
+  cuaTran(us) { const l = new Set(TiengThu.TEP.tran ? TiengThu.TEP.tran[2].split(' ') : []); for (const u of us) { const el = SPECIES[u.id].el; for (const t of TiengThu.TEP[el] ? TiengThu.TEP[el][2].split(' ') : []) l.add(t); for (const k of u.kn || knOf(u.id, u.evo)) if (KY[muonKN(k)]) l.add('ky_' + KY[muonKN(k)][0]); } return [...l]; },
   sanTran(us) { this.L = null; if (!Am.mucTieng()) return; TiengThu.san(this.cuaTran(us)); if (Am.ac) Am.xep([...new Set(us.map(u => 'tg keu_' + u.id))]); },
   // lúc rảnh ngoài menu: tải trước gói tiếng của trận kế tiếp, chưa mở nén
   truoc() { if (!Am.mucTieng()) return; const at = Math.min(S.clear, STAGES.length - 1), l = this.cuaTran([...S.team.map(id => ({ id, evo: S.own[id].evo })), ...foesFor(at)]); for (const g of new Set(l.map(t => TiengThu.cua[t]))) TiengThu.tai(g).catch(() => {}); },
@@ -216,24 +216,24 @@ const TG = {
   FXT: { bong: 'dot', uot: 'uot', te: 'te', ngu: 'ngu', cham: 'cham', nut: 'nutgiap', cay: 'cay', nghen: 'nghen', nhanh: 'nhanh' }, // trạng thái nào kêu tiếng nào, không có thì tốt: tot, xấu: xau
   f(ten, u, o = {}) { this.phat(ten, Object.assign(u ? { pan: this.ben(u) } : {}, o, o.tre ? { tre: o.tre / TS } : null)); },
   // bao lâu nữa thì đòn chạm, giây
-  lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[e.c] || CHAM[e.c] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / TS; },
+  lucCham(e) { const d = KN[e.c], b = e.u.side; return (Am.t3 ? this.hoc[muonKN(e.c)] || CHAM[muonKN(e.c)] || 520 : (d.ult ? b ? 620 : 420 : b ? 430 : 200) + (d.suc ? d.k === 'c' ? 200 : 340 : 130)) / 1e3 / TS; },
   // ra chiêu: lấy đà theo hệ, đà hết đúng lúc đòn chạm. Chiêu phát hiệu/hỗ trợ/hiệu lệnh cho tiếng đặc trưng ngân sớm để nghe rõ tên chiêu ngay lúc tung
   ra(e) {
-    const d = KN[e.c], u = e.u, den = this.lucCham(e), ky = KY[e.c]; this.L = { c: e.c, d, he: u.el, ky, t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
+    const d = KN[e.c], u = e.u, den = this.lucCham(e), ky = KY[muonKN(e.c)]; this.L = { c: e.c, d, he: u.el, ky, t: Am.ac ? Am.gio() : 0, t3: Am.t3, n: 0, da: {} };
     if (d.ult) { Am.nho(.32, den, .016, .3); this.f('chieucuoi', null, { uu: 1, het: den, vang: 1.06 }); this.keu(u.id, { pan: this.ben(u), tre: .14, v: 1.12, het: den }); }
     if (!d.suc) {
       this.f('tu_ho', u, { den, v: ky ? .78 : 1 });
-      if (ky && KY_SOM.has(e.c)) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.06), tre: d.ult ? .12 : .04, uu: 1 }); }
+      if (ky && KY_SOM.has(muonKN(e.c))) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.06), tre: d.ult ? .12 : .04, uu: 1 }); }
       return;
     }
     const cong = d.k === 'c', el = TiengThu.TEP[u.el] ? u.el : 'dat'; this.f('tu_' + el, u, { den, v: d.ult ? 1.22 : d.n ? .74 : cong ? .82 : 1.0 });
     if (cong) this.f(d.ult ? 'vut_to' : 'vut', u, { pan: this.ben(u) * .35, den: den - .015 });
-    if (ky && KY_SOM.has(e.c)) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.05), tre: Math.max(.02, den * .32), uu: !!d.ult }); }
+    if (ky && KY_SOM.has(muonKN(e.c))) { this.L.daKy = 1; this.f('ky_' + ky[0], u, { v: ky[1] * (d.ult ? 1.16 : 1.05), tre: Math.max(.02, den * .32), uu: !!d.ult }); }
   },
   // kết quả đầu tiên của chiêu: ghi lại lúc chạm thật, rồi bật tiếng riêng của chiêu rõ nét ngay nhịp chạm (căn đúng mốc nếu mẫu có khúc lấy đà)
   dau(L, u) {
     if (!L || L.xong) return; L.xong = 1;
-    if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * TS; if (ms > 150 && ms < 3500) this.hoc[L.c] = ms; }
+    if (L.t3 && Am.ac) { const ms = (Am.gio() - L.t) * 1e3 * TS; if (ms > 150 && ms < 3500) this.hoc[muonKN(L.c)] = ms; }
     if (L.ky && !L.daKy) {
       L.daKy = 1;
       const ten = 'ky_' + L.ky[0], tho = TiengThu.tho[ten], coMoc = tho && tho[1] > 0;

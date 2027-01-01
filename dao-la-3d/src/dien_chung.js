@@ -835,7 +835,7 @@ const { dienChung, kieuChung } = (() => {
     const { a, d, S, cam } = c, [nhom, kieu] = chon(c.k, d), lon = !!d.ult, elChieu = d.el || a.u.el; c.he = HE[elChieu] ? elChieu : 'trang'; c.h = bam(c.k); c.kieu2 = kieu; c.viec = []; c.va = false; c.gapVe = !lon && d.k === 'c' && !!(d.khien || d.hoiM); c.lan = S.lanDien; c.chet = c.chet || []; if (!c.ds.length) { await a.nhay(.3, 280); return; } // không còn ai để nhắm
     const t = String(d.to), so = d.lan > 1 ? d.lan : t[0] === 'r' ? +t[1] : t === '2' ? 2 : 1; c.L = (c.nhat || []).filter(Boolean); if (!c.L.length) c.L = [...Array(so)].map((_, i) => c.ds[i % c.ds.length]);
     try {
-      const vt = VAT[c.k];
+      const vt = VAT[c.k] || VAT[muonKN(c.k)];
       if (vt && DC_DIEN[vt.cach] && dcCo(vt)) {
         await DC_DIEN[vt.cach](c, vt);
       } else if (nhom === 'c') { nhich(c, c.q, .36); await GAN[kieu](c); } else if (nhom === 'p') { nhich(c, c.q, .3, 1.12); await XA[kieu](c); }

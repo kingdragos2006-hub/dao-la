@@ -293,7 +293,7 @@ const SAN = {
     r.shadowMap.enabled = true; r.shadowMap.type = THREE.PCFShadowMap; r.toneMapping = THREE.NeutralToneMapping; r.toneMappingExposure = 1.06; const s = this.s = new THREE.Scene(); this.den = denSan(s, NAC[this.nac].bong); this.den0 = {}; this.cam = new May(); this.canh = null; this.vung = ''; this.doiSan(vung, dem); this.hieu = typeof Hieu2 === 'function' ? new Hieu2(s) : new Hieu(s); this.hieu.cam = this.cam.c; this.bien = new Bien(this);
     if (typeof TrangThai === 'function' && this.hieu.L) {
       this.tt = new TrangThai(this);
-      this.luatN = new LuatNuoc(this, this.hieu.L);
+      this.luatN = new LuatSan(this, this.hieu.L);
       this.hieu.ngoai.push((L, dt) => {
         if (this.tt) this.tt.buoc(L, dt);
         if (this.luatN) this.luatN.buoc(L, dt);
@@ -405,7 +405,7 @@ const SAN = {
     }
     this.nghi(); const demP = [0, 0]; for (const u of units) demP[u.side ? 1 : 0]++; this.cons = units.map(u => this.taoCon(u, demP[u.side ? 1 : 0])); for (const c of this.cons) { c.lat.scale.setScalar(1e-3); this.bien.them(c); if (this.tt) this.tt.dongBo(c); } this.khungN = (this.khungN || 0) + 1; await Promise.all(this.cons.map((c, n) => wait(60 + c.i * 110).then(() => { this.hieu.bui(c.noi('chan'), 5); return tw(420, k => c.lat.scale.setScalar(Math.max(1e-3, k * c.to)), 'back'); })));
   },
-  // chuyển liền mạch từ Đợt 1 sang Đợt 2 ngay trên sân đang đứng: không múa thắng, không cắt cảnh, quái đợt 2 lao xuống đầy khí thế!
+  // chuyển liền mạch từ Đợt 1 sang Đợt 2 ngay trên sân đang đứng: không múa thắng, không cắt cảnh, địch đợt mới chạy từ ngoài vào!
   async sangDot2(units, gains = new Map()) {
     this.luot(null); this.chon(null); this.uoc(null); this.donVat();
     const lan = this.lanDien;
@@ -443,11 +443,11 @@ const SAN = {
     if (this.lanDien !== lan) return;
     for (const c of oldFoes) c.huy();
 
-    // 3) Dựng quái đợt 2 mới và cho đáp/nhảy ầm ầm xuống sân ngay lập tức!
+    // 3) Dựng địch đợt mới ở ngoài mép sân rồi cho chạy vào
     const newFoes = foesNew.map(u => this.taoCon(u, foesNew.length));
     for (const c of newFoes) {
       c.lat.scale.setScalar(1e-3);
-      c.di({ x: c.nha.x + 1.8, y: 3.4, z: c.nha.z }, 1);
+      c.di({ x: c.nha.x + 5.6, y: 0, z: c.nha.z }, 1);
     }
     this.cons = [...keptAllies, ...newFoes];
     this.bien.xoa();
@@ -459,36 +459,27 @@ const SAN = {
     this.khungN = (this.khungN || 0) + 1;
 
     // Máy quay hơi nghiêng nhẹ đón quái đợt 2 rồi êm về ngay, không cắt cảnh
-    const hasBoss = newFoes.some(c => c.u && c.u.boss);
     if (!calm()) {
       const a0 = this.cam.goc0();
       this.cam.canh({ nhin: [a0.x + .9, a0.y + .2, a0.z], xa: a0.xa * .95, goc: a0.goc - 10, cao: a0.cao + 2, tranh: 0 }, 240);
     }
-    await Promise.all(newFoes.map((c, idx) => wait(calm() ? 0 : idx * 115).then(async () => {
+    // chạy từ ngoài mép sân vào chỗ, mỗi nhịp nhún một bước và tung bụi chân; trùm vào sau cùng, bước nặng hơn
+    await Promise.all([...newFoes].sort((a, b) => (a.u.boss ? 1 : 0) - (b.u.boss ? 1 : 0)).map((c, idx) => wait(calm() ? 0 : idx * 130).then(async () => {
       if (this.lanDien !== lan) return;
-      const boss = !!(c.u && c.u.boss);
-      const col = MAU_CHINH[c.u.el] || '#ffd84a';
-      const p0 = { x: c.nha.x + (boss ? 2.4 : 1.6), y: boss ? 4.4 : 3.2, z: c.nha.z };
-      await tw(calm() ? 1 : boss ? 280 : 220, k => {
-        if (this.lanDien !== lan) return;
-        const e = EASE.in(k);
-        c.g.position.set(p0.x + (c.nha.x - p0.x) * k, p0.y * (1 - e), c.nha.z);
-        c.lat.scale.setScalar(Math.max(1e-3, (.25 + .75 * k) * c.to));
-      }, 'lin');
-      if (this.lanDien !== lan) return;
-      c.g.position.set(c.nha.x, 0, c.nha.z);
+      const boss = !!c.u.boss, n = boss ? 3 : 4, xa = boss ? 5 : 5.6, ms = boss ? 210 : 135;
       c.lat.scale.setScalar(c.to);
-      this.am(boss ? 'big' : 'hit');
-      this.cam.rung(boss ? .15 : .075);
-      this.hieu.bui([c.nha.x, 0, c.nha.z], boss ? 14 : 8);
-      this.hieu.no([c.nha.x, .65, c.nha.z], VA[c.u.el] || 'trang', { n: boss ? 18 : 11, luc: boss ? 1.3 : .95, len: 1.3 });
-      if (this.hieu.vong) this.hieu.vong([c.nha.x, .08, c.nha.z], col, boss ? 2.5 : 1.55, { ms: 420 });
-      if (this.hieu.D) this.hieu.D.chop([c.nha.x, .85, c.nha.z], col, boss ? 18 : 10, 260);
-      if (boss && this.hieu.luoiSan) this.hieu.luoiSan([c.nha.x, .04, c.nha.z], 2.2, .9, { mau: col, mau2: '#fff6d8' });
-      await c.nhun(boss ? .72 : .8, 80);
-      if (this.lanDien !== lan) return;
-      await c.nhun(boss ? 1.14 : 1.08, 120, 'back');
-      if (this.lanDien !== lan) return;
+      if (calm()) c.di({ x: c.nha.x, z: c.nha.z, y: 0, yaw: c.nha.yaw }, 1);
+      else {
+        c.di({ x: c.nha.x + xa, z: c.nha.z, y: 0, yaw: c.nha.yaw }, 1); await wait(20);
+        for (let b = 1; b <= n; b++) {
+          if (this.lanDien !== lan) return;
+          c.nhun(1.06, ms * .5); await c.di({ x: c.nha.x + xa * (1 - b / n), z: c.nha.z, y: 0, yaw: c.nha.yaw }, ms, { cao: boss ? .34 : .24, ease: 'lin' });
+          if (this.lanDien !== lan) return;
+          c.nhun(.9, 60); this.hieu.bui([c.g.position.x, 0, c.nha.z], boss ? 8 : 4); if (boss) { this.cam.rung(.06); this.am('hit'); }
+        }
+      }
+      if (!boss) this.am('hit');
+      await c.nhun(1.06, 110, 'back'); if (this.lanDien !== lan) return;
       c.nhun(1, 130);
     })));
     if (this.lanDien !== lan) return;
@@ -536,7 +527,7 @@ const SAN = {
       trung: async n => { const den = n == null ? kh.length : Math.min(n + 1, kh.length); while (het < den) await chay(kh[het++], { ctx: c, nhanh: c.nhieu || kh.length > 1 }); },
       hau: async () => { if (hauXong || !hau.length) return; hauXong = 1; await chay(hau, { ctx: c, nhanh: hau.length > 2 }); } };
     this.conDanh = a; this.mauRoi = MAU_ROI[(d && d.el) || a.u.el] || '#fff0cf';
-    this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const f = (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][e.c]) || (DIEN[a.id] && DIEN[a.id][e.c]) || dienChung;
+    this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
     try { await f.call(this, c); } catch (er) { console.error('dien', a.id, e.c, er); a.ve(150); a.veNha(200, 0); }
     finally { if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
     if (this.lanDien !== lan) return; await c.trung(); await c.hau(); await chay(duoi, {}); if (this.toi_ > .01) this.toi(0, 260); if (this.hieu && this.hieu.D) this.hieu.D.roi(null); if (!this.cam.toanCanh) await (this.cam.dangVe || this.cam.ve(280));
@@ -573,6 +564,7 @@ const SAN = {
       if (t) { B.so(v, t.s, { kieu: e.t === 'gia_mau' ? 'xau' : 'tot' }); await wait(nhanh ? 60 : e.t === 'nghi' || e.no ? 280 : 130); }
     }
     else if (e.t === 'turn') { this.luot(e.u); for (const c of this.cons) this.bien.dongBo(c); }
+    if (e.t === 'luat') { if (this.luatN) this.luatN.kich(e); return; }
     if (this.ngoai && ['turn', 'round', 'ht', 'bau'].includes(e.t)) await this.ngoai(e);
   },
   async ket(thang) { this.luot(null); this.chon(null); const l = this.cons.filter(c => c.song && c.side === (thang ? 0 : 1)); if (l.length) { const m = l.reduce((p, c) => p.add(c.noi('tam')), v3()).multiplyScalar(1 / l.length); const cao = Math.max(...l.map(c => c.diem.cao * c.to)), cz = Math.max(1, cao / 1.85); /* có trùm cao thì lùi máy ra cho khỏi cụt đầu */ this.cam.canh({ nhin: [m.x, .8 * cz, m.z], xa: cz * Math.max(7.2, 2.5 / (2 * Math.tan(15 * RAD) * Math.max(.25, 1 - (this.che_[0] + this.che_[1]) / this.h))), goc: thang ? 48 : -78, cao: 13 }, 1000); for (const c of this.cons) if (!c.song) tw(500, k => c.lat.scale.setScalar(Math.max(1e-3, (1 - k) * c.to)), 'io'); } this.bien.an(true); if (thang) for (const c of l) this.hieu.no(c.noi('dinh'), 'la', { n: 10, len: 1.6 }); const lan = this.lanDien; for (let i = 0; i < 2 && this.lanDien === lan; i++) await Promise.all(l.map((c, k) => wait(k * 90).then(() => this.lanDien === lan && c.nhay(.5, 380)))); },

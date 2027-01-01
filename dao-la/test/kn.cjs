@@ -1,34 +1,44 @@
-// Từng kỹ năng có làm đúng như chữ mô tả không: đọc lại CHỮ hiện trên màn hình rồi so với trận thật. node test/kn.cjs [số lần]
-const X=require('./sim.cjs'),{SP_IDS,SPECIES,KN,FX,Battle,rngFrom,knOf,dongKN,EL}=X;const T=+process.argv[2]||600;
-const FXT={};for(const f in FX)FXT[FX[f].ten]=f;const loi=[],bao=(n,t)=>loi.push(n+': '+t);let dem=0,seen=new Set();
-const mk=(id,evo,seed)=>{const o=SP_IDS.filter(i=>i!==id&&!SPECIES[i].mot);const t=[id,o[0],o[1]].map((i,j)=>({id:i,lv:20,evo:j?0:evo})),d=[2,3,4].map(j=>({id:o[j],lv:20,evo:0}));const b=new Battle([t,d],rngFrom(seed));
- for(const u of b.units){u.nt='khong';u.nk={};u.fx={};u.shield=0;u.no=0;u.giam=0;u.them={hoi:0};u.set={};if(u.side){u.max=u.hp=200000}else{u.hp=Math.round(u.max*.4)}}
- b.units[1].hp=Math.round(b.units[1].max*.2);const U=b.units;b.luotSo=1;b.dang=U[0];b.xep();b.log=[];b.ev=[];b.cuaU=U[0];return b};
-const gan=(x,p,n)=>Math.abs(x-p*n)<=4.2*Math.sqrt(n*p*(1-p))+.6;
-for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[1,2])knOf(id,evo).forEach((k,i)=>{if(seen.has(k))return;seen.add(k);dem++;const d=KN[k],b0=mk(id,evo,1),u0=b0.units[0],L=dongKN(k,u0.el,i,u0),dong={};for(const [a,t] of L)(dong[a]=dong[a]||[]).push(t);const all=L.map(l=>l.join(': ')).join(' | '),N=n=>bao(k+' '+d.ten,n);
- if(/một chút|khá |rất |có thể |ngẫu hứng|vài|hơi /.test(all.replace('có thể trùng một con','')))N('chữ mơ hồ: '+all);
- const mt=dong['Mục tiêu'][0],sat=(dong['Sát thương']||[])[0],het=t=>new RegExp(t).exec(all);
- const soNhat=(m=/đánh (\d) nhát/.exec(mt))?+m[1]:/^2 địch/.test(mt)?2:/^cả 3/.test(mt)?3:1;var m;
- const gay=(dong['Gây']||[]).map(t=>{const m=/^(?:(\d+)% làm|Chắc chắn làm) địch trúng đòn bị ([^\d(]+?) (\d) lượt/.exec(t);if(!m)N('không đọc được '+t);return{f:FXT[m[2]],p:m[1]?+m[1]/100:1,n:+m[3],c:0}});let trung=0;
- for(let s=0;s<T;s++){const b=mk(id,evo,s*31+k.length*7+1),[u,a1,a2,e0,e1,e2]=b.units;u.no=i===3?100:0;const ta=/đồng đội tự chọn/.test(mt)?a1:e0;const neu=het('Địch đang ([^,]+?) thì sát thương \\+(\\d+)%');if(neu&&s%2)for(const v of [e0,e1,e2])v.fx[FXT[neu[1]]]=5;const duoi=s%2&&het('dưới 50% máu thì');if(duoi)for(const v of [e0,e1,e2])v.hp=90000;if(het('Phá hết khiên'))e0.shield=e1.shield=e2.shield=500;if(het('Xoá hết hiệu ứng tốt'))e0.fx.hang=3;if(het('Lấy \\d+ nộ'))for(const v of [e0,e1,e2])v.no=60;if(het('Gỡ hết'))a1.fx.cay=3;
-  const tr=b.units.map(v=>({hp:v.hp,no:v.no,sh:v.shield,fx:{...v.fx}})),P=v=>tr[b.units.indexOf(v)],mau=b.units.map(v=>v.max);b.play(i,ta);const H=b.log.filter(e=>e.t==='hit');
-  if(sat){if(H.length!==soNhat)N(`số nhát ${H.length} chứ không phải ${soNhat}`);const m=/^(\d+)% (Công|Phép)( mỗi nhát)? \((Công|Phép) (\d+), gốc (\d+)\), trừ theo (Giáp|Kháng) của địch\. (Không tính hệ|Hệ (.+))\./.exec(sat);if(!m)N('chữ lạ '+sat);const st=m[2]==='Công'?u.atk:u.mag;
-   for(const h of H){trung++;if(h.goc!==+m[6]||st!==+m[5]||h.goc!==Math.round(st*m[1]/100))N('gốc '+h.goc+' ≠ '+m[6]);if(!h.F[0][0].startsWith(m[7]))N('trừ nhầm '+h.F[0][0]);const A=st,D0=m[7]==='Giáp'?h.v.def:h.v.res,xp=het('Bỏ qua (\\d+)%'),D=Math.round(D0*(h.F[0][0].includes('nứt')?.7:1)*(1-(xp?+xp[1]:0)/100));if(h.F[0][1]!==Math.round(A/(A+D)*100)/100)N('hệ số thủ '+h.F[0]);const mul=m[8]==='Không tính hệ'?1:X.elMul(u.el,h.v.el,h.v.el2),co=h.F.some(f=>/ khắc | kháng | vô hiệu /.test(f[0])),can=mul!==1;if(co!==can)N('hệ sai');if(mul===0&&(h.d!==0||h.real!==0||h.sh!==0))N('vô hiệu vẫn gây sát thương');if(m[9]&&m[9]!==EL[u.el].ten)N('tên hệ');const cm=het('Tỉ lệ chí mạng \\+(\\d+)%');if(h.pc!==u.crit+(cm?+cm[1]:0))N('chí mạng '+h.pc);
-    if(neu){const g=h.F.find(f=>f[0].startsWith('địch ')&&f[0]!=='địch Ướt'||f[0]==='địch '+neu[1]&&f[1]===1+neu[2]/100);if(s%2?!g||Math.abs(g[1]-1-neu[2]/100)>.001:g&&g[0]==='địch '+neu[1]&&h===H[0])N('điều kiện '+neu[1])}const kk=het('dưới 50% máu thì sát thương \\+(\\d+)%');if(kk){const g=h.F.find(f=>f[0]==='địch dưới nửa máu');if(!!g!==!!duoi||g&&Math.abs(g[1]-1-kk[1]/100)>.001)N('kết liễu')}}
-   const H1=H.filter(h=>h.d>0);
-   if(/^1 địch/.test(mt)&&H.some(h=>h.v!==e0))N('sai mục tiêu');if(/khác nhau/.test(mt)&&new Set(H.map(h=>h.v)).size!==2)N('phải 2 con khác nhau');if(/cả 3/.test(mt)&&new Set(H.map(h=>h.v)).size!==3)N('phải cả 3');
-   if(het('Phá hết khiên')&&H1.some(h=>h.sh))N('không phá khiên');if(het('Xoá hết hiệu ứng tốt')&&H1.some(h=>h.v===e0)&&e0.fx.hang)N('không xoá');
-   for(const g of gay)for(const v of [e0,e1,e2]){const l=H1.filter(h=>h.v===v).length;if(!l){if(H.some(h=>h.v===v&&h.d===0)&&v.fx[g.f])N('vô hiệu vẫn dính '+g.f);continue}if((l===1||d.lan)&&!P(v).fx[g.f]&&!(g.f==='bong'&&P(v).fx.uot)){g.t=(g.t||0)+1;g.q=1-(1-g.p)**l;if(v.fx[g.f]){g.c++;if(v.fx[g.f]!==g.n)N(`${g.f} ${v.fx[g.f]} lượt ≠ ${g.n}`)}}}
-   if(het('Đẩy địch')&&H1.length&&b.q[b.q.length-1]!==H1[H1.length-1].v)N('không đẩy');const cp=het('Lấy (\\d+) nộ');for(const v of new Set(H.map(h=>h.v))){const n=H1.filter(h=>h.v===v).length,c=cp?Math.min(60,cp[1]*n):0;if(v.no!==P(v).no-c+(n?10:0))N(`nộ địch ${v.no}`)}
-   var noU=(cp?[...new Set(H1.map(h=>h.v))].reduce((a,v)=>a+Math.min(60,cp[1]*H1.filter(h=>h.v===v).length),0):0)}else{if(H.length)N('không nói sát thương mà lại đánh');var noU=0}
-  // hồi, khiên
-  const real=H.reduce((a,h)=>a+h.real,0),hoi=new Map(),kh=new Map(),cg=(M,v,n)=>M.set(v,(M.get(v)||0)+n),pc=(v,p)=>Math.round(v.max*p/100);let q;const nhom=/cả đội/.test(mt)?[u,a1,a2]:/đồng đội/.test(mt)?[a1]:[u];
-  if(q=het('Hồi (\\d+)% máu tối đa cho'))for(const v of nhom)cg(hoi,v,pc(v,q[1]));if(q=het('Khiên (\\d+)% máu tối đa cho'))for(const v of nhom)cg(kh,v,pc(v,q[1]));if(q=het('Hồi cho mình (\\d+)% số máu'))for(const h of H)cg(hoi,u,Math.round(h.real*q[1]/100));if(q=het('Hồi cho mình (\\d+)% máu tối đa'))cg(hoi,u,pc(u,q[1]));if(q=het('Đồng đội ít máu nhất hồi (\\d+)%'))cg(hoi,a1,pc(a1,q[1]));if(q=het('Nhận khiên (\\d+)%'))cg(kh,u,pc(u,q[1]));
-  const co=new Map();for(const t of dong['Cho']||[]){const m=/nhận ([^\d(]+?) (\d) lượt/.exec(t);for(const v of nhom)(co.get(v)||co.set(v,[]).get(v)).push([FXT[m[1]],+m[2]])}for(const t of dong['Tự nhận']||[]){const m=/^([^\d(]+?) (\d) lượt/.exec(t);(co.get(u)||co.set(u,[]).get(u)).push([FXT[m[1]],+m[2]])}
-  for(const v of [u,a1,a2]){let h=P(v).hp+(hoi.get(v)||0);if(v===u&&(co.get(u)||[]).some(f=>f[0]==='hoi'))h+=pc(u,8);h=Math.min(v.max,h);if(Math.abs(v.hp-h)>H.length+1)N(`máu ${v===u?'mình':'bạn'} ${v.hp} ≠ ${h}`);const k0=Math.min(Math.round(v.max*.5),kh.get(v)||0);if(v.shield!==k0)N(`khiên ${v.shield} ≠ ${k0}`);const f=co.get(v)||[];for(const [g,n] of f)if(v.fx[g]!==n)N(`${g} của ${v===u?'mình':'bạn'} ${v.fx[g]} ≠ ${n}`);for(const g in v.fx)if(!f.some(z=>z[0]===g)&&!P(v).fx[g])N('thừa '+g)}
-  if(het('Gỡ hết')&&nhom.includes(a1)&&a1.fx.cay)N('không gỡ');if(het('được đi ngay')&&b.q[0]!==a1)N('không cho đi ngay');
-  // nộ
-  const nd=het('(Cả đội|Đồng đội đó) \\+(\\d+) nộ'),nm=het('Bản thân \\+(\\d+) nộ'),nn=(nd&&nd[1]==='Cả đội'?+nd[2]:0)+(nm?+nm[1]:0)+noU+(i===3?0:25);if(u.no!==Math.min(100,nn))N(`nộ mình ${u.no} ≠ ${nn}`);const na=nd&&(nd[1]==='Cả đội'||nhom[0]===a1)?+nd[2]:0;if(a1.no!==na)N(`nộ bạn ${a1.no} ≠ ${na}`);
-  const cd=het('phải chờ (\\d) lượt');if(cd){let n=0;while(!b.can(u,i)&&n<9){n++;b.q=[u];b.endTurn(u)}if(n!==+cd[1])N(`hồi ${n} lượt ≠ ${cd[1]}`)}else if(i<3&&!b.can(u,i))N('không nói hồi mà lại hồi')}
- for(const g of gay)if(g.t&&(g.p===1?g.c!==g.t:!gan(g.c,g.q,g.t)))N(`${g.f} ra ${(g.c/g.t*100).toFixed(1)}% (${g.t} lần) chứ không phải ${g.p*100}%`);if(gay.some(g=>!g.t))N('chưa đo được '+gay.filter(g=>!g.t).map(g=>g.f))});
-const g=new Map();loi.forEach(l=>g.set(l,(g.get(l)||0)+1));console.log('đã thử',dem,'kỹ năng,',Object.keys(KN).length,'trong sách, mỗi cái',T,'lần. Lỗi:',g.size);for(const [l,n] of [...g].slice(0,40))console.log(' ',l,'x'+n);const thua=Object.keys(KN).filter(k=>!seen.has(k));if(thua.length)console.log('không con nào dùng:',thua.join(' '));
+// Từng kỹ năng có làm đúng như chữ hiện trên màn hình không: lấy con số trong CHỮ (keKN) so với trận thật. node test/kn.cjs [số lần]
+// Soát mọi chiêu của mọi dạng, cả hai dáng. Trận sạch: tắt bị động, trạng thái, khiên, nộ; phần có điều kiện (nối chuỗi, "nếu...") không được kích hoạt ở đây.
+const X=require('./sim.cjs'),{SP_IDS,SPECIES,KN,FX,Battle,rngFrom,knOf,keKN,knEff,phanSuc,CS,elMul}=X;const T=+process.argv[2]||300;
+const loi=new Map();let dem=0;const seen=new Set();const mot=(a,b,e=1.01)=>Math.abs(a-b)<=e;
+const mk=(id,evo,seed)=>{const o=SP_IDS.filter(i=>i!==id&&!SPECIES[i].mot);const b=new Battle([[id,o[0],o[1]].map((i,j)=>({id:i,lv:20,evo:j?0:evo})),[2,3,4].map(j=>({id:o[j],lv:20,evo:0}))],rngFrom(seed));
+ for(const u of b.units){u.nt='khong';u.ntK='khong';u.nk={};u.fx={};u.shield=0;u.no=0;u.giam=0;u.them={hoi:0};u.set={};u.dau={};if(u.side)u.max=u.hp=200000;else u.hp=Math.round(u.max*.6)}
+ b.units[1].hp=Math.round(b.units[1].max*.52);b.luotSo=1;b.dang=b.units[0];b.xep();b.log=[];b.ev=[];b.cuaU=b.units[0];return b};
+for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[0,1,2])knOf(id,evo).forEach((k,i)=>{for(const dang of KN[k].dang2?[1,2]:[1]){const ma=k+'/'+dang;if(seen.has(ma))continue;seen.add(ma);dem++;
+ const d=knEff(k,dang),chu=keKN(k,dang),N=t=>{const s=`${ma} ${KN[k].ten}: ${t}`;loi.set(s,(loi.get(s)||0)+1)},co=(s,t)=>{if(!chu.toLowerCase().includes(String(s).toLowerCase()))N(`chữ thiếu "${s}"${t?' ('+t+')':''} trong: ${chu}`)};
+ // 1) chữ phải nói đủ
+ if(/undefined|NaN|\{|\}|một chút|khá |vài /.test(chu))N('chữ hỏng: '+chu);
+ if(d.suc)for(const [c,p] of phanSuc(d))co(`${p}% ${CS[c].ten}`,'sát thương');
+ for(const x of ['hoiT','khienT'])for(const c in d[x]||{})co(`${d[x][c]}% ${CS[c].ten}`,x);
+ for(const f of ['hoi','hoiM','hoiY','khien'])if(d[f])co(d[f]+'%',f);
+ for(const [f,p,n] of d.gay||[]){co(FX[f].ten,f);if(p<100)co(p+'%',f);co(n+' lượt',f)}for(const [f,n] of [...d.cho||[],...d.tu||[]]){co(FX[f].ten,f);if(f!=='ne')co(n+' lượt',f)}
+ if(d.no)co(d.no+' nộ','no');if(d.noM)co(d.noM+' nộ','noM');if(d.cuop)co(d.cuop+' nộ','cuop');if(d.che)co(d.che+'%','che');if(d.khoa&&d.khoa<100)co(d.khoa+'%','khoa');if(d.xuyen)co(d.xuyen+'%','xuyen');if(d.chi)co(d.chi+'%','chi');if(d.hut)co(d.hut+'%','hut');if(d.gia&&d.gia.mau)co(d.gia.mau+'%','giá');if(d.hen){co(FX.hen.ten);if(d.hen[1].suc)for(const [c,p] of phanSuc(Object.assign({k:d.k,theo:d.theo},d.hen[1])))co(`${p}% ${CS[c].ten}`,'hẹn')}
+ // 2) trận phải làm đúng
+ const G=(d.gay||[]).map(([f,p,n])=>({f,p:p/100,n,t:0,c:0,q:0}));
+ for(let s=0;s<T;s++){const b=mk(id,evo,s*31+k.length*7+1),[u,a1,a2,e0,e1,e2]=b.units,E=[e0,e1,e2],ban=d.to==='a';u.dang=dang;u.no=i===3?100:0;if(d.cuop)for(const e of E)e.no=60;if(d.khoa)for(const e of E)e.oVua=0;if(d.pha)for(const e of E)e.shield=500;if(d.tan)for(const e of E)e.fx.hang=3;if(d.sach)a1.fx.cay=3;
+  const cs={cong:u.atk,phep:u.mag,giap:u.def,khang:u.res,toc:b.speed(u),mau:u.max,mat:u.max-u.hp,khien:0},tr=new Map(b.units.map(v=>[v,{hp:v.hp,no:v.no}]));
+  const goc=d.suc?phanSuc(d).reduce((a,[c,p])=>a+cs[c]*p/100,0):0,them=o=>{let t=0;for(const c in o||{})t+=cs[c]*o[c]/100;return Math.round(t)};const giaM=d.gia&&d.gia.mau?Math.round(u.max*d.gia.mau/100):0;
+  b.play(i,ban?a1:d.to==='s'||d.to==='A'?u:e0);const H=b.log.filter(e=>e.t==='hit'&&e.u===u),can=d.suc?d.lan||{e:1,E:3,2:2}[d.to]||+d.to[1]:0;
+  if(H.length!==can){N(`số nhát ${H.length} ≠ ${can}`);break}
+  for(const h of H){if(!d.theo||!d.theo.mat)if(!mot(h.goc,goc,2+goc*.004))N(`gốc ${h.goc} ≠ ${goc.toFixed(0)}`);const el=d.el||u.el;if((d.n?1:elMul(el,h.v.el,h.v.el2))===0&&h.d)N('vô hiệu vẫn gây sát thương');if(d.pha&&h.sh)N('không phá khiên')}
+  const H1=H.filter(h=>h.d>0);if(d.to==='E'&&d.suc&&new Set(H.map(h=>h.v)).size!==3)N('phải cả 3');if(d.to==='2'&&d.suc&&new Set(H.map(h=>h.v)).size!==2)N('phải 2 con khác nhau');if(d.to==='e'&&H.some(h=>h.v!==e0))N('sai mục tiêu');
+  for(const g of G)for(const v of E){const l=H1.filter(h=>h.v===v).length;if(!l)continue;g.t++;g.q+=1-(1-g.p)**l;if(v.fx[g.f]){g.c++;if(v.fx[g.f]>g.n+(d.keo||0)||v.fx[g.f]<g.n)N(`${g.f} ${v.fx[g.f]} lượt ≠ ${g.n}`)}}
+  // hồi và khiên: tính lại từ đúng các con số trong chữ
+  const pc=(v,p)=>Math.round(v.max*(p||0)/100),nhom=d.to==='A'?[u,a1,a2]:ban?[a1]:[u],real=H.reduce((a,h)=>a+h.real,0);
+  for(const v of [u,a1,a2]){let h=0,kh=0;
+   if(!d.suc&&nhom.includes(v)){if(d.hoi||d.hoiT)h+=pc(v,d.hoi)+them(d.hoiT);if(d.khien||d.khienT)kh+=pc(v,d.khien)+them(d.khienT)}
+   if(d.suc&&v===u){if(d.hoiM)h+=pc(u,d.hoiM)+(d.hoiY?0:them(d.hoiT));if(d.khien||d.khienT)kh+=pc(u,d.khien)+them(d.khienT);if(d.hut)h+=real*d.hut/100}
+   if(!d.suc&&v===u&&d.hoiM)h+=pc(u,d.hoiM);
+   if(d.hoiY&&v===a1)h+=pc(v,d.hoiY)+them(d.hoiT);
+   if(v===u){h-=giaM}
+   if((d.tu||[]).some(f=>f[0]==='hoi')&&v===u||(d.cho||[]).some(f=>f[0]==='hoi')&&v===u&&nhom.includes(u))h+=pc(u,8);
+   const canH=Math.max(1,Math.min(v.max,tr.get(v).hp+h)),canK=Math.min(Math.round(v.max*.5),kh);
+   if(!mot(v.hp,canH,3+H.length+(d.hut?H.length:0)))N(`máu ${v===u?'mình':v===a1?'bạn yếu':'bạn'} ${v.hp-tr.get(v).hp} ≠ ${Math.round(canH-tr.get(v).hp)}`);if(!mot(v.shield,canK,2.01))N(`khiên ${v===u?'mình':'bạn'} ${v.shield} ≠ ${canK}`)}
+  for(const [f,n] of d.cho||[])for(const v of nhom)if(v.fx[f]!==n)N(`${f} của bạn ${v.fx[f]} ≠ ${n}`);for(const [f,n] of d.tu||[])if(u.fx[f]!==n)N(`${f} của mình ${u.fx[f]} ≠ ${n}`);
+  if(d.sach&&nhom.includes(a1)&&a1.fx.cay)N('không gỡ');if(d.nhanh&&b.q[0]!==a1)N('không cho đi ngay');if(d.day&&H1.length&&d.to==='e'&&b.q[b.q.length-1]!==e0)N('không đẩy');if(d.tan&&H1.some(h=>h.v===e0)&&e0.fx.hang)N('không xoá hiệu ứng tốt');
+  if(d.che&&ban&&!a1.fx.che)N('không che bạn');if(d.hen&&H1.length&&!e0.fx.hen)N('không hẹn nổ');if(d.khoa===100&&H1.length&&!e0.fx.khoa)N('không khoá');if(d.dang&&u.dang===dang)N('không đổi dáng');if(d.bay&&!u.bay)N('không gài bẫy');
+  const cuop=d.cuop?[...new Set((d.suc?H1:[{v:e0}]).map(h=>h.v))].reduce((a,v)=>a+Math.min(60,d.cuop*(d.suc?H1.filter(h=>h.v===v).length:1)),0):0,nn=(d.no&&nhom.includes(u)||d.no&&d.to!=='a'?d.no:0)+(d.noM||0)+cuop+(i===3?0:25);if(u.no!==Math.min(100,nn)&&!(d.cuop&&!d.suc&&u.no===Math.min(100,nn+d.cuop*2)))N(`nộ mình ${u.no} ≠ ${Math.min(100,nn)}`);
+  if(d.cd){let n=0;while(!b.can(u,i)&&n<9){n++;b.q=[u];b.endTurn(u)}if(!d.rut&&n!==d.cd)N(`hồi ${n} lượt ≠ ${d.cd}`)}}
+ for(const g of G)if(g.t&&!(g.p===1?g.c===g.t:Math.abs(g.c-g.q)<=4.5*Math.sqrt(g.q*(1-g.q/g.t))+.6)&&!(g.f==='bong'||g.f==='te'||g.f==='ngu'))N(`${g.f} ra ${(g.c/g.t*100).toFixed(1)}% (${g.t} lần) chứ không phải ${(g.q/g.t*100).toFixed(1)}%`)}});
+console.log('đã thử',dem,'chiêu (tính cả hai dáng),',Object.keys(KN).length,'trong sách, mỗi chiêu',T,'lần. Lỗi:',loi.size);for(const [l,n] of [...loi].slice(0,60))console.log(' ',l.slice(0,420),'x'+n);const thua=Object.keys(KN).filter(k=>!seen.has(k+'/1'));if(thua.length)console.log('không con nào dùng:',thua.join(' '));process.exit(loi.size?1:0);

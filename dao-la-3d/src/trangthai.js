@@ -148,7 +148,7 @@ class TrangThai {
   }
   dongBo(c) {
     if (!c || !c.u) return;
-    const fx = c.u.fx || {}, keys = ['bong', 'cham', 'hang', 'uot', 'te', 'ngu', 'nut', 'nhanh', 'gong', 'ne', 'hoi', 'gai', 'nghen', 'cay', 'doc'];
+    const fx = c.u.fx || {}, keys = ['bong', 'cham', 'hang', 'uot', 'te', 'ngu', 'nut', 'nhanh', 'gong', 'ne', 'hoi', 'gai', 'nghen', 'cay', 'doc', 'khoa', 'hen', 'che'];
     for (const k of keys) this.bat(c, k, !!(c.song && fx[k] > 0));
     this.bat(c, 'khien', !!(c.song && c.u.shield > 0));
     this.bat(c, 'dang2', !!(c.song && c.dang === 2));
@@ -183,7 +183,7 @@ class TrangThai {
     for (const [c, o] of this.m) {
       if (!c.song || !c.g.parent) { for (const k in o) { this.bo(o[k]); delete o[k]; } continue; }
       const p = c.g.position, r = c.diem.beo * c.to + .2, cao = c.diem.cao * c.to;
-      let nh = null;
+      let nh = null; const NH = [];
       for (const k in o) {
         const x = o[k];
         if (x.tat) {
@@ -193,7 +193,7 @@ class TrangThai {
           x.t += dt; x.k = Math.min(1, x.t / .3);
         }
         if (this[k]) this[k](L, H, c, x, p, r, cao, t, dt, S * x.k);
-        nh = {
+        const mk = {
           bong: ['#ff4a10', .17 + .06 * Math.sin(t * 7)],
           cham: ['#5b4a86', .24],
           hang: ['#ff2f2f', .14 + .07 * Math.max(0, Math.sin(t * 8))],
@@ -206,8 +206,11 @@ class TrangThai {
           nghen: ['#c82238', .12],
           hoi: ['#28d868', .1],
           dang2: c.id === 'ngheo' ? ['#e6501c', .18 + .05 * Math.sin(t * 7)] : c.id === 'thung' ? ['#29a4e0', .14] : ['#7e2ec4', .16 + .05 * Math.sin(t * 6)],
-        }[k] || nh;
+          khoa: ['#c9a24a', .12], hen: ['#ff7a2a', .1 + .08 * Math.max(0, Math.sin(t * 6))], che: ['#f0d8a0', .08], ngu: ['#8f9ce8', .12], cay: ['#ff6a3a', .1], gai: ['#b88a3a', .08],
+        }[k]; if (mk && !x.tat) NH.push(mk);
       }
+      // dính nhiều thứ cùng lúc thì ánh trên người đổi lần lượt từng màu, không cái nào che cái nào
+      if (NH.length) { const q = t / .8 % NH.length, i = q | 0, f = q - i; nh = [NH[i][0], NH[i][1] * (NH.length > 1 ? .35 + .65 * Math.sin(f * Math.PI) : 1)]; }
       if (!Object.keys(o).length) {
         if (!(c.loeN && c.un.chop.value > .05)) c.un.nhuomK.value = 0;
         c.lat.scale.setScalar(c.to);
@@ -665,6 +668,29 @@ class TrangThai {
   }
 
   // 13. NGHẸN (Khóa kỹ năng 2 & 3): ổ khoá đỏ rực 3D + dấu gạch chéo X rõ nét trước ngực + đai sắt niêm phong
+  // Khoá chiêu: ba ổ khoá nhỏ xoay quanh ngực, xích sáng nối nhau
+  khoa(L, H, c, x, p, r, cao, t, dt, S) {
+    const G = this.nhom(x, (T, gr) => {
+      const o = []; for (let i = 0; i < 3; i++) { const k = new THREE.Group(); T.them(k, T.g.gongKhoa, T.m.satToi, 0, .13, 0); T.them(k, T.g.thanKhoa, T.m.vang, 0, 0, 0); gr.add(k); o.push(k); } return { o };
+    });
+    G.position.set(p.x, p.y + cao * .42, p.z); const d = r * 1.12 + .08;
+    x.P.o.forEach((k, i) => { const a = t * -1.3 + i * 2.094 + c.ph; k.position.set(Math.sin(a) * d, .05 * Math.sin(t * 3 + i), Math.cos(a) * d); k.rotation.set(0, a, 0); k.scale.setScalar(x.k * .78); });
+    for (let i = 0; i < 12; i++) { const a = t * -1.3 + i * .5236 + c.ph; if (i % 4) L.o(SK.quang, p.x + Math.sin(a) * d, p.y + cao * .42 - .05, p.z + Math.cos(a) * d, 0, 0, 0, 0, .05 * x.k, .05 * x.k, 0, 0, sM('#c9b26a'), sM('#fff3c4'), .95, .3); }
+  }
+  // Hẹn nổ: cục than hẹn giờ lơ lửng trên lưng, ngòi cháy, càng sắp nổ càng chớp nhanh
+  hen(L, H, c, x, p, r, cao, t, dt, S) {
+    const con = Math.max(1, c.u.fx.hen || 1), nh = con > 1 ? 4 : 10, pul = .5 + .5 * Math.sin(t * nh), yaw = this.huongCam(p), X = p.x - Math.cos(yaw) * r * .7, Z = p.z + Math.sin(yaw) * r * .7, Y = p.y + cao * .95 + Math.sin(t * 2.2 + c.ph) * .05;
+    L.o(SK.quang, X, Y, Z, 0, 0, 0, 0, (.34 + .12 * pul) * x.k, (.34 + .12 * pul) * x.k, 0, 0, sM('#ff5a14'), sM('#ffd94a'), .55 + .35 * pul, 1);
+    L.o(SK.nut, X, Y, Z, 0, 0, 0, 0, .17 * x.k, .17 * x.k, 0, .3, sM('#3a1f1a'), sM('#ff8a3a'), 1, 0);
+    L.o(SK.lua, X, Y + .24 * x.k, Z, 1, 0, 1, 0, .1 * x.k, .17 * x.k, 0, .6, sM('#ff4a14'), sM('#ffe27a'), 1, .45);
+    x.n = (x.n || 0) + dt; if (x.n > .12) { x.n = 0; L.h('tia', [X, Y + .2, Z], [(Math.random() - .5) * 1.6, 1.4, (Math.random() - .5) * 1.6], { w: .025, h: .1, keo: 1, g: 5, l: .4, mau: '#ffb52a', mau2: '#fff3c4', op: .95 }); }
+  }
+  // Được che: chiếc nón lá xoay chậm che trên đầu
+  che(L, H, c, x, p, r, cao, t, dt, S) {
+    if (typeof LUOI !== 'object' || !LUOI.dc_non) { L.o(SK.sao, p.x, p.y + cao + .2, p.z, 0, 0, 0, 0, .22 * x.k, .22 * x.k, 0, 0, sM('#ffd94a'), sM('#ffffff'), .9, .6); return; }
+    const G = this.nhom(x, (T, gr) => { const m = new THREE.Mesh(hinhLuoi('dc_non'), this.chatNon || (this.chatNon = matDat({ vai: .75, luc: .48 }))); m.castShadow = true; gr.add(m); const B = LUOI.dc_non, w = Math.max(B.hi[0] - B.lo[0], B.hi[2] - B.lo[2]) || 1; return { m, w }; });
+    G.position.set(p.x, p.y + cao * .98 + .06 * Math.sin(t * 2 + c.ph), p.z); x.P.m.rotation.y = t * .8; x.P.m.scale.setScalar(Math.max(.01, x.k * (r * 2 + .25) / x.P.w));
+  }
   nghen(L, H, c, x, p, r, cao, t, dt, S) {
     const G = this.nhom(x, (T, gr) => {
       const khoa = new THREE.Group();

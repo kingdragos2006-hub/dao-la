@@ -41,7 +41,7 @@ class Fight3 extends Fight {
   // ---- luồng trận ----
   async run() {
     H3.ky = H3.kyX = ''; H3.nong = 500; H3.hong = 0; SAN.doLai(); SAN.ngoai = e => this.ngoaiSan(e); SAN.canNo = u => this.b.canNo(u); const c = SAN.cam; c.nc.x = c.nc.z = 0; c.nc.gan = Math.min(c.nc.gan, 1.2); datCo3D();
-    const ra = this.ra = SAN.vao(this.b.units); ra.catch(() => {}); if (SAN.luatN) SAN.luatN.bat(this.luat === 'nuoc' || this.luat === 'ao' || (this.b && this.b.luat === 'nuoc')); if (!calm()) { const a = c.goc0(); c.canh({ nhin: [a.x, a.y, a.z], xa: a.xa * 1.22, goc: a.goc - 24, cao: Math.min(58, a.cao + 9), tranh: 0 }, 1); wait(60).then(() => c.ve(1250)); } tw(420, k => { this.e3 = k; });
+    const ra = this.ra = SAN.vao(this.b.units); ra.catch(() => {}); if (SAN.luatN) SAN.luatN.bat(this.luat); if (!calm()) { const a = c.goc0(); c.canh({ nhin: [a.x, a.y, a.z], xa: a.xa * 1.22, goc: a.goc - 24, cao: Math.min(58, a.cao + 9), tranh: 0 }, 1); wait(60).then(() => c.ve(1250)); } tw(420, k => { this.e3 = k; });
     return super.run();
   }
   async banner(a, s, d, bo) { if (this.ra) { await this.ra; this.ra = null; if (this.dead) return; } return super.banner(a, s, d, bo); }
@@ -119,12 +119,12 @@ class Fight3 extends Fight {
     this.sel = -1; this.soi = -1; this.qs = -1; this.tuiMo = false; this.actU = null; this.tdAnim = null; this.tdPos = null;
     TG.sanTran(b2.units);
     this.v = new Map(b2.units.map(u => { const dead0 = u.hp <= 0; return [u, { dx: 0, dy: dead0 ? 8 : 0, sc: dead0 ? .88 : 1, rot: dead0 ? (u.side ? .14 : -.14) : 0, flash: 0, hp: u.hp, ghost: u.hp, sh: u.shield, no: u.no, fx: Object.assign({}, u.fx), dang: u.dang || 1, dau: Object.assign({}, u.dau), bay: u.bay ? Object.assign({}, u.bay) : null, dk: dead0 ? .72 : 0, a: 1, shk: 0 }]; }));
-    // bảo đảm lưới quái đợt 2 đã sẵn sàng (thường đã tải sẵn từ lúc vào trận)
+    // bảo đảm lưới quái đợt mới đã sẵn sàng (thường đã tải sẵn từ lúc vào trận)
     const cat = b2.units.filter(u => u.side && !daNan(u));
     if (cat.length && typeof CAT !== 'undefined' && CAT.chuan) await CAT.chuan(cat);
     for (const u of b2.units) if (u.side && daNan(u)) hinhLuoi(khoaDang(u));
     if (this.dead || !(this instanceof Fight3)) return;
-    const banP = this.banner('Đợt 2!', '', 560, 1);
+    const banP = this.banner(LOI.dot(this.tran), '', 560, 1);
     H3.ban = 1;
     await SAN.sangDot2(b2.units, gains);
     if (this.dead || !(this instanceof Fight3)) return;
@@ -250,7 +250,7 @@ class Fight3 extends Fight {
   nut2D(id) { if (!this.fn3) { const z0 = zones; zones = []; G.save(); G.beginPath(); G.rect(0, 0, 0, 0); G.clip(); try { super.drawTop(this.geo()); } finally { G.restore(); this.fn3 = {}; for (const z of zones) this.fn3[z.id] = z.fn; zones = z0; } } return this.fn3[id]; }
   drawTop(g, dy = 0) {
     const b = this.b, X0 = this.x, n = X0.luot, hot = n >= HOT, hep = W < 850, vao = id => () => { const f = this.nut2D(id); if (f) f(); H3.ban = 1; }; this.nut2D('bq'); G.save(); G.translate(0, dy); G.fillStyle = grad(G, -OY, 38, ['rgba(12,30,38,.82)', 'rgba(12,30,38,.56)', 'rgba(12,30,38,0)']); G.fillRect(-OX - 1, -OY - 1, (ROT ? PH : PW) / U + 2, 39 + OY);
-    ibtn('bq', 9, 3, 28, 'banhrang', vao('bq')); const w1 = hep ? 116 : 142; tx(this.st.ten, 49, 11, 14, '#fff', { max: w1, out: INK, ow: 3.5 }); const hd = this.tran.tongDot === 2, vw = bh(LOIH.dong(this.tran, n), 49, 27.5, 12.5, hot ? '#ffc07a' : this.luat ? '#ffe9a3' : '#dcebec', { max: hd ? w1 - 24 : w1, out: INK, ow: 3.5 }); if (this.luat) zone('lt', 44, -4, w1 + 6, 44, vao('lt')); if (hd) { const dx = 49 + Math.min(vw, w1 - 24) + 9, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng cả hai đợt mới qua ải'; for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(dx + k * 11, 27.5, 3.5, 0, 7); G.fillStyle = k + 1 === this.tran.dot ? GOLD : 'rgba(255,255,255,.32)'; G.fill(); G.lineWidth = 1.5; G.strokeStyle = INK; G.stroke(); } zone('dot', dx - 8, 14, 28, 26, () => { toast(td + ': ' + cd); H3.ban = 1; }, { ten: td, cau: cd }); }
+    ibtn('bq', 9, 3, 28, 'banhrang', vao('bq')); const w1 = hep ? 116 : 142; tx(this.st.ten, 49, 11, 14, '#fff', { max: w1, out: INK, ow: 3.5 }); const hd = this.tran.tongDot > 1, dtx = LOI.dot(this.tran), dw = hd ? tw_(dtx, 12.5) + 8 : 0, vw = bh(LOIH.dong(this.tran, n), 49, 27.5, 12.5, hot ? '#ffc07a' : this.luat ? '#ffe9a3' : '#dcebec', { max: w1 - dw, out: INK, ow: 3.5 }); if (this.luat) zone('lt', 44, -4, w1 + 6, 44, vao('lt')); if (hd) { const dx = 49 + Math.min(vw, w1 - dw) + 8, td = 'Đợt ' + this.tran.dot + ' trên ' + this.tran.tongDot, cd = 'Đội mình thắng đủ ' + this.tran.tongDot + ' đợt mới qua ải'; tx(dtx, dx, 27.5, 12.5, GOLD, { max: dw, out: INK, ow: 3.5 }); zone('dot', dx - 4, 15, dw + 8, 26, () => { toast(td + ': ' + cd); H3.ban = 1; }, { ten: td, cau: cd }); }
     const td = tocNay();
     this.xTd = nutTran([{ id: 'nk', k: 'nk', ten: 'Nhật ký', on: this.nk.mo, fn: vao('nk') }, { id: 'ba', k: 'tu', ten: 'Tự đánh', on: this.auto, fn: vao('ba') }, { id: 'bs', k: td[2], ten: td[1], on: td[0] !== 1, fn: vao('bs') }], W - 8, 4, 30, W - w1 - 63) - 5;
     if (this.tran.pvp) this.veThanhPvp();

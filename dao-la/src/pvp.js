@@ -464,7 +464,7 @@ function pvpTaoTran(sess, seed, sc, luatIdx, load0, load1) {
     quaDung: [],
     dot: 1,
     tongDot: 1,
-    dich2: null,
+    dots: null,
   };
 }
 

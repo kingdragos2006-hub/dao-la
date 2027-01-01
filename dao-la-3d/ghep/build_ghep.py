@@ -19,10 +19,13 @@ luoi=lambda k:open(f'{DEM}/{k}.js',encoding='utf8').read()
 ES=next((p for b in (R+'/node_modules/.bin/esbuild',R+'/../node_modules/.bin/esbuild') for p in ((b+'.cmd',b) if os.name=='nt' else (b,)) if os.path.exists(p)),None)
 def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì để nguyên
     if not ES: return s
-    return subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,encoding='utf8',check=True).stdout
+    f=f'{DEM}/gon_'+hashlib.md5(s.encode()).hexdigest() # đã gọn lần trước thì lấy lại, khỏi chạy lại esbuild
+    if os.path.exists(f): return open(f,encoding='utf8').read()
+    r=subprocess.run([ES,'--minify-whitespace','--minify-syntax','--charset=utf8','--log-level=error','--target=chrome80'],input=s,capture_output=True,text=True,encoding='utf8',check=True).stdout
+    open(f,'w',encoding='utf8').write(r); return r
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
 than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
 # tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
 TEN={'THREE'}
@@ -31,7 +34,8 @@ for f in ['ghep/src/dau.js']+[f for f in MA if f]:
         m=re.match(r'(?:async )?function\s+(\w+)|class\s+(\w+)',l)
         if m: TEN.add(m[1] or m[2])
         elif re.match(r'(const|let|var)\s',l): TEN.update(re.findall(r'(?:^(?:const|let|var)\s+|,\s*)([A-Za-z_$][\w$]*)\s*=(?![=>])',l))
-dung=lambda s:sorted(k for k in TEN if re.search(r'(?<![\w$])(?:(?<!\.)|(?<=\.\.\.))'+re.escape(k)+r'(?![\w$])',s))
+TU=re.compile(r'(?<![\w$])(?:(?<!\.)|(?<=\.\.\.))[A-Za-z_$][\w$]*')
+dung=lambda s:sorted(TEN&set(TU.findall(s)))
 ma=lambda s:hashlib.sha1(s.encode()).hexdigest()[:8]
 
 ra={}; kho=set() # ra: tên file -> nội dung chưa có mã; kho: tên mà các file con cần

@@ -6,7 +6,7 @@
 // SEED=<số>, LV=<cấp>, DO=1: hai bên đeo đồ bậc 3 cấp 6
 const fs=require('fs'),vm=require('vm'),path=require('path');const S0=(process.env.SRC||path.join(__dirname,'../src'))+'/';const ctx={console,Math,process};vm.createContext(ctx);
 const thay=(s,a,b)=>{if(!s.includes(a))throw new Error('engine.js đã đổi, sửa lại chỗ thay trong bocan.cjs: '+a);return s.replace(a,b)};
-let ma=Object.fromEntries(['data','data2','data3','skills','engine','progress'].map(f=>[f,fs.readFileSync(S0+f+'.js','utf8')]));
+let ma=Object.fromEntries(['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','kit26','engine','progress'].map(f=>[f,fs.readFileSync(S0+f+'.js','utf8')]));
 // bên phải cũng có phần cộng riêng (ht.rieng2); bỏ nhật ký cho nhanh
 ma.engine=thay(ma.engine,'const bo = side ? Object.assign({}, co0, { them: ht.dich || co0.them }) : rg[u.id] || co0','const bo = (side ? ht.rieng2 || {} : rg)[u.id] || co0');
 ma.engine=thay(ma.engine,'ghi(t, u, s, o) {','ghi(t, u, s, o) { return null;');

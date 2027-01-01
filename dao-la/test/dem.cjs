@@ -1,7 +1,7 @@
 // Cân bằng đảo đêm và trận thú câu đố. node test/dem.cjs <từ ải> <đến ải> [số trận] | node test/dem.cjs do [số trận] | node test/dem.cjs canh <từ cành> <đến cành> [số trận]
 // SRC=<thư mục src>: đo bản khác. NG=0.5: người chơi vừa (đánh ngẫu hứng), mặc định 0 là chơi giỏi
 const fs=require('fs'),vm=require('vm'),path=require('path');const S=process.env.SRC?path.resolve(process.env.SRC)+'/':path.join(__dirname,'../src/');const ctx={console,Math};vm.createContext(ctx);
-vm.runInContext(['data','data2','data3','skills','engine','progress'].map(f=>fs.readFileSync(S+f+'.js','utf8')).join('\n')+';this.X={SP_IDS,SPECIES,Battle,rngFrom,DEM,STAGES,demFoes,doFoes,DO_IDS,CAU_DO,newSave,addThu,rollGear,nangGear,powerOfT,EL,hoTro,canhOf,daFoes,daNoise}',ctx);const X=ctx.X;
+vm.runInContext(['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','kit26','engine','progress'].map(f=>fs.readFileSync(S+f+'.js','utf8')).join('\n')+';this.X={SP_IDS,SPECIES,Battle,rngFrom,DEM,STAGES,demFoes,doFoes,DO_IDS,CAU_DO,newSave,addThu,rollGear,nangGear,powerOfT,EL,hoTro,canhOf,daFoes,daNoise}',ctx);const X=ctx.X;
 const F=[];for(const id of X.SP_IDS)if(X.SPECIES[id].mot)F.push([id,0]);else F.push([id,1],[id,2]);
 const r=X.rngFrom(+process.env.SEED||5);const nm=(id,e)=>X.SPECIES[id].ten[e||0];
 const gears=(q,lv)=>{const T={gid:1,xu:1e9,mai:1e9,bag:[]};const o=[];while(o.length<3){const g=X.rollGear(T,r,q,2);if(o.some(k=>k.o===g.o))continue;while(g.lv<lv)X.nangGear(T,g,r);o.push(g)}return o};

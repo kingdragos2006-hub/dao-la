@@ -146,9 +146,25 @@ Object.assign(ICON, {
     a.l('M74 74L88 88M26 74L12 88', 5.5, '#c8362c');
     a.e(50, 44, 12, 12, '#e2452b', { lw: 4.5, sh: [[a.E(50, 44, 5, 5), '#ffe47a']] });
   },
+  // khoá chiêu: ổ khoá đỏ chắn ngang tia sáng kỹ năng
+  fx_khoa: a => {
+    a.p('M50 4L62 30L92 20L74 46L98 62L68 66L66 96L48 72L24 92L30 64L2 58L28 44L12 18L40 30Z', '#c7bda8', { lw: 5 });
+    a.l('M36 48V38Q36 24 50 24Q64 24 64 38V48', 15); a.l('M36 48V38Q36 24 50 24Q64 24 64 38V48', 7, '#e9e2d0');
+    a.p('M28 46H72V80Q72 86 66 86H34Q28 86 28 80Z', '#d5402b', { lw: 6, sh: [['M52 46H76V90H52Z', '#a82f1c']] }); a.e(50, 62, 6, 6, INK, { lw: 0 }); a.l('M50 62V74', 5);
+  },
+  // hẹn nổ: đồng hồ cát cháy ngòi
+  fx_hen: a => {
+    a.p('M24 14H76L56 50L76 86H24L44 50Z', '#dff0f2', { lw: 6 }); a.p('M34 28H66L52 48H48Z', '#ff8a3a', { lw: 0 }); a.p('M30 80Q50 54 70 80Z', '#ff5a24', { lw: 0 }); a.l('M50 48V66', 4, '#ff8a3a');
+    a.l('M18 12H82M18 88H82', 15); a.l('M18 12H82M18 88H82', 7, '#a9713b'); a.p('M84 20Q98 30 88 44Q84 36 78 38Q84 30 84 20Z', '#ffd23e', { lw: 4 });
+  },
+  // được che: chiếc nón lá úp trên trái tim
+  fx_che: a => {
+    a.p('M50 92Q20 74 24 56Q28 44 40 48Q48 50 50 58Q52 50 60 48Q72 44 76 56Q80 74 50 92Z', '#ef5a5a', { lw: 6, sh: [['M52 94Q84 74 78 54L100 60V100Z', '#c43d3d']] });
+    a.p('M50 6L96 48Q50 62 4 48Z', '#ecd3a0', { lw: 6, sh: [['M54 4L100 50L62 56Z', '#c49a5c'], ['M34 24Q50 32 66 24M20 38Q50 50 80 38', '#a87d43', 4]] });
+  },
 });
 Object.assign(FXI, {
   bong: 'fx_bong', uot: 'fx_uot', te: 'fx_te', ngu: 'fx_ngu', cham: 'fx_cham',
   nut: 'fx_nut', cay: 'fx_cay', nghen: 'fx_nghen', hang: 'fx_hang', nhanh: 'fx_nhanh',
-  gong: 'fx_gong', ne: 'fx_ne', hoi: 'fx_hoi', gai: 'fx_gai', doc: 'fx_doc',
+  gong: 'fx_gong', ne: 'fx_ne', hoi: 'fx_hoi', gai: 'fx_gai', doc: 'fx_doc', khoa: 'fx_khoa', hen: 'fx_hen', che: 'fx_che',
 });

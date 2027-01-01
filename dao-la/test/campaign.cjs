@@ -1,6 +1,6 @@
 const fs=require('fs'),vm=require('vm'),path=require('path');const S0=process.env.SRC?path.resolve(process.env.SRC)+'/':path.join(__dirname,'../src/'); // SRC=<thư mục src>: đo bản khác
 const ctx={console,Math,process};vm.createContext(ctx);
-vm.runInContext(['data','data2','data3','skills','engine','progress'].map(f=>fs.readFileSync(S0+f+'.js','utf8')).join('\n')+`;
+vm.runInContext(['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','kit26','engine','progress'].map(f=>fs.readFileSync(S0+f+'.js','utf8')).join('\n')+`;
 // KBO=1: không tính bộ sưu tập; QUA=1: có ăn quà
 function anQua(b){const q=b.thinkQua();if(q){b.an(q[0],q[1]);b.take()}}
 function danh(S,at,foes,rnd,nf,skill,luat){const h=hoTro(S,at);if(process.env.KBO){h.rieng={};h.bau=null}if(!process.env.QUA)h.qua=[];const b=new Battle([teamFor(S,at),foes],rnd,luat||null,h);while(b.next()){if(!b.cur.side&&process.env.QUA){anQua(b);if(b.over)continue}b.auto(b.cur.side?nf:skill);b.take()}for(let j=0;j<3&&process.env.QUA;j++)if(h.qua[j]&&!b.qua[j])S.qua[h.qua[j]]--;return b}

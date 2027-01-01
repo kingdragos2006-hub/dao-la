@@ -74,7 +74,7 @@ const THEM0 = () => ({ mau: 0, thu: 0, toc: 0, cong: 0, chi: 0, khien: 0, nang: 
 function themOf(ks, nen) {
   const o = Object.assign(THEM0(), nen);
   if (ks.includes('thung')) o.khien = r2(o.khien + 8);
-  if (ks.includes('loa')) o.toc = r2(o.toc + 8);
+  if (ks.includes('loa')) o.toc = r2(o.toc + 5);
   if (ks.includes('rua')) o.nang = r2(o.nang + 20);
   if (ks.includes('lac')) o.cong = r2(o.cong + 7);
   return o;
@@ -171,8 +171,8 @@ const NET1_HK = {
   coc: { trung(b, v, u, real) { if (real > 0 && u.hp > 0) { b.net(v); b.raw(u, Math.max(1, Math.round(real * 0.25)), 'dien', `giật lại 25% của ${real}`); } }, tuMat(b, u, n) { const t = b.bat(1 - u.side); if (t) { b.net(u); b.raw(t, Math.max(1, Math.round(n * 0.25)), 'dien', `25% của ${n} máu tự trả`); } } },
   heo: { cuoi(b, u) { b.net(u); b.addNo(u, 12); }, vao: (b, u, v) => r2(1 - 0.04 * (v.dau.xu || 0)) },
   coi: { ra: (b, u, v) => u.mt === v ? r2(1 + 0.12 * u.stk) : 1, xuyen: (b, u, v) => u.mt === v && u.stk >= 3 ? 20 : 0 },
-  mocau: { luot(b, u) { u.gioThuan = 0; if (b.may(45)) { u.gioThuan = 1; b.net(u, 'gió thuận +25%'); b.noDoi(u.side, 6); } } },
-  matna: { dau(b, u) { if (u.soLuot % 2 === 0) { b.net(u, 'trời đổ tối'); b.noDoi(u.side, 8); for (const x of b.live(u.side)) if (x.hp < x.max) b.healU(x, 5); } } },
+  mocau: { luot(b, u) { u.gioThuan = 0; if (b.may(30)) { u.gioThuan = 1; b.net(u, 'gió thuận +25%'); b.noDoi(u.side, 6); } } },
+  matna: { dau(b, u) { if (u.soLuot % 2 === 0) { b.net(u, 'trời đổ tối'); b.noDoi(u.side, 5); for (const x of b.live(u.side)) if (x.hp < x.max) b.healU(x, 3); } } },
   roinuoc: { bay(b, u, v) { if (v && v.hp > 0 && v.no > 0) { b.net(u); b.cuop(u, v, 15); } } },
   kemdao: { danh(b, u, v) { if (v.fx.cham && u.noCham !== b.luotSo) { u.noCham = b.luotSo; b.net(u); b.addNo(u, 10); } } },
 };
@@ -309,13 +309,13 @@ class Battle {
   // luật nhắm vào một con mỗi bên: đầu trận rồi cứ NHIP lượt chạy một lần. k: lần thứ mấy
   luatChung(k) {
     const l = this.luat; if (!l) return; const L = () => this.ghi('info', null, `Luật ${l.ten}:`);
-    if (l.khoa) { const f = this.live(1); for (const u of f) delete u.fx.gong; if (f.length > 1) { L(); this.addFx(f[k % f.length], 'gong', 9); } }
-    if (l.set) { L(); for (const s of [0, 1]) { const t = this.live(s).sort((p, q) => q.hp - p.hp)[0]; if (t) this.matLuat(t, l.set, 'dien', l.set + '% máu tối đa'); } }
-    if (l.setNo) { const ds = [0, 1].map(s => this.live(s).filter(u => u.no > 0).sort((p, q) => q.no - p.no)[0]).filter(Boolean); if (ds.length) { L(); for (const t of ds) this.addNo(t, -l.setNo); } }
+    if (l.khoa) { const f = this.live(1); for (const u of f) delete u.fx.gong; if (f.length > 1) { L(); this.push('luat', { v: f[k % f.length] }); this.addFx(f[k % f.length], 'gong', 9); } }
+    if (l.set) { L(); for (const s of [0, 1]) { const t = this.live(s).sort((p, q) => q.hp - p.hp)[0]; if (t) this.push('luat', { v: t }), this.matLuat(t, l.set, 'dien', l.set + '% máu tối đa'); } }
+    if (l.setNo) { const ds = [0, 1].map(s => this.live(s).filter(u => u.no > 0).sort((p, q) => q.no - p.no)[0]).filter(Boolean); if (ds.length) { L(); for (const t of ds) this.push('luat', { v: t }), this.addNo(t, -l.setNo); } }
   }
   // luật áp dụng cho mọi con: chạy ở đầu lượt của từng con
   luatRieng(u) {
-    const l = this.luat; if (!l) return; let da = 0; const L = () => { if (!da) { da = 1; this.ghi('info', u, `Luật ${l.ten}:`); } };
+    const l = this.luat; if (!l) return; let da = 0; const L = () => { if (!da) { da = 1; this.ghi('info', u, `Luật ${l.ten}:`); this.push('luat', { v: u }); } };
     if (l.hoiV && u.hp < u.max) { L(); this.healU(u, l.hoiV, 'luật ' + l.ten); }
     if (l.nang) { L(); this.addNo(u, l.nang); }
     if (l.uot) { L(); this.addFx(u, 'uot', 2); }
@@ -327,7 +327,7 @@ class Battle {
   luatSau() {
     const l = this.luat; if (!l || !l.cuoiMat) return;
     this.trong = 0; this.ghi('info', null, `Luật ${l.ten}:`);
-    for (const s of [0, 1]) { const t = this.live(s).sort((p, q) => q.hp - p.hp)[0]; if (t) this.matLuat(t, l.cuoiMat, 'dat', l.cuoiMat + '% máu tối đa'); }
+    for (const s of [0, 1]) { const t = this.live(s).sort((p, q) => q.hp - p.hp)[0]; if (t) this.push('luat', { v: t }), this.matLuat(t, l.cuoiMat, 'dat', l.cuoiMat + '% máu tối đa'); }
   }
   // ---- bảo vật làng ---- cach: việc vừa xảy ra; đầy thì đợi hết hành động rồi mới nổi lên
   nap(cach, side) {
@@ -571,7 +571,7 @@ class Battle {
     this.ghi('hit', u, `${G0(v)} nhận ${this.ketQua(dg, o, v, hp0)}${crit ? ', chí mạng' : ''}${chePhan > 0 ? `, ${G0(cb)} chịu thay ${chePhan}` : ''}${chia.length ? `, chia từ ${dg0} nhờ ${NET[pd.ntK].ten}` : ''}.`, { v, d: dg, dGoc: dg0, sh: o.sh, real: o.real, hp0, hp1: v.hp, goc, F, crit, pc,
       ct: this.cachTinh(u, d, goc) + F.map(([t, x]) => ` × ${so(x)} (${t})`).join('') + ` = ${dg0}` });
     if (chePhan > 0) this.raw(cb, chePhan, el, `chịu thay ${v.chePc}% cho ${G0(v)}`);
-    if (chia.length) { this.net(pd); if (pd.ntK === 'phongdat1' && pd.chiaLuot !== this.luotSo && chia.some(([x]) => x.shield > 0)) { pd.chiaLuot = this.luotSo; for (const x of this.live(v.side)) if (x.hp < x.max) this.healU(x, 3); } for (const [x, cho] of chia) if (x.hp > 0) this.raw(x, cho, el, `chia đòn nhờ ${NET[pd.ntK].ten}`); }
+    if (chia.length) { this.net(pd); if (pd.ntK === 'phongdat1' && pd.chiaLuot !== this.luotSo && chia.some(([x]) => x.shield > 0)) { pd.chiaLuot = this.luotSo; for (const x of this.live(v.side)) if (x.hp < x.max) this.healU(x, 2); } for (const [x, cho] of chia) if (x.hp > 0) this.raw(x, cho, el, `chia đòn nhờ ${NET[pd.ntK].ten}`); }
     if (this.pvp) { this.nap('trung', v.side); if (mul > 1) this.nap('khac', u.side); }
     else { if (!v.side) this.nap('trung'); else if (mul > 1) this.nap('khac'); }
     this.sau(v, o.day);
@@ -783,8 +783,8 @@ class Battle {
     if (u.nk.xong && u.hp > 0) u.nk.xong(this, u, dPost, n);
     for (const v of trung) if (v.hp > 0) { if (this.noChung(v.side)) this.addNo(v, NO_BI); else { const m = this.addNo(v, NO_BI, 1); if (m) this.ghi('no', v, `${this.goi(v)} bị đánh trúng, +${m} nộ (thành ${v.no}).`); } }
     if (i !== 3 && u.hp > 0) this.addNo(u, NO_DUNG);
-    if (this.luat && this.luat.lun && i > 0 && u.hp > 0) { this.ghi('info', u, `Luật ${this.luat.ten}:`); this.addFx(u, 'cham', 2); }
-    if (this.luat && this.luat.lunU && i === 3 && u.hp > 0) { this.ghi('info', u, `Luật ${this.luat.ten}:`); this.addFx(u, 'cham', this.luat.lunU); }
+    if (this.luat && this.luat.lun && i > 0 && u.hp > 0) { this.ghi('info', u, `Luật ${this.luat.ten}:`); this.push('luat', { v: u }); this.addFx(u, 'cham', 2); }
+    if (this.luat && this.luat.lunU && i === 3 && u.hp > 0) { this.ghi('info', u, `Luật ${this.luat.ten}:`); this.push('luat', { v: u }); this.addFx(u, 'cham', this.luat.lunU); }
     this.nuaCuoi = 0;
     this.endTurn(u);
   }

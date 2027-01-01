@@ -8,10 +8,10 @@ const TOC_DO = [[.35, 'Chậm', 'f_cham'], [1, 'Vừa', 'vua'], [1.9, 'Nhanh', '
 const NOI = {
   // dựng một trận. at: số ải, { canh }, { dem }, { do }. Trả về phiếu trận T, mọi thứ màn đánh cần đều ở trong đó
   tao(at) {
-    const tr = tranOf(S, at), foes = tr.foes(Math.random), ht = hoTro(S, at), l = tr.luat, d = tr.kieu === 'do', hd = !!tr.haiDot, b = new Battle([teamFor(S, at), hd ? doiDot1(S, at, foes) : foes], Math.random, l, ht);
+    const tr = tranOf(S, at), foes = tr.foes(Math.random), ht = hoTro(S, at), l = tr.luat, d = tr.kieu === 'do', dots = [...doiTruoc(S, at, foes), foes], b = new Battle([teamFor(S, at), dots[0]], Math.random, l, ht);
     // ten, mo, moMs: câu mở trận và để nó bao lâu; dong: đã có kết quả; quaDung: quà đã lấy ra dùng
     return { at, tr, kieu: tr.kieu, st: tr.st, ten: tr.st.ten + (tr.kieu === 'dem' ? ' ban đêm' : ''), mo: l ? `{${luatH(l)}}${l.ten}: ${lc(l.mo)}` : d ? 'Lượt nhanh ×2 · Thắng để rủ về đội' : tr.st.boss ? 'Hạ gục Trùm để qua ải' : 'Hạ gục cả 3 địch', moMs: l || d ? 1500 : 900,
-      sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [], dot: 1, tongDot: hd ? 2 : 1, dich2: hd ? foes : null };
+      sc: scOf(at), luat: l, noise: tr.noise, foes, ht, b, dong: 0, quaDung: [], dot: 1, tongDot: dots.length, dots };
   },
   // người chơi vừa vào trận / đánh xong / bỏ trận. Gọi mấy lần cũng chỉ tính một lần
   vao(T) { if (T.vaoRoi) return; T.vaoRoi = 1; if (T.pvp) return; S.nk.vao++; commit(); },
@@ -19,20 +19,21 @@ const NOI = {
     if (T.dong) return; if (!T.b.over) return vuong(new Error('bao xong ma tran chua xong'), T.at);
     NOI.chia(T);
   },
-  sangDot2(T) {
+  // hạ hết địch của một đợt: dựng đợt kế với đội mình giữ nguyên máu, nộ, quà (hồi thêm 20% máu)
+  sangDot(T) {
     const oldAllies = T.b.units.filter(u => !u.side);
     const oldHp = new Map(oldAllies.map(u => [u.id, u.hp]));
     const ht = Object.assign({}, T.ht, { qua: T.b.qua.slice(), mang: { doi: oldAllies, bauN: T.b.bau ? T.b.bau.n : 0, tk: Object.assign({}, T.b.tk, { vong: 0 }), an_: T.b.an_ } });
-    const b = new Battle([teamFor(S, T.at), T.dich2], Math.random, T.luat, ht);
+    const b = new Battle([teamFor(S, T.at), T.dots[T.dot]], Math.random, T.luat, ht);
     const gains = new Map();
     for (const u of b.units) if (!u.side) {
       const h0 = oldHp.get(u.id) || 0;
       if (h0 > 0 && u.hp > h0) gains.set(u.id, u.hp - h0);
     }
-    Object.assign(T, { ht, b, dot: 2, dong: 0, vaoRoi: 1 });
+    Object.assign(T, { ht, b, dot: T.dot + 1, dong: 0, vaoRoi: 1 });
     return { b, gains };
   },
-  chia(T) { if (T.dong) return; T.dong = 1; if (T.pvp) { TS = 1; if (typeof pvpKetThuc === 'function') return pvpKetThuc(T); return go(new MapScr()); } const win = T.b.over === 1; if (win && T.dot === 1 && T.tongDot === 2) { const { b } = NOI.sangDot2(T); return go(tranMoi(Object.assign({}, T, { b, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
+  chia(T) { if (T.dong) return; T.dong = 1; if (T.pvp) { TS = 1; if (typeof pvpKetThuc === 'function') return pvpKetThuc(T); return go(new MapScr()); } const win = T.b.over === 1; if (win && T.dot < T.tongDot) { const { b } = NOI.sangDot(T); return go(tranMoi(Object.assign({}, T, { b, quaDung: T.quaDung.slice() }))); } TS = 1; const out = settle(S, T.at, win, T.foes, Math.random, T.b.tk); commit(); go(new Result(T.at, out, T.b)); },
   bo(T) { if (T.dong) return; T.dong = 1; TS = 1; if (T.pvp) { if (typeof pvpBoTran === 'function') return pvpBoTran(T); return go(new MapScr()); } S.nk.roi++; commit(); go(veScr(T.at)); },
   // ---- việc trong trận có đụng tới bản lưu ----
   // người chơi dùng kỹ năng ô i lên v; máy tự chọn rồi đánh (cho địch, và cho đội mình lúc tự đánh)
@@ -57,6 +58,8 @@ const NOI = {
 
 /* ===== Chữ và phép tính chung cho mọi màn đánh ===== b: trận, u, v: con thú, k: khoá kỹ năng hoặc quà, i: số ô. Tên thú trong câu có dạng [0Tên] phe mình, [1Tên] phe địch: vẽ bằng gay() và veGay() */
 const LOI = {
+  // nhãn đợt đang đánh trên tổng số đợt
+  dot: T => 'Đợt ' + T.dot + '/' + T.tongDot,
   duNo: { s: '{no}{tich}', c: '#ffe58a', z: 17, nho: 1, life: 800 },
   // chữ nổi lên cho một sự kiện, null nếu sự kiện đó không có chữ. s: chữ (có thể lẫn hình, xem bt.js), c: màu, z: cỡ, sub và sc: dòng nhỏ ở dưới và màu của nó, nho: chữ nhỏ đi kèm, life: hiện bao lâu, mo: có thì là băng chữ giữa màn
   kien(e, b) {

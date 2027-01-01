@@ -28,7 +28,7 @@ function canNho(cx, y, z = 14, c = '#dfeeee') { const s = '{can}' + DIEM_ST, w =
 // ===== Khung đọc: kỹ năng và bị động viết thành đoạn văn liền mạch, số và tên hiệu ứng tô màu, dài thì cuộn =====
 const khucNho = new Map(), GIAN = 1.42, KHIT = 1.34; // giãn dòng thường, và mức khít nhất để khỏi phải cuộn vì dư đúng một dòng
 // hiệu ứng mà kỹ năng (hay bị động) này có: đầu câu chữ nào cũng viết hoa, nên "Hồi", "Chậm" ở đó chỉ tô màu khi đúng là hiệu ứng của nó
-const fxVan = k => KN[k] ? [...KN[k].gay || [], ...KN[k].cho || [], ...KN[k].tu || [], KN[k].neu || []].map(l => l[0]) : Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten));
+const fxVan = k => fxCo(k);
 // ngắt đoạn văn thành dòng, mỗi dòng là các khúc cùng màu [chữ, màu, x]; số đi liền với đơn vị, tên hiệu ứng hai chữ không bẻ đôi. Khung hình nào cũng hỏi nên nhớ lại
 function khucVan(s, w, z, co) {
   const key = [Math.round(z * 10), Math.round(w), Math.round(tw_('Khiên', 20, 'b') * 9), s].join('|'); let v = khucNho.get(key); if (v) return v;
@@ -120,8 +120,8 @@ function chieuMoi(id, f, idx = null, lastK = -1) {
   const loai = typeof loaiKN === 'function' ? loaiKN(k) : [];
   try {
     TG.can(elAm);
-    const treKy = KY_SOM.has(k) ? .06 : d.ult ? .26 : .14;
-    if (KY[k]) { TiengThu.san(['ky_' + KY[k][0]]); TG.phat('ky_' + KY[k][0], { v: KY[k][1] * .95, tre: treKy, uu: 1 }); }
+    const treKy = KY_SOM.has(muonKN(k)) ? .06 : d.ult ? .26 : .14;
+    if (KY[muonKN(k)]) { TiengThu.san(['ky_' + KY[muonKN(k)][0]]); TG.phat('ky_' + KY[muonKN(k)][0], { v: KY[muonKN(k)][1] * .95, tre: treKy, uu: 1 }); }
     if (d.ult) { TG.phat('chieucuoi', { v: .65, uu: 1 }); TG.keu(id, { v: .8, tre: .1 }); TG.phat('cuoi_' + elAm, { v: .82, tre: .38, uu: 1 }); }
     else if (d.suc) TG.phat('trung_' + (d.n ? 'x' : elAm), { v: .75, tre: .24, uu: 1 });
     else if (d.hoi) TG.phat('hoi', { v: .82, tre: .16, uu: 1 });

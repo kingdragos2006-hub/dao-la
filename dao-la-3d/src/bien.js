@@ -93,8 +93,8 @@ const Bien = (() => {
     vePlate(p) {
       const u = p.c.u, K = p.K, hp = Math.ceil(p.hp - .01), kh = Math.round(p.khD), fx = [...p.fx], day = p.noD >= p.can, e = p.est, ky = [u.ten, hp, kh, day ? 1 : 0, fx.join(), p.vang || '', e ? e.t + e.s + e.m : ''].join('|'); if (ky === p.ky) return; p.ky = ky; const q = p.t.k, X1 = K.x + K.W, gi = K.x + K.W / 2;
       p.t.ve(g => {
-        // hiệu ứng: quá số ô thì ô cuối ghi còn mấy cái nữa
-        if (fx.length) { const z = ZF, b = z + 4.2, n = fx.length > K.o ? K.o - 1 : fx.length, them = fx.length - n; let x = gi - ((n + (them ? 1 : 0)) * b - 1) / 2; for (const [k, l] of fx.slice(0, n)) { const m = FX[k].xau ? '#7e2b33' : '#2d6b4f'; rr(x, 1.6, z, z, 5, m, INK, 3.2, g); rr(x, 1.6, z, z, 5, m, '#fff', 1.3, g); icV(g, FXI[k], x + 1.2, 2.6, 13, q); if (l > 0 && l < 9) tx(l, x + z + .2, 1.6 + z - 4, 11.5, '#fff', { g, al: 'center', out: INK, ow: 3.2 }); x += b; } if (them) { rr(x, 1.6, z, z, 5, INK, '#fff', 1.3, g); txE(g, '+' + them, x + z / 2, 1.6 + z / 2, 11.5, '#fff', 13, { al: 'center' }); } }
+        // hiệu ứng: dính bao nhiêu hiện đủ bấy nhiêu, nhiều quá thì ô thu nhỏ và sát lại; cùng loại chồng lớp thì ghi ×số lớp
+        if (fx.length) { const n = fx.length, rg = K.o * (ZF + 4.2), z = n > K.o ? Math.max(9.5, ZF * Math.sqrt(K.o / n)) : ZF, b = Math.min(z + 4.2, rg / n); let x = gi - ((n - 1) * b + z) / 2; for (const [k, l] of fx) { const m = FX[k].xau ? '#7e2b33' : '#2d6b4f'; rr(x, 1.6, z, z, 5, m, INK, 3.2, g); rr(x, 1.6, z, z, 5, m, '#fff', 1.3, g); icV(g, FXI[k], x + 1.2, 2.6, z - 2.2, q); const so = k === 'doc' && u.docLop > 1 ? '×' + u.docLop : l > 0 && l < 9 ? l : ''; if (so) tx(so, x + z + .2, 1.6 + z - 4, 11.5, '#fff', { g, al: 'center', out: INK, ow: 3.2 }); x += b; } }
         // tên nằm giữa, tên dài thì ép hẹp, dài quá thì bớt chữ
         const wT = K.W - (p.vang ? 17 : 0) - (u.boss ? 18 : 0), xT = gi + (u.boss ? 8 : 0) - (p.vang ? 8 : 0), ten = tenGon(u.ten, K.zT, wT, g), wt = Math.min(wT, tw_(ten, K.zT, 'x', g));
         if (u.boss) { const x = xT - wt / 2 - 11, y = K.yT + .5; g.beginPath(); g.moveTo(x - 7, y + 5.4); g.lineTo(x - 8, y - 4); g.lineTo(x - 3.6, y - .4); g.lineTo(x, y - 6.4); g.lineTo(x + 3.6, y - .4); g.lineTo(x + 8, y - 4); g.lineTo(x + 7, y + 5.4); g.closePath(); g.lineJoin = 'round'; g.lineWidth = 4; g.strokeStyle = INK; g.stroke(); g.fillStyle = '#ffcf3f'; g.fill(); g.fillStyle = '#d5402b'; g.beginPath(); g.arc(x, y + 1.8, 1.9, 0, 7); g.fill(); } // dấu trùm
@@ -150,8 +150,9 @@ const Bien = (() => {
 
     // ---- tên kỹ năng ----
     tenKN(c, k, lon) {
-      const d = KN[k]; if (!d) return; this.lon = lon ? c : null; if (!this.knT) this.knT = new Tam(this, 250, 42, null, 4); this.knT.doCo(); const z = lon ? 19 : 14, f = lon ? 'd' : 'x', ic = lon ? 28 : 20, hh = lon ? 34 : 25, w = Math.min(246, tw_(d.ten, z, f, G) + ic + 23), E = EL[c.u.el];
-      const ve = g => { const x = 125 - w / 2, y = 3; if (lon) rr(x + 1, y + 3, w, hh, hh / 2, INK, INK, 3, g); rr(x, y, w, hh, hh / 2, lon ? '#8e2320' : INK, lon ? GOLD : E.l, lon ? 3 : 2.2, g); if (lon) rr(x + 4, y + 4, w - 8, hh - 8, hh / 2, null, 'rgba(255,216,74,.4)', 1.2, g); icV(g, k, x + 6, y + (hh - ic) / 2, ic, this.knT.k); tx(d.ten, x + ic + 11, y + hh / 2 + .5, z, lon ? '#ffe9a3' : '#fff', { g, f, max: w - ic - 20 }); };
+      // băng khi tung chiêu chỉ có tên thú và tên chiêu, không hình, không thông tin nào khác
+      const d = KN[k]; if (!d) return; this.lon = lon ? c : null; if (!this.knT) this.knT = new Tam(this, 260, 54, null, 4); this.knT.doCo(); const z = lon ? 20 : 15, zt = lon ? 12.5 : 11.5, f = lon ? 'd' : 'x', ten = c.u.ten, hh = lon ? 46 : 40, w = Math.min(254, Math.max(tw_(d.ten, z, f, G), tw_(ten, zt, 'b', G)) + 30), E = EL[c.u.el];
+      const ve = g => { const x = 130 - w / 2, y = 3; if (lon) rr(x + 1, y + 3, w, hh, 14, INK, INK, 3, g); rr(x, y, w, hh, 14, lon ? '#8e2320' : INK, lon ? GOLD : E.l, lon ? 3 : 2.2, g); tx(ten, 130, y + zt * .5 + 5, zt, lon ? '#ffd9a0' : E.l, { g, f: 'b', al: 'center', max: w - 20 }); tx(d.ten, 130, y + hh - z * .5 - 5.5, z, lon ? '#ffe9a3' : '#fff', { g, f, al: 'center', max: w - 20 }); };
       this.knT.ve(ve); this.kn = { c, a: c, lon: !!lon, ve, t: 0, song: lon ? 1250 : 900, w0: w, h0: hh + 4, x: 0, y: 0, moi: 1 }; const p = this.tim(c); if (p) p.nong = p.trung = 0;
     }
 
@@ -207,7 +208,7 @@ const Bien = (() => {
         const mx = clamp((p.X - x) / f, -44, K.bw + 44), my = clamp((p.dau + 1 - y) / f, K.yC - 20, day + 52), bx = clamp(mx, K.x + 13, K.x + K.W - 11), by = clamp(my, K.yC + 9, day - 5), ngoai = my > day + 1 || mx < K.x - 2 || mx > K.x + K.W + 2; u.du.value.set(ngoai ? mx : bx, ngoai ? my : by, bx, by); const c2 = u.co.value; u.mr.value.set(Math.min(0, mx - 4), Math.min(0, my - 4), Math.max(c2.x, mx + 4), Math.max(c2.y, my + 4));
         t.m.renderOrder = 1 - clamp(Math.hypot(mx - bx, my - by), 0, 90) * .01; t.dat(x + rx, y, p.k * na, .5, day / (t.cv.height / t.k)); t.mo(p.a * this.aAn * Math.min(1, p.k * 1.6));
       }
-      if (this.kn && ko) { const t = this.knT, k = kn.t, n = calm() ? 1 : k < 170 ? .55 + .45 * EASE.back(k / 170) : 1, a = Math.min(1, k / 70, (kn.song - k) / 160); t.dat(ko.x - 125 * f, ko.y - 1 * f, n, .5, .45); t.mo(clamp(a, 0, 1) * this.aAn * (kn.sau ? 0 : 1)); }
+      if (this.kn && ko) { const t = this.knT, k = kn.t, n = calm() ? 1 : k < 170 ? .55 + .45 * EASE.back(k / 170) : 1, a = Math.min(1, k / 70, (kn.song - k) / 160); t.dat(ko.x - 130 * f, ko.y - 1 * f, n, .5, .45); t.mo(clamp(a, 0, 1) * this.aAn * (kn.sau ? 0 : 1)); }
       if (this.bay.length) { ban = true; this.bayDi(dn, dt, V); } this.ban_ = ban;
     }
     mauHp_(p) { if (!this.mh) { this.mh = {}; this.c1 = mau3('#ff8a3c'); this.c2 = mau3('#8cf08c'); } const c = mauHp(p); return this.mh[c] = this.mh[c] || mau3(c); }

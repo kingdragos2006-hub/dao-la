@@ -248,14 +248,17 @@ function evolve(S, id, nh = 1) { if (!canEvo(S, id)) return false; S.ho -= evoCo
 // đổi sang nhánh kia: tốn hổ phách như lúc tiến hoá, con nào lớn từ bản trước thì được đổi miễn phí một lần (dn)
 const doiNhGia = (S, id) => S.own[id].dn ? 0 : evoCost(id);
 function doiNhanh(S, id) { const o = S.own[id], c = doiNhGia(S, id); if (!o.evo || SPECIES[id].mot || S.ho < c) return false; S.ho -= c; delete o.dn; o.evo = o.evo === 2 ? 1 : 2; return true; }
+// số đợt địch của từng ải (ban đêm cũng vậy): ải đầu một đợt cho quen tay, càng về sau càng đông
+const SO_DOT = [1, 2, 2, 2, 2, 2, 3, 3, 2, 3, 3, 3];
 // Mọi thứ cần biết về một trận. at: số ải, { canh: n } Cây Đa, { dem: i } ải đêm, { do: id } thú câu đố
 function tranOf(S, at) {
-  if (typeof at !== 'object') return { kieu: 'ngay', i: at, st: STAGES[at], sc: STAGES[at].sc || null, luat: STAGES[at].luat || null, noise: foeNoise(at), tran: LV_CAP, haiDot: ![0, 3, 7, 11].includes(at) ? 1 : 0, foes: () => foesFor(at) };
-  if (at.canh) { const st = canhOf(at.canh); return { kieu: 'da', i: 99, st, luat: st.luat, noise: daNoise(at.canh), tran: LV_CAP, haiDot: 0, foes: () => daFoes(at.canh) }; }
-  if (at.dem != null) { const d = DEM[at.dem]; return { kieu: 'dem', i: 99, st: STAGES[at.dem], luat: d.luat, noise: 0.05, tran: d.tran, haiDot: ![0, 3, 7, 11].includes(at.dem) ? 1 : 0, foes: () => demFoes(at.dem) }; }
-  return { kieu: 'do', i: 99, st: { ten: SPECIES[at.do].ten[0], boss: 1 }, luat: null, noise: 0.05, tran: LV_CAP, haiDot: 0, foes: () => doFoes(S, at.do) };
+  if (typeof at !== 'object') return { kieu: 'ngay', i: at, st: STAGES[at], sc: STAGES[at].sc || null, luat: STAGES[at].luat || null, noise: foeNoise(at), tran: LV_CAP, soDot: SO_DOT[at], foes: () => foesFor(at) };
+  if (at.canh) { const st = canhOf(at.canh); return { kieu: 'da', i: 99, st, luat: st.luat, noise: daNoise(at.canh), tran: LV_CAP, soDot: 1, foes: () => daFoes(at.canh) }; }
+  if (at.dem != null) { const d = DEM[at.dem]; return { kieu: 'dem', i: 99, st: STAGES[at.dem], luat: d.luat, noise: 0.05, tran: d.tran, soDot: SO_DOT[at.dem], foes: () => demFoes(at.dem) }; }
+  return { kieu: 'do', i: 99, st: { ten: SPECIES[at.do].ten[0], boss: 1 }, luat: null, noise: 0.05, tran: LV_CAP, soDot: 1, foes: () => doFoes(S, at.do) };
 }
-const doiDot1 = (S, at, dich2) => dich2.filter(f => !f.boss).slice(0, 2).map(f => Object.assign({}, f, { lv: Math.max(1, f.lv - 1) }));
+// các đợt đứng trước đợt cuối: mỗi đợt hai con lính của chính ải đó, xoay vòng nên không đợt nào giống đợt nào; trùm (nếu có) chỉ ra ở đợt cuối
+const doiTruoc = (S, at, cuoi) => { const n = tranOf(S, at).soDot, l = cuoi.filter(f => !f.boss), ra = []; for (let k = 0; k + 1 < n; k++) { const lui = Math.max(1, n - 1 - k), a = l[k * 2 % l.length], b = l[(k * 2 + 1) % l.length]; ra.push((a === b ? [a] : k && l.length < 3 ? [b, a] : [a, b]).map(f => Object.assign({}, f, { lv: Math.max(1, f.lv - lui) }))); } return ra; };
 const teamFor = (S, at) => { const t = tranOf(S, at).tran; return teamUnits(S).map(u => Object.assign(u, { lv: Math.min(u.lv, t), gears: at.dem != null ? u.gears.map(g => g && g.lv > DEM[at.dem].dlv ? Object.assign({}, g, { lv: DEM[at.dem].dlv }) : g) : u.gears })); };
 const stageLv = i => Math.round(STAGES[i].foe.reduce((a, f) => a + f[1], 0) / 3);
 // kết toán sau trận; at: số ải, hoặc { canh: n } nếu là Cây Đa

@@ -751,13 +751,13 @@ function loaiKN(k, dang = 1) {
   const d = (typeof knEff === 'function' && dang === 2) ? knEff(k, 2) : KN[k]; if (!d) return [];
   const L = [], gay = d.gay || [], cho = d.cho || [], tu = d.tu || [];
   if (d.suc) L.push(['Sát thương', '#c43d2b', '#fff']);
-  if (gay.some(g => g[0] === 'te' || g[0] === 'ngu' || g[0] === 'nghen') || d.day) L.push(['Khống chế', '#6a3d9a', '#fff']);
-  if (gay.some(g => g[0] !== 'te' && g[0] !== 'ngu' && g[0] !== 'nghen') || d.cuop || d.tan || d.pha) L.push(['Gây bất lợi', '#a84a1e', '#fff']);
-  if (d.hoi || d.hoiY || d.hut || d.hoiM && !d.suc || cho.some(c => c[0] === 'hoi')) L.push(['Hồi máu', '#2d7a47', '#fff']);
-  if (tu.some(c => c[0] === 'gong')) L.push(['Chắn đòn', '#2b5e88', '#fff']);
+  if (gay.some(g => g[0] === 'te' || g[0] === 'ngu' || g[0] === 'nghen') || d.day || d.khoa) L.push(['Khống chế', '#6a3d9a', '#fff']);
+  if (gay.some(g => g[0] !== 'te' && g[0] !== 'ngu' && g[0] !== 'nghen') || d.cuop || d.cuop_tot || d.tan || d.pha || d.lan_xau || d.keo || d.chuyen || d.no_xau || d.hen) L.push(['Gây bất lợi', '#a84a1e', '#fff']);
+  if (d.hoi || d.hoiT || d.hoiY || d.hut || d.hoiM && !d.suc || cho.some(c => c[0] === 'hoi')) L.push(['Hồi máu', '#2d7a47', '#fff']);
+  if (d.che || tu.some(c => c[0] === 'gong')) L.push(['Chắn đòn', '#2b5e88', '#fff']);
   else if (tu.some(c => c[0] === 'ne' || c[0] === 'gai')) L.push(['Phòng thủ', '#2b6a88', '#fff']);
-  if (d.khien && (!d.suc || d.khien >= 15)) L.push(['Tạo khiên', '#2f7b96', '#fff']);
-  const hoTro = cho.some(c => c[0] === 'hang' || c[0] === 'nhanh') || d.sach || d.nhanh || d.no;
+  if ((d.khien || d.khienT) && (!d.suc || d.khien >= 15)) L.push(['Tạo khiên', '#2f7b96', '#fff']);
+  const hoTro = cho.some(c => c[0] === 'hang' || c[0] === 'nhanh') || d.sach || d.nhanh || d.no || d.rutB;
   const tangSuc = !hoTro && (tu.some(c => c[0] === 'hang' || c[0] === 'nhanh') || d.noM && !d.suc);
   if (hoTro) L.push(['Hỗ trợ', '#b8730c', '#fff']);
   else if (tangSuc) L.push(['Tăng sức', '#b8730c', '#fff']);
@@ -1133,7 +1133,7 @@ function theKN(x, y, w, h, k, el, i, o = {}) {
 const TU_MAU = (() => { const m = {}; for (const k in FX) FX[k].ten.split(' ').forEach((t, i, a) => { (m[t] = m[t] || []).push([a, i, FX[k].xau ? '#b0331f' : '#2d6b4f', k]); }); return m; })();
 // màu của từng chữ: con số và tên hiệu ứng. Đầu câu chữ nào cũng viết hoa, nên "Hồi", "Chậm" ở đó chỉ là tên hiệu ứng khi chính kỹ năng này có nó (co: các hiệu ứng nó có, không đưa thì cứ tô)
 function toMau(ws, co) { const c = ws.map(w => /^[(+−]?\d+([.,]\d+)?%?[),.]*$/.test(w) ? '#8a5200' : null), s = ws.map(w => w.replace(/[(),.:!?“”]/g, '')); for (let i = 0; i < ws.length; i++) for (const [a, j, mau, k] of TU_MAU[s[i]] || []) if (!j && a.every((t, n) => s[i + n] === t) && !(co && (!i || /[.!?”]$/.test(ws[i - 1])) && !co.includes(k))) { a.forEach((_, n) => { c[i + n] = mau; }); break; } return c; }
-const fxCo = k => { const d = KN[k]; if (!d) return NET[k] ? Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten)) : []; const ps = [d, d.dang2, d.sau && d.sau[1], d.khi && d.khi[1], d.bay && d.bay.lam].filter(Boolean); return [...ps.flatMap(p => [...p.gay || [], ...p.cho || [], ...p.tu || [], p.neu || [], p.xa_luot || []]).map(l => l[0]).filter(Boolean)]; };
+const fxCo = k => { const d = KN[k]; return d ? fxCua(d) : NET[k] ? Object.keys(FX).filter(f => NET[k].mo.includes(FX[f].ten)) : []; };
 // một câu của nhanKN() thành dòng biểu tượng: [dòng, màu nền], hoặc null khi nói ra cũng như không
 // khung nhỏ ghi rõ bị khắc, kháng, vô hiệu hệ nào (hiển thị bên trong bảng thuộc tính khi nhấn vào ô hệ)
 function veKhacThu(idZ, x, y, w, el, el2, o = {}) {

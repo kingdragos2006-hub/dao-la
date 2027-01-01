@@ -193,25 +193,21 @@ function dichSheet(u, ve, cho) { // cho: nó đứng chỗ nào, cùng số vớ
 }
 // tab nào đang khoá thì thêm ổ khoá nhỏ ở góc
 const bdKhoaTab = id => { const z = zones.find(k => k.id === id); if (z) ico(G, 'khoa', z.x + z.w - 19, z.y + 1, 18); };
-function dot1Sheet(at, foes, dem) {
-  const ds = doiDot1(S, at, foes), nen = dem ? '#e7e3f3' : '#f7eed7', vien = dem ? '#5b3f8c' : INK;
-  openModal(sheet(420, 214, 'Đợt 1 trên 2', (x, y, w) => {
-    tx('Đội mình thắng đợt 1 rồi gặp đội bên kia ở đợt 2 ngay.', x + w / 2, y + 54, chuMin(13.5), '#5d4a48', { al: 'center', max: w - 32 });
-    const cw = Math.min(176, (w - 44) / 2), ch = 112, x0 = x + (w - cw * ds.length - 12 * Math.max(0, ds.length - 1)) / 2, y0 = y + 76;
-    ds.forEach((f, k) => {
-      const cx = x0 + k * (cw + 12), z = 60;
-      rr(cx, y0, cw, ch, 14, nen, vien, 2.5);
-      mat(f.id, f.evo || 0, cx + (cw - z) / 2, y0 + 8, z);
-      tx(tenThu(f.id, f.evo || 0), cx + cw / 2, y0 + 82, chuMin(14.5), INK, { f: 'b', al: 'center', max: cw - 12 });
-      tx('Cấp ' + f.lv, cx + cw / 2, y0 + 100, chuMin(13), dem ? '#5b3f8c' : RED, { f: 'b', al: 'center', max: cw - 12 });
+// các đợt địch đứng trước đội chính: mỗi đợt một hàng
+function dotSheet(at, foes, dem) {
+  const ds = doiTruoc(S, at, foes), n = ds.length + 1, nen = dem ? '#e7e3f3' : '#f7eed7', vien = dem ? '#5b3f8c' : INK, hh = 62;
+  openModal(sheet(430, 92 + ds.length * (hh + 8), n + ' đợt địch', (x, y, w) => {
+    tx('Hạ hết ' + (n - 1 > 1 ? n - 1 + ' đợt này' : 'đợt này') + ' thì gặp đội chính ở đợt ' + n + '.', x + w / 2, y + 54, chuMin(13.5), '#5d4a48', { al: 'center', max: w - 32 });
+    ds.forEach((d, r) => {
+      const Y = y + 74 + r * (hh + 8); rr(x + 16, Y, w - 32, hh, 14, nen, vien, 2.5); tx('Đợt ' + (r + 1), x + 28, Y + hh / 2, chuMin(14.5), dem ? '#5b3f8c' : RED, { f: 'b', max: 56 });
+      const cw = (w - 32 - 72) / 2; d.forEach((f, k) => { const cx = x + 84 + k * cw; mat(f.id, f.evo || 0, cx, Y + 9, 44); tx(tenThu(f.id, f.evo || 0), cx + 52, Y + 22, chuMin(13.5), INK, { f: 'b', max: cw - 58 }); nhanCap(cx + 51, Y + 34, f.lv, 13); });
     });
   }));
 }
 function bdDot(at, foes, x, y, dem) {
-  if (!tranOf(S, at).haiDot) return;
-  rr(x, y, 32, 18, 9, dem ? '#37326b' : 'rgba(42,24,32,.86)', INK, 2);
-  for (let k = 0; k < 2; k++) { G.beginPath(); G.arc(x + 10 + k * 12, y + 9, 3.5, 0, 7); G.fillStyle = k ? GOLD : 'rgba(255,216,74,.55)'; G.fill(); }
-  zone('dot1', x - 6, y - 6, 44, 30, () => dot1Sheet(at, foes, dem), { ten: 'Ải hai đợt', cau: 'Chạm để xem hai thú của đội bên kia ở đợt 1. Đội mình thắng cả hai đợt mới qua ải.' });
+  const n = tranOf(S, at).soDot; if (n < 2) return;
+  const t = n + ' đợt', z = chuMin(12.5), w = tw_(t, z) + 14, x0 = x + 32 - w; rr(x0, y, w, 20, 10, dem ? '#37326b' : 'rgba(42,24,32,.86)', INK, 2); tx(t, x0 + w / 2, y + 10, z, GOLD, { al: 'center', f: 'b' });
+  zone('dot1', x0 - 6, y - 6, w + 12, 32, () => dotSheet(at, foes, dem), { ten: 'Ải ' + n + ' đợt', cau: 'Chạm để xem địch của từng đợt. Đội mình thắng đủ ' + n + ' đợt mới qua ải.' });
 }
 const docMayMo = () => { try { const r = JSON.parse(localStorage.getItem('daola.maymo')); return r && typeof r.clear === 'number' ? r : null; } catch (e) { return null; } };
 const luuMayMo = o => { try { localStorage.setItem('daola.maymo', JSON.stringify(o)); } catch (e) {} };
