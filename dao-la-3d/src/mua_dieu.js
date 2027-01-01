@@ -222,7 +222,7 @@ DB.quetduoi = async function (c) {
   await DX.lai(a, [{ x: a.g.position.x, y: 1.05, z: a.g.position.z, toc: 5, ban: .1 }], { ms: 250, quay: 0, huong: false }); a.nhun(1, 200, 'back');
   DX.noPhep(DX.duoi(a), 'gio', { n: 8, luc: 1.3, len: 1.5, to: .7, sao: 0 }); HX.den(DX.duoi(a), GIO.lam, 3, 260); SAN.hieu.bui(a.noi('chan').setY(0), 5); await DX.quay(a, -35, 140, 'io'); await wait(70);
   // 2. lao theo đà: phóng chéo ra một bên rồi bẻ cua vào mục tiêu (cua rộng vì đang nhanh), giãn người
-  const dich = a.truoc(q, 1.05), tp = q.g.position, ra = HX.V(tp.x - a.g.position.x, 0, tp.z - a.g.position.z), lc = HX.V(-ra.z, 0, ra.x).normalize().multiplyScalar(.6), giA = a.g.position.clone().lerp(HX.V(dich.x, 0, dich.z), .4); if (giA.clone().add(lc).project(cam.c).y < giA.clone().sub(lc).project(cam.c).y) lc.negate(); const gi = giA.add(lc);
+  const dich = a.truoc(q, 1.05), tp = q.g.position, ra = HX.V(tp.x - a.g.position.x, 0, tp.z - a.g.position.z), lc = HX.V(-ra.z, 0, ra.x).normalize().multiplyScalar(.6), giA = a.g.position.clone().lerp(HX.V(dich.x, 0, dich.z), .4); if (giA.clone().add(lc).project(matCD()).y < giA.clone().sub(lc).project(matCD()).y) lc.negate(); const gi = giA.add(lc);
    const vc = DX.vetCanh(a, { rong: .09 }), lt = HX.lapLanhTheo(() => DX.duoi(a), 900, 50); a.nhun(1.18, 90); a.dong({ than: { r: [30, 0, 0] }, duoi: { r: [-34, 0, 0] }, tayT: { r: [0, 18, 26] }, tayP: { r: [0, -18, -26] } }, 140);
   const ff = MEM.clip(a, 'phi', { rig: 'rong',  lap: 1, k: 1, kc: 1.1, toc: 1.3 }); const v0 = HX.V(gi.x - a.g.position.x, 0, gi.z - a.g.position.z).normalize().multiplyScalar(3);
   await DX.lai(a, [{ x: gi.x, y: .9, z: gi.z, toc: 8.5, ban: 1.1 }, { x: dich.x, y: .55, z: dich.z, toc: 11, ban: .35 }], { v0, gia: 60, quay: 1000, ms: 800 });

@@ -46,7 +46,7 @@ const gay5 = (m, C, t, id, to, L, d0, tren) => { const T = do5(m, id, to), G = {
 // một miếng dính trên người con q: nhớ chỗ dính theo thân nó, nó nghiêng đi đâu miếng theo đó
 const dinh5 = (q, T, p) => { q.g.updateMatrixWorld(true); const b = q.B[q.k.than != null ? q.k.than : q.k.goc], l = b.worldToLocal(p.clone()); HX.them(() => { if (!T.parent) return 1; T.position.copy(b.localToWorld(l.clone())); }); };
 // nổ mừng cho bạn mình: bung ra SAU lưng nó (phía xa máy quay) để mặt và động tác luôn lộ
-const no5 = (m, b, cap = 1, o = {}) => { const t = m.cam.c.position, p = b.g.position, d = v3(p.x - t.x, 0, p.z - t.z).normalize(), r = b.diem.beo * b.to; return m.no_(v3(p.x, b.diem.cao * b.to * .5, p.z).addScaledVector(d, r + .45 + .2 * cap), cap, Object.assign({ khung: 0, vong: 0, dich: m.dat(b) }, o)); };
+const no5 = (m, b, cap = 1, o = {}) => { const t = matCD().position, p = b.g.position, d = v3(p.x - t.x, 0, p.z - t.z).normalize(), r = b.diem.beo * b.to; return m.no_(v3(p.x, b.diem.cao * b.to * .5, p.z).addScaledVector(d, r + .45 + .2 * cap), cap, Object.assign({ khung: 0, vong: 0, dich: m.dat(b) }, o)); };
 // giữ người địch ở chỗ lệch f() (vector sân) từng khung hình, phản ứng trúng đòn không hất nó ra khỏi đồ đang đỡ. Trả về hàm thả
 const giu5 = (q, f) => { let on = 1; HX.them(() => { if (!on) return 1; q.tdN = (q.tdN || 0) + 1; const o = f(), v = v3(o.x, 0, o.z).applyAxisAngle(v3(0, 1, 0), -q.yaw * RAD); q.lat.position.set(v.x, o.y, v.z); }); return () => { if (!on) return; on = 0; q.tdN++; q.lat.position.set(0, 0, 0); }; };
 // </tay5>

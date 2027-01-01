@@ -81,7 +81,7 @@
 
     // ===== Kiện Trời: chồm dậy giơ hai tay kêu oan, mây trên đầu phình ra bay sang đầu bị cáo, rồi sét giáng =====
     async kientroi(c) {
-      const { a, q, H, cam, S } = c, minh = a.s > 0, huong = a.huongToi(q), nguoi = cam.goc0().goc, k1 = a.to || 1, k2 = q.to || 1; c.va = false;
+      const { a, q, H, cam, S } = c, minh = a.s > 0, huong = a.huongToi(q), nguoi = gocCD(), k1 = a.to || 1, k2 = q.to || 1; c.va = false;
       // g1 cận mặt cóc, g2 nhìn bị cáo: gần góc người chơi đang xem nhất mà vẫn thấy mặt, đã lách khỏi con đứng chắn. Cóc xoay chếch về phía máy vì đang kêu Trời chứ chưa nhìn bị cáo
       const g1 = cam.gocTrong(a.noi('tam'), 5.2, minh ? clamp(nguoi, 6, 50) : clamp(nguoi, -92, -50), 20, [a]), yaw = g1 + clamp(lech(huong - g1), -26, 26), xoay = g => Math.abs(g1 - nguoi) + Math.abs(g - g1) + Math.abs(g - nguoi);
       let g2 = cam.gocTrong(q.noi('tam'), 9.4, minh ? clamp(nguoi, -44, 10) : clamp(nguoi, -28, 40), 18, [q]); if (xoay(g2) > 158) { const g = cam.gocTrong(q.noi('tam'), 9.4, clamp(nguoi, -70, 40), 18, [q]); if (xoay(g) < xoay(g2)) g2 = g; } // xoay nhiều quá thì chóng mặt

@@ -1,0 +1,41 @@
+// ===== Rồng Việt (2/1/2027): đầu, chân, chót đuôi. Thân là một khối liền dựng trong src/nuoc.js (rongA) =====
+// Ảnh đã xem trước khi nặn: rồng múa vải của đoàn Tưởng Nghĩa Đường, Chương Mỹ (saigoneer.com, 7/2/2024): mõm vuông há rộng, mũi bè tròn, mắt to lồi, lông mày lửa, răng trắng lộ đều hai hàm;
+// rồng trên Cao đỉnh, Thế Tổ Miếu, Huế (tuoitre.vn, 2/2/2024): sừng nai, bờm vuốt từng dải ra sau, râu mép dài uốn, thân vảy; rồng đá cột chùa Dạm (kienthuc.net.vn, 24/2/2024): mắt tròn lồi, bờm cuộn lớp sau má, móng dài quắp.
+// Chỉ xem ảnh để nắm cấu tạo, lưới nặn mới hoàn toàn. Chạy: node dao-la-3d/models/daocu_rong.mjs [tên...]
+import { fileURLToPath } from 'url';
+import path from 'path';
+import { Mo, xuat, cau, que, hop, day, la } from '../tools/nan.mjs';
+const LUOI_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../luoi') + path.sep;
+const CHI = process.argv.slice(2), { sin, cos, hypot } = Math;
+const lam = async (id, mau, o, f) => { if (CHI.length && !CHI.includes(id)) return; const m = new Mo('dc_' + id, { mau, o: o.o || .04, k: .03, non: o.non ?? .004, bong: o.bong ?? .5, sai: o.sai || .009, nen: 0 }); m.khop('goc', null, [0, 0, 0]); f((c, l, q) => m.mieng('goc', c, l, { sang: o.sang || 0, ...q })); await xuat(m, LUOI_DIR); };
+const hai = f => [-1, 1].flatMap(s => f(s));
+// một dải bờm lửa: gốc to, vuốt ra sau, ngọn hất cong lên. g: xoè ngang, u: chếch lên
+const lua = (x, y, z, L, g, u, r = .15, hat = .28) => { const d = [sin(g), u, -cos(g)], h = hypot(...d), P = t => [x + d[0] / h * L * t, y + d[1] / h * L * t, z + d[2] / h * L * t], a = P(.35), b = P(.72), c = P(1); return day([[x, y, z], [a[0], a[1] - .05, a[2]], [b[0], b[1] + hat * .15, b[2]], [c[0], c[1] + hat, c[2]]], [r, r * 1.1, r * .7, .02]); };
+// đầu rồng: gáy z=-.5 nối vào thân, mõm nhìn +Z, há miệng chừng 35 độ
+const dauRong = (id, mau, o) => lam(id, mau, { o: .042, sai: .0085, bong: .6, ...o }, p => {
+  p('da', [cau([0, .04, -.3], [.46, .44, .5]), cau([0, .16, .1], [.44, .36, .42]), hop([0, .13, .62], [.25, .15, .5], .12), cau([0, .22, 1.16], [.33, .2, .22]), ...hai(s => [cau([s * .24, .2, 1.2], [.17, .15, .17]), cau([s * .36, -.06, .18], [.2, .24, .3]), cau([s * .27, .1, .62], [.1, .13, .3])])], { k: .1 }); // sọ, mõm vuông, mũi bè sư tử, gò má
+  p('da', [day([[0, -.2, -.1], [0, -.44, .32], [0, -.62, .8], [0, -.64, 1.02]], [.3, .25, .2, .16]), ...hai(s => [day([[s * .24, -.2, .0], [s * .24, -.42, .4], [s * .2, -.58, .86]], [.14, .12, .1])])], { k: .07 }); // hàm dưới há
+  p('kem', [...hai(s => [day([[s * .28, .06, 1.16], [s * .33, -.03, .8], [s * .34, -.1, .42], [s * .46, -.12, .2], [s * .56, .02, .22]], [.07, .065, .07, .07, .03]), day([[s * .2, -.5, 1.0], [s * .28, -.4, .62], [s * .32, -.24, .3]], [.06, .06, .05])]), day([[-.28, .06, 1.16], [0, .02, 1.33], [.28, .06, 1.16]], [.07, .075, .07]), day([[-.2, -.5, 1.0], [0, -.52, 1.14], [.2, -.5, 1.0]], [.06, .06, .06])], { k: .02 }); // viền môi thếp vàng cong ở khoé
+  p('mieng', [day([[0, -.14, .1], [0, -.24, .45], [0, -.33, .84]], [.24, .2, .14])], { k: .04 }); p('luoi', [day([[0, -.28, .3], [0, -.42, .7], [0, -.34, 1.06], [0, -.12, 1.3], [0, -.16, 1.44]], [.11, .11, .09, .07, .03])], { k: 0 });
+  p('nanh', hai(s => [que([s * .25, .0, 1.1], [s * .27, -.34, 1.12], .075, .012), que([s * .2, -.5, .96], [s * .24, -.16, 1.0], .065, .012), ...[[.1, 1.27], [.3, .9], [.32, .72], [.33, .54]].map(([x, z]) => que([s * x, -.0, z], [s * x * .96, -.2, z], .055, .014)), ...[[.1, 1.06], [.25, .76], [.28, .58]].map(([x, z]) => que([s * x, -.48 + (1 - z) * .25, z], [s * x, -.3 + (1 - z) * .25, z + .02], .05, .014))]), { k: 0 });
+  p('mat', hai(s => [cau([s * .34, .36, .4], [.17, .18, .18])]), { k: 0, bong: 1 }); p('den', hai(s => [cau([s * .43, .38, .49], [.08, .105, .095])]), { k: 0 }); p('den', hai(s => [cau([s * .2, .26, 1.34], [.07, .05, .05])]), { k: 0 });
+  p('kem', hai(s => [day([[s * .1, .46, .66], [s * .3, .6, .52], [s * .52, .62, .22], [s * .66, .86, -.02]], [.05, .1, .09, .02]), day([[s * .24, .56, .5], [s * .4, .78, .3], [s * .46, 1.0, .1]], [.07, .07, .015])]), { k: .03 }); // lông mày lửa
+  p('kem', [cau([0, .42, .96], [.09, .1, .1]), cau([0, .44, .76], [.08, .09, .09]), cau([0, .5, .52], [.1, .12, .12])], { k: .03 }); // ba cục u dọc sống mũi
+  p('sung', hai(s => [day([[s * .2, .42, -.02], [s * .36, .86, -.2], [s * .42, 1.28, -.56], [s * .62, 1.72, -.82]], [.13, .11, .09, .03]), day([[s * .37, .9, -.24], [s * .62, 1.16, -.08], [s * .72, 1.46, .0]], [.085, .07, .025]), day([[s * .42, 1.24, -.52], [s * .3, 1.5, -.86], [s * .3, 1.74, -1.16]], [.075, .06, .022])]), { k: .03 }); // sừng nai
+  p('bom', [lua(0, .44, -.2, 1.25, 0, .5, .17), ...hai(s => [lua(s * .22, .42, -.22, 1.2, s * .35, .42, .16), lua(s * .4, .26, -.2, 1.15, s * .62, .26, .17), lua(s * .48, .04, -.14, 1.1, s * .8, .06, .17), lua(s * .44, -.2, -.1, 1.0, s * .78, -.16, .16), lua(s * .26, -.36, -.06, .9, s * .45, -.4, .15, .2)])], { k: .03 }); // bờm từng dải
+  p('kem', [lua(0, .5, -.5, .95, 0, .78, .1), ...hai(s => [lua(s * .34, .38, -.48, .95, s * .5, .4, .1), lua(s * .5, .14, -.42, .9, s * .75, .18, .1), lua(s * .5, -.12, -.36, .85, s * .85, -.04, .1)])], { k: .02 });
+  p('bom', [...hai(s => [day([[s * .5, .02, .18], [s * .74, .1, .06], [s * 1.0, .32, -.02]], [.1, .1, .02]), day([[s * .5, -.14, .2], [s * .76, -.16, .1], [s * 1.04, -.02, .04]], [.1, .1, .02]), day([[s * .44, -.3, .2], [s * .66, -.42, .12], [s * .92, -.42, .06]], [.09, .09, .02])])], { k: .03 }); // vây má
+  p('bom', [day([[0, -.76, .98], [0, -1.0, .94], [.03, -1.28, 1.08]], [.12, .1, .015]), ...hai(s => [day([[s * .14, -.72, .86], [s * .2, -.94, .76], [s * .26, -1.16, .82]], [.1, .08, .012]), day([[s * .22, -.58, .6], [s * .3, -.8, .48], [s * .36, -1.0, .5]], [.09, .07, .012])])], { k: .03 }); // râu cằm
+});
+// sơn son thếp vàng, bờm xanh ngọc cho nổi khỏi nền cát lẫn nền cỏ; rồng sét vàng chanh bờm lam; rồng mực lam đen viền sáng
+const DO = { da: '#dc2a1a', kem: '#ffc42e', bom: '#12a08c', sung: '#fff0c8', mat: '#fffbe6', den: '#140a0c', mieng: '#7a0d16', luoi: '#ff7a6a', nanh: '#ffffff' }, SET = { da: '#ffcb1e', kem: '#ffffff', bom: '#3a8cff', sung: '#ffffff', mat: '#ffffff', den: '#16245e', mieng: '#d8480c', luoi: '#ff8a5a', nanh: '#ffffff' }, MUC = { da: '#26306a', kem: '#b8c6ff', bom: '#4a62c8', sung: '#e6ecff', mat: '#ffe07a', den: '#0a0a14', mieng: '#8a1624', luoi: '#ff5a4a', nanh: '#ffffff' };
+await dauRong('rongdau', DO, {}); await dauRong('rongset', SET, { sang: .45, bong: .8 }); await dauRong('rongmuc', MUC, { bong: .85 });
+// chân: gốc ở vai (0,0,0), đùi to, khuỷu gập, lông lửa sau khuỷu, bàn xoè năm móng quắp. Cao chừng 1,1
+const chanRong = (id, mau, o) => lam(id, mau, { o: .048, sai: .011, bong: .6, ...o }, p => {
+  p('da', [day([[0, .04, 0], [.2, -.22, -.16], [.24, -.48, -.1], [.24, -.7, .18]], [.26, .22, .13, .12]), cau([.24, -.78, .28], [.2, .11, .2])], { k: .05 });
+  p('bom', [day([[.2, -.28, -.22], [.26, -.22, -.56], [.3, .02, -.86]], [.13, .11, .015]), day([[.22, -.46, -.18], [.28, -.48, -.5], [.32, -.32, -.76]], [.11, .09, .015]), day([[.1, -.06, -.14], [.18, .06, -.44], [.24, .3, -.62]], [.12, .1, .015])], { k: .03 });
+  p('kem', [-.24, -.08, .08, .24].map(x => day([[.24 + x * .7, -.78, .38], [.24 + x * 1.25, -.72, .6], [.24 + x * 1.5, -.96, .8]], [.085, .08, .014])).concat([day([[.24, -.8, .14], [.24, -.78, -.04], [.24, -.98, -.14]], [.08, .07, .014])]), { k: 0 }); });
+await chanRong('rongchan', DO, {}); await chanRong('rongchan_set', SET, { sang: .4 }); await chanRong('rongchan_muc', MUC, {});
+// chót đuôi: bảy dải lửa xoè, gốc ở 0, toả về -Z
+const duoiRong = (id, mau, o) => lam(id, mau, { o: .048, sai: .011, ...o }, p => { p('bom', [lua(0, 0, .05, 1.7, 0, .12, .17, .4), ...hai(s => [lua(s * .04, .05, .05, 1.35, s * .3, .5, .15, .35), lua(s * .04, -.05, .05, 1.3, s * .36, -.28, .15, .1), lua(s * .05, 0, .05, 1.1, s * .75, .12, .14, .3)])], { k: .04 }); p('kem', [lua(0, .04, .05, 1.15, 0, .3, .12, .2), ...hai(s => [lua(s * .06, .02, .05, .9, s * .5, .22, .1, .2)])], { k: .02 }); });
+await duoiRong('rongduoi', DO, {}); await duoiRong('rongduoi_set', SET, { sang: .4 }); await duoiRong('rongduoi_muc', MUC, {}); await duoiRong('rongduoi_roi', { bom: '#c8321e', kem: '#ffd24a' }, {});

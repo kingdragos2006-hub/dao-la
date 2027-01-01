@@ -106,7 +106,7 @@
 
     // ---- Đập Heo: run bần bật, bụng phình đầy xu, nhảy vọt lên giữa đám địch rồi dộng xuống vỡ tan; lát sau lành lặn hiện về ----
     async dapheo(c) {
-      const { a, ds, H, cam, S } = c, p = a.g.position, tn = S.bien && S.bien.kn, g0 = cam.goc0().goc, CAO = 34, gm = gocMat(a, g0, 20, 6.6), C = choRoi(a, ds, g0, gm, CAO);
+      const { a, ds, H, cam, S } = c, p = a.g.position, tn = S.bien && S.bien.kn, g0 = gocCD(), CAO = 34, gm = gocMat(a, g0, 20, 6.6), C = choRoi(a, ds, g0, gm, CAO);
       const M = ds.flatMap(q => { const w = q.g.position; return [[w.x, -.2, w.z, .5], [w.x, q.diem.cao, w.z, .5, 34]]; }), tren = vuaKhung([...M, [C.x, -.2, C.z, .8], [C.x, 3.55, C.z, .7, 4], [p.x + (C.x - p.x) * .25, 2.95, p.z + (C.z - p.z) * .25, .5]], C.goc, CAO), duoi = vuaKhung([...M, [C.x, -.25, C.z, 1], [C.x, 1.7, C.z, 1]], C.goc, CAO + 2);
       // cận mặt: heo tự xoay về máy một chút cho thấy mặt
       const lm = gan(0, a.nha.yaw - gm), y0 = a.yaw, ym = gan(y0, gm + clamp(lm, -34, 34)), mat = vuaKhung([[p.x, -.22, p.z, .9], [p.x, 2.02, p.z, .9, 10]], gm, 20, 5.6);
@@ -121,7 +121,7 @@
       a.dat({ goc: { s: [1.6, .5, 1.6] } }); p.y = 0; cam.rung(.26); await wait(48); a.lat.scale.setScalar(1e-3); a.dat({ goc: {} });
       const m = [C.x, .6, C.z], vang = +a.u.evo === 1, mau = vang ? ['#f0b92c', '#f9d866', '#c98d14'] : undefined; H.no(m, 'manh', { n: 40, luc: 4.6, len: 5.2, to: 1.5, mau }); H._hatNem('manh', m, mau || ['#ea7a62', '#f9b196', '#d9604a'], 12, 3.4, 5.6, .56, { l: 1.15 }); H.bui([C.x, 0, C.z], 12); H.vong([C.x, .05, C.z], '#f7c52e', 2.6, { ms: 440, day: .19 }); H.muaXu(m, ds.map(q => q.noi('tam'))); S.chamLai(.25, 110);
       await wait(610); S.toi(0, 320); c.va = false; const xong = [];
-      for (let i = 0; i < ds.length; i++) { const q = ds[i], n0 = q.loeN; xong.push(c.trung(i)); if (q.loeN !== n0) { const t = q.noi('tam').lerp(cam.c.position, .06); H.no(t, 'xu', { n: 7, luc: 2.4, len: 3.2, to: 1.15 }); H._hatNem('vien', t.toArray(), HI_MAU.dien, 5, 2.4, 3, .15, { sang: 1.2, l: .5 }); } else c.va = true; await wait(75); c.va = false; }
+      for (let i = 0; i < ds.length; i++) { const q = ds[i], n0 = q.loeN; xong.push(c.trung(i)); if (q.loeN !== n0) { const t = q.noi('tam').lerp(matCD().position, .06); H.no(t, 'xu', { n: 7, luc: 2.4, len: 3.2, to: 1.15 }); H._hatNem('vien', t.toArray(), HI_MAU.dien, 5, 2.4, 3, .15, { sang: 1.2, l: .5 }); } else c.va = true; await wait(75); c.va = false; }
       cam.ve(460);
       // lành lặn hiện về
       a.ve(1); a.n++; p.set(a.nha.x, 0, a.nha.z); a.yaw = a.nha.yaw; mo(a); await wait(16); a.dat({ xu: { p: [0, 1, 0], s: 0 } }); H.no([p.x, .7, p.z], 'dat', { n: 12, luc: 2, len: 2.8, to: 1.2 }); await tw(200, k => a.lat.scale.setScalar(Math.max(1e-3, k)), 'back'); a.lat.scale.setScalar(1);

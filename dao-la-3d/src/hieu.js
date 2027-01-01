@@ -48,7 +48,7 @@ class Hieu {
   get ban() { return this.so > 0 || this.hat.length > 0 || this.nong > 0; }
   datChat(k) { this.nhe = k === 'nhe' ? 1 : 0; for (const [k2, , bong] of HI_HINH) this.kho[k2].castShadow = !!bong && (!this.nhe || k2 === 'tre' || k2 === 'tru' || k2 === 'mai' || k2 === 'canh'); }
   xoa() { this.doi++; this.so = 0; this.hat.length = this.mi.length = 0; this.vua = 1; this.capNhat(0); }
-  _cam(c) { c.getWorldPosition(this.pC); c.getWorldQuaternion(this.qC); }
+  _cam(c) { if (typeof SAN === 'object' && SAN.hieu === this) c = matCD(); c.getWorldPosition(this.pC); c.getWorldQuaternion(this.qC); } // trong trận thì theo mắt sân cố định, không theo máy quay thật
   // ---- nền ----
   _mau(h, k = 1) { if (Array.isArray(h)) return h; const id = h + k; if (this.mm[id]) return this.mm[id]; const c = new THREE.Color(h); return this.mm[id] = [c.r * k, c.g * k, c.b * k]; }
   _sl(n) { return this.nhe ? Math.ceil(n * .5) : n; }

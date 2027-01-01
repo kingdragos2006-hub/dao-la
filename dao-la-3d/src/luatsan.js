@@ -86,7 +86,7 @@ function anhTrang(tron) {
 }
 const lsTrang = (S, tron) => [['trang', tron]];
 // dây đèn lồng giăng phía sau sân
-const lsDen = S => { const g = S.cam.goc0().goc * RAD, n = 7; return [...Array(n)].map((_, i) => { const k = (i - 3) * 1.45, lui = 4.3; return ['dc_denlong', -Math.sin(g) * lui + Math.cos(g) * k, -Math.cos(g) * lui - Math.sin(g) * k, .55, i * 40, 1.05 + .5 * Math.abs(i - 3) / 3 + (i % 2 ? .1 : 0), 1]; }); };
+const lsDen = S => { const g = S.gocCD() * RAD, n = 7; return [...Array(n)].map((_, i) => { const k = (i - 3) * 1.45, lui = 4.3; return ['dc_denlong', -Math.sin(g) * lui + Math.cos(g) * k, -Math.cos(g) * lui - Math.sin(g) * k, .55, i * 40, 1.05 + .5 * Math.abs(i - 3) / 3 + (i % 2 ? .1 : 0), 1]; }); };
 
 class LuatSan {
   constructor(S, L) { this.S = S; this.nuoc = new LuatNuoc(S, L); this.L = L; this.ten = ''; this.C = null; this.V = new Voi(); this.vat = []; this.trang = null; this.t = 0; }
@@ -105,7 +105,7 @@ class LuatSan {
   }
   don() { for (const m of this.vat) { if (m.parent) m.parent.remove(m); if (m.quay) { m.geometry.dispose(); m.material.map.dispose(); m.material.dispose(); } } this.vat = []; this.trang = null; this.C = null; this.ten = ''; this.nuoc.bat(0); }
   // trăng treo ở góc trên bên phải khung nhìn, phía sau đội địch, máy quay xoay đâu cũng thấy
-  treoTrang(m) { const c = this.S.cam.c, d = c.position.distanceTo(v3(ls.tam()[0], .8, ls.tam()[1])) * 1.12, h = Math.tan(c.fov * RAD / 2) * d, q = v3(.47 * h * c.aspect, .6 * h, -d).applyQuaternion(c.quaternion); m.position.copy(c.position).add(q); m.quaternion.copy(c.quaternion); m.scale.setScalar(h * .46); }
+  treoTrang(m) { const c = matCD(), d = c.position.distanceTo(v3(ls.tam()[0], .8, ls.tam()[1])) * 1.12, h = Math.tan(c.fov * RAD / 2) * d, q = v3(.47 * h * c.aspect, .6 * h, -d).applyQuaternion(c.quaternion); m.position.copy(c.position).add(q); m.quaternion.copy(c.quaternion); m.scale.setScalar(h * .46); }
   // luật vừa nổ lên con v
   kich(e) { const c = e.v && this.S.con(e.v); if (!c || calm()) return; if (this.C && this.C.kich) this.C.kich(this.S, c, e); else if (this.ten === 'Nước dâng' && this.S.hieu.nuocVo) this.S.hieu.nuocVo(HI_V(c.noi('chan')), .7, 0); }
   buoc(L, dt) {
