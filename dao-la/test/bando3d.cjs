@@ -53,6 +53,8 @@ function taoFakeCanvas() {
   };
   ctx.window = ctx; ctx.self = ctx; ctx.globalThis = ctx;
   vm.runInNewContext(maSrc, ctx, { filename: 'ma.js' });
+  if (ctx.Tran3D) ctx.Tran3D.them = f => f(M3); vm.runInNewContext(fs.readFileSync(path.join(ROOT, 'dao-la/3d/dao.js'), 'utf8'), ctx, { filename: 'dao.js' }); // lưới của đảo nằm ở file riêng (bản Tết)
+  T('3d/dao.js mang đủ lưới đất và số liệu đảo', !!(M3 && M3.LUOI && M3.LUOI.dao_so && M3.LUOI.dao_da));
 
   T('ma.js xuất đủ Bando3D, DAO_AI, DAO_DAC, DAO_VUNG, daoCao, daoTroi', !!(M3 && M3.Bando3D && M3.DAO_AI && M3.DAO_DAC && M3.DAO_VUNG && M3.daoCao && M3.daoTroi));
   T('DAO_AI có đúng 12 chỗ thật cho 12 ải', M3.DAO_AI.length === 12);
@@ -191,7 +193,7 @@ function taoFakeCanvas() {
       dong() { this.mo_ = 0; _dongCount++; }
     }
     Tran3D.M = Object.assign(Tran3D.M || {}, {
-      Bando3D: FakeBando,
+      Bando3D: FakeBando, LUOI: Object.assign({ dao_so: 1 }, (Tran3D.M || {}).LUOI),
       DAO_AI: Array.from({ length: 12 }, (_, i) => ({ i, x: i - 5, z: 0 })),
       DAO_VUNG: [{ x: -5, z: 2, dist: 16 }, { x: 4, z: 2, dist: 16 }, { x: 1, z: -4, dist: 16 }],
     });

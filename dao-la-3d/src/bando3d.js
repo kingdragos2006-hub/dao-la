@@ -4,7 +4,7 @@
 
 // Bầu trời và ánh sáng theo buổi
 function daoTroi(gio, dem) {
-  if (dem) return { sky: 0x0b1a3c, fog: 0x152a55, sea: 0x0c2a55, sea2: 0x2b6a92, foam: 0x9fc4ea, hSky: 0x6f8fd8, hGnd: 0x2b2748, hI: 1.15, sCol: 0xa9c6ff, sI: 1.25, sPos: [16, 34, -20], rimCol: 0x8f7be0, rimI: 0.35, stars: 1.0, lantern: 1.92, night: 1.0 };
+  if (dem) return { sky: 0x0b1a3c, fog: 0x152a55, sea: 0x0c2a55, sea2: 0x2b6a92, foam: 0x6f97c4, hSky: 0x6f8fd8, hGnd: 0x2b2748, hI: 1.15, sCol: 0xa9c6ff, sI: 1.25, sPos: [16, 34, -20], rimCol: 0x8f7be0, rimI: 0.35, stars: 1.0, lantern: 1.92, night: 1.0 };
   const g = ((gio % 24) + 24) % 24;
   if (g >= 5 && g < 9) return { sky: 0x8fd6ee, fog: 0xd3ecf0, sea: 0x1f93ad, sea2: 0x6fd3cf, foam: 0xfff8ec, hSky: 0xdbeeff, hGnd: 0xc59a68, hI: 1.5, sCol: 0xffdfa8, sI: 2.9, sPos: [32, 24, 16], rimCol: 0xffe3c8, rimI: 0.5, stars: 0, lantern: 0.08, night: 0 };
   if (g >= 9 && g < 16) return { sky: 0x62c6ea, fog: 0xc4e9f2, sea: 0x1583ad, sea2: 0x58cfd0, foam: 0xffffff, hSky: 0xe2f2ff, hGnd: 0xbf9560, hI: 1.6, sCol: 0xfff2d2, sI: 3.0, sPos: [-20, 38, 24], rimCol: 0xcfe8ff, rimI: 0.55, stars: 0, lantern: 0, night: 0 };
@@ -19,7 +19,7 @@ const DAO_NUA = v => { // 1028: RedFormat, 1016: HalfFloatType (bản three rút
 // nạp số liệu đi kèm lưới: cao độ, chỗ đặt, đèn
 function daoNap() {
   const S = typeof LUOI !== 'undefined' && LUOI.dao_so; if (!S || S.xong) return S || null;
-  const u = new Uint16Array(b64(S.h)), h = new Float32Array(u.length); for (let i = 0, p = 0; i < u.length; i++) { p = (i % S.nx ? p : 0) + (u[i] >> 1 ^ -(u[i] & 1)); h[i] = p / 200; }
+  const u = new Uint16Array(xaNen(new Uint8Array(b64(S.h)), S.nx * S.nz * 2).buffer), h = new Float32Array(u.length); for (let i = 0, p = 0; i < u.length; i++) { p = (i % S.nx ? p : 0) + (u[i] >> 1 ^ -(u[i] & 1)); h[i] = p / 200; }
   Object.assign(DAO_LUOI, { nx: S.nx, nz: S.nz, x0: S.x0, z0: S.z0, o: S.o, h }); S.h = null; S.xong = 1; return S;
 }
 
@@ -42,7 +42,7 @@ float ao = vChat.r; sm = mix(sm * mix(toiMau, vec3(1.), .25), sm, smoothstep(.0,
       .replace('#include <normal_fragment_maps>', `if (vanK > .5) normal = normalize(normal - (viewMatrix * vec4(van3, 0.)).xyz * .3);`)
       .replace('#include <emissivemap_fragment>', `{ float nhap = .93 + .07 * sin(gio * 5.3 + vP0.x * 1.3 + vP0.z * .9); float d1 = (vDen.x + vDen.y * tetK) * demK * nhap; totalEmissiveRadiance += sm * denMau * d1 * 2.1 * mix(.55, 1., ao);
 totalEmissiveRadiance += sm * vChat.b * mix(.32, 1.9, demK) * nhap; float vien = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); totalEmissiveRadiance += sm * vien * .22 * ao;
-for (int i = 0; i < 2; i++) { vec3 L = phaoP[i].xyz - vP0; float d2 = dot(L, L); if (phaoP[i].w > .01) totalEmissiveRadiance += sm * phaoM[i] * phaoP[i].w * (.35 + .65 * max(0., dot(normalize(vN0), L * inversesqrt(d2 + .01)))) * 60. / (60. + d2) * mix(.5, 1.5, demK) * ao; } }`)
+for (int i = 0; i < 2; i++) { vec3 L = phaoP[i].xyz - vP0; float d2 = dot(L, L); if (phaoP[i].w > .01) totalEmissiveRadiance += sm * phaoM[i] * phaoP[i].w * (.35 + .65 * max(0., dot(normalize(vN0), L * inversesqrt(d2 + .01)))) * 50. / (50. + d2) * mix(.4, 1.05, demK) * ao; } }`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= mix(.38, 1., ao); reflectedLight.directDiffuse *= mix(.62, 1., ao);');
   };
   m.customProgramCacheKey = () => 'dao'; return m;
@@ -73,13 +73,13 @@ void main() {
   float sp = pow(max(0., dot(Rr, nangH)), 90.); c += nangM * sp * .55; float lap = smoothstep(.62, .8, a.b * .55 + b.b * .55) * (1. - demK * .6); c += nangM * lap * .07;
   if (demK > .01) { float t = dot(Rr, trangH); float dia = smoothstep(.9945, .9965, dot(reflect(-V, normalize(vec3(g.x * .22, 1., g.y * .22))), trangH)); c += vec3(1., .96, .8) * demK * (dia * .95 + pow(max(0., t), 42.) * .38) * mayK; vec2 s = floor(Rr.xz * 46.); float h = fract(sin(dot(s, vec2(12.99, 78.23))) * 43758.5); vec2 f = fract(Rr.xz * 46.) - .5; c += vec3(.8, .9, 1.) * step(.965, h) * (1. - smoothstep(.05, .2, length(f))) * demK * (.5 + .5 * sin(gio * 2. + h * 90.)) * .8; }
   // pháo hoa soi bóng: vệt dài theo sóng
-  for (int i = 0; i < 2; i++) if (phaoP[i].w > .01) { vec3 L = phaoP[i].xyz - vW; vec3 D = normalize(L); float q = max(0., dot(Rr, D)); c += phaoM[i] * phaoP[i].w * (pow(q, 26.) * 1.5 + pow(q, 5.) * .22 + .08 * 40. / (40. + dot(L, L))) * mix(.35, 1., demK); }
-  c += vec3(1., .62, .26) * vTin.z * denNuoc * demK * (.35 + .9 * smoothstep(.45, .75, a.b));
+  for (int i = 0; i < 2; i++) if (phaoP[i].w > .01) { vec3 L = phaoP[i].xyz - vW; vec3 D = normalize(L); float q = max(0., dot(Rr, D)); c += phaoM[i] * phaoP[i].w * (pow(q, 30.) * 1.1 + pow(q, 6.) * .1 + .03 * 40. / (40. + dot(L, L))) * mix(.35, 1., demK); }
+  c += vec3(1., .5, .16) * vTin.z * denNuoc * demK * (.06 + .42 * smoothstep(.5, .78, a.b * .6 + b.b * .4));
   // bọt: viền bờ và từng lớp sóng xô vào
   float al; if (kieu < .5) { float so = sin(sauN * 11. - gio * 1.5 + a.b * 5. + vW.x * .12); float vien = (1. - smoothstep(.02, .16, sauN + (a.b - .5) * .12)), lop = smoothstep(.72, .98, so) * (1. - smoothstep(.15, 1.15, sauN)) * smoothstep(.35, .6, b.b); float fo = clamp(vien + lop * .7, 0., 1.); c = mix(c, bot, fo * .88); al = clamp(mix(.5, 1., smoothstep(.0, 1.3, sauN)) + fo, 0., 1.) * smoothstep(-.01, .05, sauN + .03); }
   else if (kieu < 1.5) { float vien = (1. - smoothstep(0., .1, vTin.y + (a.b - .5) * .08)); c = mix(c, bot, vien * .35); al = mix(.82, .97, k); }
-  else if (kieu < 2.5) { float v2 = texture2D(anhVan, vec2(vW.x * .42, vW.z * .11 - gio * .2)).b; float ven = (1. - smoothstep(.02, .16, vTin.y + (a.b - .5) * .1)); c = mix(c, bot, clamp(ven * .6 + smoothstep(.6, .78, v2) * .34, 0., 1.)); al = mix(.72, .96, smoothstep(.0, .5, vTin.y)); }
-  else { float d = texture2D(anhVan, vec2(vTin.y * .5, vTin.z * .22 + gio * .62)).b, e = texture2D(anhVan, vec2(vTin.y * 1.3 + .4, vTin.z * .4 + gio * .9)).b; float s = smoothstep(.34, .72, d * .6 + e * .5); c = mix(mix(nong, sau, .25), bot, s * .85 + .1); float mep = smoothstep(0., .14, vTin.y) * (1. - smoothstep(.86, 1., vTin.y)); al = mep * (.78 + .22 * s); }
+  else if (kieu < 2.5) { float v2 = texture2D(anhVan, vec2(vW.x * .42, vW.z * .11 - gio * .2)).b; float ven = (1. - smoothstep(.02, .16, vTin.y + (a.b - .5) * .1)); c = mix(c, bot, clamp(ven * .6 + smoothstep(.6, .78, v2) * .34, 0., 1.)); al = mix(.72, .96, smoothstep(.0, .5, vTin.y)) * (1. - smoothstep(15., 17.1, vW.z)); }
+  else { float d = texture2D(anhVan, vec2(vTin.y * .5, vTin.z * .22 + gio * .62)).b, e = texture2D(anhVan, vec2(vTin.y * 1.3 + .4, vTin.z * .4 + gio * .9)).b; float s = smoothstep(.34, .72, d * .6 + e * .5); c = mix(mix(nong, sau, .25), bot, s * .85 + .1); float ma = .1 + .22 * abs(d - .5); float mep = smoothstep(ma * .3, ma, vTin.y) * (1. - smoothstep(1. - ma, 1. - ma * .3, vTin.y)); al = mep * (.78 + .22 * s); }
   float sg = smoothstep(suong.x, suong.y, vF); c = mix(c, suongM, sg); gl_FragColor = vec4(c, al);
   #include <tonemapping_fragment>
   #include <colorspace_fragment>

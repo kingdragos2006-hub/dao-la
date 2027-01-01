@@ -20,7 +20,7 @@ export const ganDuong = (x, z, R0 = 2) => { let b = null, bd = R0, tw = 0, th = 
 // sân phẳng trước công trình: [x, z, nửa rộng, nửa sâu, cao (null: lấy đất ở tâm)]
 export const SAN_PHANG = [[5.9, 4.3, 3.9, 2.9, 2.46], [-3.7, 4.6, 1.7, 1.4, 2.2], [-6.0, 1.75, 1.9, 1.4, 3.3], [5.0, -2.45, 2.2, 1.6, 7.7], [1.8, -3.55, 2.2, 1.7, 9.5], [-2.5, -4.7, 2.5, 1.9, 11.7], [1.4, -6.35, 2.4, 1.8, 15.6], [-6.5, -2.15, 3.3, 2.9, 5.45]];
 const nenSan = (x, z) => { let r = null; for (const [cx, cz, a, b, h] of SAN_PHANG) { const u = (x - cx * W) / a, v = (z - cz * W) / b, q = Math.pow(u * u * u * u + v * v * v * v, .25) * (1 + .1 * N2(x * .7 + cx, z * .7)), dd = (q - 1) * min(a, b); if (dd < 1.4) { const w = 1 - daoEm(-.1, 1.4, dd); if (!r || w > r[0]) r = [w, h]; } } return r; };
-const caoGoc = (x, z) => { let h = D.daoCaoGoc(x / W, z / W) * H; const s = nenSan(x, z); if (s) h = lan(h, s[1], s[0]); const g = ganDuong(x, z); if (g && !g.cau) { const r = g.da ? .75 : .7, w = 1 - daoEm(r, 1.75, g.d); h = lan(h, g.h - .03, w * (s ? 1 - s[0] * .6 : 1)); } const kx = abs(x / W - D.daoKenhX(z / W)), lz = z / W; if (kx < .62 && lz > -2.5 && lz < 3.6) h = min(h, lan(h, -1.3, daoEm(.62, .34, kx) * daoEm(-2.5, -2.1, lz))); return h; };
+const caoGoc = (x, z) => { let h = D.daoCaoGoc(x / W, z / W) * H; const s = nenSan(x, z); if (s) h = lan(h, s[1], s[0]); const g = ganDuong(x, z); if (g && !g.cau) { const r = g.da ? .75 : .7, w = 1 - daoEm(r, 1.75, g.d); h = lan(h, g.h - .03, w * (s ? 1 - s[0] * .6 : 1)); } const kx = abs(x / W - D.daoKenhX(z / W)), lz = z / W; const kr = .62 * sqrt(daoEm(-2.75, -1.35, lz)) * (1 + .12 * N2(x * .9, z * .9)); if (kx < kr && lz > -2.75 && lz < 3.6) h = min(h, lan(h, -1.3, daoEm(kr, kr * .5, kx) * daoEm(-2.75, -2.0, lz))); return h; };
 // lưới cao độ: 0.25 một ô
 const X0 = -31, Z0 = -27, O = .25, NX = round(62 / O) + 1, NZ = round(51 / O) + 1, HH = new Float32Array(NX * NZ); for (let j = 0; j < NZ; j++) for (let i = 0; i < NX; i++) HH[i + j * NX] = caoGoc(X0 + i * O, Z0 + j * O);
 Object.assign(D.DAO_LUOI, { nx: NX, nz: NZ, x0: X0, z0: Z0, o: O, h: HH });
@@ -43,7 +43,7 @@ const ra = (x, y, z) => { // khe dọc và thớ ngang trên vách
 const d3 = (x, y, z) => { const h = cao(x, z), e = .35, gx = (cao(x + e, z) - cao(x - e, z)) / (2 * e), gz = (cao(x, z + e) - cao(x, z - e)) / (2 * e), s = hypot(gx, gz); let d = (y - h) / sqrt(1 + s * s); const nui = daoEm(1.6, -1.2, z / W) * tron01(.8, 1.9, s); if (nui > .01 && abs(d) < 1.2) d -= ra(x, y, z) * nui * 1.15; for (let i = 0; i < NUI.length; i++) { let t = thap(x, y, z, NUI[i], i); if (t < 1.2) { t -= ra(x, y, z) * .9; const k = .7, q = max(k - abs(d - t), 0) / k; d = min(d, t) - q * q * k * .25; } } return d; };
 
 // ---- màu ----
-const M = { cat: so('#e3cb98'), catU: so('#bda273'), co: so('#7fa64a'), co2: so('#96b656'), co3: so('#5f8c44'), dat: so('#a98258'), bun: so('#7a6248'), da: so('#8d8f90'), da2: so('#6d7178'), da3: so('#aba99f'), reu: so('#5e8a47'), reu2: so('#7d9c50'), tro: so('#5b5250'), lua: so('#d9b94e'), lua2: so('#b9b64c'), bo: so('#6c9440'), day: so('#8f9a78'), suong: so('#8fa88a') };
+const M = { cat: so('#e3cb98'), catU: so('#bda273'), co: so('#7f9f50'), co2: so('#98ae5c'), co3: so('#5f8c44'), dat: so('#a98258'), bun: so('#7a6248'), da: so('#8d8f90'), da2: so('#6d7178'), da3: so('#aba99f'), reu: so('#5e8a47'), reu2: so('#7d9c50'), tro: so('#5b5250'), lua: so('#d9b94e'), lua2: so('#b9b64c'), bo: so('#6c9440'), day: so('#8f9a78'), suong: so('#8fa88a') };
 const tuoi = (c, k) => c.map(v => kep(v * k, 0, 255));
 export const mauDat = (x, y, z, n) => { const lx = x / W, lz = z / W, g = (a, b, r, s) => Math.exp(-(((lx - a) / r) ** 2 + ((lz - b) / s) ** 2)), v1 = N2(x * .35, z * .35), v2 = N2(x * 1.1 + 5, z * 1.1), v3 = nhieu(x * .8, y * .8, z * .8);
   let c = pha(M.co, v1 > 0 ? M.co2 : M.co3, min(1, abs(v1) * 1.5)); c = tuoi(c, 1 + v2 * .07);
@@ -70,7 +70,7 @@ export async function nuongDat() {
   console.log('đỉnh', m, 'tam giác', T.length / 3, Date.now() - t0, 'ms');
   // bỏ đáy biển sâu, chia 12 ô rồi giảm lưới cả khối một lần
   let ix = []; for (let i = 0; i < T.length; i += 3) { const y = max(p[T[i] * 3 + 1], p[T[i + 1] * 3 + 1], p[T[i + 2] * 3 + 1]); if (y > -1.15) ix.push(T[i], T[i + 1], T[i + 2]); }
-  const s = MS.getScale(p, 3), [r] = MS.simplifyWithAttributes(new Uint32Array(ix), p, 3, A, 7, [.16, .16, .16, .3, .3, .3, 0], null, (+process.env.TAM || 46000) * 3, .16 / s, []);
+  const s = MS.getScale(p, 3), [r] = MS.simplifyWithAttributes(new Uint32Array(ix), p, 3, A, 7, [.16, .16, .16, .3, .3, .3, 0], null, (+process.env.TAM || 36000) * 3, .16 / s, []);
   console.log('sau giảm', r.length / 3, Date.now() - t0, 'ms');
   return { p, A, r, d3 };
 }
