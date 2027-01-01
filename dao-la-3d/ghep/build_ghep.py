@@ -25,7 +25,7 @@ def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì �
     open(f,'w',encoding='utf8').write(r); return r
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/tt26.js','src/mem.js','src/nuoc.js','src/cayphuong.js','src/demtrang.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/dao_dia.js','src/phao3d.js','src/bando3d.js','src/san_tet.js','ghep/src/tran_ghep.js']
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/tt26.js','src/mem.js','src/nuoc.js','src/cayphuong.js','src/demtrang.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/dao_dia.js','src/phao3d.js','src/dao_may.js','src/bando3d.js','src/san_tet.js','ghep/src/tran_ghep.js']
 # đạo cụ từng con dùng tới (đọc chuỗi trong mã cảnh của nó): vào trận thì giải nén sẵn đúng chừng đó
 cua={}
 for f in sorted(glob.glob(R+'/src/mua_*.js')+glob.glob(R+'/src/nghi_*.js')):
@@ -53,7 +53,7 @@ for k in THU:
 if DC: con('dc','\n'.join(luoi(k) for k in DC))
 if DAO: con('dao','\n'.join(luoi(k) for k in DAO)+d('src/dao_so.js'))
 for v,l in VUNG.items(): con('san/'+v,'\n'.join(luoi(k) for k in l)+('' if v=='da' else d(f'src/canh_{v}.js')))
-ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3','CU','taoSan','dongSan','canhCua','nutGoc','dienHanhTrang','Bando3D','DAO_AI','DAO_DAC','DAO_VUNG','DAO_BAI','daoCao','daoTroi'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
+ra['ma']="if (Tran3D.nhan('ma', '%%MA%%')) (function () {\nconst GOC_TW = tw;\n(function () {\n"+d('lib/three.min.js').rstrip()+'\n'+gon('(function () {\n'+d('ghep/src/dau.js')+than+'\nconst M3 = { '+', '.join(f"{k}: typeof {k} === 'undefined' ? undefined : {k}" for k in sorted(kho|{'SAN','H3','Fight3','CU','taoSan','dongSan','canhCua','nutGoc','dienHanhTrang','Bando3D','DAO_AI','DAO_DAC','DAO_VUNG','DAO_BAI','DAO_KHUNG','daoCao','daoTroi'}))+', chuan: (f, v, bao) => chuan(v, f, bao) }; Tran3D.mo(M3);\n})();')+'})();\n})();\n'
 
 # ---- ghi ----
 shutil.rmtree(RA+'/3d',ignore_errors=True);TEP={}

@@ -229,7 +229,7 @@ class MapScr {
   // vẽ 1 mốc ải gọn bằng hình trên hòn đảo 3D (chỉ ải đang chọn kèm tên nhỏ; ải nên đánh tiếp có mũi tên vàng nảy ngay)
   _pinAi(i, sx, sy, D, cur, open, done) {
     const st = STAGES[i], on = i === this.sel, boss = !!st.boss, f = D ? DEM[i].foe[boss ? 1 : 0] : st.foe[boss ? 1 : 0];
-    const r = (boss ? 21 : on ? 19 : 16.5) * (cur && !calm() ? 1 + .07 * Math.sin(now * .006) : 1);
+    const r = (boss ? 21 : on ? 19 : 16.5) * (1 - .42 * (this._xa || 0)) * (cur && !calm() ? 1 + .07 * Math.sin(now * .006) : 1);
     if (cur && !calm()) {
       const p = (now * .0014) % 1;
       G.save(); G.globalAlpha = (1 - p) * .85; G.beginPath(); G.arc(sx, sy, r + 4 + p * 14, 0, 7); G.strokeStyle = GOLD; G.lineWidth = 3; G.stroke(); G.restore();
@@ -253,7 +253,7 @@ class MapScr {
     G.beginPath(); G.arc(sx, sy, r, 0, 7); G.lineWidth = on ? 3 : 2.5; G.strokeStyle = boss ? GOLD : done ? '#57a84c' : INK; G.stroke();
     if (boss) ico(G, 'i_trum', sx - 9, sy - r - 11, 18);
     if (done) { rr(sx + r * .42 - 7, sy - r * .72 - 7, 15, 15, 4, RED, INK, 1.8); G.strokeStyle = '#fff'; G.lineWidth = 2.5; G.beginPath(); G.moveTo(sx + r * .42 - 3.5, sy - r * .72); G.lineTo(sx + r * .42 - .5, sy - r * .72 + 3); G.lineTo(sx + r * .42 + 4, sy - r * .72 - 3); G.stroke(); }
-    if (D && open) anRow(sx - 19, sy + r - 3, 12, S.dem[i]);
+    if (D && open && !(this._xa > .25)) anRow(sx - 19, sy + r - 3, 12, S.dem[i]);
     if (cur) {
       const by = sy - r - (boss ? 19 : 10) + (calm() ? 0 : Math.sin(now * .007) * 3.5);
       G.save(); G.beginPath(); G.moveTo(sx, by + 8); G.lineTo(sx - 7, by - 4); G.lineTo(sx + 7, by - 4); G.closePath(); G.fillStyle = GOLD; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); G.restore();
@@ -266,10 +266,10 @@ class MapScr {
     zone('nd' + i, sx - r - 6, sy - r - 6, r * 2 + 12, r * 2 + 16, () => { this.sel = i; this.a = st.a; Dao3D.toiAi(i); }, { ten: st.ten, cau: (boss ? 'Có trùm. ' : '') + (!open ? 'Chưa mở' : done ? 'Đã qua' : 'Nên đánh tiếp') });
   }
   _pinDac(id, sx, sy, ic, ten, mo, fn) {
-    const r = 17.5;
+    const r = 17.5 * (1 - .42 * (this._xa || 0));
     G.beginPath(); G.arc(sx, sy + 2.5, r, 0, 7); G.fillStyle = 'rgba(10,18,24,.48)'; G.fill();
     G.beginPath(); G.arc(sx, sy, r, 0, 7); G.fillStyle = mo ? '#fff4d4' : '#58666e'; G.fill(); G.lineWidth = 2.6; G.strokeStyle = mo ? GOLD : INK; G.stroke();
-    ico(G, hinhBT(ic), sx - 12.5, sy - 12.5, 25);
+    ico(G, hinhBT(ic), sx - r * .714, sy - r * .714, r * 1.43);
     if (!mo) ico(G, 'khoa', sx + 5, sy - 16, 14);
     zone(id, sx - r - 6, sy - r - 6, r * 2 + 12, r * 2 + 12, fn, { ten, cau: mo ? 'Chạm để mở ' + ten : 'Qua ải ' + STAGES[DA_MO - 1].ten + ' để mở ' + ten, ic: hinhBT(ic) });
   }
@@ -339,6 +339,7 @@ class MapScr {
     const ds = AREAS.map((a, i) => ({ id: 'ar' + i, k: 'v' + i, ten: i === 2 ? 'Đỉnh Sấm' : a.ten, tat: i === 2 ? 'Đỉnh Sấm' : a.ten, on: i === this.a, khoa: !moV(i), dis: !moV(i) && i !== this.a, so: moV(i) ? dem1(i) : '', cau: moV(i) ? null : 'Hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' thì mở', fn: () => { if (pts && !moV(i)) { toast('Vùng này còn phủ mây mù — hạ trùm ' + STAGES[(D ? i : i - 1) * 4 + 3].ten + (D ? ' ban ngày' : '') + ' để mở'); return; } this.a = i; this.sel = D ? this.demSel(i) : clamp(S.clear, i * 4, i * 4 + 3); if (pts) Dao3D.toiVung(i); } }));
     ds.push({ id: 'dem', k: D ? 'ngay' : 'dem', ten: D ? 'Ngày' : 'Đêm', tat: D ? 'Ngày' : 'Đêm', nen: D ? '#c98412' : '#37326b', khoa: !D && !mo, dis: !D && !mo, cau: !D && !mo ? 'Hạ trùm ' + STAGES[3].ten + ' thì mở' : null, fn: () => { if (pts) { this.dem = D ? 0 : 1; this.sel = this.dem ? this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a) : this.sel; this.a = STAGES[this.sel].a; Dao3D.toiAi(this.sel); if (typeof Nhac !== 'undefined' && Nhac.may) try { Nhac.buoc(); } catch (_) {} } else go(new MapScr(D ? this.sel : this.demSel(mo ? Math.min(this.a, Math.floor(S.clear / 4) - 1) : this.a), !D)); } });
     if (pts) {
+      this._xa = pts.xa || 0; // nhìn từ xa thì mốc nhỏ lại cho khỏi chen nhau
       const vx = this._v3.x, vy = this._v3.y, vw = this._v3.w, vh = this._v3.h;
       let px = 0, py = 0;
       zone('dao3d', vx, vy, vw, vh, null, {

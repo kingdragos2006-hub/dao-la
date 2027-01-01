@@ -5,63 +5,56 @@ const DAO_H = 2.55;
 const daoWX = x => x * DAO_W;
 const daoWZ = z => z * DAO_W;
 
-// Quy hoạch 12 cửa ải theo đúng đặc trưng địa hình từng vùng; cua: điểm đón đường ngay bậc thềm/đầu cầu công trình
+// Đảo lớn (bản 2/1/2027): đất rộng hơn đảo cũ chừng mười mấy lần. Phần đang chơi nằm giữa phía nam, phần còn lại là đất cho các bản đồ sau, phủ mây.
+// Tên ải nào thì thế đất phải ra đúng cái tên ấy; x, z: chỗ đứng của ải, cua: điểm đón đường (độ lệch), r: bán kính mây tan khi ải mở
 const DAO_AI = [
-  // Vùng 0: Bãi Sương (bán đảo đồng bằng tây nam — thoáng rộng, đồng cỏ & ruộng lúa chín vàng)
-  { i: 0, a: 0, x: -8.1, z: 4.5,  loai: 'co',    ten: 'BỜ CỎ',     cua: [0.36, -0.18], bien: 0 },
-  { i: 1, a: 0, x: -6.0, z: 1.9,  loai: 'ruong', ten: 'RUỘNG CẠN', cua: [0.0,  0.58],  bien: 0 },
-  { i: 2, a: 0, x: -3.7, z: 4.6,  loai: 'cong',  ten: 'CỔNG GẠCH', cua: [0.0,  0.72],  bien: 2, cd: ['TAM QUAN RẠNG RỠ', 'MỞ LỐI VÀO LÀNG'] },
-  { i: 3, a: 0, x: -2.0, z: 1.1,  loai: 'ao',    ten: 'AO LÀNG',   cua: [0.0,  1.34],  bien: 1, boss: 1 },
-  // Vùng 1: Vịnh Nồm (bờ vịnh đông nam — bến nước, đầm sen, sân đình gạch Bát Tràng & chợ quê, mũi cầu ngói)
-  { i: 4, a: 1, x: 1.4,  z: 4.6,  loai: 'lay',   ten: 'BÃI LẦY',   cua: [0.46, -0.46], bien: 0 },
-  { i: 5, a: 1, x: 3.4,  z: 1.6,  loai: 'sen',   ten: 'ĐẦM SEN',   cua: [0.0,  1.16],  bien: 1 },
-  { i: 6, a: 1, x: 5.9,  z: 4.1,  loai: 'dinh',  ten: 'SÂN ĐÌNH',  cua: [0.0,  0.72],  bien: 2, cd: ['ĐÌNH LÀNG HỘI MỞ', 'CHỢ QUÊ ĐÔNG VUI'] },
-  { i: 7, a: 1, x: 8.1,  z: 0.4,  loai: 'cau',   ten: 'CẦU GIÓ',   cua: [-0.72, 0.0],  bien: 1, boss: 1 },
-  // Vùng 2: Đỉnh Sấm Khan (cánh cung núi đá phía bắc ôm lưng đảo — sơn môn, miếu rèn, chùa mây, đền thượng)
-  { i: 8, a: 2, x: 5.0,  z: -2.4, loai: 'vach',  ten: 'VÁCH DÊ',   cua: [0.0,  0.82],  bien: 0 },
-  { i: 9, a: 2, x: 1.8,  z: -3.5, loai: 'than',  ten: 'RỪNG THAN', cua: [0.0,  0.56],  bien: 0 },
-  { i: 10,a: 2, x: -2.5, z: -4.6, loai: 'may',   ten: 'ĐƯỜNG MÂY', cua: [0.0,  0.68],  bien: 1 },
-  { i: 11,a: 2, x: 1.4,  z: -6.3, loai: 'sam',   ten: 'ĐỈNH SẤM',  cua: [0.0,  0.82],  bien: 2, cd: ['ĐỀN THƯỢNG UY NGHI', 'SẤM DẬY TRỜI NAM'], boss: 1 },
+  // Vùng 0: Bãi Sương, bờ tây: bờ đê cỏ sát biển, ruộng nẻ, cổng gạch đầu làng, ao giữa làng
+  { i: 0, a: 0, x: -9.5, z: 10.0,  loai: 'co',    ten: 'BỜ CỎ',     cua: [0.2, -0.4],  bien: 0, r: 4.6 },
+  { i: 1, a: 0, x: -6.0, z: 4.8,   loai: 'ruong', ten: 'RUỘNG CẠN', cua: [0.0, 1.25],  bien: 0, r: 4.2 },
+  { i: 2, a: 0, x: -1.8, z: 7.6,   loai: 'cong',  ten: 'CỔNG GẠCH', cua: [0.0, 0.9],   bien: 2, r: 4.0, cd: ['TAM QUAN RẠNG RỠ', 'MỞ LỐI VÀO LÀNG'] },
+  { i: 3, a: 0, x: 1.1,  z: 3.0,   loai: 'ao',    ten: 'AO LÀNG',   cua: [-0.1, 1.75], bien: 1, r: 4.0, boss: 1 },
+  // Vùng 1: Vịnh Nồm, phía đông nam: bãi lầy cửa sông, đầm sen, sân đình, cầu qua eo biển lộng gió
+  { i: 4, a: 1, x: 5.5,  z: 8.5,   loai: 'lay',   ten: 'BÃI LẦY',   cua: [0.0, -1.15], bien: 0, r: 4.2 },
+  { i: 5, a: 1, x: 8.5,  z: 3.4,   loai: 'sen',   ten: 'ĐẦM SEN',   cua: [0.1, 2.35],  bien: 1, r: 4.2 },
+  { i: 6, a: 1, x: 13.5, z: 5.2,   loai: 'dinh',  ten: 'SÂN ĐÌNH',  cua: [0.0, 1.75],  bien: 2, r: 4.4, cd: ['ĐÌNH LÀNG HỘI MỞ', 'CHỢ QUÊ ĐÔNG VUI'] },
+  { i: 7, a: 1, x: 18.65, z: 8.5,  loai: 'cau',   ten: 'CẦU GIÓ',   cua: [-1.5, 0.0],  bien: 1, r: 4.4, boss: 1 },
+  // Vùng 2: Đỉnh Sấm Khan, phía bắc: chân vách đá có dê, rừng cháy trên thềm núi, đường sống núi nổi trên mây, chóp cao nhất đảo
+  { i: 8, a: 2, x: 13.5, z: -1.7,  loai: 'vach',  ten: 'VÁCH DÊ',   cua: [0.0, 1.0],   bien: 0, r: 4.4 },
+  { i: 9, a: 2, x: 7.5,  z: -5.0,  loai: 'than',  ten: 'RỪNG THAN', cua: [0.2, 1.4],   bien: 0, r: 4.2 },
+  { i: 10,a: 2, x: 1.0,  z: -7.5,  loai: 'may',   ten: 'ĐƯỜNG MÂY', cua: [0.0, 0.0],   bien: 1, r: 4.6 },
+  { i: 11,a: 2, x: 5.5,  z: -12.5, loai: 'sam',   ten: 'ĐỈNH SẤM',  cua: [-0.4, 0.6],  bien: 2, r: 5.4, cd: ['ĐỀN THƯỢNG UY NGHI', 'SẤM DẬY TRỜI NAM'], boss: 1 },
 ];
 const DAO_DAC = {
-  da:  { id: 'da',  x: -6.5, z: -2.1, a: 0, ten: 'CÂY ĐA',   cua: [0.14, 0.82] },
-  bat: { id: 'bat', x: -0.9, z: 5.3,  a: 0, ten: 'TRỐN TÌM', cua: [-0.12, 0.02] },
+  da:  { id: 'da',  x: -6.5, z: -2.5, a: 0, ten: 'CÂY ĐA',   cua: [0.2, 1.5], r: 4.6 },
+  bat: { id: 'bat', x: -0.4, z: 9.9,  a: 0, ten: 'TRỐN TÌM', cua: [-0.1, -0.1], r: 3.4 },
 };
 const DAO_VUNG = [
-  { x: -5.1, z: 2.8,  dist: 16.5 },
-  { x: 4.5,  z: 2.9,  dist: 16.5 },
-  { x: 1.2,  z: -4.2, dist: 16.5 },
+  { x: -4.2, z: 6.2,  dist: 22 },
+  { x: 11.6, z: 5.6,  dist: 24 },
+  { x: 7.0,  z: -7.0, dist: 25 },
 ];
 const DAO_BAI = [
-  { x0: -8.6, x1: -2.5, z0: 0.4,  z1: 5.2 },
-  { x0: 1.5,  x1: 7.4,  z0: 0.5,  z1: 5.0 },
-  { x0: -3.6, x1: 5.5,  z0: -6.0, z1: -1.8 },
+  { x0: -10.5, x1: 2.6, z0: 1.0,   z1: 9.8 },
+  { x0: 4.0,   x1: 16.4, z0: 2.0,  z1: 9.0 },
+  { x0: 0.5,   x1: 15.5, z0: -8.5, z1: -0.4 },
 ];
+// giới hạn kéo và phóng của máy quay (đơn vị đảo)
+const DAO_KHUNG = { x0: -12, x1: 21.5, z0: -14.5, z1: 11, gan: 10.2, xa: 92 };
+// khung thế giới của cả đảo lớn và của phần đang chơi, ô chia lưới
+const DAO_TO = { x0: -102, z0: -98, w: 204, d: 144 }, DAO_CHOI = { x0: -36, z0: -44, w: 98, d: 80 };
+const DAO_O = 18, DAO_OX = 12, daoO = (X, Z) => Math.floor((X - DAO_TO.x0) / DAO_O) + Math.floor((Z - DAO_TO.z0) / DAO_O) * DAO_OX;
 
-// Dòng Sông Làng uốn lượn tự nhiên từ khe thác núi bắc đổ ra cửa vịnh phía nam
-function daoSuoiX(z) {
-  return -0.05 + Math.sin(z * 0.52 + 0.4) * 0.58 + Math.cos(z * 0.24) * 0.14;
-}
-function daoKenhX(z) {
-  return 8.05 + Math.sin(z * 0.85) * 0.22;
-}
+// Sông Làng: từ chân thác dưới sống núi chảy về nam, đổ ra biển bên rìa bãi lầy
+const DAO_SONG = { z0: -4.5, z1: 11.6 };
+function daoSuoiX(z) { return 3.6 + Math.sin(z * 0.42 + 0.4) * 0.9; }
+function daoSuoiR(z) { return 0.5 + Math.max(0, z + 4.5) * 0.024 + Math.max(0, z - 6.4) * 0.17; }
 
-// Hình dáng tự nhiên uốn lượn đa thùy của 2 hồ nước lớn (Ao Làng & Đầm Sen — đồng nhất từ địa hình, shader, mặt nước tới thú bơi!)
-function daoHoAoR(a) {
-  return 1.0 - 0.14 * Math.cos(2 * a - 0.6) + 0.13 * Math.sin(3 * a - 0.4) + 0.06 * Math.cos(4 * a + 0.8);
-}
-function daoHoAoD(x, z) {
-  const dx = (x + 2.30) / 1.68, dz = (z - 1.00) / 1.44;
-  return Math.hypot(dx, dz) / daoHoAoR(Math.atan2(dz, dx));
-}
-function daoHoSenR(a) {
-  return 1.0 + 0.14 * Math.cos(2 * a + 0.65) + 0.12 * Math.sin(3 * a + 0.5) - 0.06 * Math.cos(4 * a - 0.5);
-}
-function daoHoSenD(x, z) {
-  const dx = (x - 3.30) / 1.76, dz = (z - 1.48) / 1.48;
-  return Math.hypot(dx, dz) / daoHoSenR(Math.atan2(dz, dx));
-}
-
+// Hai hồ nước: bờ uốn nhiều múi, dùng chung cho đất, mặt nước và thú bơi
+function daoHoAoR(a) { return 1.0 - 0.14 * Math.cos(2 * a - 0.6) + 0.13 * Math.sin(3 * a - 0.4) + 0.06 * Math.cos(4 * a + 0.8); }
+function daoHoSenR(a) { return 1.0 + 0.12 * Math.cos(2 * a + 0.65) + 0.1 * Math.sin(3 * a + 0.5) - 0.06 * Math.cos(5 * a - 0.5); }
+const DAO_HO = { ao: { x: 1.1, z: 3.0, rx: 1.62, rz: 1.38, rf: daoHoAoR }, sen: { x: 8.3, z: 3.4, rx: 2.35, rz: 1.95, rf: daoHoSenR } };
+const daoHoD = (h, x, z) => { const dx = (x - h.x) / h.rx, dz = (z - h.z) / h.rz; return Math.hypot(dx, dz) / h.rf(Math.atan2(dz, dx)); };
+const daoHoAoD = (x, z) => daoHoD(DAO_HO.ao, x, z), daoHoSenD = (x, z) => daoHoD(DAO_HO.sen, x, z);
 
 // nhiễu êm hai chiều, -1..1
 const daoBam = (x, z) => { let h = Math.imul(x, 374761393) + Math.imul(z, 668265263) | 0; h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296; };
@@ -72,42 +65,50 @@ function daoNhieu(x, z) {
 const daoKep = (v, a, b) => v < a ? a : v > b ? b : v;
 const daoEm = (a, b, v) => { v = daoKep((v - a) / (b - a), 0, 1); return v * v * (3 - 2 * v); };
 
-// Thế đất gốc (chưa san nền đường). Đồng bằng thấp ven biển, gò làng, rồi khối núi đá vôi dựng đứng ở phía bắc.
-function daoCaoGoc(x, z) {
-  const g = (cx, cz, rx, rz) => { const dx = (x - cx) / rx, dz = (z - cz) / rz; return Math.exp(-(dx * dx + dz * dz)); };
-  let m =
-    g(-6.3, 3.3,  4.4, 3.7) * 1.18 + g(-3.4, 3.1,  3.7, 3.6) * 1.05 + g(-6.5, -2.1, 3.1, 2.7) * 1.15 + g(-1.0, 5.2,  2.15, 1.92) * 0.8 +
-    g(4.6,  3.1,  4.55, 3.55) * 1.19 + g(1.6,  4.2,  2.4, 2.2) * 0.88 + g(8.2,  0.4,  2.75, 2.15) * 0.98 + g(0.6,  0.7,  4.4, 3.2) * 0.86 +
-    g(1.1,  -4.8, 6.4, 3.6) * 1.38 + g(-2.8, -4.6, 3.3, 2.8) * 1.06 + g(5.0,  -2.6, 3.2, 2.7) * 1.04;
-  m -= g(2.9,  7.2,  2.3, 1.7) * 0.72 + g(8.9,  3.5,  1.8, 1.9) * 0.65 + g(-9.8, 0.2,  2.2, 2.0) * 0.68 + g(-4.7, 7.3,  2.2, 1.5) * 0.56 + g(8.2,  -2.4, 1.9, 1.6) * 0.52;
-  m += daoNhieu(x * 0.7 + 3, z * 0.7) * 0.06 + daoNhieu(x * 1.9, z * 1.9 + 7) * 0.025;
-  if (m < 0.34) return -0.95 + (Math.max(0, m) / 0.34) * 0.9;
-  let h = (m - 0.34) * 0.36;
-  h -= g(-8.1, 4.5, 1.75, 1.65) * 0.10 + g(1.4,  4.6, 1.65, 1.55) * 0.32 + g(-0.9, 5.3, 1.55, 1.45) * 0.28;
-
-  // gò làng: chân thoải, mặt phẳng để dựng nhà
-  const go = (cx, cz, rx, rz, pw) => { const dx = (x - cx) / rx, dz = (z - cz) / rz; return 1 / (1 + Math.pow(dx * dx + dz * dz, pw)); };
-  h += go(-6.0, 1.9, 1.95, 1.65, 2.2) * 0.84 + go(-3.7, 4.6, 1.5, 1.4, 2.4) * 0.42 + go(5.9, 4.1, 2.2, 1.8, 2.6) * 0.72 + go(8.1, 0.4, 1.65, 1.35, 2.6) * 0.66 + go(-6.5, -2.1, 2.15, 1.85, 2.6) * 1.55;
-
-  // khối núi đá vôi: méo miệng vách bằng nhiễu để vách có khe, có mũi, không tròn đều
-  if (z < 0.6) {
-    const wx = x + daoNhieu(x * 1.5 + 11, z * 1.5) * 0.24 + daoNhieu(x * 4.1, z * 4.1 + 5) * 0.09, wz = z + daoNhieu(x * 1.5, z * 1.5 + 23) * 0.24 + daoNhieu(x * 4.1 + 9, z * 4.1) * 0.09;
-    const vach = (cx, cz, rx, rz, pw) => { const dx = (wx - cx) / rx, dz = (wz - cz) / rz; return 1 / (1 + Math.pow(dx * dx + dz * dz, pw)); };
-    const wallN = 1 / (1 + Math.exp((wz + 1.82 + Math.sin(x * 0.38) * 0.30) * 4.4));
-    h += wallN * vach(1.2, -4.6, 6.1, 3.7, 3.4) * 1.7;
-    h += vach(5.0,  -2.4, 1.62, 1.42, 4) * 1.42 + vach(1.8,  -3.5, 1.78, 1.45, 4) * 1.5 + vach(-2.5, -4.6, 1.85, 1.55, 4) * 2.3 + vach(1.4,  -6.3, 1.9, 1.5, 4.4) * 3.9;
-  }
-  // ruộng bậc thang ở Ruộng Cạn
-  const rw = g(-6.2, 1.9, 2.3, 1.9);
-  if (rw > 0.16) { const u = h * 5.2, fl = Math.floor(u), fr = u - fl, bac = (fl + (fr < 0.72 ? fr * 0.06 : 0.0432 + (fr - 0.72) / 0.28 * 0.9568)) / 5.2, w = Math.min(1, (rw - 0.16) / 0.2); h = h * (1 - w) + bac * w; }
-  h += daoNhieu(x * 1.1, z * 1.1 + 40) * 0.022;
-
-  const dA = daoHoAoD(x, z); if (dA < 1.15) h = Math.max(0.16, h - Math.pow(Math.max(0, 1 - dA * dA / 1.3225), 1.1) * 0.42);
-  const dS = daoHoSenD(x, z); if (dS < 1.15) h = Math.max(0.16, h - Math.pow(Math.max(0, 1 - dS * dS / 1.3225), 1.1) * 0.44);
-  if (z > -2.15 && z < 7.0) { const ds = Math.abs(x - daoSuoiX(z)), rong = 0.58 + (z > 4.2 ? (z - 4.2) * 0.22 : 0); if (ds < rong) { const t = 1 - ds / rong; h -= t * t * (3 - 2 * t) * 0.30 * Math.min(1, (z + 2.15) / 0.45); } }
-  if (z > -2.3 && z < 3.5) { const dk = Math.abs(x - daoKenhX(z)); if (dk < 0.72) { const t = Math.min(1, (1 - dk / 0.72) * 1.5); h -= t * t * (3 - 2 * t) * 0.95; } }
-  return Math.max(-0.95, h);
+// ---- thế đất ----
+// bờ biển: gộp mềm nhiều thùy. Âm là trong đất, đơn vị đảo.
+const DAO_THUY = [[-7, 4, 8, 8.2], [2, 2, 11, 8.5], [13, 0, 9, 8.2], [4, -10, 14, 9], [-10, 8.2, 3.6, 3], [5.2, 8, 3.4, 2.7], [13.5, 4.5, 5, 4], [16.0, 7.9, 1.75, 1.7], [21.4, 8.6, 1.95, 1.75], [-0.4, 9.4, 2.2, 1.9],
+  [-21, -3, 15, 14], [-29, -11, 10, 12.5], [-18, 9, 8.5, 4.2], [-9, -24, 20, 13], [15, -26, 18, 11], [28, -12, 10, 14], [30, 2, 6, 7], [-32, 10, 3.6, 2.8], [34.5, 12, 2.6, 2.2]];
+const DAO_VINH = [[11.2, 10.9, 4.0, 3.2], [-4.2, 12.4, 2.6, 2.2], [22.5, 2.2, 2.6, 3.2]];
+const daoBau = (x, z, [cx, cz, rx, rz]) => { const a = (x - cx) / rx, b = (z - cz) / rz, k = Math.hypot(a, b); return (k - 1) * Math.min(rx, rz); };
+function daoBo(x, z) {
+  let d = 99; for (const e of DAO_THUY) { const q = daoBau(x, z, e); if (q > d + 2) continue; const k = 1.3, t = Math.max(k - Math.abs(d - q), 0) / k; d = Math.min(d, q) - t * t * k * 0.25; }
+  for (const e of DAO_VINH) { const q = -daoBau(x, z, e), k = 0.8, t = Math.max(k - Math.abs(d - q), 0) / k; d = Math.max(d, q) + t * t * k * 0.25; }
+  // eo biển dưới Cầu Gió: lạch nước chảy giữa mũi đất và hòn ngoài, rộng chừng hai đơn vị
+  { const q = 1.0 + 0.12 * Math.sin(z * 1.7) - Math.abs(x - 18.65 - Math.sin(z * 0.5) * 0.15); if (z > 4) d = Math.max(d, q - 1.6 * (1 - daoEm(4, 6.6, z))); }
+  return d + daoNhieu(x * 0.42 + 3, z * 0.42 + 9) * 0.5 * daoEm(0, 3, Math.hypot(x - 18.6, z - 8.5)) + daoNhieu(x * 1.3, z * 1.3) * 0.14;
 }
+const daoMax = (a, b, k) => { const t = Math.max(k - Math.abs(a - b), 0) / k; return Math.max(a, b) + t * t * k * 0.25; };
+// sống núi: đường mòn chạy trên đỉnh, hai sườn dốc xuống biển mây, dẫn tới chóp cao nhất (cao tính theo thế giới)
+const DAO_SONGNUI = [[6.3, -5.9, 7.0], [4.2, -6.6, 9.6], [2.4, -7.2, 12.2], [1.0, -7.5, 13], [-0.5, -8.9, 15], [1.1, -10.9, 17.5], [3.3, -12.1, 21], [5.5, -12.5, 25.6]];
+function daoSongNui(x, z) { let m = -99; for (let i = 0; i < DAO_SONGNUI.length - 1; i++) { const A = DAO_SONGNUI[i], B = DAO_SONGNUI[i + 1], ux = B[0] - A[0], uz = B[1] - A[1], t = daoKep(((x - A[0]) * ux + (z - A[1]) * uz) / (ux * ux + uz * uz), 0, 1), d = Math.hypot(x - A[0] - ux * t, z - A[1] - uz * t), h = A[2] + (B[2] - A[2]) * t - (Math.sqrt(d * d + 0.09) - 0.3) * (3.1 + 1.1 * daoEm(16, 24, A[2] + (B[2] - A[2]) * t)); if (h > m) m = h; } return m; }
+function daoCaoW(x, z) {
+  const d = daoBo(x, z); if (d > 0) return -0.1 - 2.35 * (1 - Math.exp(-d * 0.62)) + 0.12 * daoNhieu(x * 1.7, z * 1.7) * Math.min(1, d);
+  const go = (cx, cz, rx, rz, p) => { const a = (x - cx) / rx, b = (z - cz) / rz; return 1 / (1 + Math.pow(a * a + b * b, p)); }, n1 = daoNhieu(x * 0.5 + 3, z * 0.5), n2 = daoNhieu(x * 1.4, z * 1.4 + 7);
+  let h = 1.35 * (1 - Math.exp(d * 1.5)) + 0.5 * daoEm(0.8, 4, -d) + (n1 * 0.28 + n2 * 0.1) * daoEm(0.2, 1.6, -d);
+  // gò đất: bờ đê cỏ ở mép tây nam, gò Cây Đa, nền làng, nền đình, hai mũi đất giữ đầu cầu
+  h += go(-9.3, 9.7, 2.7, 1.1, 2.2) * 1.1 + go(-6.5, -2.5, 2.9, 2.5, 2.2) * 2.9 + go(-1.8, 7.3, 2.4, 1.6, 2) * 0.35 + go(13.5, 4.9, 3.1, 2.4, 2.6) * 0.75 + go(16.2, 8.0, 1.3, 1.1, 2.4) * 0.5 + go(21.4, 8.6, 1.3, 1.1, 2.4) * 0.6;
+  // đất ngoài: đồi thấp để lượn, núi dựng bằng mô hình riêng
+  const ngoai = daoEm(0.5, 5, Math.max(-14 - x, x - 24, -17 - z)); h += ngoai * (1.8 + 2.6 * daoNhieu(x * 0.22, z * 0.22 + 5)) * daoEm(0.5, 4, -d);
+  // ruộng nẻ: mặt phẳng, bậc nhẹ
+  { const w = go(-6.25, 4.35, 2.7, 1.95, 4); h += (1.95 + 0.12 * Math.round((x + 6.2) * 0.45) - h) * w; }
+  // núi: méo miệng vách bằng nhiễu để có khe, có mũi
+  if (z < 1.6) {
+    const wx = x + daoNhieu(x * 0.9 + 11, z * 0.9) * 0.34 + daoNhieu(x * 2.6, z * 2.6 + 5) * 0.1, wz = z + daoNhieu(x * 0.9, z * 0.9 + 23) * 0.34 + daoNhieu(x * 2.6 + 9, z * 2.6) * 0.1;
+    h = daoMax(h, daoSongNui(wx, wz), 1.6);
+    // thềm Rừng Than, bậc thềm dẫn lên từ chân Vách Dê
+    { const a = (wx - 7.6) / 2.9, b = (wz + 5.4) / 2.2, k = 1 / (1 + Math.pow(a * a + b * b, 3)); h = daoMax(h, 5.5 * k + h * (1 - k) * 0.6, 0.6); }
+    // Vách Dê: mặt nam dựng đứng, có gờ hẹp cho dê đứng, lưng thoải về bắc
+    { const a = (wx - 13.5) / 2.75, mat = -2.95 + Math.sin(x * 1.3) * 0.16, kx = 1 / (1 + Math.pow(a * a, 5)), v = mat - wz; let c = v > 0 ? 9.6 * daoEm(0, 0.34, v) * (1 - daoEm(3.0, 6.0, v)) : 0; if (v > 0 && v < 0.9) { c = 9.6 * (daoEm(0, 0.1, v) * 0.34 + daoEm(0.26, 0.36, v) * 0.33 + daoEm(0.54, 0.66, v) * 0.33); } h = daoMax(h, c * kx, 0.5); }
+  }
+  // bãi lầy cửa sông: bùn phẳng sát mặt biển, chỗ trũng đọng nước
+  { const w = go(5.6, 8.75, 2.35, 1.75, 3); h += (0.16 + n2 * 0.1 + daoNhieu(x * 2.3 + 40, z * 2.3) * 0.13 - h) * w; }
+  const dA = daoHoAoD(x, z); if (dA < 1.5) { h += (1.75 - h) * daoEm(1.5, 1.15, dA); if (dA < 1.12) h -= Math.pow(Math.max(0, 1 - dA * dA / 1.2544), 1.1) * 1.15; }
+  const dS = daoHoSenD(x, z); if (dS < 1.45) { h += (1.5 - h) * daoEm(1.45, 1.12, dS); if (dS < 1.1) h -= Math.pow(Math.max(0, 1 - dS * dS / 1.21), 1.1) * 1.05; }
+  if (z > DAO_SONG.z0 - 0.3 && z < 12) { const r = daoSuoiR(z), ds = Math.abs(x - daoSuoiX(z)), t0 = daoEm(DAO_SONG.z0 - 0.2, DAO_SONG.z0 + 0.5, z); if (ds < r * 1.25) { const t = 1 - ds / (r * 1.25); h -= t * t * (3 - 2 * t) * (0.85 + 0.35 * daoEm(4, 9, z)) * t0; } }
+  return h;
+}
+function daoCaoGoc(x, z) { return daoCaoW(x, z) / DAO_H; }
 
 // Lưới cao độ đã san nền (nướng sẵn trong 3d/dao.js). Chưa nạp thì dùng thế đất gốc.
 const DAO_LUOI = { nx: 0, nz: 0, x0: 0, z0: 0, o: 1, h: null };
@@ -130,20 +131,14 @@ function daoDoDoc(x, z) {
 // Nguồn chân lý duy nhất phân định ranh giới ĐẤT - NƯỚC
 function daoNuocInfo(x, z) {
   const h = daoCao(x, z);
-  if (h <= 0.14) return { nuoc: true, loai: 'bien', h };
   if (daoHoAoD(x, z) < 1.0) return { nuoc: true, loai: 'ao', h };
   if (daoHoSenD(x, z) < 1.0) return { nuoc: true, loai: 'sen', h };
-  if (z > -2.02 && z < 6.7) {
-    const rong = 0.52 + (z > 4.3 ? (z - 4.3) * 0.2 : 0);
-    if (Math.abs(x - daoSuoiX(z)) < rong) return { nuoc: true, loai: 'song', h };
-  }
-  if (z > -1.9 && z < 3.15) {
-    if (Math.abs(x - daoKenhX(z)) < 0.46) return { nuoc: true, loai: 'kenh', h };
-  }
+  if (z > DAO_SONG.z0 + 0.2 && z < 10.4 && Math.abs(x - daoSuoiX(z)) < daoSuoiR(z) * 0.92) return { nuoc: true, loai: 'song', h };
+  if (h <= 0.03) return { nuoc: true, loai: 'bien', h };
   return { nuoc: false, loai: 'dat', h };
 }
 
-function datLienAnToan(wx, wz, rW = 0.4, minH = 0.24) {
+function datLienAnToan(wx, wz, rW = 0.4, minH = 0.1) {
   const pts = [[0, 0]];
   if (rW > 0.05) {
     for (let k = 0; k < 8; k++) {
@@ -163,20 +158,21 @@ function datLienAnToan(wx, wz, rW = 0.4, minH = 0.24) {
 // ---- đường đi ----
 // Mỗi tuyến: [kiểu, các điểm]. kiểu 'dat' đường đất làng, 'da' đường đá núi.
 const DAO_TUYEN = (() => {
-  const c = i => { const m = DAO_AI[i]; return [m.x + m.cua[0], m.z + m.cua[1]]; }, da = [DAO_DAC.da.x + DAO_DAC.da.cua[0], DAO_DAC.da.z + DAO_DAC.da.cua[1]], bat = [DAO_DAC.bat.x + DAO_DAC.bat.cua[0], DAO_DAC.bat.z + DAO_DAC.bat.cua[1]], cx = daoSuoiX(3.1);
+  const c = i => { const m = DAO_AI[i]; return [m.x + m.cua[0], m.z + m.cua[1]]; }, k = d => [DAO_DAC[d].x + DAO_DAC[d].cua[0], DAO_DAC[d].z + DAO_DAC[d].cua[1]];
   return [
-    ['dat', [[-8.06, 4.48], c(0), [-6.88, 3.68], [-6.2, 3.05], c(1)]],
-    ['dat', [[-6.2, 3.05], [-5.28, 3.3], [-4.86, 4.52], [-4.32, 5.28], c(2), [-3.7, 4.6], [-3.7, 3.84], [-2.92, 3.04], c(3)]],
-    ['dat', [c(3), [-1.22, 2.78], [cx - 0.56, 3.1], [cx + 0.56, 3.1], [1.62, 3.08], [2.32, 2.95], c(5), [4.38, 2.62], [5.48, 2.02], [6.38, 1.08], c(7)]],
-    ['dat', [[-5.28, 3.3], [-4.38, 2.35], [-4.55, 0.9], [-5.3, -0.1], da]],
-    ['dat', [c(2), [-2.52, 5.32], bat]],
-    ['dat', [[1.62, 3.08], [1.94, 3.58], c(4)]],
-    ['dat', [[4.38, 2.62], [5.08, 3.18], [5.56, 3.78]]],
-    ['dat', [[8.84, 0.40], [9.48, 0.68]]],
-    ['da', [[6.38, 1.08], [6.35, 0.1], [5.9, -0.75], c(8)]],
-    ['da', [c(8), [3.95, -1.96], [2.85, -2.36], [1.82, -2.50], [0.55, -2.62], [-0.82, -2.98], [-1.85, -3.48], c(10)]],
-    ['da', [[1.82, -2.50], c(9)]],
-    ['da', [[-1.92, -3.68], [-1.34, -4.58], [-0.36, -5.12], [0.66, -5.36], c(11)]],
+    ['dat', [[-9.55, 10.0], c(0), [-8.7, 8.0], [-7.3, 6.7], c(1)]],
+    ['dat', [c(1), [-4.6, 6.9], [-3.2, 8.55], c(2), [-1.8, 7.6], [-1.75, 6.4], [-0.6, 5.35], c(3)]],
+    ['dat', [c(3), [2.5, 5.15], [3.4, 5.35], [4.7, 5.6], [5.6, 5.95], [5.5, 6.7], c(4)]],
+    ['dat', [[5.6, 5.95], [7.1, 6.15], c(5)]],
+    ['dat', [c(5), [10.7, 6.1], [12.1, 6.75], c(6)]],
+    ['dat', [c(6), [14.9, 7.25], [16.0, 8.15], [17.15, 8.5]]],
+    ['dat', [[20.15, 8.5], [21.3, 8.7]]],
+    ['da', [[14.9, 7.25], [16.7, 5.4], [16.9, 2.6], [15.3, 0.1], c(8)]],
+    ['da', [c(8), [11.6, -1.2], [9.7, -2.2], c(9)]],
+    ['da', [c(9), [7.4, -4.9], [6.3, -5.9], [4.2, -6.6], [2.4, -7.2], c(10)]],
+    ['da', [c(10), [-0.5, -8.9], [1.1, -10.9], [3.3, -12.1], c(11)]],
+    ['dat', [[-4.6, 6.9], [-3.5, 4.9], [-3.6, 2.4], [-5.2, 0.2], k('da')]],
+    ['dat', [c(2), [-1.1, 9.2], k('bat')]],
   ];
 })();
 // cong mềm qua các điểm, chia đều theo quãng (đơn vị thế giới)
