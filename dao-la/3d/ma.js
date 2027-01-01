@@ -1,4 +1,4 @@
-if (Tran3D.nhan('ma', 'eb9b47d7')) (function () {
+if (Tran3D.nhan('ma', '46f69c4a')) (function () {
 const GOC_TW = tw;
 (function () {
 var THREE=(()=>{var Lo=Object.defineProperty;var Su=Object.getOwnPropertyDescriptor;var Mu=Object.getOwnPropertyNames;var bu=Object.prototype.hasOwnProperty;var Tu=(i,t)=>{for(var e in t)Lo(i,e,{get:t[e],enumerable:!0})},Eu=(i,t,e,n)=>{if(t&&typeof t=="object"||typeof t=="function")for(let s of Mu(t))!bu.call(i,s)&&s!==e&&Lo(i,s,{get:()=>t[s],enumerable:!(n=Su(t,s))||n.enumerable});return i};var Au=i=>Eu(Lo({},"__esModule",{value:!0}),i);var T_={};Tu(T_,{ACESFilmicToneMapping:()=>nr,AdditiveBlending:()=>tr,AgXToneMapping:()=>ir,AmbientLight:()=>Ks,BackSide:()=>we,BasicShadowMap:()=>xl,Bone:()=>qi,Box3:()=>Xe,BoxGeometry:()=>Hn,BufferAttribute:()=>Le,BufferGeometry:()=>ue,CanvasTexture:()=>Ls,CatmullRomCurve3:()=>Ji,CircleGeometry:()=>Ns,ClampToEdgeWrapping:()=>Qe,Color:()=>Dt,ConeGeometry:()=>Us,CylinderGeometry:()=>Zi,DataTexture:()=>kn,DirectionalLight:()=>$s,DoubleSide:()=>nn,DynamicDrawUsage:()=>Nl,Euler:()=>tn,Float32BufferAttribute:()=>Wt,Fog:()=>Ss,FrontSide:()=>yn,Group:()=>Pn,HemisphereLight:()=>qs,IcosahedronGeometry:()=>Bs,InstancedBufferAttribute:()=>li,InstancedBufferGeometry:()=>Qs,InstancedMesh:()=>Rs,LinearFilter:()=>ve,LinearMipmapLinearFilter:()=>Mn,LinearSRGBColorSpace:()=>ri,MathUtils:()=>Ol,Matrix4:()=>Ut,Mesh:()=>Ae,MeshBasicMaterial:()=>oi,MeshLambertMaterial:()=>Ws,MeshStandardMaterial:()=>Hs,MultiplyBlending:()=>er,NearestFilter:()=>_e,NeutralToneMapping:()=>sr,NoColorSpace:()=>fn,NoToneMapping:()=>Ze,NormalBlending:()=>Jn,Object3D:()=>fe,OrthographicCamera:()=>Yn,PCFShadowMap:()=>ui,PCFSoftShadowMap:()=>La,PerspectiveCamera:()=>Te,Plane:()=>We,PlaneGeometry:()=>ci,PointLight:()=>Js,Points:()=>Is,Quaternion:()=>je,REVISION:()=>Pa,RGBAFormat:()=>ze,Raycaster:()=>js,RepeatWrapping:()=>Bi,RingGeometry:()=>zs,SRGBColorSpace:()=>Oe,Scene:()=>Ms,ShaderMaterial:()=>Be,Skeleton:()=>Cs,SkinnedMesh:()=>ws,Sphere:()=>qe,SphereGeometry:()=>Vs,Sprite:()=>As,SpriteMaterial:()=>Xi,Texture:()=>Ee,TorusGeometry:()=>ks,TubeGeometry:()=>Gs,UnsignedByteType:()=>De,VSMShadowMap:()=>Zn,Vector2:()=>pt,Vector3:()=>I,Vector4:()=>Jt,WebGLRenderer:()=>wo});/**
@@ -7207,10 +7207,22 @@ class May {
     const a = this.a;
     let g0 = a.goc, c0 = a.cao;
     if (this.tay && !this.toanCanh && !this.xem) { g0 = clamp(GOC_MAY.goc + this.nc.goc, ...HAN_MAY.goc); c0 = clamp(GOC_MAY.cao + this.nc.cao, ...HAN_MAY.cao); }
-    const g = (g0 + dr) * RAD, e = c0 * RAD, c = this.c; c.position.set(a.x + Math.sin(g) * Math.cos(e) * a.xa + rx, Math.max(.35, a.y + Math.sin(e) * a.xa + ry), a.z + Math.cos(g) * Math.cos(e) * a.xa); c.lookAt(a.x + rx * .5, a.y + ry * .5, a.z); c.setViewOffset(SAN.w, SAN.h, this.ngang, this.lech, SAN.w, SAN.h); c.updateMatrixWorld();
+    const g = (g0 + dr) * RAD, e = c0 * RAD, c = this.c, l = this.lui || 0, L1 = Math.min(l * .6, a.xa * .5) /* phần nhờ nâng tầm nhìn */, na = L1 * .36, xa = a.xa + Math.min(l - L1, Math.max(0, Math.min(a.xa * .4, 20 - a.xa))); c.position.set(a.x + Math.sin(g) * Math.cos(e) * xa + rx, Math.max(.35, a.y + na + Math.sin(e) * xa + ry), a.z + Math.cos(g) * Math.cos(e) * xa); c.lookAt(a.x + rx * .5, a.y + na + ry * .5, a.z); c.setViewOffset(SAN.w, SAN.h, this.ngang, this.lech, SAN.w, SAN.h); c.updateMatrixWorld();
+  }
+  // giữ đầu trong khung: con đang đánh hay vật to bay lên sát mép trên thì máy lùi ra vừa đủ, hết thì từ từ tiến lại. Mọi chiêu đã ghim trong sân nên máy lùi không làm vật lệch chỗ
+  giuKhung(dt) {
+    const S = SAN, A = this.a; let can = 0;
+    if (!this.toanCanh && S.conDanh) {
+      const g = A.goc * RAD, e = A.cao * RAD, f = S.h / 2 / Math.tan(NUA_MO * RAD), cy = S.h / 2 - this.lech - (S.che_[0] * .3 + 8), T = [Math.sin(g) * Math.cos(e), Math.sin(e), Math.cos(g) * Math.cos(e)], U = [-Math.sin(g) * Math.sin(e), Math.cos(e), -Math.cos(g) * Math.sin(e)], cu = this.cuKhung || (this.cuKhung = new WeakMap());
+      const xet = (m, x, y, z) => { const o = cu.get(m), vy = o && dt > 0 ? clamp((y - o.y) / dt, -.02, .02) : 0; if (o) { o.y = y; o.v += (vy - o.v) * .5; } else cu.set(m, { y, v: 0 }); const y1 = y + Math.max(0, o ? o.v : 0) * 130 /* đoán trước 130 ms để máy lùi kịp */, dx = x - A.x, dy = y1 - A.y, dz = z - A.z; can = Math.max(can, (dx * U[0] + dy * U[1] + dz * U[2]) * f / Math.max(40, cy) + dx * T[0] + dy * T[1] + dz * T[2] - A.xa); };
+      const a = S.conDanh; if (a.song && a.lat.scale.x > .1) { const d = a.noi('dinh'), g0 = a.g.position.y + a.lat.position.y, z = a.k && a.k.goc != null && a.B[a.k.goc] ? Math.max(1, a.B[a.k.goc].scale.y) : 1; xet(a, d.x, g0 + (d.y - g0) * z, d.z); }
+      for (const m of S.vatTam || []) { if (!m.geometry || m.visible === false || !m.parent || m.isInstancedMesh || m.scale.y < .05 || KHONG_GIU.test(m.name)) continue; const G = m.geometry; if (!G.boundingSphere) G.computeBoundingSphere(); const q = G.boundingSphere.radius * m.scale.y; if (q < .32 || m.position.y > 7.5) continue; const v = this.vK || (this.vK = v3()); v.copy(G.boundingSphere.center).applyMatrix4(m.matrixWorld); xet(m, v.x, v.y + q * .6, v.z); }
+      can = clamp(can, 0, 16);
+    }
+    const l = this.lui || 0; this.lui = l + (can - l) * Math.min(1, dt / (can > l ? 70 : 380)); if (this.lui < .004) this.lui = 0;
   }
   buoc(dt) {
-    this.t += dt;
+    this.t += dt; this.giuKhung(dt);
     if (this.toanCanh) {
       this.tay = 0;
       const b = this.goc0();
@@ -7229,6 +7241,7 @@ class May {
   }
 }
 
+const KHONG_GIU = /^dc_(may|trang|mattroi|saomai)|canh|voinuoc|SkinnedMesh/; // phông trời thì cứ để mép trên cắt
 // nấc chất lượng: hai mức người chơi chọn, giữa chừng máy đuối thì tự tụt từng nấc
 const NAC = [{ k: 'dep', dpr: 2.5, bong: 2048 }, { k: 'dep', dpr: 2, bong: 2048 }, { k: 'dep', dpr: 1.6, bong: 1024 }, { k: 'nhe', dpr: 1.35, bong: 1024 }];
 // miếng đất bay theo hiệu ứng khi nó nhảy từ con này sang con kia
