@@ -96,7 +96,7 @@ for (const [act, ds] of Object.entries({
   khien: 'luytre giucua upthung goila trumrom mimmieng dambun chemua giunhiet phongdat_dungtan phongdat_tuongdat',
   gong:  'trungmat napsung omthan nghienrang boong nghiengnon thapnen',
 })) for (const k of ds.split(' ')) CHIEU_ACT[k] = act;
-const actCua = k => CHIEU_ACT[k] || CHIEU_ACT[muonKN(k)] || (KN[k] && KN[k].hoi ? 'hoi' : KN[k] && KN[k].khien ? 'khien' : 'ban');
+const actCua = k => CHIEU_ACT[k] || CHIEU_ACT[muonKN(k)] || (KN[k] && (KN[k].hoi || KN[k].hoiT && !KN[k].suc) ? 'hoi' : KN[k] && (KN[k].khien || KN[k].khienT && !KN[k].suc) ? 'khien' : 'ban');
 const nhatCua = k => { const d = KN[k]; if (!d) return 1; if (d.lan) return d.lan; if (d.to && d.to[0] === 'r') return +d.to[1] || 3; if (d.to === '2') return 2; return 1; };
 // nội suy mượt theo mốc thời gian [[t0, v0], [t1, v1], ...]
 function noiSuy(p, pts) {
@@ -124,8 +124,8 @@ function chieuMoi(id, f, idx = null, lastK = -1) {
     if (KY[muonKN(k)]) { TiengThu.san(['ky_' + KY[muonKN(k)][0]]); TG.phat('ky_' + KY[muonKN(k)][0], { v: KY[muonKN(k)][1] * .95, tre: treKy, uu: 1 }); }
     if (d.ult) { TG.phat('chieucuoi', { v: .65, uu: 1 }); TG.keu(id, { v: .8, tre: .1 }); TG.phat('cuoi_' + elAm, { v: .82, tre: .38, uu: 1 }); }
     else if (d.suc) TG.phat('trung_' + (d.n ? 'x' : elAm), { v: .75, tre: .24, uu: 1 });
-    else if (d.hoi) TG.phat('hoi', { v: .82, tre: .16, uu: 1 });
-    else if (d.khien) TG.phat('khien', { v: .82, tre: .16, uu: 1 });
+    else if (d.hoi || d.hoiT && !d.suc) TG.phat('hoi', { v: .82, tre: .16, uu: 1 });
+    else if (d.khien || d.khienT && !d.suc) TG.phat('khien', { v: .82, tre: .16, uu: 1 });
     else if (d.gay) TG.phat('xau', { v: .78, tre: .16, uu: 1 });
     else TG.phat('tot', { v: .78, tre: .16, uu: 1 });
   } catch (e) {}

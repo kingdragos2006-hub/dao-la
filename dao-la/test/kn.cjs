@@ -21,16 +21,16 @@ for(const id of SP_IDS)for(const evo of SPECIES[id].mot?[0]:[0,1,2])knOf(id,evo)
   const goc=d.suc?phanSuc(d).reduce((a,[c,p])=>a+cs[c]*p/100,0):0,them=o=>{let t=0;for(const c in o||{})t+=cs[c]*o[c]/100;return Math.round(t)};const giaM=d.gia&&d.gia.mau?Math.round(u.max*d.gia.mau/100):0;
   b.play(i,ban?a1:d.to==='s'||d.to==='A'?u:e0);const H=b.log.filter(e=>e.t==='hit'&&e.u===u),can=d.suc?d.lan||{e:1,E:3,2:2}[d.to]||+d.to[1]:0;
   if(H.length!==can){N(`số nhát ${H.length} ≠ ${can}`);break}
-  for(const h of H){if(!d.theo||!d.theo.mat)if(!mot(h.goc,goc,2+goc*.004))N(`gốc ${h.goc} ≠ ${goc.toFixed(0)}`);const el=d.el||u.el;if((d.n&&!d.el?1:elMul(el,h.v.el,h.v.el2))===0&&h.d)N('vô hiệu vẫn gây sát thương');if(d.pha&&h.sh)N('không phá khiên')}
+  for(const h of H){const T2=d.them||{},gocH=goc+((T2.mauD||0)*h.v.max+(T2.matD||0)*(h.v.max-h.hp0)+(T2.mat||0)*(cs.mat+giaM)+(T2.khien||0)*cs.khien)/100;if(!(d.khi&&d.khi[0]==='nhanh_hon'))if(!mot(h.goc,gocH,2+gocH*.004))N(`gốc ${h.goc} ≠ ${gocH.toFixed(0)}`);const el=d.el||u.el;if((d.n&&!d.el?1:elMul(el,h.v.el,h.v.el2))===0&&h.d)N('vô hiệu vẫn gây sát thương');if(d.pha&&h.sh)N('không phá khiên')}
   const H1=H.filter(h=>h.d>0);if(d.to==='E'&&d.suc&&new Set(H.map(h=>h.v)).size!==3)N('phải cả 3');if(d.to==='2'&&d.suc&&new Set(H.map(h=>h.v)).size!==2)N('phải 2 con khác nhau');if(d.to==='e'&&H.some(h=>h.v!==e0))N('sai mục tiêu');
   for(const g of G)for(const v of E){const l=H1.filter(h=>h.v===v).length;if(!l)continue;g.t++;g.q+=1-(1-g.p)**l;if(v.fx[g.f]){g.c++;if(v.fx[g.f]>g.n+(d.keo||0)||v.fx[g.f]<g.n)N(`${g.f} ${v.fx[g.f]} lượt ≠ ${g.n}`)}}
   // hồi và khiên: tính lại từ đúng các con số trong chữ
   const pc=(v,p)=>Math.round(v.max*(p||0)/100),nhom=d.to==='A'?[u,a1,a2]:ban?[a1]:[u],real=H.reduce((a,h)=>a+h.real,0);
   for(const v of [u,a1,a2]){let h=0,kh=0;
    if(!d.suc&&nhom.includes(v)){if(d.hoi||d.hoiT)h+=pc(v,d.hoi)+them(d.hoiT);if(d.khien||d.khienT)kh+=pc(v,d.khien)+them(d.khienT)}
-   if(d.suc&&v===u){if(d.hoiM)h+=pc(u,d.hoiM)+(d.hoiY?0:them(d.hoiT));if(d.khien||d.khienT)kh+=pc(u,d.khien)+them(d.khienT);if(d.hut)h+=real*d.hut/100}
+   if(d.suc&&v===u){if(d.hoiM!=null)h+=pc(u,d.hoiM)+them(d.hoiT);if(d.khien||d.khienT)kh+=pc(u,d.khien)+them(d.khienT);if(d.hut)h+=real*d.hut/100}
    if(!d.suc&&v===u&&d.hoiM)h+=pc(u,d.hoiM);
-   if(d.hoiY&&v===a1)h+=pc(v,d.hoiY)+them(d.hoiT);
+   if(d.hoiY!=null&&v===a1)h+=pc(v,d.hoiY)+(d.hoiM!=null?0:them(d.hoiT));
    if(v===u){h-=giaM}
    if((d.tu||[]).some(f=>f[0]==='hoi')&&v===u||(d.cho||[]).some(f=>f[0]==='hoi')&&v===u&&nhom.includes(u))h+=pc(u,8);
    const canH=Math.max(1,Math.min(v.max,tr.get(v).hp+h)),canK=Math.min(Math.round(v.max*.5),kh);

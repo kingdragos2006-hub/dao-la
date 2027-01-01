@@ -358,7 +358,7 @@ const { dienChung, kieuChung } = (() => {
     if (d.sach) [0, 1, 2].forEach(i => wait(i * 80).then(() => c.S.lanDien === c.lan && H.vong([p.x, .15 + i * .5, p.z], i === 0 ? E.c : i % 2 ? '#d9f1f6' : '#8fd0ea', r + .35, { ms: 330, day: .1 })));
     if (f.includes('hang')) c.viec.push(moc(c, 'lua', p, { n: 6, r: r + .15, s: .55, ms: 520 })); if (f.includes('nhanh') || d.nhanh) loc(c, () => [q.g.position.x, 0, q.g.position.z], 360, { to: .5 + r * .75, cao: 1.1 }); if (f.includes('ne')) H.khoi(p, 5);
     if (d.no || d.noM) for (let i = 0; i < H._sl(10); i++) { const g = hiR(0, 6.28); H._h('con', p.x + cos(g) * r, hiR(.1, .6), p.z + sin(g) * r, 0, hiR(2.4, 3.8), 0, hiR(.26, .4), [E.c, '#ffc531', '#fff3b8'][i % 3], { g: 1, d: [.3, 1.1, .3], l: hiR(.4, .6), tre: i * .02, sang: 1.35, xoay: 0 }); }
-    if (d.hoi) for (let i = 0; i < H._sl(8); i++) { const g = hiR(0, 6.28); H._h('la', p.x + cos(g) * r, 1.9, p.z + sin(g) * r, cos(g) * .4, .3, sin(g) * .4, .3, i % 2 ? E.c : HI_MAU.la[i % 4], { g: 1.6, can: 1.2, l: .8, tre: i * .02 }); }
+    if (d.hoi || d.hoiT && !d.suc) for (let i = 0; i < H._sl(8); i++) { const g = hiR(0, 6.28); H._h('la', p.x + cos(g) * r, 1.9, p.z + sin(g) * r, cos(g) * .4, .3, sin(g) * .4, .3, i % 2 ? E.c : HI_MAU.la[i % 4], { g: 1.6, can: 1.2, l: .8, tre: i * .02 }); }
   };
   const BAN = {
     async trao(c) { // tung món quà của hệ sang cho bạn (hoặc tung lên rồi hứng vào mình)
@@ -408,7 +408,7 @@ const { dienChung, kieuChung } = (() => {
     const { a, S, he, H } = c; S.toi(.74, 300); canMat(c, 5.6 * max(1, CAO(a) / 1.75), .25 * TO(a), 13, 360); a.dong({ goc: bep(.8), than: { r: [12, 0, 0] }, dau: { r: [10, 0, 0] }, ...tay(-20, 40) }, 260, 'io'); a.nhuom(HE[he].d, .2, 420); gom(c, he, ms, { n: 22, to: 1.25, r: 1.7 }); await wait(ms * .45); hao(c, he, ms * .55, { to: .95, n: 7 }); rungMinh(a, ms * .5, 1.8); await wait(ms * .5);
   };
   const mayDich = (c, ds, ms = 420, o = {}) => { const { a, cam } = c, p = tam(ds), G = cam.goc0().goc, m = (G + (c.gocDau_ || G)) / 2, g = a.s > 0 ? clamp(m, -58, -14) : clamp(m, -36, 12), nhieu = ds.length > 1; c.gocDich = g; return cam.canh({ nhin: [p.x, (nhieu ? .85 : 1) + (o.y || 0), p.z], bo: [a, ...ds], xa: (nhieu ? 8.8 : 6.9) * (o.xa || 1) * max(1, ...ds.map(q => TO(q) * .92)), goc: g, cao: nhieu ? 19 : 14 }, ms); };
-  const hetMan = async (c, tr, { o = 1 } = {}) => { const { a, S, cam } = c; a.nhuom(null, 0, 300); await Promise.race([Promise.resolve(tr), wait(c.d.khien ? 1500 : 620)]); if (c.d.khien && a.song) await wait(400); S.toi(0, 380); cam.ve(470); await veCho(c, { ms: 330, cao: .7 }); await tr; };
+  const hetMan = async (c, tr, { o = 1 } = {}) => { const { a, S, cam } = c; a.nhuom(null, 0, 300); await Promise.race([Promise.resolve(tr), wait(c.d.khien || c.d.khienT ? 1500 : 620)]); if ((c.d.khien || c.d.khienT) && a.song) await wait(400); S.toi(0, 380); cam.ve(470); await veCho(c, { ms: 330, cao: .7 }); await tr; };
   const CUOI = {
     async troi(c) { // nhảy vọt khỏi khung rồi từ trên trời giáng xuống
       const { a, q, he, H, S, cam } = c, T = 720, D = 400; canhLon(c, he, q, T + D + 170, 1); await moMan(c, T); a.dong({ goc: bep(1.3), than: { r: [-10, 0, 0] }, dau: { r: [-12, 0, 0] }, ...tay(88) }, 110); H.bui(a.noi('chan'), 9); cam.rung(.06); vetChay(c, he, 420, 1.3); a.di({ x: a.nha.x, z: a.nha.z, y: 5.2 }, 230, { ease: 'out' }); await wait(130); mayDich(c, [q], 330, { y: .25 }); const b = choDanh(c, q, { goc: c.gocDich, cach: BEO(a) * .5 + BEO(q) * .5 + .15 }); H.vong(q.noi('chan'), HE[he].d, BEO(q) + .9, { ms: 380, day: .13 }); await wait(140); const w = b.yaw; a.n++; a.g.position.set(b.x - a.s * .5, 5.6, b.z); a.yaw = w; a.dong({ goc: bep(1.18), than: { r: [30, 0, 0] }, dau: { r: [10, 0, 0] }, ...tay(40, 0, 20) }, 80); hao(c, he, 330, { to: 1.2 }); await phi(a, b, 290, { ease: 'in' });
@@ -832,7 +832,7 @@ const { dienChung, kieuChung } = (() => {
   };
 
   const dienChung = async c => {
-    const { a, d, S, cam } = c, [nhom, kieu] = chon(c.k, d), lon = !!d.ult, elChieu = d.el || a.u.el; c.he = HE[elChieu] ? elChieu : 'trang'; c.h = bam(c.k); c.kieu2 = kieu; c.viec = []; c.va = false; c.gapVe = !lon && d.k === 'c' && !!(d.khien || d.hoiM); c.lan = S.lanDien; c.chet = c.chet || []; if (!c.ds.length) { await a.nhay(.3, 280); return; } // không còn ai để nhắm
+    const { a, d, S, cam } = c, [nhom, kieu] = chon(c.k, d), lon = !!d.ult, elChieu = d.el || a.u.el; c.he = HE[elChieu] ? elChieu : 'trang'; c.h = bam(c.k); c.kieu2 = kieu; c.viec = []; c.va = false; c.gapVe = !lon && d.k === 'c' && !!(d.khien || d.khienT || d.hoiM != null); c.lan = S.lanDien; c.chet = c.chet || []; if (!c.ds.length) { await a.nhay(.3, 280); return; } // không còn ai để nhắm
     const t = String(d.to), so = d.lan > 1 ? d.lan : t[0] === 'r' ? +t[1] : t === '2' ? 2 : 1; c.L = (c.nhat || []).filter(Boolean); if (!c.L.length) c.L = [...Array(so)].map((_, i) => c.ds[i % c.ds.length]);
     try {
       const vt = VAT[c.k] || VAT[muonKN(c.k)];

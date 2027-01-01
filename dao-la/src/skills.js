@@ -226,7 +226,7 @@ for (const id of SP_IDS) { const s = SPECIES[id]; KN[s.bo[0]].n = 1; if (s.bo2 &
    theo: { cong: .6, toc: .7 } nghĩa là sức đánh gộp 0.6 lần Công với 0.7 lần Tốc. Không ghi thì k 'c' ăn Công, 'p' ăn Phép như cũ.
    suc vẫn là một con số chung: mỗi chỉ số góp suc × hệ số phần trăm của nó, nên mọi phần cộng thêm suc (nối chuỗi, xả dấu...) tự chia đúng tỉ lệ.
    hoiT, khienT: { phep: 40 } cộng thẳng 40% Phép của con dùng kỹ năng vào phần hồi máu, phần khiên */
-const CS = { cong: { ten: 'Công', ic: 'cong' }, phep: { ten: 'Phép', ic: 'phep' }, giap: { ten: 'Giáp', ic: 'giap' }, khang: { ten: 'Kháng', ic: 'khang' }, toc: { ten: 'Tốc', ic: 'toc' }, mau: { ten: 'máu tối đa', ic: 'mau' }, mat: { ten: 'máu đã mất', ic: 'mau' }, khien: { ten: 'khiên đang có', ic: 'khien' } };
+const CS = { cong: { ten: 'Công', ic: 'cong' }, phep: { ten: 'Phép', ic: 'phep' }, giap: { ten: 'Giáp', ic: 'giap' }, khang: { ten: 'Kháng', ic: 'khang' }, toc: { ten: 'Tốc', ic: 'toc' }, mau: { ten: 'máu tối đa', ic: 'mau' }, mat: { ten: 'máu đã mất', ic: 'mau' }, khien: { ten: 'khiên đang có', ic: 'khien' }, mauD: { ten: 'máu tối đa của mục tiêu', ic: 'mau' }, matD: { ten: 'máu đã mất của mục tiêu', ic: 'mau' } };
 // mọi khối tác dụng của một chiêu: chính nó, phần có điều kiện, nối chuỗi, bẫy, hẹn nổ (đang đổi dáng thì thêm cả dáng hai)
 // hệ của một chiêu: chiêu có hệ riêng (d.el), không ghi thì theo hệ con dùng nó; elKN cho chỗ vẽ, chỉ biết mã chiêu và hệ của con
 const heKN = (d, u) => d.el || (d.n ? null : u.el), elKN = (k, el) => KN[k] && KN[k].el || el;
@@ -242,6 +242,8 @@ const theoCua = d => d.theo || { [d.k === 'c' ? 'cong' : 'phep']: 1 };
 const phanSuc = (d, suc = d.suc) => { const t = theoCua(d); return Object.keys(t).map(c => [c, Math.round(suc * t[c])]); };
 const noiChu = l => l.join(' +\u00a0');
 const chuSuc = (d, suc = d.suc) => noiChu(phanSuc(d, suc).map(([c, p]) => p + '% ' + CS[c].ten));
+// chữ của phần cộng thẳng (them): máu đã mất, khiên của mình thì nói rõ là của bản thân
+const chuThem = d => d.them ? ' +\u00a0' + noiChu(Object.keys(d.them).map(c => d.them[c] + '% ' + CS[c].ten + (c === 'mat' || c === 'khien' ? ' của bản thân' : ''))) : '';
 const chuCS = o => noiChu(Object.keys(o).map(c => o[c] + '% ' + CS[c].ten));
 // bốn kỹ năng của một con, đúng thứ tự ô
 const knOf = (id, evo) => [...(SPECIES[id]['bo' + (+evo || '')] || SPECIES[id].bo), ultOf(id, evo)];

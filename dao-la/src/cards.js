@@ -759,7 +759,7 @@ function loaiKN(k, dang = 1) {
   if (d.suc) L.push(['Sát thương', '#c43d2b', '#fff']);
   if (gay.some(g => g[0] === 'te' || g[0] === 'ngu' || g[0] === 'nghen') || d.day || d.khoa) L.push(['Khống chế', '#6a3d9a', '#fff']);
   if (gay.some(g => g[0] !== 'te' && g[0] !== 'ngu' && g[0] !== 'nghen') || d.cuop || d.cuop_tot || d.tan || d.pha || d.lan_xau || d.keo || d.chuyen || d.no_xau || d.hen) L.push(['Gây bất lợi', '#a84a1e', '#fff']);
-  if (d.hoi || d.hoiT || d.hoiY || d.hut || d.hoiM && !d.suc || cho.some(c => c[0] === 'hoi')) L.push(['Hồi máu', '#2d7a47', '#fff']);
+  if (d.hoi || d.hoiT || d.hut || cho.some(c => c[0] === 'hoi')) L.push(['Hồi máu', '#2d7a47', '#fff']);
   if (d.che || tu.some(c => c[0] === 'gong')) L.push(['Chắn đòn', '#2b5e88', '#fff']);
   else if (tu.some(c => c[0] === 'ne' || c[0] === 'gai')) L.push(['Phòng thủ', '#2b6a88', '#fff']);
   if ((d.khien || d.khienT) && (!d.suc || d.khien >= 15)) L.push(['Tạo khiên', '#2f7b96', '#fff']);

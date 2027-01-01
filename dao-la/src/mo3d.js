@@ -176,7 +176,7 @@ const Xem3D = window.Xem3D = {
   dungTran(id, evo, lv, idx, dang = 1) {
     const sp = SPECIES[id], petEl = sp.el, dumEl = Object.keys(EL).find(e => elMul(petEl, e) === 1) || 'co';
     const kn = knOf(id, evo), k = idx != null ? kn[idx] : null, d = k ? (typeof knEff === 'function' ? knEff(k, dang) : KN[k]) : null, nt = netK(id, evo);
-    const canBan = !!d && (d.to === 'a' || d.to === 'A' || !!d.hoiY || nt === 'cualo2');
+    const canBan = !!d && (d.to === 'a' || d.to === 'A' || d.hoiY != null || nt === 'cualo2');
     const can3Dich = !!d && (d.to === 'E' || d.to === '2' || /^r\d/.test(d.to || '') || nt === 'vere' || nt === 'de2');
     const lvEff = Math.max(lv || 1, idx != null ? (KN_MO[idx] || 1) : 1);
     const team0 = canBan ? [{ id: 'rom', lv: lvEff, evo: 0 }, { id, lv: lvEff, evo }, { id: 'rom', lv: lvEff, evo: 0 }] : [{ id, lv: lvEff, evo }];
@@ -251,8 +251,8 @@ const Xem3D = window.Xem3D = {
       for (const u of b.units) { u.shield = 0; u.fx = {}; } // xóa khiên/bổ trợ đầu trận của bị động hay bộ đồ để xem chiêu luôn bắt đầu sạch
       const allies = b.units.filter(u => !u.side && u !== caster), foes = b.units.filter(u => u.side);
       b.q = [caster, ...foes, ...allies]; b.cuaU = b.dang = caster; caster.no = 100; caster.cd = [0, 0, 0, 0]; caster.dang = dang0;
-      if (d.hoi || d.hoiM || d.hoiY || caster.nt === 'cualo2') for (const u of [caster, ...allies]) u.hp = Math.round(u.max * .55);
-      if (d.sach || caster.nt === 'trau' && (d.hoi || d.khien)) for (const u of [caster, ...allies]) u.fx.cham = 2;
+      if (d.hoi || d.hoiT || caster.nt === 'cualo2') for (const u of [caster, ...allies]) u.hp = Math.round(u.max * .55);
+      if (d.sach || caster.nt === 'trau' && (d.hoi || d.khien || d.hoiT || d.khienT)) for (const u of [caster, ...allies]) u.fx.cham = 2;
       if (d.pha) for (const u of foes) u.shield = Math.round(caster.max * .45);
       if (d.cuop) for (const u of foes) u.no = 50;
       if (d.tan) for (const u of foes) u.fx.hang = 2;
@@ -354,7 +354,7 @@ const XemHT3D = window.XemHT3D = {
     const b = new Battle([team0, team1], () => .5);
     const allies = b.units.filter(u => !u.side), foes = b.units.filter(u => u.side);
     for (const u of b.units) { u.shield = 0; u.fx = {}; u.no = 40; }
-    if (d.hoi) for (const u of allies) u.hp = Math.round(u.max * .55);
+    if (d.hoi || d.hoiT && !d.suc) for (const u of allies) u.hp = Math.round(u.max * .55);
     if (d.sach) for (const u of allies) { u.fx.bong = 2; u.fx.cham = 2; }
     if (d.dung) { allies[0].hp = 0; }
     if (d.to === 'e' || d.to === 'E') for (const u of foes) u.hp = u.max;
