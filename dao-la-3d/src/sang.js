@@ -51,7 +51,7 @@ const GL_LUA = `vec3 daiLua(float v, vec3 a, vec3 b) { vec3 c = mix(a * vec3(.8,
 class LopSang {
   constructor(scene, max = 720) {
     this.max = max; this.hat = []; this.mi = []; this.n = 0; this.t = 0;
-    this.U = { N: { value: anhNhieu() }, T: { value: 0 } };
+    this.U = { N: { value: anhNhieu() }, T: { value: 0 } }; CL.nh.value = this.U.N.value;
     this.nhe = 0; this.dem = 0; this.sang = .95; this.phep = 1;
     this.gio = { x: .6, z: .2, suc: .35, mua: 0, dem: 0 };
     const g = new THREE.InstancedBufferGeometry();

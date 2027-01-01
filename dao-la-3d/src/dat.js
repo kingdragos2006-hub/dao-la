@@ -1,7 +1,7 @@
 // ===== Đất nặn: nạp lưới đã nướng, vật liệu đất, vân tay =====
 const LUOI = {}; // các file luoi/*.js tự ghi vào đây
 const b64 = s => { const t = atob(s), n = t.length, a = new Uint8Array(n); for (let i = 0; i < n; i++) a[i] = t.charCodeAt(i); return a.buffer; };
-const CL = { dep: { value: 1 }, gio: { value: 0 }, anh: { value: null } }; // số chung cho mọi vật liệu đất: dep 1 có vân tay, 0 thì phẳng
+const CL = { dep: { value: 1 }, gio: { value: 0 }, anh: { value: null }, nh: { value: null } }; // số chung cho mọi vật liệu đất: dep 1 có vân tay, 0 thì phẳng
 const TOI = new THREE.Color('#3a2a4a'); // màu của chỗ tối
 
 // lưới gói gọn cho bản ghép vào game (tools/goi.cjs): deflate các lớp byte đã trừ dần. Giải nén viết tay vì cần xong ngay, không chờ
@@ -42,12 +42,40 @@ function vanDat() {
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.NoColorSpace; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; return CL.anh.value = t;
 }
 
+// lớp trạng thái vẽ thẳng lên da thú (v2.6): vết bám theo thân và khớp, không tốn thêm lượt vẽ.
+// ttA: bỏng, độc, tê, hồi. ttB: ướt, nứt, ngủ, hăng. ttX: nhịp đập của bốn cái đầu. ttQ: dải sáng quét qua người (độ cao, bề dày, độ sáng)
+const TT_KHAI = `
+uniform vec4 ttA, ttB, ttX, ttQ, ttMat; uniform vec3 ttM; uniform float ttSo, ttC, gio; uniform sampler2D nhTT; vec3 ttE = vec3(0.); float ttG = 0.;
+vec3 nhT(vec3 p, vec3 w) { return texture2D(nhTT, p.zy).rgb * w.x + texture2D(nhTT, p.xz).rgb * w.y + texture2D(nhTT, p.xy).rgb * w.z; }`;
+const TT_DA = `
+if (ttSo > .001) {
+  vec3 wT = pow(abs(normalize(vN0)), vec3(6.)); wT /= wT.x + wT.y + wT.z; float yT = vP0.y / ttC, lT = dot(sm, vec3(.3, .55, .15)), kM = smoothstep(.85, 1.5, length((vP0 - ttMat.xyz) * vec3(.85, 1., 1.)) / ttMat.w); // kM: chừa cặp mắt cho còn thấy mặt
+  vec3 s1 = nhT(vP0 * .62, wT), s2 = nhT(vP0 * vec3(.5, .3, .5) - vec3(0., gio * .16, 0.), wT);
+  if (ttA.x > .001) { // bỏng: than hồng lan từ chân lên, khe nứt rực lửa, da sém
+    float m = smoothstep(.0, .22, ttA.x * (.66 + .5 * ttX.x) - yT + (s2.r - .5) * .55) * kM, v = smoothstep(.2, .02, s1.g), d = smoothstep(.5, .78, s2.b) * m;
+    sm = mix(sm, sm * vec3(.34, .2, .16) + vec3(.02, .004, 0.), m * .72); ttE += m * v * vec3(1.9, .42, .04) * (.75 + .25 * sin(gio * 7. + vP0.x * 5.) + ttX.x) + d * vec3(.75, .15, .01) * (1. + ttX.x * 1.5); }
+  if (ttA.y > .001) { // độc: nhựa tím chảy từ trên xuống thành giọt, gân xanh nõn
+    vec3 s3 = nhT(vP0 * vec3(.95, .2, .95) + vec3(0., gio * .035, 0.), wT); float f = (s3.r - .5) * 1.5 + (s1.r - .5) * .6 + (ttA.y - .56) * 1.1 + ttX.y * .35 - .1, m = smoothstep(0., .07, f) * kM, b = m * smoothstep(.24, .07, f);
+    sm = mix(sm, mix(vec3(.2, .03, .34), vec3(.34, .05, .5), s1.b), m * .78); ttE += b * vec3(.22, .5, .04) * (.7 + ttX.y * 1.6) + m * smoothstep(.12, .0, s1.g) * vec3(.2, .62, .03) * (.35 + .3 * sin(gio * 3. + yT * 9.) + ttX.y * 1.5); ttG = max(ttG, m * .8); }
+  if (ttA.z > .001) { // tê: chỉ điện chạy giật từng nấc trên da
+    float n = floor(gio * 15.); vec3 s4 = nhT(vP0 * .55 + vec3(n * .37, n * .61, n * .23), wT); float e = abs(s4.r - .5), a = smoothstep(.03, .004, e) + smoothstep(.13, 0., e) * .22;
+    sm = mix(sm, vec3(lT) * vec3(1.05, 1., .8), .25 * ttA.z); ttE += a * vec3(1.5, 1.2, .3) * ttA.z * (.25 + ttX.z * 1.1); }
+  if (ttA.w > .001) { // hồi: nhựa sống chạy theo gân lá dâng lên người
+    float m = smoothstep(.35, .0, abs(fract(yT * .9 - gio * .34) - .5)), v = smoothstep(.16, .02, s1.g); ttE += (v * m * vec3(.3, .8, .14) * .75 + m * vec3(.03, .12, .03)) * ttA.w * (1. + ttX.w * 2.); }
+  if (ttB.x > .001) { float n = smoothstep(.56, .66, nhT(vP0 * vec3(1.5, .22, 1.5) + vec3(0., gio * .3, 0.), wT).r); sm *= mix(vec3(1.), vec3(.56, .68, .84), ttB.x); ttG = max(ttG, ttB.x * (.72 + .28 * n)); ttE += n * vec3(.05, .16, .26) * ttB.x; }
+  if (ttB.y > .001) { float v = smoothstep(.15, .05, s1.g), o = smoothstep(.34, .1, s1.g); sm = mix(sm, sm * .2, v * ttB.y); sm *= 1. + (o - v) * .35 * ttB.y; ttE += v * vec3(.5, .2, .05) * ttB.y * .35; }
+  if (ttB.z > .001) sm = mix(sm, vec3(lT) * vec3(.62, .72, 1.15), ttB.z * .42 * smoothstep(-.1, .9, yT));
+  if (ttB.w > .001) { float m = smoothstep(.42, .75, s2.r + (.5 - yT) * .3); ttE += m * vec3(.8, .1, .03) * ttB.w * (.5 + .4 * max(0., sin(gio * 8.))); }
+  if (ttQ.z > .001) { float d = (yT - ttQ.x + (s1.r - .5) * .18) / ttQ.y; ttE += ttM * ttQ.z * (exp(-d * d * 3.) * 1.3 + smoothstep(.2, .02, s1.g) * smoothstep(0., -1.2, d) * smoothstep(-3.5, -1., d) * .8); }
+}`;
 /* Vật liệu đất nặn. o.vai: cỡ vân (số lần lặp trên một đơn vị), o.luc: độ sâu vân.
    mat.userData.u có: chop (0..1 loé trắng khi trúng đòn), nhuom (màu phủ) + nhuomK, toi (0..1 xỉn đi khi gục), rung (biên độ lắc của phần tự sáng) */
 function matDat(o = {}) {
   vanDat(); const m = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, metalness: 0 });
-  const u = m.userData.u = { chop: { value: 0 }, nhuom: { value: new THREE.Color('#fff') }, nhuomK: { value: 0 }, vienMau: { value: new THREE.Color('#ffd84e') }, vienK: { value: 0 }, toi: { value: 0 }, rung: { value: o.rung == null ? .05 : o.rung }, vai: { value: o.vai || .8 }, luc: { value: o.luc == null ? .55 : o.luc } };
+  const tt = o.tt ? { ttA: { value: new THREE.Vector4() }, ttB: { value: new THREE.Vector4() }, ttX: { value: new THREE.Vector4() }, ttQ: { value: new THREE.Vector4(0, .2, 0, 0) }, ttM: { value: new THREE.Color('#9cff7a') }, ttMat: { value: new THREE.Vector4(0, 9, 9, .01) }, ttSo: { value: 0 }, ttC: { value: 1.6 } } : null;
+  const u = m.userData.u = { chop: { value: 0 }, nhuom: { value: new THREE.Color('#fff') }, nhuomK: { value: 0 }, vienMau: { value: new THREE.Color('#ffd84e') }, vienK: { value: 0 }, toi: { value: 0 }, rung: { value: o.rung == null ? .05 : o.rung }, vai: { value: o.vai || .8 }, luc: { value: o.luc == null ? .55 : o.luc }, ...tt };
   m.onBeforeCompile = s => {
+    if (tt) Object.assign(s.uniforms, { nhTT: CL.nh });
     Object.assign(s.uniforms, u, { dep: CL.dep, gio: CL.gio, anhVan: CL.anh, toiMau: { value: TOI } });
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>
 attribute vec4 mauDat; attribute vec4 chat; varying vec3 vMau; varying vec4 vChat; varying vec3 vP0; varying vec3 vN0; uniform float gio, rung;`)
@@ -55,19 +83,19 @@ attribute vec4 mauDat; attribute vec4 chat; varying vec3 vMau; varying vec4 vCha
 vMau = mauDat.rgb; vChat = chat; vP0 = position; vN0 = normal;
 if (chat.b > .3) { float k = smoothstep(.0, .5, position.y - ${(o.goclua || 0).toFixed(3)}); transformed.x += sin(gio * 7. + position.y * 9.) * rung * k; transformed.z += cos(gio * 6.1 + position.y * 8.) * rung * .7 * k; }`);
     s.fragmentShader = s.fragmentShader.replace('#include <common>', `#include <common>
-varying vec3 vMau; varying vec4 vChat; varying vec3 vP0; varying vec3 vN0; uniform float dep, chop, nhuomK, vienK, toi, vai, luc; uniform vec3 nhuom, vienMau, toiMau; uniform sampler2D anhVan; vec3 van3; float caoV;`)
+varying vec3 vMau; varying vec4 vChat; varying vec3 vP0; varying vec3 vN0; uniform float dep, chop, nhuomK, vienK, toi, vai, luc; uniform vec3 nhuom, vienMau, toiMau; uniform sampler2D anhVan; vec3 van3; float caoV;${tt ? TT_KHAI : ''}`)
       .replace('#include <color_fragment>', `
 vec3 sm = pow(vMau, vec3(2.2)); caoV = .5; van3 = vec3(0.);
 if (dep > .5 && vChat.a > .5) { vec3 w = pow(abs(normalize(vN0)), vec3(4.)); w /= w.x + w.y + w.z; vec3 q = vP0 * vai; vec3 a = texture2D(anhVan, q.zy).rgb, b = texture2D(anhVan, q.xz + .37).rgb, c = texture2D(anhVan, q.xy + .71).rgb; caoV = dot(vec3(a.b, b.b, c.b), w); a.xy = a.xy * 2. - 1.; b.xy = b.xy * 2. - 1.; c.xy = c.xy * 2. - 1.; van3 = vec3(0., a.y, a.x) * w.x + vec3(b.x, 0., b.y) * w.y + vec3(c.x, c.y, 0.) * w.z; sm *= .86 + .28 * caoV; }
 float ao = vChat.r; sm = mix(sm * mix(toiMau, vec3(1.), .25), sm, smoothstep(.0, .95, ao)); float xam = dot(sm, vec3(.3, .55, .15)); sm = mix(sm, vec3(xam) * vec3(.62, .58, .66), toi * .8);
-sm = mix(sm, nhuom, nhuomK); diffuseColor.rgb *= sm;`)
-      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(.92, .22, vChat.g) + (caoV - .5) * .18 * dep;')
+sm = mix(sm, nhuom, nhuomK);${tt ? TT_DA : ''} diffuseColor.rgb *= sm;`)
+      .replace('#include <roughnessmap_fragment>', 'float roughnessFactor = mix(.92, .22, vChat.g) + (caoV - .5) * .18 * dep;' + (tt ? ' roughnessFactor = mix(roughnessFactor, .12, ttG);' : ''))
       .replace('#include <normal_fragment_maps>', `if (dep > .5 && vChat.a > .5) { vec3 v1 = (viewMatrix * vec4(van3, 0.)).xyz; normal = normalize(normal - v1 * luc * .45); }`)
       .replace('#include <emissivemap_fragment>', `totalEmissiveRadiance += sm * vChat.b * 1.15 + chop * (sm * 1.1 + vec3(.26, .15, .07));
-float vien = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); totalEmissiveRadiance += sm * vien * .35 * ao + vienMau * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.1) * vienK * 1.15;`)
+float vien = pow(1. - saturate(dot(normal, normalize(vViewPosition))), 3.); totalEmissiveRadiance += sm * vien * .35 * ao + vienMau * pow(1. - saturate(dot(normal, normalize(vViewPosition))), 2.1) * vienK * 1.15;${tt ? ' totalEmissiveRadiance += ttE;' : ''}`)
       .replace('#include <aomap_fragment>', 'reflectedLight.indirectDiffuse *= mix(.35, 1., ao); reflectedLight.directDiffuse *= mix(.6, 1., ao); reflectedLight.directSpecular *= ao;');
   };
-  m.customProgramCacheKey = () => 'dat' + (o.goclua || 0); return m;
+  m.customProgramCacheKey = () => 'dat' + (o.goclua || 0) + (tt ? 'tt' : ''); return m;
 }
 
 // ánh sáng của từng sân: { troi: [màu trời, màu đất, độ sáng], nang: [màu, độ sáng], lung: [màu, độ sáng], phoi }. Hướng đèn không đổi vì bóng của cảnh đã nướng theo nó

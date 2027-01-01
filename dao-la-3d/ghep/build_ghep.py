@@ -25,7 +25,7 @@ def gon(s): # bỏ chú thích, khoảng trắng; máy không có esbuild thì �
     open(f,'w',encoding='utf8').write(r); return r
 
 # ---- mã chung ----
-MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/mem.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
+MA=['src/dat.js',None,'src/canh.js','src/hieu.js','src/sang.js','src/hieu2.js','src/trangthai.js','src/luatsan.js','src/bien.js','src/san3.js','src/hinhcat.js','src/clip26.js','src/hx.js','src/tt26.js','src/mem.js','src/mua.js','src/dien_chung.js','src/dien_hanhtrang.js','src/chieu2.js','src/cuchi.js','src/hud.js','src/bando3d.js','ghep/src/tran_ghep.js']
 than='\n'.join('\n'.join(luoi(k) for k in DO) if f is None else d(f) for f in MA)
 # tên khai ở ngoài cùng của mã chung: các file thú, file sân dùng tên nào thì được đưa tên đó
 TEN={'THREE'}

@@ -79,3 +79,9 @@ await lam('canh', { o: .04, sai: .009, non: .012, bong: .3 }, m => {
   for (const y of [.34, .92]) { G.push(hop([.49, y, 0], [.47, .07, .085], .03)); for (const x of [.13, .37, .61, .85]) for (const s of [-1, 1]) C.push(cau([x, y, s * .085], [.04, .04, .03])); }
   m.mieng('goc', '#a86a3a', A, { k: 0 }); m.mieng('goc', '#bd7d47', B, { k: 0 }); m.mieng('goc', '#74452a', G, { k: 0 }); m.mieng('goc', '#f0bd48', C, { k: 0, bong: .8, o: .03, sai: .012 });
 });
+// nấm độc mọc trên mình con dính Độc: thân cong, mũ tím úp, đốm xanh nõn. Gốc y=0, cao chừng 1
+await lam('nam', { o: .05, sai: .012, non: .012, bong: .7 }, m => {
+  m.mieng('goc', '#e9dcc2', [day([[0, -.06, 0], [.05, .2, 0], [.02, .52, 0]], [.15, .11, .1]), vong([.04, .3, 0], .1, .03)], { k: .04 });
+  m.mieng('goc', '#8a2fc4', [tien([.02, .5, 0], [[0, -.02], [.3, -.07], [.44, -.02], [.4, .16], [.24, .32], [0, .39]], .03)], { k: .03 });
+  m.mieng('goc', '#c6ff4e', [cau([.02, .87, .05], [.1, .05, .1]), cau([.27, .7, .2], .07), cau([-.24, .72, .2], .085), cau([.1, .68, .34], .06), cau([-.1, .74, -.26], .08), cau([.3, .68, -.14], .065)], { sang: .35, k: 0 });
+});

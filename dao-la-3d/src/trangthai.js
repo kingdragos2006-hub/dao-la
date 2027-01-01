@@ -187,7 +187,7 @@ class TrangThai {
       for (const k in o) {
         const x = o[k];
         if (x.tat) {
-          x.k = Math.max(0, x.k - dt * 2.6);
+          x.k = Math.max(0, x.k - dt * 1.15);
           if (x.k <= .01) { this.bo(x); delete o[k]; continue; }
         } else {
           x.t += dt; x.k = Math.min(1, x.t / .3);
@@ -207,7 +207,7 @@ class TrangThai {
           hoi: ['#28d868', .1],
           dang2: c.id === 'ngheo' ? ['#e6501c', .18 + .05 * Math.sin(t * 7)] : c.id === 'thung' ? ['#29a4e0', .14] : ['#7e2ec4', .16 + .05 * Math.sin(t * 6)],
           khoa: ['#c9a24a', .12], hen: ['#ff7a2a', .1 + .08 * Math.max(0, Math.sin(t * 6))], che: ['#f0d8a0', .08], ngu: ['#8f9ce8', .12], cay: ['#ff6a3a', .1], gai: ['#b88a3a', .08],
-        }[k]; if (mk && !x.tat) NH.push(mk);
+        }[k]; if (mk && !x.tat && !(typeof TT26 === 'function' && TT26.BO_NHUOM.includes(k))) NH.push(mk);
       }
       // dính nhiều thứ cùng lúc thì ánh trên người đổi lần lượt từng màu, không cái nào che cái nào
       if (NH.length) { const q = t / .8 % NH.length, i = q | 0, f = q - i; nh = [NH[i][0], NH[i][1] * (NH.length > 1 ? .35 + .65 * Math.sin(f * Math.PI) : 1)]; }

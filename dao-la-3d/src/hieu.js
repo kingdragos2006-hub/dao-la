@@ -18,7 +18,7 @@ const HI_MAU = {
 };
 HI_MAU.co = HI_MAU.la;
 // sức chứa nới đủ cho chiêu đánh cả ba con cùng lúc: trước đây 'set' chỉ 4 miếng nên đánh nhiều con thì mất tia
-const HI_HINH = [['vien', 300], ['khoi', 130], ['con', 360], ['lua', 150], ['la', 200], ['hat', 200], ['giot', 200], ['manh', 120], ['com', 48, 1], ['xu', 100, 1], ['vet', 28], ['sao', 60], ['set', 16, 1], ['be', 8, 1], ['sen', 90, 1], ['gai', 110, 1], ['mam', 60, 1], ['re', 80, 1], ['tre', 20, 1], ['tru', 2, 1], ['mai', 1, 1], ['canh', 2, 1]]; // tên, sức chứa, có đổ bóng
+const HI_HINH = [['vien', 300], ['khoi', 130], ['con', 360], ['lua', 150], ['la', 200], ['hat', 200], ['giot', 200], ['manh', 120], ['com', 48, 1], ['xu', 100, 1], ['vet', 28], ['sao', 60], ['set', 16, 1], ['be', 8, 1], ['sen', 90, 1], ['gai', 110, 1], ['mam', 72, 1], ['nam', 30, 1], ['re', 80, 1], ['tre', 20, 1], ['tru', 2, 1], ['mai', 1, 1], ['canh', 2, 1]]; // tên, sức chứa, có đổ bóng
 const HI_V = v => v && v.isVector3 ? [v.x, v.y, v.z] : v, hiR = (a, b) => a + Math.random() * (b - a), hiK = (v, a = 0, b = 1) => v < a ? a : v > b ? b : v, hiL = (a, b, t) => a + (b - a) * t;
 const hiBat = t => t <= 0 ? 0 : t >= 1 ? 1 : 1 - Math.pow(2, -8 * t) * Math.cos(t * 10.5); // bật ra, quá đà rồi về: kiểu đất dẻo
 const hiTeo = t => t <= 0 ? 1 : t >= 1 ? 0 : 1 - t * t * (2.6 * t - 1.6); // phồng nhẹ rồi teo về 0
