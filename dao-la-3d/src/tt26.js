@@ -113,7 +113,8 @@ class TT26 extends TrangThai {
   }
   veGon(k, L, H, c, o, x, p, r, cao, t, dt, S) {
     this._c = c; const G = TT_GON[k], ro = G ? x.ro == null ? 1 : x.ro : 1; if (!G) return this[k](L, H, c, x, p, r, cao, t, dt, S); const nhieu = (c.ttSoDinh || 0) > 1 && TT_CHO[k] === 'da' ? .8 : 1, tk = x.K && x.K.tk;
-    if (ro > .01) { this[k](L, H, c, x, p, r, cao, t, dt, S * ro); const e = ttM(ro) * nhieu; if (x.K) for (const n in x.K) if (n !== 'tk') for (const m of x.K[n].l) { const f = e * (TT_CHO[k] === 'da' ? this.nhuongCho(c, m, p, cao) : 1); if (f < .999) { m.a *= f; m.b *= f; m.c *= f; } } }
+    if (ro > .01) { this[k](L, H, c, x, p, r, cao, t, dt, S * ro); const e = ttM(ro) * nhieu; if (x.K) for (const n in x.K) if (n !== 'tk') for (const m of x.K[n].l) { const f = e * (TT_CHO[k] === 'da' ? this.nhuongCho(c, m, p, cao) : k === 'cay' && (c.ttVanh || c.ttGong) ? ttM((m.y - p.y - this.tranMat(c) * c.to) / (.06 * cao)) : 1); // nước mắt tan trước khi chạm dải giấy hay khiên
+      if (f < .999) { m.a *= f; m.b *= f; m.c *= f; } } }
     else if (x.K) { for (const n in x.K) if (n !== 'tk') { for (const m of x.K[n].l) m.chet = 1; delete x.K[n]; } }
     if (ro > .99 && !tk) return; const M = this.manh(x, 'tk', 1, this.mk(G[0], 1, G[2], 1.05)), m = M[0]; if (ro > .99) { m.a = m.b = m.c = 0; return; }
     // món nhỏ: xếp một hàng cung dưới chân, cách đều nhau, đứng ngoài mọi thứ đang quấn quanh người. Tới lượt phát tác thì nảy lên một cái tại chỗ
