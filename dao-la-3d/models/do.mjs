@@ -85,3 +85,24 @@ await lam('nam', { o: .05, sai: .012, non: .012, bong: .7 }, m => {
   m.mieng('goc', '#8a2fc4', [tien([.02, .5, 0], [[0, -.02], [.3, -.07], [.44, -.02], [.4, .16], [.24, .32], [0, .39]], .03)], { k: .03 });
   m.mieng('goc', '#c6ff4e', [cau([.02, .87, .05], [.1, .05, .1]), cau([.27, .7, .2], .07), cau([-.24, .72, .2], .085), cau([.1, .68, .34], .06), cau([-.1, .74, -.26], .08), cau([.3, .68, -.14], .065)], { sang: .35, k: 0 });
 });
+// ---- vụn đất nhẹ: bay hàng trăm miếng một lúc nên mỗi miếng chỉ vài chục tam giác (HX dùng). Cạnh dài cỡ 1 ----
+const nhe = { non: .012, vet: 0, sai: .03 };
+await lam('v_dom', { ...nhe, o: .2, bong: .5 }, m => m.mieng('goc', T, [cau([0, 0, 0], [.48, .42, .45])], { k: 0 }));
+await lam('v_vet', { ...nhe, o: .17, bong: .5 }, m => m.mieng('goc', T, [que([0, -.3, 0], [0, .42, 0], .2, .08)], { k: 0 }));
+await lam('v_sao', { ...nhe, o: .13, sai: .02, bong: .5 }, m => m.mieng('goc', T, [0, 1, 2, 3, 4].map(i => { const a = i * 72 * D; return bep(que([0, 0, 0], [-sin(a) * .42, cos(a) * .42, 0], .2, .05), .6); }), { k: .08 }));
+await lam('v_la', { ...nhe, o: .12, sai: .02, bong: .5 }, m => m.mieng('goc', T, [la([0, -.5, 0], [0, .5, 0], .2, .06, { phap: [0, 0, 1], cong: .1 })], { k: 0 }));
+await lam('v_giay', { ...nhe, o: .11, sai: .015, bong: .25 }, m => m.mieng('goc', T, [hop([0, 0, 0], [.36, .48, .08], .03)], { k: 0 }));
+await lam('v_may', { ...nhe, o: .19, sai: .035, bong: .1 }, m => m.mieng('goc', T, [cau([-.2, -.04, 0], .27), cau([.2, -.06, .03], .25), cau([.01, .13, 0], .29)], { k: .08 }));
+await lam('v_not', { ...nhe, o: .08, sai: .02, bong: .5 }, m => m.mieng('goc', T, [cau([-.16, -.34, 0], [.19, .14, .12]), que([0, -.3, 0], [0, .42, 0], .055), que([0, .42, 0], [.26, .2, 0], .09, .04)], { k: .03 }));
+await lam('v_vong', { ...nhe, o: .15, sai: .025, bong: .6 }, m => m.mieng('goc', T, [Object.assign(vong([0, 0, 0], .36, .11))], { k: 0 }));
+
+// ---- mảnh văng riêng của từng con (v2.6): đánh ra thứ gì thì văng ra thứ đó ----
+await lam('oc', { o: .09, sai: .02, non: .004, bong: .9 }, m => m.mieng('goc', T, [tuy((x, y, z) => { const r = max(abs(x) * .866 + abs(z) * .5, abs(z)); return max(r - .4, abs(y) - .17, .17 - hypot(x, z)); }, [-.5, -.2, -.5], [.5, .2, .5])], { k: 0 }));
+await lam('giay', { o: .08, sai: .014, non: .0, bong: .15 }, m => { m.mieng('goc', T, [la([-.48, 0, 0], [.48, .1, 0], .36, .045, { cong: .18 })], { k: 0 }); });
+await lam('ngoi', { o: .08, sai: .018, non: .008, bong: .4 }, m => { m.mieng('goc', T, [tuy((x, y, z) => max(abs(hypot(x, y + .3) - .46) - .06, -y - .08, abs(z) - .4 + .1 * abs(x)), [-.56, -.15, -.45], [.56, .3, .45])], { k: 0 }); });
+await lam('bang', { o: .09, sai: .018, non: .006, bong: 1 }, m => m.mieng('goc', T, [hop([0, 0, 0], [.34, .3, .32], .05, { xoay: [12, 20, 8] }), hop([.2, .2, .08], [.17, .16, .18], .03, { xoay: [30, 10, 40] })], { k: .02 }));
+await lam('rom', { o: .07, sai: .016, non: .004, bong: .35 }, m => m.mieng('goc', T, [day([[-.52, 0, 0], [0, .06, .03], [.5, -.02, 0]], [.05, .07, .04]), day([[-.44, .02, .12], [.05, .0, -.04], [.48, .1, -.14]], [.04, .06, .03]), day([[-.48, -.03, -.1], [0, .08, .05], [.42, .0, .16]], [.04, .05, .03])], { k: .02 }));
+await lam('than', { o: .085, sai: .02, non: .02, bong: .25 }, m => { m.mieng('goc', '#3b2d30', [cau([0, 0, 0], [.42, .34, .38]), cau([.18, .14, .1], .25), cau([-.2, -.06, .14], .24)], { k: .05 }); m.mieng('goc', '#ff7a26', [cau([.06, .24, .2], [.17, .1, .13]), cau([-.24, .1, -.2], [.12, .12, .1]), cau([.3, -.08, -.12], [.11, .13, .13])], { k: 0, sang: .6 }); });
+await lam('nan', { o: .07, sai: .015, non: .006, bong: .45 }, m => m.mieng('goc', T, [hop([0, 0, 0], [.5, .04, .1], .02, { xoay: [0, 0, 6] }), hop([.02, .05, 0], [.1, .04, .32], .02)], { k: 0 }));
+await lam('kep', { o: .07, sai: .015, non: .004, bong: .4 }, m => m.mieng('goc', T, [hop([0, .09, 0], [.46, .06, .1], .03, { xoay: [0, 0, 5] }), hop([0, -.09, 0], [.46, .06, .1], .03, { xoay: [0, 0, -5] }), vong([.05, 0, 0], .13, .04, { xoay: [90, 0, 0] })], { k: 0 }));
+await lam('bun', { o: .09, sai: .022, non: .03, bong: .85 }, m => m.mieng('goc', T, [cau([0, 0, 0], [.34, .28, .3]), cau([-.3, -.08, .05], .15), cau([.26, .12, -.1], .17), que([.1, .1, .1], [.34, .4, .2], .1, .03)], { k: .1 }));

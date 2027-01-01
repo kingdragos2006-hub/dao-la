@@ -48,6 +48,7 @@ function anhNhieu() {
 const HOA = { transparent: true, depthWrite: false, blending: THREE.NormalBlending, premultipliedAlpha: true, side: THREE.DoubleSide, toneMapped: false };
 const GL_LUA = `vec3 daiLua(float v, vec3 a, vec3 b) { vec3 c = mix(a * vec3(.8, .55, .5), a, smoothstep(.02, .1, v)); c = mix(c, b, smoothstep(.2, .27, v)); c = mix(c, mix(b, vec3(1., .97, .8), .75), smoothstep(.42, .5, v)); return c; }`;
 
+const HAT_DAT = { quang: ['dom', 1.5, .7], tia: ['vet', 1], khoi: ['may', 1.5, .8], sao: ['sao', 1.3, .7], giot: ['vet', 1], tinh: ['dom', 1.6], bong: ['vong', 1.7], lua: ['vet', 2] }; // loại hạt -> [hình đất, cỡ, tỉ lệ giữ lại]
 class LopSang {
   constructor(scene, max = 720) {
     this.max = max; this.hat = []; this.mi = []; this.n = 0; this.t = 0;
@@ -120,6 +121,9 @@ void main() {
     E[i] = c2[0]; E[i + 1] = c2[1]; E[i + 2] = c2[2]; E[i + 3] = cong;
   }
   h(k, p, v, o = {}) {
+    // hạt bay giờ là miếng đất nặn (v2.6): chỉ vết trên sàn và quầng loé lớn còn vẽ bằng ánh sáng
+    const D = o.san || o.sang ? null : HAT_DAT[k]; if (D && typeof HX !== 'undefined' && HX.dat) { const l0 = (o.lon || [1, 1])[0], l1 = (o.lon || [1, 1])[1], c = k === 'tia' || k === 'giot' ? (o.h || o.w || .3) * 1.5 : (o.w || .3) * D[1]; if (k === 'quang' && (o.w || .3) > .5) { o.op = (o.op == null ? 1 : o.op) * .3; } else { if (D[2] && Math.random() > D[2]) return {}; const M = [o.mau || '#ffffff', o.mau || '#ffffff', o.mau2 || '#ffffff'], b = { p, v: [v[0], v[1], v[2]], mau: M.map(HX.hex), co: c * l0, co2: c * l1 * .8, song: (o.l || .5) * 1000, roi: o.g || 0, keo: o.can ? Math.exp(-o.can) : .6, oi: D[0], quay: o.xoay || 2, mo: o.giu || .45, xoay: o.cuon && o.tam ? { c: HX.V(o.tam[0], o.tam[1] || 0, o.tam[2]), w: o.cuon, len: 0 } : null }; if (o.tre) wait(o.tre * 1000).then(() => HX.mot(b)); else HX.mot(b); return b; } }
+    if (k === 'liem') return {};
     if (this.hat.length >= this.max * .82) this.hat.shift();
     const q = {
       K: SK[k] == null ? 0 : SK[k], x: p[0], y: p[1], z: p[2], vx: v[0], vy: v[1], vz: v[2],

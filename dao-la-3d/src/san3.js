@@ -527,7 +527,7 @@ const SAN = {
       trung: async n => { const den = n == null ? kh.length : Math.min(n + 1, kh.length); while (het < den) await chay(kh[het++], { ctx: c, nhanh: c.nhieu || kh.length > 1 }); },
       hau: async () => { if (hauXong || !hau.length) return; hauXong = 1; await chay(hau, { ctx: c, nhanh: hau.length > 2 }); } };
     this.conDanh = a; this.mauRoi = MAU_ROI[(d && d.el) || a.u.el] || '#fff0cf';
-    this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof MUA === 'object' && MUA[a.id] && MUA[a.id][k] && (x => dienMua.call(this, x, MUA[a.id][k]))) || (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
+    this.am('card'); this.bien.tenKN(a, e.c, !!d.ult); const go = typeof muonKN === 'function' ? muonKN(e.c) : e.c, tim = k => (typeof MUA === 'object' && MUA[a.id] && MUA[a.id][k] && (x => { x.khoa = k; return dienMua.call(this, x, MUA[a.id][k]); })) || (typeof DIEN2 === 'object' && DIEN2[a.id] && DIEN2[a.id][k]) || (DIEN[a.id] && DIEN[a.id][k]), f = tim(e.c) || tim(go) || dienChung;
     try { await f.call(this, c); } catch (er) { console.error('dien', a.id, e.c, er); a.ve(150); a.veNha(200, 0); }
     finally { if (this.lanDien === lan) { this.donVat(); if (a) { a.dangDanh = 0; a.banDien = 0; } } }
     if (this.lanDien !== lan) return; await c.trung(); await c.hau(); await chay(duoi, {}); if (this.toi_ > .01) this.toi(0, 260); if (this.hieu && this.hieu.D) this.hieu.D.roi(null); if (!this.cam.toanCanh) await (this.cam.dangVe || this.cam.ve(280));

@@ -17,10 +17,10 @@ const lsVet = (L, loai, p, r, mau, mau2, o = {}) => L.s(loai, p, r, { l: o.l || 
 // gió: vệt sáng dài lướt ngang sân kèm lá bay
 const lsGio = (S, L, V, dt, { n = 9, v = 7, mau = '#e8fff9', la = 2.2, nguoc = 0, cao = 1.8 } = {}) => {
   const tt = S.canh && S.canh.thoiTiet, g = tt && tt.gio || [.6, .2], l = Math.hypot(...g) || 1, k = nguoc ? -1 : 1, gx = g[0] / l * k, gz = g[1] / l * k, [x0, z0] = ls.tam();
-  V.tha('gio', n, dt, () => L.h('tia', [x0 - gx * 5.5 + ls.r(-2.5, 2.5), ls.r(.25, cao), z0 - gz * 5.5 + ls.r(-3.6, 3.6)], [gx * v, ls.r(-.15, .25), gz * v], { w: ls.r(.03, .055), h: ls.r(.7, 1.3), keo: 1, l: ls.r(.9, 1.35), vao: .25, mau, mau2: '#ffffff', op: .8, cong: .5, gioK: 0 }));
+  V.tha('gio', n, dt, () => L.h('tia', [x0 - gx * 5.5 + ls.r(-2.5, 2.5), ls.r(.25, cao), z0 - gz * 5.5 + ls.r(-3.6, 3.6)], [gx * v, ls.r(-.15, .25), gz * v], { w: ls.r(.03, .055), h: ls.r(.7, 1.3), keo: 1, sang: 1, l: ls.r(.9, 1.35), vao: .25, mau, mau2: '#ffffff', op: .8, cong: .5, gioK: 0 }));
   V.tha('la', la, dt, () => { const p = [x0 - gx * 5.5, ls.r(.5, cao + .5), z0 + ls.r(-3.6, 3.6)], q = S.hieu.hat; lsTan(L, p, nguoc ? '#8fd6c4' : '#a8d86a', { to: 1.3, mau2: '#f4ffd8', len: ls.r(-.1, .2) }).vx = gx * v * .55; void q; });
 };
-const lsMua = (L, V, dt, n, mau = '#a8d6f0') => V.tha('mua', n, dt, () => { const p = ls.san(); L.h('tia', [p[0], ls.r(4, 6), p[2]], [.9, -10.5, .2], { w: .018, h: .36, keo: 1, l: .48, mau, mau2: '#eefaff', op: .5, cong: .25, gioK: .5 }); });
+const lsMua = (L, V, dt, n, mau = '#a8d6f0') => V.tha('mua', n, dt, () => { const p = ls.san(); L.h('tia', [p[0], ls.r(4, 6), p[2]], [.9, -10.5, .2], { w: .018, h: .36, keo: 1, sang: 1, l: .48, mau, mau2: '#eefaff', op: .5, cong: .25, gioK: .5 }); });
 // điểm rải quanh chân từng con đang đứng
 const lsChan = (S, f) => { for (const c of S.cons) if (c.song) f(c, c.g.position, c.diem.beo * c.to); };
 // lửa viền sân

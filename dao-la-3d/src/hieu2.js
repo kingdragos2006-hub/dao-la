@@ -63,7 +63,7 @@ class Hieu2 extends Hieu {
       while (this.muaT >= 1) {
         this.muaT -= 1;
         const x = h2R(-7.5, 7.5), z = h2R(-5.5, 5.5);
-        L.h('tia', [x, h2R(4.2, 6.2), z], [gx * 2.4, -10.5, gz * 2.4], { w: .018, h: .34, keo: 1, g: 0, l: .48, mau: '#a8d6f0', mau2: '#eefaff', op: .42, cong: .25, gioK: .5 });
+        L.h('tia', [x, h2R(4.2, 6.2), z], [gx * 2.4, -10.5, gz * 2.4], { w: .018, h: .34, keo: 1, sang: 1, g: 0, l: .48, mau: '#a8d6f0', mau2: '#eefaff', op: .42, cong: .25, gioK: .5 });
       }
     } else if (tt.sucGio > .55 && tt.mua < .05) {
       this.buiT += dt * tt.sucGio * 5;
@@ -83,51 +83,34 @@ class Hieu2 extends Hieu {
     const sac = m && (mx - mn > .18 || mx > .85), hs = v => Math.min(1, Math.pow(v, .4545));
     if (k === 'lua') {
       const s = (x * 3.1 + z * 1.7) % 1;
-      L.o(5, x + yx * b * .52, y + yy * b * .52, z + yz * b * .52, 1, yx, yy, yz, a * .62, b * .74, 0, s, sM('#ff4a14'), sM('#ffb52a'), Math.min(1, S * 1.05), .45);
-      L.o(0, x + yx * b * .4, y + yy * b * .4, z + yz * b * .4, 0, 0, 0, 0, a * .85, a * .85, 0, 0, sM('#ff6a1c'), sM('#ffb13a'), .2 * S, 1);
+      L.o(5, x + yx * b * .52, y + yy * b * .52, z + yz * b * .52, 1, yx, yy, yz, a * .62, b * .74, 0, s, sM('#ff4a14'), sM('#ffb52a'), Math.min(1, S * .34), .6); giu = 1;
+      L.o(0, x + yx * b * .4, y + yy * b * .4, z + yz * b * .4, 0, 0, 0, 0, a * .85, a * .85, 0, 0, sM('#ff6a1c'), sM('#ffb13a'), .12 * S, 1);
     } else if (k === 'giot') {
       const gm = m ? [hs(m[0]), hs(m[1]), hs(m[2])] : sM('#248ae0');
-      L.o(10, x, y, z, 1, yx, yy, yz, a * .42, b * .62, 0, 0, gm, sM('#ffffff'), Math.min(1, S), .25);
+      giu = 1;
     } else if (k === 'con' && sac) {
       const h = [hs(m[0]), hs(m[1]), hs(m[2])];
-      L.o(1, x, y, z, 1, yx, yy, yz, Math.max(a * .85, .05), b * .75, 0, 0, h, sM('#ffffff'), .52 * S, 1);
+      L.o(1, x, y, z, 1, yx, yy, yz, Math.max(a * .85, .05), b * .75, 0, 0, h, sM('#ffffff'), .16 * S, 1); giu = 1;
     } else if (k === 'vien' && sac) {
       const h = [hs(m[0]), hs(m[1]), hs(m[2])];
-      L.o(0, x, y, z, 0, 0, 0, 0, a * 1.25, a * 1.25, 0, 0, h, sM('#ffffff'), .45 * S, 1);
+      L.o(0, x, y, z, 0, 0, 0, 0, a * 1.25, a * 1.25, 0, 0, h, sM('#ffffff'), .1 * S, 1); giu = 1;
     } else if (k !== 'sao' && k !== 'vet' && k !== 'set') giu = 1;
-    else if (k === 'sao') giu *= .8;
-    else if (k === 'set') giu *= .8;
+    else giu = 1;
     if (!giu) return;
     super._ghi(k, x, y, z, qx, qy, qz, qw, a * giu, b * giu, c * giu, m);
   }
   // ---- viên gạch hiệu ứng ----
-  tan(at, mau, n, o = {}) {
-    const L = this.L, r = o.r || .5, v = o.v || 1.2;
-    for (let i = 0; i < this.n2(n); i++) {
-      const a = h2R(0, 6.28), q = h2R(.2, 1) * r;
-      L.h('quang', [at[0] + Math.cos(a) * q, at[1] + h2R(-.1, .3), at[2] + Math.sin(a) * q], [Math.cos(a) * v * h2R(.2, 1), h2R(.6, 1.6) * (o.len || 1.4), Math.sin(a) * v * h2R(.2, 1)], { w: h2R(.05, .11) * (o.to || 1), g: o.g == null ? -.9 : o.g, can: 1.1, l: h2R(.5, 1.15), mau: mau[0], mau2: mau[1], tre: h2R(0, o.tre || .12), cuon: o.cuon, tam: at, op: 1 });
-    }
+  tan(at, mau, n, o = {}) { // tàn đất li ti bay lên
+    const r = o.r || .5, v = o.v || 1.2; for (let i = 0; i < this.n2(n * .7); i++) { const a = h2R(0, 6.28), q = h2R(.2, 1) * r; HX.mot({ p: [at[0] + Math.cos(a) * q, at[1] + h2R(-.1, .3), at[2] + Math.sin(a) * q], v: [Math.cos(a) * v * h2R(.2, 1), h2R(.6, 1.6) * (o.len || 1.4), Math.sin(a) * v * h2R(.2, 1)], mau: mau, co: h2R(.16, .3) * (o.to || 1), co2: .04, song: h2R(500, 1150), roi: o.g == null ? -.9 : o.g, oi: 'dom' }); }
   }
-  tia(at, mau, n, o = {}) {
-    const L = this.L, v = o.v || 6;
-    for (let i = 0; i < this.n2(n); i++) {
-      const a = h2R(0, 6.28), b = h2R(o.b0 == null ? -.25 : o.b0, 1), c = Math.sqrt(1 - b * b * .8), s = v * h2R(.45, 1.1);
-      L.h('tia', [at[0] + Math.cos(a) * .15, at[1], at[2] + Math.sin(a) * .15], [Math.cos(a) * c * s, b * s * .8, Math.sin(a) * c * s], { w: h2R(.035, .07) * (o.to || 1), h: h2R(.16, .3) * (o.to || 1), keo: 1, g: o.g == null ? 5 : o.g, can: o.can == null ? 3.5 : o.can, l: h2R(.22, .46) * (o.l || 1), mau: mau[0], mau2: mau[1] });
-    }
+  tia(at, mau, n, o = {}) { // mảnh đất dài văng thẳng
+    const v = o.v || 6; for (let i = 0; i < this.n2(n * .7); i++) { const a = h2R(0, 6.28), b = h2R(o.b0 == null ? -.25 : o.b0, 1), c = Math.sqrt(1 - b * b * .8), s = v * h2R(.45, 1.1); HX.mot({ p: [at[0] + Math.cos(a) * .15, at[1], at[2] + Math.sin(a) * .15], v: [Math.cos(a) * c * s, b * s * .8, Math.sin(a) * c * s], mau, co: h2R(.24, .42) * (o.to || 1), co2: .1, song: h2R(260, 460) * (o.l || 1), roi: o.g == null ? 5 : o.g, keo: .06, oi: 'vet' }); }
   }
-  khoi2(at, n, o = {}) {
-    const L = this.L;
-    for (let i = 0; i < Math.max(1, Math.round(n * (this.nhe ? .5 : 1))); i++) {
-      const p = h2C(at, o.r || .4); p[1] += h2R(0, .25);
-      L.h('khoi', p, [h2R(-.4, .4), h2R(.5, 1.3) * (o.len || 1), h2R(-.4, .4)], { w: h2R(.42, .7) * (o.to || 1), lon: [.5, 1.55], l: h2R(.7, 1.15) * (o.l || 1), mau: o.mau || '#3b2b33', mau2: o.mau2 || '#a08a80', cong: 0, op: o.op || .62, xoay: h2R(-.5, .5), r: h2R(-.4, .4), tre: h2R(0, o.tre || .12), can: 1, giu: .15 });
-    }
+  khoi2(at, n, o = {}) { // cụm khói nặn bằng đất, phồng dần rồi teo
+    const M = [o.mau || '#3b2b33', o.mau2 || '#a08a80']; for (let i = 0; i < Math.max(1, Math.round(n * (this.nhe ? .5 : .8))); i++) { const p = h2C(at, o.r || .4), s = h2R(.42, .7) * (o.to || 1) * .9; p[1] += h2R(0, .25); this._h('khoi', p[0], p[1], p[2], h2R(-.4, .4), h2R(.5, 1.3) * (o.len || 1), h2R(-.4, .4), s, M[i % 2], { g: -.3, can: 1, lon: 1.25, l: h2R(.7, 1.15) * (o.l || 1), xoay: h2R(-2, 2), tre: h2R(0, o.tre || .12), nay: 0 }); }
   }
-  luaLen(at, n, o = {}) {
-    const L = this.L;
-    for (let i = 0; i < this.n2(n); i++) {
-      const p = h2C(at, o.r || .5), s = h2R(.7, 1.25) * (o.to || 1);
-      L.h('lua', [p[0], at[1] + s * .42, p[2]], [0, h2R(.5, 1.4) * (o.len || 1), 0], { w: .3 * s, h: .55 * s, r: h2R(-.25, .25), lon: [.55, 1.1], l: h2R(.32, .55) * (o.l || 1), mau: o.mau || '#ff4a14', mau2: o.mau2 || '#ffb52a', cong: .45, tre: h2R(0, o.tre || .16), vao: .1, giu: .6 });
-    }
+  luaLen(at, n, o = {}) { // lưỡi lửa đất nặn bùng lên
+    const Y = this._nhin(at[0], at[2]); for (let i = 0; i < this.n2(n * .8); i++) { const p = h2C(at, o.r || .5), s = h2R(.7, 1.25) * (o.to || 1); this._h('lua', p[0], at[1], p[2], 0, h2R(.5, 1.4) * (o.len || 1), 0, .5 * s, o.mau && o.mau !== '#ff4a14' ? o.mau : null, { g: 0, l: h2R(.34, .58) * (o.l || 1), tre: h2R(0, o.tre || .16), nay: 0, xoay: 0, q: new THREE.Quaternion().setFromEuler(new THREE.Euler(0, Y + h2R(-.6, .6), h2R(-.25, .25))) }); }
   }
   loa(at, mau, to = 1, ms = 260) {
     const L = this.L, l = ms / 1000;
@@ -398,7 +381,7 @@ class Hieu2 extends Hieu {
   // 1.5 Kiện Trời: mây giông đậm tối hơn, tia sét dày và sáng lõi hơn để không lẫn vào mây; không vẽ vòng tròn sàn
   set(at, o = {}) {
     at = HI_V(at);
-    const lon = !!o.to, to = lon ? (o.to === true ? 1 : o.to) : 1, H = o.cao || (lon ? 4.0 : 3.6);
+    const lon = !!o.to, to = lon ? (o.to === true ? 1 : o.to) : 1, H = o.cao || (lon ? 5.4 : 4.7);
     const cho = lon ? 610 : 130, L = this.L, g = [at[0], 0, at[2]], dinh = [at[0], H + .15, at[2]];
     const cu = super.set(at, o);
     if (lon) {
