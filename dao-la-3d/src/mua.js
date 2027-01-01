@@ -55,7 +55,7 @@ function tuThe(a, ten, k = 1) {
 }
 class Mua {
   constructor(c, S) {
-    this.c = c; this.S = S; this.a = c.a; this.q = c.q; this.ds = c.ds; this.H = S.hieu; this.cam = S.cam; const k = c.k; this.he = typeof elKN === 'function' ? elKN(k, c.a.u.el) : c.d.el || c.a.u.el; this.C = HE26[this.he] || HE26.trang; this.lan = S.lanDien; this.don = []; this.a.dangDanh = 1; c.va = false; this.to = c.a.diem.cao * c.a.to / 1.7; this.nua = c.lon ? 1.25 : 1;
+    this.c = c; this.S = S; this.a = c.a; this.q = c.q; this.ds = c.ds; this.H = S.hieu; this.cam = S.cam; const k = c.k; this.he = typeof elKN === 'function' ? elKN(k, c.a.u.el) : c.d.el || c.a.u.el; this.C = HE26[this.he] || HE26.trang; this.lan = S.lanDien; S.dangMuc = this.a.id === 'muc' && this.a.evo < 2; this.don = []; this.a.dangDanh = 1; c.va = false; this.to = c.a.diem.cao * c.a.to / 1.7; this.nua = c.lon ? 1.25 : 1;
   }
   get manh() { if (!this._mv) { const id = this.a.id, k = this.c.khoa; this._mv = VUN_CHIEU[id + '.' + k] || VUN_CON[id] || [[VUN26[this.he] || 'vien', []]]; } return this._mv; }
   get con() { return this.S.lanDien === this.lan; }

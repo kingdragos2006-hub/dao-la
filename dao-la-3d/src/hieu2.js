@@ -306,17 +306,17 @@ class Hieu2 extends Hieu {
   }
   // nước 1.2: bắn theo cung rơi, vỡ thành giọt, để lại vũng loang mép hữu cơ không vòng tròn; tương tác lửa/đất/băng/điện
   nuocVo(at, K = 1, lon = 1) {
-    const L = this.L, M = HM.nuoc, g = [at[0], 0, at[2]];
+    const L = this.L, den = typeof SAN !== 'undefined' && SAN && SAN.dangMuc, M = den ? ['#1e2240', '#7a88c8'] : HM.nuoc, g = [at[0], 0, at[2]], MM = den ? ['#07070f', '#1c2044', '#6a78b8'] : undefined; // đòn của Mực thì bắn ra mực đen, không ra nước
     for (let i = 0; i < this.n2(9 * K); i++) {
       const a = h2R(0, 6.28), v = h2R(.9, 2.6) * K;
       L.h('giot', [at[0] + Math.cos(a) * .2, at[1], at[2] + Math.sin(a) * .2], [Math.cos(a) * v, h2R(1.8, 4.2), Math.sin(a) * v], { w: h2R(.06, .12), h: h2R(.12, .22), keo: 1, g: 11.5, l: h2R(.5, .85), mau: M[0], mau2: '#ffffff', cong: .25, giu: .8 });
     }
     if (!lon) return;
     // vành nước nặn bật dựng quanh chỗ chạm, toè ra rồi trải mỏng
-    if (typeof vanhNuoc !== 'undefined' && typeof SAN !== 'undefined' && SAN && SAN.s) vanhNuoc(SAN, { x: g[0], z: g[2] }, { k: Math.min(1.9, .85 * K) });
+    if (typeof vanhNuoc !== 'undefined' && typeof SAN !== 'undefined' && SAN && SAN.s) vanhNuoc(SAN, { x: g[0], z: g[2] }, { k: Math.min(1.9, .85 * K), mau: MM });
     // vũng nước hữu cơ + bóng ướt đậm trên sàn (không vẽ vòng tròn đồng tâm)
-    this.vung(g, 1.5 * K, 1.6);
-    L.s('vet', g, 1.75 * K, { l: 2.3, mau: '#1a384c', mau2: '#3f84a8', cong: 0, op: .38, lon: [.7, 1.05] });
+    this.vung(g, 1.5 * K, 1.6, den ? { mau: '#0a0a18', mau2: '#3a4478' } : {});
+    L.s('vet', g, 1.75 * K, { l: 2.3, mau: den ? '#05050c' : '#1a384c', mau2: den ? '#23284e' : '#3f84a8', cong: 0, op: .38, lon: [.7, 1.05] });
     // tương tác nguyên tố với thú gần chỗ chạm
     if (typeof SAN !== 'undefined' && SAN.cons) {
       for (const c of SAN.cons) {
@@ -334,7 +334,7 @@ class Hieu2 extends Hieu {
         }
       }
     }
-    this._hatNem('giot', [g[0], .3, g[2]], HI_MAU.nuoc, this._sl(7), 1.8 * K, 4.2, .26, { keo: 1, nay: 0, l: .7 });
+    this._hatNem('giot', [g[0], .3, g[2]], MM || HI_MAU.nuoc, this._sl(7), 1.8 * K, 4.2, .26, { keo: 1, nay: 0, l: .7 });
   }
   vung(p, r, l = 1.4, o = {}) { return this.L.s('vung', p, r, { l, mau: '#1d7ac2', mau2: '#c8f0ff', cong: .12, lon: [.5, 1.04], vao: .06, giu: .72, op: .88, ...o }); }
   luoiSan(p, r, l = .6, o = {}) { return this.L.s('luoi', p, r, { l, mau: '#ffb81e', mau2: '#fffce8', cong: .8, lon: [.55, 1], vao: .03, giu: .5, y: .015, ...o }); }
