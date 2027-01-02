@@ -89,4 +89,4 @@ function nhanKN(k, el, o = 0, nt, dang = 1) {
 }
 // bị động: k là khoá trong NET ('cualo', 'cualo2'...). Nơi chật thì vẫn dùng câu ngắn NET[k].mo
 const donNet = k => { const mo = NET[k].mo, l = Object.keys(FX).filter(f => mo.replace('không tính Hồi', '').includes(FX[f].ten)), a = l.filter(f => !FX[f].lop).map(f => FX[f].ten), b = l.filter(f => FX[f].lop).map(f => `${FX[f].ten} ${donNgan(f)}`), c = [a.length ? a.join(', ') + ' không cộng dồn' : '', ...b, /khiên/i.test(mo) ? KHIEN_DON : ''].filter(Boolean).join('; '); return c ? ' ' + c[0].toUpperCase() + c.slice(1) + '.' : ''; };
-const vanNet = k => (VAN_NET[k] || NET[k].mo) + donNet(k);
+const vanNet = (k, dich = 0) => netChu((VAN_NET[k] || NET[k].mo) + donNet(k), dich);
