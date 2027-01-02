@@ -74,9 +74,9 @@ function bdDai(k, at, ve, P1, P2, foes, them, fill, op = {}) {
 }
 
 // ---- Phần thưởng: không chép số, mà cho hàm kết toán thật chạy thử trên một bản nháp rồi đọc ra phần chắc có và phần hên xui ----
-const BD_THUONG = [['xu', 'xu', 'xu'], ['ho', 'ho', 'hổ phách'], ['la', 'la', 'lá trắng'], ['ao', 'ao', 'món đồ'], ['mai', 'mai', 'đá mài'], ['qua', 'tui', 'quà quê']], bdNho = new Map();
+const BD_THUONG = [['xu', 'xu', 'xu'], ['ho', 'ho', 'hổ phách'], ['ao', 'ao', 'món đồ'], ['mai', 'mai', 'đá mài'], ['qua', 'tui', 'quà quê']], bdNho = new Map();
 function bdChay(at, sua, tk) {
-  const foes = tranOf(S, at).foes(), chay = (j, v) => { let n = 0; const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } sua(T); const o = settle(T, at, true, foes, () => n++ === j ? v : .9999, tk); return { xu: o.xu, ho: o.ho, la: o.la, mai: o.mai, ao: o.gear.length, q: o.gear.length ? Math.min(...o.gear.map(g => g.q)) : 0, qua: o.qua.length, exp: o.exp[0].gain, n }; };
+  const foes = tranOf(S, at).foes(), chay = (j, v) => { let n = 0; const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } sua(T); const o = settle(T, at, true, foes, () => n++ === j ? v : .9999, tk); return { xu: o.xu, ho: o.ho, mai: o.mai, ao: o.gear.length, q: o.gear.length ? Math.min(...o.gear.map(g => g.q)) : 0, qua: o.qua.length, exp: o.exp[0].gain, n }; };
   const chac = chay(-1), may = {}; for (let j = 0; j < chac.n; j++) { const c = chay(j, 0); for (const [k] of BD_THUONG) if (c[k] > chac[k]) { let a = 0, b = 1; for (let i = 0; i < 8; i++) { const m = (a + b) / 2; if (chay(j, m)[k] > chac[k]) a = m; else b = m; } may[k] = { n: c[k] - chac[k], p: Math.round((a + b) * 50), q: c.q }; } } return { chac, may };
 }
 // { dau: lần đầu, lai: đánh lại, an: thêm cho mỗi ấn mới (ải đêm) }
@@ -225,7 +225,14 @@ class MapScr {
     else if (viec === 'end') { this._p0 = 0; }
   }
   // tờ v9 chờ tới lúc màn đứng yên, không còn tờ nào khác, rồi mới hiện: người bỏ lâu đọc tờ v8 xong mới thấy nó. Người chơi mới cũng thấy một lần
-  bao(dt) { if (S.tut.v9 || !S.tut.v8) return; this.yen = scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend ? this.yen + dt : 0; if (this.yen > 650) { S.tut.v9 = 1; commit(); itChu(); } }
+  bao(dt) {
+    if (!S.tut.v8) return;
+    if (!S.tut.v9) { this.yen = scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend ? this.yen + dt : 0; if (this.yen > 650) { S.tut.v9 = 1; commit(); itChu(); } return; }
+    if (S.traLa > 0 && scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend) {
+      const xu = S.traLa; delete S.traLa; commit();
+      toast('Đã gộp lá trắng vào xu: đổi ' + Math.round(xu / LA_GIA) + ' lá thành +' + xu + ' xu');
+    }
+  }
   // vẽ 1 mốc ải gọn bằng hình trên hòn đảo 3D (chỉ ải đang chọn kèm tên nhỏ; ải nên đánh tiếp có mũi tên vàng nảy ngay)
   _pinAi(i, sx, sy, D, cur, open, done) {
     const st = STAGES[i], on = i === this.sel, boss = !!st.boss, f = D ? DEM[i].foe[boss ? 1 : 0] : st.foe[boss ? 1 : 0];
