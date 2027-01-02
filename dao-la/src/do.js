@@ -302,9 +302,9 @@ class DoScr {
     bx += w1 + gapB;
     btn('bt', bx, by, w2, bhBtn, 'Bỏ thử', () => { this.thu = {}; sfx('lat'); toast('Đã bỏ mặc thử'); }, { c: '#7b6a5c', size: zMin, dis: !coThu, why: 'Chưa mặc thử món nào' });
     bx += w2 + gapB;
-    btn('up', bx, by, w3, bhBtn, 'Rèn', () => g && ren(g), { c: '#c98412', size: zMin, dis: !g, why: 'Chọn một món để rèn' });
+    btn('up', bx, by, w3, bhBtn, 'Rèn', () => g && go(new ChoScr(2, { ve: () => new DoScr(this.to), gId: g.id })), { c: '#c98412', size: zMin, dis: !g, why: 'Chọn một món để rèn ở Phiên Chợ' });
     bx += w3 + gapB;
-    btn('sl', bx, by, w4, bhBtn, 'Bán', () => g && boDo(g), { c: '#7b6a5c', size: zMin, dis: !g || !!whoSel, why: !g ? 'Chọn một món để bán hoặc rã' : 'Đang có con đeo, tháo ra đã' });
+    btn('sl', bx, by, w4, bhBtn, 'Bán', () => g && go(new ChoScr(1, { ve: () => new DoScr(this.to), gId: g.id })), { c: '#7b6a5c', size: zMin, dis: !g || !!whoSel, why: !g ? 'Chọn một món để bán hoặc rã ở Phiên Chợ' : 'Đang có con đeo, tháo ra đã' });
   }
   // xem trước cả một loại đồ, có hay chưa có đều xem được. Chỉ là thông tin nên không có nút rèn, bán
   truoc(o, bo, x, y, w, h) {

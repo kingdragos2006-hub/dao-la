@@ -3,7 +3,7 @@ const RAIL = 0, FAB = 58; // FAB: cạnh của nút. Màn nào gọi khung() th�
 const oFab = () => ({ x: W - 8 - FAB, y: H - 8 - FAB, z: FAB });
 // cur: mục của màn đang vẽ. mo: đang mở. k: dải đã bung tới đâu, 0 tới 1. t: lúc bấm gần nhất. man: màn của lần vẽ trước
 const fab = { cur: null, mo: 0, k: 0, t: -1e4, man: null };
-const MUC = [['map', 'Đảo', 'dat_', () => new MapScr()], ['bat', 'Trốn Tìm', 'tron', () => new BatScr()], ['da', 'Cây Đa', 'da', () => new DaScr()], ['thu', 'Thú', 'thu', () => new ThuScr()], ['duyen', 'Duyên', 'duyen', () => new DuyenScr()], ['do', 'Đồ', 'do', () => new DoScr()], ['st', 'Cài đặt', 'st', null]];
+const MUC = [['map', 'Đảo', 'dat_', () => new MapScr()], ['bat', 'Trốn Tìm', 'tron', () => new BatScr()], ['da', 'Cây Đa', 'da', () => new DaScr()], ['thu', 'Thú', 'thu', () => new ThuScr()], ['duyen', 'Duyên', 'duyen', () => new DuyenScr()], ['do', 'Đồ', 'do', () => new DoScr()], ['cho', 'Phiên Chợ', 'cho', () => new ChoScr()], ['st', 'Cài đặt', 'st', null]];
 // mục nào đang có việc: chỉ dùng thông tin sẵn có
 const mucCham = k => k === 'thu' ? Object.keys(S.own).some(id => canEvo(S, id)) || DO_IDS.some(id => S.cd[id] === 1) : k === 'da' ? S.clear >= DA_MO && !S.tut.da : k === 'bat' ? !S.bat.v : false;
 
