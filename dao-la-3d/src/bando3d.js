@@ -506,21 +506,36 @@ class Bando3D {
 
   ve() { if (!this.mo_) return; if (this.leo >= 0 && this.leoC) this.r.render(this.leoC.s, this.leoC.cam); else this.r.render(this.s, this.cam); }
 
-  chieu(wx, wy, wz, vw, vh) {
+  chieu(wx, wy, wz, vw, vh, out) {
     this._v.set(wx, wy, wz).project(this.cam);
     const sx = (this._v.x * 0.5 + 0.5) * vw;
     const sy = (-this._v.y * 0.5 + 0.5) * vh;
     const ok = this._v.z >= -1 && this._v.z <= 1 && sx >= -40 && sx <= vw + 40 && sy >= -40 && sy <= vh + 40;
+    if (out) { out.x = sx; out.y = sy; out.ok = ok; return out; }
     return { x: sx, y: sy, ok };
   }
 
   diem(vw, vh) {
     if (this.leo >= 0 && this.leoC) return { leo: this.leoC.diem(vw, vh) };
-    const ai = this.moc.map(m => Object.assign({ i: m.i, boss: m.boss }, this.chieu(m.wx, m.wy + (m.loai === 'ao' || m.loai === 'sen' ? 1.35 : 2.35), m.wz, vw, vh)));
-    const da = Object.assign({ id: 'da' }, this.chieu(this.daPos.wx, this.daPos.wy + 3.5, this.daPos.wz, vw, vh));
-    const bat = Object.assign({ id: 'bat' }, this.chieu(this.batPos.wx, this.batPos.wy + 1.45, this.batPos.wz, vw, vh));
-    const thu = this.thuDi.map(p => Object.assign({ id: p.id, evo: p.evo, que: p.que }, this.chieu(p.wx, p.wy + (p.kieu === 'bay' ? 1.55 : 0.58), p.wz, vw, vh)));
-    return { ai, da, bat, thu, xa: this.xaK };
+    const dm = this._dm || (this._dm = { ai: [], da: { id: 'da', x: 0, y: 0, ok: false }, bat: { id: 'bat', x: 0, y: 0, ok: false }, thu: [], xa: 0 });
+    dm.ai.length = this.moc.length;
+    for (let j = 0; j < this.moc.length; j++) {
+      const m = this.moc[j];
+      let o = dm.ai[j]; if (!o) o = dm.ai[j] = { i: 0, boss: false, x: 0, y: 0, ok: false };
+      o.i = m.i; o.boss = m.boss;
+      this.chieu(m.wx, m.wy + (m.loai === 'ao' || m.loai === 'sen' ? 1.35 : 2.35), m.wz, vw, vh, o);
+    }
+    this.chieu(this.daPos.wx, this.daPos.wy + 3.5, this.daPos.wz, vw, vh, dm.da);
+    this.chieu(this.batPos.wx, this.batPos.wy + 1.45, this.batPos.wz, vw, vh, dm.bat);
+    dm.thu.length = this.thuDi.length;
+    for (let j = 0; j < this.thuDi.length; j++) {
+      const p = this.thuDi[j];
+      let o = dm.thu[j]; if (!o) o = dm.thu[j] = { id: '', evo: 0, que: 0, x: 0, y: 0, ok: false };
+      o.id = p.id; o.evo = p.evo; o.que = p.que;
+      this.chieu(p.wx, p.wy + (p.kieu === 'bay' ? 1.55 : 0.58), p.wz, vw, vh, o);
+    }
+    dm.xa = this.xaK;
+    return dm;
   }
 
   dong() {

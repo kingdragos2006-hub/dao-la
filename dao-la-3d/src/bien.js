@@ -158,10 +158,10 @@ const Bien = (() => {
 
     // ---- mỗi khung hình ----
     // điểm trên sân sang px trang. k: ở chỗ đó một đơn vị sân dài bao nhiêu px
-    chieu(x, y, z) { const c = this.S.cam.c, v = this.v.set(x, y, z).applyMatrix4(c.matrixWorldInverse), k = c.projectionMatrix.elements[5] * this.h / 2 / Math.max(.1, -v.z); v.applyMatrix4(c.projectionMatrix); return v.z < 1 && v.z > -1 ? { x: (v.x + 1) / 2 * this.w, y: (1 - v.y) / 2 * this.h, k, sau: false } : { x: -999, y: -999, k, sau: true }; }
+    chieu(x, y, z, o) { const c = this.S.cam.c, v = this.v.set(x, y, z).applyMatrix4(c.matrixWorldInverse), k = c.projectionMatrix.elements[5] * this.h / 2 / Math.max(.1, -v.z); v.applyMatrix4(c.projectionMatrix); const r = o || (this._ch = this._ch || { x: 0, y: 0, k: 0, sau: false }); if (v.z < 1 && v.z > -1) { r.x = (v.x + 1) / 2 * this.w; r.y = (1 - v.y) / 2 * this.h; r.k = k; r.sau = false; } else { r.x = -999; r.y = -999; r.k = k; r.sau = true; } return r; }
     // Toàn sân: chọn chỗ dạt cho từng biển theo chỗ đứng gốc của mọi con còn sống, sao cho không đè biển khác, không bắt chéo nhau và ít che mặt con khác nhất. Chỗ cũ còn tạm được thì giữ, nên ai chạy đi đâu biển cũng không nhảy lung tung. Tính lại 12 lần một giây là đủ
     xep(V, dt) {
-      const S = this.S, f = this.f, ch = this.dsChon, L = []; for (const p of this.ds) { const c = p.c; if (p.guc || c.song === false) continue; const o = this.chieu(c.nha.x, dinhDau(c), c.nha.z); if (o.sau || o.x < -8 || o.x > this.w + 8 || o.y < -30 || o.y > V[3] + 3) continue; const q = this.chieu(c.nha.x, 0, c.nha.z), H = max(10, q.y - o.y), r = c.diem.beo * toC(c) * o.k * .85, h = (p.K.day - (p.fx.size ? 1 : p.K.dinh) + (p.est ? HU - 1 : 0)) * f; L.push({ p, X: o.x, Y: o.y - HO * f, w: p.K.W * f, h, nang: !ch.length ? 3.4 : ch.includes(c) ? 4.8 : .6, m: [o.x - r, o.y + H * .04, o.x + r, o.y + H * .62], ...this.mep(o.x, p.K.W * f) }); }
+      const S = this.S, f = this.f, ch = this.dsChon, L = [], o1 = this._ch1 || (this._ch1 = { x: 0, y: 0, k: 0, sau: false }), o2 = this._ch2 || (this._ch2 = { x: 0, y: 0, k: 0, sau: false }); for (const p of this.ds) { const c = p.c; if (p.guc || c.song === false) continue; const o = this.chieu(c.nha.x, dinhDau(c), c.nha.z, o1); if (o.sau || o.x < -8 || o.x > this.w + 8 || o.y < -30 || o.y > V[3] + 3) continue; const q = this.chieu(c.nha.x, 0, c.nha.z, o2), H = max(10, q.y - o.y), r = c.diem.beo * toC(c) * o.k * .85, h = (p.K.day - (p.fx.size ? 1 : p.K.dinh) + (p.est ? HU - 1 : 0)) * f; const it = { p, X: o.x, Y: o.y - HO * f, w: p.K.W * f, h, nang: !ch.length ? 3.4 : ch.includes(c) ? 4.8 : .6, m: [o.x - r, o.y + H * .04, o.x + r, o.y + H * .62], v0: 0, v1: 0 }; this.mep(o.x, p.K.W * f, it); L.push(it); }
       const vat = S.vatChu ? S.vatChu.filter(() => !(S.cheN_ > 0)) : []; /* vatChu: các nút của lớp chữ nằm trên sân, [x0, y0, x1, y1] px */ if (!S.vatChu && S.cam.daChinh && !(S.cheN_ > 0)) { const z = S.che_[0] / 36; vat.push([this.w - 52 * z, V[1], this.w, V[1] + 48 * z]); } // nút trả góc máy ở góc phải trên
       const dat = (a, dx, dy) => { a.x = a.X + dx * a.w; a.y = a.Y - a.h - dy * 32 * f; return kepV(a, V); }; for (const a of L) { dat(a, a.p.dx, a.p.dy); a.r = [a.x - a.w / 2, a.y, a.x + a.w / 2, a.y + a.h]; }
       for (let n = 0; n < (this.xepRoi ? 1 : 4); n++) for (const a of L) {
@@ -172,26 +172,36 @@ const Bien = (() => {
       } this.xepRoi = L.length > 0;
     }
     // bảng kỹ năng mở che nửa màn (SAN.lechNgang nhận .47 bề rộng bảng): con đứng ngoài bảng thì biển cũng nằm ngoài
-    mep(x, w) { const n = this.S.cheN_ || 0; if (!n) return { v0: 0, v1: 0 }; const b = Math.abs(n) / .47 + 13; return n < 0 ? { v0: x > b - 12 && b + w < this.w ? b : 0, v1: 0 } : { v0: 0, v1: x < this.w - b + 12 && b + w < this.w ? this.w - b : 0 }; }
+    mep(x, w, o) { const n = this.S.cheN_ || 0, r = o || { v0: 0, v1: 0 }; if (!n) { r.v0 = 0; r.v1 = 0; return r; } const b = Math.abs(n) / .47 + 13; if (n < 0) { r.v0 = x > b - 12 && b + w < this.w ? b : 0; r.v1 = 0; } else { r.v0 = 0; r.v1 = x < this.w - b + 12 && b + w < this.w ? this.w - b : 0; } return r; }
     capNhat(d, dt) {
-      const S = this.S, cam = S.cam, V = [3, S.che_[0] + 1, this.w - 3, this.h - S.che_[1] - 2], q = dt > 0 ? d / dt : 1, dn = dt * (q < 1 ? q : Math.max(1, q * .8)); let ban = false; this.t += dt; this.aAn = gan(this.aAn, this.anDi ? 0 : 1, dt, 70); if (Math.abs(this.aAn - (this.anDi ? 0 : 1)) > .02) ban = true;
+      const S = this.S, cam = S.cam, V = this._V || (this._V = [0, 0, 0, 0]); V[0] = 3; V[1] = S.che_[0] + 1; V[2] = this.w - 3; V[3] = this.h - S.che_[1] - 2; const q = dt > 0 ? d / dt : 1, dn = dt * (q < 1 ? q : Math.max(1, q * .8)); let ban = false; this.t += dt; this.aAn = gan(this.aAn, this.anDi ? 0 : 1, dt, 70); if (Math.abs(this.aAn - (this.anDi ? 0 : 1)) > .02) ban = true;
       { const z = this.coPhong(); if (z !== this.f) { this.f = z; this.fT = 0; ban = true; } else if (z !== this.fv) { ban = true; if ((this.fT += dt) > 170) { this.fv = z; this.veLai(); } } } const f = this.f; // đang phóng thì giãn ảnh cũ, dừng tay mới vẽ lại một lần cho nét
       if (this.lon && cam.toanCanh && this.gan_) this.lon = null; this.gan_ = !cam.toanCanh; // máy quay về toàn sân rồi thì hết cảnh chiêu cuối
-      if (cam.toanCanh && !this.lon && (this.xT -= dt) <= 0) { this.xep(V, 80 - this.xT); this.xT = 80; } const ch = this.dsChon, vungCao = V[3] - V[1], L = [];
-      for (const p of this.ds) {
-        const c = p.c, g = c.g.position, K = p.K; p.nong = Math.max(0, p.nong - dn); p.trung = Math.max(0, p.trung - dn);
+      if (cam.toanCanh && !this.lon && (this.xT -= dt) <= 0) { this.xep(V, 80 - this.xT); this.xT = 80; } const ch = this.dsChon, vungCao = V[3] - V[1], L = this._L || (this._L = []); L.length = 0;
+      const o1 = this._ch1 || (this._ch1 = { x: 0, y: 0, k: 0, sau: false }), o2 = this._ch2 || (this._ch2 = { x: 0, y: 0, k: 0, sau: false });
+      for (let idx = 0; idx < this.ds.length; idx++) {
+        const p = this.ds[idx], c = p.c, g = c.g.position, K = p.K; p.nong = Math.max(0, p.nong - dn); p.trung = Math.max(0, p.trung - dn);
         // số trượt về đích
         if (p.hp !== p.hpD) { const v = Math.max(8, Math.abs(p.hpD - p.hp)) / Math.max(16, p.hpT || 16) * dn; p.hpT = Math.max(16, (p.hpT || 0) - dn); p.hp = p.hp < p.hpD ? Math.min(p.hpD, p.hp + v) : Math.max(p.hpD, p.hp - v); ban = true; if ((p.soT -= dt) <= 0 || p.hp === p.hpD) { p.soT = 55; this.vePlate(p); } }
         if (p.bong < p.hp) p.bong = p.hp; else if (p.bong > p.hp) { ban = true; if ((p.bongT -= dn) < 0) p.bong = Math.max(p.hp, p.bong - Math.max(p.c.u.max * .05, p.bong - p.hp) * dn / 190); }
         if (p.kh !== p.khD) { p.kh = Math.abs(p.kh - p.khD) < 1 ? p.khD : gan(p.kh, p.khD, dn, 60); ban = true; } if (p.no !== p.noD) { p.no = Math.abs(p.no - p.noD) < .4 ? p.noD : gan(p.no, p.noD, dn, 75); ban = true; }
-        for (const k of ['loe', 'rung', 'nay']) if (p[k] > 0) { p[k] = Math.max(0, p[k] - dn / (k === 'loe' ? 170 : k === 'nay' ? 230 : 260)); ban = true; }
+        if (p.loe > 0) { p.loe = Math.max(0, p.loe - dn / 170); ban = true; }
+        if (p.rung > 0) { p.rung = Math.max(0, p.rung - dn / 260); ban = true; }
+        if (p.nay > 0) { p.nay = Math.max(0, p.nay - dn / 230); ban = true; }
         // chỗ đứng trên sân, làm êm, bỏ qua nhún nhảy
-        const th = p.th = dauThat(c, p.th), wy = th.y - dinhDau(c); if (p.moi) { p.wx = th.x; p.wz = th.z; p.wy = wy; } else { p.wx = gan(p.wx, th.x, dt, 32); p.wz = gan(p.wz, th.z, dt, 32); p.wy = gan(p.wy, wy, dt, 36); } const o = this.chieu(p.wx, dinhDau(c) + p.wy, p.wz), cx = o.x, by = o.y - HO * f, chan = cam.toanCanh ? 0 : this.chieu(p.wx, 0, p.wz).y - o.y;
+        const th = p.th = dauThat(c, p.th), wy = th.y - dinhDau(c); if (p.moi) { p.wx = th.x; p.wz = th.z; p.wy = wy; } else { p.wx = gan(p.wx, th.x, dt, 32); p.wz = gan(p.wz, th.z, dt, 32); p.wy = gan(p.wy, wy, dt, 36); } const o = this.chieu(p.wx, dinhDau(c) + p.wy, p.wz, o1), cx = o.x, by = o.y - HO * f, chan = cam.toanCanh ? 0 : this.chieu(p.wx, 0, p.wz, o2).y - o.y;
         const nong = p.nong > 0, xa = Math.abs(g.x - c.nha.x) + Math.abs(g.z - c.nha.z) > .4, lao = xa && Math.abs(g.x - p.wx) + Math.abs(g.z - p.wz) > .06, sau = o.sau || cx < -8 || cx > this.w + 8 || by < -40 || o.y > V[3] + 3, song = !p.guc && c.lat.scale.x > .6 * Math.min(1, toC(c)); let a = 1;
         if (!song) a = 0; else if (sau) a = 0; else if (this.lon) a = nong ? 1 : 0; else if (!cam.toanCanh && chan > vungCao * .62) a = nong ? 1 : 0; else if (lao || xa && !(p.trung > 0)) a = 0; if (a && ch.length && !ch.includes(c)) a = c === S.cl ? .8 : .36;
         const a0 = p.a; p.a = gan(p.a, a, dt, a > p.a ? 60 : 70); if (Math.abs(p.a - a) < .02) p.a = a; else ban = true; const kd = song ? 1 : 0; p.k = gan(p.k, kd, dt, p.guc ? 85 : 70); if (Math.abs(p.k - kd) < .01) p.k = kd; else ban = true; p.sang = gan(p.sang, ch.includes(c) ? 1 : 0, dt, 70);
         const dd = p.est ? HU - 1.4 : 0, cao = K.day - (p.fx.size ? 1 : K.dinh) + dd; p.dd = gan(p.dd, dd, dt, 55); p.cao = gan(p.cao, cao, dt, p.moi ? 1 : 55); if (Math.abs(p.cao - cao) > .3) ban = true; else { p.cao = cao; p.dd = dd; }
-        const h = p.cao * f, tu = this.lon ? 0 : 1; p.X = cx; p.Y = by - h; p.dau = o.y; p.co = p.a > .02 && !sau; p.hien = a > 0; if (p.co) { const m = Math.min(1, p.a / Math.max(.3, a)); Object.assign(p.o = p.o || {}, { p, x: cx + p.dx * K.W * f * tu, y: by - h - p.dy * 32 * f * tu, w: K.W * f * m, h, n: 1, ...this.mep(cx, K.W * f) }); if (a > 0) L.push(p.o); else { p.o.x = cx + p.ox; p.o.y = p.Y + p.oy; } } if (a0 <= .02) p.moi = 1;
+        const h = p.cao * f, tu = this.lon ? 0 : 1; p.X = cx; p.Y = by - h; p.dau = o.y; p.co = p.a > .02 && !sau; p.hien = a > 0;
+        if (p.co) {
+          const m = Math.min(1, p.a / Math.max(.3, a)), po = p.o || (p.o = { p, x: 0, y: 0, w: 0, h: 0, n: 1, v0: 0, v1: 0 });
+          po.p = p; po.x = cx + p.dx * K.W * f * tu; po.y = by - h - p.dy * 32 * f * tu; po.w = K.W * f * m; po.h = h; po.n = 1;
+          this.mep(cx, K.W * f, po);
+          if (a > 0) L.push(po); else { po.x = cx + p.ox; po.y = p.Y + p.oy; }
+        }
+        if (a0 <= .02) p.moi = 1;
       }
       gian(L, V, 2 * f, 2); for (const o of L) { const p = o.p, x = o.x - p.X, y = o.y - p.Y; if (p.moi) { p.ox = x; p.oy = y; p.moi = 0; } else { p.ox = gan(p.ox, x, dt, 95); p.oy = gan(p.oy, y, dt, 95); if (Math.abs(p.ox - x) + Math.abs(p.oy - y) > .4) ban = true; } o.x = p.X + p.ox; o.y = p.Y + p.oy; }
       gian(L, V, .5, 2, 40); // lượt chốt: đang trượt dở cũng không được đè lên nhau
@@ -226,7 +236,7 @@ const Bien = (() => {
     nayRa(k, to) { const d = to ? 1.22 : 1.1; return k < .42 ? .35 + (d - .35) * EASE.out(k / .42) : d + (1 - d) * EASE.io((k - .42) / .58); } // bung quá cỡ rồi về cỡ thật
 
     // vẽ chồng lên sân, gọi ngay sau khi sân vẽ xong
-    ve(r) { if (!this.s.children.some(m => m.visible)) return; const i = r.info, a = r.autoClear, t = i.autoReset; r.autoClear = false; i.autoReset = false; r.render(this.s, this.c); r.autoClear = a; i.autoReset = t; }
+    ve(r) { const ch = this.s.children; let co = 0; for (let i = 0; i < ch.length; i++) if (ch[i].visible) { co = 1; break; } if (!co) return; const i = r.info, a = r.autoClear, t = i.autoReset; r.autoClear = false; i.autoReset = false; r.render(this.s, this.c); r.autoClear = a; i.autoReset = t; }
     get ban() { return this.ban_ || this.bay.length > 0; }
   };
 })();

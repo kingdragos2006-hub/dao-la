@@ -114,7 +114,7 @@ void main() {
   o(K, x, y, z, mo, bx, by, bz, w, h, k, s, c, c2, op, cong) {
     if (this.n >= this.max || op <= .003 || w <= .001) return;
     // vẽ ngay từng khung: hình nhỏ thành miếng đất, chỉ quầng loé và vết trên sàn còn là ánh sáng
-    const T = mo === 2 ? null : TUC_DAT[K]; if (T && typeof HX !== 'undefined' && HX.tuc) { const q = Math.min(1, .35 + op * .65), t = Math.min(1, (cong || 0) * .5 + .15); HX.tuc(T[0], [x, y, z, bx, by, bz, mo, w * T[1] * q, h * T[2] * q, k, [0, 1, 2].map(i => c[i] + (c2[i] - c[i]) * t)]); return; }
+    const T = mo === 2 ? null : TUC_DAT[K]; if (T && typeof HX !== 'undefined' && HX.tuc) { const q = Math.min(1, .35 + op * .65), t = Math.min(1, (cong || 0) * .5 + .15); HX.tuc(T[0], [x, y, z, bx, by, bz, mo, w * T[1] * q, h * T[2] * q, k, [c[0] + (c2[0] - c[0]) * t, c[1] + (c2[1] - c[1]) * t, c[2] + (c2[2] - c[2]) * t]]); return; }
     if (K === 0) op *= .5;
     const i = this.n++ * 4, { iA, iB, iC, iD, iE } = this.A;
     const A = iA.array, B = iB.array, C = iC.array, D = iD.array, E = iE.array;
@@ -183,7 +183,7 @@ void main() {
       else if (h.dat) this.o(h.K, h.x, h.y, h.z, 1, h.dat[0], h.dat[1], h.dat[2], h.w * z, h.h * z, k, h.s, h.c, h.c2, op, h.cong);
       else this.o(h.K, h.x, h.y, h.z, 0, h.r, 0, 0, h.w * z, h.h * z, k, h.s, h.c, h.c2, op, h.cong);
     }
-    if (H.some(h => h.het)) this.hat = H.filter(h => !h.het);
+    let w = 0; for (let i = 0; i < H.length; i++) if (!H[i].het) H[w++] = H[i]; H.length = w;
   }
   cuoi() {
     const g = this.g; g.instanceCount = this.n; this.mesh.visible = this.n > 0; this.dem = this.n;

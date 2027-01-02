@@ -1,5 +1,18 @@
 // ===== Phong cảnh: ba vùng và màn mở đầu, co giãn theo khung =====
-function grad(g, y0, y1, stops) { const q = g.createLinearGradient(0, y0, 0, y1); stops.forEach((c, i) => q.addColorStop(i / (stops.length - 1), c)); return q; }
+const _gradCache = new WeakMap();
+function grad(g, y0, y1, stops) {
+  let m = _gradCache.get(g);
+  if (!m) { m = new Map(); _gradCache.set(g, m); }
+  const k = y0 + '|' + y1 + '|' + stops.join(',');
+  let q = m.get(k);
+  if (!q) {
+    if (m.size > 96) m.clear();
+    q = g.createLinearGradient(0, y0, 0, y1);
+    for (let i = 0; i < stops.length; i++) q.addColorStop(i / (stops.length - 1), stops[i]);
+    m.set(k, q);
+  }
+  return q;
+}
 // dải đồi: y gốc, độ cao, số ngọn, hạt giống
 function hills(g, w, h, y, amp, n, seed, fill, line) {
   const r = rngFrom(seed); g.beginPath(); g.moveTo(-10, h + 10); g.lineTo(-10, y); let x = -10; const st = (w + 20) / n;

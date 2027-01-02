@@ -503,6 +503,15 @@ const Dao3D = window.Dao3D = {
     }
     return out;
   },
+  _chonThuNho(save) {
+    if (!save || !save.own) return [];
+    const tm = save.team || [], own = save.own;
+    let k = tm.join(',') + '|' + Object.keys(own).length;
+    for (let i = 0; i < tm.length; i++) { const o = own[tm[i]]; k += ':' + (o ? o.evo : 0); }
+    if (this._ctK === k && this._ctV) return this._ctV;
+    this._ctK = k;
+    return this._ctV = this.chonThu(save);
+  },
   mo(chu, sel) {
     if (!this.duoc()) return null;
     if (this.B && this.B.mo_) { if (this.chu !== chu) { const m = Tran3D.M.DAO_AI && Tran3D.M.DAO_AI[sel]; if (m) this.B.ngay(m.x, m.z, 15.5); if (this.B.leoC) this.B.leoC.gg = null; } this.chu = chu; return this.B; }
@@ -533,10 +542,10 @@ const Dao3D = window.Dao3D = {
       const nhe3 = S && S.opt && S.opt.c3 === 'nhe';
       const q = Math.min(Math.max(RS(), nhe3 ? 1.15 : 1.65), nhe3 ? 1.25 : 2.25, Math.sqrt((nhe3 ? 9.5e5 : 2.4e6) / Math.max(1, w * h)));
       b.co(Math.round(w * q), Math.round(h * q));
-      const ds = st.leo != null ? [] : this.chonThu(S), T = Tran3D, L = T.M && T.M.LUOI;
-      if (L && T.TEP) {
-        for (const p of ds) {
-          const k = p.id + (p.evo || '');
+      const ds = st.leo != null ? [] : this._chonThuNho(S), T = Tran3D, L = T.M && T.M.LUOI;
+      if (L && T.TEP && ds.length) {
+        for (let i = 0; i < ds.length; i++) {
+          const p = ds[i], k = p.id + (p.evo || '');
           if (!L[k] && T.TEP['thu/' + k] && !this.taiThu.has(k)) {
             this.taiThu.add(k);
             T.tep('thu/' + k).then(() => {
@@ -546,10 +555,14 @@ const Dao3D = window.Dao3D = {
           }
         }
       }
-      b.dongBoThu(ds, (id, evo) => artOf(id, evo, 96));
+      if (ds.length) b.dongBoThu(ds, (id, evo) => artOf(id, evo, 96));
       const dung = Thu3D.cheKin(x0, y0, w, h);
       if (!dung) {
-        b.buoc(dt, Object.assign({ gio: this.gioMay(), tet: typeof tetOn !== 'function' || tetOn() ? 1 : 0, it: calm() ? 1 : 0 }, st));
+        const oSt = this._st || (this._st = {});
+        oSt.gio = this.gioMay(); oSt.tet = typeof tetOn !== 'function' || tetOn() ? 1 : 0; oSt.it = calm() ? 1 : 0;
+        for (const k in oSt) if (k !== 'gio' && k !== 'tet' && k !== 'it' && !(k in st)) delete oSt[k];
+        Object.assign(oSt, st);
+        b.buoc(dt, oSt);
         b.ve();
       }
       const sm0 = G.imageSmoothingEnabled, sq0 = G.imageSmoothingQuality;
