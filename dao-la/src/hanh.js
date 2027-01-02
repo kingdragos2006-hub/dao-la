@@ -37,8 +37,8 @@ function roiH() {
 const QWH = Q_IDS.reduce((a, k) => a + QUA[k].w, 0), QWH1 = Math.max(...Q_IDS.map(k => QUA[k].w)), QWH0 = Math.min(...Q_IDS.map(k => QUA[k].w));
 const roiDeH = k => 'Món nào rơi là hên xui, khoảng ' + Math.round(QWH / QUA[k].w) + ' món thì có 1 ' + QUA[k].ten + (QUA[k].w === QWH1 ? ', hay rơi nhất.' : QUA[k].w === QWH0 ? ', ít rơi nhất.' : '.');
 const truocH = (l, co) => [...l.filter(co), ...l.filter(k => !co(k))];
-function muaH(k) { S.xu -= QUA[k].gia; themQua(S, k); commit(); sfx('xu'); toast('Thêm 1 ' + QUA[k].ten); }
-const nutMuaH = (k, x, y, w, h) => { const d = QUA[k], it = S.xu < d.gia, dis = it || (S.qua[k] || 0) >= QUA_CAP, dn = isP('mua') && !dis ? 3 : 0, cy = y + dn + (h - 5) / 2, so1 = '{xu}' + d.gia, w1 = tw_('+1', 19, 'd'), x0 = x + (w - w1 - 10 - bhW(so1, 16)) / 2, c = dis ? '#8f8a80' : '#3d8b57', why = it ? 'Chưa đủ xu, thắng trận là có xu và quà' : 'Kho đầy món này rồi'; rr(x, y + 5, w, h - 5, 13, shade(c, -.32), INK, 3); rr(x, y + dn, w, h - 5, 13, c, INK, 3); G.fillStyle = 'rgba(255,255,255,.2)'; G.beginPath(); G.roundRect(x + 7, y + dn + 4, w - 14, 4, 2); G.fill(); zone('mua', x - 2, y - 2, w + 4, h + 4, dis ? () => toast(why) : () => muaH(k), { snd: dis ? 'khong' : undefined, ten: 'Mua 1 ' + d.ten, cau: dis ? why : d.gia + ' xu', ic: 'xu' }); tx('+1', x0, cy, 19, '#fff', { f: 'd' }); bh(so1, x0 + w1 + 10, cy, 16, '#fff', { goi: 0 }); };
+// lối mở thẳng sang gian Mua Quà quê ở Phiên Chợ (không mua bán riêng trong Hành trang)
+const nutMoChoH = (k, x, y, w, h, veFn) => btn('mua', x, y, w, h, w >= 120 ? 'Phiên Chợ' : 'Mua', () => { closeModal(); go(new ChoScr(0, { ve: veFn, loai: 'qua', chon: k })); }, { k: 'cho', chu: 1, c: '#3d8b57', size: w >= 120 ? 14 : 13.5, cau: 'Mở Phiên Chợ để mua ' + QUA[k].ten });
 // k: q_... hoặc b_...; ht: màn hành trang đang mở (không có thì tờ chỉ để đọc và mua)
 function monSheet(k0, ht) {
   let k = k0; const la = QUA[k] ? 1 : 0, at = ht ? ht.at : null, ds = la ? ht ? ht.xq : truocH(Q_IDS, q => S.qua[q] > 0) : truocH(B_IDS, b => bauMo(S, b)), sc = { y: 0 }, man = scr; let so_ = thuH(la ? QUA[k] : BAU[k], at);
@@ -52,7 +52,7 @@ function monSheet(k0, ht) {
       G.save(); if (!co) G.globalAlpha = .6; G.translate(lx + L / 2, y + 93 + dy); G.scale(sc, sc); ico(G, k, -40, -40, 80); G.restore();
     });
     if (!co) nhanChua(lx + L / 2, y + 128); else if (la) tx('×' + c, lx + L - 9, y + 128, 17, INK, { al: 'right', out: '#fff6dd', ow: 4 }); doanH(d.ta, lx, y + 147, L, 12.8, CHU_MO);
-    if (la) { const o = ht ? S.ht.q.findIndex(q => q === k) : -1; nutMuaH(k, lx, day - 46, L, 46); if (ht && co) { if (S.ht.q.filter(q => q === k).length < Math.min(c, 1)) btn('qmang', lx, day - 100, L, 48, 'Mang vào ô ' + (ht.o + 1), () => { if (ht.bo(k)) toast(QUA[k].ten + ' đã vào túi'); }, { k: 'tui', chu: 1, size: 14 }); else { tick(lx + 2, day - 82, 20); ico(G, 'tui', lx + 28, day - 85, 26); tx('ô ' + (o + 1), lx + 60, day - 72, 15, TIN_XANH); goi(lx, day - 88, L, 32, 'Đang mang ở ô ' + (o + 1)); } } }
+    if (la) { const o = ht ? S.ht.q.findIndex(q => q === k) : -1; nutMoChoH(k, lx, day - 46, L, 46, () => man); if (ht && co) { if (S.ht.q.filter(q => q === k).length < Math.min(c, 1)) btn('qmang', lx, day - 100, L, 48, 'Mang vào ô ' + (ht.o + 1), () => { if (ht.bo(k)) toast(QUA[k].ten + ' đã vào túi'); }, { k: 'tui', chu: 1, size: 14 }); else { tick(lx + 2, day - 82, 20); ico(G, 'tui', lx + 28, day - 85, 26); tx('ô ' + (o + 1), lx + 60, day - 72, 15, TIN_XANH); goi(lx, day - 88, L, 32, 'Đang mang ở ô ' + (o + 1)); } } }
     else if (co && k !== bauDung(S) && ht) btn('bmang', lx, day - 50, L, 50, 'Mang', () => ht.bat(k), { k, chu: 1, size: 16 }); else if (co) { tick(lx + 2, day - 34, 18); tx(k === bauDung(S) ? 'Đang mang' : 'Có rồi', lx + 27, day - 25, 14, TIN_XANH); }
     else { const n = d.canh || d.mo, v = Math.min(n, d.canh ? S.tang : S.clear); bar(lx, day - 20, L, 18, v / n, '#e07b2f'); tx((d.canh ? 'Cành ' : 'Ải ') + v + '/' + n, lx + L / 2, day - 11, 12.6, '#fff', { al: 'center', out: INK, ow: 3 }); }
     cuonH(sc, X, y + 46, ww, h - 56, () => {
@@ -173,7 +173,7 @@ class HanhScr {
     // món đang xem + nút xem thử hiệu ứng + nút mua
     const d = QUA[this.xem], bw = 96, pw = 42, wt = w - bw - pw - 34, wn = Math.min(tw_(d.ten, 15), wt - 24); G.fillStyle = 'rgba(42,24,32,.14)'; G.fillRect(x + 12, y2 - 6, w - 24, 2); tx(d.ten, x + 12, y2 + 11, 15, RED, { max: wt - 24 }); nutIH(x + 12 + wn + 16, y2 + 11); bh(bhHT(d), x + 12, y2 + 35, 18, INK, { max: wt }); zone('qi', x + 6, y2 - 3, wt + 10, 51, () => monSheet(this.xem, this)); datTen(d.ten, moHT(d) + '. Chạm để đọc kỹ', this.xem);
     { const px = x + w - bw - pw - 14, py = y2 + 2, dn = isP('qxem') ? 2 : 0; rr(px, py + 4, pw, 40, 11, '#1a424d', INK, 2.5); rr(px, py + dn, pw, 40, 11, '#2b6a78', INK, 2.5); ico(G, 'i_vua', px + 9, py + 8 + dn, 24); zone('qxem', px - 2, py - 2, pw + 4, 48, () => go(new XemHTScr(this.xem, () => this)), { ten: 'Xem thử ' + d.ten, cau: 'Xem trước hiệu ứng của ' + d.ten + ' ngay trên sân đấu', ic: 'i_vua' }); }
-    nutMuaH(this.xem, x + w - bw - 10, y2, bw, 47);
+    nutMoChoH(this.xem, x + w - bw - 10, y2, bw, 47, () => this);
     const cw = (w - 24 - 18) / 4; this.xq.forEach((k, i) => {
       const X = x + 12 + (i % 4) * (cw + 6), Y = y3 + (i / 4 | 0) * (ch + 6), c = S.qua[k] || 0, on = this.xem === k, co = ch > 100, iz = Math.min(co ? ch - 62 : ch - 8, cw * .7, 78), nen = c ? '#ecdcb8' : '#d3c9b3', dim = K && K.l === 'q' && K.k === k;
       veKhungVat(X, Y, cw, ch, bacQua(k), mauQua(k), { c2: QUA_STYLE[k].c2, gon: 1, chu: 1, tat: !c, nen: c ? null : nen, vien: on ? RED : INK, lw: on ? 3.5 : 2, r: 11, seed: i + 10 }, (dy) => {

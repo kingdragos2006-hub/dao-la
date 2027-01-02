@@ -74,9 +74,9 @@ function bdDai(k, at, ve, P1, P2, foes, them, fill, op = {}) {
 }
 
 // ---- Phần thưởng: không chép số, mà cho hàm kết toán thật chạy thử trên một bản nháp rồi đọc ra phần chắc có và phần hên xui ----
-const BD_THUONG = [['xu', 'xu', 'xu'], ['ho', 'ho', 'hổ phách'], ['la', 'la', 'lá trắng'], ['ao', 'ao', 'món đồ'], ['mai', 'mai', 'đá mài'], ['qua', 'tui', 'quà quê']], bdNho = new Map();
+const BD_THUONG = [['xu', 'xu', 'xu'], ['ho', 'ho', 'hổ phách'], ['ao', 'ao', 'món đồ'], ['mai', 'mai', 'đá mài'], ['qua', 'tui', 'quà quê']], bdNho = new Map();
 function bdChay(at, sua, tk) {
-  const foes = tranOf(S, at).foes(), chay = (j, v) => { let n = 0; const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } sua(T); const o = settle(T, at, true, foes, () => n++ === j ? v : .9999, tk); return { xu: o.xu, ho: o.ho, la: o.la, mai: o.mai, ao: o.gear.length, q: o.gear.length ? Math.min(...o.gear.map(g => g.q)) : 0, qua: o.qua.length, exp: o.exp[0].gain, n }; };
+  const foes = tranOf(S, at).foes(), chay = (j, v) => { let n = 0; const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } sua(T); const o = settle(T, at, true, foes, () => n++ === j ? v : .9999, tk); return { xu: o.xu, ho: o.ho, mai: o.mai, ao: o.gear.length, q: o.gear.length ? Math.min(...o.gear.map(g => g.q)) : 0, qua: o.qua.length, exp: o.exp[0].gain, n }; };
   const chac = chay(-1), may = {}; for (let j = 0; j < chac.n; j++) { const c = chay(j, 0); for (const [k] of BD_THUONG) if (c[k] > chac[k]) { let a = 0, b = 1; for (let i = 0; i < 8; i++) { const m = (a + b) / 2; if (chay(j, m)[k] > chac[k]) a = m; else b = m; } may[k] = { n: c[k] - chac[k], p: Math.round((a + b) * 50), q: c.q }; } } return { chac, may };
 }
 // { dau: lần đầu, lai: đánh lại, an: thêm cho mỗi ấn mới (ải đêm) }
@@ -130,7 +130,7 @@ function bdThieu(at) {
   return at <= S.clear ? '' : ['Qua ' + STAGES[at - 1].ten, at - S.clear > 1 ? 'Đang ở ' + STAGES[S.clear].ten + ', qua thêm ' + (at - S.clear) + ' ải nữa là tới đây' : 'Ải ' + STAGES[at - 1].ten + ' đang mở, qua là tới đây'];
 }
 // nút chính: vào được thì đánh, chưa thì ổ khoá và chỗ còn thiếu. k: 'danh' hay 'lai'
-function bdNut(x, y, w, at, chu, k, c) { const t = bdThieu(at); if (t) btn('fight', x, y, w, 46, t[0], null, { k: 'khoa', chu: 1, is: 26, size: 15.5, dis: 1, why: t[1] }); else btn('fight', x, y, w, 46, chu, () => vaoTran(at), { k, is: 34, size: 18, f: 'd', c }); }
+function bdNut(x, y, w, at, chu, k, c) { const t = bdThieu(at); if (t) btn('fight', x, y, w, 46, t[0], null, { k: 'khoa', chu: 1, is: 26, size: 15.5, dis: 1, why: t[1] }); else { const q = laiDaQua(S, at) ? Math.round(laiMuc(S, at) * 100) + '%' : ''; btn('fight', x, y, w, 46, chu, () => vaoTran(at), { k, is: 34, size: 18, f: 'd', c, so: q, cau: q ? 'Đánh lại nhận ' + q + ' xu, hổ phách, đá mài và tỉ lệ rơi đồ (kinh nghiệm, quà quê giữ nguyên)' : null }); } }
 
 // tờ đủ: lần đầu, đánh lại, mở ra gì và cách mở
 function thuongSheet(at) {
@@ -142,7 +142,7 @@ function thuongSheet(at) {
     [[T.dau, 'qua', dem != null ? 'Thắng lần đầu' : 'Qua lần đầu', moi], [T.lai, 'lai', 'Đánh lại', !moi]].forEach(([t, k, ten, on], i) => {
       const X = x + 16 + i * (c + 8), D = bdDong(t), xong = !i && !moi; rr(X, y0, c, hb, 12, on ? '#fff6dd' : '#ecdcb8', on ? GOLD : INK, on ? 4 : 2); rr(X + 9, y0 + 8, 34, 32, 10, i ? '#7b6a5c' : '#ffe9b0', INK, 2.2); hinh(k, X + 13, y0 + 11, 26, ten); if (xong) hinh('tich', X + 26, y0 + 27, 17, 'Đã nhận');
       bh('{exp}' + D[0][1], X + 54, y0 + 24, 17, INK, { cau: D[0][4] }); const L = D.slice(1), lh = Math.min(30, (hb - 50) / L.length); G.fillStyle = 'rgba(42,24,32,.16)'; G.fillRect(X + 10, y0 + 45, c - 20, 2);
-      L.forEach(([k2, n, n2, p, cau, q], j) => { const Y = y0 + 49 + lh * (j + .5), z = Math.min(24, lh - 1); ico(G, hinhBT(k2), X + 12, Y - z / 2, z, '#c98a45'); const a = n ? INK : '#6b5650'; tx(n || n2, X + 42, Y, 15, a); if (q > 1) { const ws = saoBac(q, X + 58, Y, 14); if (q < 4) tx('+', X + 60 + ws, Y, 14, a); } if (p) { if (n) tx('+' + n2, X + c - 74, Y, 13.5, '#6b5650', { al: 'right' }); bh('{xx}' + p + '%', X + c - 11, Y, 13.5, '#6b5650', { al: 'right', goi: 0 }); } goi(X + 6, Y - lh / 2, c - 12, lh, cau, null, hinhBT(k2)); });
+      L.forEach(([k2, n, n2, p, cau, q], j) => { const Y = y0 + 49 + lh * (j + .5), z = Math.min(24, lh - 1); ico(G, hinhBT(k2), X + 12, Y - z / 2, z, '#c98a45'); const a = n ? INK : '#6b5650'; tx(n || n2, X + 42, Y, 15, a); if (q > 1) { const ws = saoBac(q, X + 58, Y, 14); if (q < QUAL_MAX) tx('+', X + 60 + ws, Y, 14, a); } if (p) { if (n) tx('+' + n2, X + c - 74, Y, 13.5, '#6b5650', { al: 'right' }); bh('{xx}' + p + '%', X + c - 11, Y, 13.5, '#6b5650', { al: 'right', goi: 0 }); } goi(X + 6, Y - lh / 2, c - 12, lh, cau, null, hinhBT(k2)); });
     });
     { const Y = y + h - 23, W1 = c * 2 + 8, nua = '{nha}{exp}½'; bh('{i_ao}' + bo.map(k => SETS[k].ten).join(', '), x + 16, Y, 13, '#5d4a48', { f: 'x', max: da ? w - 90 : W1, cau: 'Đồ rơi thuộc các bộ: ' + bo.map(k => SETS[k].ten).join(', ') }); bh(nua, x + w - 18, Y, 13.5, '#5d4a48', { al: 'right', cau: 'Con ngồi nhà nhận nửa kinh nghiệm' }); }
     const X = x + 32 + c * 2, het = y + h - 38; let q = y0; if (thieu) { ico(G, 'khoa', X - 2, q - 1, 24); lines(thieu[1], c3 - 30, 13.5, 'x').forEach(t => { tx(t, X + 28, q + 10, 13.5, '#8e2320'); q += 18; }); q += 9; }
@@ -259,7 +259,17 @@ class MapScr {
     else if (viec === 'end') { this._p0 = 0; }
   }
   // tờ v9 chờ tới lúc màn đứng yên, không còn tờ nào khác, rồi mới hiện: người bỏ lâu đọc tờ v8 xong mới thấy nó. Người chơi mới cũng thấy một lần
-  bao(dt) { if (S.tut.v9 || !S.tut.v8) return; this.yen = scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend ? this.yen + dt : 0; if (this.yen > 650) { S.tut.v9 = 1; commit(); itChu(); } }
+  bao(dt) {
+    if (!S.tut.v8) return;
+    if (!S.tut.v9) { this.yen = scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend ? this.yen + dt : 0; if (this.yen > 650) { S.tut.v9 = 1; commit(); itChu(); } return; }
+    if (S.traLa > 0 && scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend) {
+      const xu = S.traLa; delete S.traLa; const coDo = !!S.doiDo; if (coDo) delete S.doiDo; commit();
+      toast('Đã đổi ' + Math.round(xu / LA_GIA) + ' lá thành +' + xu + ' xu' + (coDo ? '. Đồ đã đổi 5 bậc và cân lại sức, không mất món nào.' : ''));
+    } else if (S.doiDo && scr === this && !trans && !modals.length && !fab.mo && !P && !cloud.pend) {
+      delete S.doiDo; commit();
+      toast('Đồ đã đổi 5 bậc (Thường, Khá, Quý, Hiếm, Báu) và cân lại sức, không mất món nào.');
+    }
+  }
   // vẽ 1 mốc ải gọn bằng hình trên hòn đảo 3D (chỉ ải đang chọn kèm tên nhỏ; ải nên đánh tiếp có mũi tên vàng nảy ngay)
   _pinAi(i, sx, sy, D, cur, open, done) {
     const st = STAGES[i], on = i === this.sel, boss = !!st.boss, f = D ? DEM[i].foe[boss ? 1 : 0] : st.foe[boss ? 1 : 0];
@@ -482,14 +492,14 @@ function an(x, y, s, co) {
 }
 const anRow = (x, y, s, v) => { for (let k = 0; k < 3; k++) an(x + s / 2 + k * (s + 1), y, s, v >> k & 1); };
 // quà của từng mốc ấn, cũng đọc từ hàm kết toán: [dòng hình, câu đầy đủ]
-const bdMoc = m => { const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } T.moc = m; T.dem = STAGES.map((_, i) => i < MOC_AN[m] / 3 ? 7 : 0); const o = settle(T, { dem: 0 }, true, demFoes(0), () => .9999, { guc: 0, vong: 1, koBong: 0, cuoi: 1, te: 0, day: 0 }), q = o.gear.length ? o.gear[o.gear.length - 1].q : 1; return [q, o.ho, 'Một món đồ ' + QUAL[q].ten + (q < 4 ? ' trở lên' : '') + ', ' + o.ho + ' hổ phách']; };
+const bdMoc = m => { const T = newSave(); for (const id of S.team) { addThu(T, id, 1); T.team.push(id); } T.moc = m; T.dem = STAGES.map((_, i) => i < MOC_AN[m] / 3 ? 7 : 0); const o = settle(T, { dem: 0 }, true, demFoes(0), () => .9999, { guc: 0, vong: 1, koBong: 0, cuoi: 1, te: 0, day: 0 }), q = o.gear.length ? o.gear[o.gear.length - 1].q : 1; return [q, o.ho, 'Một món đồ ' + QUAL[q].ten + (q < QUAL_MAX ? ' trở lên' : '') + ', ' + o.ho + ' hổ phách']; };
 function demSheet() {
   const T = MOC_AN.map((n, m) => [n, ...bdMoc(m)]), tong = STAGES.length * 3; openModal(sheet(640, 266, 'Đảo đêm', (x, y, w, h) => {
     // luật chung của ban đêm, mỗi ý một nhãn
     let q = y + 48; { const l = [['{cap}{bua} ≤', 'Cấp và đồ chỉ tính tới một mức'], ['{duyen} 50%', 'Duyên còn một nửa'], ['{suu} 100%', 'Sưu tập giữ nguyên'], ['{tui} ×1', 'Túi quà mở 1 ô']], cw = (w - 36 - 24) / 4; l.forEach(([s, cau], i) => { const X = x + 18 + i * (cw + 8); s = s.replace(' ≤', '{khoa}'); rr(X, q, cw, 38, 11, '#e7e3f3', '#5b3f8c', 2); bh(s, X + cw / 2, q + 19, 15.5, '#3c3350', { al: 'center', max: cw - 12, goi: 0 }); goi(X, q, cw, 38, cau); }); q += 52; }
     // thanh ấn: ba mốc, mỗi mốc một món quà
     const n = soAn(S), bx = x + 26, bw = w - 52, cw = (w - 52) / 3, by = q + 13; bh('{son}' + n + '/' + tong, x + w / 2, q + 1, 17, INK, { al: 'center', cau: 'Đang có ' + n + '/' + tong + ' ấn' }); bar(bx, by + 8, bw, 14, n / tong, RED);
-    T.forEach(([m, bac, ho, cau], i) => { const co = S.moc > i, X = x + 18 + i * (cw + 8), Y = by + 38, hh = y + h - 14 - Y, mx = bx + bw * m / tong; G.fillStyle = INK; G.fillRect(mx - 1.5 - (i === 2 ? 7 : 0), by + 5, 3, 20); veKhungVat(X, Y, cw, hh, bac, QUAL[bac].c, { c2: GOLD, gon: 1, chu: 1, tat: !co, nen: co ? null : '#ecdcb8', r: 12, seed: i + 50 }, () => { an(X + 25, Y + 26, 28, co); tx(m, X + 46, Y + 26, 20, RED, { f: 'd' }); if (co) hinh('tich', X + cw - 34, Y + 13, 25, 'Đã nhận'); { const Y2 = Y + hh - 23, wa = bh('{i_ao}1', X + 14, Y2, 16, INK, { goi: 0 }) + 6, ws = saoBac(bac, X + 14 + wa, Y2, 15); if (bac < 4) tx('+', X + 16 + wa + ws, Y2, 15, INK); bh('{ho}' + ho, X + cw - 14, Y2, 16, INK, { al: 'right', goi: 0 }); goi(X + 6, Y2 - 20, cw - 12, 40, cau); } }); });
+    T.forEach(([m, bac, ho, cau], i) => { const co = S.moc > i, X = x + 18 + i * (cw + 8), Y = by + 38, hh = y + h - 14 - Y, mx = bx + bw * m / tong; G.fillStyle = INK; G.fillRect(mx - 1.5 - (i === 2 ? 7 : 0), by + 5, 3, 20); veKhungVat(X, Y, cw, hh, bac, QUAL[bac].c, { c2: GOLD, gon: 1, chu: 1, tat: !co, nen: co ? null : '#ecdcb8', r: 12, seed: i + 50 }, () => { an(X + 25, Y + 26, 28, co); tx(m, X + 46, Y + 26, 20, RED, { f: 'd' }); if (co) hinh('tich', X + cw - 34, Y + 13, 25, 'Đã nhận'); { const Y2 = Y + hh - 23, wa = bh('{i_ao}1', X + 14, Y2, 16, INK, { goi: 0 }) + 6, ws = saoBac(bac, X + 14 + wa, Y2, 14); if (bac < QUAL_MAX) tx('+', X + 16 + wa + ws, Y2, 15, INK); bh('{ho}' + ho, X + cw - 14, Y2, 16, INK, { al: 'right', goi: 0 }); goi(X + 6, Y2 - 20, cw - 12, 40, cau); } }); });
   }));
 }
 

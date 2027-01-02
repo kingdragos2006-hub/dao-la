@@ -2,6 +2,19 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-7-0-phien-cho-dau-xuan',
+    ngay: '02/01/2027',
+    ten: 'v2.7.0 — Phiên Chợ Đầu Xuân',
+    ic: 'i_cho',
+    muc: [
+      'Mở Phiên Chợ 2D ngay trong nút Menu: gom Mua quà và đồ Thường/Khá, Bán & Rã nhiều món cùng lúc, và Lò rèn về một nơi.',
+      'Gộp 4 loại tiền còn 3: Xu, Hổ phách và Đá mài. Bỏ lá trắng, mỗi lá cũ tự đổi thành 40 xu; Thổi lá trong Trốn Tìm trừ thẳng 40 xu.',
+      'Đồ đổi thành 5 bậc (Thường, Khá, Quý, Hiếm, Báu) và cân lại sức cho cân bằng hơn, không mất món đồ nào đang có.',
+      'Vùng 1 rơi tối đa Khá, vùng 2 tối đa Quý, vùng 3/đêm/Cây Đa đủ 5 bậc (trùm +1 bậc); 40 món chưa ra Báu thì món kế chắc chắn ra Báu.',
+      'Đánh lại cùng một ải đã qua sẽ giảm thưởng tiền và rơi đồ theo nấc 100%, 60%, 30% (thắng ải khác hồi 1 nấc; kinh nghiệm và quà quê không giảm).',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-6-11-nhe-tua-long-co',
     ngay: '02/01/2027',
     ten: 'v2.6.11 — Nhẹ Tựa Lông Cò',

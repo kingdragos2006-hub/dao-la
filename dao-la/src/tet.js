@@ -813,10 +813,10 @@ function moHoiXuan(tab0 = 0) {
       tx('Bao Lì Xì Khai Xuân', sx0, top + 122, 16.5, '#ffe9a3', { f: 'd', al: 'center', max: cw1 - 24 });
       tx('Quà mừng năm mới một lần', sx0, top + 143, 12.5, '#f6d6c0', { f: 'b', al: 'center', max: cw1 - 24 });
 
-      // Hiển thị 3 món quà trong bao
+      // Hiển thị quà trong bao (đã gộp 5 lá thành +100 xu -> 2127 xu)
       const qy = top + 162, qh = 44;
       rr(lx + 14, qy, cw1 - 28, qh, 10, 'rgba(30,10,12,.45)', 'rgba(240,180,46,.5)', 1.5);
-      bh('{xu}+2027   {ho}+20   {la}+5', sx0, qy + qh / 2, 14.5, '#fff6dd', { al: 'center', max: cw1 - 38, cau: '2027 xu, 20 hổ phách và 5 lá trắng mừng năm mới' });
+      bh('{xu}+2127   {ho}+20', sx0, qy + qh / 2, 14.5, '#fff6dd', { al: 'center', max: cw1 - 38, cau: '2127 xu và 20 hổ phách mừng năm mới' });
 
       if (daNhan) {
         rr(lx + 18, top + ch - 62, cw1 - 36, 44, 12, '#3d7a47', GOLD, 2.2);
@@ -827,12 +827,12 @@ function moHoiXuan(tab0 = 0) {
             toast('Vào đảo tạo đội rồi quay lại mở Bao Lì Xì 2027 nhé!');
             return;
           }
-          S.xu += 2027; S.ho += 20; S.la += 5;
+          S.xu += 2127; S.ho += 20;
           S.tut.ny27 = 1;
           commit();
           sfx('thuong'); sfx('xu', { tre: 0.14 });
           burst(sx0, top + ch - 60, 26, { c: ['#ffe78a', '#ff5e57', '#ffd04d', '#ffffff'], v: 220, up: 90, life: 950 });
-          float(sx0, top + 120, '{xu}+2027  {ho}+20  {la}+5', GOLD, 20, { life: 1400 });
+          float(sx0, top + 120, '{xu}+2127  {ho}+20', GOLD, 20, { life: 1400 });
           toast('Chúc Mừng Năm Mới 2027! Đã nhận Bao Lì Xì Khai Xuân');
         }, { k: 'qua', c: '#d99018', tet: 1, size: 15.5 });
       }

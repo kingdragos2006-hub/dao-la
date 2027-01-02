@@ -1,7 +1,7 @@
 // ===== Kho đồ và lò rèn =====
 // ---- hình riêng của phần đồ ---- bac: sao bậc, nhuộm theo màu bậc nên luôn vẽ bằng saoBac()
 // bậc của món đồ: q sao sáng, đủ = 1 thì vẽ mờ cả những sao còn thiếu. Trả về bề ngang
-const saoBac = (q, x, y, z, du) => { const n = du ? 4 : q; for (let i = 0; i < n; i++) { G.save(); if (i >= q) G.globalAlpha *= .3; ico(G, 'i_bac', x + i * z * .98, y - z / 2, z, i < q ? QUAL[q].c : '#b9aa88'); G.restore(); } goi(x - 4, y - z / 2 - 6, n * z + 8, z + 12, 'Bậc ' + QUAL[q].ten, 'Bậc ' + q + ' trên 4', 'sao'); return n * z * .98; };
+const saoBac = (q, x, y, z, du) => { const n = du ? QUAL_MAX : q; for (let i = 0; i < n; i++) { G.save(); if (i >= q) G.globalAlpha *= .3; ico(G, 'i_bac', x + i * z * .98, y - z / 2, z, i < q ? QUAL[q].c : '#b9aa88'); G.restore(); } goi(x - 4, y - z / 2 - 6, n * z + 8, z + 12, 'Bậc ' + QUAL[q].ten, 'Bậc ' + q + ' trên ' + QUAL_MAX, 'sao'); return n * z * .98; };
 // gắn tên cho nút vừa vẽ, giữ tay là đọc được
 const datTen = (ten, cau, ic) => { const z = zones[zones.length - 1]; if (z) Object.assign(z, { ten, cau, ic }); };
 // cả một bộ: vòng, áo, guốc vẽ riêng đúng chất liệu từng bộ
@@ -15,7 +15,7 @@ function oDo(g, x, y, z, on, o = {}) {
     const icZ = z * .7, icY = y + z * (o.sao === 0 ? .15 : .08) + icZ / 2 + dy;
     G.save(); G.translate(x + z / 2, icY); G.scale(sc, sc); ico(G, doIco(g.o, g.bo), -icZ / 2, -icZ / 2, icZ, s.c); G.restore();
   });
-  const c = clamp(z * .17, 11, 15); if (o.sao !== 0) for (let k = 0; k < g.q; k++) ico(G, 'i_bac', x + 4 + k * c * .93, y + z - c - 4, c, qC);
+  const c = clamp(z * .16, 10, 14); if (o.sao !== 0) for (let k = 0; k < g.q; k++) ico(G, 'i_bac', x + 4 + k * c * .9, y + z - c - 4, c, qC);
   if (g.lv) tx('+' + g.lv, x + z - 6, y + 12, 13.5, RED, { al: 'right', out: '#fff', ow: 3 }); const w = o.mat !== 0 && wornBy(S, g.id); if (w) mat(w, S.own[w].evo, x + z - 27, y + z - 27, 24, { lw: 2 });
 }
 // ---- Số liệu của từng loại đồ: chạy thử chính các hàm rơi, rèn, ghép của game rồi đọc kết quả, không gõ lại số nào ----
@@ -24,9 +24,9 @@ function soDo() {
   if (doSo) return doSo; const Q = Object.keys(QUAL).map(Number), GIAU = () => ({ gid: 1, xu: 1e9, mai: 1e9, ho: 1e9 }), L = Object.keys(LINE), rieng = k => ({ main: '', sub: L.filter(j => j !== k).map(j => [j, 0]) });
   const phu = {}, tang = {}, ren = {}, roi = {}; for (const k of L) { phu[k] = [0, .999999].map(r => gearSub(rollSub(rieng(k), () => r)[1])); tang[k] = [0, .999999].map(r => gearSub(mocGear({ lv: GEAR_MOC, m: 0, main: '', sub: Array.from({ length: SUB_CAP }, () => [k, 0]) }, () => r)[0][1])); }
   // mỗi bậc: số dòng phụ lúc mới có, mỗi mốc thì thêm dòng (số dòng) hay tăng dòng (0), và tổng chi phí tới cấp cao nhất
-  for (const q of Q) { const T = GIAU(), g = rollGear(T, () => .5, q, 0), r = { dau: g.sub.length, moc: [] }; while (g.lv < GEAR_CAP) for (const o of nangGear(T, g, () => .5)) r.moc.push([g.lv, o[2] ? g.sub.length : 0]); r.xu = 1e9 - T.xu; r.mai = 1e9 - T.mai; ren[q] = r; }
+  for (const q of Q) { const T = GIAU(), g = rollGear(T, () => .5, q, 2, q), r = { dau: g.sub.length, moc: [] }; while (g.lv < GEAR_CAP) for (const o of nangGear(T, g, () => .5)) r.moc.push([g.lv, o[2] ? g.sub.length : 0]); r.xu = 1e9 - T.xu; r.mai = 1e9 - T.mai; ren[q] = r; }
   // mỗi vùng: bậc nào rơi bao nhiêu phần trăm, và một món rơi trúng đúng một loại là 1 trong mấy
-  AREAS.forEach((_, a) => { const d = {}; for (let i = 0; i < 1000; i++) { const q = rollGear({ gid: 1 }, () => (i + .5) / 1000, 1, a).q; d[q] = (d[q] || 0) + 1; } roi[a] = { q: Q.map(q => Math.round((d[q] || 0) / 10)), n: Object.keys(SLOT).length * Object.keys(SETS).filter(k => SETS[k].a <= a).length }; });
+  AREAS.forEach((_, a) => { const d = {}; for (let i = 0; i < 1000; i++) { const q = rollGear({ gid: 1 }, () => (i + .5) / 1000, 1, a, gearMaxQ(a, 0)).q; d[q] = (d[q] || 0) + 1; } roi[a] = { q: Q.map(q => Math.round((d[q] || 0) / 10)), n: Object.keys(SLOT).length * Object.keys(SETS).filter(k => SETS[k].a <= a).length }; });
   return doSo = { Q, phu, tang, ren, roi, chinh: (k, q, lv) => gearLines({ main: k, q, lv, sub: [] })[0][1] };
 }
 const CHO = Object.keys(SLOT), loaiCo = (o, bo) => S.bag.filter(g => g.o === o && g.bo === bo).sort((a, b) => b.q - a.q || b.lv - a.lv || b.id - a.id), tenLoai = (o, bo) => SLOT[o].ten + ' ' + SETS[bo].ten;
@@ -47,6 +47,7 @@ class DoScr {
   }
   xem(o, bo) { this.loai = [o, bo]; this.sel = null; this.sp.y = 0; }
   draw() {
+    if (S.doiDo && !trans && !modals.length) { delete S.doiDo; commit(); toast('Đồ đã đổi 5 bậc (Thường, Khá, Quý, Hiếm, Báu) và cân lại sức, không mất món nào.'); }
     drawScene(G, 'nom', 0, 0, W, H); G.fillStyle = 'rgba(12,47,58,.74)'; G.fillRect(0, 0, W, H); const to = this.to, x0 = 10, kho = ['xu', 'ho', 'mai'], rx = thanh(to ? '' : 'Đồ', to ? () => go(new Detail(to.id, to.ve)) : null, kho); if (!to) fab.cur = 'do';
     this.oMat = [];
     const F = this.loc, bag = F.co === 2 ? [] : S.bag.filter(g => (!F.o || g.o === F.o) && (!F.bo || g.bo === F.bo)).sort((a, b) => b.q - a.q || b.lv - a.lv || b.id - a.id);
@@ -301,9 +302,9 @@ class DoScr {
     bx += w1 + gapB;
     btn('bt', bx, by, w2, bhBtn, 'Bỏ thử', () => { this.thu = {}; sfx('lat'); toast('Đã bỏ mặc thử'); }, { c: '#7b6a5c', size: zMin, dis: !coThu, why: 'Chưa mặc thử món nào' });
     bx += w2 + gapB;
-    btn('up', bx, by, w3, bhBtn, 'Rèn', () => g && ren(g), { c: '#c98412', size: zMin, dis: !g, why: 'Chọn một món để rèn' });
+    btn('up', bx, by, w3, bhBtn, 'Rèn', () => g && go(new ChoScr(2, { ve: () => new DoScr(this.to), gId: g.id })), { c: '#c98412', size: zMin, dis: !g, why: 'Chọn một món để rèn ở Phiên Chợ' });
     bx += w3 + gapB;
-    btn('sl', bx, by, w4, bhBtn, 'Bán', () => g && boDo(g), { c: '#7b6a5c', size: zMin, dis: !g || !!whoSel, why: !g ? 'Chọn một món để bán hoặc rã' : 'Đang có con đeo, tháo ra đã' });
+    btn('sl', bx, by, w4, bhBtn, 'Bán', () => g && go(new ChoScr(1, { ve: () => new DoScr(this.to), gId: g.id })), { c: '#7b6a5c', size: zMin, dis: !g || !!whoSel, why: !g ? 'Chọn một món để bán hoặc rã ở Phiên Chợ' : 'Đang có con đeo, tháo ra đã' });
   }
   // xem trước cả một loại đồ, có hay chưa có đều xem được. Chỉ là thông tin nên không có nút rèn, bán
   truoc(o, bo, x, y, w, h) {
@@ -317,11 +318,11 @@ class DoScr {
       const mn = SLOT[o].mains; dau('Dòng chính: ' + mn.map(k => LINE[k].ten).join(' hoặc '));
       if (mn.length > 1) { const a = [.62, 1]; mn.forEach((k, i) => tx(LINE[k].ten, X + iw * a[i], q + 9, 13, NAU, { al: 'right' })); q += 18; hg(['Bậc', '+0', '+' + N, '+0', '+' + N], [.42, .62, .8, 1], NAU, NAU, 12.5, 'b'); for (const k of D.Q) hg([QUAL[k].ten, ...mn.flatMap(m => [0, N].map(l => '+' + so(D.chinh(m, k, l)) + '%'))], [.42, .62, .8, 1], mb(k)); } else { hg(['Bậc', 'Mới có, +0', 'Rèn hết, +' + N], [.62, 1], NAU, NAU, 12.5, 'b'); for (const k of D.Q) hg([QUAL[k].ten, ...[0, N].map(l => '+' + so(D.chinh(mn[0], k, l)) + '%')], [.62, 1], mb(k)); } q += 5;
       const bc = CHO.filter(k => loaiCo(k, bo).length); dau('Bộ ' + s.ten); van('2 món cùng bộ: ' + s.h2 + '.'); van('3 món cùng bộ: ' + s.h3 + '.'); van('Mỗi thú đeo ' + CHO.length + ' món: ' + CHO.map(k => SLOT[k].ten).join(', ') + '.', NAU); van(bc.length === CHO.length ? 'Đang có đủ ' + CHO.length + ' chỗ của bộ này.' : bc.length ? 'Đang có ' + bc.map(k => SLOT[k].ten).join(', ') + ', còn thiếu ' + CHO.filter(k => !bc.includes(k)).map(k => SLOT[k].ten).join(', ') + '.' : 'Chưa có món nào của bộ này.', NAU);
-      dau('Kiếm ở đâu'); const cuoi = AREAS.length - 1, R = AREAS.map((a, i) => [a.ten, i]).filter(k => k[1] >= s.a).concat([['Đêm, Cây Đa', cuoi]]), ms = [.53, .72, .85, 1]; hg(['Món rơi ở', 'Đúng loại', ...D.Q.slice(0, 3).map(k => QUAL[k].ten)], ms, NAU, NAU, 12.3, 'b'); for (const [t, a] of R) hg([t, '1/' + D.roi[a].n, ...D.roi[a].q.slice(0, 3).map(v => v + '%')], ms, INK, [INK, ...D.Q.slice(0, 3).map(mb)]); q += 3;
-      const i0 = STAGES.findIndex(k => k.a === s.a), dm = STAGES[DA_MO - 1].ten; if (S.clear < i0) van(AREAS[s.a].ten + ' mở sau khi qua ải ' + STAGES[i0 - 1].ten + '.', RED); van('Lần đầu qua mỗi ải ngày chắc chắn rơi 1 món đồ; đánh lại sẽ rơi ngẫu nhiên. Trùm rơi từ bậc ' + QUAL[2].ten + ' trở lên.'); van('Chắc chắn một món ' + QUAL[3].ten + ': lần đầu hạ trùm từ ' + AREAS[1].ten + ' trở đi, lần đầu thắng mỗi ải đêm, lần đầu hạ mỗi chủ cành Cây Đa.'); van('Hạ trùm vùng nào thì đêm vùng đó mở. Cây Đa mở sau ải ' + dm + '. Trốn Tìm không rơi đồ.', NAU);
+      dau('Kiếm ở đâu'); const cuoi = AREAS.length - 1, R = AREAS.map((a, i) => [a.ten, i]).filter(k => k[1] >= s.a).concat([['Đêm, Cây Đa', cuoi]]), ms = [.42, .53, .64, .76, .88, 1]; hg(['Nơi rơi', '1/', ...D.Q.map(k => QUAL[k].ten)], ms, NAU, NAU, 11.8, 'b'); for (const [t, a] of R) hg([t, '1/' + D.roi[a].n, ...D.roi[a].q.map(v => v ? v + '%' : '–')], ms, INK, [INK, ...D.Q.map(mb)], 12.2); q += 3;
+      const i0 = STAGES.findIndex(k => k.a === s.a), dm = STAGES[DA_MO - 1].ten; if (S.clear < i0) van(AREAS[s.a].ten + ' mở sau khi qua ải ' + STAGES[i0 - 1].ten + '.', RED); van('Vùng 1 rơi tối đa ' + QUAL[2].ten + ', vùng 2 tối đa ' + QUAL[3].ten + ', vùng 3, đêm và Cây Đa đủ 5 bậc. Trùm mỗi vùng tăng thêm 1 bậc trần.'); van('Bảo đảm ' + QUAL[QUAL_MAX].ten + ': rơi đủ ' + BAU_MOC + ' món liền ở nơi có thể ra ' + QUAL[QUAL_MAX].ten + ' mà chưa trúng thì món kế chắc chắn là ' + QUAL[QUAL_MAX].ten + '.'); van('Chắc chắn ' + QUAL[3].ten + ' trở lên: lần đầu hạ trùm từ ' + AREAS[1].ten + ' trở đi, lần đầu thắng mỗi ải đêm, lần đầu hạ mỗi chủ cành Cây Đa.', NAU);
       dau('Dòng phụ có thể ra'); van('Không trùng nhau' + (mn.length > 1 ? ' và không trùng dòng chính' : '') + ', tối đa ' + SUB_CAP + ' dòng.', NAU); const pl = Object.keys(LINE).filter(k => mn.length > 1 || k !== mn[0]), kh = a => so(a[0]) + ' tới ' + so(a[1]) + '%'; hg(['', 'Lúc ra', 'Mỗi lần tăng'], [.7, 1], NAU, NAU, 12.5, 'b'); for (const k of pl) hg([LINE[k].ten, kh(D.phu[k]), kh(D.tang[k])], [.7, 1], INK, INK, 13, 'b'); q += 5;
       const mc = D.ren[1].moc.map(k => k[0]), mr = mc.map((_, i) => 1 - (mc.length - 1 - i) * .145), m0 = mr[0] - .15; dau('Các mốc rèn'); van('Cứ ' + GEAR_MOC + ' cấp: chưa đủ ' + SUB_CAP + ' dòng phụ thì thêm một dòng, đủ rồi thì tăng một dòng đang có.'); hg(['Số dòng phụ', 'Đầu', ...mc.map(k => '+' + k)], [m0, ...mr], NAU, NAU, 12.5, 'b'); for (const k of D.Q) hg([QUAL[k].ten, D.ren[k].dau, ...D.ren[k].moc.map(v => v[1] || 'tăng')], [m0, ...mr], mb(k), INK, 13, 'b'); q += 3; van('Rèn từ +0 tới +' + N + ' tốn ' + D.Q.map(k => D.ren[k].xu + ' xu (' + QUAL[k].ten + ')').join(', ') + ', và ' + D.ren[1].mai + ' đá mài cho các cấp từ +' + (GEAR_DA + 1) + '.', NAU);
-      const cuoiQ = D.Q[D.Q.length - 1]; dau('Lên ' + QUAL[cuoiQ].ten); van('Bậc này không rơi trong trận. Ở lò rèn, ghép một món với 2 món cùng bậc bất kỳ chưa ai đeo thì món đó lên một bậc, giữ cấp, thêm một dòng phụ nếu chưa đủ ' + SUB_CAP + '.'); for (const k of D.Q.slice(0, -1)) { const c = ghepGia({ q: k }); hg(['3 ' + QUAL[k].ten + ' thành 1 ' + QUAL[k + 1].ten, c.xu + ' xu' + (c.ho ? ', ' + c.ho + ' hổ phách' : '')], [1], mb(k + 1)); } q += 3; van('Mốc ' + MOC_AN.slice(1).join(' và ') + ' ấn đêm cũng tặng một món ' + QUAL[cuoiQ].ten + ', loại ngẫu nhiên.', NAU);
+      const cuoiQ = D.Q[D.Q.length - 1]; dau('Lên ' + QUAL[cuoiQ].ten); van('Ngoài rơi ở vùng 3, đêm và Cây Đa, ở lò rèn có thể ghép một món với 2 món cùng bậc bất kỳ chưa ai đeo để lên bậc kế, giữ cấp và thêm dòng phụ nếu chưa đủ ' + SUB_CAP + '.'); for (const k of D.Q.slice(0, -1)) { const c = ghepGia({ q: k }); hg(['3 ' + QUAL[k].ten + ' thành 1 ' + QUAL[k + 1].ten, c.xu + ' xu' + (c.ho ? ', ' + c.ho + ' hổ phách' : '')], [1], mb(k + 1)); } q += 3; van('Mốc ' + MOC_AN.slice(1).join(' và ') + ' ấn đêm tặng một món từ ' + QUAL[4].ten + ' trở lên, loại ngẫu nhiên.', NAU);
       this.ph = q - vy + (this.to ? 4 : 66);
     });
     const sc = this.sp; if (sc.max > 0) { if (sc.y < sc.max - 2) { const g = G.createLinearGradient(0, vy + vh - 26, 0, vy + vh); g.addColorStop(0, 'rgba(248,236,210,0)'); g.addColorStop(1, 'rgba(248,236,210,.95)'); G.fillStyle = g; G.fillRect(X - 1, vy + vh - 26, iw + 8, 26); } const k = vh * vh / this.ph; rr(X + iw + 9.5, vy + (vh - k) * sc.y / sc.max, 5, k, 2.5, '#a58d6b'); }
@@ -425,7 +426,7 @@ function ren(g) {
     veKhungVat(cx - zi / 2 - 7, y + 53, zi + 14, zi + 8, g.q, QUAL[g.q].c, { c2: s.c, bo: g.bo, noi: 1, ren: g.lv || 0, r: 12, seed: g.id * .7 }, (dy, sc) => {
       G.save(); G.translate(cx, y + 57 + zi / 2 + dy); G.scale(sc, sc); ico(G, doIco(g.o, g.bo), -zi / 2, -zi / 2, zi, s.c); G.restore();
     });
-    tx(tenLoai(g.o, g.bo) + ' +' + g.lv, cx, y + 55 + zi + 16, 14.5, RED, { al: 'center', max: lw - 12 }); saoBac(g.q, cx - 36, y + 55 + zi + 37, 18, 1);
+    tx(tenLoai(g.o, g.bo) + ' +' + g.lv, cx, y + 55 + zi + 16, 14.5, RED, { al: 'center', max: lw - 12 }); saoBac(g.q, cx - QUAL_MAX * 16 * .98 / 2, y + 55 + zi + 37, 16, 1);
     hangTab(X, y + 9, [['bua', 'Nâng'], ['doi', 'Đổi dòng'], ['ghep', 'Ghép']].map(([k, t], i) => ({ id: 'rt' + i, k, nk: 'ren_' + k, ten: t, on: tab === i, fn: () => { if (moi) return toast('Chọn giữ dòng cũ hay lấy dòng mới đã'); tab = i; chon = null; no = ''; vua_ = null; } })), { max: W1 - 44, h: 34 }); const q = y + 56, cd = by - q;
     const so1 = (k, v) => bhHK[k](so(v)), cau1 = (k, v) => LINE[k].ten + ' +' + so(v) + '%';
     if (tab === 0) {
@@ -444,7 +445,7 @@ function ren(g) {
       kho(c); dong = Math.min(dong, g.sub.length - 1); const c2 = (W1 - 10) / 2, n2 = Math.ceil(g.sub.length / 2), hc = Math.min(66, (cd - 22) / n2 - 10), q1 = q + (cd - n2 * (hc + 10)) / 2; g.sub.forEach(([k, v], i) => { const on = i === dong, A = X + (i % 2) * (c2 + 10), B = q1 + (i / 2 | 0) * (hc + 10), sv = gearSub(v); rr(A, B, c2, hc, 12, on ? '#fff6dd' : '#ecdcb8', on ? GOLD : INK, on ? 4.5 : 2); bh(so1(k, sv), A + 16, B + hc / 2, 20, INK, { goi: 0, max: c2 - 56 }); if (on) ico(G, 'i_doi', A + c2 - 36, B + hc / 2 - 13, 26); zone('dg' + i, A, B - 2, c2, hc + 4, () => { dong = i; }); datTen(cau1(k, sv), 'Chọn dòng này để đổi'); });
       btn('dd', X, by + 2, W1, 52, 'Đổi dòng này', () => { const k = doiDong(S, g, dong, Math.random); if (!k) return; moi = k; m.lock = 1; commit(); sfx('doi'); }, { k: 'doi', c: '#4d7a8c', size: 18, f: 'd', so: bhGia(c), cau: 'Tốn ' + gia(c) + '. Sau khi đổi, bạn được chọn giữ dòng cũ hoặc lấy dòng mới', dis: !!t, why: t });
     } else {
-      if (g.q >= 4) { kho(); saoBac(4, X + W1 / 2 - 76, q + 56, 39); tx('Món này đã ở bậc cao nhất', X + W1 / 2, q + 104, 16, NAU, { al: 'center' }); return; } const l = ghepDuoc(S, g), c = ghepGia(g); kho(c); if (!chon) chon = l.slice(0, 2); chon = chon.filter(k => l.includes(k));
+      if (g.q >= QUAL_MAX) { kho(); saoBac(QUAL_MAX, X + W1 / 2 - QUAL_MAX * 32 * .98 / 2, q + 56, 32); tx('Món này đã ở bậc cao nhất', X + W1 / 2, q + 104, 16, NAU, { al: 'center' }); return; } const l = ghepDuoc(S, g), c = ghepGia(g); kho(c); if (!chon) chon = l.slice(0, 2); chon = chon.filter(k => l.includes(k));
       // món này + hai món cùng bậc = món này lên một bậc
       const z = 54, dv = (W1 - z * 4 - 40) / 3; let A = X; const cong_ = () => { G.lineCap = 'round'; G.lineWidth = 4; G.strokeStyle = '#8a7460'; G.beginPath(); G.moveTo(A + dv / 2 - 7, q + 33); G.lineTo(A + dv / 2 + 7, q + 33); G.moveTo(A + dv / 2, q + 26); G.lineTo(A + dv / 2, q + 40); G.stroke(); A += dv; }; oDo(g, A, q + 6, z, 0, { mat: 0 }); goi(A, q, z, z + 8, 'Món này', 'Giữ nguyên cấp, lên một bậc'); A += z;
       for (const i of [0, 1]) { cong_(); const k = chon[i]; if (k) { oDo(k, A, q + 6, z, 0, { mat: 0 }); G.beginPath(); G.arc(A + z - 3, q + 9, 9, 0, 7); G.fillStyle = RED; G.fill(); G.lineWidth = 2; G.strokeStyle = INK; G.stroke(); G.beginPath(); G.moveTo(A + z - 7, q + 9); G.lineTo(A + z + 1, q + 9); G.lineWidth = 3; G.strokeStyle = '#fff'; G.stroke(); goi(A, q, z, z + 8, tenLoai(k.o, k.bo) + (k.lv ? ' +' + k.lv : ''), 'Ghép xong thì món này mất'); } else { G.save(); G.setLineDash([6, 4]); rr(A, q + 6, z, z, 12, 'rgba(236,220,184,.6)', QUAL[g.q].c, 2.5); G.restore(); for (let j = 0; j < g.q; j++) { G.save(); G.globalAlpha *= .5; ico(G, 'i_bac', A + z / 2 - g.q * 7 + j * 14, q + 25, 14, QUAL[g.q].c); G.restore(); } goi(A, q, z, z + 8, 'Còn thiếu một món bậc ' + QUAL[g.q].ten, 'Phải là món chưa ai đeo'); } A += z; }
