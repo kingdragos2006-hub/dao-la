@@ -45,3 +45,936 @@ function tetAnh(ten, s, dem) { const n = Math.ceil(Math.min(3, Math.max(.5, RS()
   let c = TET_KHO.get(k); if (c) return c; const [w, h, f] = TET_HINH[ten], p = 3; if (TET_KHO.size > 90) TET_KHO.delete(TET_KHO.keys().next().value); c = mkCanvas(Math.ceil((w + p * 2) * r), Math.ceil((h + p * 2) * r)); const g = c.getContext('2d'); g.scale(r, r); g.translate(p, p); g.lineJoin = 'round'; g.lineCap = 'round'; f(g); if (dem) { g.globalCompositeOperation = 'source-atop'; g.fillStyle = 'rgba(8,14,44,.56)'; g.fillRect(-p, -p, w + p * 2, h + p * 2); } TET_KHO.set(k, c); return c; }
 function tetVe(ten, x, y, s = 1, o = {}, g = G) { const [w, h] = TET_HINH[ten], c = tetAnh(ten, s, o.dem), W1 = (w + 6) * s, H1 = (h + 6) * s; g.save(); g.translate(x, y); if (o.q) g.rotate(o.q); if (o.lat) g.scale(-1, 1); if (o.al != null) g.globalAlpha *= o.al; g.drawImage(c, o.goc ? -3 * s : -W1 / 2, o.treo || o.goc ? -3 * s : o.tam ? -H1 / 2 : -H1 + 3 * s, W1, H1); g.restore(); }
 ICON.i_tet = a => { const g = a.g; g.save(); g.scale(4.9, 4.9); TET_HINH.hoadao[2](g); g.restore(); };
+
+// ===== Biểu tượng động & thẻ nội tại cho 6 bộ trang bị (SETS) =====
+// Phong cách tranh khắc gỗ / dân gian ấm áp: viền mực dày, sắc son - gốm - ngọc - đồng cổ, tôn trọng calm().
+const _boTime = o => {
+  if (typeof calm === 'function' && calm()) return 0;
+  if (o && o.t != null) return Number(o.t) || 0;
+  if (typeof now === 'number') return now * 0.001;
+  if (typeof now === 'function') return now();
+  return typeof performance !== 'undefined' ? performance.now() * 0.001 : 0;
+};
+const _boSao = (g, px, py, r, col, al = 1, ang = 0) => {
+  if (al <= 0.02 || r <= 0.4) return;
+  if (typeof sao4 === 'function') { sao4(px, py, r, col, al, ang, g); return; }
+  g.save();
+  g.translate(px, py);
+  g.rotate(ang);
+  g.globalAlpha *= al;
+  g.fillStyle = col;
+  g.beginPath();
+  for (let i = 0; i < 8; i++) {
+    const d = i % 2 ? r * 0.24 : r, a = i * Math.PI / 4;
+    if (i) g.lineTo(Math.cos(a) * d, Math.sin(a) * d);
+    else g.moveTo(Math.cos(a) * d, Math.sin(a) * d);
+  }
+  g.closePath();
+  g.fill();
+  g.restore();
+};
+const _boShade = (hex, k) => {
+  if (typeof shade === 'function' && typeof hex === 'string' && hex.startsWith('#') && hex.length === 7) return shade(hex, k);
+  return hex || '#8a7460';
+};
+const _boFont = (f, sz) => (typeof FONT !== 'undefined' && FONT && FONT[f] ? FONT[f](sz) : `${f === 'x' ? 800 : 600} ${sz}px "Be Vi", sans-serif`);
+const _boWrap = (g, text, maxW, sz, f = 'b') => {
+  const out = [];
+  g.font = _boFont(f, sz);
+  for (const para of String(text || '').split('\n')) {
+    let cur = '';
+    for (const w of para.split(' ')) {
+      const next = cur ? cur + ' ' + w : w;
+      if (cur && g.measureText(next).width > maxW) { out.push(cur); cur = w; }
+      else cur = next;
+    }
+    if (cur || !out.length) out.push(cur);
+  }
+  return out;
+};
+
+// Trả về chuỗi nội tại tiếng Việt rõ ràng lấy trực tiếp từ SETS[bo]
+function moBoChu(bo) {
+  const s = (typeof SETS !== 'undefined' && SETS && SETS[bo]) || null;
+  if (!s) {
+    return { id: bo || '', ten: bo ? String(bo) : 'Chưa rõ', mau: '#8a7460', h2: '', h3: '', chu2: '', chu3: '' };
+  }
+  const mau = s.mau || s.c || '#8a7460';
+  const h2 = s.h2 || '';
+  const h3 = s.h3 || '';
+  return {
+    id: bo,
+    ten: s.ten || String(bo),
+    mau,
+    h2,
+    h3,
+    chu2: '2 món: ' + h2,
+    chu3: '3 món: ' + h3,
+  };
+}
+
+// Vẽ huy hiệu nội tại động cỡ lớn, sắc nét cho từng bộ trong SETS tại tâm (x, y) đường kính z
+// Tùy chọn o: { on: boolean, cap: 0|2|3, tat: boolean, g: CanvasRenderingContext2D, t: number }
+function veBoDong(bo, x, y, z, o = {}) {
+  const g = o.g || G;
+  if (!g || !(z > 0)) return;
+  const info = moBoChu(bo);
+  const ink = typeof INK !== 'undefined' ? INK : '#2a1820';
+  const gold = typeof GOLD !== 'undefined' ? GOLD : '#f0b42e';
+  const t = _boTime(o);
+  const em = typeof calm === 'function' && calm();
+  const cap = Number(o.cap || 0);
+  const on = !!o.on;
+  const tat = !!o.tat;
+  const u = z / 64;
+  const R = 26.8;
+
+  g.save();
+  g.translate(x, y);
+  g.scale(u, u);
+  g.lineJoin = 'round';
+  g.lineCap = 'round';
+  if (tat) g.globalAlpha *= 0.48;
+
+  // 1) Quầng sáng ngoài khi đang kích hoạt (o.on)
+  if (on && !tat) {
+    const pul = em ? 0.78 : 0.65 + 0.35 * Math.sin(t * 3.4);
+    const rg = g.createRadialGradient(0, 0, R * 0.78, 0, 0, R + 7.5);
+    rg.addColorStop(0, 'rgba(255,232,140,0.45)');
+    rg.addColorStop(0.55, info.mau);
+    rg.addColorStop(1, 'rgba(255,210,110,0)');
+    g.save();
+    g.globalAlpha *= 0.48 * pul;
+    g.fillStyle = rg;
+    g.beginPath();
+    g.arc(0, 0, R + 7.5, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    g.save();
+    g.globalAlpha *= 0.65 + 0.28 * pul;
+    g.strokeStyle = cap >= 3 ? '#ffe888' : '#ffd878';
+    g.lineWidth = 2.0;
+    g.beginPath();
+    g.arc(0, 0, R + 2.3, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+  }
+
+  // 2) Đổ bóng nhẹ dưới mặt huy hiệu
+  g.fillStyle = 'rgba(24,10,14,0.28)';
+  g.beginPath();
+  g.arc(0, 1.8, R + 0.6, 0, Math.PI * 2);
+  g.fill();
+
+  // 3) Nền tròn huy hiệu và họa tiết riêng của từng bộ (cắt gọn trong lòng huy hiệu)
+  const bg = g.createRadialGradient(-6, -8, 2, 0, 0, R);
+  let rimCol = '#f2d38a';
+  if (bo === 'rom') {
+    bg.addColorStop(0, '#9e2a18'); bg.addColorStop(0.58, '#661511'); bg.addColorStop(1, '#360a0c');
+    rimCol = '#f7a44c';
+  } else if (bo === 'gom') {
+    bg.addColorStop(0, '#a66838'); bg.addColorStop(0.68, '#774320'); bg.addColorStop(1, '#4d2712');
+    rimCol = '#e9c078';
+  } else if (bo === 'bac') {
+    bg.addColorStop(0, '#328d84'); bg.addColorStop(0.6, '#164d50'); bg.addColorStop(1, '#0b2a30');
+    rimCol = '#96ebe0';
+  } else if (bo === 'luavan') {
+    bg.addColorStop(0, '#9b3768'); bg.addColorStop(0.6, '#5c1b3e'); bg.addColorStop(1, '#320d22');
+    rimCol = '#f6bad2';
+  } else if (bo === 'suong') {
+    bg.addColorStop(0, '#496dab'); bg.addColorStop(0.62, '#203564'); bg.addColorStop(1, '#101b3a');
+    rimCol = '#c4e0ff';
+  } else if (bo === 'dong') {
+    bg.addColorStop(0, '#6b7950'); bg.addColorStop(0.62, '#3d472f'); bg.addColorStop(1, '#202719');
+    rimCol = '#dfb862';
+  } else {
+    bg.addColorStop(0, '#7c6854'); bg.addColorStop(1, '#3e3028');
+    rimCol = '#e6cfa0';
+  }
+
+  g.fillStyle = bg;
+  g.beginPath();
+  g.arc(0, 0, R, 0, Math.PI * 2);
+  g.fill();
+
+  g.save();
+  g.beginPath();
+  g.arc(0, 0, R - 1.1, 0, Math.PI * 2);
+  g.clip();
+
+  if (bo === 'rom') {
+    // ---- Lửa Rơm: vòng sợi rơm vàng xoay + ngọn lửa 3 lớp bập bùng + 4 tia than hồng bay lên ----
+    g.save();
+    g.rotate(t * 0.48);
+    for (let i = 0; i < 10; i++) {
+      const a0 = i * Math.PI * 2 / 10;
+      g.strokeStyle = i % 2 ? '#f6cb54' : '#dc942c';
+      g.lineWidth = 2.0;
+      g.beginPath();
+      g.arc(0, 0, 21.8, a0, a0 + 0.42);
+      g.stroke();
+      const nx = Math.cos(a0 + 0.21) * 21.8, ny = Math.sin(a0 + 0.21) * 21.8;
+      g.strokeStyle = '#ffdf7e';
+      g.lineWidth = 1.1;
+      g.beginPath();
+      g.moveTo(nx * 0.91, ny * 0.91);
+      g.lineTo(nx * 1.07, ny * 1.07);
+      g.stroke();
+    }
+    g.restore();
+
+    // Quầng ấm đáy lửa
+    const fg = g.createRadialGradient(0, 7, 2, 0, 4, 19);
+    fg.addColorStop(0, 'rgba(255,212,92,0.52)');
+    fg.addColorStop(1, 'rgba(221,74,42,0)');
+    g.fillStyle = fg;
+    g.beginPath();
+    g.arc(0, 5, 19, 0, Math.PI * 2);
+    g.fill();
+
+    const sw1 = Math.sin(t * 5.2) * 2.0;
+    const sw2 = Math.sin(t * 6.4 + 1.1) * 1.7;
+    const hPul = 1 + 0.06 * Math.sin(t * 7.2);
+
+    // Lớp lửa ngoài (đỏ son)
+    g.save();
+    g.translate(0, 14);
+    g.scale(1, hPul);
+    g.beginPath();
+    g.moveTo(0, 3);
+    g.bezierCurveTo(-13, 2, -16, -10, -10, -20);
+    g.quadraticCurveTo(-8.5, -13, -5.5, -14);
+    g.bezierCurveTo(-7, -23, -1 + sw1 * 0.5, -28, sw1, -33);
+    g.bezierCurveTo(6 + sw1 * 0.4, -26, 7.5, -19, 5.5, -14);
+    g.quadraticCurveTo(9.5, -15, 10.5, -21);
+    g.bezierCurveTo(16, -10, 13, 2, 0, 3);
+    g.closePath();
+    const gOut = g.createLinearGradient(0, -32, 0, 3);
+    gOut.addColorStop(0, '#ff5c28');
+    gOut.addColorStop(0.55, '#dd381d');
+    gOut.addColorStop(1, '#a91c14');
+    g.fillStyle = gOut;
+    g.fill();
+    g.lineWidth = 2.0;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    // Lớp lửa giữa (cam rực)
+    g.beginPath();
+    g.moveTo(0, 1.5);
+    g.bezierCurveTo(-9, 1, -10.5, -8, -5.5, -15);
+    g.quadraticCurveTo(-3.5, -11.5, -2, -13.5);
+    g.bezierCurveTo(-3, -20, sw2 * 0.4, -23, sw2, -26);
+    g.bezierCurveTo(4.5 + sw2 * 0.3, -20, 4.5, -15, 3, -12.5);
+    g.quadraticCurveTo(6.2, -12.5, 6.8, -16);
+    g.bezierCurveTo(10.5, -8, 8.8, 1, 0, 1.5);
+    g.closePath();
+    g.fillStyle = '#ff9424';
+    g.fill();
+
+    // Lõi lửa sáng (vàng rực)
+    const cPul = 1 + 0.08 * Math.sin(t * 8.4);
+    g.save();
+    g.scale(cPul, cPul);
+    g.beginPath();
+    g.moveTo(0, 0.5);
+    g.bezierCurveTo(-5.5, 0, -5.5, -7, sw2 * 0.55, -15.5);
+    g.bezierCurveTo(5.5, -7, 5.5, 0, 0, 0.5);
+    g.closePath();
+    const gCore = g.createLinearGradient(0, -15, 0, 1);
+    gCore.addColorStop(0, '#fff9c4');
+    gCore.addColorStop(1, '#ffd038');
+    g.fillStyle = gCore;
+    g.fill();
+    g.restore();
+    g.restore();
+
+    // 4 tàn lửa bay lên
+    for (let i = 0; i < 4; i++) {
+      const p = (t * 0.55 + i * 0.25 + 0.14) % 1;
+      const ex = (i - 1.5) * 6.8 + Math.sin(p * 6.28 + i * 1.9) * 3.0;
+      const ey = 12 - p * 31;
+      const al = Math.sin(p * Math.PI);
+      const er = 1.4 + (1 - p) * 1.4;
+      g.save();
+      g.globalAlpha *= al;
+      g.fillStyle = '#ff9d2e';
+      g.beginPath();
+      g.arc(ex, ey, er * 1.75, 0, Math.PI * 2);
+      g.fill();
+      g.fillStyle = '#fff5b8';
+      g.beginPath();
+      g.arc(ex, ey, er * 0.9, 0, Math.PI * 2);
+      g.fill();
+      g.restore();
+    }
+  } else if (bo === 'gom') {
+    // ---- Gốm Cổ: viền hồi văn sóng gốm xoay + lòng men ngọc + bình/khiên gốm cổ + ánh men bảo hộ ----
+    g.save();
+    g.rotate(t * 0.34);
+    for (let i = 0; i < 12; i++) {
+      const a0 = i * Math.PI * 2 / 12;
+      g.strokeStyle = '#ecc57e';
+      g.lineWidth = 1.65;
+      g.beginPath();
+      g.arc(0, 0, 22.3, a0 + 0.06, a0 + 0.34);
+      g.stroke();
+      const dx = Math.cos(a0 + 0.44) * 22.3, dy = Math.sin(a0 + 0.44) * 22.3;
+      g.fillStyle = '#f8dea4';
+      g.beginPath();
+      g.arc(dx, dy, 1.15, 0, Math.PI * 2);
+      g.fill();
+    }
+    g.restore();
+
+    // Lòng đĩa men ngọc celadon
+    const cg = g.createRadialGradient(-4, -5, 2, 0, 0, 19.2);
+    cg.addColorStop(0, '#629c88');
+    cg.addColorStop(0.65, '#35665a');
+    cg.addColorStop(1, '#1e3f3a');
+    g.fillStyle = cg;
+    g.beginPath();
+    g.arc(0, 0, 19.0, 0, Math.PI * 2);
+    g.fill();
+    g.lineWidth = 1.8;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    // Bình / khiên gốm cổ ở tâm
+    const sc = 1 + 0.028 * Math.sin(t * 2.5);
+    g.save();
+    g.scale(sc, sc);
+    // Hai tai bình tạo dáng khiên vững chãi
+    for (const k of [-1, 1]) {
+      g.beginPath();
+      g.arc(k * 9.8, -4.5, 3.8, 0, Math.PI * 2);
+      g.fillStyle = '#c47b42';
+      g.fill();
+      g.lineWidth = 1.8;
+      g.strokeStyle = ink;
+      g.stroke();
+    }
+    // Thân bình gốm dáng khiên
+    g.beginPath();
+    g.moveTo(-6.5, -14.2);
+    g.lineTo(6.5, -14.2);
+    g.quadraticCurveTo(5.6, -10.5, 7.6, -8.5);
+    g.bezierCurveTo(13.2, -5.2, 13.0, 4.5, 6.2, 12.2);
+    g.lineTo(4.6, 15.2);
+    g.lineTo(-4.6, 15.2);
+    g.lineTo(-6.2, 12.2);
+    g.bezierCurveTo(-13.0, 4.5, -13.2, -5.2, -7.6, -8.5);
+    g.quadraticCurveTo(-5.6, -10.5, -6.5, -14.2);
+    g.closePath();
+    const jg = g.createLinearGradient(-12, -10, 12, 14);
+    jg.addColorStop(0, '#dc9352');
+    jg.addColorStop(0.55, '#a8602e');
+    jg.addColorStop(1, '#6c381a');
+    g.fillStyle = jg;
+    g.fill();
+
+    // Dải hoa văn men ngọc ngang bụng bình
+    g.save();
+    g.clip();
+    g.fillStyle = '#7ac6ac';
+    g.fillRect(-15, -3.5, 30, 6.8);
+    g.strokeStyle = '#fff0c4';
+    g.lineWidth = 1.25;
+    g.beginPath();
+    for (let px = -12; px <= 12; px += 6) {
+      g.moveTo(px, 0);
+      g.quadraticCurveTo(px + 3, -3.2, px + 6, 0);
+    }
+    g.stroke();
+    // Bóng đổ phải và ánh sáng trái
+    g.fillStyle = 'rgba(28,12,14,0.22)';
+    g.fillRect(3.5, -16, 14, 34);
+    g.fillStyle = 'rgba(255,238,200,0.26)';
+    g.beginPath();
+    g.ellipse(-5.2, -4.5, 2.8, 7.5, 0.18, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    g.lineWidth = 2.1;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    // Miệng bình bo tròn nổi bật
+    g.beginPath();
+    g.roundRect(-8.2, -16.2, 16.4, 3.8, 1.8);
+    g.fillStyle = '#e5a764';
+    g.fill();
+    g.lineWidth = 1.9;
+    g.strokeStyle = ink;
+    g.stroke();
+    g.restore();
+
+    // Vòng ánh men ngọc-vàng bảo hộ nhấp nháy
+    const shA = em ? 0.65 : 0.42 + 0.42 * Math.sin(t * 2.8);
+    g.save();
+    g.rotate(t * 0.65);
+    g.globalAlpha *= shA;
+    g.strokeStyle = '#d4ffdf';
+    g.lineWidth = 2.2;
+    g.beginPath();
+    g.arc(0, 0, 16.8, -2.25, -0.85);
+    g.stroke();
+    g.strokeStyle = '#ffe594';
+    g.lineWidth = 1.6;
+    g.beginPath();
+    g.arc(0, 0, 16.8, 0.85, 2.05);
+    g.stroke();
+    g.restore();
+  } else if (bo === 'bac') {
+    // ---- Gió Bấc: xoáy 3 cánh thư pháp xoay mượt + vệt gió sắc + hạt gió lấp lánh ----
+    // 3 vệt gió cong ngoài viền
+    g.save();
+    g.rotate(-t * 1.15);
+    for (let i = 0; i < 3; i++) {
+      const a0 = i * Math.PI * 2 / 3;
+      g.strokeStyle = 'rgba(196,255,244,0.62)';
+      g.lineWidth = 1.8;
+      g.beginPath();
+      g.arc(0, 0, 21.8, a0, a0 + 0.95);
+      g.stroke();
+    }
+    g.restore();
+
+    // Xoáy 3 cánh gió thư pháp
+    g.save();
+    g.rotate(t * 2.05);
+    for (let i = 0; i < 3; i++) {
+      g.save();
+      g.rotate(i * Math.PI * 2 / 3);
+      g.beginPath();
+      g.moveTo(0, -1.5);
+      g.bezierCurveTo(6.5, -13, 19.5, -12, 18.5, 1.5);
+      g.bezierCurveTo(17.8, 7.5, 12.2, 9.2, 10.2, 5.2);
+      g.bezierCurveTo(12.2, 5.5, 14.5, 3.0, 13.8, -0.8);
+      g.bezierCurveTo(12.8, -6.5, 6.2, -5.8, 2.2, 1.8);
+      g.closePath();
+      const wg = g.createLinearGradient(0, -8, 18, 5);
+      wg.addColorStop(0, '#e8fff9');
+      wg.addColorStop(0.5, '#68d8c8');
+      wg.addColorStop(1, '#2f968b');
+      g.fillStyle = wg;
+      g.fill();
+      g.lineWidth = 1.8;
+      g.strokeStyle = ink;
+      g.stroke();
+      g.restore();
+    }
+    // Tâm xoáy gió + ánh sao sắc
+    g.fillStyle = '#e8fff9';
+    g.beginPath();
+    g.arc(0, 0, 4.4, 0, Math.PI * 2);
+    g.fill();
+    g.lineWidth = 1.6;
+    g.strokeStyle = ink;
+    g.stroke();
+    _boSao(g, 0, 0, 5.2, '#ffffff', 0.92, t * 2.8);
+    g.restore();
+
+    // 4 hạt gió lấp lánh bay quanh
+    for (let i = 0; i < 4; i++) {
+      const ang = t * 2.35 + i * Math.PI / 2 + 0.4;
+      const rad = 18.5 + (i % 2) * 3.6;
+      const mx = Math.cos(ang) * rad, my = Math.sin(ang) * rad;
+      const tw = em ? 0.85 : 0.45 + 0.55 * Math.sin(t * 4.8 + i * 1.7);
+      _boSao(g, mx, my, 2.6 + tw * 1.6, i % 2 ? '#fff4b8' : '#d6fff7', tw, ang);
+    }
+  } else if (bo === 'luavan') {
+    // ---- Lụa Vân: dải lụa mây uốn lượn quanh viền + hoa sen nhiều lớp + ngọc hồi phục ấm ----
+    // 2 dải lụa mây uốn lượn mềm mại
+    for (let k = 0; k < 2; k++) {
+      g.beginPath();
+      const segs = 36;
+      for (let i = 0; i <= segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        const rr0 = (k ? 18.6 : 21.4) + Math.sin(a * 3 + (k ? 1.5 : -1) * t * 1.9 + k * 1.4) * (k ? 1.8 : 2.1);
+        const px = Math.cos(a) * rr0, py = Math.sin(a) * rr0;
+        if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+      }
+      g.closePath();
+      g.strokeStyle = k ? 'rgba(242,150,192,0.58)' : 'rgba(255,228,240,0.72)';
+      g.lineWidth = k ? 1.7 : 2.2;
+      g.stroke();
+    }
+
+    // Hoa sen nở nhiều lớp
+    const br = Math.sin(t * 2.1);
+    g.save();
+    g.translate(0, 3.5);
+    // Đài sen vàng đáy
+    g.beginPath();
+    g.ellipse(0, 10.5, 11.5, 3.6, 0, 0, Math.PI * 2);
+    g.fillStyle = '#e6b244';
+    g.fill();
+    g.lineWidth = 1.7;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    // Lớp cánh ngoài (hồng mận đậm)
+    const petal = (ang, len, wid, c0, c1) => {
+      g.save();
+      g.rotate(ang);
+      g.beginPath();
+      g.moveTo(0, 8);
+      g.bezierCurveTo(-wid, 4, -wid * 0.95, -len * 0.55, 0, -len);
+      g.bezierCurveTo(wid * 0.95, -len * 0.55, wid, 4, 0, 8);
+      g.closePath();
+      const pg = g.createLinearGradient(0, -len, 0, 8);
+      pg.addColorStop(0, c0);
+      pg.addColorStop(1, c1);
+      g.fillStyle = pg;
+      g.fill();
+      g.lineWidth = 1.8;
+      g.strokeStyle = ink;
+      g.stroke();
+      g.restore();
+    };
+    const op = br * 0.055;
+    petal(-0.92 - op, 13.5, 6.2, '#e476a8', '#982c60');
+    petal(0.92 + op, 13.5, 6.2, '#e476a8', '#982c60');
+    petal(-0.46 - op * 0.6, 16.5, 6.8, '#ffbad4', '#cf568b');
+    petal(0.46 + op * 0.6, 16.5, 6.8, '#ffbad4', '#cf568b');
+    petal(0, 18.8 + br * 0.6, 7.2, '#fff5f9', '#f28cb8');
+
+    // Ngọc hồi phục phát sáng ấm ở tâm sen
+    const pul = em ? 0.82 : 0.65 + 0.35 * Math.sin(t * 3.0);
+    const pg2 = g.createRadialGradient(0, 1, 1, 0, 1, 12.5);
+    pg2.addColorStop(0, 'rgba(255,248,200,0.85)');
+    pg2.addColorStop(0.5, 'rgba(255,205,130,0.34)');
+    pg2.addColorStop(1, 'rgba(255,170,190,0)');
+    g.save();
+    g.globalAlpha *= pul;
+    g.fillStyle = pg2;
+    g.beginPath();
+    g.arc(0, 1, 12.5, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    g.fillStyle = '#fff9d8';
+    g.beginPath();
+    g.arc(0, 1.5, 4.3, 0, Math.PI * 2);
+    g.fill();
+    g.lineWidth = 1.5;
+    g.strokeStyle = '#c87e28';
+    g.stroke();
+    g.fillStyle = '#ffffff';
+    g.beginPath();
+    g.arc(-1.3, 0.2, 1.35, 0, Math.PI * 2);
+    g.fill();
+    g.restore();
+
+    // 3 đốm sáng lụa bay quanh đài sen
+    for (let i = 0; i < 3; i++) {
+      const a = -2.2 + i * 0.65 + Math.sin(t * 1.6 + i) * 0.14;
+      const sx = Math.cos(a) * 18.5, sy = Math.sin(a) * 16.5 - 1;
+      const tw = em ? 0.8 : 0.45 + 0.55 * Math.sin(t * 3.4 + i * 2.0);
+      _boSao(g, sx, sy, 2.4 + tw * 1.3, '#fff0c8', tw, t + i);
+    }
+  } else if (bo === 'suong') {
+    // ---- Sương Muối: dải sương lạnh trôi + tinh thể băng 6 cánh xoay sắc cạnh + hạt muối băng ----
+    // Dải sương mờ trôi nhẹ
+    const dr = Math.sin(t * 1.35) * 3.2;
+    for (let i = 0; i < 2; i++) {
+      g.strokeStyle = i ? 'rgba(182,218,255,0.24)' : 'rgba(220,240,255,0.32)';
+      g.lineWidth = i ? 4.2 : 3.0;
+      g.beginPath();
+      g.moveTo(-24 + dr * (i ? -1 : 1), 11 - i * 20);
+      g.quadraticCurveTo(0, 6 - i * 18, 24 + dr * (i ? -1 : 1), 13 - i * 22);
+      g.stroke();
+    }
+
+    // Tinh thể sương muối 6 cánh xoay chậm
+    g.save();
+    g.rotate(t * 0.52);
+    for (let i = 0; i < 6; i++) {
+      g.save();
+      g.rotate(i * Math.PI / 3);
+      // Nửa trái sáng băng
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-3.4, -7.2);
+      g.lineTo(0, -19.2);
+      g.closePath();
+      g.fillStyle = '#edf7ff';
+      g.fill();
+      // Nửa phải xanh lam băng
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(3.4, -7.2);
+      g.lineTo(0, -19.2);
+      g.closePath();
+      g.fillStyle = '#7ba6e0';
+      g.fill();
+      // Viền mực sắc
+      g.beginPath();
+      g.moveTo(0, 0);
+      g.lineTo(-3.4, -7.2);
+      g.lineTo(0, -19.2);
+      g.lineTo(3.4, -7.2);
+      g.closePath();
+      g.lineWidth = 1.5;
+      g.strokeStyle = ink;
+      g.stroke();
+      // Ngạnh tinh thể nhỏ
+      g.strokeStyle = '#d6ecff';
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.moveTo(-3.5, -13.2);
+      g.lineTo(0, -10.4);
+      g.lineTo(3.5, -13.2);
+      g.stroke();
+      g.restore();
+    }
+    // Lõi lục giác pha lê
+    g.beginPath();
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 - Math.PI / 6;
+      const px = Math.cos(a) * 5.2, py = Math.sin(a) * 5.2;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+    g.fillStyle = '#d2ebff';
+    g.fill();
+    g.lineWidth = 1.5;
+    g.strokeStyle = ink;
+    g.stroke();
+    _boSao(g, 0, 0, 4.6, '#ffffff', em ? 0.85 : 0.55 + 0.45 * Math.sin(t * 4.2), -t * 1.2);
+    g.restore();
+
+    // 6 hạt tinh thể muối hình thoi lấp lánh quanh viền
+    for (let i = 0; i < 6; i++) {
+      const a = i * Math.PI / 3 + Math.PI / 6 + t * 0.22;
+      const d = 21.8 + Math.sin(t * 2.4 + i * 1.3) * 1.1;
+      const dx = Math.cos(a) * d, dy = Math.sin(a) * d;
+      const tw = em ? 0.85 : 0.42 + 0.58 * Math.sin(t * 3.8 + i * 1.5);
+      g.save();
+      g.translate(dx, dy);
+      g.rotate(a);
+      g.globalAlpha *= tw;
+      g.fillStyle = i % 2 ? '#e8f6ff' : '#a8d0ff';
+      g.beginPath();
+      g.moveTo(0, -2.6);
+      g.lineTo(1.7, 0);
+      g.lineTo(0, 2.6);
+      g.lineTo(-1.7, 0);
+      g.closePath();
+      g.fill();
+      g.restore();
+    }
+  } else if (bo === 'dong') {
+    // ---- Đồng Đen: mặt trống đồng Đông Sơn xoay + vòng răng cưa + tia mặt trời + ánh đồng lướt ----
+    g.save();
+    g.rotate(t * 0.3);
+    // Vòng đồng tâm & răng cưa trống đồng
+    g.strokeStyle = '#c8a354';
+    g.lineWidth = 1.4;
+    g.beginPath();
+    g.arc(0, 0, 23.4, 0, Math.PI * 2);
+    g.stroke();
+    g.beginPath();
+    g.arc(0, 0, 19.2, 0, Math.PI * 2);
+    g.stroke();
+    for (let i = 0; i < 24; i++) {
+      const a = i * Math.PI * 2 / 24;
+      g.strokeStyle = i % 2 ? '#e7c36c' : '#9c8340';
+      g.lineWidth = 1.4;
+      g.beginPath();
+      g.moveTo(Math.cos(a) * 19.6, Math.sin(a) * 19.6);
+      g.lineTo(Math.cos(a) * 23.0, Math.sin(a) * 23.0);
+      g.stroke();
+    }
+
+    // 12 tia mặt trời Đông Sơn sắc nét
+    g.beginPath();
+    for (let i = 0; i < 24; i++) {
+      const a = i * Math.PI / 12 - Math.PI / 2;
+      const r0 = i % 2 === 0 ? (i % 4 === 0 ? 18.4 : 15.2) : 8.6;
+      const px = Math.cos(a) * r0, py = Math.sin(a) * r0;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+    const dg = g.createRadialGradient(0, 0, 3, 0, 0, 18.4);
+    dg.addColorStop(0, '#fae08a');
+    dg.addColorStop(0.55, '#cca148');
+    dg.addColorStop(1, '#85692c');
+    g.fillStyle = dg;
+    g.fill();
+    g.lineWidth = 1.7;
+    g.strokeStyle = ink;
+    g.stroke();
+    g.restore();
+
+    // Núm mặt trống nổi ở giữa + ngôi sao 8 cánh đồng vàng
+    g.beginPath();
+    g.arc(0, 0, 9.6, 0, Math.PI * 2);
+    g.fillStyle = '#475034';
+    g.fill();
+    g.lineWidth = 1.8;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    g.beginPath();
+    for (let i = 0; i < 16; i++) {
+      const a = i * Math.PI / 8 - Math.PI / 2;
+      const r0 = i % 2 === 0 ? 8.2 : 3.8;
+      const px = Math.cos(a) * r0, py = Math.sin(a) * r0;
+      if (i === 0) g.moveTo(px, py); else g.lineTo(px, py);
+    }
+    g.closePath();
+    g.fillStyle = '#f5d272';
+    g.fill();
+    g.lineWidth = 1.3;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    const bg2 = g.createRadialGradient(-1.4, -1.4, 0.5, 0, 0, 4.6);
+    bg2.addColorStop(0, '#fff5c4');
+    bg2.addColorStop(0.65, '#d6a442');
+    bg2.addColorStop(1, '#7d5b20');
+    g.fillStyle = bg2;
+    g.beginPath();
+    g.arc(0, 0, 4.5, 0, Math.PI * 2);
+    g.fill();
+    g.lineWidth = 1.4;
+    g.strokeStyle = ink;
+    g.stroke();
+
+    // Vệt ánh kim đồng-vàng lướt nhịp nhàng qua mặt trống
+    const ph = em ? 0.34 : (t * 0.42) % 1.45;
+    if (ph < 1) {
+      const sx = -36 + ph * 72;
+      g.save();
+      g.rotate(-0.48);
+      const sg = g.createLinearGradient(sx - 9, 0, sx + 9, 0);
+      sg.addColorStop(0, 'rgba(255,244,196,0)');
+      sg.addColorStop(0.5, em ? 'rgba(255,244,196,0.28)' : 'rgba(255,244,196,0.52)');
+      sg.addColorStop(1, 'rgba(255,244,196,0)');
+      g.fillStyle = sg;
+      g.fillRect(sx - 9, -32, 18, 64);
+      g.restore();
+    }
+  } else {
+    // Dự phòng gọn gàng nếu mã bộ lạ
+    _boSao(g, 0, 0, 14, '#f5d98c', 0.9, t * 0.6);
+  }
+
+  g.restore(); // kết thúc clip lòng huy hiệu
+
+  // 4) Viền khắc gỗ đậm + vành ánh sáng nổi bật
+  g.strokeStyle = ink;
+  g.lineWidth = 2.6;
+  g.beginPath();
+  g.arc(0, 0, R, 0, Math.PI * 2);
+  g.stroke();
+
+  g.strokeStyle = on ? '#fff0b0' : rimCol;
+  g.lineWidth = on ? 1.85 : 1.35;
+  g.beginPath();
+  g.arc(0, 0, R - 2.1, 0, Math.PI * 2);
+  g.stroke();
+
+  // Ánh bóng nhỏ góc trên trái
+  g.save();
+  g.globalAlpha *= on ? 0.72 : 0.42;
+  g.strokeStyle = '#fff9e6';
+  g.lineWidth = 1.6;
+  g.beginPath();
+  g.arc(0, 0, R - 3.6, -2.45, -1.05);
+  g.stroke();
+  g.restore();
+
+  // 5) Vòng phân bậc & 2 hoặc 3 hạt sao xoay quanh viền khi o.cap là 2 hoặc 3
+  if (cap >= 2) {
+    const nSao = cap >= 3 ? 3 : 2;
+    const hR = R + 3.1;
+    g.save();
+    g.globalAlpha *= on ? 0.85 : 0.65;
+    g.strokeStyle = cap >= 3 ? gold : '#e8d094';
+    g.lineWidth = 1.25;
+    g.setLineDash([4.5, 4.5]);
+    g.beginPath();
+    g.arc(0, 0, hR, 0, Math.PI * 2);
+    g.stroke();
+    g.restore();
+
+    for (let i = 0; i < nSao; i++) {
+      const a = -Math.PI / 2 + t * 0.92 + i * (Math.PI * 2 / nSao);
+      const px = Math.cos(a) * hR, py = Math.sin(a) * hR;
+      g.fillStyle = ink;
+      g.beginPath();
+      g.arc(px, py, 3.1, 0, Math.PI * 2);
+      g.fill();
+      _boSao(g, px, py, 4.2, cap >= 3 ? '#fff3a8' : '#ffe39c', 0.98, a + t * 1.4);
+    }
+  }
+
+  g.restore();
+}
+
+// Vẽ thẻ mô tả nội tại bộ trang bị dùng lại được (DoScr, ChoScr, xem chi tiết...)
+// Tùy chọn o: { dem: number (0..3), nhan: string, kieuDem: 'tyle'|'mon', on: boolean, tat: boolean, r: number, bg: string, g: CanvasRenderingContext2D, t: number }
+function veTheBo(bo, x, y, w, h, o = {}) {
+  const g = o.g || G;
+  if (!g || w <= 0 || h <= 0) return h;
+  const info = moBoChu(bo);
+  const ink = typeof INK !== 'undefined' ? INK : '#2a1820';
+  const gold = typeof GOLD !== 'undefined' ? GOLD : '#f0b42e';
+  const dem = Number(o.dem || 0);
+  const on2 = dem >= 2;
+  const on3 = dem >= 3;
+  const tat = !!o.tat;
+  const rad = o.r != null ? o.r : 11;
+  const pad = Math.min(10, Math.max(6, Math.round(w * 0.025)));
+
+  g.save();
+  if (tat) g.globalAlpha *= 0.68;
+
+  // Khung giấy gió ấm viền màu bộ
+  const bgCol = o.bg || (on3 ? '#fff8e3' : on2 ? '#fdf3d9' : '#f6e7c6');
+  const strokeCol = info.mau;
+  const lw = on2 ? 2.6 : 2.1;
+
+  if (!o.phang) {
+    g.fillStyle = 'rgba(22,12,16,0.16)';
+    g.beginPath();
+    g.roundRect(x + 1, y + 2.5, w, h, Math.min(rad, w / 2, h / 2));
+    g.fill();
+  }
+  g.beginPath();
+  g.roundRect(x, y, w, h, Math.min(rad, w / 2, h / 2));
+  g.fillStyle = bgCol;
+  g.fill();
+
+  // Dải sắc bộ nhẹ ở cạnh trái tạo điểm nhấn
+  g.save();
+  g.clip();
+  g.fillStyle = info.mau;
+  g.globalAlpha *= on2 ? 0.14 : 0.08;
+  g.fillRect(x, y, Math.min(w * 0.28, 72), h);
+  g.restore();
+
+  g.beginPath();
+  g.roundRect(x, y, w, h, Math.min(rad, w / 2, h / 2));
+  g.lineWidth = lw;
+  g.strokeStyle = strokeCol;
+  g.stroke();
+
+  if (on3) {
+    g.beginPath();
+    g.roundRect(x + 2.4, y + 2.4, w - 4.8, h - 4.8, Math.max(2, Math.min(rad - 2, (w - 4.8) / 2, (h - 4.8) / 2)));
+    g.lineWidth = 1.2;
+    g.strokeStyle = gold;
+    g.stroke();
+  }
+
+  // Biểu tượng động bên trái
+  const z = Math.max(24, Math.min(h - 14, 54));
+  const icX = x + pad + z / 2;
+  const icY = y + h / 2;
+  veBoDong(bo, icX, icY, z, {
+    g,
+    on: o.on != null ? !!o.on : on2,
+    cap: o.cap != null ? o.cap : (on3 ? 3 : on2 ? 2 : 0),
+    tat,
+    t: o.t,
+  });
+
+  // Vùng chữ bên phải
+  const txX = x + pad + z + 10;
+  const txW = Math.max(40, x + w - pad - txX);
+
+  g.save();
+  g.beginPath();
+  g.roundRect(x + 2, y + 2, w - 4, h - 4, Math.max(2, rad - 2));
+  g.clip();
+
+  // Nhãn số món tuỳ chọn ở góc trên phải
+  const nhan = o.nhan != null
+    ? String(o.nhan)
+    : (o.dem != null && (dem > 0 || o.hienDem) ? (o.kieuDem === 'mon' ? dem + ' món' : dem + '/3') : '');
+
+  // Tự chọn cỡ chữ gọn để cả 2 dòng nội tại đọc trọn vẹn không tràn khung
+  const titleSz = h >= 88 ? 14 : 13;
+  const headH = titleSz + 5;
+  let bodySz = h >= 92 ? 12 : 11.2;
+  let lh = bodySz * 1.28;
+  let ls2 = _boWrap(g, info.chu2, txW - 6, bodySz, on2 ? 'x' : 'b');
+  let ls3 = _boWrap(g, info.chu3, txW - 6, bodySz, on3 ? 'x' : 'b');
+  const availH = h - pad * 2 - headH - 3;
+  for (const sTry of [10.6, 10.0, 9.4]) {
+    if ((ls2.length + ls3.length) * lh + 5 <= availH) break;
+    bodySz = sTry;
+    lh = bodySz * 1.22;
+    ls2 = _boWrap(g, info.chu2, txW - 6, bodySz, on2 ? 'x' : 'b');
+    ls3 = _boWrap(g, info.chu3, txW - 6, bodySz, on3 ? 'x' : 'b');
+  }
+
+  let curY = y + pad;
+  // Hàng tiêu đề: Tên bộ + nhãn số món
+  let badgeW = 0;
+  if (nhan) {
+    const bSz = Math.min(11.5, titleSz - 1.5);
+    g.font = _boFont('x', bSz);
+    badgeW = Math.ceil(g.measureText(nhan).width) + 12;
+    const bh0 = bSz + 6, bx = x + w - pad - badgeW, by0 = curY;
+    g.beginPath();
+    g.roundRect(bx, by0, badgeW, bh0, bh0 / 2);
+    g.fillStyle = on3 ? '#246b42' : on2 ? '#347d50' : '#dfcfa9';
+    g.fill();
+    g.lineWidth = 1.4;
+    g.strokeStyle = on3 ? gold : on2 ? '#1d4f32' : '#b29b70';
+    g.stroke();
+    g.fillStyle = on2 ? '#fff8e2' : '#56433e';
+    g.textAlign = 'center';
+    g.textBaseline = 'alphabetic';
+    g.fillText(nhan, bx + badgeW / 2, by0 + bh0 / 2 + bSz * 0.35);
+  }
+
+  // Tên bộ
+  const tenCol = _boShade(info.mau, -0.22);
+  g.font = _boFont('x', titleSz);
+  g.textAlign = 'left';
+  g.textBaseline = 'alphabetic';
+  const maxTenW = Math.max(24, txW - (badgeW ? badgeW + 6 : 0));
+  let drawSz = titleSz;
+  const twTen = g.measureText(info.ten).width;
+  if (twTen > maxTenW) { drawSz = titleSz * maxTenW / twTen; g.font = _boFont('x', drawSz); }
+  g.fillStyle = tenCol;
+  g.fillText(info.ten, txX, curY + titleSz * 0.88);
+  curY += headH + 1;
+
+  // Vẽ lần lượt cả 2 dòng nội tại đầy đủ ("2 món: ..." và "3 món: ...")
+  const drawBlock = (ls, active, colAct, hiFill, hiStroke) => {
+    if (!ls.length) return;
+    const bhBlock = ls.length * lh + 2;
+    if (active) {
+      g.beginPath();
+      g.roundRect(txX - 4, curY - 1, txW + 4, bhBlock, 5);
+      g.fillStyle = hiFill;
+      g.fill();
+      g.lineWidth = 1;
+      g.strokeStyle = hiStroke;
+      g.stroke();
+    }
+    g.font = _boFont(active ? 'x' : 'b', bodySz);
+    g.fillStyle = active ? colAct : '#54423e';
+    g.textAlign = 'left';
+    g.textBaseline = 'alphabetic';
+    for (let i = 0; i < ls.length; i++) {
+      g.fillText(ls[i], txX, curY + lh * (i + 0.78));
+    }
+    curY += bhBlock + 3;
+  };
+
+  drawBlock(ls2, on2, '#1d6639', 'rgba(46,138,82,0.14)', 'rgba(46,138,82,0.34)');
+  drawBlock(ls3, on3, '#7a4a06', 'rgba(224,164,34,0.18)', 'rgba(202,138,18,0.42)');
+
+  g.restore();
+  g.restore();
+  return h;
+}
