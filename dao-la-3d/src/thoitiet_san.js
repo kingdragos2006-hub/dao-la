@@ -22,6 +22,7 @@
       if (t4.co && t4.lop.length) this.T4 = t4; else t4.huy();
     } catch (e) { console.warn('thời tiết ngoài', ten, e); this.T4 = null; }
     if (ten === 'Cổng khoá' && S.vung === 'suong') { const q = daoGop([['tr_xich', 2.3, 0, -5.95, 0, 1]]), mt = matDao(t.U), m = new THREE.Mesh(q, mt); m.castShadow = true; t.g.add(m); t.bo.push(q, mt); }
+    S.canBong = 1;
     const d = t.D.den, tp = TROI_PHA[ten];
     if (d || tp) {
       const L = S.den, o = S.den0, cu = this.cuT = { nang: o.nang, troi: o.troi, mau: L.nang.color.clone(), nen: S.s.background && S.s.background.clone ? S.s.background.clone() : null, uMau: [] };
@@ -61,6 +62,7 @@
     }
     if (this.T4) { this.T4.huy(); this.T4 = null; }
     if (this.T3) { this.T3.huy(); this.T3 = null; }
+    if (this.S) this.S.canBong = 1;
   };
   P.don = function () { this.boTroi(); return don0.call(this); };
   P.buoc = function (L, dt) {
