@@ -233,7 +233,9 @@ class ChoScr {
       });
       const it = S.xu < d.gia, day = co >= QUA_CAP, dis = it || day;
       const why = it ? 'Cần ' + d.gia + ' xu, đang có ' + S.xu : 'Kho đầy món này rồi';
-      btn('cm_mua', L + pad, by, btnW, bhBtn, 'Mua', () => {
+      const wXem = clamp(Math.round(btnW * .38), 86, 126), wMua = btnW - wXem - 8;
+      btn('cm_xem', L + pad, by, wXem, bhBtn, wXem >= 104 ? 'Xem 3D' : 'Xem', () => go(new XemHTScr(k, () => this)), { k: 'vua', chu: 1, c: '#2b6a78', size: 14.5, cau: 'Xem trước hiệu ứng 3D của ' + d.ten + ' trên sân đấu' });
+      btn('cm_mua', L + pad + wXem + 8, by, wMua, bhBtn, 'Mua', () => {
         choXacNhan({
           tieu: 'Xác nhận mua',
           veHinhFn: (x, y, z) => { rr(x, y, z, z, 12, '#fff6dd', mauQua(k), 2.5); ico(G, k, x + 8, y + 8, z - 16); },
@@ -244,7 +246,7 @@ class ChoScr {
           okSo: '{xu}' + d.gia,
           fn: () => { if (choMuaQua(S, k)) { commit(); sfx('xu'); toast('+1 ' + d.ten); } },
         });
-      }, { k: 'cho', c: '#3d8b57', size: 16, so: '{xu}' + d.gia, dis, why });
+      }, { k: 'cho', c: '#3d8b57', size: 15.5, so: '{xu}' + d.gia, dis, why });
     } else {
       const bo = this.muaChon, s = SETS[bo], q = this.muaQ, gia = choGiaDo(q), mo = boMo.includes(bo), iz = 62;
       veKhungVat(L + pad, y0 + 10, iz, iz, q, QUAL[q].c, { c2: s.c, bo, noi: 1, tat: !mo, r: 12, seed: 7 }, (dy, sc) => {
