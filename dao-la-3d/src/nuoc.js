@@ -21,7 +21,7 @@ const MAU_NUOC = ['#1b6fc4', '#45b4ee', '#f4fbff'], MAU_BUN = ['#4a3420', '#8a64
 function tamNan(S, nu, nv) {
   const N = nu * nv, g = new THREE.BufferGeometry(), P = new Float32Array(N * 3), C = new Float32Array(N * 3), I = []; for (let j = 0; j < nv - 1; j++) for (let i = 0; i < nu - 1; i++) { const a = j * nu + i; I.push(a, a + 1, a + nu, a + 1, a + nu + 1, a + nu); }
   g.setIndex(I); g.setAttribute('position', new THREE.BufferAttribute(P, 3)); g.setAttribute('color', new THREE.BufferAttribute(C, 3)); const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: .42, metalness: 0 })); m.frustumCulled = false; S.themVat(m);
-  return { m, P, C, xong() { g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true; phapN(g); }, bo() { m.parent && m.parent.remove(m); g.dispose(); m.material.dispose(); } };
+  return { m, P, C, xong() { g.attributes.position.needsUpdate = g.attributes.color.needsUpdate = true; phapN(g); }, bo() { if (S.boVat) S.boVat(m); else if (m.parent) m.parent.remove(m); g.dispose(); m.material.dispose(); } };
 }
 // o: { x, huong, cao, rong, dai, vong (bán kính: sóng toả tròn), mau, vat: [{x, z, r}] vật chắn nước phải rẽ quanh }
 function nuocNan(S, o) {

@@ -49,6 +49,7 @@ const T = (ten, d, ct = '') => { if (d) ok++; else { hong++; console.log('HỎNG
       // con còn dính trạng thái (Lộng gió, Ướt...) thì vẫn thả hạt đều: đó là cảnh của trạng thái, không phải đồ sót của chiêu
       await t.doi('SAN_.dangDien === 0 && (!SAN_.hieu.ban || SAN_.hieu.nong <= 0 && SAN_.hieu.so === 0 && SAN_.cons.some(c => Object.keys(c.u.fx).length))', 6000);
       await t.nhip(700); // chờ luôn timer thu hình nhân rơm về idle
+      for (let i = 0; i < 160 && t.lay('SAN_.vatTam.size'); i++) await t.khung(16.7); // lúc rảnh máy vẽ trước hai mặt sóng ở ngoài màn rồi tự dọn sau 130 khung (amSong), đồ sót thật thì nằm lại mãi
 
       const kq = t.lay(`(() => {
         const N = SAN_, H = N.hieu;
