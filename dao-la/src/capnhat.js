@@ -17,6 +17,20 @@ const CAP_NHAT = [
     ],
   },
   {
+    ma: '2027-01-02-v2-6-4-rong-cuon-san-trang',
+    ngay: '02/01/2027',
+    ten: 'v2.6.4 — Rồng Cuộn Sân Trăng',
+    ic: 'nuoc',
+    muc: [
+      'Cả 36 con có động tác và cảnh chiêu mới ở cả ba dạng. Bốn chiêu của một con không còn giống nhau, đồ nghề dùng đúng như ngoài đời.',
+      'Năm con rồng được nặn lại theo rồng Việt, thấy rõ đầu, thân, vảy và móng.',
+      'Chiêu đứng yên trong sân khi xoay máy quay. Số sát thương nằm hai bên đầu, không đè lên nhau.',
+      'Đêm có trăng sáng, trời sao và đom đóm. Các chiêu từng làm giật hình đã nhẹ đi nhiều.',
+      'Hiệu ứng khiên, cháy, độc, hồi máu, nứt giáp được làm lại. Nghẹn đổi thành Niêm Phong. Hiệu ứng nào cộng dồn được thì ghi rõ mức tối đa.',
+      'Mỗi con chơi đúng vai trò của mình hơn: số của 185 chiêu đã cân lại.',
+    ],
+  },
+  {
     ma: '2027-01-01-v2-6-gio-noi-san-dinh',
     ngay: '01/01/2027',
     ten: 'v2.6 — Gió Nổi Sân Đình',
