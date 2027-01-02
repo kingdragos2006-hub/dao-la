@@ -191,13 +191,32 @@
       a.p('M22 63Q50 70 78 63Q70 76 50 76Q30 76 22 63Z', '#221820', { lw: 4 });
     },
     trau_nhaicot: a => {
-      // Bãi cốt trầu đỏ sẫm nhổ phóng vòng cung xéo xuống văng nước đỏ & mảnh lá trầu
-      a.l('M8 14Q34 6 50 26M6 30Q24 22 36 38', 6.5, '#c8322b');
-      a.p('M26 42Q46 18 76 34Q96 52 84 74Q74 90 52 80Q40 94 26 78Q12 64 26 42Z', '#b8222a', { lw: 6, sh: [['M58 24Q96 48 64 90H98V24Z', '#6e1218'], ['M36 46Q48 34 60 38', '#f08a78', 5.5]] });
-      a.p(leaf(24, 68, 36, 11, -.65), '#4f9a45', { lw: 4.5 });
-      a.e(66, 56, 7, 5, '#fff6e4', { lw: 3 });
-      a.e(18, 86, 7, 6, '#c8322b', { lw: 4 });
-      a.e(88, 86, 6, 5, '#c8322b', { lw: 4 });
+      // Miếng trầu têm cánh phượng lá xanh cuộn chặt vỡ tung dòng cốt trầu đỏ thẫm & xoáy vôi trắng
+      // Dòng cốt trầu đỏ rực bắn bung sang phải và phía trên
+      a.p('M46 42Q68 16 92 26Q84 44 96 56Q76 68 58 58Q74 74 62 90Q44 82 40 60Z', '#d6242e', { lw: 5.5, sh: [
+        ['M66 20H98V92H58Q76 58 66 20Z', '#8e141c'],
+        ['M54 38Q70 30 82 36M58 54Q72 52 84 56', '#ff7878', 4.5],
+      ] });
+      // Giọt cốt trầu đỏ văng ra xung quanh
+      a.p(giot(88, 14, 7), '#e03038', { lw: 4 });
+      a.p(giot(86, 80, 7.5), '#d6242e', { lw: 4 });
+      // Miếng trầu têm lá xanh cuộn phễu đặt nghiêng rõ nét phía trái-dưới
+      a.g.save(); a.g.translate(34, 58); a.g.rotate(.62);
+      // Cánh phượng tỉa hai bên cuống lá
+      a.p('M-16 8Q-30 22 -14 34L-4 22Z', '#428a3c', { lw: 4.5 });
+      a.p('M16 8Q30 22 14 34L4 22Z', '#306b2e', { lw: 4.5 });
+      // Thân phễu lá trầu cuộn tròn
+      a.p('M-22 -18Q0 -28 22 -18L10 30Q0 36 -10 30Z', '#56a646', { lw: 5.5, sh: [
+        ['M4 -26H26V36H2Z', '#326f30'],
+        ['M-14 -4Q0 4 14 -4M-10 12Q0 18 10 12', '#265626', 3.5],
+      ] });
+      // Miệng cuộn mở lộ miếng cau cam và vệt vôi trắng xoáy
+      a.e(0, -18, 21, 9, '#d6242e', { lw: 5 });
+      a.p('M-10 -24Q2 -32 14 -20Q6 -14 -8 -16Z', '#e89634', { lw: 4 });
+      a.g.restore();
+      // Xoáy vôi trắng sáng bung từ miệng miếng trầu
+      a.l(spiral(54, 42, 16, 1, 1.35), 11);
+      a.l(spiral(54, 42, 16, 1, 1.35), 5.5, '#fffaf0');
     },
 
     // ===== LÔ 2: LOA CON (loa), CÓC TÍA (coc), HEO ĐẤT (heo) =====
@@ -1002,12 +1021,32 @@
       a.l('M32 68Q52 68 68 56', 5, '#df3228');
     },
     matna_doivai: a => {
-      // Áo choàng tuồng đen lót son xoay vù thành vòng lốc tốc biến loé ánh mắt tím-vàng
-      a.p('M10 78Q4 24 52 12Q94 12 90 54Q86 88 46 88Q22 88 10 78Z', '#231d33', { lw: 5.5, sh: [['M14 78Q44 58 88 54Q84 88 46 88Z', '#df3228'], ['M14 38Q50 18 86 38', '#f7ca3e', 5]] });
-      a.l('M8 46Q48 18 88 44M16 74Q54 50 92 70', 6, '#b482ff');
-      a.p('M28 46Q50 30 72 46Q50 62 28 46Z', '#f5f0e2', { lw: 4.5 });
-      a.e(50, 46, 9, 9, '#f7ca3e', { lw: 4 });
-      a.e(50, 46, 3.5, 3.5, INK, { lw: 0 });
+      // Hai nửa mặt nạ tuồng tương phản (son đỏ & chàm đêm) đổi vị trí nhau theo vòng cung tốc biến
+      // Vòng cung tốc biến phía trên-phải (vàng sáng) & dưới-trái (lam tím sáng)
+      a.l('M48 12Q86 10 86 40', 11);
+      a.l('M48 12Q86 10 86 40', 5, '#f7ca3e');
+      a.p('M86 46L74 30L94 32Z', '#f7ca3e', { lw: 4 });
+      a.l('M52 88Q14 90 14 60', 11);
+      a.l('M52 88Q14 90 14 60', 5, '#6ce2ff');
+      a.p('M14 54L26 70L6 68Z', '#6ce2ff', { lw: 4 });
+      // Nửa mặt nạ tuồng trái màu đỏ son (góc trên-trái)
+      a.p('M14 16Q34 10 48 14V64Q28 62 16 46Z', '#d92d26', { lw: 5.5, sh: [
+        ['M14 44Q32 48 48 42V66H14Z', '#941818'],
+        ['M18 46Q30 56 46 52', '#f7efe0', 4.5],
+      ] });
+      a.l('M20 24L42 30', 5, '#f7ca3e');
+      a.p('M22 34Q32 28 42 36Q32 42 22 34Z', '#fffaf0', { lw: 3.5 });
+      a.e(34, 35, 3.5, 3.5, INK, { lw: 0 });
+      // Nửa mặt nạ tuồng phải màu chàm đêm (góc dưới-phải)
+      a.p('M52 36Q66 32 86 38L84 68Q72 84 52 86Z', '#22244d', { lw: 5.5, sh: [
+        ['M68 34H88V86H66Z', '#13142e'],
+        ['M54 70Q68 74 80 66', '#b482ff', 4.5],
+      ] });
+      a.l('M80 46L58 52', 5, '#b482ff');
+      a.p('M58 58Q68 50 78 56Q68 64 58 58Z', '#f7ca3e', { lw: 3.5 });
+      a.e(66, 57, 3.5, 3.5, INK, { lw: 0 });
+      // Tia loé đổi chỗ ở tâm
+      a.p(sao(50, 50, 11, .35, 4), '#fff5b8', { lw: 3.5 });
     },
     matna_haman: a => {
       // Màn nhung đêm đen buông kín bị xé toạc giữa trung tâm lộ vết rách tím-vàng & đôi mắt sáng
