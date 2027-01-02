@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-7-3-gon-menu-mo-rong-dao',
+    ngay: '02/01/2027',
+    ten: 'v2.7.3 — Gọn Menu & Mở Rộng Bản Đồ',
+    ic: 'non',
+    muc: [
+      'Gọn nút Menu còn 5 mục: bỏ tab Đồ và Duyên khỏi Menu (vẫn mở thẳng trong trang Thú, Phiên Chợ và Hành trang).',
+      'Gộp 3 chế độ Đảo, Cây Đa và Đấu Online vào chung một nút Chiến đấu ngay trong Menu.',
+      'Bỏ thanh tiêu đề Đảo Lá / Cây Đa trên cùng để mở rộng toàn bộ bản đồ, thú đi lại và bảng thông tin lên sát mép trên; thu nhỏ nút chuyển Đêm/Ngày cho gọn gàng hơn.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-7-2-chinh-canh-bieu-tuong',
     ngay: '02/01/2027',
     ten: 'v2.7.2 — Chỉnh Cảnh & Biểu Tượng Chiêu',
