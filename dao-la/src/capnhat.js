@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-6-9-tre-gia-them-dot',
+    ngay: '02/01/2027',
+    ten: 'v2.6.9 — Tre Già Thêm Đốt',
+    ic: 'co',
+    muc: [
+      'Mọi chiêu sau tiến hóa đều được nâng cấp rõ hơn bản gốc: thêm cơ chế, hiệu ứng hoặc đổi nhịp chơi hợp từng nhánh.',
+      'Hai cảnh 3D bị lệch (Cả Phố Lên Đèn của Đèn Phố và Hú Vang Sân Gạch của Nghê Con) đã được chỉnh lại gọn, đúng hướng.',
+      'Cả 384 kỹ năng của các dạng tiến hóa nay đều có bộ hình riêng vẽ cùng nét, nhìn qua là phân biệt được từng chiêu.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-6-6-bay-con-bay-ngon-nghe',
     ngay: '02/01/2027',
     ten: 'v2.6.6 — Bảy Con Bảy Ngón Nghề',
