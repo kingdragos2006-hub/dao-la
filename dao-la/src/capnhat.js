@@ -2,6 +2,18 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-7-4-thu-tien-hoa-kho-do-phien-cho',
+    ngay: '02/01/2027',
+    ten: 'v2.7.4 — Tab Tiến Hoá, Kho Đồ & Phiên Chợ Mới',
+    ic: 'i_cho',
+    muc: [
+      'Trang chi tiết Thú: các tab Kỹ năng, Bồi dưỡng, Trang bị và Tiến hoá thu gọn chỉ hiện biểu tượng khi chưa chọn và mở rộng tên khi chạm; bỏ nút Thả chiêu, bỏ nút Đổi chỗ khi xem từng thú và ẩn các biểu tượng hình thái trên sân để chỉ hiện hình thái hiện tại.',
+      'Lập tab Tiến hoá riêng để xem trước từng nhánh, so sánh chỉ số sau tiến hoá, đọc bị động và toàn bộ kỹ năng, cùng nút Tiến hoá / Đổi nhánh ngay tại chỗ.',
+      'Làm mới giao diện Kho đồ với thanh tab loại đồ, tab trưng bày đủ 6 Bộ đồ, nút Sắp xếp & Lọc; thêm biểu tượng động nội tại cỡ lớn kèm đầy đủ nội dung 2 món và 3 món bằng chữ tiếng Việt.',
+      'Mở rộng Phiên Chợ thành 4 gian hàng (Quà quê, Tiệm đồ, Bán & Rã, Lò rèn), mỗi gian đều có tab chia loại đồ, nút Sắp xếp và Bộ lọc chi tiết.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-7-3-gon-menu-mo-rong-dao',
     ngay: '02/01/2027',
     ten: 'v2.7.3 — Gọn Menu & Mở Rộng Bản Đồ',
