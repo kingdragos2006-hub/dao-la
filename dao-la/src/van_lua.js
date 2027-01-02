@@ -34,7 +34,7 @@ Object.assign(VAN_NET, {
   cualo: 'Lò than gặp mùi khét càng cháy bùng. Khi đánh vào địch đang Bỏng (mất máu cuối lượt), Cua Lò gây thêm 25% sát thương.',
   cualo2: 'Mỗi lần dùng kỹ năng đánh trúng địch, Cua Bánh Mì chia bánh hồi 6% máu tối đa cho đồng đội ít máu nhất (tính cả chính nó).',
   culi: 'Thong thả quan sát chờ đối thủ sơ hở. Kẻ địch nào vừa đi lượt gần đây nhất thì chịu thêm 30% sát thương từ bản thân.',
-  culi2: 'Cuối mỗi lượt của mình, Culi Khói có 30% khả năng tan vào khói và nhận Né, tránh hẳn đòn đánh kế tiếp (giữ tối đa 2 lượt).',
+  culi2: 'Cuối mỗi lượt, Culi Khói có 30% khả năng tan vào khói và nhận Né, tránh hẳn 1 đòn (giữ tối đa 2 lượt). Khói còn giăng thì địch đang Cay mắt tung chiêu từ hai mục tiêu trở lên yếu thêm 40%.',
   nieu: 'Niêu cơm vét hoài vẫn còn. Đầu lượt của bản thân, con ít máu nhất trong đội (tính cả bản thân) tự hồi 6% máu tối đa.',
   nieu2: 'Thành niêu cháy cạnh nóng rẫy. Mỗi khi bị địch đánh trúng, có 45% khả năng làm kẻ đó Bỏng 2 lượt, cuối lượt mất 7% máu tối đa.',
   den: 'Tàn lửa trong bụng đèn hay văng ra ngoài. Đầu lượt của bản thân, có 50% khả năng làm một kẻ địch ngẫu nhiên bị Bỏng 2 lượt, cuối lượt mất 5% máu tối đa.',

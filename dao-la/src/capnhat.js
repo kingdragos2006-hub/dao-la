@@ -15,6 +15,30 @@ const CAP_NHAT = [
     ],
   },
   {
+    ma: '2027-01-02-v2-6-9-tre-gia-them-dot',
+    ngay: '02/01/2027',
+    ten: 'v2.6.9 — Tre Già Thêm Đốt',
+    ic: 'co',
+    muc: [
+      'Mọi chiêu sau tiến hóa đều được nâng cấp rõ hơn bản gốc: thêm cơ chế, hiệu ứng hoặc đổi nhịp chơi hợp từng nhánh.',
+      'Hai cảnh 3D bị lệch (Cả Phố Lên Đèn của Đèn Phố và Hú Vang Sân Gạch của Nghê Con) đã được chỉnh lại gọn, đúng hướng.',
+      'Cả 384 kỹ năng của các dạng tiến hóa nay đều có bộ hình riêng vẽ cùng nét, nhìn qua là phân biệt được từng chiêu.',
+    ],
+  },
+  {
+    ma: '2027-01-02-v2-6-6-bay-con-bay-ngon-nghe',
+    ngay: '02/01/2027',
+    ten: 'v2.6.6 — Bảy Con Bảy Ngón Nghề',
+    ic: 'i_BAU',
+    muc: [
+      'Bảy con từng hơi nhạt nay mỗi con có một ngón nghề riêng trong bị động. Bù lại, đòn nền của chúng nhẹ đi 2 tới 18%.',
+      'Thòi Lưới đánh kẻ Chậm đau thêm 30%, con nào Tốc chưa bằng nửa nó thì đau gấp đôi. Trâu Cày đánh kẻ có khiên đau thêm 40%.',
+      'Anh Tét đánh kẻ vừa được hồi máu đau thêm 40%. Cụ Trầu đánh kẻ đang có hiệu ứng tốt đau thêm 35%.',
+      'Cò Quai Thao đau thêm 50% khi có bạn đang Lộng gió. Culi Khói làm chiêu lan của địch Cay mắt yếu thêm 40%.',
+      'Kem Chuối lấy 25% phần máu địch bị cản hồi làm khiên cho bạn yếu nhất. Ba con khác được nâng nhẹ cho cân.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-6-5-phao-no-dau-ngon-da',
     ngay: '02/01/2027',
     ten: 'v2.6.5 — Pháo Nở Đầu Ngọn Đa',

@@ -35,9 +35,9 @@ Object.assign(VAN, {
 });
 Object.assign(VAN_NET, {
   thoiloi: 'Lần đầu trong trận bị đánh xuống dưới 40% máu, Thòi Lòi lặn vào bùn nhận Né, tránh hẳn 1 đòn kế tiếp (giữ tối đa 2 lượt).',
-  thoiloi2: 'Cá đã mắc lưới thì khó thoát. Mọi đòn Thòi Lưới đánh vào địch đang bị Chậm (giảm Tốc) đều gây thêm 55% sát thương.',
+  thoiloi2: 'Cá mắc lưới thì khó thoát, nên địch đang Chậm ăn đòn đau thêm 30%. Con nào ì tới mức Tốc chưa bằng một nửa Thòi Lưới thì đau thêm hẳn 100%.',
   ngheo: 'Chân ngâm bùn mát nên vết thương mau lành. Cuối mỗi lượt của mình, Nghé Đầm tự hồi 4% máu tối đa.',
-  ngheo2: 'Trâu hiền nhưng bị dồn đau thì nổi nóng. Khi máu còn dưới 50%, mọi đòn Trâu Cày đánh ra đều gây thêm 35% sát thương.',
+  ngheo2: 'Trâu hiền bị dồn đau thì nổi nóng, máu còn dưới 50% là đòn nào cũng gây thêm 35% sát thương. Gặp địch đang có khiên hay vừa bị phá khiên thì gây thêm 40%.',
   thung: 'Chở cả nhà đi cùng không bỏ sót ai. Ngay khi vào trận, mỗi đồng đội có sẵn lớp khiên bằng 8% máu tối đa của bản thân.',
   thung2: 'Vào trận, mỗi đồng đội bốc ngẫu nhiên một hiệu ứng dùng 2 lượt. Hăng tăng 20% sát thương, Lộng gió tăng 20% Tốc, Hồi bù 8% máu tối đa cuối lượt.',
   muc: 'Đụng vào nghiên mực là dính bẩn. Kẻ địch đánh trúng bản thân có 35% khả năng bị Cay mắt 1 lượt, sát thương đánh ra giảm 20%.',
