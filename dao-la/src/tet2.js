@@ -123,7 +123,7 @@ function veBoDong(bo, x, y, z, o = {}) {
   const gold = typeof GOLD !== 'undefined' ? GOLD : '#f0b42e';
   const t = _boTime(o);
   const em = typeof calm === 'function' && calm();
-  const cap = Number(o.cap || 0);
+  const cap = Number(o.cap || (o.n >= 3 ? 3 : o.n >= 2 ? 2 : 0));
   const on = !!o.on;
   const tat = !!o.tat;
   const u = z / 64;

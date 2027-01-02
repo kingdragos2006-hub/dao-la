@@ -1416,16 +1416,34 @@ class Detail {
       tx('Hiệu ứng bộ đồ', Rx + 12, y + 20, chuMin(13.5), '#ffe9a3');
       tx('Đeo 2 hoặc 3 món cùng bộ để kích hoạt thêm sức mạnh.', Rx + 12, y + 40, chuMin(12.2), '#dfeeee', { f: 'b', max: tw0 });
     } else {
-      const maxBo = conH >= 118 ? 3 : 2, rowH = conH >= 118 ? 36 : 38;
-      let qy = y + 9;
-      bos.slice(0, maxBo).forEach(b => {
-        const s = SETS[b], n = c3[b], on2 = n >= 2;
-        if (typeof veBoDong === 'function') veBoDong(b, Rx + 10, qy, 26, { on: on2, n });
-        else veBo(b, Rx + 10, qy, 26);
-        tx('Bộ ' + s.ten + ' (' + n + '/3)', Rx + 42, qy + 8, chuMin(13), on2 ? '#c9f0a8' : '#ffe9a3', { max: tw0 - 36 });
-        bh(bhBo[b][0] + (n >= 3 ? '  ' + bhBo[b][1] : ''), Rx + 42, qy + 24, chuMin(12.2), on2 ? '#d5f2b0' : '#a9c6c9', { max: tw0 - 36, cau: '2 món: ' + s.h2 + '; 3 món: ' + s.h3 });
-        qy += rowH;
-      });
+      const b0 = bos[0], s0 = SETS[b0], n0 = c3[b0], on2 = n0 >= 2, on3 = n0 >= 3;
+      const cap0 = on3 ? 3 : on2 ? 2 : 0;
+      const icZ = clamp(Math.min(conH - 22, bos.length === 1 ? 54 : 44), 34, 54);
+      const ix = Rx + 12 + icZ / 2, iy = y + (bos.length === 1 ? conH / 2 : 12 + icZ / 2);
+      if (typeof veBoDong === 'function') veBoDong(b0, ix, iy, icZ, { on: on2, cap: cap0 });
+      else veBo(b0, ix - icZ / 2, iy - icZ / 2, icZ);
+      const txX = Rx + 22 + icZ, txW = Math.max(80, Rx + Rw - btnW - 14 - txX);
+      const fs = chuMin(conH >= 120 ? 13 : 11.8), lh = fs * 1.32;
+      let qy = y + 12;
+      tx('Bộ ' + s0.ten + ' (' + n0 + '/3)', txX, qy + 6, chuMin(13.8), on2 ? '#c9f0a8' : '#ffe9a3', { max: txW });
+      qy += 20;
+      const l2 = lines('2 món: ' + s0.h2, txW, fs, 'b');
+      const l3 = lines('3 món: ' + s0.h3, txW, fs, 'b');
+      const maxL = conH >= 120 ? 4 : 2;
+      l2.slice(0, maxL).forEach(t => { tx(t, txX, qy + lh * .5, fs, on2 ? '#d5f2b0' : '#dfeeee', { f: 'b' }); qy += lh; });
+      if (qy + lh <= y + conH - 6) {
+        qy += 2;
+        l3.slice(0, maxL).forEach(t => {
+          if (qy + lh <= y + conH - 4) { tx(t, txX, qy + lh * .5, fs, on3 ? '#ffe9a3' : '#a9c6c9', { f: 'b' }); qy += lh; }
+        });
+      }
+      if (bos.length > 1 && qy + 24 <= y + conH - 4) {
+        const b1 = bos[1], s1 = SETS[b1], n1 = c3[b1];
+        qy += 4;
+        if (typeof veBoDong === 'function') veBoDong(b1, Rx + 26, qy + 12, 24, { on: n1 >= 2, cap: n1 >= 2 ? 2 : 0 });
+        else veBo(b1, Rx + 14, qy, 24);
+        tx('Bộ ' + s1.ten + ' (' + n1 + '/3): ' + s1.h2, Rx + 44, qy + 12, chuMin(11.8), '#a9c6c9', { f: 'b', max: tw0 - 34 });
+      }
     }
   }
   // Tab 3: Tiến hoá — chọn dạng xem trước trực tiếp trên sân khấu bên trái, so sánh chỉ số sau tiến hoá, xem Bị động + đủ 4 kỹ năng, và nút Tiến hoá / Đổi nhánh

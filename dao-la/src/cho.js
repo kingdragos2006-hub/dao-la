@@ -43,10 +43,10 @@ function choRaNhieu(s, ids) {
   return { n: chon.length, mai };
 }
 
-// Vẽ biểu tượng bộ đồ (ưu tiên bản động veBoDong nếu có)
-function choVeBo(bo, cx, cy, z, on = true) {
-  if (typeof veBoDong === 'function') veBoDong(bo, cx, cy, z, { on });
-  else veBo(bo, cx, cy, z);
+// Vẽ biểu tượng bộ đồ (ưu tiên bản động veBoDong nếu có; toạ độ đầu vào là góc trên-trái như veBo)
+function choVeBo(bo, x, y, z, on = true) {
+  if (typeof veBoDong === 'function') veBoDong(bo, x + z / 2, y + z / 2, z, { on });
+  else veBo(bo, x, y, z);
 }
 
 // Phân loại tác dụng Quà quê để lọc nhanh trong gian Quà quê
@@ -510,7 +510,7 @@ class ChoScr {
           this.doChon = it.key;
           this.sr.y = 0;
           sfx('chon', { v: .5 });
-        }, { ten: tenLoai(it.o, it.bo), cau: it.mo ? QUAL[it.q].ten + ' · ' + it.gia + ' xu' : 'Mở ở ' + AREAS[s.a].ten });
+        }, { ten: tenLoai(it.o, it.bo), cau: it.mo ? 'Bậc ' + QUAL[it.q].ten + ' · ' + it.gia + ' xu' : 'Mở ở ' + AREAS[s.a].ten });
       });
     });
 
@@ -561,14 +561,14 @@ class ChoScr {
             ico(G, doIco(loai, bo), x + 9, y + 9, z - 18, s.c);
           });
         },
-        ten: tenLoai(loai, bo) + ' (' + QUAL[q].ten + ')',
+        ten: tenLoai(loai, bo) + ' (bậc ' + QUAL[q].ten + ')',
         dong: [{ t: 'Dòng chính & dòng phụ ra ngẫu nhiên theo bậc ' + QUAL[q].ten + '.' }, { bh: 'Giá: {xu}' + gia + '   (còn {xu}' + (S.xu - gia) + ')', c: '#7a4a08' }],
         okTen: 'Mua ngay',
         okMau: '#3d8b57',
         okSo: '{xu}' + gia,
         fn: () => {
           const g = choMuaDo(S, loai, bo, q, Math.random);
-          if (g) { commit(); sfx('xu'); toast('Đã mua ' + tenLoai(g.o, g.bo) + ' (' + QUAL[g.q].ten + ')'); }
+          if (g) { commit(); sfx('xu'); toast('Đã mua ' + tenLoai(g.o, g.bo) + ' (bậc ' + QUAL[g.q].ten + ')'); }
         },
       });
     }, { k: 'cho', c: '#3d8b57', size: 16, so: '{xu}' + gia, dis, why });
@@ -666,9 +666,9 @@ class ChoScr {
     };
     const q1Has = bag.some(g => g.q === 1 && !wornBy(S, g.id) && this.banSet.has(g.id));
     const q2Has = bag.some(g => g.q === 2 && !wornBy(S, g.id) && this.banSet.has(g.id));
-    this.chip('cb_q1', bx, y2, wQ1, rh2, 'Chọn ' + QUAL[1].ten, q1Has, () => chonBac(1), { bg: '#2e5561', cOn: shade(QUAL[1].c, -.2), cau: 'Chọn nhanh toàn bộ đồ ' + QUAL[1].ten + ' chưa mặc' });
+    this.chip('cb_q1', bx, y2, wQ1, rh2, 'Đồ ' + QUAL[1].ten, q1Has, () => chonBac(1), { bg: '#2e5561', cOn: shade(QUAL[1].c, -.2), cau: 'Chọn nhanh toàn bộ đồ ' + QUAL[1].ten + ' chưa mặc' });
     bx += wQ1 + gap2;
-    this.chip('cb_q2', bx, y2, wQ2, rh2, 'Chọn ' + QUAL[2].ten, q2Has, () => chonBac(2), { bg: '#2e5561', cOn: shade(QUAL[2].c, -.2), cau: 'Chọn nhanh toàn bộ đồ ' + QUAL[2].ten + ' chưa mặc' });
+    this.chip('cb_q2', bx, y2, wQ2, rh2, 'Đồ ' + QUAL[2].ten, q2Has, () => chonBac(2), { bg: '#2e5561', cOn: shade(QUAL[2].c, -.2), cau: 'Chọn nhanh toàn bộ đồ ' + QUAL[2].ten + ' chưa mặc' });
     bx += wQ2 + gap2;
     this.chip('cb_clr', bx, y2, wClr, rh2, 'Bỏ chọn', false, () => {
       if (this.banSet.size) { this.banSet.clear(); sfx('lat'); }
@@ -901,7 +901,7 @@ class ChoScr {
         if (it.lv) tx('+' + it.lv, cx + cw - 5, cy + 11, 12, RED, { al: 'right', out: '#fff', ow: 3 });
         if (wBy) mat(wBy, S.own[wBy].evo, cx + cw - 24, cy + 20, 20, { lw: 1.6 });
         tx(s.ten, cx + cw / 2, cy + ch - 30, chuMin(11.8), INK, { al: 'center', max: cw - 8 });
-        tx(QUAL[it.q].ten + (it.lv ? ' +' + it.lv : ''), cx + cw / 2, cy + ch - 13, 11.8, shade(QUAL[it.q].c, -.2), { al: 'center', f: 'b', max: cw - 8 });
+        tx((it.lv ? 'Bậc ' + QUAL[it.q].ten + ' +' + it.lv : QUAL[it.q].ten), cx + cw / 2, cy + ch - 13, 11.8, shade(QUAL[it.q].c, -.2), { al: 'center', f: 'b', max: cw - 8 });
         zone('cri_' + it.id, cx, cy, cw, ch, () => {
           if (this.renMoi) return toast('Chọn giữ dòng cũ hay lấy dòng mới trước');
           this.renId = it.id; this.renChon = null; this.renVua = null; this.sr.y = 0; sfx('chon', { v: .5 });

@@ -330,7 +330,7 @@ class DoScr {
     if (nl && leftMax - demW - 10 >= 44) {
       const tags = [];
       if (F.bo) tags.push(SETS[F.bo].ten);
-      if (F.q) tags.push(QUAL[F.q].ten);
+      if (F.q) tags.push('Bậc ' + QUAL[F.q].ten);
       if (F.mac === 1) tags.push('Chưa mặc');
       else if (F.mac === 2) tags.push('Đang mặc');
       const tagS = tags.join(' · '), twTag = Math.min(tw_(tagS, zMin, 'x') + 14, leftMax - demW - 10);
