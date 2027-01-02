@@ -168,7 +168,7 @@ KIT26.de = { truc: ['cong', 'cong', 'cong60 toc40'], y: ['Tích dấu Điện r�
 
 KIT26.co = { truc: ['cong60 toc40', 'toc', 'cong'], y: ['Né một đòn rồi mổ trả thật đau, đòn nào cũng dễ chí mạng.', 'Dồn hết vào Tốc: chí mạng làm mình nhanh hơn, nhanh hơn thì chém đau hơn, có bạn Lộng gió bên cạnh là bay nhất.', 'Vừa đánh vừa chia thóc nuôi đội, Công càng cao thì đòn và máu hồi càng nhiều.'],
   b: ['mo', 'saicanh', 'nghiengnon', 'co_cuoi'], n1: ['mo_1', 'saicanh_1', 'nghiengnon_1', 'muathao'], n2: ['co_mothoc', 'co_ganhdo', 'nghiengnon_2', 'ganhgao'],
-  p1: ['Múa Nón Thoát Thân', 'Vào trận, bản thân có sẵn Né (tránh hoàn toàn 1 đòn đầu tiên, giữ tối đa 2 lượt). Mỗi nhát chí mạng giúp bản thân tăng 9% Tốc tới hết trận, tối đa 3 lần. Khi có đồng đội khác đang Lộng gió (tăng Tốc) thì mọi đòn của bản thân gây thêm 40% sát thương, nhiều đồng đội cũng chỉ tính một lần.'],
+  p1: ['Múa Nón Thoát Thân', 'Vào trận, bản thân có sẵn Né (tránh hoàn toàn 1 đòn đầu tiên, giữ tối đa 2 lượt). Mỗi nhát chí mạng giúp bản thân tăng 9% Tốc tới hết trận, tối đa 3 lần. Khi có đồng đội khác đang Lộng gió (tăng Tốc) thì mọi đòn của bản thân gây thêm 50% sát thương, nhiều đồng đội cũng chỉ tính một lần.'],
   kn: {
     mo: { ten: 'Mổ Tép', t: 'Rướn cổ mổ liền tay như mổ tép dưới ruộng', k: 'c', suc: 94, to: 'e', chi: 20 },
     saicanh: { ten: 'Sải Cánh', t: 'Sải cánh lướt là là mặt nước chém xẹt qua', k: 'c', suc: 132, to: 'e', chi: 30, cd: 2 },

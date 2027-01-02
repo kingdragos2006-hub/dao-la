@@ -161,7 +161,7 @@ const NET1_HK = {
   culi: { ra: (b, u, v) => b.vuaDi[v.side] === v ? 1.25 : 1, danh(b, u, v) { if (v.fx.bong && u.hp < u.max && u.hoiLuot !== b.luotSo) { u.hoiLuot = b.luotSo; b.net(u); b.healU(u, 5); } } },
   ngheo: { cuoi(b, u) { const du = Math.round(gocMau(u) * 0.07 * b.healK()) - (u.max - u.hp); b.net(u); if (u.hp < u.max) b.healU(u, 7); if (du > 0) b.shieldU(u, 0, 'từ phần hồi dư', du); } },
   de: { chi: (b, u) => u.hp > u.max * 0.6 ? 25 : 0, danh(b, u, v, d, dg, crit) { if (crit && (u.dau.dien || 0) < DAU_MAX) { b.net(u); b.tichDau(u, 'dien', 1); } } },
-  co: { ra: (b, u) => b.live(u.side).some(x => x !== u && x.fx.nhanh) ? 1.4 : 1, danh(b, u, v, d, dg, crit) { if (crit && (u.tocT = u.tocT || 0) < 3) { u.tocT++; const a = u.spd; u.spd = Math.round(a * 1.09); b.net(u, `Tốc ${a} lên ${u.spd}`); } } },
+  co: { ra: (b, u) => b.live(u.side).some(x => x !== u && x.fx.nhanh) ? 1.5 : 1, danh(b, u, v, d, dg, crit) { if (crit && (u.tocT = u.tocT || 0) < 3) { u.tocT++; const a = u.spd; u.spd = Math.round(a * 1.09); b.net(u, `Tốc ${a} lên ${u.spd}`); } } },
   chung: { khienV: () => 1.95 / 1.6, vo(b, v) { if (v.voLuot === b.luotSo) return; v.voLuot = b.luotSo; b.net(v); for (const x of b.live(v.side)) if (x !== v) b.shieldU(x, 8); } },
   rua: { banCuoi(b, u) { const l = [0, 1, 2].filter(j => u.cd[j] > 0); if (l.length) { b.net(u); for (const j of l) { u.cd[j]--; b.push('rut', { u, i: j, cd: u.cd[j] }); } } } },
   nieu: { dau(b, u) { const t = b.yeu(u.side); if (t) { b.net(u); if (t.hp < t.max) b.healU(t, 6); b.shieldU(t, 4); } } },
