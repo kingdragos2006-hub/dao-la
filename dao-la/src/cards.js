@@ -272,7 +272,7 @@ const bacQua = k => (QUA_STYLE[k] && QUA_STYLE[k].b) || 1;
 const mauQua = k => (QUA_STYLE[k] && QUA_STYLE[k].c) || '#c98a45';
 const bacBau = k => (BAU_STYLE[k] && BAU_STYLE[k].b) || 2;
 const mauBau = k => (BAU_STYLE[k] && BAU_STYLE[k].c) || '#c98412';
-// khung vật phẩm thu thập có shiny, nhiều lớp viền, chuyển động và chi tiết TRÀN VIỀN tăng dần theo bậc 1..4
+// khung vật phẩm thu thập có shiny, nhiều lớp viền, chuyển động và chi tiết TRÀN VIỀN tăng dần theo bậc 1..5
 // o: c2 (màu phụ), on (đang chọn), gon (ô lưới gọn), noi (ô trưng bày to), tat (chưa có/khoá), ren (cấp rèn đồ), chu (ánh bóng nằm sau chữ), nen, vien, lw, r, seed
 function veKhungVat(x, y, w, h, bac, cChinh, o = {}, veRuot = null) {
   const r = o.r == null ? 12 : o.r;
@@ -281,7 +281,7 @@ function veKhungVat(x, y, w, h, bac, cChinh, o = {}, veRuot = null) {
     if (veRuot) veRuot(0, 1);
     return;
   }
-  const b = clamp(Math.round(bac || 1), 1, 4), c1 = cChinh || '#c98a45', c2 = o.c2 || GOLD;
+  const b = clamp(Math.round(bac || 1), 1, 5), c1 = cChinh || '#c98a45', c2 = o.c2 || GOLD;
   const em = calm(), t = em ? 0 : now * .001, ph = (o.seed || 0) * 1.37 + b * .91;
   const ex = o.noi ? 1.28 : o.gon ? .68 : 1.0, ren = o.ren || 0, minS = Math.min(w, h);
   const cx = x + w / 2, cy = y + h / 2;
@@ -308,7 +308,8 @@ function veKhungVat(x, y, w, h, bac, cChinh, o = {}, veRuot = null) {
   let nen = o.nen || (o.on ? '#fff6dd' : PAPER);
   if (!o.nen && b >= 2) {
     const bg = G.createRadialGradient(cx, y + h * .38, minS * .06, cx, cy, Math.max(w, h) * .82);
-    if (b >= 4) { bg.addColorStop(0, '#fffef7'); bg.addColorStop(.48, '#fff1c8'); bg.addColorStop(.86, '#fbd6a4'); bg.addColorStop(1, c1); }
+    if (b >= 5) { bg.addColorStop(0, '#fffef9'); bg.addColorStop(.4, '#ffefc4'); bg.addColorStop(.78, '#f8bf98'); bg.addColorStop(1, c1); }
+    else if (b === 4) { bg.addColorStop(0, '#fffef7'); bg.addColorStop(.48, '#fff1c8'); bg.addColorStop(.86, '#fbd6a4'); bg.addColorStop(1, c1); }
     else if (b === 3) { bg.addColorStop(0, '#fffdf4'); bg.addColorStop(.55, '#fff3cf'); bg.addColorStop(1, '#f0d8a0'); }
     else { bg.addColorStop(0, '#fffdf6'); bg.addColorStop(.68, o.on ? '#fff6dd' : PAPER); bg.addColorStop(1, '#e8dcc0'); }
     nen = bg;

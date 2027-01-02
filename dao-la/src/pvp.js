@@ -100,7 +100,7 @@ function pvpMaxGear(o, bo, mainOpt, ptObj) {
   const pt = pvpNormPt(main, ptObj);
   // Bậc 4 +0 khởi đầu tối đa 0.8 * b cho mỗi dòng phụ; mỗi điểm cường hoá (+6/+9/+12) cộng thêm đúng 0.5 * b
   const sub = ks.map(k => [k, Math.round(LINE[k].b * (0.8 + 0.5 * (pt[k] || 0)) * 10) / 10]);
-  return { id: 0, o, bo: SETS[bo] ? bo : 'rom', q: 4, lv: GEAR_CAP, main, sub, m: Math.floor(GEAR_CAP / GEAR_MOC) };
+  return { id: 0, o, bo: SETS[bo] ? bo : 'rom', q: QUAL_MAX, lv: GEAR_CAP, main, sub, m: Math.floor(GEAR_CAP / GEAR_MOC) };
 }
 function pvpEnsurePickGear(pk) {
   const bo = SETS[pk.bo] ? pk.bo : 'rom';

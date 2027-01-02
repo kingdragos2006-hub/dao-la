@@ -1,6 +1,6 @@
 // ===== Tiến trình: bản lưu, thưởng, lên cấp, tiến hoá, trang bị (thuần số liệu) =====
 // v giữ nguyên 1: bản cũ đọc thẳng vào được, trường nào thiếu thì lấy mặc định ở đây. tang: cành cao nhất đã qua, mai: đá mài
-const newSave = () => ({ v: 1, t: 0, dev: '', team: [], own: {}, bag: [], gid: 1, xu: 60, la: 0, ho: 0, mai: 0, tang: 0, clear: 0, wins: 0, tut: { ho6: 1, la7: 1 }, opt: { snd: 1, nh: 6, tg: 8, spd: 1 }, k: 7, bat: { v: 0, n: 0, h: {} }, dem: STAGES.map(() => 0), moc: 0, cd: {}, nk: { vao: 0, roi: 0, n: 0, loi: '', am: '' }, qua: { q_khoai: 2, q_omai: 1 }, ht: { q: ['q_khoai', 'q_omai', ''], b: '', v: -1 } });
+const newSave = () => ({ v: 1, t: 0, dev: '', team: [], own: {}, bag: [], gid: 1, xu: 60, la: 0, ho: 0, mai: 0, tang: 0, clear: 0, wins: 0, bau40: 0, lai: {}, tut: { ho6: 1, la7: 1, do7: 1 }, opt: { snd: 1, nh: 6, tg: 8, spd: 1 }, k: 7, bat: { v: 0, n: 0, h: {} }, dem: STAGES.map(() => 0), moc: 0, cd: {}, nk: { vao: 0, roi: 0, n: 0, loi: '', am: '' }, qua: { q_khoai: 2, q_omai: 1 }, ht: { q: ['q_khoai', 'q_omai', ''], b: '', v: -1 } });
 // dem: ấn đã có ở từng ải đêm (bit 1 thắng, 2 không ai gục, 4 thắng nhanh), moc: mốc ấn đã nhận, cd: câu đố (1 đã giải, 2 đã về đội), bat: trốn tìm (v số ván, n số lần úp được, h số lần từng con thoát)
 // team: xếp theo chỗ đứng, 0 bên trái, 1 ở giữa, 2 bên phải
 // qua: số quà mỗi loại, ht: hành trang (q ba ô quà, b bảo vật, v bản cũ dùng để chọn vùng, giờ mỗi con tự có sức của quê nó), own[id].tm: điểm thân mật
@@ -108,17 +108,32 @@ const foeNoise = i => [0.9, 0.8, 0.7, 0.35, 0.5, 0.35, 0.4, 0.35, 0.3, 0.3, 0.25
 function gainExp(o, n) { let up = 0; o.exp += n; while (o.lv < LV_CAP && o.exp >= expNeed(o.lv)) { o.exp -= expNeed(o.lv); o.lv++; up++; } if (o.lv >= LV_CAP) o.exp = 0; return up; }
 // một dòng phụ mới, loại chưa có trên món
 function rollSub(g, rnd, tru) { const pool = Object.keys(LINE).filter(k => k !== g.main && k !== tru && !g.sub.some(s => s[0] === k)); if (!pool.length) return null; const k = pool[Math.floor(rnd() * pool.length)]; return [k, Math.round(LINE[k].b * (0.45 + rnd() * 0.35) * 10) / 10]; }
-function rollGear(S, rnd, minQ = 1, tier = 0) {
-  const pick = a => a[Math.floor(rnd() * a.length)], o = pick(Object.keys(SLOT)), r = rnd();
-  const q = Math.max(minQ, r < 0.12 + tier * 0.06 ? 3 : r < 0.5 + tier * 0.08 ? 2 : 1), main = pick(SLOT[o].mains), sub = [];
+// tỉ lệ rơi nền của 5 bậc: 60 / 25 / 10 / 4 / 1 phần trăm. Vùng 1 trần Khá (2), vùng 2 trần Quý (3), vùng 3/đêm/Cây Đa đủ 5 bậc; trùm +1 bậc
+const GEAR_W = [0, 60, 25, 10, 4, 1];
+const gearMaxQ = (tier, boss) => Math.min(QUAL_MAX, (tier >= 2 ? QUAL_MAX : tier + 2) + (boss ? 1 : 0));
+function rollGear(S, rnd, minQ = 1, tier = 0, maxQ = null) {
+  const pick = a => a[Math.floor(rnd() * a.length)], o = pick(Object.keys(SLOT));
+  const hi = clamp(maxQ != null ? maxQ : gearMaxQ(tier, 0), 1, QUAL_MAX), lo = clamp(minQ, 1, hi);
+  const coBaoDam = S && typeof S.bau40 === 'number' && hi >= QUAL_MAX;
+  let q = lo;
+  if (coBaoDam && S.bau40 >= BAU_MOC) {
+    q = QUAL_MAX;
+    S.bau40 = 0;
+  } else {
+    let tong = 0; for (let i = lo; i <= hi; i++) tong += GEAR_W[i];
+    let r = rnd() * tong;
+    for (let i = lo; i <= hi; i++) { r -= GEAR_W[i]; if (r < 0) { q = i; break; } }
+    if (coBaoDam) S.bau40 = q >= QUAL_MAX ? 0 : S.bau40 + 1;
+  }
+  const main = pick(SLOT[o].mains), sub = [];
   const g = { id: S.gid++, o, bo: pick(Object.keys(SETS).filter(k => SETS[k].a <= tier)), q, lv: 0, main, sub, m: 0 };
-  for (let i = 1; i < q; i++) sub.push(rollSub(g, rnd));
+  for (let i = 1; i < q && g.sub.length < SUB_CAP; i++) { const s = rollSub(g, rnd); if (s) sub.push(s); }
   return g;
 }
 const upCost = g => Math.round((18 + 16 * g.lv) * (0.7 + g.q * 0.3) / 2) * 2;
 const upDa = g => g.lv < GEAR_DA ? 0 : 1 + (g.lv - GEAR_DA);
 const sellOf = g => 12 * g.q + 10 * g.lv;
-const raOf = g => [0, 1, 1, 2, 5][g.q] + Math.floor(g.lv / 3); // rã ra mấy viên đá mài
+const raOf = g => [0, 1, 1, 2, 5, 8][g.q] + Math.floor(g.lv / 3); // rã ra mấy viên đá mài
 // mỗi 3 cấp: thêm một dòng phụ, đủ dòng rồi thì tăng một dòng. Trả về [loại, trị mới, có phải dòng mới không]
 function mocGear(g, rnd) {
   const out = []; while ((g.m || 0) < Math.floor(g.lv / GEAR_MOC)) {
@@ -132,10 +147,10 @@ function raGear(S, g) { const n = raOf(g); S.mai += n; S.bag = S.bag.filter(k =>
 const doiGia = g => ({ mai: Math.max(1, g.q - 1), xu: 20 + 20 * g.q });
 function doiDong(S, g, i, rnd) { const c = doiGia(g); if (S.xu < c.xu || S.mai < c.mai) return null; S.xu -= c.xu; S.mai -= c.mai; const cu = g.sub[i], k = rollSub(g, rnd) || [cu[0], cu[1]]; k[1] = Math.round((k[1] + Math.max(0, cu[1] - LINE[cu[0]].b * 0.8) / LINE[cu[0]].b * LINE[k[0]].b) * 10) / 10; return k; }
 // ghép: món chính cùng 2 món cùng bậc, lên một bậc, giữ cấp và các dòng, thêm một dòng nếu còn chỗ
-const ghepGia = g => ({ xu: 60 * g.q, ho: g.q >= 3 ? 3 : 0 });
+const ghepGia = g => ({ xu: 60 * g.q, ho: g.q >= 4 ? 5 : g.q >= 3 ? 3 : 0 });
 const ghepDuoc = (S, g) => S.bag.filter(k => k !== g && k.q === g.q && !wornBy(S, k.id)).sort((a, b) => a.lv - b.lv || sumSub(a) - sumSub(b));
 const sumSub = g => g.sub.reduce((a, [k, v]) => a + v / LINE[k].b, 0);
-function ghepGear(S, g, them, rnd) { const c = ghepGia(g); if (g.q >= 4 || them.length !== 2 || S.xu < c.xu || S.ho < c.ho || them.some(k => k === g || k.q !== g.q)) return false; S.xu -= c.xu; S.ho -= c.ho; S.mai += them.reduce((a, k) => a + Math.floor(k.lv / 3), 0); S.bag = S.bag.filter(k => !them.includes(k)); g.q++; if (g.sub.length < SUB_CAP) g.sub.push(rollSub(g, rnd)); return true; }
+function ghepGear(S, g, them, rnd) { const c = ghepGia(g); if (g.q >= QUAL_MAX || them.length !== 2 || S.xu < c.xu || S.ho < c.ho || them.some(k => k === g || k.q !== g.q)) return false; S.xu -= c.xu; S.ho -= c.ho; S.mai += them.reduce((a, k) => a + Math.floor(k.lv / 3), 0); S.bag = S.bag.filter(k => !them.includes(k)); g.q++; if (g.sub.length < SUB_CAP) g.sub.push(rollSub(g, rnd)); return true; }
 const wornBy = (S, gid) => Object.keys(S.own).find(id => Object.values(S.own[id].g || {}).includes(gid));
 function equip(S, id, g) { const w = wornBy(S, g.id); if (w) delete S.own[w].g[g.o]; S.own[id].g[g.o] = g.id; }
 function gearScore(id, g) { const s = SPECIES[id].st; return gearLines(g).reduce((a, [k, v]) => a + v * { cong: 1.35, mau: 1.1, thu: 0.75, toc: s[5] > 50 * DIEM_ST / 340 ? 0.8 : 0.6, chi: 0.6 }[k], 0); }
@@ -261,27 +276,47 @@ function tranOf(S, at) {
 const doiTruoc = (S, at, cuoi) => { const n = tranOf(S, at).soDot, l = cuoi.filter(f => !f.boss), ra = []; for (let k = 0; k + 1 < n; k++) { const lui = Math.max(1, n - 1 - k), a = l[k * 2 % l.length], b = l[(k * 2 + 1) % l.length]; ra.push((a === b ? [a] : k && l.length < 3 ? [b, a] : [a, b]).map(f => Object.assign({}, f, { lv: Math.max(1, f.lv - lui) }))); } return ra; };
 const teamFor = (S, at) => { const t = tranOf(S, at).tran; return teamUnits(S).map(u => Object.assign(u, { lv: Math.min(u.lv, t), gears: at.dem != null ? u.gears.map(g => g && g.lv > DEM[at.dem].dlv ? Object.assign({}, g, { lv: DEM[at.dem].dlv }) : g) : u.gears })); };
 const stageLv = i => Math.round(STAGES[i].foe.reduce((a, f) => a + f[1], 0) / 3);
+// ---- Thưởng giảm dần khi đánh lại cùng một ải đã thắng: 100% -> 60% -> 30%, thắng ải khác hồi 1 nấc ----
+const LAI_MUC = [1, 0.6, 0.3];
+const laiKey = at => typeof at === 'number' ? 'n' + at : at && at.dem != null ? 'd' + at.dem : at && at.canh ? 'c' + at.canh : null;
+const laiDaQua = (S, at) => typeof at === 'number' ? at < S.clear : at && at.dem != null ? !!(S.dem && S.dem[at.dem] & 1) : at && at.canh ? at.canh <= S.tang : false;
+const laiMuc = (S, at) => { const k = laiKey(at); if (!k || !laiDaQua(S, at)) return 1; return LAI_MUC[clamp((S.lai && S.lai[k]) || 0, 0, 2)]; };
+function laiSauThang(S, at, first) {
+  if (!S.lai || typeof S.lai !== 'object') S.lai = {};
+  const k = laiKey(at);
+  for (const j of Object.keys(S.lai)) {
+    if (j === k) continue;
+    const v = (S.lai[j] || 0) - 1;
+    if (v > 0) S.lai[j] = v; else delete S.lai[j];
+  }
+  if (k && !first) S.lai[k] = Math.min(2, (S.lai[k] || 0) + 1);
+}
 // kết toán sau trận; at: số ải, hoặc { canh: n } nếu là Cây Đa
 function settle(S, at, win, foes, rnd, tk) {
   if (typeof at === 'object' && !at.canh) return settleDem(S, at, win, foes, rnd, tk);
-  const cu = chupBo(S), da = typeof at === 'object' ? at.canh : 0, i = da ? -1 : at, st = da ? canhOf(da) : STAGES[i], first = win && (da ? da > S.tang : i >= S.clear), out = { da, mai: 0, win, first, exp: [], xu: 0, la: 0, ho: 0, gear: [], got: [], dup: [], full: win && S.bag.length >= BAG_CAP };
+  const cu = chupBo(S), da = typeof at === 'object' ? at.canh : 0, i = da ? -1 : at, st = da ? canhOf(da) : STAGES[i], first = win && (da ? da > S.tang : i >= S.clear), rate = win && !first ? laiMuc(S, at) : 1, out = { da, mai: 0, win, first, lai: win && !first ? rate : 0, exp: [], xu: 0, la: 0, ho: 0, gear: [], got: [], dup: [], full: win && S.bag.length >= BAG_CAP };
   const base = foes.reduce((a, f) => a + 6 + 7 * f.lv, 0) * (win ? 1 : 0.5), bench = Object.keys(S.own).filter(id => !S.team.includes(id));
   for (const id of S.team) { const o = S.own[id], a = { id, lv0: o.lv, e0: o.exp, lc0: lucChienThu(S, id) }; a.up = gainExp(o, Math.round(base)); a.lv1 = o.lv; a.e1 = o.exp; a.gain = Math.round(base); out.exp.push(a); }
   for (const id of bench) gainExp(S.own[id], Math.round(base * 0.5));
   if (win) {
     S.wins++;
     if (da) {
-      out.xu = (first ? 24 + da * 4 : 10 + st.lv * 2) + (first && da % 5 === 2 ? 40 : rnd() < 0.3 ? 20 : 0); out.mai = first ? 1 + (st.boss ? 2 : 0) + Math.floor(da / 20) : rnd() < 0.25 ? 1 : 0; out.ho = first && st.boss ? 3 : rnd() < 0.25 ? 1 : 0;
-      if (S.bag.length < BAG_CAP && (first && st.boss || rnd() < 0.35)) out.gear.push(rollGear(S, rnd, first && st.boss ? 3 : 1, 2));
+      out.xu = Math.round(((first ? 24 + da * 4 : 10 + st.lv * 2) + (first && da % 5 === 2 ? 40 : rnd() < 0.3 ? 20 : 0)) * rate);
+      out.mai = first ? 1 + (st.boss ? 2 : 0) + Math.floor(da / 20) : rnd() < 0.25 * rate ? 1 : 0;
+      out.ho = first && st.boss ? 3 : rnd() < 0.25 * rate ? 1 : 0;
+      if (S.bag.length < BAG_CAP && (first && st.boss || rnd() < 0.35 * rate)) out.gear.push(rollGear(S, rnd, first && st.boss ? 3 : 1, 2, QUAL_MAX));
       if (first) S.tang = da;
     } else {
-    out.xu = 14 + stageLv(i) * 5 + (first ? 60 : 0) + (rnd() < 0.4 ? 20 : 0); out.mai = st.a > 0 && (first || rnd() < 0.3) ? 1 + (st.boss && first ? 2 : 0) : 0;
-    out.ho += (first ? (st.boss ? 3 : 1) : 0) + (rnd() < 0.35 ? 1 : 0);
-    if (S.bag.length < BAG_CAP && (first || rnd() < 0.45)) out.gear.push(rollGear(S, rnd, st.boss ? (first && st.a > 0 ? 3 : 2) : 1, st.a));
-    if (first && i === 0 && S.bag.length < BAG_CAP) out.gear.push(rollGear(S, rnd, 1, 0));
-    if (first) S.clear = i + 1;
+      out.xu = Math.round((14 + stageLv(i) * 5 + (first ? 60 : 0) + (rnd() < 0.4 ? 20 : 0)) * rate);
+      out.mai = st.a > 0 && (first || rnd() < 0.3 * rate) ? 1 + (st.boss && first ? 2 : 0) : 0;
+      out.ho += (first ? (st.boss ? 3 : 1) : 0) + (rnd() < 0.35 * rate ? 1 : 0);
+      const maxQ = gearMaxQ(st.a, st.boss);
+      if (S.bag.length < BAG_CAP && (first || rnd() < 0.45 * rate)) out.gear.push(rollGear(S, rnd, st.boss ? (first && st.a > 0 ? 3 : 2) : 1, st.a, maxQ));
+      if (first && i === 0 && S.bag.length < BAG_CAP) out.gear.push(rollGear(S, rnd, 1, 0, maxQ));
+      if (first) S.clear = i + 1;
     }
     if (S.team.includes('heo')) out.xu = Math.round(out.xu * 1.25);
+    laiSauThang(S, at, first);
   } else out.xu = 6;
   if (win) out.cau = xetDo(S, foes, tk);
   S.xu += out.xu; S.ho += out.ho; S.mai += out.mai; S.bag.push(...out.gear);
@@ -296,7 +331,7 @@ function thanTran(S, out, cu, rnd, quaN) {
 // thắng rồi thì xem có giải được câu đố nào không
 function xetDo(S, foes, tk) { if (!tk || Math.max(...foes.map(f => f.lv)) < DO_CAP) return []; const l = DO_IDS.filter(id => !S.cd[id] && CAU_DO[id].xet(tk)); for (const id of l) S.cd[id] = 1; return l; }
 function settleDem(S, at, win, foes, rnd, tk = {}) {
-  const cu = chupBo(S), out = { da: 0, mai: 0, win, first: false, exp: [], xu: 0, la: 0, ho: 0, gear: [], got: [], dup: [], full: false, an: 0, anMoi: 0, moc: 0, cau: [] };
+  const cu = chupBo(S), daThang = at.dem != null && !!(S.dem[at.dem] & 1), rate = win && daThang ? laiMuc(S, at) : 1, out = { da: 0, mai: 0, win, first: false, lai: win && daThang ? rate : 0, exp: [], xu: 0, la: 0, ho: 0, gear: [], got: [], dup: [], full: false, an: 0, anMoi: 0, moc: 0, cau: [] };
   const base = foes.reduce((a, f) => a + 6 + 7 * f.lv, 0) * (win ? 1.2 : 0.5) * (at.do ? 1.6 : 1);
   for (const id of S.team) { const o = S.own[id], a = { id, lv0: o.lv, e0: o.exp, lc0: lucChienThu(S, id) }; a.up = gainExp(o, Math.round(base)); a.lv1 = o.lv; a.e1 = o.exp; a.gain = Math.round(base); out.exp.push(a); }
   for (const id of Object.keys(S.own)) if (!S.team.includes(id)) gainExp(S.own[id], Math.round(base * 0.5));
@@ -305,11 +340,14 @@ function settleDem(S, at, win, foes, rnd, tk = {}) {
     S.wins++;
     if (at.do) { out.first = S.cd[at.do] !== 2; S.cd[at.do] = 2; out.xu = 60; if (!S.own[at.do]) { addThu(S, at.do, foes[0].lv); out.got.push(at.do); } }
     else {
-      const i = at.dem, a = STAGES[i].a, d = DEM[i], cu = S.dem[i] || 0; out.an = 1 | (tk.guc ? 0 : 2) | (tk.vong <= d.vong ? 4 : 0); out.anMoi = out.an & ~cu; out.first = !cu; S.dem[i] = cu | out.an;
+      const i = at.dem, a = STAGES[i].a, d = DEM[i], cu0 = S.dem[i] || 0; out.an = 1 | (tk.guc ? 0 : 2) | (tk.vong <= d.vong ? 4 : 0); out.anMoi = out.an & ~cu0; out.first = !cu0; S.dem[i] = cu0 | out.an;
       const n = (out.anMoi & 1) + (out.anMoi >> 1 & 1) + (out.anMoi >> 2 & 1);
-      out.xu = 20 + d.lv * 5 + n * (30 + 15 * a) + (rnd() < 0.3 ? 20 : 0); out.mai = n + (rnd() < 0.4 ? 1 : 0); out.ho = (out.anMoi & 1 ? 1 + a : 0) + (rnd() < 0.35 ? 1 : 0);
-      if (S.bag.length < BAG_CAP && (out.anMoi & 1 || rnd() < 0.4)) out.gear.push(rollGear(S, rnd, out.anMoi & 1 ? 3 : 1, 2));
-      while (S.moc < MOC_AN.length && soAn(S) >= MOC_AN[S.moc]) { S.moc++; out.moc = MOC_AN[S.moc - 1]; out.ho += 3; out.gear.push(rollGear(S, rnd, S.moc > 1 ? 4 : 3, 2)); }
+      out.xu = Math.round((20 + d.lv * 5 + (rnd() < 0.3 ? 20 : 0)) * rate) + n * (30 + 15 * a);
+      out.mai = n + (rnd() < 0.4 * rate ? 1 : 0);
+      out.ho = (out.anMoi & 1 ? 1 + a : 0) + (rnd() < 0.35 * rate ? 1 : 0);
+      if (S.bag.length < BAG_CAP && (out.anMoi & 1 || rnd() < 0.4 * rate)) out.gear.push(rollGear(S, rnd, out.anMoi & 1 ? 3 : 1, 2, QUAL_MAX));
+      while (S.moc < MOC_AN.length && soAn(S) >= MOC_AN[S.moc]) { S.moc++; out.moc = MOC_AN[S.moc - 1]; out.ho += 3; out.gear.push(rollGear(S, rnd, S.moc > 1 ? 4 : 3, 2, QUAL_MAX)); }
+      laiSauThang(S, at, !daThang);
     }
     if (S.team.includes('heo')) out.xu = Math.round(out.xu * 1.25);
     out.cau = xetDo(S, foes, tk);
@@ -338,7 +376,10 @@ function cleanSave(x) {
   if (!(x.k >= 6 || x.tut && x.tut.ho6)) { let n = 0; for (const id in S.own) if (S.own[id].evo) n += (GIA_CU[id] || GIA_LON) - GIA_LON; S.ho += n; if (n) S.tra = n; } else if (x.tra) S.tra = num(x.tra, 0);
   // bản lưu trước k 7: bỏ lá trắng, đổi mỗi lá đang có thành 40 xu đúng một lần và giữ khoá la = 0. traLa: số xu đã đổi, để báo một lần
   if (!(x.k >= 7 || x.tut && x.tut.la7)) { const n = num(x.la, 0); if (n > 0) { S.xu += n * LA_GIA; S.traLa = n * LA_GIA; } } else if (x.traLa) S.traLa = num(x.traLa, 0);
+  if (!(x.k >= 7 || x.tut && x.tut.do7)) { if (S.bag.length) S.doiDo = 1; } else if (x.doiDo) S.doiDo = 1;
   S.la = 0;
+  S.bau40 = num(x.bau40, 0, 0, BAU_MOC);
+  S.lai = {}; if (x.lai && typeof x.lai === 'object') for (const k in x.lai) if (/^[ndc]\d+$/.test(k)) { const v = num(x.lai[k], 0, 0, 2); if (v > 0) S.lai[k] = v; }
   S.dem = STAGES.map((_, i) => num(Array.isArray(x.dem) ? x.dem[i] : 0, 0, 0, 7)); S.moc = num(x.moc, 0, 0, MOC_AN.length);
   for (const id of DO_IDS) { const v = num((x.cd || {})[id], 0, 0, 2); if (S.own[id]) S.cd[id] = 2; else if (v) S.cd[id] = v === 2 ? 1 : v; }
   if (x.bat) { S.bat.v = num(x.bat.v, 0); S.bat.n = num(x.bat.n, 0); for (const id of SP_IDS) { const h = num((x.bat.h || {})[id], 0, 0, 9); if (h) S.bat.h[id] = h; } }
@@ -346,7 +387,7 @@ function cleanSave(x) {
   // hành trang: bản lưu cũ được một ít quà để thử
   if (x.k >= 5) { S.qua = {}; for (const k of Q_IDS) { const n = num((x.qua || {})[k], 0, 0, QUA_CAP); if (n) S.qua[k] = n; } const h = x.ht || {}; S.ht = { q: [0, 1, 2].map(i => Q_IDS.includes((h.q || [])[i]) ? h.q[i] : ''), b: B_IDS.includes(h.b) ? h.b : '', v: [0, 1, 2].includes(h.v) ? h.v : -1 }; }
   else { S.qua = { q_khoai: 3, q_omai: 2, q_bong: 2, q_nha: 1 }; S.ht = { q: ['q_khoai', 'q_omai', 'q_bong'], b: '', v: -1 }; }
-  S.tut = Object.assign({}, x.tut, { ho6: 1, la7: 1 }); S.opt = Object.assign(S.opt, x.opt); if (x.opt && x.opt.snd === 0 && x.opt.nh == null) S.opt.nh = S.opt.tg = 0;
+  S.tut = Object.assign({}, x.tut, { ho6: 1, la7: 1, do7: 1 }); S.opt = Object.assign(S.opt, x.opt); if (x.opt && x.opt.snd === 0 && x.opt.nh == null) S.opt.nh = S.opt.tg = 0;
   return S;
 }
 // bản ghi lên kho: không có mảng lồng mảng

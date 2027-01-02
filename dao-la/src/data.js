@@ -215,14 +215,15 @@ const LINE = {
 };
 // a: vùng bắt đầu rơi
 const SETS = {
-  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', ap: 'con', h2: 'Bản thân tăng 4% sát thương đánh ra', h3: 'Trong 2 lượt đầu của bản thân, tăng thêm 10% sát thương đánh ra', a: 0 },
-  gom: { ten: 'Gốm Cổ', c: '#a86a3a', ap: 'con', h2: 'Bản thân tăng 4% máu tối đa', h3: 'Vào trận, bản thân có sẵn khiên bằng 8% máu tối đa', a: 0 },
-  bac: { ten: 'Gió Bấc', c: '#4fa79b', ap: 'con', h2: 'Bản thân tăng 8% Tốc', h3: 'Bản thân tăng 15% tỉ lệ chí mạng', a: 0 },
-  luavan: { ten: 'Lụa Vân', c: '#c75f8f', ap: 'con', h2: 'Bản thân tăng 6% Giáp và Kháng', h3: 'Cuối mỗi lượt, bản thân tự hồi 3% máu tối đa', a: 1 },
-  suong: { ten: 'Sương Muối', c: '#6f8fc4', ap: 'con', h2: 'Bản thân tăng 15% tỉ lệ gây hiệu ứng xấu', h3: 'Bản thân gây thêm 18% sát thương lên kẻ địch đang dính hiệu ứng xấu', a: 1 },
-  dong: { ten: 'Đồng Đen', c: '#5c6b4a', ap: 'con', h2: 'Bản thân tăng 4% Công và Phép', h3: 'Mỗi lần bản thân hạ gục một kẻ địch, hồi ngay 12% máu tối đa', a: 2 },
+  rom: { ten: 'Lửa Rơm', c: '#dd4a2a', ap: 'con', v2: 2, v3: 4, h2: 'Bản thân tăng 2% sát thương đánh ra', h3: 'Trong 2 lượt đầu của bản thân, tăng thêm 4% sát thương đánh ra', a: 0 },
+  gom: { ten: 'Gốm Cổ', c: '#a86a3a', ap: 'con', v2: 2, v3: 3, h2: 'Bản thân tăng 2% máu tối đa', h3: 'Vào trận, bản thân có sẵn khiên bằng 3% máu tối đa', a: 0 },
+  bac: { ten: 'Gió Bấc', c: '#4fa79b', ap: 'con', v2: 3, v3: 5, h2: 'Bản thân tăng 3% Tốc', h3: 'Bản thân tăng 5% tỉ lệ chí mạng', a: 0 },
+  luavan: { ten: 'Lụa Vân', c: '#c75f8f', ap: 'con', v2: 2, v3: 1, h2: 'Bản thân tăng 2% Giáp và Kháng', h3: 'Cuối mỗi lượt, bản thân tự hồi 1% máu tối đa', a: 1 },
+  suong: { ten: 'Sương Muối', c: '#6f8fc4', ap: 'con', v2: 5, v3: 6, h2: 'Bản thân tăng 5% tỉ lệ gây hiệu ứng xấu', h3: 'Bản thân gây thêm 6% sát thương lên kẻ địch đang dính hiệu ứng xấu', a: 1 },
+  dong: { ten: 'Đồng Đen', c: '#5c6b4a', ap: 'con', v2: 2, v3: 4, h2: 'Bản thân tăng 2% Công và Phép', h3: 'Mỗi lần bản thân hạ gục một kẻ địch, hồi ngay 4% máu tối đa', a: 2 },
 };
-const QUAL = { 1: { ten: 'Thường', c: '#7d8a8c' }, 2: { ten: 'Tốt', c: '#2f7fb8' }, 3: { ten: 'Xịn', c: '#d99a12' }, 4: { ten: 'Gia Truyền', c: '#c8362c' } };
+const QUAL = { 1: { ten: 'Thường', c: '#7d8a8c' }, 2: { ten: 'Khá', c: '#2f7fb8' }, 3: { ten: 'Quý', c: '#8b4cb8' }, 4: { ten: 'Hiếm', c: '#d99a12' }, 5: { ten: 'Báu', c: '#c8362c' } };
+const QUAL_MAX = 5, BAU_MOC = 40;
 // GEAR_CAP: cấp cao nhất; từ GEAR_DA trở đi cần đá mài; mỗi GEAR_MOC cấp thì thêm hoặc tăng một dòng phụ
 const GEAR_CAP = 12, GEAR_DA = 6, GEAR_MOC = 3, SUB_CAP = 4, BAG_CAP = 60;
 
@@ -232,17 +233,17 @@ const AREAS = [
 ];
 const STAGES = [
   { ten: 'Bờ Cỏ', a: 0, day: 1.27, foe: [['mang', 1, 0, 0.7], ['vere', 1, 0, 0.7], ['dieu', 1, 0, 0.7]], them: ['mocau'] },
-  { ten: 'Ruộng Cạn', a: 0, day: 0.99, foe: [['thoiloi', 2, 0, 0.85], ['nghe', 2, 0, 0.85], ['cualo', 2, 0, 0.85]], them: ['chuoi'] },
-  { ten: 'Cổng Gạch', a: 0, day: 1.06, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
-  { ten: 'Ao Làng', a: 0, boss: 1, day: 1.26, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
-  { ten: 'Bãi Lầy', a: 1, day: 1.05, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
-  { ten: 'Đầm Sen', a: 1, day: 1.25, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
-  { ten: 'Sân Đình', a: 1, day: 1.06, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
-  { ten: 'Cầu Gió', a: 1, boss: 1, day: 0.98, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
-  { ten: 'Vách Dê', a: 2, day: 1.25, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
-  { ten: 'Rừng Than', a: 2, day: 1.22, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
-  { ten: 'Đường Mây', a: 2, day: 1.05, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
-  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.935, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
+  { ten: 'Ruộng Cạn', a: 0, day: 0.96, foe: [['thoiloi', 2, 0, 0.85], ['nghe', 2, 0, 0.85], ['cualo', 2, 0, 0.85]], them: ['chuoi'] },
+  { ten: 'Cổng Gạch', a: 0, day: 1.02, foe: [['cualo', 3], ['dieu', 4], ['nghe', 3]], them: ['co', 'coi'] },
+  { ten: 'Ao Làng', a: 0, boss: 1, day: 1.15, foe: [['thung', 5], ['ngheo', 6, 0, 1.55], ['mang', 4]], them: ['roinuoc'] },
+  { ten: 'Bãi Lầy', a: 1, day: 0.9, foe: [['thung', 7], ['co', 7], ['chuoi', 7]], them: ['heo', 'muc', 'sieuthuoc'] },
+  { ten: 'Đầm Sen', a: 1, day: 1.19, foe: [['mang', 9], ['ngheo', 9], ['mocau', 9]], them: ['culi', 'trau'] },
+  { ten: 'Sân Đình', a: 1, day: 1.02, foe: [['nghe', 9, 1], ['loa', 9], ['coi', 9, 1, 0.96]], them: ['rua', 'den', 'phongdat'] },
+  { ten: 'Cầu Gió', a: 1, boss: 1, day: 0.82, foe: [['dieu', 9, 1, 0.95], ['co', 10, 1, 1.2], ['vere', 9, 1, 0.95]], them: ['kemdao'] },
+  { ten: 'Vách Dê', a: 2, day: 1.07, foe: [['de', 15], ['heo', 15], ['ngheo', 15]], them: ['nieu', 'muc'] },
+  { ten: 'Rừng Than', a: 2, day: 1.07, foe: [['nieu', 16], ['de', 16], ['chuoi', 15, 1]], them: ['chung', 'coc'] },
+  { ten: 'Đường Mây', a: 2, day: 0.8, foe: [['trau', 17], ['co', 16, 1], ['thoiloi', 16, 1]], them: ['lac', 'rua', 'den', 'matna'] },
+  { ten: 'Đỉnh Sấm', a: 2, boss: 1, day: 0.8, foe: [['rua', 16, 1, 0.94], ['de', 17, 1, 1.25], ['chung', 16, 1, 0.94]], them: ['taudien'] },
 ];
 const expNeed = lv => Math.round(16 * Math.pow(lv, 1.35) / 2) * 2;
 const LA_GIA = 40; // giá một lá trắng
