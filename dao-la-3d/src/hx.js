@@ -44,7 +44,7 @@ const HX = (() => {
     xongVe(j) { this.g.setDrawRange(0, j); for (const k of ['position', 'mau', 'ts']) this.g.attributes[k].needsUpdate = true; }
     buoc(dt) {
       const s = dt / 1000, L = this.L; this.dau(); let j = 0; for (let i = 0; i < L.length; i++) { const h = L[i]; h.t += dt; if (h.t >= h.song) continue; const k = h.t / h.song;
-        if (h.f) h.f(h, s, k); else { const d = Math.pow(h.keo, s); h.v.multiplyScalar(d); h.v.y -= h.roi * s; if (h.xoay) { const r = h.p.clone().sub(h.xoay.c); const a = h.xoay.w * s; const cx = Math.cos(a), sx = Math.sin(a); h.p.set(h.xoay.c.x + r.x * cx - r.z * sx, h.p.y + h.xoay.len * s, h.xoay.c.z + r.x * sx + r.z * cx); } h.p.addScaledVector(h.v, s); if (h.san && h.p.y < .03) { h.p.y = .03; h.v.y *= -.3; h.v.x *= .6; h.v.z *= .6; } }
+        if (h.f) h.f(h, s, k); else { const d = Math.pow(h.keo, s); h.v.multiplyScalar(d); h.v.y -= h.roi * s; if (h.xoay) { HV.subVectors(h.p, h.xoay.c); const a = h.xoay.w * s; const cx = Math.cos(a), sx = Math.sin(a); h.p.set(h.xoay.c.x + HV.x * cx - HV.z * sx, h.p.y + h.xoay.len * s, h.xoay.c.z + HV.x * sx + HV.z * cx); } h.p.addScaledVector(h.v, s); if (h.san && h.p.y < .03) { h.p.y = .03; h.v.y *= -.3; h.v.x *= .6; h.v.z *= .6; } }
         h.goc += h.quay * s; const a = (k < .12 ? k / .12 : 1) * (1 - Math.pow(K((k - h.mo) / (1 - h.mo)), 1.6));
         this.ve(h, k, a, j); L[j++] = h; }
       L.length = j; this.xongVe(j);
