@@ -6,9 +6,11 @@ Ba AI cùng làm kho này, chủ kho chia vai lúc 22:26 ngày 25/12/2026. Lời
 
 ## Ai lo việc gì
 
-- **Antigravity, làm chính:** mọi phần mã: âm thanh, giao diện, 3D và nặn mô hình thú, trận đấu. Có máy thật nên lo luôn PR của Copilot: kéo về, chạy cả bộ thử, sai chỗ nào thì sửa và ghi lời nhận xét, đạt hết thì gộp.
-- **Copilot, làm thú và chữ:** thú mới, mỗi lần một con, lời kể kỹ năng, sửa lỗi nhỏ. Đọc kho qua mạng, có khi không chạy được bộ thử, nên làm ở nhánh `copilot/<việc>` rồi mở PR. Chưa chạy thử thì ghi rõ "chưa thử" trong PR. Không đẩy thẳng lên `main`, trừ khi đã tự chạy cả bộ thử thấy "Đạt hết".
-- **Claude, quản lý:** không viết mã tính năng. Quyết định bốn loại việc ở dưới, gỡ chỗ hai bên không thống nhất, và soát lần cuối trước khi bản mới lên link.
+Phân vai mới từ 01/01/2027:
+
+- **Claude:** làm 3D, động tác, hiệu ứng, engine, bộ chiêu, soát lần cuối và đưa lên link.
+- **Antigravity:** làm luật kinh tế, màn 2D, chữ. Có máy thật nên chạy bộ thử, soát và gộp PR của Copilot khi đạt hết.
+- **Copilot:** thú mới (mỗi lần một con), lời kể kỹ năng, sửa lỗi nhỏ. Làm ở nhánh `copilot/<việc>` rồi mở PR, chưa chạy thử thì ghi rõ "chưa thử" trong PR. Không đẩy thẳng lên `main`, trừ khi đã tự chạy cả bộ thử thấy "Đạt hết".
 
 **Việc phải duyệt trước khi viết mã:** luật trận, con số cân bằng của cả game, kiểu bản lưu, cơ chế mới, và chỗ Antigravity với Copilot không thống nhất. Mở PR tên `[cần duyệt] ...`, trong đó viết vài dòng đề xuất: muốn đổi gì, vì sao, ảnh hưởng tới đâu. Chủ kho chuyển cho Claude, có câu trả lời rồi mới viết mã. Việc khác thì cứ làm, không phải hỏi.
 
