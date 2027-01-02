@@ -17,6 +17,7 @@ const coS = (ten, s) => s == null ? (AN_SAN[ten] === 0 ? [0, 0, 0] : [1, 1, 1]) 
 const MAU_CHINH = { lua: '#f7661e', nuoc: '#248ae0', co: '#5eb83e', dat: '#b8763e', dien: '#ffca18', gio: '#4cccb5', bang: '#4ad4fa', sat: '#7d99b0', doc: '#9634cc', vo: '#d62839', via: '#7c6ee6', dem: '#3c2668' };
 const KHIEN = { lua: '#ff8a48', co: '#7ed454', dat: '#d49a56', dien: '#ffd84a', nuoc: '#48b2f0', gio: '#66dec8', bang: '#68e2ff', sat: '#9cb8cc', doc: '#b85ee6', vo: '#eb4d5a', via: '#9b8ef5', dem: '#6c50a8' }; // màu khiên chủ đạo theo 12 hệ
 const MAU_ROI = { lua: '#ffbd80', nuoc: '#98dcff', co: '#b8f596', dat: '#f2cb94', dien: '#fff098', gio: '#a2f5e6', bang: '#a8ecff', sat: '#d2e2f0', doc: '#dca2ff', vo: '#ff9ca4', via: '#c8beff', dem: '#9e80f2' };
+const _VM_BAN = new THREE.Color('#6fd862'), _VM_DICH = new THREE.Color('#ff682a'), _VM_LUOT = new THREE.Color('#ffd84e');
 const TAY0 = x => ({ r: [0, 0, 0], p: [0, 0, 0], s: coS(x && x[0]).slice() });
 
 /* Một con thú trên sân. Tư thế = lớp nghỉ (I) cộng lớp diễn (A); lớp diễn do các hàm đánh điều khiển.
@@ -28,7 +29,7 @@ class Con {
     this.g = new THREE.Group(); this.lat = new THREE.Group(); this.g.add(this.lat); this.g.position.set(this.nha.x, 0, this.nha.z); this.yaw = this.nha.yaw; this.ng = [0, 0, 0]; // ng: ngả cả con (độ)
     this.B = X.map(() => new THREE.Bone()); this.R0 = []; this.k = {}; X.forEach(([ten, p, a, b, c], i) => { const q = p < 0 ? [0, 0, 0] : X[p].slice(2); this.R0[i] = [a - q[0], b - q[1], c - q[2]]; this.B[i].rotation.order = 'YXZ'; if (p >= 0) this.B[p].add(this.B[i]); this.k[ten] = i; });
     this.mat = this.chatLieu(); this.un = this.mat.userData.u; this.mesh = new THREE.SkinnedMesh(this.hinh(), this.mat); this.mesh.add(this.B[0]); X.forEach(([, p, a, b, c], i) => this.B[i].position.set(...this.R0[i])); this.mesh.updateMatrixWorld(true); this.mesh.bind(new THREE.Skeleton(this.B)); this.mesh.castShadow = this.mesh.receiveShadow = true; this.mesh.frustumCulled = false; this.mesh.boundingSphere = new THREE.Sphere(new THREE.Vector3(0, 1, 0), 3); /* khai sẵn: không có thì lần vẽ đầu three đi tính xương cho từng đỉnh, khựng 20 tới 60 ms */ this.lat.add(this.mesh); this.lat.scale.setScalar(this.to);
-    this.I = X.map(() => TAY0()); this.A = X.map(x => TAY0(x)); this.cu = X.map(() => 0); this.nhin = 1; this.chop = 1500 + Math.random() * 3000; this.nhamT = 0; this.nhamGiu = 0; this.n = 0; this.nghiK = 1; this.dang = (u && u.dang) || 1; this.dangK = this.dang === 2 ? 1 : 0; if (this.co('matDu')) { const du = this.dang === 2; this.I[this.k.matDu].s = du ? [1, 1, 1] : [.0001, .0001, .0001]; if (du) { if (this.co('matCuoi')) this.I[this.k.matCuoi].s = [.0001, .0001, .0001]; if (this.co('mat')) this.I[this.k.mat].s = [.0001, .0001, .0001]; } } scene.add(this.g); this.khopYaw(); this.apTu();
+    this.I = X.map(() => TAY0()); this.A = X.map(x => TAY0(x)); this.cu = X.map(() => 0); this.nhin = 1; this.chop = 1500 + Math.random() * 3000; this.nhamT = 0; this.nhamGiu = 0; this.n = 0; this.nghiK = 1; this.dang = (u && u.dang) || 1; this.dangK = this.dang === 2 ? 1 : 0; this.set = (ten, r, p, s) => { const i = this.k[ten]; if (i == null) return; const a = this.I[i]; if (r) { a.r[0] = r[0]; a.r[1] = r[1]; a.r[2] = r[2]; } if (p) { a.p[0] = p[0]; a.p[1] = p[1]; a.p[2] = p[2]; } if (s) { a.s[0] = s[0]; a.s[1] = s[1]; a.s[2] = s[2]; } }; if (this.co('matDu')) { const du = this.dang === 2; this.I[this.k.matDu].s = du ? [1, 1, 1] : [.0001, .0001, .0001]; if (du) { if (this.co('matCuoi')) this.I[this.k.matCuoi].s = [.0001, .0001, .0001]; if (this.co('mat')) this.I[this.k.mat].s = [.0001, .0001, .0001]; } } scene.add(this.g); this.khopYaw(); this.apTu();
   }
   datDang(d) { this.dang = d === 2 ? 2 : 1; }
   luoi() { return LUOI[khoaDang(this.u)]; }
@@ -101,16 +102,23 @@ class Con {
   async nhay(cao = .5, ms = 380) { this.nhun(.82, 90); await wait(90); this.nhun(1.12, 120); await this.di({ x: this.g.position.x, z: this.g.position.z }, ms, { cao, ease: 'lin' }); await this.nhun(.86, 70); this.nhun(1, 200, 'back'); }
   // ---- mỗi khung hình ----
   buoc(dt) {
-    this.t += dt; const t = this.t * .001 + this.ph, I = this.I, set = (ten, r, p, s) => { const i = this.k[ten]; if (i == null) return; const a = I[i]; if (r) { a.r[0] = r[0]; a.r[1] = r[1]; a.r[2] = r[2]; } if (p) { a.p[0] = p[0]; a.p[1] = p[1]; a.p[2] = p[2]; } if (s) { a.s[0] = s[0]; a.s[1] = s[1]; a.s[2] = s[2]; } }; this.set = set;
-    const q = this.nghiK, h = Math.sin(t * 2.3) * q; set('goc', null, null, [1 - h * .012, 1 + h * .02, 1 - h * .012]); set('than', [Math.sin(t * 1.15) * .8 * q, 0, Math.sin(t * 1.15 + 1) * 1.1 * q]); set('dau', [Math.sin(t * 2.3 - .6) * 1.2 * q, Math.sin(t * .6) * 4 * q, 0]); set('tayT', [0, 0, h * 2.4]); set('tayP', [0, 0, -h * 2.4]); set('duoi', [0, Math.sin(t * 2.6) * 7 * q, 0]);
+    this.t += dt; const t = this.t * .001 + this.ph, I = this.I, K = this.k;
+    const sr = (ten, x, y, z) => { const i = K[ten]; if (i != null) { const r = I[i].r; r[0] = x; r[1] = y; r[2] = z; } };
+    const ss = (ten, x, y, z) => { const i = K[ten]; if (i != null) { const s = I[i].s; s[0] = x; s[1] = y; s[2] = z; } };
+    const q = this.nghiK, h = Math.sin(t * 2.3) * q;
+    ss('goc', 1 - h * .012, 1 + h * .02, 1 - h * .012);
+    sr('than', Math.sin(t * 1.15) * .8 * q, 0, Math.sin(t * 1.15 + 1) * 1.1 * q);
+    sr('dau', Math.sin(t * 2.3 - .6) * 1.2 * q, Math.sin(t * .6) * 4 * q, 0);
+    sr('tayT', 0, 0, h * 2.4); sr('tayP', 0, 0, -h * 2.4); sr('duoi', 0, Math.sin(t * 2.6) * 7 * q, 0);
     this.dangK += ((this.dang === 2 ? 1 : 0) - this.dangK) * Math.min(1, dt / 145);
     { const f = NGHI[khoaDang(this.u)] || NGHI[this.id]; if (f) f(this, t, q); }
-    this.chop -= dt; if (this.chop < 0) { this.nhamT = Math.max(this.nhamT, 120); this.chop = 1800 + Math.random() * 3600; } if (this.nhamT > 0) this.nhamT -= dt; const m = this.nhamGiu || this.nhamT > 0; set('mat', null, null, m ? [1, .05, 1] : [1, 1, 1]); set('nham', null, null, m ? [1, 1, 1] : [.0001, .0001, .0001]);
-    if (this.co('matDu')) {
+    this.chop -= dt; if (this.chop < 0) { this.nhamT = Math.max(this.nhamT, 120); this.chop = 1800 + Math.random() * 3600; } if (this.nhamT > 0) this.nhamT -= dt; const m = this.nhamGiu || this.nhamT > 0;
+    ss('mat', 1, m ? .05 : 1, 1); ss('nham', m ? 1 : .0001, m ? 1 : .0001, m ? 1 : .0001);
+    if (K.matDu != null) {
       const du = this.dangK > .5;
-      set('matCuoi', null, null, du ? [.0001, .0001, .0001] : [1, 1, 1]);
-      set('matDu', null, null, du ? [1, 1, 1] : [.0001, .0001, .0001]);
-      if (du) { set('mat', null, null, [.0001, .0001, .0001]); set('nham', null, null, [.0001, .0001, .0001]); }
+      ss('matCuoi', du ? .0001 : 1, du ? .0001 : 1, du ? .0001 : 1);
+      ss('matDu', du ? 1 : .0001, du ? 1 : .0001, du ? 1 : .0001);
+      if (du) { ss('mat', .0001, .0001, .0001); ss('nham', .0001, .0001, .0001); }
     }
     this.apTu();
   }
@@ -626,14 +634,15 @@ const SAN = {
   buoc(dt) {
     KHUNG26++; this.amBuoc(); this._bongT = (this._bongT || 0) + dt;
     if (this.tocT > 0) { this.tocT -= dt; if (this.tocT <= 0) this.tocK = 1; } const dung = typeof dungMs === 'number' && dungMs > 0, d = dt * (typeof TS === 'number' ? TS : 1) * (dung ? .04 : this.tocK), s = d * .001; this.t += s; CL.gio.value = this.t;
-    for (const c of this.cons) {
+    const dsChon = this.dsChon, p0 = .5 + .5 * Math.sin(this.t * 6), mauChon = this.chonKieu === 'ban' ? _VM_BAN : _VM_DICH;
+    for (let i = 0; i < this.cons.length; i++) {
+      const c = this.cons[i];
       c.buoc(c.ttCham && !this.dangDien ? d * .32 : d);
       const z = c.moTo ? .45 : 0; if (c.song) c.un.toi.value += (z - c.un.toi.value) * Math.min(1, dt / 90);
       if (c.un && c.un.vienK) {
-        const chon = (this.dsChon || []).includes(c), luot = c === this.cl;
+        const chon = !!(dsChon && dsChon.includes(c)), luot = c === this.cl;
         if (c.song && (chon || luot)) {
-          const p0 = .5 + .5 * Math.sin(this.t * 6);
-          c.un.vienMau.value.set(chon ? (this.chonKieu === 'ban' ? '#6fd862' : '#ff682a') : '#ffd84e');
+          c.un.vienMau.value.copy(chon ? mauChon : _VM_LUOT);
           c.un.vienK.value = chon ? .75 + .35 * p0 : .55 + .22 * p0;
         } else c.un.vienK.value = 0;
       }
