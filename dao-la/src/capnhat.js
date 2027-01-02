@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-7-1-dich-danh-khon',
+    ngay: '02/01/2027',
+    ten: 'v2.7.1 — Địch Đánh Khôn',
+    ic: 'muc',
+    muc: [
+      'Phe địch từ ải 4 trở đi, ải đêm, Cây Đa và thú câu đố nay biết tính trước nhiều lượt để dứt điểm, phối hợp hiệu ứng và giữ chiêu hợp lý hơn.',
+      'Phần tính nước đi của địch được rải đều qua nhiều khung hình ngay trong lúc chờ sẵn có, không làm chậm nhịp trận hay khựng hình.',
+      '3 ải đầu, chế độ tự đánh của đội mình và Đấu Online giữ nguyên như cũ; máu địch từ ải 4 và ải đêm được cân lại để độ khó tổng thể vẫn vừa tay.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-7-0-phien-cho-dau-xuan',
     ngay: '02/01/2027',
     ten: 'v2.7.0 — Phiên Chợ Đầu Xuân',
