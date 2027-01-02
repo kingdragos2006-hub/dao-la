@@ -2,8 +2,8 @@
 const BIEN = ['#3fb8f0', '#e8fbff', '#135ba6'], uP = m => m.c.dang === 2;
 // bức sóng chạy từ A tới B: gờ nước cao h, rộng r, đầu sóng bạc
 const songBien = (m, A, B, ms, h = 1.2, r = 2, f) => { const a = m.dat(A), b = m.dat(B), d = b.clone().sub(a), u = d.clone().normalize(); const W = m.songNuoc({ x: a, huong: u, cao: h * 1.25, rong: r * 1.15, dai: h * 1.1, k: .1, p: .4, can: m.S.cons.filter(c => c !== m.a && c.song) }); W.den(2.2, ms * .72).then(() => W.den(3.2, ms * .28)).then(() => W.tat(520)); return tw(ms, k => { W.k = Math.min(1, .1 + k * 4); W.x = a.x + d.x * .86 * k; W.z = a.z + d.z * .86 * k; if (f) f(a.clone().addScaledVector(d, k), k); }, 'lin'); };
-// tung cả người lật một vòng quanh trục ngang
-const latNguoi = async (m, cao = 1.1, ms = 480) => { const a = m.a, N = a.g.position; m.tu('co', 90); m.lon(1, ms, 2, 'io'); await a.di({ x: N.x, z: N.z, y: 0, yaw: a.yaw }, ms, { cao, ease: 'lin' }); a.nhun(.74, 60).then(() => a.nhun(1, 220, 'back')); m.H.bui(m.dat(a), 6); m.rung(.07); };
+// tung cả người lật một vòng quanh trục ngang (Thuyền Mắt dài thì nhảy cao hơn và lộn dọc gọn, không quệt bạn hay lún đất)
+const latNguoi = async (m, cao = 1.1, ms = 480) => { const a = m.a, N = a.g.position, dai = a.evo === 1; m.tu('co', 90); m.lon(1, ms, dai ? 0 : 2, 'io'); await a.di({ x: N.x, z: N.z, y: 0, yaw: a.yaw }, ms, { cao: dai ? Math.max(cao, 1.85) : cao, ease: 'lin' }); a.nhun(.74, 60).then(() => a.nhun(1, 220, 'back')); m.H.bui(m.dat(a), 6); m.rung(.07); };
 // chuôi luôn nằm trong tay, đầu làm việc của đồ đi tới đâu thì cả cây xoay theo, thừa thì trượt trong tay
 const thungCam = (m, T, tay, dau, o = {}) => {
   let W = o.nghi || (() => tay().add(v3(0, -.6, 0))), n = 0, song = 1; const X = v3(), Y = v3(), Z = v3(), M4 = new THREE.Matrix4();

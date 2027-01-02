@@ -364,25 +364,142 @@ Object.assign(MOTIF, {
   taudien_xetdien: a => { a.l('M8 24H92M8 76H92', 7, '#495466'); a.p(bolt(42, 16, 1.5), '#44c2ff', { lw: 5 }); a.p(bolt(72, 26, 1.3), '#ffd446', { lw: 4.5 }); },
   taudien_lenben: a => { a.p('M14 26H86V78H14Z', '#b83c2e', { sh: [['M14 26H86V48H14Z', '#f2e5c6']] }); a.p('M34 32H66V74H34Z', '#a9d8ea', { lw: 4.5 }); a.p('M48 40L72 56L48 72V62H24V50H48Z', '#ffd446', { lw: 4 }); },
   taudien_chayngang: a => { a.l('M4 82H96', 7, '#687382'); a.p('M22 26H86Q94 26 94 38V68H22Z', '#b83c2e', { sh: [['M22 26H94V46H22Z', '#f2e5c6']] }); a.e(38, 72, 10, 10, '#3d4652', {}); a.e(76, 72, 10, 10, '#3d4652', {}); a.l('M2 38H18M6 54H18', 6, '#ffd446'); },
-  taudien_luongdien: a => { a.l('M6 84L94 16', 10, '#3b4a64'); a.p(bolt(36, 14, 1.7), '#38d8ff', { lw: 5 }); a.p(bolt(70, 30, 1.6), '#ffd446', { lw: 5 }); },
+  taudien_luongdien: a => {
+    // Cột điện tàu điện & dây cao thế đứt phựt nổ toé chùm hồ quang điện lam-vàng tứ phía
+    // Cột thép nghiêng và thanh xà đỡ sứ cách điện bên trái
+    a.t('M14 94L32 16', 9, '#32425c', 5);
+    a.t('M12 34L54 24', 7, '#495a74', 4.5);
+    a.e(48, 25, 5.5, 5.5, '#e8f4fa', { lw: 3.5 });
+    // Dây điện đứt gãy bật ngược hai đầu
+    a.t('M4 20Q28 18 46 38', 4.5, '#253248', 3.5);
+    a.t('M58 50Q76 62 94 52', 4.5, '#253248', 3.5);
+    // Hồ quang sét lớn màu lam điện phóng lên trên-phải & xuống dưới-phải
+    a.p('M48 44L68 18H58L82 4L68 30H78L52 50Z', '#38d8ff', { lw: 4.5, sh: [['M54 42L72 16L66 28Z', '#eefcff']] });
+    a.p('M52 50L78 58L66 68L92 90L62 72L70 64L46 56Z', '#38d8ff', { lw: 4.5, sh: [['M56 54L82 80L66 68Z', '#eefcff']] });
+    // Hồ quang sét lớn màu vàng rực phóng lên trái-trên & xuống dưới-giữa
+    a.p('M46 46L26 58L38 64L28 94L52 64L40 58L52 48Z', '#ffd446', { lw: 4.5, sh: [['M46 52L34 82L48 62Z', '#fff9d6']] });
+    a.p('M52 46L76 34L72 44L96 36L72 52L76 44L52 50Z', '#ffd446', { lw: 4 });
+    // Tâm chập điện loé sáng chói
+    a.p('M50 32L55 43L66 48L55 53L50 64L45 53L34 48L45 43Z', '#fff9d6', { lw: 4 });
+  },
   // Phỗng Đất (5)
   phongdat_vovai: a => { a.p('M20 74Q14 42 36 22Q54 12 68 26Q86 42 74 74Q50 86 20 74Z', '#c78554', { sh: [['M56 18H82V84H52Z', '#995b34']] }); a.l('M10 18L22 28M84 18L74 30M50 4V16', 6, '#f0be46'); },
   phongdat_dungtan: a => { a.p('M50 10L86 26V58Q82 82 50 94Q18 82 14 58V26Z', '#c78554', { sh: [['M50 8H92V96H50Z', '#995b34']] }); a.p('M34 50H66V68H34Z', '#cb3e2e', { lw: 4 }); },
   phongdat_daptay: a => { a.e(50, 62, 34, 24, '#c78554', { sh: [[a.E(66, 62, 18, 24), '#995b34']] }); a.p('M44 12H56V26H70V38H56V52H44V38H30V26H44Z', '#78c858', { lw: 4.5 }); },
   phongdat_tuongdat: a => { a.p('M10 30H90V88H10Z', '#c78554', { sh: [['M10 50H90M10 70H90M38 30V50M66 50V70M42 70V88', '#8a4f2c', 4.5]] }); a.p('M10 30L24 14H40L50 28L60 14H76L90 30Z', '#e8b648', { lw: 4.5 }); },
-  phongdat_quyenphap: a => { a.p('M16 44Q16 20 44 20H76Q90 20 90 40V64Q90 84 64 84H34Q16 84 16 64Z', '#7a452d', { sh: [['M58 18H94V88H58Z', '#4f291a'], ['M36 22V48M54 22V48M72 22V48', '#4f291a', 4.5]] }); a.l('M4 22L18 32M4 54H16M6 80L18 70', 6, '#f5c638'); },
+  phongdat_quyenphap: a => {
+    // Nắm đấm đất nung khổng lồ giáng thẳng từ trên xuống, rõ khớp ngón/ngón cái & vết nứt sáng rực bên dưới
+    // Mặt đất nứt toác và khe chấn động vàng-cam bên dưới
+    a.p('M4 86L22 72L38 82L50 70L62 82L78 72L96 86V95H4Z', '#78482e', { lw: 5, sh: [['M52 68H98V96H52Z', '#4d2b1a']] });
+    a.l('M50 70L20 92M50 70L80 92M50 70V94', 10);
+    a.l('M50 70L20 92M50 70L80 92M50 70V94', 4.5, '#f5932b');
+    a.l('M50 70L34 84M50 70L66 84', 2.2, '#fff5b8');
+    // Vệt gió giáng mạnh hai bên nắm đấm
+    a.l('M10 14V44M90 14V44', 6);
+    // Cổ tay đất nung & băng vải đỏ võ thuật ở đỉnh
+    a.p('M34 4H66V24H34Z', '#8a4c30', { lw: 5.5, sh: [['M52 2H68V26H52Z', '#5a2d1b']] });
+    a.p('M30 14H70V26H30Z', '#cb3e2e', { lw: 4.5, sh: [['M32 20H68', '#f5c638', 3.5]] });
+    // Khối nắm đấm đất nung lớn với 4 đốt ngón gập rõ ràng hướng xuống
+    a.p('M20 34Q20 22 36 22H68Q84 22 84 38V56Q84 66 74 66H28Q20 66 20 56Z', '#a85a38', { lw: 6, sh: [
+      ['M58 20H88V70H54Q66 44 58 20Z', '#6a341f'],
+      ['M28 34Q48 28 68 34', '#d88c5c', 4.5],
+    ] });
+    // Bốn đốt ngón tay cuộn tròn rõ từng đốt dưới mặt đấm
+    for (const [x, c] of [[28, '#a85a38'], [43, '#a85a38'], [58, '#8a462a'], [73, '#723720']]) {
+      a.e(x, 57, 8.5, 11, c, { lw: 5 });
+    }
+    // Ngón cái gập ngang khóa chặt phía trước nắm đấm
+    a.p('M16 40Q16 30 30 30H50Q58 30 58 40Q58 48 48 48H28Q16 48 16 40Z', '#c4724a', { lw: 5, sh: [['M42 28H60V50H40Z', '#8a462a']] });
+    // Tia nứt sức mạnh loé trên mu nắm đấm
+    a.l('M60 32L68 40L64 48', 3.8, '#f5c638');
+  },
   // Rối Nước (5)
   roinuoc_quatnuoc: a => { a.p('M14 78L50 18Q86 30 88 74Z', '#d63a2c', { sh: [['M14 78L56 32M14 78L72 48M14 78L80 64', '#f2c43a', 3.5]] }); a.p('M6 86Q30 74 54 84Q76 74 96 86V94H6Z', '#3caac0', { lw: 4 }); },
   roinuoc_giatday: a => { a.l('M10 18Q50 56 90 18M10 52Q50 86 90 52', 8); a.l('M10 18Q50 56 90 18M10 52Q50 86 90 52', 3.5, '#f7d872'); a.e(50, 52, 16, 16, '#8f4ec8', { lw: 4.5 }); },
   roinuoc_teucuoi: a => { a.e(50, 52, 34, 32, '#e8b682', { sh: [[a.E(68, 52, 18, 32), '#c48a54']] }); a.l('M34 44Q40 36 46 44M54 44Q60 36 66 44', 4.5); a.p('M34 58Q50 76 66 58Z', '#d63a2c', { lw: 4 }); },
   roinuoc_haoman: a => { a.p('M10 12H90V66L76 58L62 66L50 58L38 66L24 58L10 66Z', '#d63a2c', { sh: [['M24 12V58M50 12V58M76 12V58', '#f2c43a', 4]] }); a.p('M10 74H90V90H10Z', '#3caac0', { lw: 4.5 }); },
-  roinuoc_rongphun: a => { a.p('M10 30Q36 16 54 34L44 60Q20 62 10 44Z', '#c63024', { lw: 4.5 }); a.p('M46 40Q74 28 94 46Q86 78 52 72Q68 58 46 48Z', '#3caac0', { sh: [['M56 50Q76 44 88 54', '#9ef0fc', 4.5]] }); },
+  roinuoc_rongphun: a => {
+    // Đầu rồng rối nước sơn son thếp vàng (mõm, sừng, râu rõ nét) trồi khỏi sóng ao phun tia nước lam sáng rực
+    // Sóng ao cuộn bên dưới
+    a.p('M4 76Q24 64 46 74Q70 64 96 76V94H4Z', '#2a8fb4', { lw: 5, sh: [['M4 84Q50 92 96 82V96H4Z', '#1b6484'], ['M12 76Q32 70 50 76Q70 70 88 76', '#a8f2fc', 4]] });
+    // Tia nước mạnh màu lam sáng bắn vút từ miệng rồng sang phải
+    a.p('M46 46Q70 36 94 28Q88 46 96 62Q72 64 46 54Z', '#2ec2e6', { lw: 5, sh: [
+      ['M50 48Q72 42 90 42Q84 52 90 56Q70 56 50 52Z', '#a8f4ff'],
+      ['M56 49H84', '#ffffff', 3.5],
+    ] });
+    a.e(90, 18, 5, 5, '#9ef4ff', { lw: 3.5 });
+    a.e(88, 70, 5, 5, '#9ef4ff', { lw: 3.5 });
+    // Cổ rồng sơn son trồi lên từ mặt nước
+    a.p('M10 78Q8 52 24 44L40 54Q28 66 32 78Z', '#b82820', { lw: 5, sh: [['M22 46H42V80H22Z', '#7a1612']] });
+    // Sừng & bờm thếp vàng vươn ngược trên đỉnh đầu rồng
+    a.p('M26 26L8 10L22 36L6 34L24 46Z', '#f5c638', { lw: 4.5, sh: [['M8 10L26 26L22 36Z', '#d49418']] });
+    // Đầu rồng gỗ sơn son: hàm trên, mõm hếch & hàm dưới há rộng phun nước
+    a.p('M18 32Q32 18 48 26Q56 30 60 36Q56 46 44 46H26Z', '#d43426', { lw: 5.5, sh: [['M42 22H62V48H40Z', '#941c16']] });
+    a.p('M28 50H54Q52 62 36 62Q26 62 24 52Z', '#b82820', { lw: 5 });
+    // Răng nanh trắng
+    a.p('M46 44L50 52L54 44Z', '#fffaf0', { lw: 2.5 });
+    // Mắt rồng vàng sáng & râu rồng thếp vàng uốn cong
+    a.e(35, 34, 6.5, 6.5, '#fff3a8', { lw: 3.5 });
+    a.e(36, 34, 2.5, 3, INK, { lw: 0 });
+    a.t('M48 34Q58 18 72 20', 4, '#f5c638', 3);
+    a.t('M42 58Q54 70 68 64', 4, '#f5c638', 3);
+  },
   // Siêu Thuốc (5)
   sieuthuoc_rotnuoc: a => { a.p('M10 44Q12 84 42 84H66Q88 84 88 44Z', '#d9c4a0', { sh: [['M58 42H92V88H54Z', '#a88d68']] }); a.e(50, 44, 38, 12, '#623878', { lw: 4.5 }); a.p('M50 8C58 18 62 24 62 30A12 10 0 0 1 38 30C38 24 42 18 50 8Z', '#a654d8', { lw: 4 }); },
   sieuthuoc_hamthuoc: a => { a.p(flame(50, 88, 34, 24), '#f2832b', { lw: 4.5 }); a.e(50, 48, 30, 22, '#b5633c', { sh: [[a.E(66, 48, 16, 22), '#823f24']] }); a.p(leaf(50, 26, 26, 9, -2.2), '#5aa846', { lw: 4 }); },
   sieuthuoc_xonghoi: a => { a.p('M14 68Q6 46 28 40Q34 16 58 24Q84 14 88 42Q98 64 74 72Q50 84 14 68Z', '#86d67a', { sh: [[spiral(40, 48, 13, 1, 1.3), '#eefcd6', 4], [spiral(68, 48, 11, -1, 1.3), '#eefcd6', 4]] }); a.l('M34 88V76M50 92V78M66 88V76', 5, '#5aa846'); },
-  sieuthuoc_sacba: a => { a.p('M16 48H84Q80 88 50 88Q20 88 16 48Z', '#b5633c', { sh: [['M56 46H88V92H52Z', '#823f24']] }); a.e(50, 48, 34, 11, '#84d862', { lw: 4.5 }); a.l('M32 32Q26 18 34 8M50 28Q44 14 52 4M68 32Q62 18 70 8', 6, '#d8f6b4'); },
-  sieuthuoc_doba: a => { a.p('M10 56Q24 36 50 42Q76 34 90 56Q94 86 50 88Q6 86 10 56Z', '#623878', { sh: [['M28 56L38 66M62 54L72 64', '#58c26e', 5]] }); a.e(30, 26, 8, 8, '#a654d8', { lw: 4 }); a.e(68, 22, 10, 10, '#a654d8', { lw: 4 }); },
+  sieuthuoc_sacba: a => {
+    // 3 bát thuốc nhỏ viền tối chụm sắc cô đặc thành 1 giọt linh dược vàng-xanh rực rỡ viền đậm rõ nét trên nền vàng
+    // 3 dòng sắc thuốc hội tụ đi xuống (có viền mực đậm rõ)
+    a.t('M20 34Q30 48 46 52', 4.5, '#42b852', 3.5);
+    a.t('M80 34Q70 48 54 52', 4.5, '#42b852', 3.5);
+    a.t('M50 28V48', 4.5, '#f2c43a', 3.5);
+    // Ba bát thuốc nhỏ (trái, giữa, phải) thân đất nung sẫm + nước thuốc xanh đậm
+    for (const [bx, by, rot] of [[20, 22, .26], [80, 22, -.26], [50, 15, 0]]) {
+      a.g.save(); a.g.translate(bx, by); a.g.rotate(rot);
+      a.p('M-16 0H16Q14 16 0 16Q-14 16 -16 0Z', '#a85232', { lw: 4.5, sh: [['M2 -2H18V18H2Z', '#6e2e1a']] });
+      a.e(0, 0, 16, 5.5, '#3aa644', { lw: 4 });
+      a.g.restore();
+    }
+    // Một giọt linh dược vàng-xanh rực rỡ viền mực dày nổi bật phía dưới
+    a.p('M50 44C64 60 72 68 72 78A22 18 0 0 1 28 78C28 68 36 60 50 44Z', '#2c9646', { lw: 6, sh: [
+      ['M54 44H76V98H48Q64 74 54 44Z', '#1b6434'],
+      ['M50 56C59 66 64 72 64 78A14 11 0 0 1 36 78C36 72 41 66 50 56Z', '#a8e23c'],
+      ['M50 66C55 72 57 76 57 79A7 6 0 0 1 43 79C43 76 45 72 50 66Z', '#fff4a0'],
+      ['M37 74Q38 82 44 85', '#ffffff', 4],
+    ] });
+    // Hai tia sáng nhỏ viền mực đậm tôn giọt linh dược
+    a.p('M18 62L21 70L29 73L21 76L18 84L15 76L7 73L15 70Z', '#3aa644', { lw: 3.5 });
+    a.p('M82 62L85 70L93 73L85 76L82 84L79 76L71 73L79 70Z', '#3aa644', { lw: 3.5 });
+  },
+  sieuthuoc_doba: a => {
+    // Siêu thuốc đất nung có vòi & quai nghiêng đổ dòng bã thuốc tím sẫm + bong bóng độc xanh-tím
+    // Vũng bã thuốc tím đậm đặc & dòng rót chảy xuống đáy
+    a.p('M8 76Q22 66 42 70Q64 66 86 76Q92 92 48 94Q6 92 8 76Z', '#4d2268', { lw: 5.5, sh: [
+      ['M50 64H94V96H48Z', '#2d1240'],
+      ['M20 78Q36 84 54 78M60 84Q72 82 80 86', '#9b4ad4', 4.5],
+      ['M26 84L38 80M52 86L64 82', '#4cb858', 4],
+    ] });
+    // Dòng bã đặc đổ từ đầu vòi siêu xuống vũng
+    a.p('M28 46Q18 58 20 78H38Q36 62 36 48Z', '#622c84', { lw: 5, sh: [['M25 52V74', '#a654d8', 4]] });
+    // Thân siêu thuốc nghiêng xuống trái có quai cầm, vòi rót & nắp rõ ràng
+    a.g.save(); a.g.translate(60, 34); a.g.rotate(-.58);
+    // Quai cầm cong bên phải
+    a.t('M20 -4Q36 -2 34 14Q32 24 16 20', 6.5, '#6e311f', 4.5);
+    // Vòi rót vươn dài sang trái
+    a.p('M-20 4L-40 -6L-36 10L-18 16Z', '#a85636', { lw: 5, sh: [['M-40 4L-18 16H-40Z', '#6e311f']] });
+    // Bầu siêu đất nung
+    a.e(0, 6, 25, 21, '#b55e3c', { lw: 5.5, sh: [[a.E(12, 10, 17, 19), '#6e311f'], [a.E(-9, -2, 6, 3.5, -.4), '#eab08a']] });
+    // Nắp ấm & núm nắp
+    a.p('M-16 -12Q0 -22 16 -12Z', '#6e311f', { lw: 4.5 });
+    a.e(0, -18, 5.5, 4, '#b55e3c', { lw: 3.5 });
+    a.g.restore();
+    // Bong bóng độc xanh-tím nổi bồng bềnh từ vũng bã đắng
+    a.e(14, 58, 7.5, 7.5, '#58c866', { lw: 4 });
+    a.e(50, 64, 9, 9, '#a654d8', { lw: 4, sh: [[a.E(47, 61, 3, 3), '#f0d4ff']] });
+    a.e(72, 62, 7, 7, '#58c866', { lw: 4 });
+    a.e(84, 72, 5.5, 5.5, '#b86ee8', { lw: 3.5 });
+  },
   // Thùng Kem Dạo (5)
   kemdao_bopken: a => { a.p('M12 42L62 24V76L12 58Z', '#e8b63a', { sh: [['M12 52L62 56V78L12 60Z', '#b57e18']] }); a.e(76, 50, 18, 16, '#e24438', { lw: 4.5 }); a.l('M6 24L2 14M6 76L2 86', 6, '#64c6e8'); },
   kemdao_phahoi: a => { a.p('M14 54H86V88H14Z', '#eef6fa', { sh: [['M14 66H86', '#56bce2', 6]] }); a.l('M50 10V42M30 18L70 36M70 18L30 36', 9); a.l('M50 10V42M30 18L70 36M70 18L30 36', 4, '#82e4ff'); },

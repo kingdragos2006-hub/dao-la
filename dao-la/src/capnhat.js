@@ -2,6 +2,17 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-7-2-chinh-canh-bieu-tuong',
+    ngay: '02/01/2027',
+    ten: 'v2.7.2 — Chỉnh Cảnh & Biểu Tượng Chiêu',
+    ic: 'trau',
+    muc: [
+      'Sửa 11 cảnh chiêu 3D bị lệch vị trí, cắt mép hoặc đè lên đồng đội (Bắp Chuối, Nghê Đình, Diều Sáo, Cây Nêu, Thòi Buồm, Thuyền Mắt, Mực Một Nắng, Cóc Cậu, Phổng Đất, Quạt Mo, Cụ Trầu).',
+      'Vẽ lại 16 biểu tượng kỹ năng rõ nét và dễ nhận diện hơn (Cua Lò, Dế Sấm, Trâu Đầm, Niêu Cơm, Trầu Cau, Loa Phường, Cối Đá, Rối Nước, Siêu Thuốc, Phổng Đất, Tàu Điện, Mặt Nạ).',
+      'Chỉnh thêm khoảng đệm trên cho lưới đồ ở gian Bán/Rã và Lò rèn trong Phiên Chợ để viền khung đồ bậc cao không bị chạm mép trên.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-7-1-dich-danh-khon',
     ngay: '02/01/2027',
     ten: 'v2.7.1 — Địch Đánh Khôn',

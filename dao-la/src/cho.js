@@ -317,14 +317,14 @@ class ChoScr {
     }, { bg: '#2b6a78' });
 
     const { col, cw, ch } = this.luoiKich(gw, gh);
-    const full = Math.max(40, Math.ceil(bag.length / col) * (ch + 8) + 4);
+    const padT = 4, full = Math.max(40, Math.ceil(bag.length / col) * (ch + 8) + 4 + padT);
     scrollBox(this.sc, x0, gy, gw, gh, full, () => {
       if (!bag.length) {
         tx('Không có món đồ nào trong bộ lọc này.', x0 + 6, gy + 18, 14, '#dfeeee', { f: 'b', max: gw - 12 });
         return;
       }
       bag.forEach((g, i) => {
-        const cx = x0 + (i % col) * (cw + 8), cy = gy + (i / col | 0) * (ch + 8);
+        const cx = x0 + (i % col) * (cw + 8), cy = gy + padT + (i / col | 0) * (ch + 8);
         const wBy = wornBy(S, g.id), on = this.banSet.has(g.id), s = SETS[g.bo], iz = Math.min(cw * .44, ch * .41);
         veKhungVat(cx, cy, cw, ch, g.q, QUAL[g.q].c, { c2: s.c, bo: g.bo, on, gon: 1, chu: 1, tat: !!wBy, ren: g.lv || 0, r: 11, seed: g.id * .7 }, (dy) => {
           G.save(); if (wBy) G.globalAlpha = .5;
@@ -450,14 +450,14 @@ class ChoScr {
     }
 
     const { col, cw, ch } = this.luoiKich(gw, gh);
-    const full = Math.max(40, Math.ceil(bag.length / col) * (ch + 8) + 4);
+    const padT = 4, full = Math.max(40, Math.ceil(bag.length / col) * (ch + 8) + 4 + padT);
     scrollBox(this.sc, x0, gy, gw, gh, full, () => {
       if (!bag.length) {
         tx('Chưa có món đồ nào để rèn.', x0 + 6, gy + 18, 14, '#dfeeee', { f: 'b', max: gw - 12 });
         return;
       }
       bag.forEach((it, i) => {
-        const cx = x0 + (i % col) * (cw + 8), cy = gy + (i / col | 0) * (ch + 8);
+        const cx = x0 + (i % col) * (cw + 8), cy = gy + padT + (i / col | 0) * (ch + 8);
         const on = g && it.id === g.id, s = SETS[it.bo], wBy = wornBy(S, it.id), iz = Math.min(cw * .44, ch * .41);
         veKhungVat(cx, cy, cw, ch, it.q, QUAL[it.q].c, { c2: s.c, bo: it.bo, on, gon: 1, chu: 1, ren: it.lv || 0, r: 11, seed: it.id * .7 }, (dy) => {
           ico(G, doIco(it.o, it.bo), cx + (cw - iz) / 2, cy + 15 + dy, iz, s.c);

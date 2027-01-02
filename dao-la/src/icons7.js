@@ -47,16 +47,30 @@
       a.p(flame(84, 30, 24, 12), '#ee5a2c', { lw: 4 });
       a.p(flame(18, 34, 22, 11), '#ee5a2c', { lw: 4 });
     },
-    // Nhánh 1 (Cua Nung) — VẼ MỚI: Dồn Than (càng phình như búa tạ nứt lửa đấm nổ tung)
+    // Nhánh 1 (Cua Nung) — VẼ MỚI: Dồn Than (càng cua đỏ rực như búa tạ ngậm đầy than hồng đập mạnh toé tia lửa)
     cualo_donthan: a => {
-      a.p('M4 94L14 66L28 74L40 58L48 76L66 72L52 88L58 96Z', '#fbd15c', { lw: 5, sh: [['M12 92L24 76L40 78L48 92Z', '#ee5a2c']] });
-      a.t('M72 44L92 14', 15, '#6e1616', 5);
-      a.p('M26 56Q18 32 36 18Q48 32 54 24Q64 12 80 26Q92 48 76 70Q52 84 26 56Z', '#a8281c', { lw: 6, sh: [
-        ['M58 14Q94 30 78 78H94V14Z', '#6e1616'],
-        ['M32 42L54 46L48 68M54 46L76 38M54 46L70 62', '#f5932b', 7],
-        ['M34 43L54 46L50 64M54 46L74 39', '#fff6cc', 3],
+      // Sóng nổ và tia va chạm góc dưới-trái (viền mực đậm nổi bật trên nền vàng)
+      a.p('M4 94L12 68L26 76L38 62L46 78L62 76L48 92L54 96Z', '#ee5a2c', { lw: 5, sh: [['M12 92L24 78L38 80L44 92Z', '#fff3b8']] });
+      a.l('M6 52L18 58M12 34L24 44M58 92L72 88', 6.5);
+      // Cán càng sẫm lao chéo từ góc trên-phải xuống
+      a.t('M72 34L92 12', 16, '#7a1c18', 5.5);
+      // Khối than hồng rực nhồi chật trong khe càng
+      a.e(42, 54, 17, 15, '#f5932b', { lw: 5, sh: [['M28 56Q42 66 56 52V68H28Z', '#d84522']] });
+      a.e(39, 51, 9, 8, '#fff6cc', { lw: 0 });
+      a.e(30, 62, 7.5, 7, '#3b1716', { lw: 4, sh: [['M26 62L34 62', '#fbd15c', 3]] });
+      a.e(48, 64, 7.5, 7, '#3b1716', { lw: 4, sh: [['M44 64L52 64', '#f5932b', 3]] });
+      // Gọng kìm dưới của càng cua (móc cong ôm khối than)
+      a.p('M58 54Q74 68 58 82Q42 88 26 76Q40 72 48 64Q52 58 58 54Z', '#b82a1e', { lw: 5.5, sh: [['M46 66Q64 68 58 86H72V54Z', '#6e1616'], ['M26 76Q34 74 40 72L36 82Z', '#3a1a1c']] });
+      // Gọng búa tạ khổng lồ phía trên càng cua nứt lửa đỏ rực
+      a.p('M18 46Q14 20 42 12Q68 8 82 28Q88 46 72 60Q58 64 48 48Q40 36 28 46Q22 50 18 46Z', '#c42e1e', { lw: 6, sh: [
+        ['M58 10Q90 22 76 64H92V10Z', '#6e1616'],
+        ['M18 46Q16 26 34 16L36 34Q26 38 18 46Z', '#3a1a1c'],
+        ['M38 26L56 32L50 48M56 32L74 26', '#f5932b', 6.5],
+        ['M40 27L56 32L52 45M56 32L72 27', '#fff6cc', 2.8],
       ] });
-      a.l('M8 42L18 46M18 18L26 26M6 62L18 62', 6);
+      // Tia lửa văng quanh cú nện
+      a.p(sao4(16, 20, 11, .36), '#ee5a2c', { lw: 4 });
+      a.p(sao4(82, 74, 12, .36), '#f5932b', { lw: 4 });
     },
     // Nhánh 2 (Cua Bánh Mì) — nâng từ kepthan: Kẹp Than Ấm (càng đỏ cam kẹp ổ bánh mì vàng hơ trên than + hồi máu)
     kepthan_2: a => {
@@ -497,15 +511,34 @@
       a.p(sao4(16, 22, 13, .34), '#d6f2f6', { lw: 4 });
       a.p(sao4(84, 22, 13, .34), '#fff6cc', { lw: 4 });
     },
-    // Nhánh 1 (Trâu Đầm) — VẼ MỚI: Chắn Bờ Đầm (tấm lưng bùn-đá khổng lồ cong chắn che vòm bạn)
+    // Nhánh 1 (Trâu Đầm) — VẼ MỚI: Chắn Bờ Đầm (lưng trâu xám đậm & cặp sừng cong ghì thế sau bờ khiên bùn-nước)
     ngheo_chanbo: a => {
-      a.e(50, 44, 34, 30, '#7fb7c9', { lw: 5.5, sh: [['M50 12H88V76H50Z', '#4d8ba0'], ['M36 32Q46 24 56 26', '#eafcff', 5]] });
-      a.p('M6 92Q8 46 50 44Q92 46 94 92Z', '#51647f', { lw: 6, sh: [
-        ['M54 42H98V96H54Z', '#35445d'],
-        ['M8 76Q50 58 92 76V94H8Z', '#8a6a48'],
+      // Đôi sừng trâu cong rộng hai bên ghì thế phía sau
+      a.p('M34 38Q8 34 8 10Q20 18 36 22Z', '#ebd9b4', { lw: 5, sh: [['M8 10Q18 24 36 32L34 40Q10 36 8 10Z', '#bfa478']] });
+      a.p('M66 38Q92 34 92 10Q80 18 64 22Z', '#ebd9b4', { lw: 5, sh: [['M92 10Q82 24 64 32L66 40Q90 36 92 10Z', '#bfa478']] });
+      // Tai trâu nhỏ dưới sừng
+      a.p('M20 40Q8 42 12 52Q22 52 28 46Z', '#3b4556', { lw: 4.5 });
+      a.p('M80 40Q92 42 88 52Q78 52 72 46Z', '#3b4556', { lw: 4.5 });
+      // Tấm lưng & vai trâu xám đậm gồ rộng chắc nịch phía sau bờ đầm
+      a.p('M14 66Q16 24 50 20Q84 24 86 66Z', '#4c586b', { lw: 6, sh: [
+        ['M52 18H90V68H52Z', '#313a4a'],
+        ['M32 34Q50 28 68 34', '#6d7c92', 5],
       ] });
-      a.p(leaf(24, 52, 20, 7, -2), '#6db04c', { lw: 4 });
-      a.p(leaf(76, 52, 20, 7, -1.1), '#6db04c', { lw: 4 });
+      // Mũi/mắt trâu nhìn lỳ lợm hé ngay trên bờ khiên
+      a.l('M34 46L44 49M66 46L56 49', 4.5, '#eaf4ff');
+      // Bờ đầm bùn-nước hình tấm khiên rộng chắn ngang phía trước
+      a.p('M6 56Q50 46 94 56L86 88Q50 96 14 88Z', '#8a5d3b', { lw: 6, sh: [
+        ['M50 46H96V96H50Z', '#5e3c24'],
+        ['M14 78Q50 86 86 78', '#b58458', 5],
+      ] });
+      // Đỉnh sóng nước xanh lam cuộn ôm bờ khiên
+      a.p('M8 58Q28 46 50 54Q72 46 92 58Q74 72 50 66Q26 72 8 58Z', '#4aa8c8', { lw: 5, sh: [
+        ['M50 46H96V74H50Z', '#2d7c9c'],
+        ['M16 58Q34 52 50 58Q68 52 84 58', '#d8f6fc', 4.5],
+      ] });
+      // Khóm cỏ đầm hai bên bờ
+      a.p(leaf(12, 86, 18, 6, -1.9), '#5fa448', { lw: 3.5 });
+      a.p(leaf(88, 86, 18, 6, -1.2), '#5fa448', { lw: 3.5 });
     },
     // Nhánh 2 (Trâu Cày) — nâng từ hucnhe: Húc Gãy Ách (cặp sừng húc gãy đôi thanh ách gỗ)
     hucnhe_2: a => {
@@ -834,14 +867,30 @@
       a.p(flame(50, 94, 40, 22), '#e2a13f', { lw: 4.5 });
       a.p(flame(50, 92, 22, 11), '#fff3b8', { lw: 0 });
     },
-    // Nhánh 2 (Niêu Cháy) — VẼ MỚI: Khét Đáy Niêu (niêu lật úp chụp thẳng xuống, đáy đỏ rực nứt cháy)
+    // Nhánh 2 (Niêu Cháy) — VẼ MỚI: Khét Đáy Niêu (niêu đất nung có vành miệng & hai tai rõ ở trên, đáy cháy đỏ rực nện nứt toác mặt đất)
     nieu_khetday: a => {
-      a.p('M14 50Q16 14 50 14Q84 14 86 50L92 66H8Z', '#7d4030', { lw: 6, sh: [
-        ['M58 10H96V70H58Z', '#472019'],
-        ['M24 22Q50 10 76 22Q68 42 50 42Q32 42 24 22Z', '#ee5a2c'],
-        ['M34 24Q50 18 66 24Q58 34 50 34Q42 34 34 24Z', '#f8d98c'],
+      // Nền đất nứt toác và khe lửa nóng dưới đáy niêu
+      a.p('M4 86L20 74L36 82L50 72L64 82L80 74L96 86V95H4Z', '#6a422c', { lw: 5, sh: [['M52 70H98V96H52Z', '#472a1c']] });
+      a.l('M50 74L28 92M50 74L72 92M50 74V94M22 82L10 90M78 82L90 90', 9);
+      a.l('M50 74L28 92M50 74L72 92M50 74V94', 4.5, '#f5932b');
+      a.l('M50 74L36 86M50 74L64 86', 2.2, '#fff3b8');
+      // Hai vệt gió nện thẳng từ trên xuống
+      a.l('M10 12V30M90 12V30', 5.5);
+      // Hai tai niêu đất rõ ràng hai bên vai trên
+      a.p('M22 28Q8 30 10 42Q12 52 24 48Z', '#8c432b', { lw: 5 });
+      a.p('M78 28Q92 30 90 42Q88 52 76 48Z', '#662b1c', { lw: 5 });
+      // Thân niêu đất nung bầu tròn, đáy cháy đen rực lửa cam-vàng
+      a.p('M24 26H76Q86 48 76 66Q64 78 50 78Q36 78 24 66Q14 48 24 26Z', '#b55d3c', { lw: 6, sh: [
+        ['M56 24H90V80H54Q66 52 56 24Z', '#7d3924'],
+        // Đáy niêu cháy khét than đen
+        ['M16 54Q50 64 84 54V82H16Z', '#361918'],
+        // Lõi đỏ cam rực cháy dưới đáy niêu
+        ['M24 60Q50 70 76 60Q68 78 50 78Q32 78 24 60Z', '#ee5a2c'],
+        ['M34 65Q50 72 66 65Q58 75 50 75Q42 75 34 65Z', '#fbd15c'],
       ] });
-      a.p('M16 94L28 74L42 84L50 68L58 84L72 74L84 94Z', '#e2a13f', { lw: 5, sh: [['M28 94L50 78L72 94Z', '#ee5a2c']] });
+      // Vành miệng niêu mở rõ ở đỉnh kèm lòng tối bên trong
+      a.e(50, 22, 29, 10, '#c8704a', { lw: 5.5, sh: [['M52 10H82V34H52Z', '#8c432b']] });
+      a.e(50, 21, 20, 5.5, '#3b1d1b', { lw: 4 });
     },
 
     // ==================== 14. ĐÈN XẾP (den) ====================
