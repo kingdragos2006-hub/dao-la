@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-6-10-mua-trum-ca-canh-dong',
+    ngay: '02/01/2027',
+    ten: 'v2.6.10 — Mưa Trùm Cả Cánh Đồng',
+    ic: 'nuoc',
+    muc: [
+      'Thời tiết trong trận nay phủ kín ra tận đồi ruộng, bến nước và chân trời xung quanh sân đấu, cùng chiều gió và không che máy quay.',
+      'Bầu trời và núi xa đổi sắc hài hoà theo mưa ngâu, giông sấm, mây dày, cháy rừng và sương mù, vẫn giữ mượt ở Mức Nhẹ.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-6-9-tre-gia-them-dot',
     ngay: '02/01/2027',
     ten: 'v2.6.9 — Tre Già Thêm Đốt',
