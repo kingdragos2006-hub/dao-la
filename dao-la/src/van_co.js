@@ -34,10 +34,10 @@ Object.assign(VAN_NET, {
   mang: 'Tre măng gặp mưa lớn nhanh như thổi. Từ lượt thứ 2 của mình, đầu mỗi lượt Phép tăng thêm 6%, cộng dồn tối đa 5 lần.',
   mang2: 'Địch càng dính nhiều bất lợi càng dễ bị phạt nặng. Mỗi hiệu ứng xấu trên mục tiêu làm sát thương bản thân đánh vào mục tiêu đó tăng thêm 16%.',
   chung: 'Gói nhiều lớp lá bánh mới chắc tay. Mọi lớp khiên bản thân nhận được (tự tạo hay đồng đội cho) đều dày thêm 60%.',
-  chung2: 'Tròn mình đang đà lăn thì khó dừng. Mỗi khi tự tay hạ gục một kẻ địch, bản thân được đi thêm ngay một lượt, lượt thêm đó không cho thêm nữa.',
+  chung2: 'Tự tay hạ gục một kẻ địch thì bản thân lăn thêm ngay một lượt, lượt thêm đó không cho thêm nữa. Địch nào vừa được hồi máu thì ăn nhát cắt đau thêm 40%.',
   chuoi: 'Chặt hôm trước, hôm sau gốc lại nhú. Lần đầu bị hạ gục trong trận, bản thân đứng dậy ngay với 20% máu tối đa và xoá sạch mọi hiệu ứng.',
-  chuoi2: 'Mỗi nhát đánh trúng có 45% khả năng làm địch bị Chậm 2 lượt, giảm 30% Tốc. Còn Kem Chuối đứng đó thì địch đang Chậm hồi máu chỉ được một nửa, hai Kem Chuối cũng vậy.',
+  chuoi2: 'Mỗi nhát trúng có 45% khả năng gây Chậm 2 lượt, giảm 30% Tốc. Địch đang Chậm chỉ hồi được nửa máu, 25% phần bị cản hoá khiên cho đồng đội yếu máu nhất.',
   trau: 'Miếng trầu mở đầu cho mọi chuyện êm đẹp. Đồng đội nào được bản thân hồi máu hoặc bọc khiên sẽ được gỡ sạch hiệu ứng xấu.',
-  trau2: 'Hơi trầu nồng cay phả theo từng đòn. Mỗi nhát đánh trúng có 30% khả năng làm địch Cay mắt 2 lượt, giảm 20% sát thương đánh ra.',
+  trau2: 'Hơi trầu cay nồng, nhát nào trúng cũng có 30% khả năng làm địch Cay mắt 2 lượt, giảm 20% sát thương. Địch đang có Hăng, Lộng gió, Hồi, Dội đòn hay hiệu ứng tốt khác thì ăn đòn đau thêm 35%.',
   rom: 'Rơm được phơi nắng càng lâu càng giòn. Từ lượt thứ 4 của mình tới hết trận, mọi đòn Cây Rơm đánh ra đều tăng 25% sát thương.',
 });
