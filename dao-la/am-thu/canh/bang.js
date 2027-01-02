@@ -6,6 +6,7 @@
 const BANG_CANH = {
 cualo: `
 kepthan: 0=than_roi!.6 lao=vut!.8 ^no1=vut_nang!.7 no1=kep_cua+than_no!.7 hit2=nghien!.8 hit3=nghien*.9 hat=lua_phut!.6
+kepthan_1: 0=than_roi!.6 lao=vut!.8 ^no1=vut_nang!.7 no1=kep_cua+than_no!.7 hit2=nghien!.8 hit3=nghien*.9 hat=lua_phut!.6
 cangdo: card1-4=lua_phut*1.2!.35 vo=vut_nang ^no1=vut!.9 no1=kep_cua*.92+xeo!.7 ^no2=vut*1.1 no2=gom_cham*.8+lua_no!.6 hat=da_vun!.5
 monaplo: card1=lua_chay!.8 suoi=lua_phun no=lua_no!.55+than_roi!.6 hit2=than_lan!.5
 cualo_cuoi: 0=lua_chay!.9 ko1=lua_phut*.7+dat_phich!.8 hit1=con_lan+than_lan hit4=than_lan*.9 hit6=than_lan*.8!.8 no1=no_lon+lua_no!.8 no1=mua_da!.5@260
@@ -19,6 +20,7 @@ ralo: 0=lua_chay card3=gom_ran!.5 ko1=no_vua+lua_phut@40 hien:banhmi1=vu_to!.5 n
 thoiloi: `
 quaybun: ^ko1=vut_nang!.8 ko1=bun_bep*.85+bun_vung!.8 no1=bun_bep+dat_vo!.6
 phongvay: 0=bun_nhao!.5 re=nuoc_luot lao=vut_nang no1=nuoc_toe+dat_vo*.9 no1=nuoc_nhe!.6@180
+phongvay_1: 0=bun_nhao!.5 re=nuoc_luot lao=vut_nang no1=nuoc_toe+dat_vo*.9 no1=nuoc_nhe!.6@180
 nhaytrieu: 0=song_dang songNuoc=nuoc_luot!.8 ko1=nuoc_toe*.9 lon=vut_nang!.7 bonhao=roi_vut!.7 no1=nuoc_am!.9+dat_vo*.8
 thoiloi_cuoi: 0=bun_nhao ko1=loi_bun+nuoc_luot*.8 ^no1=vut_nang no1=bun_bep*.85+nuoc_toe!.8 no1=nuoc_luot*.85!.8@300 ^no2=vu_to no2=bun_bep*.7+nuoc_am+bun_vung
 quaybun_1: lao=loi_bun songNuoc1=xoay_tit!.8 card2+=bun_vung!.6 no1=bun_vung*.85+dat_vo no1=nuoc_toe!.5@90
@@ -69,6 +71,7 @@ giamsan_2: 0=gom_go*.7!.6 ^no1=vut_nang no1=gom_nang+da_nang!.6 no1=gom_ran@140 
 menran: vanh=gom_go!.7 lon=xoay_tit*.8 lon=coi_xay*1.3!.7@200 lao2=con_lan*1.2!.9 no1=men_vo+gom_nang!.9+no_vua!.5 no1=men_vo*1.2!.5@170 no1=ngoi_roi!.5@520`,
 dieu: `
 quetduoi: 0=canh_to*1.2!.7 ^@hit1=vut_nang @hit1=giay_dap+vut*1.1!.8 @hit1=giay_bay!.6@150
+quetduoi_1: 0=canh_to*1.2!.7 ^@hit1=vut_nang @hit1=giay_dap+vut*1.1!.8 @hit1=giay_bay!.6@150
 thoidat: 0=canh_to ^@hit1=gio_giat!.8 @hit1=gio_giat*1.1+vai_phat!.7 @hit1=giay_bay!.6@250
 tiengsao: 0=luon!.7 0=sao_dieu@350 0=sao_dieu*1.122!.8@1500 @fx1=gio_quat!.7
 dieu_cuoi: loc=loc!.8 tich=gio_giat!.7 len=bay_vut bonhao=roi_vut*1.1 no1=no_vua+gio_giat*1.2+giay_dap!.9 no1=giay_bay!.7@220
@@ -107,6 +110,7 @@ nuocmat_2: re=dat_cay*.9+nuoc_luot!.7 0=loi_bun@520 no1=dat_cay*.8+nuoc_toe!.8 n
 cayruong: 0=dat_rung+trau_rong*.95!.6@150 no1=trau_tho hien:cay=sat_nang!.5 hit1=dat_cay*.8 hit2=dat_cay*.85 hit3=dat_cay*.75 hit4=dat_cay*.8 no2=da_nang+dat_cay*.65 no2=dat_rung*1.1!.7@60 hit5=dat_cay*.85!.9 hit6=dat_cay*.8!.8 hit7=dat_cay*.9!.7`,
 de: `
 huccuon: card2=lo_xo*.8!.3 card4=lo_xo*.9!.4 ko1=vut_nang+lo_xo*1.1!.5 no1=da_vua*1.1+dat_vo!.8
+huccuon_1: card2=lo_xo*.8!.3 card4=lo_xo*.9!.4 ko1=vut_nang+lo_xo*1.1!.5 no1=da_vua*1.1+dat_vo!.8
 vachda: ko1=da_keo*1.1+dat_troi hit1=mong_nhe+da_nhe!.7 hit2=mong_nhe*1.05+da_nhe!.7 hit3=mong_nhe*1.1+da_nhe!.7 tich=dien_ri*1.1!.6 bonhao=roi_vut set=set_danh*1.15!.7 no1=da_nang!.9+dien_xet!.7
 napsung: moc=da_keo!.6 hit1=da_duc*.9 hit2=da_duc hit3=da_duc*.95 hit4=da_duc*1.05 hit5=da_duc hit6=da_duc*1.1 hit7=da_duc*1.05 hit3=dien_xet!.35 hit6=dien_xet!.45 ko1=dien_no!.7+da_vun!.5
 de_cuoi: moc=dat_troi*.8+da_keo!.8 0=mong_nhe@500 0=mong_nhe@700 ^no2=bay_vut no1=dat_phich+da_vun!.7 no2=da_vo+da_nang!.9+dien_no!.5 no2=mua_da@180 no2=mua_da*.9!.8@900
@@ -171,7 +175,9 @@ nieu_khetday: 0=bay_vut!.6@100 ^no1=roi_vut no1=gom_nang+xeo no1=hoi_phut*1.1!.7
 gionrum: vat:comchay=gion*.7!.7 hit1=gion*1.1!.6+go_nhe hit2=gion*1.05!.7+go_nhe hit3=gion!.8+go_nhe hit4=gion*.95!.9+go_nhe ko1=gion*.8+go_vua ^hit5=vut hit5=go_nang!.8+xoay_tit!.7 ko2=gion*.75!1.2+gion*1.1!.9@60+gom_vo!.6 ko2=gion*1.3!.6@200`,
 den: `
 xepgiay: gio=bay_vut!.7+dan_phong*1.1 no1=giay_dap hit2=giay_dap*1.05!.8 ko1=giay_dap*.85+dan_phong!.7
+xepgiay_2: gio=bay_vut!.7+dan_phong*1.1 no1=giay_dap hit2=giay_dap*1.05!.8 ko1=giay_dap*.85+dan_phong!.7
 bongngua: card1=xoay_tit!.5 vat1=mong_nhe+lua_phut!.5 vat2=mong_nhe*1.05 0=mong_nhe@720 0=mong_nhe@860 0=mong_nhe@1000 0=mong_nhe@1130 no1=mong_lon+lua_no*1.2!.6 no2=mong_lon*1.1+lua_no*1.25!.6 no2=giay_xe!.4@80
+bongngua_1: card1=xoay_tit!.5 vat1=mong_nhe+lua_phut!.5 vat2=mong_nhe*1.05 0=mong_nhe@720 0=mong_nhe@860 0=mong_nhe@1000 0=mong_nhe@1130 no1=mong_lon+lua_no*1.2!.6 no2=mong_lon*1.1+lua_no*1.25!.6 no2=giay_xe!.4@80
 thapnen: 0=giay_gap!.6 vat1=diem!.7 hit1=diem card3=lua_phut*1.3!.3 card4=lua_phut*1.35!.3 card5=lua_phut*1.4!.3 card6=lua_phut*1.45!.3 card7=lua_phut*1.4!.3 card8=lua_phut*1.5!.3 hit2=am_ap+chuong_khanh!.4
 den_cuoi: vat=lua_phut card2=xoay_tit card4=xoay_tit*1.15 ko1=vu_to!.7+lua_phun!.6 card6=vut!.7 no1=lua_no+day_siet!.5 no2=lua_no*1.08+no_vua!.6
 xepgiay_1: card1=nhai*.8!.7 gio=xoay_tit!.7 no1=dan_phong+lua_phut!.6 card3=dan_phong*1.1!.8 card4=dan_phong!.8 card5=dan_phong*.9!.8 ko1=lua_no!.9+giay_xe!.7
@@ -183,6 +189,7 @@ lenden: vat:cantre1=tre_moc*.9 vat:cantre3=tre_moc hit1=tre_go!.7 hit2=day_cang 
 thung: `
 maicheo: vat=go_nhe card2=cheo!.9 ^no1=vut_nang no1=go_nang!.9+nuoc_toe!.6+tre_go!.5 
 upthung: lon=vut_nang!.8 vat1=tre_vut!.8 vat2=tre_vut*1.1!.8 hit1=tre_go*.8+dat_vo!.5 hit2=tre_go*.85+dat_vo!.5 @shield1=tre_oan!.6
+upthung_1: lon=vut_nang!.8 vat1=tre_vut!.8 vat2=tre_vut*1.1!.8 hit1=tre_go*.8+dat_vo!.5 hit2=tre_go*.85+dat_vo!.5 @shield1=tre_oan!.6
 lacthung: hit1=tre_oan+nuoc_nhe suoi1=nuoc_toe!.8 hit2=tre_oan*1.05!.9 suoi2=nuoc_toe*1.05!.8 hit3=tre_oan*.95!.9 suoi3=nuoc_toe*.95!.9 hit4=nuoc_am!.9+go_vua!.5
 thung_cuoi: 0=song_dang songNuoc=song_dang*.85 ko1=nuoc_luot 0=xoay_tit!.6@900 no1=tre_nang+song_ap!.8 no2=tre_nang*1.06+nuoc_am no2=nuoc_luot!.7@350
 maicheo_1: ban1=cheo card3=tre_oan!.7 ban3=cheo*.94 lao=nuoc_luot no1=go_nang+nuoc_toe!.7+tre_go*.7!.7
@@ -220,7 +227,9 @@ chuoi_epda: hien1=dat_troi!.8+bang_ket hit1=bang_vo*.8!.5 lao=vut_nang ^ko1=da_k
 tebuot: ^ko1=roi_vut!.7 ko1=dat_phich*.7+sat_nang!.6 ko2=sat_vua*.7!.9+kep_go!.6 ko2=lanh_xi!.9@60 0=gio_giat*1.1@1000 no1=da_bao+bang_ket!.7 no3=da_bao*1.06!.7+gion!.4 no5=da_bao*.95!.7 no7=da_bao*1.1!.7+gion*1.1!.4 ko3=bang_gai*.9 no9=bang_vo*.85!1.1+da_lanh_trung no9=bang_vo*1.15!.5@200`,
 trau: `
 quetvoi: hien=khay vat=gom_go*1.1!.7 card2=dat_nan*1.2!.6 lao=vut hit1=dat_vo*1.1+dat_nan!.8 no1=but_quet*.75!1.1+xeo*1.3!.3 
+quetvoi_1: hien=khay vat=gom_go*1.1!.7 card2=dat_nan*1.2!.6 lao=vut hit1=dat_vo*1.1+dat_nan!.8 no1=but_quet*.75!1.1+xeo*1.3!.3 
 caymoi: hien=la_gap!.7 card2=nhai card3=nhai*1.06 card4=nhai*.95 card5=nhai*1.1 ban1=tho_phu*1.3!.7 hit1=tho_phu*.8 suoi=khoi_phu*1.2 no1=xeo*1.3!.5+hoi_xi!.6 no2=khoi_phu*1.1!.7+dat_vo!.5
+caymoi_2: hien=la_gap!.7 card2=nhai card3=nhai*1.06 card4=nhai*.95 card5=nhai*1.1 ban1=tho_phu*1.3!.7 hit1=tho_phu*.8 suoi=khoi_phu*1.2 no1=xeo*1.3!.5+hoi_xi!.6 no2=khoi_phu*1.1!.7+dat_vo!.5
 moitrau: hien:khaytrau=khay lao=vut_nhe!.6 card2=khay*1.1 hit1=nhai hit1=nhai*1.06@240 hit1=nhai*.95@480 hit1=am_ap!.6@560
 trau_cuoi: hit1=la_gap!.7 hit2=la_gap*1.1!.7 vat:latrau=la_xao+luon!.8 gio=luon*.9!.7 gio=chuong_khanh!.3@400 hit3=la_gap*.8+dat_nan!.4 hit4=la_gap*.85+dat_nan!.4 hit5=la_gap*.9+dat_nan!.4 hien:miengtrau=la_xao*.9 ko1=dat_phich!.5+la_quat!.5 ko2=can*.9 hit6=nhai*.85 hit7=nhai*.9 ko2=nhai*.8@420 ko2=tranh_len!.6@700
 trau_temcanh: hien:phuongnho=canh_vo+phuong_keu!.6 card2=can!.4 0=canh_vo*.9@1200 ^no1=roi_vut no1=bun_bep+dat_phich!.7
@@ -244,6 +253,7 @@ loa_raovang: hit1=cat_xet card2=cat_xet*1.2!.6 hien:vachngo1=da_keo!.6 hit3=a_lo
 banhkhuc: card1=vai_trum!.7 card1=hoi_am hien:xedap=chuong_tay!.5 0=xe_dap@900 hien:motkhuc1=giay_gap!.7 hit1=nhai hit1=nhai*1.06@240 0=xe_dap*1.05@2050 hien:motkhuc2=giay_gap!.7 hit2=nhai*.95 hit2=nhai@240 0=xe_dap*.97@2950 hien:motkhuc3=giay_gap!.7 hit3=nhai*1.1 hit3=nhai@240 ko1=a_lo*.9!.7+tranh_len!.6`,
 coc: `
 luoidai: card2=luoi_phong no1=luoi_dinh+dat_vo!.7 no1=luoi_phong*.7!.6@220
+luoidai_1: card2=luoi_phong no1=luoi_dinh+dat_vo!.7 no1=luoi_phong*.7!.6@220
 nghienrang: card1=coc_nghien hit1=coc_nghien*1.06 card3=coc_nghien*.95!.9 hit2=coc_nghien*1.1!.9 card4=coc_nghien!.8 ko1=sam_ri+coc_op*.8 
 trongtroi: 0=sam_ri!.6 moc=dat_troi!.6+dong_boong!.4 ^hit1=vut!.6 hit1=trong_dong no1=dien_xet!.6 hit2=trong_dong*1.04 no3=dien_no!.6 hit3=trong_dong*.95!1.1 no5=set_danh!.9
 coc_cuoi: 0=coc_nghien*.9 hien1=sam_ri card2=coc_nghien hit1=coc_nghien*1.06 card3=coc_nghien*.95 hit2=coc_nghien*1.1 gio=bay_vut ko1=sam_ri*1.1+coc_op*.7 ^ko2=roi_vut*.85 ko2=dat_phich*.7+da_nang no1=set_danh no2=sam_ren!.8+set_danh*1.1!.6
@@ -256,6 +266,7 @@ trongtroi_2: moc=dat_troi!.6 vat=la_xao hit1=trong_dong*1.05!.9+la_quat!.5 hien1
 muatrut: moc=dat_troi!.6 vat=go_nhe hit1=trong_dong*1.02!.9 hit2=trong_dong*.98 hit3=trong_dong*1.05 hit3=sam_ri!.8@80 ko1=trong_dong*.9!1.1+mua_rao hit4=mua_rao*1.05!.8 no1=nuoc_toe!.8 hit5=nuoc_luot*.8 no3=nuoc_am!.9 hit7=nuoc_luot*.75 no5=nuoc_am*1.1!.8 ko2=song_ap+nuoc_luot*.7!.8@350`,
 heo: `
 uimom: 0=heo_ket!.8 lao=dat_cay*1.1!.8 card3=dat_cay!.7 card4=heo_ket*1.1!.5 card5=dat_cay*.95!.7 ko1=gom_cham+dat_phich no1=da_vun!.6@90
+uimom_1: 0=heo_ket!.8 lao=dat_cay*1.1!.8 card3=dat_cay!.7 card4=heo_ket*1.1!.5 card5=dat_cay*.95!.7 ko1=gom_cham+dat_phich no1=da_vun!.6@90
 boong: hien1=mong_nhe!.5 hit1=xu_mot card2=gom_go*1.1!.5+xu_khe hit2=xu_mot*1.06 card3=xu_khe*1.05 hit3=xu_mot*1.12 card4=xu_khe*1.1 no1=xu_lac!.7+heo_ket!.5
 lanlongloc: 0=xoay_tit!.6@150 0=con_lan*1.3!.7@350 ko1=gom_cham*.9+dat_phich+xu_lac!.7 ko2=gom_cham*.85+dat_phich*.95+xu_lac*1.08!.7 no2=con_lan*1.35!.5@100 no2=xu_mot!.5@160
 heo_cuoi: hit1=xu_lac hit2=xu_lac*1.05 hit3=xu_lac*.96 hit4=xu_lac*1.08 hit5=xu_lac hit6=xu_lac*1.1 len=bay_vut card3=heo_ket*.8!.7 ^ko1=roi_vut*.8 ko1=gom_nang*.8+no_vua+da_nang!.8 ko1=xu_rao@60 no2=dat_phich*.8+xu_lac hit7=xu_ban!.7 hit8=dat_phich*.85+xu_rao!.8 hit9=dat_phich*.85+xu_ban!.7
@@ -268,6 +279,7 @@ lanlongloc_2: 0=con_lan*1.25!.7@250 0=keo_quan!.6@600 ko1=gom_cham*.95+dat_phich
 xuban: card1=xu_lac!.6 card3=xu_lac*1.06!.7 card5=xu_lac*1.1!.8 ko1=keo_giat+vai_xe!.6 hit1=xu_ban+no_vua*1.2!.5 no1=xu_mot+dat_vo!.6 hit2=xu_ban*1.04+no_vua*1.2!.5 no2=xu_mot*1.05+dat_vo!.6 hit3=xu_ban*.97+no_vua*1.25!.5 no3=xu_mot+dat_vo!.6 hit4=xu_ban*1.07+no_vua*1.2!.5 no4=xu_mot*1.08+dat_vo!.6 hit5=xu_ban*.9!1.1+no_vua!.8 no5=gom_cham+dat_phich no5=xu_rao!.8@60`,
 coi: `
 nghienhat: lao=da_keo*1.3!.5 no1=coi_xay*1.15 no2=da_vun!.7 no3=nghien*.8+da_vua!.8
+nghienhat_1: lao=da_keo*1.3!.5 no1=coi_xay*1.15 no2=da_vun!.7 no3=nghien*.8+da_vua!.8
 xayhai: vat1=da_keo!.7 ^ko1=vut!.6 ko1=da_nang*1.05!.8 ko1=coi_xay@90 no1=nghien*.85 no2=coi_xay*.92+nghien*.75!.8
 dethot: nem=vut_nang!.7 0=da_keo*1.1!.4@300 ^ko1=roi_vut ko1=da_nang+dat_phich!.8 ko1=da_vun!.7@150
 coi_cuoi: vat=da_keo*.9 ko1=dat_rung!.7 hit1=con_lan hit3=con_lan*.95 hit5=con_lan*.9!.9 ko2=da_nang*.9+nghien*.7+da_vo!.5 hit7=con_lan*.97 hit9=con_lan*.92!.9 ko3=da_nang*.85+nghien*.68+da_vo!.6 hit12=con_lan!.8 hit14=con_lan*.95!.6
@@ -293,6 +305,7 @@ keomo_2: 0=mua_rao hien=vai_phat*.8+la_xao!.7 0=loi_bun!.7@950 0=mua_mai@1250 0=
 chemua: vat=la_xao!.8 big1=vai_phat*.7+tre_oan!.7 suoi1=mua_rao 0=mua_mai!.9@1000 suoi10=gio_giat!.8 0=mua_mai*1.1!.8@1600 suoi13=gio_giat*1.05!.8+tre_oan!.6 suoi16=gio_giat*.95!.8 @shield1=am_ap!.7`,
 lac: `
 modong: gio=canh_to ^ko1=roi_vut*1.1 ko1=dong_boong+dat_vo!.5 card2=canh_vo card3=canh_vo*1.06 card4=canh_vo*.95 hit1=sat_nhe!.7+vut!.5
+modong_1: gio=canh_to ^ko1=roi_vut*1.1 ko1=dong_boong+dat_vo!.5 card2=canh_vo card3=canh_vo*1.06 card4=canh_vo*.95 hit1=sat_nhe!.7+vut!.5
 luonvong: gio=canh_to 0=luon@600 0=canh_to*.95!.8@1300 0=luon*1.1!.7@1500 ^ko1=vut_nang ko1=vai_quat!.7+dong_boong*1.15!.6+canh_to*1.1
 trongdong: moc=dat_troi!.5 hit1=trong_dong*1.06!.9 hit2=trong_dong vat1=canh_vo hit3=trong_dong*1.03 hit4=trong_dong*.98 hit4=canh_vo*.9!.8@250 hit5=trong_dong*1.05 ko1=trong_dong*.92!1.1+chieng_nho!.6 card3=canh_vo!.6 card4=canh_vo*1.06!.6 card5=canh_vo*.95!.6
 lac_cuoi: hien=chieng_nho*.9!.6 0=mong_nhe!.6@350 0=mong_nhe!.6@520 ko1=canh_to+bay_vut gio=canh_to*1.1 vat1=canh_vo!.8@200 ^no1=roi_vut no1=canh_to*1.1+dong_boong*1.1+no_vua!.6 no2=dong_boong*.95+canh_to+dat_phich no2=chieng_lon!.5@60
@@ -348,6 +361,7 @@ taudien_batpha: card2=sat_nhe*1.2!.6 card3=sat_nhe*1.25!.6 card4=sat_nhe*1.3!.6 
 taudien_luongdien: hit1=chuong_tau*.92!.8 hit2=chuong_tau*.95!.8 moc1=sat_vua*.65!.6+dat_troi!.5 moc3=sat_vua*.68!.6+dat_troi!.5 vat:canvet=lo_xo!.5+dien_xet!.6 hit3=dien_no*1.2!.7 hit5=dien_xet hit7=dien_no*1.12!.8 hit9=dien_xet*1.1 hit11=dien_no*1.05!.8 hit13=dien_xet*.95 ko1=dien_no!1.1+day_phut!.8 ko2=sat_nang*.9+no_vua+dien_xet!.6 0=go_ket*.6+sat_lan*.7!.6@1750 ^ko3=vu_to ko3=sat_nang*.8!1.1+da_nang+go_sap!.6 no4=dien_xet hit16=dien_ri`,
 phongdat: `
 phongdat_vovai: lao=dat_phich!.5 ^hit1=vut!.5 hit1=dat_vo*.9 hit2=dat_vo*.95 no1=dat_phich*.9+dat_vo!.8 
+phongdat_vovai_1: lao=dat_phich!.5 ^hit1=vut!.5 hit1=dat_vo*.9 hit2=dat_vo*.95 no1=dat_phich*.9+dat_vo!.8 
 phongdat_dungtan: ^hit1=vut!.5 hit1=dat_phich*.8+da_vua!.5 vat1=dat_troi vat2=dat_troi*1.06 vat3=dat_troi*.94 @shield1=da_vua*.9!.6
 phongdat_daptay: vat1=dat_nan*.9 lao=mong_nhe!.5 hit1=dat_nan+dat_vo!.6 vat2=dat_nan*.95!.7 hit2=dat_nan*1.06+dat_vo!.6 vat3=dat_nan*.9!.7 hit3=dat_nan*.95+dat_vo!.6 @fx1=gom_ran!.6
 phongdat_cuoi: 0=vai_trum!.4@300 hit1=dat_phich*.75+dat_troi!.8 ko1=dat_rung!.8 moc1=dat_troi*1.2!.5 moc4=dat_troi*1.25!.5 moc7=dat_troi*1.15!.5 moc10=dat_troi*1.3!.5 moc13=dat_phich!.6 hangLua=lua_phun hangLua=lua_chay!.8@500 @shield1=gom_nang+gom_ran!.6+am_ap!.5
@@ -360,6 +374,7 @@ phongdat_thequyen: lao=dat_phich!.5 ^ko1=vut_nang ko1=gom_nang*1.05+dat_phich!.7
 phongdat_quyenphap: vat=dat_troi hit1=dat_nan*.9+dat_phich!.5 hit2=dat_nan*.84+dat_phich*.94!.6 hit3=dat_nan*.78+da_vua!.7 0=bay_vut*.9@1250 ^ko1=roi_vut*.75 ko1=bua_lon!.9+gom_nang*.8+da_vo!.8 hangLua=lua_no!.7 ko1=da_vun@420`,
 roinuoc: `
 roinuoc_quatnuoc: re=nuoc_luot lo1=cheo+nuoc_toe!.5 no1=nuoc_toe+dat_vo!.5 lo2=cheo*.95+nuoc_toe!.6 no2=nuoc_toe*.92+dat_vo!.5 lo3=cheo*.88+nuoc_am!.4 no3=nuoc_am+dat_vo!.6
+roinuoc_quatnuoc_1: re=nuoc_luot lo1=cheo+nuoc_toe!.5 no1=nuoc_toe+dat_vo!.5 lo2=cheo*.95+nuoc_toe!.6 no2=nuoc_toe*.92+dat_vo!.5 lo3=cheo*.88+nuoc_am!.4 no3=nuoc_am+dat_vo!.6
 roinuoc_giatday: moc1=tre_moc+nuoc_nhe moc2=tre_moc*1.06+nuoc_nhe!.8 ao2=lan_xuong ao5=bot!.8 ao9=bot*1.1!.8 hit1=nuoc_toe!.8+hoc_cuoi*1.1!.6 @shield1=day_cang!.8
 roinuoc_teucuoi: ao1=lan_xuong ao6=bot!.7 ao8=nuoc_toe+mo_tre!.6 card2=mo_tre card3=mo_tre*1.12 card4=mo_tre*1.06!.8 card5=mo_tre*1.2!.8 hit1=luoi_dinh!.9 no1=hoc_cuoi*1.1 ao10=lan_xuong!.8 ao17=nuoc_nhe
 roinuoc_cuoi: 0=trong_don!.6 re=nuoc_luot!.8 moc1=tre_moc*.9 vat:saotre=tre_oan hit1=go_vua+nuoc_nhe ^no1=vut_nang no1=tre_go*.8+nuoc_toe ko1=tre_oan*.8+xoay_tit ^ko2=roi_vut ko2=song_ap+trong_cai+dat_phich!.7
@@ -372,6 +387,7 @@ roinuoc_vayduoi: re=nuoc_luot!.8 hit1=vut_nang!.8 lo1=nuoc_toe+la_xao!.6 lo2=son
 roinuoc_rongphun: 0=trong_don!.7 ko1=song_dang*.9+go_ket*.7 card3=mo_tre*.9 card5=mo_tre*.95+nuoc_nhe!.6 card7=mo_tre*.9 card9=mo_tre+nuoc_nhe!.6 card11=mo_tre*.92 card10=nghe_gam*1.1!.5 suoi=phun_nuoc*.85!1.1 gio=song_dang*1.1!.7 no1=song_ap!.9 no2=nuoc_am+dat_phich!.6 no2=phun_nuoc!.6@150 no2=nuoc_luot*.8!.6@700`,
 sieuthuoc: `
 sieuthuoc_rotnuoc: lao=da_nhe!.5 vat=khay suoi=rot hit1=gom_go!.6+nho_toet!.5 hit1=bot!.7@130 hat=dat_vo!.6
+sieuthuoc_rotnuoc_1: lao=da_nhe!.5 vat=khay suoi=rot hit1=gom_go!.6+nho_toet!.5 hit1=bot!.7@130 hat=dat_vo!.6
 sieuthuoc_hamthuoc: moc=than_roi vat:quatnan5=vut_nhe!.6 card2=gio_quat!.7+lua_chay!.6 card3=gio_quat*1.06!.7 card4=gio_quat*.95!.7+lua_phut!.5 card5=nuoc_soi vat:batsanh5=khay suoi=rot card6=nhai*.7!.5 card7=nhai*.75!.5 @fx1=am_ap
 sieuthuoc_xonghoi: card1=nap_lach card2=gom_go suoi1=hoi_am+hoi_xi*.8!.6 suoi2=hoi_am*.9!.8 ban1=la_xao!.5 @fx1=am_ap hit1=gom_go*.95
 sieuthuoc_cuoi: 0=nuoc_soi lao=vut!.7 0=gom_go@900 ^ko1=vut_nang ko1=nuoc_am+xeo!.7+gom_cham!.5 ko1=nuoc_toe!.7@240 vat:giotvang5=nuoc_giot*1.1 hit1=nuoc_giot*.9+am_ap!.6
@@ -384,6 +400,7 @@ sieuthuoc_epno: card1=nap_lach card3=nap_lach*1.1+hoi_xi!.4 card5=nap_lach*1.2+h
 sieuthuoc_doba: 0=tho_phu*.7 0=tho_phu*.6@400 hit1=gom_cham*.8!.6 hit2=da_vua!.5 hit3=gom_cham*.7!.6 ko1=gom_nang+vu_to!.6 suoi=bun_nhao*.7+nuoc_do*.8!.6 lo1=song_dang!.8 no1=song_ap+bun_bep*.8 no2=bun_bep*.72+nuoc_am!.8 no2=bun_nhao*.75!.7@260`,
 kemdao: `
 kemdao_bopken: lao=banh_xe!.7 vat1=sat_nhe!.5 songAm1=ken_te songAm2=ken_te*1.04 
+kemdao_bopken_1: lao=banh_xe!.7 vat1=sat_nhe!.5 songAm1=ken_te songAm2=ken_te*1.04 
 kemdao_phahoi: card1=go_ket*1.3!.5 card2=sat_vua*.9!.7+go_vua!.4 suoi1=lanh_xi hit1=bang_gai hit1=bang_ket!.7@80 card3=go_vua!.5
 kemdao_giolanh: 0=banh_xe!.7 suoi1=banh_xe*1.15+gio_giat*1.1 ban1=lanh_xi!.7 hit1=gio_quat*1.15+vai_quat!.4+bang_ket!.6 hit2=gio_quat*1.2+bang_ket*1.08!.6
 kemdao_cuoi: card1=go_ket*1.3!.4 card2=sat_vua*.9!.6 vat:xeng5=sat_nhe!.6 card3=xeng_xuc card4=vut!.8 hit1=da_lanh_trung+da_bao!.5 card6=xeng_xuc*1.05 card7=vut!.8 hit2=da_lanh_trung*1.05+da_bao!.5 card9=xeng_xuc*.95 card10=vut!.8 hit3=da_lanh_trung*.96+bang_gai!.7 card12=xeng_xuc*1.02 hit5=da_lanh_trung*.85!1.1+bang_gai+bang_vo!.7+no_vua!.4
@@ -396,7 +413,9 @@ kemdao_giolanh_2: vat:quatnan5=vut_nhe!.5 gio1=gio_quat ban1=da_bao*1.2!.5 hit1=
 kemdao_kemong: vat:cotkem5=bun_nhao*.8 hit1=dat_nan*.9!.8 hit2=dat_nan*.85!.8 hit3=dat_nan*.8!.8 hit4=dat_nan*.75!.8 card2=vut!.5+tho_phu!.6 ^ko1=vu_to ko1=da_lanh_trung*.75!1.1+bang_vo+dat_phich*.7+no_vua!.5 ko1=da_bao!.8@90 moc=bang_gai`,
 matna: `
 matna_cuoimim: card2=hoc_cuoi*1.15!.8 card4=hoc_cuoi*1.22!.8 hit1=dat_vo*1.2+go_nhe!.5 hit2=hoc_cuoi*1.1!.7
+matna_cuoimim_2: card2=hoc_cuoi*1.15!.8 card4=hoc_cuoi*1.22!.8 hit1=dat_vo*1.2+go_nhe!.5 hit2=hoc_cuoi*1.1!.7
 matna_latmat: vat=go_nhe hit1=mo_tre+dat_vo!.4 0=xoay_tit*1.1!.6@850 ko1=trong_cheo+chieng_nho!.5+vai_phat!.6
+matna_latmat_1: vat=go_nhe hit1=mo_tre+dat_vo!.4 0=xoay_tit*1.1!.6@850 ko1=trong_cheo+chieng_nho!.5+vai_phat!.6
 matna_muadem: hit1=trong_cheo hit2=trong_cheo*1.06!.8 hit3=trong_con hit4=trong_cheo*1.06!.8 suoi1=luon!.5 0=trong_cheo!.7@800 0=trong_con!.8@980 0=trong_cheo*1.06!.7@1160 0=trong_con!.8@1340 hit5=trong_con+phach!.6 hit6=trong_cai*1.1!.8+chuong_lua
 matna_cuoi: 0=phach hit1=trong_cheo hit2=trong_con moc:khungman5=go_ket*.8 vat:canhman5=vai_phat*.8 hit3=trong_cheo hit4=trong_con*1.05 hit5=trong_cheo*1.06 hit6=trong_con hit7=trong_cheo hit8=trong_con*1.05 hit9=trong_con 0=trong_don@1000 ko1=go_nang+dat_phich+trong_cai ko2=go_nang*.94+dat_phich*.9+trong_cai*.96 ko2=chieng_lon!.6@40 hit10=hoc_cuoi!.6
 matna_cuoimim_1: 0=hoc_cuoi*.75 vat:quatnan5=vut_nhe!.5 card2=gio_quat!.8 card3=gio_quat*1.06!.8 card4=gio_quat*.95!.8 hit1=la_quat*1.1!.7+hoc_cuoi*.8!.6 vat:xu1=xu_mot vat:xu3=xu_mot*1.08 vat:lixi5=giay_lat!.7 vat:xu5=xu_mot*1.14
