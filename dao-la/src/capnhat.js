@@ -2,6 +2,16 @@
 // Mỗi mục: { ma (không trùng), ngay, ten, ic (tuỳ chọn), muc: [các dòng ngắn dễ hiểu cho người chơi] }
 const CAP_NHAT = [
   {
+    ma: '2027-01-02-v2-6-11-nhe-tua-long-co',
+    ngay: '02/01/2027',
+    ten: 'v2.6.11 — Nhẹ Tựa Lông Cò',
+    ic: 'gio',
+    muc: [
+      'Tối ưu đổ bóng 3D (chỉ dựng lại bóng khi thú dịch chuyển hoặc theo nhịp êm), giảm 17–31% lượt vẽ và 34–39% số tam giác mỗi khung mà giữ nguyên 100% chất lượng hình ảnh.',
+      'Giảm cấp phát bộ nhớ tạm trong vòng lặp 3D, đệm sẵn dữ liệu bảng ải, gradient và ma trận tĩnh trên Bản đồ đảo và Cây Đa, kéo mượt và mát máy hơn rõ rệt.',
+    ],
+  },
+  {
     ma: '2027-01-02-v2-6-10-mua-trum-ca-canh-dong',
     ngay: '02/01/2027',
     ten: 'v2.6.10 — Mưa Trùm Cả Cánh Đồng',
