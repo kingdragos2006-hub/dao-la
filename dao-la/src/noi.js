@@ -38,7 +38,10 @@ const NOI = {
   // ---- việc trong trận có đụng tới bản lưu ----
   // người chơi dùng kỹ năng ô i lên v; máy tự chọn rồi đánh (cho địch, và cho đội mình lúc tự đánh)
   danh(T, i, v) { if (!T.pvp) S.tut.kn = 1; T.b.play(i, v); },
-  may(T) { const b = T.b, m = b.think(b.cur.side ? T.noise : 0); b.play(m.i, m.v); return m; },
+  // chỉ bên địch từ ải 4, ải đêm, Cây Đa và thú câu đố mới dùng bot; tự đánh của mình, 3 ải đầu và đấu mạng giữ nguyên think()
+  dungBot(T) { return !!(T && !T.pvp && typeof botNghiDan === 'function' && T.b && T.b.cur && T.b.cur.side === 1 && (T.kieu !== 'ngay' || (T.tr && T.tr.i >= 3))); },
+  nghiBot(T) { return botNghiDan(T.b, { khung: 3.5, tong: 240, nghi: () => new Promise(r => setTimeout(r, 12)) }); },
+  may(T, m) { const b = T.b; if (!m) m = b.think(b.cur.side ? T.noise : 0); b.play(m.i, m.v); return m; },
   // lấy món quà ở ô i ra dùng cho v: trừ kho, con được cho ăn thì thân hơn. Chưa hết lượt. Trả về false nếu chưa dùng được
   an(T, i, v) { const side = T.pvp ? T.pvp.mySide : 0, k = (T.b.qua2 ? T.b.qua2[side] : T.b.qua)[i]; if (!T.b.an(i, v, side)) return false; if (T.pvp) return true; T.quaDung.push(k); S.qua[k] = Math.max(0, (S.qua[k] || 0) - 1); if (v && !v.side) addThan(S, v.id, THAN_DUOC.qua); commit(); return true; },
   // lúc tự đánh có nên dùng quà không, nên thì dùng luôn: bật tắt ở Hành trang

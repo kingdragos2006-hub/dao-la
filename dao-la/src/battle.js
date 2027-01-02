@@ -95,6 +95,7 @@ class Fight {
         }
         // chờ người chơi; dùng quà thì chưa hết lượt, diễn xong lại chờ tiếp
         else if (mine && !this.auto) { let k; do { k = await new Promise(r => { this.input = r; }); if (this.dead) return; if (k === 'qua') { await this.play(b.take()); if (this.dead) return; if (!b.over && this.auto) { await wait(200); await this.choBang(); if (this.dead) return; NOI.may(this.tran); break; } } } while (k === 'qua' && !b.over); }
+        else if (!mine && NOI.dungBot(this.tran)) { const [m] = await Promise.all([NOI.nghiBot(this.tran), wait(320)]); await this.choBang(); if (this.dead) return; NOI.may(this.tran, m); }
         else { await wait(mine ? 380 : 320); await this.choBang(); if (this.dead) return; if (mine) { await this.tuAn(); await this.choBang(); if (this.dead) return; if (b.over) continue; } NOI.may(this.tran); }
         this.sel = -1; this.soi = -1; if (this.dead) return; this.bao(); await this.play(b.take()); if (this.dead) return; await wait(150);
       }

@@ -1,0 +1,16 @@
+const fs=require('fs'),vm=require('vm'),W=require('worker_threads'),S=require('path').join(__dirname,'../src/');
+function mo(bot){const c={console,Math,performance};vm.createContext(c);const F=['data','data2','data3','skills','van','van_lua','van_nuoc','van_co','van_dien','van_dat','van_gio','kit','kit26','engine','progress'];
+vm.runInContext(F.map(f=>fs.readFileSync(S+f+'.js','utf8')).join('\n')+'\n'+fs.readFileSync(bot,'utf8').replace('catch (_) {','catch (_) { globalThis.LOI=(globalThis.LOI||0)+1; globalThis.LOI1=globalThis.LOI1||String(_&&_.stack).slice(0,300);')+';globalThis.X={SPECIES,SP_IDS,LUAT,Battle,rngFrom,botNghi,saoTran,STAGES}',c);c.X.c=c;return c.X}
+// chụp mọi trường (cả đồ dùng chung trong trận), theo đồ thị
+function chup(b){const da=new Map(),o=[];(function d(x){if(x===null||typeof x!=='object'){o.push(typeof x==='function'?'fn':Object.is(x,-0)?'-0':String(x));return}if(da.has(x)){o.push('#'+da.get(x));return}da.set(x,da.size);if(x instanceof Set||Object.prototype.toString.call(x)==='[object Set]'){o.push('S');for(const v of x)d(v);return}if(Object.prototype.toString.call(x)==='[object Map]'){o.push('M');for(const[k,v]of x){d(k);d(v)}return}for(const k of Object.keys(x)){o.push(k);d(x[k])}o.push(';')})(b);return o.join('|')}
+if(!W.isMainThread){const {bot,gio,ms,hat,kiem}=W.workerData,X=mo(bot),r=X.rngFrom(hat);const t0=Date.now();
+const L=[null,...Object.keys(X.LUAT).map(k=>X.LUAT[k])];const o={n:0,w:0,treo:0,doi:0,rnd:0,t:0,l:0,mx:[],khac:0,luat:{},loai:new Set(),vongB:0,ls:0,loi:[],kieu:{}};
+const boc=()=>{const q=[];while(q.length<3){const id=X.SP_IDS[Math.floor(r()*X.SP_IDS.length)];if(q.some(z=>z.id===id))continue;const e=X.SPECIES[id].mot?0:Math.floor(r()*3);q.push({id,lv:20,evo:e});o.loai.add(id+e)}return q};
+while(Date.now()-t0<gio){const A=boc(),B=boc(),sd=Math.floor(r()*1e9),lu=L[o.n/2%L.length|0];
+ for(const ben of [0,1]){let dem=0;const g=X.rngFrom(sd),rr=()=>{dem++;return g()};let b;try{b=new X.Battle(ben?[B,A]:[A,B],rr,lu)}catch(e){o.loi.push(String(e));break}
+  if(lu&&!b.luat)b.luat=lu;let q=0;
+  while(b.next()){if(b.cur.side===ben){const ks=kiem&&q%5===0?chup(b):0,d0=dem,t=performance.now();const m=X.botNghi(b,{ms});const dt=performance.now()-t;o.t+=dt;o.l++;if(dt>ms*1.5)o.mx.push(dt);if(dem!==d0)o.rnd++;if(ks&&ks!==chup(b))o.doi++;b.play(m.i,m.v)}else b.auto(0);b.take&&b.take();if(++q>900){o.treo++;break}}
+  o.n++;o.vongB+=b.luotSo;if(b.over===ben+1)o.w++;}
+}
+o.loai=[...o.loai];o.LOI=X.c.LOI||0;o.LOI1=X.c.LOI1;W.parentPort.postMessage(o)}
+else{const [,,bot,giay='45',ms='12',so='4',kiem='0']=process.argv;Promise.all([...Array(+so)].map((_,i)=>new Promise((ok,no)=>{const w=new W.Worker(__filename,{workerData:{bot,gio:giay*1000,ms:+ms,hat:77+i*7919,kiem:+kiem}});w.on('message',ok);w.on('error',no)}))).then(l=>{const s=k=>l.reduce((a,x)=>a+x[k],0),n=s('n'),w=s('w'),p=w/n,mx=l.flatMap(x=>x.mx);console.log(`ms ${ms}: ${n} trận, thắng ${(p*100).toFixed(1)}% ±${(196*Math.sqrt(p*(1-p)/n)).toFixed(1)}, treo ${s('treo')}, TB ${(s('t')/s('l')).toFixed(2)} ms/lượt, quá 1.5 hạn ${mx.length}/${s('l')} max ${Math.max(0,...mx).toFixed(0)}, trận thật bị đổi ${s('doi')}, gọi rnd ${s('rnd')}, lỗi nuốt ${s('LOI')} ${l.map(x=>x.LOI1).find(Boolean)||''}, dạng ${new Set(l.flatMap(x=>x.loai)).size}, lỗi dựng ${l.flatMap(x=>x.loi).slice(0,1)}, vòng ${(s('vongB')/n).toFixed(1)}`)})}
