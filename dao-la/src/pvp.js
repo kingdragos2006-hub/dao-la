@@ -507,6 +507,7 @@ function pvpAiPick(bans, picks0, picks1, act) {
 class PvpScr {
   constructor(opt = {}) {
     this.name = 'pvp';
+    this.fromTitle = !!(opt && opt.fromTitle);
     this.phase = opt.phase || 'lobby'; // 'lobby' | 'wait' | 'draft' | 'prep'
     this.sess = opt.sess || null;
     this.myName = pvpMyName();
@@ -731,9 +732,10 @@ class PvpScr {
 
   _drawHeader(title, onBack) {
     G.fillStyle = 'rgba(10,24,34,.9)'; G.fillRect(0, 0, W, 42);
-    ibtn('bk', 8, 5, 32, 'la-chay', onBack);
-    ico(G, 'pvp_dau', 48, 7, 28);
-    tx(title, 82, 21, 18.5, GOLD, { f: 'd', max: W - 260 });
+    if (onBack) ibtn('bk', 8, 5, 32, 'la-chay', onBack);
+    const x0 = onBack ? 48 : 12;
+    ico(G, 'pvp_dau', x0, 7, 28);
+    tx(title, x0 + 34, 21, 18.5, GOLD, { f: 'd', max: W - (onBack ? 260 : 224) });
     // Huy hiệu trạng thái mạng
     if (this.sess) {
       const st = this.sess.netSt;
@@ -746,7 +748,9 @@ class PvpScr {
   }
 
   _drawLobby() {
-    this._drawHeader('Đấu Trường Online · Ban/Pick 3v3', () => go(S ? new MapScr() : new Title()));
+    const hasFab = !!(S && !this.fromTitle);
+    if (hasFab) fab.cur = 'dau';
+    this._drawHeader('Đấu Trường Online · Ban/Pick 3v3', hasFab ? null : () => go(this.fromTitle || !S ? new Title() : new MapScr()));
     const pad = 14, top = 50, w = Math.min(W - pad * 2, 900), x = (W - w) / 2, h = H - top - 12;
 
     // Dải quy tắc công bằng tối đa ở trên cùng
@@ -793,16 +797,19 @@ class PvpScr {
       para('Mỗi bên cấm 2 thú (ABBA) -> chọn luân phiên 3 thú không trùng (ABBAAB) -> chọn nhánh tiến hoá, bộ đồ +12 & hành trang -> Đấu 3D/2D!', x + 24, q + 26, lw - 48, 12.2, '#4b3a3c', { lh: 16 });
     }
 
-    // Cột phải: 3 nút vào trận ngay
+    // Cột phải: 3 nút vào trận ngay (chừa trống ô oFab() ở góc dưới phải khi mở từ Menu)
     const rx = x + lw + gap;
-    panel(rx, y1, rw, h1);
-    const bh = clamp((h1 - 48) / 3, 52, 74);
-    let ry = y1 + 14;
-    btn('p_host', rx + 16, ry, rw - 32, bh, 'Tạo Phòng Online', () => this._startHost(), { c: RED, size: 18, f: 'd', k: 'pvp_dau', chu: 1, is: 28 });
-    ry += bh + 10;
-    btn('p_join', rx + 16, ry, rw - 32, bh, 'Vào Phòng Bằng Mã', () => this._promptJoin(), { c: '#2b6a78', size: 17.5, f: 'd', k: 'choi', chu: 1, is: 24 });
-    ry += bh + 10;
-    btn('p_ai', rx + 16, ry, rw - 32, bh, 'Tập Ban/Pick Với Máy', () => this.startVsAi(), { c: '#3d8b57', size: 17.5, f: 'd', k: 'danh', chu: 1, is: 24 });
+    const rh1 = hasFab ? Math.min(h1, oFab().y - 10 - y1) : h1;
+    panel(rx, y1, rw, rh1);
+    const padB = rh1 < 185 ? 9 : 14, gapB = rh1 < 185 ? 7 : 10;
+    const bh = clamp((rh1 - padB * 2 - gapB * 2) / 3, 36, 74);
+    const bsz = bh < 50 ? 15.5 : 17.5, bis = Math.min(26, Math.round(bh * .5));
+    let ry = y1 + padB;
+    btn('p_host', rx + 16, ry, rw - 32, bh, 'Tạo Phòng Online', () => this._startHost(), { c: RED, size: bh < 50 ? 16 : 18, f: 'd', k: 'pvp_dau', chu: 1, is: Math.min(28, bis + 2) });
+    ry += bh + gapB;
+    btn('p_join', rx + 16, ry, rw - 32, bh, 'Vào Phòng Bằng Mã', () => this._promptJoin(), { c: '#2b6a78', size: bsz, f: 'd', k: 'choi', chu: 1, is: bis });
+    ry += bh + gapB;
+    btn('p_ai', rx + 16, ry, rw - 32, bh, 'Tập Ban/Pick Với Máy', () => this.startVsAi(), { c: '#3d8b57', size: bsz, f: 'd', k: 'danh', chu: 1, is: bis });
   }
 
   _drawWait() {

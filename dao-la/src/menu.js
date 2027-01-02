@@ -239,7 +239,15 @@ function thanh(title, back, kho = ['xu', 'ho', 'mai'], x0 = 0) {
 }
 // tên mục trên thanh: chỉ còn hình của mục, mới gặp thì kèm chữ. Trả về chỗ bắt đầu còn trống
 function khung(cur, title, kho) {
-  thanh('', null, kho); fab.cur = cur; if (!title) return 12; const k = cur === 'map' && title !== 'Đảo Lá' ? 'dem' : MUC.find(m => m[0] === cur)[2]; hinh(k, 11, 5, 30, title); if (!nhanMoi('tt_' + k)) return 50; tx(title, 49, 20, 18, '#fff', { f: 'd', max: W * .3 }); return 60 + Math.min(tw_(title, 18, 'd'), W * .3);
+  thanh('', null, kho);
+  const dau = cur === 'map' || cur === 'da' || cur === 'pvp';
+  fab.cur = dau ? 'dau' : cur;
+  if (!title) return 12;
+  const k = cur === 'map' ? (title !== 'Đảo Lá' ? 'dem' : 'dat_') : cur === 'da' ? 'da' : cur === 'pvp' ? 'pvp_dau' : (MUC.find(m => m[0] === cur) || [0, 0, cur])[2];
+  hinh(k, 11, 5, 30, title);
+  if (!nhanMoi('tt_' + k)) return 50;
+  tx(title, 49, 20, 18, '#fff', { f: 'd', max: W * .3 });
+  return 60 + Math.min(tw_(title, 18, 'd'), W * .3);
 }
 const lucMau = r => r > 1.05 ? '#3d8b57' : r > .85 ? '#b8730c' : '#c43d2b';
 
@@ -288,7 +296,7 @@ class Title {
     // nút Bắt đầu đặt CHÍNH GIỮA màn hình
     btn('go', cx - bw / 2, btnY, bw, 62, this.wait ? 'Đang tìm bản lưu' : S ? 'Chơi tiếp' : 'Chơi', () => { if (!this.wait) this.start(); }, { size: 22, f: 'd', k: 'choi', chu: 1, is: 26, tet: 1 });
     if (typeof moCapNhat === 'function') nutHinh('cn', 12, 10, 34, 'nk', () => moCapNhat(CAP_NHAT[0], 1), { c: '#8e2320', ten: 'Nhật ký cập nhật', cau: 'Xem bản cập nhật mới nhất và các bản trước' });
-    if (typeof PvpScr === 'function' && S) btn('pvp_t', 54, 10, 128, 36, 'Đấu Online', () => go(new PvpScr()), { k: 'pvp_dau', c: '#8e2320', size: 13.5, is: 20, chu: 1 });
+    if (typeof PvpScr === 'function' && S) btn('pvp_t', 54, 10, 128, 36, 'Đấu Online', () => go(new PvpScr({ fromTitle: 1 })), { k: 'pvp_dau', c: '#8e2320', size: 13.5, is: 20, chu: 1 });
     if (toan) nutHinh('fs', W - 46, 10, 34, 'man', async () => { if (!await toanMan()) toast('Chỗ này không cho mở toàn màn hình, chơi luôn vẫn được'); }, { c: '#2b6a78', ten: 'Toàn màn hình', cau: 'Mở rộng game đầy màn hình' });
     if (S) { const t = `{cup}${S.clear}/${STAGES.length}  {thu}${Object.keys(S.own).length}/${SP_IDS.length}`, tw0 = bhW(t, 17); rr(cx - tw0 / 2 - 13, btnY + 70, tw0 + 26, 30, 15, 'rgba(18,40,46,.78)', 'rgba(240,180,46,.65)', 1.8); bh(t, cx, btnY + 85, 17, '#fff', { al: 'center', cau: 'Qua ' + S.clear + ' trên ' + STAGES.length + ' ải, có ' + Object.keys(S.own).length + ' trên ' + SP_IDS.length + ' thú' }); }
     if (S) tx(saveNote(), W - 14, H - 14, 12.5, '#e6f3f0', { f: 'b', al: 'right', max: W * .46, out: 'rgba(18,40,46,.7)', ow: 3 });
@@ -317,7 +325,7 @@ function nhacXoay(dt) {
 }
 function step(dt) {
   now += dt; if (!DOC) stepAnims(dt); zones = []; scrollers = []; scrollNow = null; datKhung(); fab.cur = null;
-  if (DOC) { fab.mo = fab.k = 0; nhacXoay(dt); drawToast(dt); return; }
+  if (DOC) { fab.mo = fab.k = fab.sub = 0; nhacXoay(dt); drawToast(dt); return; }
   scr.draw(dt); { const k = scr.nk && scr.nk.mo ? scr.nk.rong || 0 : 0; if (k) { G.save(); G.beginPath(); G.rect(0, 0, W - k, H); G.clip(); } drawParts(dt); if (k) G.restore(); } veFab(dt); if (modals.length) modals[modals.length - 1].draw(dt); else if (cloud.pend && scr.name !== 'battle' && scr.name !== 'evo' && scr.name !== 'tron' && !trans && S) conflict();
   if (trans) { if (typeof veChuyenCanh === 'function') veChuyenCanh(trans, dt); else { trans.t += dt; const T = 230, n = 9, cw = W / n; if (trans.t >= T && !trans.done) { trans.done = true; const x = trans.next, cu = scr; scr = x; if (cu.huy) try { cu.huy(); } catch (e) { console.error(e); } parts = []; floats = []; shk = dungMs = 0; chopS = null; if (x.tran) x.run(); } if (trans.t > T * 2.05) { trans = null; } else { const back = trans.done, k0 = back ? (trans.t - T) / T : trans.t / T; zones = []; for (let i = 0; i < n; i++) { const k = clamp(k0 * 1.7 - i / n * .7, 0, 1), s = back ? 1 - k : k; if (s <= 0) continue; const w = cw * s + 1; G.fillStyle = i % 2 ? DEEP : DEEP2; G.fillRect(i * cw + (cw - w) / 2, 0, w, H); if (s > .55) ico(G, 'la', i * cw + cw / 2 - 20 * s, H / 2 - 20, 40 * s); } } nudge(100); } }
   giuLui(); drawToast(dt); veBong(dt);
